@@ -103,6 +103,9 @@ const TRAIL_BUTTONS = {
   boxShadow: ({ palette }: Theme) => ({ xs: `inset 1px 0 0 ${palette.divider}`, xl: 'none' }),
 } as const;
 
+/** A line across the table, kept to the part of it in sight where the table is wider than its panel (#958). */
+const IN_SIGHT = { position: 'sticky', left: 8, width: 'fit-content', maxWidth: 'calc(100cqi - 16px)' } as const;
+
 export function CurationActTable({ entries, variant, showCurator = false, rowActions, rowUnder, rowNote, batchActs }: {
   entries: readonly ActEntry[];
   variant: 'trail' | 'history';
@@ -125,10 +128,11 @@ export function CurationActTable({ entries, variant, showCurator = false, rowAct
   const trail = variant === 'trail';
   const columns = 7 + (trail && showCurator ? 1 : 0);
   return (
-    <Box sx={{ overflowX: 'auto' }}>
+    <Box sx={{ overflowX: 'auto', containerType: 'inline-size' }}>
       {/* The trail's columns are wide on a wide panel and close up on a narrow one, where its buttons stay in sight
-          over the columns that scroll (`TRAIL_BUTTONS`); a History sits in the Curate dialog and wraps to its width. */}
-      <Table size="small" sx={trail ? { minWidth: 740, '& th, & td': { px: { xs: 1, xl: 2 } } } : undefined}>
+          over the columns that scroll (`TRAIL_BUTTONS`); a History sits in the Curate dialog and closes up to its width,
+          so a row's button is in sight there too. */}
+      <Table size="small" sx={trail ? { minWidth: 740, '& th, & td': { px: { xs: 1, xl: 2 } } } : { '& th, & td': { px: 1 } }}>
         <TableHead>
           <TableRow>
             <TableCell>{trail ? 'Time' : 'When'}</TableCell>
@@ -236,7 +240,7 @@ function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions, 
           {i === 0 && (
             <>
               <TableCell rowSpan={span} sx={{ whiteSpace: 'nowrap', color: 'text.secondary', ...mark }}>
-                {trail ? timeOf(entry.created_at) : `${dayOf(entry.created_at)} ${timeOf(entry.created_at)}`}
+                {trail ? timeOf(entry.created_at) : <>{dayOf(entry.created_at)} <br />{timeOf(entry.created_at)}</>}
               </TableCell>
               {!trail && (
                 <TableCell rowSpan={span}>
@@ -284,7 +288,8 @@ function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions, 
           ) : (
             <>
               <TableCell sx={{ color: 'text.secondary' }}><Value value={row.before} /></TableCell>
-              <TableCell><Value value={row.after} /></TableCell>
+              {/* A long value folds rather than widening the table under the held buttons. */}
+              <TableCell sx={{ overflowWrap: 'anywhere' }}><Value value={row.after} /></TableCell>
             </>
           )}
           {i === 0 && (
@@ -306,7 +311,7 @@ function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions, 
       )}
       {under && (
         <TableRow>
-          <TableCell colSpan={columns}>{under}</TableCell>
+          <TableCell colSpan={columns}><Box sx={IN_SIGHT}>{under}</Box></TableCell>
         </TableRow>
       )}
       {open && more && (
@@ -316,7 +321,7 @@ function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions, 
             {batch && batchActs ? batchActs(batch, entry) : record && (
               <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: 'pre-line', mt: 0.5 }}>{record}</Typography>
             )}
-            {lastLine && <Typography variant="body2" color="text.secondary">{lastLine}</Typography>}
+            {lastLine && <Typography variant="body2" color="text.secondary" sx={IN_SIGHT}>{lastLine}</Typography>}
           </TableCell>
         </TableRow>
       )}

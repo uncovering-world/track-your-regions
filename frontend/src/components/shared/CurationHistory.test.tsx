@@ -13,11 +13,11 @@ import type { CurationLogEntry } from '../../api/curation';
 vi.mock('../../utils/queryInvalidation', () => ({ invalidateExperiences: vi.fn() }));
 vi.mock('../../api/curation', () => ({
   fetchCurationLog: vi.fn(), undoPlaceMerge: vi.fn(), undoSeparation: vi.fn(), takeBackPointItem: vi.fn(), takeBackMergeProposal: vi.fn(),
-  takeBackSeriesAnswer: vi.fn(), takeBackKeepOut: vi.fn(), takeBackCatalogueRefusal: vi.fn(),
+  takeBackEdit: vi.fn(), takeBackSeriesAnswer: vi.fn(), takeBackKeepOut: vi.fn(), takeBackCatalogueRefusal: vi.fn(),
 }));
 
 import {
-  fetchCurationLog, takeBackCatalogueRefusal, takeBackKeepOut, takeBackMergeProposal, takeBackPointItem, takeBackSeriesAnswer,
+  fetchCurationLog, takeBackCatalogueRefusal, takeBackEdit, takeBackKeepOut, takeBackMergeProposal, takeBackPointItem, takeBackSeriesAnswer,
   undoPlaceMerge,
 } from '../../api/curation';
 import { CurationHistory } from './CurationHistory';
@@ -325,5 +325,30 @@ describe("a place a curator took out of a kind, in its history (#3084)", () => {
     openHistory(1011);
     await screen.findAllByText(/Squares & streets/);
     expect(screen.queryByRole('button', { name: 'Put it back' })).toBeNull();
+  });
+});
+
+describe('an edit in the history', () => {
+  const edited = (id: number, details: Record<string, unknown>) => ({
+    ...MERGED, id, action: 'edited', curator_name: 'Ada', details,
+  }) as unknown as CurationLogEntry;
+
+  it('puts its old values back from its row, and reads the history again', async () => {
+    mockedLog.mockReset();
+    mockedLog.mockResolvedValue([edited(50, { 'metadata.website': { old: null, new: 'https://pantheon.example', pinned: { before: false, after: true } } })]);
+    vi.mocked(takeBackEdit).mockResolvedValue({ success: true, experienceId: 9700, stands: [] });
+    openHistory();
+    fireEvent.click(await screen.findByRole('button', { name: 'Remove the website' }));
+    await waitFor(() => expect(takeBackEdit).toHaveBeenCalledWith(9700, 50));
+    await waitFor(() => expect(mockedLog).toHaveBeenCalledTimes(2));
+  });
+
+  it('says on the opened row why an older one cannot', async () => {
+    mockedLog.mockReset();
+    mockedLog.mockResolvedValue([edited(50, { name: { old: 'Pantheon', new: 'The Pantheon' } })]);
+    openHistory();
+    fireEvent.click(await screen.findByRole('button', { name: 'More' }));
+    expect(screen.getByText('This edit was made before old values could be restored. Change it back in this window.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Restore/ })).toBeNull();
   });
 });

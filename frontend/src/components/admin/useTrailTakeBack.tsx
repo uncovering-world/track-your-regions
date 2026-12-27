@@ -5,7 +5,9 @@
  * The trail does not hold the place's history, so a row offers the button for
  * every act of a family that has a take-back, and the history is read when it
  * is pressed. Where a later act has moved on, nothing is sent and the row says
- * which: "Answered again by Anna on 12 November". A row that answered several
+ * which: "Answered again by Anna on 12 November". An edit is asked of the
+ * server at once, which knows what the history does not: a value a run moved,
+ * and an act too old to be listed. A row that answered several
  * components opens the ones still to take back, each with its own button.
  */
 
@@ -19,7 +21,8 @@ import { AnswerRefusal } from '../shared/AnswerButton';
 import type { ActEntry } from '../shared/CurationActTable';
 import { LoadingSpinner } from '../shared/LoadingSpinner';
 import { TakeBackButton } from '../shared/TakeBackButton';
-import { offeredLabels, takeBackKey, takeBackLabel, takeBacksOf, whySettled, type TakeBack } from '../shared/takeBacks';
+import { actRows } from '../shared/actRows';
+import { editTakeBack, offeredLabels, takeBackKey, takeBackLabel, takeBacksOf, whySettled, type TakeBack } from '../shared/takeBacks';
 import { useTakeBack } from '../shared/useTakeBack';
 
 /** The place's history as it stands now, whatever the cache holds: another curator may have answered since. */
@@ -55,6 +58,14 @@ function ItemChoices({ id, placeId, busy, onTake }: {
   ));
 }
 
+/** What a row taken back says: for an edit, also each field its sources give another value now than the old one. */
+function takenBackLine(stands: readonly { field: string; value?: unknown }[]): string {
+  if (stands.length === 0) return 'Taken back.';
+  const now = actRows({ action: 'edited', kind_id: null, kind_name: null, details: Object.fromEntries(stands.map(({ field, value }) => [field, { old: null, new: value ?? null }])) })
+    .map(({ fact, after }) => `${fact}: ${after}`);
+  return `Taken back. The sources have changed since, and readers see their value now. ${now.join('. ')}`;
+}
+
 /** What the trail's table draws on a row for its take-back: the button, and what a press answered under it. */
 export function useTrailTakeBack(): { button: (entry: ActEntry) => ReactNode; under: (entry: ActEntry) => ReactNode } {
   const queryClient = useQueryClient();
@@ -63,7 +74,8 @@ export function useTrailTakeBack(): { button: (entry: ActEntry) => ReactNode; un
   const [pressed, setPressed] = useState<number | null>(null);
   /** The row whose several components are open to choose from. */
   const [choosing, setChoosing] = useState<number | null>(null);
-  const [done, setDone] = useState<readonly number[]>([]);
+  /** The rows taken back, each with what its line says. */
+  const [done, setDone] = useState<Readonly<Record<number, string>>>({});
 
   /** Read the history, and answer the act still to take back; `wanted` names it where the row has several. */
   const check = (id: number, placeId: number, wanted?: TakeBack) => async (): Promise<TakeBack> => {
@@ -74,7 +86,7 @@ export function useTrailTakeBack(): { button: (entry: ActEntry) => ReactNode; un
   };
 
   const button = ({ id, place, action, details, region_id = null }: ActEntry): ReactNode => {
-    if (!place || done.includes(id)) return null;
+    if (!place || done[id]) return null;
     const labels = offeredLabels({ id, action, details, region_id }, place.id);
     if (labels.length === 0) return null;
     if (labels.length > 1) {
@@ -101,14 +113,14 @@ export function useTrailTakeBack(): { button: (entry: ActEntry) => ReactNode; un
         onClick={() => {
           setPressed(id);
           setChoosing(null);
-          take(place.id, check(id, place.id), () => setDone(rows => [...rows, id]));
+          take(place.id, editTakeBack({ id, action, details }) ?? check(id, place.id), ({ stands = [] }) => setDone(rows => ({ ...rows, [id]: takenBackLine(stands) })));
         }}
       />
     );
   };
 
   const under = ({ id, place }: ActEntry): ReactNode => {
-    if (done.includes(id)) return <Typography role="status" variant="body2" color="text.secondary">Taken back.</Typography>;
+    if (done[id]) return <Typography role="status" variant="body2" color="text.secondary">{done[id]}</Typography>;
     const refused = pressed === id && refusal !== null;
     if (!place || (choosing !== id && !refused)) return null;
     return (

@@ -10,7 +10,7 @@
 
 import type { CurationLogAction } from '@tyr/shared/curationLog';
 import type { ActEntry } from '../shared/CurationActTable';
-import { offeredLabels } from '../shared/takeBacks';
+import { editNote, offeredLabels } from '../shared/takeBacks';
 
 type Details = Record<string, unknown>;
 
@@ -59,7 +59,7 @@ const NOTES: Record<CurationLogAction, string | null | ((d: Details) => string)>
   added_to_region: "Take it back in the region's list: reject the place there, then remove it from the region.",
   removed_from_region: "Add it again from the region's list.",
 
-  // The place's own facts, in the curate dialog.
+  // The place's own facts, in the curate dialog; an edit with old values to put back has its button (`editNote`).
   created: "Take the place out of its kind on its card: Curate, under Kinds.",
   edited: "Change it back on the place's card: Curate.",
   location_edited: "Move or rename it back on the place's card: Curate, under Location.",
@@ -119,5 +119,6 @@ export function takeBackNote(
   if (offeredLabels({ id, action, details, region_id }, placeId).length > 0) return null;
   // An act newer than this build names none.
   const note = NOTES[action] ?? null;
-  return typeof note === 'function' ? note(details ?? {}) : note;
+  const line = typeof note === 'function' ? note(details ?? {}) : note;
+  return line && (editNote({ action, details }, line) ?? line);
 }

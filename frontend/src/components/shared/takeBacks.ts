@@ -9,9 +9,12 @@
  */
 
 import { ADMISSION_ANSWER_ACTIONS, type CurationLogAction } from '@tyr/shared/curationLog';
+import { editedField, restorableEdit, restoreLabel, type EditedField, type WhyNotRestored } from '@tyr/shared/editTakeBack';
+import { jsonEquals } from '@tyr/shared/equality';
 import type { CurationLogEntry } from '../../api/curation';
 import { formatLongDay } from '../../utils/dateFormat';
 import { displayNameOf } from '../../utils/displayName';
+import { fieldLabel } from '../curation/fieldMeaning';
 import {
   actionLabel, catalogueActor, takeableItems, takeableKeepOut, takeablePair, takeableSeriesAnswer, undoableMerge,
   turnedDownContents, undoableSeparation, type TakeableItem,
@@ -27,7 +30,8 @@ export type TakeBack =
   | { of: 'keep-out'; membershipId: number; keptOutLogId: number; arrival: boolean }
   | { of: 'rejection'; regionId: number }
   | { of: 'contents'; membershipId: number | null; recordIds: number[]; treasureIds: number[] }
-  | { of: 'listing' };
+  | { of: 'listing' }
+  | { of: 'edit'; logId: number; label: string; partId?: number };
 
 /** What the rules read of a row of the place's log. */
 type LogRow = Pick<CurationLogEntry, 'id' | 'action' | 'details' | 'folded_id' | 'takeable' | 'membership_id' | 'region_id'>;
@@ -53,7 +57,72 @@ export function takeBacksOf(entry: LogRow, log: readonly LogRow[], placeId: numb
   }
   const answer = plainAnswer(entry, log, placeId);
   if (answer) return [answer];
+  const edit = editTakeBack(entry);
+  if (edit) return stillAsLeft(entry, log, placeId) ? [edit] : [];
   return takeableItems(entry, log).map(item => ({ of: 'item', item }));
+}
+
+const EDITS = new Set<CurationLogAction>(['edited', 'location_edited', 'work_edited']);
+
+/** An edit's own take-back, read off its row alone; null where the row has no old value to put back. */
+export function editTakeBack({ id, action, details }: Pick<LogRow, 'id' | 'action' | 'details'>): TakeBack | null {
+  const { fields } = restorableEdit(action, details);
+  // A part's correction may stand on its site's log, and the part's own card is read afresh too.
+  const partId = action === 'location_edited' ? Number(details?.placeId) : undefined;
+  return fields && { of: 'edit', logId: id, label: restoreLabel(fields), ...(partId === undefined ? {} : { partId }) };
+}
+
+/** What a row edited, told from another place's fields and another work's. */
+function editedObject({ action, details }: Pick<LogRow, 'action' | 'details'>, placeId: number): string {
+  if (action === 'work_edited') return `work:${String(details?.treasureId)}`;
+  return `place:${String(action === 'location_edited' ? details?.placeId : placeId)}`;
+}
+
+/** What a later act left in one field: null where it did not touch it, `unknown` where its row does not say in full. */
+function leftIn(field: string, row: LogRow): Pick<EditedField, 'left' | 'pinned' | 'attributed'> | 'unknown' | null {
+  if (row.action === 'accepted_source') {
+    const taken = row.details?.fields;
+    // The change record names a field its own way (`imageUrl`), and both read as one word.
+    return Array.isArray(taken) && taken.some((one: { field?: unknown }) => fieldLabel(String(one.field)) === fieldLabel(field)) ? 'unknown' : null;
+  }
+  if (!EDITS.has(row.action) || detail(row, field) === undefined) return null;
+  return editedField(row.details, field) ?? 'unknown';
+}
+
+/**
+ * Whether each field an edit changed still stands as it left it, as far as the
+ * log says: the newest later act on the field left the same value, held the
+ * same way. The server asks the place itself, and refuses what a run moved.
+ */
+function stillAsLeft(entry: LogRow, log: readonly LogRow[], placeId: number): boolean {
+  const object = editedObject(entry, placeId);
+  const later = log.filter(row => row.id > entry.id && row.folded_id === null && editedObject(row, placeId) === object).sort((a, b) => b.id - a.id);
+  return (restorableEdit(entry.action, entry.details).fields ?? []).every(({ field, left, pinned, attributed }) => {
+    const newest = later.map(row => leftIn(field, row)).find(stands => stands !== null);
+    return !newest || (newest !== 'unknown' && jsonEquals(newest.left, left) && newest.pinned.after === pinned.after
+      && jsonEquals(newest.attributed?.left ?? [], attributed?.left ?? []));
+  });
+}
+
+/** Why an edit's row has no button; a fact its own section changes back needs no reason. */
+const NOT_RESTORED: Record<Exclude<WhyNotRestored, 'other'>, string> = {
+  unmarked: 'This edit was made before old values could be restored.',
+  'no-name': 'The old name was empty, so it cannot be restored.',
+  'no-point': 'There were no old coordinates to restore.',
+  approximate: 'The old date was approximate, and only an exact date can be restored.',
+};
+
+/**
+ * The line an edit's opened row ends with where nothing puts its old values
+ * back from here; null for any other row. `where` says where they are changed
+ * by hand, which the reasons an old value cannot be stored do not need.
+ */
+export function editNote({ action, details }: Pick<LogRow, 'action' | 'details'>, where: string): string | null {
+  if (!EDITS.has(action)) return null;
+  const { why } = restorableEdit(action, details);
+  if (why === null) return null;
+  if (why === 'other') return where;
+  return why === 'unmarked' ? `${NOT_RESTORED[why]} ${where}` : NOT_RESTORED[why];
 }
 
 /**
@@ -96,6 +165,7 @@ export function takeBackLabel(act: TakeBack): string {
   if (act.of === 'rejection') return 'Unreject';
   if (act.of === 'contents') return 'Ask again';
   if (act.of === 'listing') return 'Take the verdict back';
+  if (act.of === 'edit') return act.label;
   if (act.of !== 'item') return 'Take back this answer';
   const point = act.item.point ?? `component #${act.item.recordId}`;
   const label = act.item.label ?? act.item.item;

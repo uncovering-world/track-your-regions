@@ -7,7 +7,7 @@
 
 import { describe, expect, it } from 'vitest';
 import type { CurationLogEntry } from '../../api/curation';
-import { offeredLabels, takeBackLabel, takeBacksOf, whySettled } from './takeBacks';
+import { editNote, offeredLabels, takeBackLabel, takeBacksOf, whySettled } from './takeBacks';
 
 const YEAR = new Date().getFullYear();
 const PLACE = 202;
@@ -100,6 +100,61 @@ describe('an act that stands until a later one on the same thing', () => {
   it('leaves the listing’s verdict standing after one kind’s', () => {
     const oneKind = row(20, 'marked_former', { takenOutOfKind: false }, { membership_id: 7101 });
     expect(takeBacksOf(DROPPED, [oneKind, DROPPED], PLACE)).toEqual([{ of: 'listing' }]);
+  });
+});
+
+/** One field an edit changed, by default one nobody held before it. */
+const change = (old: unknown, left: unknown, before = false, after = true) => ({ old, new: left, pinned: { before, after } });
+const RENAMED = row(30, 'edited', { name: change('Bulguksa', 'Bulguksa Temple') });
+
+describe('an edit whose old values its row puts back', () => {
+  it.each([
+    [RENAMED, 'Restore the old name'],
+    [row(30, 'edited', { 'metadata.website': change(null, 'https://bulguksa.or.kr') }), 'Remove the website'],
+    [row(30, 'edited', { name: change('A', 'B'), address: change('C', 'D') }), 'Restore the old values'],
+    [row(30, 'location_edited', { placeId: 9886, location: change({ lon: 1, lat: 2 }, { lon: 3, lat: 4 }) }), 'Restore the old coordinates'],
+    [row(30, 'work_edited', { treasureId: 88, artists: change(['Jan'], ['Hubert']) }), 'Restore the old attribution'],
+  ])('offers it by what it does', (entry, label) => {
+    expect(takeBacksOf(entry, [entry], PLACE).map(takeBackLabel)).toEqual([label]);
+    expect(offeredLabels(entry, PLACE)).toEqual([label]);
+  });
+
+  it('offers it no more once a later act left another value, on the same place or work alone', () => {
+    const offered = (later: CurationLogEntry) => takeBacksOf(RENAMED, [later, RENAMED], PLACE).length;
+    expect(offered(row(31, 'edited', { name: change('Bulguksa Temple', 'Bulguk-sa', true) }))).toBe(0);
+    expect(offered(row(31, 'location_edited', { placeId: PLACE, name: change('Bulguksa Temple', 'Bulguk-sa', true) }))).toBe(0);
+    expect(offered(row(31, 'accepted_source', { fields: [{ field: 'name', applied: 'Bulguksa Temple' }] }))).toBe(0);
+    // Put back together with a fact no row restores: the name still stands as the first edit left it.
+    expect(offered(row(31, 'edited', { name: change('Bulguk-sa', 'Bulguksa Temple', true), type: { old: 'temple', new: 'monastery' } }))).toBe(1);
+    // Another field, a part's name, a work's name and an entry since merged in leave the place's name alone.
+    expect(offered(row(31, 'edited', { address: change(null, 'Bulguk-ro 385') }))).toBe(1);
+    expect(offered(row(31, 'location_edited', { placeId: 9886, name: change('a', 'b') }))).toBe(1);
+    expect(offered(row(31, 'work_edited', { treasureId: 88, name: change('a', 'b') }))).toBe(1);
+    expect(offered(row(31, 'edited', { name: change('a', 'b') }, { folded_id: 9701 }))).toBe(1);
+  });
+
+  it('offers it again once the later edit is itself taken back', () => {
+    const second = row(31, 'edited', { name: change('Bulguksa Temple', 'Bulguk-sa', true) });
+    const undone = row(32, 'edited', { name: change('Bulguk-sa', 'Bulguksa Temple', true), restores: { logId: 31 } });
+    expect(takeBacksOf(RENAMED, [undone, second, RENAMED], PLACE)).toHaveLength(1);
+    expect(takeBacksOf(second, [undone, second, RENAMED], PLACE)).toEqual([]);
+  });
+
+  it.each([
+    [{ name: { old: 'a', new: 'b' } }, 'This edit was made before old values could be restored. There.'],
+    [{ name: change(null, 'b') }, 'The old name was empty, so it cannot be restored.'],
+    [{ location: change(null, { lon: 1, lat: 2 }) }, 'There were no old coordinates to restore.'],
+    [{ made: change({ year: -100, circa: true }, { year: -100, circa: false }) }, 'The old date was approximate, and only an exact date can be restored.'],
+    [{ 'heritage.criteria': { old: ['(i)'], new: [] } }, 'There.'],
+  ])('says why one has no button', (details, line) => {
+    const entry = row(30, 'edited', details);
+    expect(offeredLabels(entry, PLACE)).toEqual([]);
+    expect(editNote(entry, 'There.')).toBe(line);
+  });
+
+  it('says nothing of an edit with a button, nor of another act', () => {
+    expect(editNote(RENAMED, 'There.')).toBeNull();
+    expect(editNote(MERGED, 'There.')).toBeNull();
   });
 });
 

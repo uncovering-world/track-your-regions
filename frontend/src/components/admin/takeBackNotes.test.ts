@@ -29,6 +29,14 @@ describe('how an act of the trail is taken back', () => {
     expect(note('series_question_answered', { answer: 'same_place' })).toMatch(/^Undo the merge it made/);
   });
 
+  it('sends an edit with no old value to put back to its place on the card, and is silent on one that has', () => {
+    expect(note('edited', { name: { old: 'a', new: 'b', pinned: { before: false, after: true } } })).toBeNull();
+    expect(note('edited', { name: { old: 'a', new: 'b' } }))
+      .toBe("This edit was made before old values could be restored. Change it back on the place's card: Curate.");
+    expect(note('work_edited', { treasureId: 88, made: { old: { year: -100, circa: true }, new: null, pinned: { before: false, after: true } } }))
+      .toBe('The old date was approximate, and only an exact date can be restored.');
+  });
+
   it('says that nothing takes back a publication', () => {
     expect(note('published', { fields: ['name'] })).toBe('No button takes this back.');
   });

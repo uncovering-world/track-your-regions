@@ -14,15 +14,16 @@ import { queryKeys } from '../../api/queryKeys';
 vi.mock('../../api/curation', () => ({
   fetchCurationLog: vi.fn(), undoPlaceMerge: vi.fn(), undoSeparation: vi.fn(), takeBackPointItem: vi.fn(), takeBackMergeProposal: vi.fn(),
   takeBackSeriesAnswer: vi.fn(), takeBackKeepOut: vi.fn(), takeBackCatalogueRefusal: vi.fn(),
-  unrejectExperience: vi.fn(), unrefuseContents: vi.fn(), setExperienceState: vi.fn(),
+  takeBackEdit: vi.fn(), unrejectExperience: vi.fn(), unrefuseContents: vi.fn(), setExperienceState: vi.fn(),
 }));
 
 import {
-  fetchCurationLog, setExperienceState, takeBackKeepOut, takeBackMergeProposal, takeBackPointItem, unrefuseContents, unrejectExperience,
+  fetchCurationLog, setExperienceState, takeBackEdit, takeBackKeepOut, takeBackMergeProposal, takeBackPointItem, unrefuseContents, unrejectExperience,
 } from '../../api/curation';
 import { CurationActivityTable } from './CurationActivityTable';
 
 const mockedLog = vi.mocked(fetchCurationLog);
+const mockedEdit = vi.mocked(takeBackEdit);
 const mockedPair = vi.mocked(takeBackMergeProposal);
 const mockedItem = vi.mocked(takeBackPointItem);
 const mockedKeepOut = vi.mocked(takeBackKeepOut);
@@ -67,7 +68,7 @@ function renderTrail(...activity: CuratorActivityEntry[]) {
 }
 
 beforeEach(() => {
-  for (const mock of [mockedLog, mockedPair, mockedItem, mockedKeepOut, mockedUnreject, mockedUnrefuse, mockedState]) mock.mockReset();
+  for (const mock of [mockedEdit, mockedLog, mockedPair, mockedItem, mockedKeepOut, mockedUnreject, mockedUnrefuse, mockedState]) mock.mockReset();
 });
 
 describe('an act taken back from the trail', () => {
@@ -171,6 +172,46 @@ describe('an act taken back from the trail', () => {
     await waitFor(() => expect(screen.queryByRole('button', { name: /Bologa/ })).toBeNull());
     expect(screen.getByRole('button', { name: 'Take back: Buciumi ← Castrul Buciumi' })).toBeInTheDocument();
     expect(mockedItem).toHaveBeenCalledTimes(1);
+  });
+
+  describe('an edit, put back from its row', () => {
+    const RENAMED = act(50, 'edited', { name: { old: 'Matera', new: 'Sassi di Matera', pinned: { before: false, after: true } } });
+    const press = () => fireEvent.click(screen.getByRole('button', { name: 'Restore the old name: Matera' }));
+
+    it('is asked of the server at once, which knows what the history does not', async () => {
+      mockedEdit.mockResolvedValue({ success: true, experienceId: 202, stands: [] });
+      renderTrail(RENAMED);
+      press();
+      expect(await screen.findByRole('status')).toHaveTextContent(/^Taken back\.$/);
+      expect(mockedEdit).toHaveBeenCalledWith(202, 50);
+      expect(mockedLog).not.toHaveBeenCalled();
+      expect(screen.queryByRole('button', { name: /^Restore/ })).toBeNull();
+    });
+
+    it('says what the sources give now, where that is not the old value', async () => {
+      mockedEdit.mockResolvedValue({ success: true, experienceId: 202, stands: [{ field: 'name', value: 'I Sassi' }] });
+      renderTrail(RENAMED);
+      press();
+      expect(await screen.findByRole('status')).toHaveTextContent('Taken back. The sources have changed since, and readers see their value now. Name: I Sassi');
+    });
+
+    it('names the later act the server refused over, and keeps its button', async () => {
+      mockedEdit.mockRejectedValue(new ApiError('Conflict', 409, 'Another change to the name came after this edit.', undefined, [], {
+        laterAct: { field: 'name', by: 'Anna', at: at(12) },
+      }));
+      renderTrail(RENAMED);
+      press();
+      const day = new Date(YEAR, 10, 12).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
+      expect(await screen.findByRole('alert')).toHaveTextContent(`Not saved. Anna changed the name on ${day}, after this edit.`);
+      expect(screen.getByRole('button', { name: /^Restore the old name/ })).toBeEnabled();
+    });
+
+    it('says the value has moved on where no act the caller may read did it', async () => {
+      mockedEdit.mockRejectedValue(new ApiError('Conflict', 409, 'Another change to the name came after this edit.', undefined));
+      renderTrail(RENAMED);
+      press();
+      expect(await screen.findByRole('alert')).toHaveTextContent('Not saved. Another change to the name came after this edit.');
+    });
   });
 
   it('offers no button on an act nothing takes back, and says so once its row is opened', () => {

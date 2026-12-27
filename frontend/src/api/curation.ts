@@ -12,7 +12,7 @@ import type {
   AcceptSourceResult, AdmissionResult, ComponentItemsAnswered, ComponentItemSuggestions, ContentKind, CurationLog,
   DeclineHeldResult,
   DeclineSourceResult, ExperienceEditResult, ExperienceStateResult, PlaceCorrected, PartRecordStateResult,
-  ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeProposalTakenBack, LiesWithinRefused, MergeUndone, NearbyPictures, AdmissionPinHandedBack, AdmissionPins, PinQuestionAnswered, PointHintSuggestions, PointItemTakenBack, CatalogueRefusalTakenBack, PublishResult,
+  ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeProposalTakenBack, LiesWithinRefused, EditTakenBack, MergeUndone, NearbyPictures, AdmissionPinHandedBack, AdmissionPins, PinQuestionAnswered, PointHintSuggestions, PointItemTakenBack, CatalogueRefusalTakenBack, PublishResult,
   ViewsChosen, ViewSuggestions, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswered, RefuseArrivalResult, RefuseContentsResult, RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   WebsiteChecks, PointNamesakesAnswer, KeptOutOfKind, KindAddedToPlace, ArrivalAnsweredWithKind, PlaceKindStandings, PictureClasses,
   CommemorationCandidate, PersonPortraitResult, ExperienceStandingResult, HeldPeriodAnswered, HandPlacementAnswered,
@@ -22,7 +22,7 @@ import {
   deleteExperiencesByIdAssignByRegionId, deleteExperiencesByIdRemoveFromRegionByRegionId,
   getExperiencesByIdCurationLog, patchExperiencesByIdEdit, patchExperiencesByIdWorksByTreasureIdEdit,
   patchExperiencesByIdPlace, postExperiences, postExperiencesByIdAcceptSource,
-  postExperiencesMergesByMergeIdUndo, postExperiencesByIdKindsByKindIdSeparate, postExperiencesSeparationsBySeparationIdUndo, postExperiencesByIdChooseViews, type ChooseViewsBody,
+  postExperiencesByIdCurationLogByLogIdTakeBack, postExperiencesMergesByMergeIdUndo, postExperiencesByIdKindsByKindIdSeparate, postExperiencesSeparationsBySeparationIdUndo, postExperiencesByIdChooseViews, type ChooseViewsBody,
   postExperiencesByIdViewSuggestions, postExperiencesByIdComponentItems, type AnswerComponentItemsBody,
   postExperiencesByIdComponentItemSuggestions, postExperiencesByIdPointHintSuggestions,
   postExperiencesByIdMergeProposals, type AnswerMergeProposalsBody, postExperiencesByIdMergeProposalSuggestions,
@@ -63,7 +63,7 @@ export type {
   AcceptSourceResult, AdmissionResult, AnswerComponentItemsBody, AnswerMergeProposalsBody, AppliedPart, ComponentItemsAnswered,
   ComponentItemSuggestions, ContentKind, CurationLog, CurationLogEntry, PointHintSuggestions,
   DeclineHeldResult, DeclineSourceResult, DeclinedPart, ExperienceEditResult,
-  ExperienceStateResult, PlaceCorrected, PartRecordStateResult, ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeUndone, NearbyPicture,
+  ExperienceStateResult, PlaceCorrected, PartRecordStateResult, ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, EditTakenBack, MergeUndone, NearbyPicture,
   NearbyPictures, PointNamesakesAnswer, WebsiteCheckResult, WebsiteChecks, PictureClassResult, PictureClasses,
   AdmissionPin, AdmissionPinHandedBack, AdmissionPins, HandBackPinBody,
   PartNotFound, PinQuestionAnswerBody, PinQuestionAnswered, PlaceIdentifier, PlaceIdentifiers, IdentifierSettled, IdentifierVerdictBody, PartItems, PartItemPreview, PartItemSet, PointItemTakenBack, CatalogueRefusalTakenBack, MergeProposalTakenBack, LiesWithinRefused, ViewsChosen, ViewSuggestions, VisitQuestionAnswerBody, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswerBody, PlannedKindAnswered, PublishResult, RefuseArrivalResult, RefuseContentsBody,
@@ -606,6 +606,15 @@ export async function takeBackCatalogueRefusal(
   experienceId: number, recordId: number, item: string,
 ): Promise<CatalogueRefusalTakenBack> {
   return postExperiencesByIdComponentItemsByRecordIdRefusalTakeBack(experienceId, recordId, { item });
+}
+
+/**
+ * The old values of one edit put back from its row of the place's log (#958),
+ * the pin as it was before it. Refused where a field has changed since; where a
+ * later act did it, the refusal's `laterAct` names it.
+ */
+export async function takeBackEdit(experienceId: number, logId: number): Promise<EditTakenBack> {
+  return postExperiencesByIdCurationLogByLogIdTakeBack(experienceId, logId);
 }
 
 /**
