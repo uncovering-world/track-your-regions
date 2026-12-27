@@ -1,7 +1,7 @@
 /**
  * What a part's Wikidata item gives the part, read before a write's lock
- * (#1944): the item's label, description, picture with its credit and
- * Wikipedia article (English, else the one in another language the chooser
+ * (#1944): the item's label, description, picture with its credit, official
+ * website and Wikipedia article (English, else the one in another language the chooser
  * takes, #1964), as a curator's save, its preview and a release that hands the part
  * to another record's choice read them. Wikidata or Commons not answering
  * refuses the write rather than writing the part empty, since no run writes a
@@ -22,7 +22,7 @@ type Queryable = Pick<PoolClient, 'query'>;
 /** How long a curator's preview or save waits on Commons for a picture's credit. */
 const CREDIT_TIMEOUT_MS = 5000;
 
-const NO_CONTENT: ClaimedItemContent = { imageUrl: null, credit: null, description: null, articleUrl: null };
+const NO_CONTENT: ClaimedItemContent = { imageUrl: null, credit: null, description: null, articleUrl: null, websiteUrl: null };
 
 function refuse(status: number, error: string): never {
   throw new Refusal(status, { error });
@@ -53,7 +53,7 @@ export async function readNamedItem(item: string): Promise<{ read: ItemContent; 
 export async function readItemContent(item: string | null): Promise<ClaimedItemContent> {
   if (item === null) return NO_CONTENT;
   const { read, credit } = await readNamedItem(item);
-  return { imageUrl: read.image, credit, description: read.description, articleUrl: read.article };
+  return { imageUrl: read.image, credit, description: read.description, articleUrl: read.article, websiteUrl: read.website };
 }
 
 /** A record of the part other than the one written that holds a curator's choice, and that choice (null: none). */

@@ -11,7 +11,7 @@
  * lines' number is on an item that is not theirs (`componentNumbers.ts`), read where
  * an admin reads the run. What a part holds by such a number is taken back
  * first (`releaseNumberItems`). What the item says about the component — its
- * picture, its description and its article — becomes its part's own
+ * picture, its description, its article and its website — becomes its part's own
  * (#1270, #1963, `writeComponentContents`).
  */
 
@@ -21,6 +21,7 @@ import { MEMBERSHIPS, componentRecordSql } from '../../db/membership.js';
 import { isCommonsPictureUrl } from '../../types/urlSafety.js';
 import type { ImageCredit } from './imageCredit.js';
 import { readLines, writeLineItems } from './componentLineWriter.js';
+import { fillChosenItemWebsites } from './chosenItemWebsites.js';
 import { writeComponentContents } from './componentContentWriter.js';
 import { releaseNumberItems } from './componentItemRelease.js';
 import type { ComponentItemsReport } from './syncUtils.js';
@@ -96,7 +97,7 @@ async function withRefusals<L extends { ref: string; ordinal: number }>(
 /**
  * Resolve a site's components to their Wikidata items and record them on the
  * lines' records (#1269), counting what resolved for the run's log, then write
- * what each item says about its component — picture, credit, subtitle, article —
+ * what each item says about its component — picture, credit, subtitle, article, website —
  * on its part (#1270, ADR-0156). Answers what that write changed or held, for the run's
  * contents record. A site the list gives no component has nothing to resolve.
  * The lines are numbered as their records are (`readLines`), after
@@ -185,8 +186,9 @@ async function recordResolution(
       imageCredit: (one.image && credits.get(one.image)) || null,
       subtitle: one.description,
       articleUrl: one.article,
+      websiteUrl: one.website,
     })), run);
-    recorded.changed = [...taken.changed, ...written];
+    recorded.changed = [...taken.changed, ...written, ...await fillChosenItemWebsites(experienceId)];
   } catch (error) {
     // The site and its lines are written already; a side record that failed
     // is counted on the report and the site is not turned into an error.

@@ -62,10 +62,13 @@ interface HeldByNumber {
   credit: unknown;
   subtitle: string | null;
   article: string | null;
+  website: string | null;
 }
 
 /** The reading of a record that holds no item. */
-const NO_READING: ItemReading = { image_url: null, 'metadata.imageCredit': null, subtitle: null, 'metadata.wikipediaUrl': null };
+const NO_READING: ItemReading = {
+  image_url: null, 'metadata.imageCredit': null, subtitle: null, 'metadata.wikipediaUrl': null, 'metadata.website': null,
+};
 
 /**
  * The value `shown` of the part, where the item is what gave it: no claim on
@@ -90,7 +93,8 @@ const HELD_BY_NUMBER = `
                  ${givenByItemSql("NULLIF(part.image_url, '')", 'image_url')} AS image,
                  CASE WHEN jsonb_typeof(part.metadata -> 'imageCredit') = 'object' THEN part.metadata -> 'imageCredit' END AS shown_credit,
                  ${givenByItemSql("NULLIF(part.subtitle, '')", 'subtitle')} AS subtitle,
-                 ${givenByItemSql("NULLIF(part.metadata ->> 'wikipediaUrl', '')", 'metadata.wikipediaUrl')} AS article
+                 ${givenByItemSql("NULLIF(part.metadata ->> 'wikipediaUrl', '')", 'metadata.wikipediaUrl')} AS article,
+                 ${givenByItemSql("NULLIF(part.metadata ->> 'website', '')", 'metadata.website')} AS website
             FROM unnest($2::text[], $3::int[], $4::text[]) AS n(ref, ordinal, item)
             JOIN ${MEMBERSHIPS} rec ON ${lineOfRecordSql('rec', 'n')}
             JOIN experiences part ON part.id = rec.experience_id
@@ -108,10 +112,11 @@ async function heldByNumber(
   return rows;
 }
 
-/** What the part shows of the item, by its fields: the picture with its credit, the subtitle, the article. */
+/** What the part shows of the item, by its fields: the picture with its credit, the subtitle, the article, the website. */
 function shownOf(row: HeldByNumber): Array<[PartField, unknown]> {
   const shown: Array<[PartField, unknown]> = [
     ['image_url', row.image], ['metadata.imageCredit', row.credit], ['subtitle', row.subtitle], ['metadata.wikipediaUrl', row.article],
+    ['metadata.website', row.website],
   ];
   return shown.filter(([, value]) => value !== null);
 }

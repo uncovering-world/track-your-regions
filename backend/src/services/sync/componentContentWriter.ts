@@ -1,12 +1,13 @@
 /**
  * A serial site's part's own picture, the picture's credit, its subtitle
- * (#1270) and its Wikipedia article (#1963, #1964).
+ * (#1270), its Wikipedia article (#1963, #1964) and its official website (#3650).
  *
  * A component of a serial site showed its object's photograph, because a point
  * had nothing else: twelve pile dwellings on one lake, one picture between
  * them. Once the run has resolved a component to its Wikidata item (#1269), the
- * item's picture, its English description and its article (English, else the
- * one in another language the chooser keeps, `componentContents`) are the
+ * item's picture, its English description, its article (English, else the one
+ * in another language the chooser keeps, `componentContents`) and its official
+ * website are the
  * part's own, written here on the part row (ADR-0156 decision 3) for the
  * site's parts, found by their records in it — after the line writer, so the
  * parts exist, and in a transaction of its own under the site's lock. The
@@ -20,11 +21,11 @@
  * site to publish; a field that held nothing is filled, since a reader sees
  * nothing there to protect — the site's own picture, said to be the site's. A
  * field a curator claimed on the part (`image_url`, `subtitle`,
- * `metadata.wikipediaUrl`) is never written, and the run reports the source's
+ * `metadata.wikipediaUrl`, `metadata.website`) is never written, and the run reports the source's
  * value beside it. A part that holds a kind of its own is not written here: it
  * shows what the database derives from its sources' accepted readings, the
  * item's among them (`shown_reading()`, ADR-0287), and the run records and
- * holds what that derivation would change (`would`). The article is the
+ * holds what that derivation would change (`would`). The article and the website are the
  * part's own, never the site's: the site keeps its own item's article
  * (`factsForSite`). A hosted picture carries a credit (ADR-0043): the credit
  * the run read for the picture, else one a place already holds for that same
@@ -56,7 +57,7 @@ import { proposeHeldParts } from './heldProposalPointer.js';
 import { creditNames, creditOnFilePage, type ImageCredit } from './imageCredit.js';
 import type { ContentItemChange } from './types.js';
 
-/** What the source offers one component: a picture, the credit fetched for it, a subtitle and an article. */
+/** What the source offers one component: a picture, the credit fetched for it, a subtitle, an article and a website. */
 export interface ComponentContent {
   ref: string;
   /** The line's position in the list, where the list gives its reference to several lines (`lineOfRecordSql`). */
@@ -70,6 +71,11 @@ export interface ComponentContent {
   subtitle: string | null;
   /** The item's Wikipedia article (#1963, #1964), or null where it has none. */
   articleUrl: string | null;
+  /**
+   * The item's official website (#3650), or null where it states none; left
+   * out where it was not read, and the record keeps what it last reported.
+   */
+  websiteUrl?: string | null;
 }
 
 /** One part the statement compared, with both sides of what it compared. */
@@ -91,10 +97,12 @@ interface ContentRow {
   old_credit: ImageCredit | null;
   old_subtitle: string | null;
   old_article: string | null;
+  old_website: string | null;
   new_image: string | null;
   new_credit: ImageCredit | null;
   new_subtitle: string | null;
   new_article: string | null;
+  new_website: string | null;
 }
 
 /** The claim a field answers to: the credit is the picture's, as `accept-source` releases them together. */
@@ -103,6 +111,7 @@ const CLAIM: Record<PartField, string> = {
   'metadata.imageCredit': 'image_url',
   subtitle: 'subtitle',
   'metadata.wikipediaUrl': 'metadata.wikipediaUrl',
+  'metadata.website': 'metadata.website',
 };
 
 /**
@@ -135,12 +144,14 @@ function decide(row: ContentRow): { changes: FieldChange[]; write: PartPlaceWrit
   }
   consider('subtitle', row.old_subtitle, row.old_subtitle != null);
   consider('metadata.wikipediaUrl', row.old_article, row.old_article != null);
+  consider('metadata.website', row.old_website, row.old_website != null);
   return { changes, write };
 }
 
 /** What the part's item gives it. */
 const givenBy = (row: ContentRow): Record<PartField, unknown> => ({
   image_url: row.new_image, 'metadata.imageCredit': row.new_credit, subtitle: row.new_subtitle, 'metadata.wikipediaUrl': row.new_article,
+  'metadata.website': row.new_website,
 });
 
 /**
@@ -158,6 +169,7 @@ function readingOf(row: ContentRow, changes: readonly FieldChange[]): ItemReadin
   const next = givenBy(row);
   const shown: Record<PartField, unknown> = {
     image_url: row.old_image, 'metadata.imageCredit': row.old_credit, subtitle: row.old_subtitle, 'metadata.wikipediaUrl': row.old_article,
+    'metadata.website': row.old_website,
   };
   const taken = (field: PartField): boolean => {
     if (jsonEquals(shown[field] ?? null, next[field] ?? null)) return true;
@@ -193,10 +205,11 @@ async function chosenSince(client: PoolClient, partIds: readonly number[]): Prom
 /** The reading of its item the record `alias` holds, `reported` or `accepted`, as the statement below reads it. */
 const readingSql = (reading: 'reported' | 'accepted', alias = 'rec') => `jsonb_build_object(
                 'image_url', ${alias}.${reading}_image_url, 'metadata.imageCredit', ${alias}.${reading}_image_credit,
-                'subtitle', ${alias}.${reading}_subtitle, 'metadata.wikipediaUrl', ${alias}.${reading}_wikipedia_url)`;
+                'subtitle', ${alias}.${reading}_subtitle, 'metadata.wikipediaUrl', ${alias}.${reading}_wikipedia_url,
+                'metadata.website', ${alias}.${reading}_website)`;
 
 /**
- * Write each component's picture, credit, subtitle and article on the site's
+ * Write each component's picture, credit, subtitle, article and website on the site's
  * parts, each found by its line's record in the site (`lineOfRecordSql`).
  * Answers what it changed or held, in the run's contents record's vocabulary,
  * for the run to report with the lines it wrote.
@@ -209,10 +222,12 @@ export async function writeComponentContents(
   if (contents.length === 0) return [];
   // A picture the run may not write is no picture (ADR-0043), and a credit
   // beside it would name the author of a frame that holds nothing.
-  // An article is a link a reader follows, so only a web address is one.
+  // An article and a website are links a reader follows, so only a web address is one.
   const offered = contents.map(one => ({
     ...(one.imageUrl && isCommonsPictureUrl(one.imageUrl) ? one : { ...one, imageUrl: null, imageCredit: null }),
     articleUrl: one.articleUrl && isStorableHttpUrl(one.articleUrl) ? one.articleUrl : null,
+    websiteUrl: one.websiteUrl && isStorableHttpUrl(one.websiteUrl) ? one.websiteUrl : null,
+    websiteRead: one.websiteUrl !== undefined,
   }));
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -225,8 +240,8 @@ export async function writeComponentContents(
     }
     const compared = await client.query<ContentRow>(
       `WITH incoming AS (
-         SELECT * FROM unnest($2::text[], $3::text[], $4::text[], $5::text[], $7::text[], $8::int[], $9::text[], $10::text[])
-                    AS i(ref, image_url, credit, subtitle, article, ordinal, file_page, item)
+         SELECT * FROM unnest($2::text[], $3::text[], $4::text[], $5::text[], $7::text[], $8::int[], $9::text[], $10::text[], $11::text[], $12::bool[])
+                    AS i(ref, image_url, credit, subtitle, article, ordinal, file_page, item, website, website_read)
        ),
        -- The credit a place already holds for each offered file. A credit is
        -- the file's, not the place's, so a part whose credit the run did not read
@@ -245,15 +260,17 @@ export async function writeComponentContents(
               -- A part in a kind that no source would stand behind keeps what it shows.
               CASE WHEN ${placeHoldsKindSql('part.id')} THEN COALESCE(shown.would, jsonb_build_object(
                 'image_url', part.image_url, 'metadata.imageCredit', part.metadata -> 'imageCredit',
-                'subtitle', part.subtitle, 'metadata.wikipediaUrl', part.metadata -> 'wikipediaUrl')) END AS would,
+                'subtitle', part.subtitle, 'metadata.wikipediaUrl', part.metadata -> 'wikipediaUrl',
+                'metadata.website', part.metadata -> 'website')) END AS would,
               ((SELECT requires_curation FROM experience_sources WHERE id = $6)
                AND ${membershipVisibleSql('rec')}) AS gated_visible,
               NULLIF(part.image_url, '') AS old_image,
               CASE WHEN jsonb_typeof(part.metadata -> 'imageCredit') = 'object' THEN part.metadata -> 'imageCredit' END AS old_credit,
               NULLIF(part.subtitle, '') AS old_subtitle,
               NULLIF(part.metadata ->> 'wikipediaUrl', '') AS old_article,
+              NULLIF(part.metadata ->> 'website', '') AS old_website,
               i.image_url AS new_image, given.credit AS new_credit,
-              i.subtitle AS new_subtitle, i.article AS new_article
+              i.subtitle AS new_subtitle, i.article AS new_article, site.website AS new_website
          FROM ${MEMBERSHIPS} rec
          JOIN incoming i ON ${lineOfRecordSql('rec', 'i')}
          JOIN experiences part ON part.id = rec.experience_id
@@ -263,15 +280,18 @@ export async function writeComponentContents(
          CROSS JOIN LATERAL (
            SELECT CASE WHEN i.image_url IS NULL THEN NULL
                        ELSE COALESCE(i.credit::jsonb, (SELECT c.credit FROM credited c WHERE c.image_url = i.image_url), i.file_page::jsonb) END AS credit) given
+         -- An item whose website was not read is taken at what the record last reported of it.
+         CROSS JOIN LATERAL (SELECT CASE WHEN i.website_read THEN i.website ELSE rec.reported_website END AS website) site
          -- What a part in a kind would show with the item's values accepted, or, where a
          -- kind's record reads the item, with what is accepted there.
          LEFT JOIN LATERAL (
            SELECT jsonb_build_object('image_url', s.image_url, 'metadata.imageCredit', s.image_credit,
-                                     'subtitle', s.subtitle, 'metadata.wikipediaUrl', s.wikipedia_url) AS would
+                                     'subtitle', s.subtitle, 'metadata.wikipediaUrl', s.wikipedia_url, 'metadata.website', s.website) AS would
              FROM shown_reading(part.id, jsonb_populate_record(rec, CASE WHEN kind.id IS NULL THEN jsonb_build_object(
                     'reported_image_url', i.image_url, 'reported_subtitle', i.subtitle, 'reported_wikipedia_url', i.article,
                     'accepted_image_url', i.image_url, 'accepted_image_credit', given.credit,
-                    'accepted_subtitle', i.subtitle, 'accepted_wikipedia_url', i.article) ELSE '{}'::jsonb END)) s) shown ON true
+                    'accepted_subtitle', i.subtitle, 'accepted_wikipedia_url', i.article,
+                    'reported_website', site.website, 'accepted_website', site.website) ELSE '{}'::jsonb END)) s) shown ON true
         WHERE rec.whole_id = $1 AND rec.source_id = ${COMPONENT_SOURCE_ID} AND ${partRecordSql('rec')}
           AND rec.missing_since IS NULL
           AND NOT ${itemRefusedSql('rec.experience_id', 'i.item')}
@@ -280,7 +300,7 @@ export async function writeComponentContents(
           -- A part whose item a curator chose (#1272, #1944) shows what that
           -- item gives it, written when it was chosen: the run's contents are
           -- read off the item its index resolves the reference to, which need
-          -- not be that one. The part's picture, subtitle and article are one
+          -- not be that one. The part's picture, subtitle, article and website are one
           -- set whichever of its records in its sites carries the choice, so a
           -- choice on any of them keeps every site's run off them.
           AND NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} chosen WHERE chosen.experience_id = part.id AND ${partChoiceSql('chosen')})
@@ -296,6 +316,8 @@ export async function writeComponentContents(
         offered.map(one => one.ordinal ?? null),
         offered.map(one => (one.imageUrl ? JSON.stringify(creditOnFilePage(one.imageUrl)) : null)),
         offered.map(one => one.item ?? null),
+        offered.map(one => one.websiteUrl),
+        offered.map(one => one.websiteRead),
       ],
     );
     const decided = compared.rows.map(row => {

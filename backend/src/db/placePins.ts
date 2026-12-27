@@ -281,6 +281,15 @@ export function pinArticleSql(pin: string): string {
 }
 
 /**
+ * The official website a reader follows from the pin of `pin`, as the
+ * select-list column `website` (#3650): a part's own, never its whole's, and
+ * null on any other pin, whose website is its place's.
+ */
+export function pinWebsiteSql(pin: string): string {
+  return `CASE WHEN ${pinOfPartSql(pin)} THEN NULLIF(${pin}.metadata ->> 'website', '') END AS website`;
+}
+
+/**
  * A point the place `e` stands at, as a geometry expression: its pin. A
  * record shown by its parts has none (ADR-0218), and stands at the point it
  * would take back were it to hold a coordinate again (`place_reference_point()`,

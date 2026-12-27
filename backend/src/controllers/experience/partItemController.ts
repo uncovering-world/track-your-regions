@@ -1,15 +1,15 @@
 /**
  * A part's Wikidata item, corrected on the part's own card (#1944).
  *
- * A serial site's part shows what its item gives it: the picture, the subtitle
- * and the article (ADR-0156 decision 3). The run resolves the part's
+ * A serial site's part shows what its item gives it: the picture, the subtitle,
+ * the article and the website (ADR-0156 decision 3). The run resolves the part's
  * reference to an item, and that item can be wider than the part: the
  * Praetorium of Cologne (1631-076) resolved to the Roman colony itself and
  * showed a church's photograph. The maintainer's decision on #1944 is that a
  * curator corrects it on the part's card, never only through a candidate the
  * finder offered. So the curator names any item, or none, and it is written on
  * the part's record as the curator's choice: no run writes the resolved item
- * back, and the picture, subtitle and article follow the item named
+ * back, and the picture, subtitle, article and website follow the item named
  * (`setPartRecordItem`). Handing the item back to the run is the third act.
  *
  * GET  /api/experiences/:id/part-items                          the part's records in its sites, with their items
@@ -116,17 +116,18 @@ export async function getPartItems(
   }
   // What a new item does not change, as setPartRecordItem decides it: a field
   // a curator claimed, and on a part with a kind of its own a field it holds.
-  const held = (await pool.query<{ claims: string[] | null; kinded: boolean; image: boolean; subtitle: boolean; article: boolean }>(
+  const held = (await pool.query<{ claims: string[] | null; kinded: boolean; image: boolean; subtitle: boolean; article: boolean; website: boolean }>(
     `SELECT part.curated_fields AS claims, ${placeHoldsKindSql('part.id')} AS kinded,
             NULLIF(part.image_url, '') IS NOT NULL AS image, NULLIF(part.subtitle, '') IS NOT NULL AS subtitle,
-            NULLIF(part.metadata ->> 'wikipediaUrl', '') IS NOT NULL AS article
+            NULLIF(part.metadata ->> 'wikipediaUrl', '') IS NOT NULL AS article,
+            NULLIF(part.metadata ->> 'website', '') IS NOT NULL AS website
        FROM experiences part WHERE part.id = $1`,
     [id],
   )).rows[0];
   const claims = new Set(held?.claims ?? []);
-  const holds = { image_url: held?.image, subtitle: held?.subtitle, 'metadata.wikipediaUrl': held?.article };
+  const holds = { image_url: held?.image, subtitle: held?.subtitle, 'metadata.wikipediaUrl': held?.article, 'metadata.website': held?.website };
   const keeps: PartItems['keeps'] = [];
-  for (const field of ['image_url', 'subtitle', 'metadata.wikipediaUrl'] as const) {
+  for (const field of ['image_url', 'subtitle', 'metadata.wikipediaUrl', 'metadata.website'] as const) {
     if (claims.has(field)) keeps.push({ field, because: 'curator' });
     else if (held?.kinded === true && holds[field] === true) keeps.push({ field, because: 'kind' });
   }
@@ -176,7 +177,7 @@ export async function previewPartItem(
     : null;
   return {
     item, label: read.label, description: read.description, imageUrl: read.image, imageCredit: credit,
-    articleUrl: read.article, metres, heldBy: await heldElsewhere(pool, recordId, id, item),
+    articleUrl: read.article, websiteUrl: read.website, metres, heldBy: await heldElsewhere(pool, recordId, id, item),
   };
 }
 

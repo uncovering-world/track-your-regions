@@ -84,7 +84,7 @@ const itemOf = async (recordId: number) => (await pool.query<{ item: string | nu
 )).rows[0].item;
 
 const readContents = async (items: readonly string[]) => new Map(items.map(item => [
-  item, { imageUrl: null, credit: null, description: 'caravanserai in Iran', articleUrl: null },
+  item, { imageUrl: null, credit: null, description: 'caravanserai in Iran', articleUrl: null, websiteUrl: null },
 ]));
 
 const accept = () => answerSureReadings(SITE, { readContents });

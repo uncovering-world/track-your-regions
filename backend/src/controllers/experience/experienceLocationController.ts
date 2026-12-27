@@ -18,7 +18,8 @@ import {
 } from '../../api/responses/experiences.js';
 import { pool } from '../../db/index.js';
 import {
-  overPlacePins, pinArticleSql, pinNameSql, pinOfPartSql, pinPictureSql, pinReferenceSql, pinRoughSql, type PlacePinArm,
+  overPlacePins, pinArticleSql, pinNameSql, pinOfPartSql, pinPictureSql, pinReferenceSql, pinRoughSql, pinWebsiteSql,
+  type PlacePinArm,
 } from '../../db/placePins.js';
 import { MEMBERSHIPS, componentRecordSql } from '../../db/membership.js';
 import { readableByIdSql } from '../../db/readerPredicates.js';
@@ -268,6 +269,7 @@ export async function getExperienceLocations(
       ${pinColumnsSql(arm, inRegion)},
       ${arm.pin}.curated_fields::text[] AS curated_fields,
       ${pinArticleSql(arm.pin)},
+      ${pinWebsiteSql(arm.pin)},
       ${regionId ? pinRegionPathSql(arm, '$2') : 'NULL::text AS region_path'},
       CASE WHEN ${pinOfPartSql(arm.pin)} THEN NULLIF(${arm.pin}.subtitle, '') END AS description,
       (SELECT item_rec.wikidata_items[1] FROM ${MEMBERSHIPS} item_rec
@@ -283,7 +285,7 @@ export async function getExperienceLocations(
     FROM ${arm.from}
     WHERE ${arm.placeId} = $1 AND ${shownTo(arm)}`;
   const result = await pool.query<PinRow & {
-    curated_fields: string[]; wikipedia_url: string | null; region_path: string | null;
+    curated_fields: string[]; wikipedia_url: string | null; website: string | null; region_path: string | null;
     description: string | null; wikidata_item: string | null; is_part: boolean; unread: boolean; refused: boolean;
   }>(
     `${overPlacePins(pinOfPlace)}
@@ -296,6 +298,7 @@ export async function getExperienceLocations(
     ...locationOf(row),
     curated_fields: row.curated_fields,
     wikipedia_url: row.wikipedia_url ?? null,
+    website: row.website,
     region_path: row.region_path,
     description: row.description,
     wikidata_item: row.wikidata_item,

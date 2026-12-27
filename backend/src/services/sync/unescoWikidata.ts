@@ -180,6 +180,12 @@ export interface WorldHeritageIndex {
   otherArticlesReadAt?: string;
   /** `otherArticles` are the places' holdings, kept unread because no subset was held. */
   otherArticlesUnread?: true;
+  /**
+   * The official website of each component's item the local subset keeps, null
+   * where it states none (`withWebsites`, #3650). An item with no entry was not
+   * read, and its part keeps the website it holds.
+   */
+  websites?: ReadonlyMap<string, string | null>;
 }
 
 /**
@@ -708,7 +714,14 @@ export function resolvedComponents(resolution: ComponentResolution): ResolvedCom
   return resolution.items.filter((one): one is ResolvedComponent => one.item !== null);
 }
 
-/** What a resolved component's item says about it: its picture and its description (#1270). */
+/** The items the index files under a component's number: those a part's facts are read off. */
+export function componentItemsOf(index: WorldHeritageIndex): string[] {
+  const items = [...index.bySite.values()].flatMap(({ component }) => component)
+    .flatMap(candidate => (candidate.deprecated ? [] : itemId(candidate.item) ?? []));
+  return [...new Set(items)];
+}
+
+/** What a resolved component's item says about it: its picture, its description, its article and its website (#1270). */
 export interface ComponentContent extends LineKey {
   /** The item it is read off. */
   item: string;
@@ -717,17 +730,19 @@ export interface ComponentContent extends LineKey {
   description: string | null;
   /** The item's English Wikipedia article, else the one in another language the chooser kept (#1963, #1964), or null. */
   article: string | null;
+  /** The item's official website (#3650): null where it states none but the World Heritage Centre's page, undefined where it was not read. */
+  website: string | null | undefined;
 }
 
 /**
- * The picture, the description and the article each component's item gives it
- * (#1270, #1963): its English article, else the one in another language the
+ * The picture, the description, the website and the article each component's item gives it
+ * (#1270, #1963, #3650): its English article, else the one in another language the
  * chooser kept for the item (`otherArticles`, #1964). The
  * item a reference resolved to (`resolveComponents`), read off the same index.
  * One picture per item, the first by its Commons URL (`MIN(?img)`), which is
  * ADR-0085's rule for a value Wikidata states several times at one rank. Only
  * a resolved component is given contents (`resolvedComponents`). Where its item
- * states no picture, description or article, the part loses what an earlier
+ * states no picture, description, article or website, the part loses what an earlier
  * item gave it, because a source positively said so. A reference that resolved
  * to no item is given nothing, and its part keeps what it holds.
  */
@@ -747,6 +762,7 @@ export function componentContents(
       image: candidate?.image ?? null,
       description: candidate?.description ?? null,
       article: candidate?.article ?? index.otherArticles?.get(item) ?? null,
+      website: index.websites?.get(item),
     };
   });
 }

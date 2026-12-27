@@ -87,7 +87,7 @@ describe("a curator's correction of a part (ADR-0156)", () => {
     expect(after.claims).toContain('subtitle');
 
     const changed = await writeComponentContents(THEBES, [
-      { ref: LUXOR.ref, imageUrl: null, imageCredit: null, subtitle: 'ancient Egyptian temple', articleUrl: null },
+      { ref: LUXOR.ref, imageUrl: null, imageCredit: null, subtitle: 'ancient Egyptian temple', articleUrl: null, websiteUrl: null },
     ], run);
     expect((await luxor()).subtitle).toBe('Temple of Amun, Mut and Khonsu');
     expect(changed[0].fields).toMatchObject([{ field: 'subtitle', curatedConflict: true, held: false }]);
@@ -202,7 +202,7 @@ describe('a component item confirmed or taken back on a part that holds a kind o
       const locked = await lockExperience(client, before.part_id);
       const outcome = await claimRecordItem(client, locked!.lock, await thebesRecordOf(before.part_id), 'Q9985001', {
         imageUrl: picture, credit: { author: 'A photographer', license: 'CC BY 4.0', licenseUrl: null, detailsUrl: null },
-        description: 'ancient Egyptian temple', articleUrl: null,
+        description: 'ancient Egyptian temple', articleUrl: null, websiteUrl: null,
       });
       expect(outcome.pictured).toBe(false);
       await client.query('COMMIT');
@@ -296,7 +296,7 @@ describe("a part's item, on its record in World Heritage components (ADR-0156 de
       await client.query('BEGIN');
       const locked = await lockExperience(client, THEBES);
       await claimRecordItem(client, locked!.lock, await thebesRecordOf(before.part_id), 'Q9985002', {
-        imageUrl: null, credit: null, description: null, articleUrl: null,
+        imageUrl: null, credit: null, description: null, articleUrl: null, websiteUrl: null,
       });
       await client.query('COMMIT');
     } finally {

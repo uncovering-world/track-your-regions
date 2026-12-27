@@ -521,7 +521,7 @@ describe("a source's reading is accepted (ADR-0287)", () => {
 
       /** The World Heritage run's pass over Karnak's item. */
       const itemGives = (articleUrl: string, subtitle = 'temple complex in Egypt') => writeComponentContents(
-        THEBES, [{ ref: KARNAK.ref, imageUrl: file('karnak'), imageCredit: { ...PICTURE_CREDIT, licenseUrl: null, detailsUrl: null }, subtitle, articleUrl }],
+        THEBES, [{ ref: KARNAK.ref, imageUrl: file('karnak'), imageCredit: { ...PICTURE_CREDIT, licenseUrl: null, detailsUrl: null }, subtitle, articleUrl, websiteUrl: null }],
         { sourceId: sources[HERITAGE], syncLogId: null },
       );
       /** Archaeology's run over the same item. */

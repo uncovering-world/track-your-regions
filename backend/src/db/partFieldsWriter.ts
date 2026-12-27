@@ -1,7 +1,7 @@
 /**
  * The fields of a serial site's part that its component's item gives it: the
- * picture and its credit, the subtitle and the article (ADR-0156
- * decision 3, #1426). They are the part row's own, as every place's are, and
+ * picture and its credit, the subtitle, the article and the website (ADR-0156
+ * decision 3, #1426, #3650). They are the part row's own, as every place's are, and
  * this module is their one writer: the World Heritage run's content writer, a
  * confirmed or taken-back component item and a published held proposal all
  * write through it. So are the part's name and coordinate, which follow the
@@ -31,10 +31,10 @@ import { OBJECT_LOCK } from './locks.js';
 import { shownByPartsSql, standsOnGroundSql } from './readerPredicates.js';
 
 /** A field of a part this module writes, named as a place's claim and a held proposal name it. */
-export type PartField = 'image_url' | 'metadata.imageCredit' | 'subtitle' | 'metadata.wikipediaUrl';
+export type PartField = 'image_url' | 'metadata.imageCredit' | 'subtitle' | 'metadata.wikipediaUrl' | 'metadata.website';
 
 export const PART_FIELDS: ReadonlySet<string> = new Set<PartField>(
-  ['image_url', 'metadata.imageCredit', 'subtitle', 'metadata.wikipediaUrl'],
+  ['image_url', 'metadata.imageCredit', 'subtitle', 'metadata.wikipediaUrl', 'metadata.website'],
 );
 
 export function isPartField(field: string): field is PartField {
@@ -68,8 +68,12 @@ const PART_FIELDS_SET = `name = COALESCE(w.fields ->> 'name', e.name),
                              WHEN w.fields ? 'image_url' THEN COALESCE(e.metadata, '{}'::jsonb) - 'imageCredit'
                              ELSE COALESCE(e.metadata, '{}'::jsonb) END)
                        - CASE WHEN w.fields ? 'metadata.wikipediaUrl' THEN 'wikipediaUrl' ELSE '' END
+                       - CASE WHEN w.fields ? 'metadata.website' THEN 'website' ELSE '' END
                        || CASE WHEN jsonb_typeof(w.fields -> 'metadata.wikipediaUrl') = 'string'
                                THEN jsonb_build_object('wikipediaUrl', w.fields -> 'metadata.wikipediaUrl')
+                               ELSE '{}'::jsonb END
+                       || CASE WHEN jsonb_typeof(w.fields -> 'metadata.website') = 'string'
+                               THEN jsonb_build_object('website', w.fields -> 'metadata.website')
                                ELSE '{}'::jsonb END,
             curated_fields = (SELECT COALESCE(array_agg(DISTINCT claim), '{}')
                                 FROM (SELECT unnest(e.curated_fields) AS claim
@@ -166,10 +170,11 @@ export interface ItemReadingWrite {
 /** The record's column of each part field, after `reported_` and `accepted_`. */
 const READING_COLUMN: Record<PartField, string> = {
   image_url: 'image_url', 'metadata.imageCredit': 'image_credit', subtitle: 'subtitle', 'metadata.wikipediaUrl': 'wikipedia_url',
+  'metadata.website': 'website',
 };
 
 /**
- * What sets the eight reading columns of `rec` from the row `w` of the write.
+ * What sets the reading columns of `rec` from the row `w` of the write.
  * Where a published record in a kind, `kind`, reads the item, what is accepted
  * there is what is accepted here (`kindReadingOfItemSql`).
  */
@@ -303,14 +308,14 @@ export async function followTheirRecords(
  * A field a held proposal about a list line can carry, and so the only ones a
  * published held line writes: its name and coordinate, which are the line's
  * view on its record and which the part follows, and the picture, its credit,
- * the subtitle and the article, which are the part's own (#1270, #1963,
+ * the subtitle, the article and the website, which are the part's own (#1270, #1963, #3650,
  * ADR-0156 decision 3).
  */
 export type HeldLineField = 'name' | 'location' | PartField;
 
 /** The same list as a set: what the held-part plan accepts on a line (`publishHeldParts.ts`). */
 export const HELD_LINE_FIELDS: ReadonlySet<string> = new Set<HeldLineField>(
-  ['name', 'location', 'image_url', 'metadata.imageCredit', 'subtitle', 'metadata.wikipediaUrl'],
+  ['name', 'location', 'image_url', 'metadata.imageCredit', 'subtitle', 'metadata.wikipediaUrl', 'metadata.website'],
 );
 
 export function isHeldLineField(field: string): field is HeldLineField {
@@ -357,7 +362,7 @@ export async function writeHeldLineFields(
   );
   const partId = written.rows[0]?.part_id;
   if (partId === undefined) return { keptOut: [] };
-  // A held picture, subtitle or article is a run's write that waited: a curator's choice of the
+  // A held picture, subtitle, article or website is a run's write that waited: a curator's choice of the
   // part's item, made since, keeps it out as it keeps out the run's next one.
   const placed = Object.keys(ofPart).length > 0
     ? await writePartPlaceFields(client, lock, [{ partId, fields: ofPart }], { unlessChosen: true })

@@ -89,11 +89,11 @@ const WIDER_READING = ['Roman colony', WIDER_PICTURE, CREDIT, 'https://en.wikipe
 async function runPass(): Promise<void> {
   await writeLineItems(SITE, [{ ref: '9944-001', item: WIDER }]);
   await writeComponentContents(SITE, [{
-    ref: '9944-001', imageUrl: WIDER_PICTURE, imageCredit: CREDIT, subtitle: 'Roman colony', articleUrl: 'https://en.wikipedia.org/wiki/A_colony',
+    ref: '9944-001', imageUrl: WIDER_PICTURE, imageCredit: CREDIT, subtitle: 'Roman colony', articleUrl: 'https://en.wikipedia.org/wiki/A_colony', websiteUrl: null,
   }], RUN);
 }
 
-const OWN_CONTENT = { imageUrl: OWN_PICTURE, credit: CREDIT, description: null, articleUrl: null };
+const OWN_CONTENT = { imageUrl: OWN_PICTURE, credit: CREDIT, description: null, articleUrl: null, websiteUrl: null };
 const caller = () => ({ id: curatorId, role: 'admin' }) as Express.User;
 
 beforeEach(async () => {
@@ -198,9 +198,50 @@ describe("a part's item named on its own card (#1944)", () => {
     expect(await readingOf(record)).toEqual({ reported: published, accepted: published });
   });
 
+  it("follows the named item in the website too, which the run leaves, and lets go of it with the item (#3650)", async () => {
+    const website = async () => (await pool.query<{ website: string | null }>("SELECT metadata ->> 'website' AS website FROM experiences WHERE id = $1", [part])).rows[0].website;
+    const name = (item: string | null, shown: string | null, websiteUrl: string | null) => setPartItemUnderLock(
+      { partId: part, recordId: record, answerer: SITE }, curatorId, null, { item, shown },
+      { imageUrl: null, credit: null, description: null, articleUrl: null, websiteUrl },
+    );
+    const runReads = () => writeComponentContents(SITE, [{
+      ref: '9944-001', imageUrl: null, imageCredit: null, subtitle: null, articleUrl: null, websiteUrl: 'https://colony.example/',
+    }], RUN);
+    await runReads();
+    expect(await website()).toBe('https://colony.example/');
+
+    expect((await name(OWN, WIDER, 'https://praetorium.example/')).fields).toContain('metadata.website');
+    expect(await website()).toBe('https://praetorium.example/');
+    await runReads();
+    expect(await website()).toBe('https://praetorium.example/');
+
+    expect((await name(null, OWN, null)).fields).toEqual(['metadata.website']);
+    expect(await website()).toBeNull();
+
+    // A curator's own is kept whatever item is named, and the card says so.
+    await pool.query(`UPDATE experiences SET metadata = metadata || '{"website": "https://curator.example/"}', curated_fields = '{metadata.website}' WHERE id = $1`, [part]);
+    await name(OWN, null, 'https://praetorium.example/');
+    expect(await website()).toBe('https://curator.example/');
+    expect((await getPartItems({ params: { id: part }, caller: caller() })).keeps).toEqual([{ field: 'metadata.website', because: 'curator' }]);
+  });
+
+  it('shows and accepts a held website once it is published, and a held going of one (#3650)', async () => {
+    const website = async () => (await pool.query<{ shown: string | null; accepted: string | null }>(
+      `SELECT e.metadata ->> 'website' AS shown, rec.accepted_website AS accepted
+         FROM source_records rec JOIN experiences e ON e.id = rec.experience_id WHERE rec.id = $1`, [record],
+    )).rows[0];
+    for (const value of ['https://praetorium.example/', null]) {
+      await inTransaction(async client => {
+        const site = await lockExperience(client, SITE);
+        return writeHeldLineFields(client, site!.lock, record, [{ field: 'metadata.website', value }]);
+      });
+      expect(await website()).toEqual({ shown: value, accepted: value });
+    }
+  });
+
   it('takes the item off: the part holds nothing, and the run does not put the item back', async () => {
     await setPartItemUnderLock({ partId: part, recordId: record, answerer: SITE }, curatorId, null, { item: null, shown: WIDER },
-      { imageUrl: null, credit: null, description: null, articleUrl: null });
+      { imageUrl: null, credit: null, description: null, articleUrl: null, websiteUrl: null });
 
     expect(await stored()).toEqual({ item: null, chosen: true, image_url: null, subtitle: null, article: null });
     await runPass();
@@ -237,7 +278,7 @@ describe("a part's item named on its own card (#1944)", () => {
 
   it('refuses a save Wikidata or Commons did not answer for, leaving the part as it was', async () => {
     const save = () => setPartItem({ params: { id: part, recordId: record }, body: { item: OWN, shown: WIDER }, caller: caller() });
-    const own = { image: OWN_PICTURE, description: null, article: null, label: 'Praetorium', point: null };
+    const own = { image: OWN_PICTURE, description: null, article: null, website: null, label: 'Praetorium', point: null };
 
     vi.mocked(contentsOf).mockRejectedValueOnce(new Error('429 Too Many Requests'));
     await expect(save()).rejects.toMatchObject({ statusCode: 503 });
@@ -257,7 +298,7 @@ describe("a part's item named on its own card (#1944)", () => {
   });
 
   it('names an item whose picture Commons no longer holds as an item with no picture', async () => {
-    vi.mocked(contentsOf).mockResolvedValueOnce(new Map([[OWN, { image: OWN_PICTURE, description: null, article: null, label: 'Praetorium', point: null }]]));
+    vi.mocked(contentsOf).mockResolvedValueOnce(new Map([[OWN, { image: OWN_PICTURE, description: null, article: null, website: null, label: 'Praetorium', point: null }]]));
     vi.mocked(fetchOneCommonsCredit).mockResolvedValueOnce('missing');
     await setPartItem({ params: { id: part, recordId: record }, body: { item: OWN, shown: WIDER }, caller: caller() });
     expect(await stored()).toEqual({ item: OWN, chosen: true, image_url: null, subtitle: null, article: null });
@@ -266,7 +307,7 @@ describe("a part's item named on its own card (#1944)", () => {
   });
 
   it('asks for no outline when a save is refused', async () => {
-    vi.mocked(contentsOf).mockResolvedValueOnce(new Map([[NEIGHBOUR, { image: null, description: null, article: null, label: 'Harbour', point: null }]]));
+    vi.mocked(contentsOf).mockResolvedValueOnce(new Map([[NEIGHBOUR, { image: null, description: null, article: null, website: null, label: 'Harbour', point: null }]]));
     await expect(setPartItem({ params: { id: part, recordId: record }, body: { item: NEIGHBOUR, shown: WIDER }, caller: caller() }))
       .rejects.toMatchObject({ statusCode: 409 });
     expect(readOutlinesAfterCommit).not.toHaveBeenCalled();
@@ -308,7 +349,7 @@ describe("a part's item named on its own card (#1944)", () => {
       [other, WIDER],
     );
     vi.mocked(contentsOf).mockResolvedValueOnce(new Map([[WIDER, {
-      image: WIDER_PICTURE, description: 'Roman colony', article: 'https://en.wikipedia.org/wiki/A_colony', label: 'Colonia', point: null,
+      image: WIDER_PICTURE, description: 'Roman colony', article: 'https://en.wikipedia.org/wiki/A_colony', website: null, label: 'Colonia', point: null,
     }]]));
     vi.mocked(fetchOneCommonsCredit).mockResolvedValueOnce(CREDIT);
 
@@ -327,7 +368,7 @@ describe("a part's item named on its own card (#1944)", () => {
       [other, WIDER],
     );
     vi.mocked(contentsOf).mockResolvedValueOnce(new Map([[WIDER, {
-      image: WIDER_PICTURE, description: 'Roman colony', article: 'https://en.wikipedia.org/wiki/A_colony', label: 'Colonia', point: null,
+      image: WIDER_PICTURE, description: 'Roman colony', article: 'https://en.wikipedia.org/wiki/A_colony', website: null, label: 'Colonia', point: null,
     }]]));
     vi.mocked(fetchOneCommonsCredit).mockResolvedValueOnce(CREDIT);
 
@@ -357,7 +398,7 @@ describe("a part's item named on its own card (#1944)", () => {
     await secondSiteLine();
     await setPartItemUnderLock({ partId: part, recordId: record, answerer: SITE }, curatorId, null, { item: OWN, shown: WIDER }, OWN_CONTENT);
     await writeComponentContents(OTHER_SITE, [{
-      ref: '9945-001', imageUrl: WIDER_PICTURE, imageCredit: CREDIT, subtitle: 'Roman colony', articleUrl: 'https://en.wikipedia.org/wiki/A_colony',
+      ref: '9945-001', imageUrl: WIDER_PICTURE, imageCredit: CREDIT, subtitle: 'Roman colony', articleUrl: 'https://en.wikipedia.org/wiki/A_colony', websiteUrl: null,
     }], RUN);
 
     expect(await stored()).toEqual({ item: OWN, chosen: true, image_url: OWN_PICTURE, subtitle: null, article: null });
@@ -373,7 +414,7 @@ describe("a part's item named on its own card (#1944)", () => {
     // The other site's curator takes their item off while this release reads the one it would follow.
     vi.mocked(contentsOf).mockImplementationOnce(async () => {
       await pool.query('UPDATE source_records SET wikidata_items = NULL WHERE id = $1', [other]);
-      return new Map([[WIDER, { image: WIDER_PICTURE, description: 'Roman colony', article: null, label: 'Colonia', point: null }]]);
+      return new Map([[WIDER, { image: WIDER_PICTURE, description: 'Roman colony', article: null, website: null, label: 'Colonia', point: null }]]);
     });
     vi.mocked(fetchOneCommonsCredit).mockResolvedValueOnce(CREDIT);
 
@@ -480,7 +521,7 @@ describe("a part's item named on its own card (#1944)", () => {
     expect((await pool.query('SELECT 1 FROM experience_parts WHERE whole_id = $1 AND part_id = $2', [OTHER_SITE, part])).rowCount).toBe(0);
 
     await writeComponentContents(SITE, [{
-      ref: '9944-001', imageUrl: OWN_PICTURE, imageCredit: CREDIT, subtitle: 'Praetorium', articleUrl: 'https://en.wikipedia.org/wiki/Praetorium',
+      ref: '9944-001', imageUrl: OWN_PICTURE, imageCredit: CREDIT, subtitle: 'Praetorium', articleUrl: 'https://en.wikipedia.org/wiki/Praetorium', websiteUrl: null,
     }], RUN);
 
     expect(await stored()).toMatchObject({ item: WIDER, chosen: false, image_url: OWN_PICTURE, subtitle: 'Praetorium' });
@@ -534,7 +575,7 @@ describe("a part's item named on its own card (#1944)", () => {
       await setPartRecordItem(curator, site!.lock, record, OWN, OWN_CONTENT);
       // The other site's run compares the part before the choice commits, so it waits on the part's row.
       const running = writeComponentContents(OTHER_SITE, [{
-        ref: '9945-001', imageUrl: WIDER_PICTURE, imageCredit: CREDIT, subtitle: 'Roman colony', articleUrl: null,
+        ref: '9945-001', imageUrl: WIDER_PICTURE, imageCredit: CREDIT, subtitle: 'Roman colony', articleUrl: null, websiteUrl: null,
       }], RUN);
       await new Promise(resolve => setTimeout(resolve, 200));
       await curator.query('COMMIT');

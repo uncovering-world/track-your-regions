@@ -392,7 +392,7 @@ describe("a component's reference and its record (ADR-0198)", () => {
       await client.query('BEGIN');
       const locked = await lockExperience(client, OTHER_SITE);
       const outcome = await claimRecordItem(client, locked!.lock, monsRecordId, 'Q9560029', {
-        imageUrl: null, credit: null, description: 'belfry in Mons', articleUrl: null,
+        imageUrl: null, credit: null, description: 'belfry in Mons', articleUrl: null, websiteUrl: null,
       });
       expect(outcome).toEqual({ recorded: false, pictured: false });
       await client.query('ROLLBACK');

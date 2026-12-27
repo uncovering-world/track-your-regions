@@ -14,7 +14,7 @@
 -- order of the sources decides, so the website is no field of the sources card or of a curator's choice.
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_website TEXT;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS accepted_website TEXT;
-COMMENT ON COLUMN source_records.reported_website IS 'The website of the place this record''s source last reported (#3549), the shape of metadata.website: Wikidata''s official website (P856) in every source that reads an item. NULL where the source gives none, as the World Heritage list does; a component''s record holds the one a record in a kind read of its item.';
+COMMENT ON COLUMN source_records.reported_website IS 'The website of the place this record''s source last reported (#3549), the shape of metadata.website: Wikidata''s official website (P856) in every source that reads an item. NULL where the source gives none, as the World Heritage list does; a component''s record holds the one of its Wikidata item, read by the World Heritage run or by a record in a kind (#3650).';
 COMMENT ON COLUMN source_records.accepted_website IS 'The website of this record''s source that is accepted (ADR-0287), beside reported_website as accepted_name is beside reported_name.';
 
 -- Class (b): whether the World Heritage list still gives the place part as a component of the site
@@ -79,14 +79,6 @@ LANGUAGE sql IMMUTABLE AS $$
   SELECT nullif(coalesce(accepted, CASE WHEN claim = ANY (claims) THEN reported END), '')
 $$;
 
--- Class (b): what a record says of the website, read off item, as said_of_field() says it: a component's
--- record says one only where kind_items, the items the place's records in a kind read, hold its own.
-CREATE OR REPLACE FUNCTION said_of_website(rec source_records, item source_records, kind_items text[], claims varchar[]) RETURNS text
-LANGUAGE sql IMMUTABLE AS $$
-  SELECT CASE WHEN (rec).kind_id IS NOT NULL OR (rec).wikidata_items && kind_items
-              THEN said_of_field((item).accepted_website, (item).reported_website, claims, 'metadata.website') END
-$$;
-
 -- Class (b): the field, where a record reports a value of it and says none (said_of_field()).
 CREATE OR REPLACE FUNCTION waits_in_field(field text, said text, reported text) RETURNS text
 LANGUAGE sql IMMUTABLE AS $$
@@ -101,8 +93,10 @@ LANGUAGE sql IMMUTABLE AS $$
 $$;
 
 -- The two that answer a column per field are dropped first: CREATE OR REPLACE gives a function no other column.
+-- With them goes said_of_website(), which nothing calls: a component's record says its website as it says its article.
 DROP FUNCTION IF EXISTS counted_views(integer, source_records);
 DROP FUNCTION IF EXISTS shown_reading(integer, source_records);
+DROP FUNCTION IF EXISTS said_of_website(source_records, source_records, text[], varchar[]);
 
 -- Class (b): the records of a place that count towards what it shows (record_counts()), each with what
 -- it says of the fields it shows (said_of_field()): a record in a kind, and a part's record of World
@@ -114,9 +108,8 @@ DROP FUNCTION IF EXISTS shown_reading(integer, source_records);
 -- read none (Art Museums): what was accepted of them stands. waiting names the fields a
 -- record reports a value of and has none accepted of. Where one record of an item reports none, the
 -- item was read without it and that is what was accepted: another record of it, read before, still
--- carries the old value and waits for nobody. A component's record gives the website only while a record
--- in a kind of the place reads its item, since no World Heritage run reads a part's website yet (#3650),
--- and never waits with it.
+-- carries the old value and waits for nobody. Nor does a component's record wait with a website where a
+-- published record in a kind reads its item (kind_items): that record decides it, one it reads none of included.
 CREATE FUNCTION counted_views(place integer, brought source_records DEFAULT NULL)
 RETURNS TABLE (record_id integer, kind_id integer, source_id integer, whole_id integer, external_id text,
                priority integer, name text, subtitle text, image_url text, image_credit jsonb,
@@ -127,13 +120,14 @@ LANGUAGE sql STABLE AS $$
   ),
   place_is AS MATERIALIZED (
     SELECT bool_or((rec).kind_id IS NOT NULL) AS in_a_kind,
-           array_agg((rec).external_id::text) FILTER (WHERE (rec).kind_id IS NOT NULL) AS kind_items,
+           array_agg((rec).external_id::text) FILTER (WHERE read_in_its_kind(rec)) AS kind_items,
            bool_or(coalesce(in_its_site, false) OR read_in_its_kind(rec)) AS offered,
            bool_or(read_in_its_kind(rec) AND (rec).external_id = (brought).external_id) AS item_offered
       FROM records
   ),
   read AS (
-    SELECT rec, place_is.kind_items, CASE WHEN of_brought.reads = 'record' THEN brought ELSE rec END AS own,
+    SELECT rec, (rec).kind_id IS NULL AND coalesce((rec).wikidata_items && place_is.kind_items, false) AS kind_decides,
+           CASE WHEN of_brought.reads = 'record' THEN brought ELSE rec END AS own,
            CASE WHEN of_brought.reads IS NOT NULL THEN brought ELSE rec END AS item,
            CASE WHEN of_brought.reads = 'record' AND (brought).reported_makers IS NOT NULL THEN brought ELSE rec END AS made
       FROM records CROSS JOIN place_is
@@ -149,7 +143,7 @@ LANGUAGE sql STABLE AS $$
            waits_in_field('subtitle', v.subtitle, min(coalesce((item).reported_subtitle, '')) OVER same_item),
            waits_in_field('imageUrl', v.image_url, min(coalesce((item).reported_image_url, '')) OVER same_item),
            waits_in_field('wikipediaUrl', v.wikipedia_url, min(coalesce((item).reported_wikipedia_url, '')) OVER same_item),
-           waits_in_field('website', v.website, min(coalesce((own).reported_website, '')) FILTER (WHERE (rec).kind_id IS NOT NULL) OVER same_item),
+           CASE WHEN NOT kind_decides THEN waits_in_field('website', v.website, min(coalesce((item).reported_website, '')) OVER same_item) END,
            waits_in_field('makers', v.makers::text, min(coalesce((made).reported_makers ->> 0, '')) FILTER (WHERE (made).reported_makers IS NOT NULL) OVER same_item)], NULL)
     FROM read
     JOIN experience_sources s ON s.id = (rec).source_id
@@ -161,7 +155,7 @@ LANGUAGE sql STABLE AS $$
             coalesce((own).accepted_location, CASE WHEN 'location' = ANY (e.curated_fields) THEN (own).reported_location END) AS location,
             said_of_field((item).accepted_wikipedia_url, (item).reported_wikipedia_url, e.curated_fields, 'metadata.wikipediaUrl')
               AS wikipedia_url,
-            said_of_website(rec, item, kind_items, e.curated_fields) AS website,
+            said_of_field((item).accepted_website, (item).reported_website, e.curated_fields, 'metadata.website') AS website,
             said_of_makers((made).accepted_makers, (made).reported_makers, e.curated_fields) AS makers) v
    WHERE coalesce((own).accepted_name, (item).accepted_subtitle, (item).accepted_image_url, (item).accepted_wikipedia_url,
                   v.name, v.subtitle, v.image_url, v.wikipedia_url, v.website) IS NOT NULL
@@ -346,10 +340,24 @@ LANGUAGE sql AS $$
     FROM jsonb_each(lists) changed(id, makers) CROSS JOIN LATERAL jsonb_array_elements(changed.makers) WITH ORDINALITY m(maker, place);
 $$;
 
--- Class (b): takes the website and the makers off each of places whose last kind left it, but for one a
--- curator claimed: its line gives neither, as it gives no address (address_of_records()). Such a place
--- holds records and none in a kind. One with no record at all keeps both: a merge has emptied it, and
--- the undo brings its records back.
+-- Class (b): the website a place in no kind shows (#3650): the one accepted of its component's Wikidata
+-- item, held where the item reports one that waits, as given_or_held() says it. Of a part of several
+-- sites the record its list still gives answers first, then the one whose item a curator chose, then
+-- one that gives a website, then the older.
+CREATE OR REPLACE FUNCTION website_of_item(place integer, held text) RETURNS text
+LANGUAGE sql STABLE AS $$
+  SELECT (SELECT given_or_held('website', '{}', nullif(r.accepted_website, ''), r.reported_website <> '', held)
+            FROM source_records r
+           WHERE r.experience_id = place AND r.source_id = 10 AND r.whole_id <> place
+           ORDER BY r.missing_since IS NULL DESC, 'wikidata_items' = ANY (r.curated_fields) DESC,
+                    coalesce(r.accepted_website, '') = '', r.id
+           LIMIT 1)
+$$;
+
+-- Class (b): takes the makers off each of places whose last kind left it, and has it show the website of its
+-- component's item (website_of_item()), or none, but for one a curator claimed: its line gives neither, as
+-- it gives no address (address_of_records()). Such a place holds records and none in a kind. One with no
+-- record at all keeps both: a merge has emptied it, and the undo brings its records back.
 CREATE OR REPLACE FUNCTION clear_left_by_kinds(places integer[]) RETURNS void
 LANGUAGE plpgsql AS $$
 DECLARE
@@ -357,8 +365,11 @@ DECLARE
                              GROUP BY r.experience_id HAVING bool_and(r.kind_id IS NULL));
 BEGIN
   IF bereft <> '{}' THEN
-    UPDATE experiences e SET metadata = e.metadata - 'website', updated_at = now()
-     WHERE e.id = ANY (bereft) AND e.metadata ? 'website' AND NOT 'metadata.website' = ANY (e.curated_fields);
+    UPDATE experiences e
+       SET metadata = coalesce(e.metadata, '{}'::jsonb) - 'website' || under_key('website', to_jsonb(website_of_item(e.id, e.metadata ->> 'website'))),
+           updated_at = now()
+     WHERE e.id = ANY (bereft) AND NOT 'metadata.website' = ANY (e.curated_fields)
+       AND nullif(e.metadata ->> 'website', '') IS DISTINCT FROM website_of_item(e.id, e.metadata ->> 'website');
     DELETE FROM experience_makers m USING experiences e
      WHERE e.id = m.experience_id AND e.id = ANY (bereft) AND NOT 'makers' = ANY (e.curated_fields);
   END IF;
@@ -386,8 +397,8 @@ $$;
 -- committed.
 -- The coordinate is written apart (move_to_shown_points()), since a write of it has place_ground()
 -- settle the shape again.
--- A part whose last kind left it is named and pictured for its line, and shows no website and no makers
--- (clear_left_by_kinds()).
+-- A part whose last kind left it is named and pictured for its line, and shows the website of its item
+-- and no makers (clear_left_by_kinds()).
 -- All of it comes from one statement over shown_reading(): planning that once more costs a session's
 -- first writes more than all they run.
 CREATE OR REPLACE FUNCTION settle_shown_values(places integer[]) RETURNS void

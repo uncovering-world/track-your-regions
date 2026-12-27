@@ -136,6 +136,10 @@ export const ExperienceLocationDetail = ExperienceLocation.extend({
     "A part's own Wikipedia article (English, else the one in another language the chooser keeps, #1964), read off its Wikidata item (#1963). Never the whole's. Null where the"
     + ' part holds none and on any other pin.',
   ),
+  website: z.string().nullable().describe(
+    "A part's own official website, read off its Wikidata item (#3650). Never the whole's, which its own read gives."
+    + ' Null where the part holds none and on any other pin.',
+  ),
   region_path: z.string().nullable().describe(
     'The leaf region the place lies in, with its ancestors, in the world view of the region asked about, such as'
     + ' `Europe > France > Paris`. The card shows it for a place outside that region. Null where no region was asked'

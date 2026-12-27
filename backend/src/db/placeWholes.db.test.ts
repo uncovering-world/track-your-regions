@@ -523,6 +523,18 @@ describe("a part's own article (#1963)", () => {
   });
 });
 
+describe("a part's own website (#3650)", () => {
+  it("reads it off the part's row, and never the site's", async () => {
+    const websiteOf = async (id: number) => (await getExperienceLocations({
+      params: { id: SITE }, query: experienceLocationsQuerySchema.parse({}), caller: undefined,
+    })).locations.find(l => l.id === id)?.website;
+    await pool.query(`UPDATE experiences SET metadata = COALESCE(metadata, '{}'::jsonb) || '{"website": "https://thebes.example/"}' WHERE id = $1`, [SITE]);
+    expect(await websiteOf(KARNAK)).toBeNull();
+    await pool.query(`UPDATE experiences SET metadata = COALESCE(metadata, '{}'::jsonb) || '{"website": "https://karnak.example/"}' WHERE id = $1`, [KARNAK]);
+    expect(await websiteOf(KARNAK)).toBe('https://karnak.example/');
+  });
+});
+
 describe('a part reads as a place (ADR-0100, #1425)', () => {
   it("opens the part's own card, under its site's kind, naming the site", async () => {
     const card = await getExperience({ params: { id: KARNAK }, caller: undefined });

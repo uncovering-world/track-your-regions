@@ -55,16 +55,17 @@ async function recordOf(ref: string): Promise<{ record: number; part: number }> 
 /** What a component holds: its item and the curator's claim on it, off its record, and its place's own fields and claims. */
 const stored = async (recordId: number) => (await pool.query<{
   wikidata_item: string | null; claimed: boolean; image_url: string | null; credit: unknown; description: string | null;
-  article: string | null; part_claims: string[];
+  article: string | null; website: string | null; part_claims: string[];
 }>(
   `SELECT rec.wikidata_items[1] AS wikidata_item, ${claimedSql('rec', 'wikidata_items')} AS claimed,
           part.image_url, part.metadata -> 'imageCredit' AS credit, part.subtitle AS description,
-          part.metadata ->> 'wikipediaUrl' AS article, part.curated_fields AS part_claims
+          part.metadata ->> 'wikipediaUrl' AS article, part.metadata ->> 'website' AS website, part.curated_fields AS part_claims
      FROM source_records rec JOIN experiences part ON part.id = rec.experience_id WHERE rec.id = $1`, [recordId],
 )).rows[0];
 
 const CONTENT = {
   imageUrl: PICTURE, credit: CREDIT, description: 'Roman fort in Cluj County, Romania', articleUrl: 'https://en.wikipedia.org/wiki/Castra_of_Bologa',
+  websiteUrl: 'https://castra.example/',
 };
 const confirm = () => answerComponentItemsUnderLock(SITE, curatorId, null, [{ recordId: bologa, item: BOLOGA_FORT, answer: 'accepted' }],
   new Map([[BOLOGA_FORT, CONTENT]]));
@@ -131,15 +132,16 @@ describe('a confirmed component item taken back (#1317)', () => {
     await confirm();
     expect(await stored(bologa)).toMatchObject({
       wikidata_item: BOLOGA_FORT, claimed: true, image_url: PICTURE, article: 'https://en.wikipedia.org/wiki/Castra_of_Bologa',
+      website: 'https://castra.example/',
     });
 
     const outcome = await takeBackRecordItemUnderLock(bologa, SITE, curatorId, null, BOLOGA_FORT);
 
     expect(outcome.result).toEqual({
-      recordId: bologa, item: BOLOGA_FORT, cleared: ['image_url', 'description', 'metadata.wikipediaUrl'], followed: [],
+      recordId: bologa, item: BOLOGA_FORT, cleared: ['image_url', 'description', 'metadata.wikipediaUrl', 'metadata.website'], followed: [],
     });
     expect(await stored(bologa)).toEqual({
-      wikidata_item: null, claimed: false, image_url: null, credit: null, description: null, article: null, part_claims: [],
+      wikidata_item: null, claimed: false, image_url: null, credit: null, description: null, article: null, website: null, part_claims: [],
     });
     const proposal = await pool.query<{ answer: string | null; answered_by: number | null; answered_at: Date | null; marked: boolean }>(
       'SELECT answer, answered_by, answered_at, taken_back_at IS NOT NULL AS marked FROM experience_component_item_proposals WHERE id = $1', [fort],
@@ -155,11 +157,11 @@ describe('a confirmed component item taken back (#1317)', () => {
     expect(log.rows.map(row => row.action)).toEqual(['component_items_answered', 'component_item_taken_back']);
     expect(log.rows[1].details).toEqual({
       recordId: bologa, point: 'Bologa', item: BOLOGA_FORT, label: 'Castrul Bologa',
-      cleared: ['image_url', 'description', 'metadata.wikipediaUrl'], followed: [],
+      cleared: ['image_url', 'description', 'metadata.wikipediaUrl', 'metadata.website'], followed: [],
     });
   });
 
-  it('keeps a picture a curator chose since the confirmation, and says only the description and the article came off', async () => {
+  it('keeps a picture a curator chose since the confirmation, and says only the description, the article and the website came off', async () => {
     await confirm();
     const mine = 'http://commons.wikimedia.org/wiki/Special:FilePath/My%20own%20photo.jpg';
     await pool.query(
@@ -169,7 +171,7 @@ describe('a confirmed component item taken back (#1317)', () => {
 
     const outcome = await takeBackRecordItemUnderLock(bologa, SITE, curatorId, null, BOLOGA_FORT);
 
-    expect(outcome.result).toMatchObject({ cleared: ['description', 'metadata.wikipediaUrl'] });
+    expect(outcome.result).toMatchObject({ cleared: ['description', 'metadata.wikipediaUrl', 'metadata.website'] });
     expect(await stored(bologa)).toMatchObject({ wikidata_item: null, part_claims: ['image_url'], image_url: mine, description: null });
   });
 
