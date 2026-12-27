@@ -49,6 +49,10 @@ export const WorldPointsResponse = z.strictObject({
   })).nullable()).optional()
     .describe('Markers only: every kind a place in more than one is offered in, in the kinds\' display order;'
       + ' null for a place in one kind, which `kindId` names.'),
+  casts: z.array(z.number().int()).optional().describe(
+    'Markers only: the places among `placeId` that are casts of one work, each called by the work and not by where it stands'
+    + ' (ADR-0232 decision 4). Absent where there are none.',
+  ),
   approximate: z.array(z.boolean()).optional()
     .describe('Markers only: whether the source placed the place only roughly (#1912), which the pin draws as a ring.'),
 }).describe('The map\'s points, one array per field, all of them the same length: a pin per place among the markers,'

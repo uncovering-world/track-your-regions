@@ -44,6 +44,7 @@ import type { QueryClient } from '@tanstack/react-query';
 import type { MapRef } from 'react-map-gl/maplibre';
 import * as maplibregl from 'maplibre-gl';
 import { buildPointHoverData, EMPTY_FC } from './layers';
+import { dotLabel, wordsOfPart } from './dotWords';
 import { WORLD_MARKER_LAYERS } from './worldPointLayers';
 import { isAnswerablePin } from '../../api/worldPoints';
 import { fetchExperiencePicture, type ExperiencePicture } from '../../api/experiences';
@@ -84,6 +85,8 @@ export interface WorldPoint {
   kindId: number | null;
   /** Every kind of a place in more than one; the pin's own kind alone otherwise. */
   kindIds: number[];
+  /** One of the casts of a work, called by the work (ADR-0232 decision 4). */
+  isCast: boolean;
   coordinates: [number, number];
 }
 
@@ -112,13 +115,6 @@ export interface WorldPointInteractionsParams {
   openPoint: (point: WorldPoint) => void;
 }
 
-/** The popup body as text, never as markup — see `useMarkerInteractions`. */
-function popupContent(name: string): HTMLElement {
-  const strong = document.createElement('strong');
-  strong.textContent = name;
-  return strong;
-}
-
 /** A point's kinds, off the text its feature carries them as (`WorldPointProperties.kindIds`). */
 function kindIdsOf(properties: maplibregl.MapGeoJSONFeature['properties']): number[] {
   const listed = typeof properties?.kindIds === 'string' ? properties.kindIds.split(',').map(Number) : [];
@@ -144,6 +140,7 @@ function pointOf(feature: maplibregl.MapGeoJSONFeature): WorldPoint | null {
     locationName: (feature.properties?.name as string | undefined) ?? null,
     kindId: (feature.properties?.kindId as number | undefined) ?? null,
     kindIds: kindIdsOf(feature.properties),
+    isCast: feature.properties?.isCast === true,
     coordinates: (feature.geometry as GeoJSON.Point).coordinates as [number, number],
   };
 }
@@ -253,11 +250,14 @@ export function useWorldPointInteractions({
       hovered = under.key;
 
       const { point } = under;
+      const words = wordsOfPart({ name: point.experienceName, isCastGroup: point.isCast }, point.locationName,
+        point.locationId === point.experienceId ? null : point.locationName);
       setHoverData(buildPointHoverData(point.coordinates));
-      popup.setLngLat(point.coordinates).setDOMContent(popupContent(point.experienceName)).addTo(map);
+      popup.setLngLat(point.coordinates).setDOMContent(dotLabel(words)).addTo(map);
       const preview: HoverPreview = {
         experienceId: point.experienceId,
         experienceName: point.experienceName,
+        words,
         locationId: point.locationId,
         locationName: point.locationName,
         kindName: point.kindIds.map(id => kindNameOfRef.current(id)).filter(Boolean).join(' · ') || null,

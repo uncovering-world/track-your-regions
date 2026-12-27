@@ -47,6 +47,8 @@ export interface WorldPointProperties {
   color: string;
   /** Whether the source placed the point only roughly (#1912), drawn as a ring. */
   approximate?: boolean;
+  /** One of the casts of a work, called by the work; absent on any other pin. */
+  isCast?: boolean;
   /**
    * Every kind of a place in more than one, comma-joined: a feature's property
    * comes back from `queryRenderedFeatures` as a scalar, so a list travels as
@@ -133,6 +135,7 @@ export function worldPointsCollection(
   const { count, lng, lat, weight } = answer;
   // An overview point's only property: how many places its cell stands for (#3100).
   const weighed = (index: number): Partial<WorldPointProperties> => (weight ? { w: weight[index] } : {});
+  const casts = new Set(answer.casts);
   const features = new Array<GeoJSON.Feature<GeoJSON.Point, Partial<WorldPointProperties>>>(count);
   const labelled = answer.detail === 'markers' && answer.placeId !== undefined;
   for (let index = 0; index < count; index += 1) {
@@ -153,6 +156,7 @@ export function worldPointsCollection(
           color: colorOf(answer.placeId![index]),
           // The scene's pin paint reads it: a ring for a point placed only roughly (#1912).
           approximate: answer.approximate?.[index] === true,
+          ...(casts.has(answer.placeId![index]) ? { isCast: true } : {}),
           ...(kinds ? { kindIds: kinds.map(kind => kind.kindId).join(',') } : {}),
         },
       }

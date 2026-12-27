@@ -112,6 +112,15 @@ describe('a place two listed objects show', () => {
     expect(buildExperienceMarkers([site, cathedral], locations)).toHaveLength(2);
   });
 
+  it('says the whole that lists it too, whichever the region lists first (#3684)', () => {
+    const named = { ...locations, 1175: [{ ...point, name: 'Seville Cathedral' }, { ...alcazar, name: 'Alcázar' }] };
+    for (const order of [[site, cathedral], [cathedral, site]]) {
+      const words = Object.fromEntries(buildExperienceMarkers(order, named).map(m => [m.locationId, m.words]));
+      expect(words[13223]).toMatchObject({ title: cathedral.name, under: `Part of ${site.name}` });
+      expect(words[12007]).toMatchObject({ title: 'Alcázar', under: `Part of ${site.name}` });
+    }
+  });
+
   it('keeps one kind where the reader chose it', () => {
     const markers = buildExperienceMarkers([site, cathedral], locations, 4);
     expect(markers.map(m => [m.experienceId, m.experienceIds])).toEqual([[13223, [13223]]]);

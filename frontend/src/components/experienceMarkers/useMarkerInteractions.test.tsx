@@ -7,10 +7,13 @@ import type { MarkerData } from './buildMarkers';
 import { LAYER_HIGHLIGHT_POINT, LAYER_MARKERS } from './scene';
 import { useMarkerInteractions } from './useMarkerInteractions';
 
+/** The label at the pointer, line by line, as the map was last told to show it. */
+const said = vi.hoisted(() => ({ lines: [] as (string | null)[] }));
+
 vi.mock('maplibre-gl', () => ({
   Popup: class {
     setLngLat() { return this; }
-    setDOMContent() { return this; }
+    setDOMContent(label: HTMLElement) { said.lines = [...label.children].map(line => line.textContent); return this; }
     addTo() { return this; }
     remove() { return this; }
   },
@@ -68,7 +71,7 @@ const serapeumDot = feature(LAYER_HIGHLIGHT_POINT, { locationId: 501, name: 'Ser
 
 const markers: MarkerData[] = [{
   id: '11671:777', experienceId: 11671, experienceIds: [11671], locationId: 777, experience: pillar,
-  longitude: PILLAR[0], latitude: PILLAR[1], locationName: null,
+  longitude: PILLAR[0], latitude: PILLAR[1], locationName: null, words: { title: "Pompey's Pillar", under: null, isPart: false },
 }];
 
 const point = { x: 10, y: 10 };
@@ -156,7 +159,7 @@ describe('useMarkerInteractions', () => {
     const castPin = feature(LAYER_MARKERS, { experienceId: 1581, locationId: 901, experienceName: 'Maman' }, BILBAO);
     const { emit } = mount(() => [castPin], [{
       id: '1581:901', experienceId: 1581, experienceIds: [1581], locationId: 901, experience: maman,
-      longitude: BILBAO[0], latitude: BILBAO[1], locationName: 'Bilbao',
+      longitude: BILBAO[0], latitude: BILBAO[1], locationName: 'Bilbao', words: { title: 'Maman', under: 'Bilbao', isPart: false },
     }]);
     emit('mousemove', LAYER_MARKERS, event);
     expect(setHoverPreview).toHaveBeenCalledWith(expect.objectContaining({
@@ -164,7 +167,22 @@ describe('useMarkerInteractions', () => {
     }));
   });
 
-    it('does nothing over empty map', () => {
+  it("heads a part's pin and its card with the building, the group under it, and says nothing of the group as if of the building (#3684)", () => {
+    const sisters = { ...pillar, id: 22069, name: 'Seven Sisters', subtitle: 'group of skyscrapers in Moscow', has_parts: true } as unknown as Experience;
+    const KUDRINSKAYA: [number, number] = [37.580556, 55.758889];
+    const words = { title: 'Kudrinskaya Square Building', under: 'Part of Seven Sisters', isPart: true };
+    const towerPin = feature(LAYER_MARKERS, { experienceId: 22069, locationId: 22878, experienceName: 'Seven Sisters' }, KUDRINSKAYA);
+    const { emit } = mount(() => [towerPin], [{
+      id: '22069-22878', experienceId: 22069, experienceIds: [22069], locationId: 22878, experience: sisters,
+      longitude: KUDRINSKAYA[0], latitude: KUDRINSKAYA[1], locationName: words.title, words,
+    }]);
+    emit('mousemove', LAYER_MARKERS, event);
+    expect(said.lines).toEqual(['Kudrinskaya Square Building', 'Part of Seven Sisters']);
+    expect(setHoverPreview).toHaveBeenCalledWith(expect.objectContaining({ words }));
+    expect(setHoverPreview.mock.lastCall?.[0]).not.toHaveProperty('subtitle');
+  });
+
+  it('does nothing over empty map', () => {
     const { emit } = mount(() => []);
     emit('mousemove', LAYER_MARKERS, event);
     emit('click', undefined, event);
