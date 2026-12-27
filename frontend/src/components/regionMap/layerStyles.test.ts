@@ -91,9 +91,9 @@ describe('regionFillPaint', () => {
     expect(selectedValue(paint!['fill-color'], 42)).toBe(MAP.light.ink);
   });
 
-  it('fills a counted region strongest, and the open one lightly, so its streets read', () => {
+  it('fills a counted region strongest, and the open one not at all, so its ground reads', () => {
     // Order: counted, selected, hovered, somewhere, default
-    expect(caseValues(paint!['fill-opacity'])).toEqual([0.48, 0.10, 0.16, 0.14, 0.08]);
+    expect(caseValues(paint!['fill-opacity'])).toEqual([0.48, 0, 0.16, 0.14, 0]);
   });
 
   it('keeps the green of a visit on the open region (ADR-0314)', () => {
@@ -117,6 +117,12 @@ describe('regionFillPaint', () => {
     const expr = paint2!['fill-opacity'] as unknown[];
     expect(JSON.stringify(expr)).toContain('-1');
   });
+
+  it('draws a visit as strong over the whole world as with a region open', () => {
+    for (const paintOf of [regionFillPaint, hullFillPaint]) {
+      expect(caseValues(paintOf(undefined)!['fill-opacity'])).toEqual(caseValues(paintOf(42)!['fill-opacity']));
+    }
+  });
 });
 
 // ── hullFillPaint ────────────────────────────────────────────────────
@@ -126,7 +132,7 @@ describe('hullFillPaint', () => {
 
   it('fills a hull as a region, lighter', () => {
     const opacities = caseValues(paint!['fill-opacity']);
-    expect(opacities).toEqual([0.36, 0.10, 0.12, 0.10, 0.04]);
+    expect(opacities).toEqual([0.36, 0, 0.12, 0.10, 0]);
   });
 
   it('hull opacities are lower than region opacities', () => {
@@ -153,14 +159,17 @@ describe('regionOutlinePaint — normal mode', () => {
     expect(selectedValue(paint!['line-color'], 5)).toBe(MAP.light.ink);
   });
 
-  it('selected width (2) > hovered (1.5) > visited (1.2) > default (0.6)', () => {
+  it('selected width (2) > hovered (1.5) > visited (1.2) > default (0.9)', () => {
     const widths = caseValues(paint!['line-width']);
-    expect(widths).toEqual([2, 1.5, 1.2, 0.6]);
+    expect(widths).toEqual([2, 1.5, 1.2, 0.9]);
   });
 
-  it('selected opacity (0.7) > hovered and visited (0.6) > default (0.28)', () => {
-    const opacities = caseValues(paint!['line-opacity']);
-    expect(opacities).toEqual([0.7, 0.6, 0.6, 0.28]);
+  it('draws the lines between the regions of an open one to be read, and leaves them out of the globe', () => {
+    expect(caseValues(paint!['line-opacity'])).toEqual([0.8, 0.6, 0.75]);
+    const world = regionOutlinePaint(undefined)!;
+    expect(caseValues(world['line-width'])).toEqual([2, 1.5, 1.2, 0.6]);
+    const [, , , , afar, , near] = world['line-opacity'] as unknown[];
+    expect([fallbackValue(afar), fallbackValue(near)]).toEqual([0, 0.35]);
   });
 
   it('outlines a region visited somewhere in green, as a counted one, so it reads as been there', () => {
@@ -191,13 +200,13 @@ describe('regionOutlinePaint — exploration mode', () => {
 
     expect(paint!['line-color']).toBe(MAP.light.ink);
 
-    // Width: selected → 2.5, others → 0
+    // Width: selected → 1.8, others → 0
     const widths = caseValues(paint!['line-width']);
-    expect(widths).toEqual([2.5, 0]);
+    expect(widths).toEqual([1.8, 0]);
 
-    // Opacity: selected → 0.85, others → 0
+    // Opacity: selected → 0.75, others → 0
     const opacities = caseValues(paint!['line-opacity']);
-    expect(opacities).toEqual([0.85, 0]);
+    expect(opacities).toEqual([0.75, 0]);
   });
 
   it('without exploring param, returns normal outline', () => {
@@ -212,28 +221,10 @@ describe('regionOutlinePaint — exploration mode', () => {
 describe('contextFillPaint', () => {
   const paint = contextFillPaint(20);
 
-  it('selected context fill is ink', () => {
-    expect(selectedValue(paint!['fill-color'], 20)).toBe(MAP.light.ink);
-  });
-
-  it('default sibling fill is the quiet border', () => {
-    expect(fallbackValue(paint!['fill-color'])).toBe(MAP.light.border);
-  });
-
-  it('selected (0.10) > hovered (0.08) > default (0.03)', () => {
-    const opacities = caseValues(paint!['fill-opacity']);
-    expect(opacities).toEqual([0.10, 0.08, 0.03]);
-  });
-
-  it('context opacities are much lower than main region opacities', () => {
-    const contextOpacities = caseValues(paint!['fill-opacity']);
-    const regionOpacities = caseValues(regionFillPaint(20)!['fill-opacity']);
-    // Context selected should be much less than region selected
-    expect(contextOpacities[0]).toBeLessThan(regionOpacities[0]);
-    // Context default should be much less than region default
-    expect(contextOpacities[contextOpacities.length - 1]).toBeLessThan(
-      regionOpacities[regionOpacities.length - 1],
-    );
+  it('leaves the ground as it is under what the open region lies in, and pales its neighbours', () => {
+    expect(paint!['fill-color']).toBe(MAP.light.land);
+    // Selected, hovered, the rest: a neighbour comes forward under the pointer.
+    expect(caseValues(paint!['fill-opacity'])).toEqual([0, 0.2, 0.5]);
   });
 });
 
@@ -242,22 +233,22 @@ describe('contextFillPaint', () => {
 describe('contextOutlinePaint', () => {
   const paint = contextOutlinePaint(20);
 
-  it('selected outline is ink', () => {
-    expect(selectedValue(paint!['line-color'], 20)).toBe(MAP.light.ink);
+  it('outlines what the open region lies in as a border, only firmer', () => {
+    expect(selectedValue(paint!['line-color'], 20)).toBe(MAP.light.border);
   });
 
   it('default sibling outline is the quiet border', () => {
     expect(fallbackValue(paint!['line-color'])).toBe(MAP.light.border);
   });
 
-  it('selected width (1.5) = hovered (1.5) > default (0.5)', () => {
+  it('selected and hovered are wider than the rest', () => {
     const widths = caseValues(paint!['line-width']);
-    expect(widths).toEqual([1.5, 1.5, 0.5]);
+    expect(widths).toEqual([1.4, 1.5, 0.5]);
   });
 
-  it('selected opacity (0.5) = hovered (0.5) > default (0.2)', () => {
+  it('selected and hovered are stronger than the rest', () => {
     const opacities = caseValues(paint!['line-opacity']);
-    expect(opacities).toEqual([0.5, 0.5, 0.2]);
+    expect(opacities).toEqual([0.6, 0.5, 0.25]);
   });
 
   it('context outline widths are thinner than main outline widths', () => {

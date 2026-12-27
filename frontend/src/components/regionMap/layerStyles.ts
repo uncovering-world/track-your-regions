@@ -34,6 +34,9 @@ const SOMEWHERE: ExpressionSpecification = ['==', ['feature-state', 'visited'], 
 /** Either: the traveller has been in the region. */
 const VISITED: ExpressionSpecification = ['any', COUNTED, SOMEWHERE];
 
+/** Nothing to see, and still a fill the pointer finds. */
+const UNTINTED = 0;
+
 export interface ExploringParams {
   active: boolean;
   hasSubregions: boolean;
@@ -57,15 +60,15 @@ export function hullFillPaint(selectedId: number | undefined, c: MapTokens = MAP
       'case',
       COUNTED,
       0.36,
-      // Light, so the streets under the open region read
+      // The ground under the open region reads as it is; its outline says it is open
       ['==', ['id'], selectedId ?? -1],
-      0.10,
+      UNTINTED,
       // Hover on another region
       ['boolean', ['feature-state', 'hovered'], false],
       0.12,
       SOMEWHERE,
-      0.10,
-      0.04,
+      0.1,
+      UNTINTED,
     ],
   };
 }
@@ -89,19 +92,24 @@ export function regionFillPaint(selectedId: number | undefined, c: MapTokens = M
       // Counted reads strong, open or not: told apart from somewhere at a glance
       COUNTED,
       0.48,
-      // Light, so the streets under the open region read; its outline says it is open
+      // The ground under the open region reads as it is; its outline says it is open
       ['==', ['id'], selectedId ?? -1],
-      0.10,
+      UNTINTED,
       // Hover on another region
       ['boolean', ['feature-state', 'hovered'], false],
       0.16,
       // Somewhere in it: light, its green outline saying "been here"
       SOMEWHERE,
       0.14,
-      0.08,
+      UNTINTED,
     ],
   };
 }
+
+/** How strong a border is, `rest` being one nothing is said about. */
+const lineOpacity = (rest: number): ExpressionSpecification => [
+  'case', ['boolean', ['feature-state', 'hovered'], false], 0.8, VISITED, 0.6, rest,
+];
 
 /**
  * Shared outline paint logic for both region and hull outlines.
@@ -125,11 +133,14 @@ function outlinePaint(
     // Leaf: only the selected region outline is visible
     return {
       'line-color': c.ink,
-      'line-width': ['case', isSelected, 2.5, 0] as ExpressionSpecification,
-      'line-opacity': ['case', isSelected, 0.85, 0] as ExpressionSpecification,
+      'line-width': ['case', isSelected, 1.8, 0] as ExpressionSpecification,
+      'line-opacity': ['case', isSelected, 0.75, 0] as ExpressionSpecification,
     };
   }
 
+  // With a region open the lines part the regions its list names, Toscana from Lazio, so they are
+  // drawn to be read. Over the whole world they are the map's own grain, and stay under everything.
+  const parts = selectedId !== undefined;
   return {
     'line-color': [
       'case',
@@ -151,18 +162,9 @@ function outlinePaint(
       1.5,
       VISITED,
       1.2,
-      0.6,
+      parts ? 0.9 : 0.6,
     ],
-    'line-opacity': [
-      'case',
-      ['==', ['id'], selectedId ?? -1],
-      0.7,
-      ['boolean', ['feature-state', 'hovered'], false],
-      0.6,
-      VISITED,
-      0.6,
-      0.28,
-    ],
+    'line-opacity': parts ? lineOpacity(0.75) : ['interpolate', ['linear'], ['zoom'], 3, lineOpacity(0), 5, lineOpacity(0.35)],
   };
 }
 
@@ -195,22 +197,16 @@ export function hullOutlinePaint(
  */
 export function contextFillPaint(selectedId: number | undefined, c: MapTokens = MAP.light): FillPaint {
   return {
-    'fill-color': [
-      'case',
-      ['==', ['id'], selectedId ?? -1],
-      c.ink,
-      c.border,
-    ],
+    'fill-color': c.land,
     'fill-opacity': [
       'case',
-      // Selected: subtle "you are here" wash
+      // What the open region lies in keeps the ground as it is
       ['==', ['id'], selectedId ?? -1],
-      0.10,
-      // Hovered (non-selected): slightly stronger
+      UNTINTED,
       ['boolean', ['feature-state', 'hovered'], false],
-      0.08,
-      // Default siblings: barely visible
-      0.03,
+      0.2,
+      // Its neighbours stand back under a wash of paper
+      0.5,
     ],
   };
 }
@@ -219,31 +215,12 @@ export function contextFillPaint(selectedId: number | undefined, c: MapTokens = 
  * Sibling context outline paint (thin border behind children tiles)
  */
 export function contextOutlinePaint(selectedId: number | undefined, c: MapTokens = MAP.light): LinePaint {
+  const isSelected: ExpressionSpecification = ['==', ['id'], selectedId ?? -1];
+  const isHovered: ExpressionSpecification = ['boolean', ['feature-state', 'hovered'], false];
   return {
-    'line-color': [
-      'case',
-      ['==', ['id'], selectedId ?? -1],
-      c.ink,
-      ['boolean', ['feature-state', 'hovered'], false],
-      c.ink,
-      c.border,
-    ],
-    'line-width': [
-      'case',
-      ['==', ['id'], selectedId ?? -1],
-      1.5,
-      ['boolean', ['feature-state', 'hovered'], false],
-      1.5,
-      0.5,
-    ],
-    'line-opacity': [
-      'case',
-      ['==', ['id'], selectedId ?? -1],
-      0.5,
-      ['boolean', ['feature-state', 'hovered'], false],
-      0.5,
-      0.2,
-    ],
+    'line-color': ['case', isSelected, c.border, isHovered, c.ink, c.border],
+    'line-width': ['case', isSelected, 1.4, isHovered, 1.5, 0.5],
+    'line-opacity': ['case', isSelected, 0.6, isHovered, 0.5, 0.25],
   };
 }
 

@@ -16,7 +16,7 @@ export const SHEET_LEAST = `min(${LOW}px, 100%)`;
 /** The height of a stop in a frame of `frame` pixels. */
 export function sheetPixels(stop: SheetStop, frame: number): number {
   const low = Math.min(LOW, frame);
-  return { low, half: Math.max(low, Math.round(frame * HALF)), full: frame }[stop];
+  return { low, half: Math.max(low, Math.ceil(frame * HALF)), full: frame }[stop];
 }
 
 /** The stop a sheet let go at `height` settles on. */
@@ -28,7 +28,7 @@ export function nearestStop(height: number, frame: number): SheetStop {
 export const stopAbove = (stop: SheetStop): SheetStop => STOPS[Math.min(STOPS.indexOf(stop) + 1, STOPS.length - 1)];
 export const stopBelow = (stop: SheetStop): SheetStop => STOPS[Math.max(STOPS.indexOf(stop) - 1, 0)];
 
-/** How many pixels at the map's foot the sheet covers. A sheet over the whole map keeps the frame it covered. */
+/** How many pixels at the map's foot the sheet covers, never a fraction short: the map's credit stands right on it. A sheet over the whole map keeps the frame it covered. */
 export function mapCovered(stop: SheetStop, frame: number): number {
   return sheetPixels(stop === 'full' ? 'half' : stop, frame);
 }

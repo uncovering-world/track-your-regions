@@ -412,13 +412,13 @@ Every colour of the interface is a token in `frontend/src/theme/tokens.ts`, name
 
 ## Fonts
 
-Alegreya Sans sets every word of the interface, and Atlas Serif a page's title: `h1`–`h5` in `frontend/src/theme/theme.ts` (ADR-0324). A heading inside a page is `h6` or smaller, and is Alegreya Sans at weight 700. JetBrains Mono sets code and ids. The files and each family's SIL Open Font License text are in `frontend/public/fonts/`, on the page's own origin, their `@font-face` rules in `frontend/src/fonts.css` (imported by `main.tsx` ahead of `index.css`). No page asks a third-party origin for a font (#653).
+Alegreya Sans sets every word of the interface, and Atlas Serif a page's title: `h1`–`h5` in `frontend/src/theme/theme.ts` (ADR-0324). Atlas Serif also letters the traveller's map: regions in its upright, seas in its italic (`regionMap/nameFont.ts`, ADR-0315). A heading inside a page is `h6` or smaller, and is Alegreya Sans at weight 700. JetBrains Mono sets code and ids. The files and each family's SIL Open Font License text are in `frontend/public/fonts/`, on the page's own origin, their `@font-face` rules in `frontend/src/fonts.css` (imported by `main.tsx` ahead of `index.css`). No page asks a third-party origin for a font (#653).
 
-- **Weights.** Alegreya Sans has two files, 500 for text and 700 for whatever is heavier, so 600 and 700 look the same. Atlas Serif has one, 400. `font-synthesis: none` in `index.css` keeps a browser from smearing a weight or a slant that has no file: a title made bold in its `sx` stays as it is.
+- **Weights.** Alegreya Sans has two files, 500 for text and 700 for whatever is heavier, so 600 and 700 look the same. Atlas Serif has one, 400, upright and italic; the italic is the map's alone. `font-synthesis: none` in `index.css` keeps a browser from smearing a weight or a slant that has no file: a title made bold in its `sx` stays as it is.
 - **Size.** Alegreya Sans is drawn small for its size, and `size-adjust: 108%` in its rules brings it to the height the layouts are set for. Set a font size as for any other face.
 - **Script subsets.** Each file holds one, and its rule carries the subset's `unicode-range`, so the browser fetches it only when a page draws a character from it. The Latin files, which every page loads, hold what a screen in English and a Western European name draw; a rarer sign (‹, ½, ™) is in `latin-ext`. The Latin files of Alegreya Sans are preloaded in `frontend/index.html`, since the header draws both on first paint.
 - **Cutting a file.** `frontend/scripts/cut-fonts.py` makes the files of both faces from the TTF ones, and its head says where those come from. It makes figures as tall as capitals the default ones: Alegreya's own hang below the line. JetBrains Mono's files are the variable ones Google Fonts publishes.
-- **A new file** gets a new name, `<family>-<version>-<weight>-<subset>.woff2`, so no browser cache holds the old one under it.
+- **A new file** gets a new name, `<family>-<version>-<weight>[-italic]-<subset>.woff2`, so no browser cache holds the old one under it.
 - **A new face** is checked against every letter the catalogue's names use before it is judged by its look: a face without the *ế* of *Huế* draws that name in two.
 
 ## Maintaining This Doc
