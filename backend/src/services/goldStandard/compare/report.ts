@@ -17,8 +17,8 @@ import { isOpenEnd } from '../edtf.js';
 import { statementsOf, statementValue } from '../fileSchema.js';
 import type { GoldField, GoldRegistry } from '../registry.js';
 import type { GoldSubject } from '../validate.js';
-import { wholesOf, type Alignment } from './align.js';
-import { compareField, goldStatements, type FieldVerdict, type GoldStatement, type Outcome } from './fields.js';
+import { foldName, wholesOf, type Alignment } from './align.js';
+import { compareField, goldStatements, sureness, type FieldVerdict, type GoldStatement, type Outcome } from './fields.js';
 import type { CatalogueStatement, CatalogueSubject } from './types.js';
 
 /** How a field's two sides meet where the live model holds less than the gold. */
@@ -78,7 +78,7 @@ function said(statement: GoldStatement | CatalogueStatement, name: (value: unkno
   const value = statement.value === undefined ? rule : name(statement.value);
   const role = statement.role ? ` (${statement.role})` : '';
   const period = statement.from !== undefined || statement.until !== undefined ? ` ${statement.from ?? '…'}–${statement.until ?? '..'}` : '';
-  return `${value}${role}${period}`;
+  return `${value}${role}${statement.attributed ? ' (attributed)' : ''}${period}`;
 }
 
 /** The routes a gold subject is a stop of: a stop is no ground of its route, so nothing in it stands in the route. */
@@ -154,6 +154,13 @@ function subjectVerdict(
   return verdictOf(name, field, goldSide, catalogue, alsoSide);
 }
 
+/** A person named for certain in one statement and by attribution in another is named for certain (ADR-0320 decision 1). */
+function surest<T extends GoldStatement | CatalogueStatement>(statements: T[]): T[] {
+  const nameOf = (statement: T): string => (typeof statement.value === 'string' ? foldName(statement.value) : JSON.stringify(statement.value));
+  const certain = new Set(statements.filter((statement) => !statement.attributed).map(nameOf));
+  return statements.filter((statement) => !statement.attributed || !certain.has(nameOf(statement)));
+}
+
 function adjust(field: GoldField, reading: Reading, gold: GoldStatement[], catalogue: CatalogueStatement[]) {
   const strip = <T extends GoldStatement | CatalogueStatement>(statement: T): T => ({
     ...statement,
@@ -173,7 +180,8 @@ function adjust(field: GoldField, reading: Reading, gold: GoldStatement[], catal
   }
   // what is left once a role or a period is stripped may say one thing twice: a maker who was architect and engineer
   const once = <T>(statements: T[]): T[] => [...new Map(statements.map((statement) => [JSON.stringify(statement), statement])).values()];
-  return { field: reading.noPeriods ? { ...field, timed: false } : field, gold: once(kept.map(strip)), catalogue: once(held.map(strip)) };
+  const read = <T extends GoldStatement | CatalogueStatement>(statements: T[]): T[] => once(surest(statements.map(strip)));
+  return { field: reading.noPeriods ? { ...field, timed: false } : field, gold: read(kept), catalogue: read(held) };
 }
 
 function verdictOf(
@@ -222,11 +230,16 @@ export function compareCity(
   const kinds: FieldReport = { name: 'kinds', goldClass: 'strict', counts: emptyCounts(), cases: [] };
   const record = (report: FieldReport, subject: string, verdict: FieldVerdict | null): void => {
     if (!verdict) return;
+    const field = registry.fields[report.name]!;
+    const held = (statement: CatalogueStatement): string => {
+      const wrong = sureness(field, verdict.gold, statement);
+      return said(statement, nameOf) + (wrong ? `: ${wrong}` : '');
+    };
     report.counts[verdict.outcome] += 1;
     report.cases.push({
       gold: subject, outcome: verdict.outcome,
       goldSays: verdict.gold.map((statement) => said(statement, nameOf)).join('; ') || '—',
-      catalogueSays: verdict.catalogue.map((statement) => said(statement, nameOf)).join('; ') || '—',
+      catalogueSays: verdict.catalogue.map(held).join('; ') || '—',
     });
   };
 

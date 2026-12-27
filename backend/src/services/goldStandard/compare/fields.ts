@@ -22,7 +22,7 @@ import type { CatalogueStatement, Point } from './types.js';
 export type Outcome = 'agree' | 'differ' | 'review' | 'only in the catalogue' | 'only in the gold';
 
 /** A gold statement as the comparison reads it: the value resolved, a relation's to its subject's key. */
-export interface GoldStatement { value?: unknown; rule?: string; role?: string; from?: string; until?: string }
+export interface GoldStatement { value?: unknown; rule?: string; role?: string; from?: string; until?: string; attributed?: true }
 
 /** A gold statement in its whole form, a withdrawn one left out; a relation's value resolved to a subject key. */
 export function goldStatements(written: unknown, field: GoldField, subject: GoldSubject): GoldStatement[] {
@@ -31,7 +31,7 @@ export function goldStatements(written: unknown, field: GoldField, subject: Gold
     if (whole.withdrawn) return [];
     const resolved = (field.datatype === 'place' || field.datatype === 'work') && typeof whole.value === 'string' && !whole.value.includes('/')
       ? `${subject.city}/${whole.value}` : whole.value;
-    return [{ value: resolved, rule: whole.rule, role: whole.role, from: whole.from, until: whole.until }];
+    return [{ value: resolved, rule: whole.rule, role: whole.role, from: whole.from, until: whole.until, ...(whole.attributed ? { attributed: true as const } : {}) }];
   });
 }
 
@@ -83,8 +83,8 @@ export function valuesAgree(field: GoldField, gold: unknown, catalogue: unknown)
   return gold === catalogue;
 }
 
-/** Whether a gold statement and a catalogue statement are one: value, role and period. */
-export function statementsAgree(field: GoldField, gold: GoldStatement, catalogue: CatalogueStatement): boolean {
+/** Whether a gold statement and a catalogue statement say one thing, however sure each is of it: value, role and period. */
+function sameFact(field: GoldField, gold: GoldStatement, catalogue: CatalogueStatement): boolean {
   if (gold.value === undefined && gold.rule === undefined && field.datatype !== 'none') {
     // a bare end of a use, its value not known (`unnamedEnd`): only its end is compared
     return endsAgree(gold.until, catalogue.until);
@@ -93,6 +93,21 @@ export function statementsAgree(field: GoldField, gold: GoldStatement, catalogue
   if ((gold.role ?? null) !== (catalogue.role ?? null)) return false;
   if (!field.timed) return true;
   return endsAgree(gold.from, catalogue.from) && endsAgree(gold.until, catalogue.until);
+}
+
+/** Whether a gold statement and a catalogue statement are one: the same fact, held by both for certain or by both as attributed. */
+export function statementsAgree(field: GoldField, gold: GoldStatement, catalogue: CatalogueStatement): boolean {
+  return sameFact(field, gold, catalogue) && Boolean(gold.attributed) === Boolean(catalogue.attributed);
+}
+
+/**
+ * How the catalogue is surer of a fact than the gold, or less sure (#3645): the maker is the gold's, and only the mark
+ * is wrong. Null where the gold does not hold the fact, or holds it as surely.
+ */
+export function sureness(field: GoldField, gold: GoldStatement[], held: CatalogueStatement): 'states a guess as a fact' | 'states a fact as a guess' | null {
+  const same = gold.filter((statement) => statement.rule === undefined && sameFact(field, statement, held));
+  if (same.length === 0 || same.some((statement) => statementsAgree(field, statement, held))) return null;
+  return held.attributed ? 'states a fact as a guess' : 'states a guess as a fact';
 }
 
 export interface FieldVerdict { outcome: Outcome; gold: GoldStatement[]; catalogue: CatalogueStatement[] }

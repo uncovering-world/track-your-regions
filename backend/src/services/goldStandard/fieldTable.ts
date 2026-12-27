@@ -54,6 +54,8 @@ export interface Domain {
   readonly reasons?: readonly string[];
   readonly readings?: string;
   readonly unnamedEnd?: true;
+  /** a statement may say that its value is only probable: `attributed: true` (ADR-0320) */
+  readonly attributable?: true;
 }
 
 export interface FieldLine {
@@ -342,10 +344,11 @@ export const GOLD_FIELDS: Readonly<Record<string, FieldLine>> = {
     goldClass: 'strict', model: 'stores', gold: 'shape', version: 1,
     live: 'experience_treasures with experience_treasure_periods: no role loan',
   },
+  // a maker held by attribution carries the mark `attributed` (ADR-0320 decision 1, #3645)
   maker: {
-    datatype: 'text', scope: 'any', many: true, timed: false, domain: { roles: [null,'creator','architect','artist','builder','designer'] },
-    goldClass: 'strict', model: 'stores', gold: 'shape', version: 1,
-    live: 'experience_makers (a place\'s, with roles); treasures.artists (a work\'s, names only)',
+    datatype: 'text', scope: 'any', many: true, timed: false, domain: { roles: [null,'creator','architect','artist','builder','designer'], attributable: true },
+    goldClass: 'strict', model: 'stores', gold: 'shape', version: 2,
+    live: 'experience_makers (a place\'s, with roles, and its attributed); treasures.artists (a work\'s, names only) and attributed_artists',
   },
   work_type: {
     datatype: 'code', scope: 'work', many: false, timed: false,

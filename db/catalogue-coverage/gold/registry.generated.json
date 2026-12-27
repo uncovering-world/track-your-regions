@@ -821,13 +821,14 @@
           "artist",
           "builder",
           "designer"
-        ]
+        ],
+        "attributable": true
       },
       "goldClass": "strict",
       "model": "stores",
       "gold": "shape",
-      "version": 1,
-      "live": "experience_makers (a place's, with roles); treasures.artists (a work's, names only)"
+      "version": 2,
+      "live": "experience_makers (a place's, with roles, and its attributed); treasures.artists (a work's, names only) and attributed_artists"
     },
     "work_type": {
       "datatype": "code",

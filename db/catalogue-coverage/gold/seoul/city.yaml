@@ -60,7 +60,7 @@ fields:
   buffer_ha: 1
   type: 1
   held_at: 1
-  maker: 1
+  maker: 2
   made: 1
   work_type: 1
   copy_of: 1

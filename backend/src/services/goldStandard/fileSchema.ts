@@ -122,6 +122,7 @@ const statementKeys = {
   lang: z.string().regex(LANG).optional(),
   months: z.string().optional(),
   ordinal: z.number().int().min(1).optional(),
+  attributed: z.literal(true).optional(),
   withdrawn: z.literal(true).optional(),
   reason: z.string().optional(),
   source: z.string().min(1).optional(),
@@ -130,7 +131,7 @@ const statementKeys = {
 
 type Statement = {
   value?: unknown; rule?: string; role?: string; from?: string; until?: string; lang?: string; months?: string;
-  ordinal?: number; withdrawn?: true; reason?: string; source?: string; note?: string;
+  ordinal?: number; attributed?: true; withdrawn?: true; reason?: string; source?: string; note?: string;
 };
 
 /** What a statement's value, rule and period say wrong of `field`. */
@@ -167,7 +168,7 @@ function roleProblems(statement: Statement, field: GoldField): string[] {
   return problems;
 }
 
-/** What a statement's months, ordinal, reason and source say wrong of `field`. */
+/** What a statement's months, ordinal, attribution, reason and source say wrong of `field`. */
 function qualifierProblems(statement: Statement, field: GoldField, window: RegExp): string[] {
   const domain = field.domain ?? {};
   const role = statement.role ?? null;
@@ -177,6 +178,7 @@ function qualifierProblems(statement: Statement, field: GoldField, window: RegEx
     problems.push(`months "${statement.months}" is no window of the year (MM[-DD]/MM[-DD], ~ for a shifting one)`);
   }
   if (statement.ordinal !== undefined && !(domain.ordinalRoles ?? []).includes(role ?? '')) problems.push('an ordinal stands only on a role that takes one');
+  if (statement.attributed && !domain.attributable) problems.push('attributed stands only on a maker');
   if (statement.reason !== undefined && !(domain.reasons ?? []).includes(statement.reason)) {
     problems.push(domain.reasons ? `reason ${statement.reason} is not one of ${domain.reasons.join(', ')}` : 'the field takes no reason');
   }

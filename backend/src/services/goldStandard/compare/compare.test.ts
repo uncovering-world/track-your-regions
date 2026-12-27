@@ -16,7 +16,7 @@ import { endsAgree } from '../edtf.js';
 import { goldRegistry } from '../registry.js';
 import { validateGold, type GoldRead, type GoldSubject } from '../validate.js';
 import { align, foldName, goldPoint, nameSimilarity } from './align.js';
-import { commonsFile, edtfEnd, madeStatement, periodOf } from './catalogue.js';
+import { commonsFile, edtfEnd, madeStatement, makerStatement, periodOf, workOf } from './catalogue.js';
 import { compareField, goldStatements } from './fields.js';
 import { compareCity, expectedWithin, renderCityReport, table, type Case, type FieldReport } from './report.js';
 import type { CatalogueSubject } from './types.js';
@@ -28,7 +28,7 @@ const LIVE = { place: liveOf('place'), work: liveOf('work') };
 const SITE = 'https://www.smb.museum/';
 
 const BERLIN: Record<string, string> = {
-  'city.yaml': 'complete: false\nfields: {name: 1, alias: 1, shape: 1, location: 1, part_of: 1, within: 1, maker: 1, held_at: 1, iconic: 1, picture: 1, construction: 1, type: 1, listed: 1}\n',
+  'city.yaml': 'complete: false\nfields: {name: 1, alias: 1, shape: 1, location: 1, part_of: 1, within: 1, maker: 2, held_at: 1, iconic: 1, picture: 1, construction: 1, type: 1, listed: 1}\n',
   'museum-island.yaml': `subject: place
 expectation: museum-island
 ids: {wikidata: Q151963}
@@ -252,6 +252,55 @@ describe('compareCity', () => {
     expect(heldAt({ value: 'place:1' })).toBe('agree');
     expect(heldAt({ value: 'place:1', from: '1990' })).toBe('differ');
     expect(heldAt({ value: 'place:3' })).toBe('differ');
+  });
+
+  describe.each([
+    ['a work', 'bust-of-nefertiti', 'Thutmose', 'artist'],
+    ['a place', 'neues-museum', 'Friedrich August Stüler', 'architect'],
+  ])('a maker held by attribution, on %s', (_, slug, name, role) => {
+    /** The maker case where the gold states `written` and the catalogue holds `held`, its marks as its tables have them. */
+    const makerCase = (written: Record<string, unknown>[], held: { name: string; attributed: boolean }[]): Case => {
+      const key = `berlin/${slug}`;
+      const base = gold.subjects.get(key)!;
+      const stated = { ...base, data: { ...base.data, statements: { ...base.data.statements, maker: written } } } as GoldSubject;
+      const [wikidata] = [base.data.ids!.wikidata].flat() as [string];
+      const catalogue = base.data.subject === 'work'
+        ? workOf({
+          id: 1, name: 'Nefertiti Bust', external_id: wikidata, image_url: null, wikipedia_url: null, treasure_type: null, is_iconic: false, found_at_item: null, made: null,
+          artists: held.map((maker) => maker.name), attributed_artists: held.filter((maker) => maker.attributed).map((maker) => maker.name),
+        })
+        : place(1, 'Neues Museum', {
+          ids: { wikidata: [wikidata], whc: [], osm: [] },
+          statements: { maker: held.map((maker) => makerStatement({ maker_label: maker.name, role, attributed: maker.attributed })) },
+        });
+      const subjects = new Map([[key, stated]]);
+      return compareCity('berlin', subjects, { maker: 2 }, registry, align('berlin', subjects, [catalogue]), LIVE, (found) => found).fields[0]!.cases[0]!;
+    };
+
+    it('agrees with a card that says attributed too', () => {
+      expect(makerCase([{ value: name, role, attributed: true }], [{ name, attributed: true }]).outcome).toBe('agree');
+    });
+
+    it('is a mistake on a card that names the maker for certain, told as a guess stated as a fact', () => {
+      expect(makerCase([{ value: name, role, attributed: true }], [{ name, attributed: false }]))
+        .toEqual({ gold: slug, outcome: 'differ', goldSays: `${name} (attributed)`, catalogueSays: `${name}: states a guess as a fact` });
+    });
+
+    it('is told the other way round where the gold is certain and the card is not', () => {
+      expect(makerCase([{ value: name, role }], [{ name, attributed: true }]))
+        .toEqual({ gold: slug, outcome: 'differ', goldSays: name, catalogueSays: `${name} (attributed): states a fact as a guess` });
+    });
+
+    it('is a maker the catalogue lacks where the card names nobody, or somebody else', () => {
+      expect(makerCase([{ value: name, role, attributed: true }], []).outcome).toBe('only in the gold');
+      expect(makerCase([{ value: name, role, attributed: true }], [{ name: 'Somebody Else', attributed: false }]))
+        .toMatchObject({ outcome: 'differ', catalogueSays: 'Somebody Else' });
+    });
+
+    it('takes a maker of one phase for certain and of another by attribution as certain', () => {
+      const both = [{ value: name, role }, { value: name, attributed: true }];
+      expect(makerCase(both, [{ name, attributed: false }]).outcome).toBe('agree');
+    });
   });
 
   it('compares the live kinds and each kind\'s statements, and lists what it could not compare', () => {
