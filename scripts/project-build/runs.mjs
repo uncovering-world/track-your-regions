@@ -14,17 +14,15 @@ import { waitUntil } from './steps.mjs';
 
 /**
  * The copies the runs read, in the order each needs the one before
- * (`docs/tech/dumps.md`). Readership names the editions whose redirects are
- * read, and folds each month with the redirects in place, so it is built
- * again once they are. The OpenStreetMap layer is cut here for the runs that
+ * (`docs/tech/dumps.md`). Readership folds each month with the redirects in
+ * place, so they come before it. The OpenStreetMap layer is cut here for the runs that
  * read it, and again after them (`AFTER_RUN_LAYER`), when the catalogue holds
  * the items whose lines and outlines it draws.
  */
 export const DUMP_ORDER = [
   { dump: 'wikidata-entities', why: 'the local Wikidata subset every run reads' },
-  { dump: 'pageviews-user', why: 'readership, which names the editions whose redirects are read' },
-  { dump: 'wikipedia-redirects', why: "those editions' redirects" },
-  { dump: 'pageviews-user', why: 'readership again, its months folded with the redirects now in place' },
+  { dump: 'wikipedia-redirects', why: "the editions' redirects readership folds with" },
+  { dump: 'pageviews-user', why: 'readership, its months folded with those redirects' },
   { dump: 'wikidata-redirects', why: "Wikidata's item redirects" },
   { dump: 'enwiki-page', why: "English Wikipedia's structure" },
   { dump: 'wikivoyage-usage', why: 'the Wikivoyage item usage in every fame score' },

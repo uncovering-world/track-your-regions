@@ -1,7 +1,7 @@
 # ADR-0258: The readership door holds what it admits, whatever the source's gate
 
 **Date:** 2026-12-15
-**Status:** Accepted
+**Status:** Accepted — decision 1 narrowed by [ADR-0334](0334-a-run-does-not-start-without-the-copies-it-reads.md): with no year of readership the run does not start
 
 ---
 
