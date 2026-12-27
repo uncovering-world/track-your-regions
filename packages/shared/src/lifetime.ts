@@ -838,6 +838,34 @@ export function samePlaceDate(a: PlaceDate | null, b: PlaceDate | null): boolean
 }
 
 /**
+ * A place's standing beside the founding of the institution it is (#3105,
+ * #3174), as the card's dates line and the curate dialog's Dates section
+ * both read it: a first start that is the founding's says nothing more, one
+ * later than the founding is when the museum came to this building
+ * (`arrived`), and every one earlier is its building's own date and stays a
+ * start, of when it was built: the Albertinum, a museum founded in 1887 in an
+ * arsenal of 1563, did not open in 1563 (#3355). Two openings that may be the same day
+ * are one: a museum that opened in 1902 does not open again on 5 May 1902.
+ * The Gemäldegalerie, founded in 1830 and at the Kulturforum since 1998,
+ * reads "Founded in 1830. In this building since 1998."; founded in 1830 and
+ * standing from 1830, it reads "Founded in 1830." alone. `stood` is the
+ * standing with that first start left out.
+ */
+export function besideFounding<D extends PlaceDate & { opening?: boolean }, P extends { from: D | null }>(
+  founded: D | null | undefined, stood: readonly P[],
+): { arrived: D | null; stood: readonly P[] } {
+  const [first] = stood;
+  const ofBuilding = (one: P): P => (founded && one.from && comparePlaceDates(one.from, founded) < 0 ? { ...one, from: { ...one.from, opening: false } } : one);
+  const apart = { arrived: null, stood: stood.map(ofBuilding) };
+  if (!founded || !first?.from) return apart;
+  const order = comparePlaceDates(first.from, founded);
+  const arrived = order > 0 ? first.from : null;
+  const oneEvent = samePlaceDate(first.from, founded) || (first.from.opening && founded.opening && order === 0);
+  if (!arrived && !oneEvent) return apart;
+  return { arrived, stood: [{ ...first, from: null }, ...stood.slice(1)] };
+}
+
+/**
  * When a work was made (`treasures.made_*`, #3354, ADR-0306): one date, or the
  * range its source dates it to, with the last date beside the first. The
  * Last Supper is dated from 1494 to 1498. The range says neither how long the
