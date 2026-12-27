@@ -1,6 +1,8 @@
 /**
  * A place's pages, in words: "Wikipedia", "Official website", "UNESCO page" (#1190).
  * An article that is not in English says its language: "Wikipedia (Türkçe)" (#1964).
+ * An official website that stands at an address for each of its languages opens in the
+ * reader's (#1799, `readerWebsite`).
  *
  * Map mode's card drew them as a bare book and a bare globe, which a visitor
  * could open but not read without hovering, and Discover's panel spelled the
@@ -22,7 +24,10 @@ import WikiIcon from '@mui/icons-material/MenuBook';
 import WebsiteIcon from '@mui/icons-material/Language';
 import HeritagePageIcon from '@mui/icons-material/AccountBalance';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
+import type { WebsiteAddress } from '../../api/client.generated';
+import { useReadingLanguages } from '../../hooks/useReadingLanguages';
 import { safeHref } from '../../utils/safeHref';
+import { readerWebsite, websiteWords } from '../../utils/websites';
 import { useReaderEdition } from './WikipediaArticleLink';
 import { wikipediaWords } from '../../utils/wikidataLinks';
 
@@ -47,18 +52,25 @@ function PlaceLink({ stored, icon, words }: { stored: string | null; icon: React
   );
 }
 
-export function PlaceLinks({ metadata }: { metadata: Record<string, unknown> | null | undefined }) {
+export function PlaceLinks({ metadata, websites }: {
+  metadata: Record<string, unknown> | null | undefined;
+  /** The addresses the website stands at, by language, as the place's read sends them. */
+  websites: WebsiteAddress[] | undefined;
+}) {
+  const { order } = useReadingLanguages();
   const wikiUrl = storedHref(metadata, 'wikipediaUrl');
   // The same article in the reader's first language ahead of English, where its item has one (#2209).
   const edition = useReaderEdition(wikiUrl);
   const websiteUrl = storedHref(metadata, 'website');
+  // Matched as stored: `safeHref` respells an address, `https://www.mauritshuis.nl` with a slash.
+  const website = readerWebsite(typeof metadata?.website === 'string' ? metadata.website : '', websites, order);
   // UNESCO's page about a World Heritage site, beside the site's own (#1538).
   const unescoUrl = storedHref(metadata, 'unescoUrl');
   return (
     <>
       <PlaceLink stored={edition?.url ?? wikiUrl} icon={<WikiIcon />} words={wikipediaWords(edition, wikiUrl)} />
-      <PlaceLink stored={websiteUrl !== wikiUrl && websiteUrl !== unescoUrl && !isWorldHeritageCentreUrl(websiteUrl ?? '') ? websiteUrl : null}
-        icon={<WebsiteIcon />} words="Official website" />
+      <PlaceLink stored={websiteUrl !== wikiUrl && websiteUrl !== unescoUrl && !isWorldHeritageCentreUrl(websiteUrl ?? '') ? website.url : null}
+        icon={<WebsiteIcon />} words={websiteWords(website.language)} />
       <PlaceLink stored={unescoUrl} icon={<HeritagePageIcon />} words="UNESCO page" />
     </>
   );

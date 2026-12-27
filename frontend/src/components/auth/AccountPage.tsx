@@ -57,7 +57,7 @@ export function AccountPage({ signedInAgain, onSignedInAgainSaid }: ReturnType<t
   const reading = (signedIn: boolean) => (
     <Paper variant="outlined" sx={{ p: 3, mt: 3 }}>
       <Typography variant="h6" component="h2" gutterBottom>
-        Wikipedia
+        Wikipedia and official websites
       </Typography>
       <Divider sx={{ mb: 2 }} />
       <ReadingLanguagesSetting signedIn={signedIn} />

@@ -29,7 +29,7 @@ describe('a Wikipedia link in the reader\'s language', () => {
   it('opens the item\'s article in the reader\'s first language and says which', async () => {
     order.current = ['ru', 'en'];
     fetchEdition.mockResolvedValue({ url: RU, language: 'ru' });
-    render(<PlaceLinks metadata={{ wikipediaUrl: ALTES }} />);
+    render(<PlaceLinks metadata={{ wikipediaUrl: ALTES }} websites={undefined} />);
 
     expect(await screen.findByRole('link', { name: 'Wikipedia (Русский)' })).toHaveAttribute('href', RU);
     expect(fetchEdition).toHaveBeenCalledWith(ALTES, ['ru']);
@@ -38,7 +38,7 @@ describe('a Wikipedia link in the reader\'s language', () => {
   it('keeps the English article where the item has none in the reader\'s languages', async () => {
     order.current = ['ja', 'en'];
     fetchEdition.mockResolvedValue(null);
-    render(<PlaceLinks metadata={{ wikipediaUrl: 'https://en.wikipedia.org/wiki/Pergamon_Altar' }} />);
+    render(<PlaceLinks metadata={{ wikipediaUrl: 'https://en.wikipedia.org/wiki/Pergamon_Altar' }} websites={undefined} />);
 
     await vi.waitFor(() => expect(fetchEdition).toHaveBeenCalled());
     expect(screen.getByRole('link', { name: 'Wikipedia' })).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Pergamon_Altar');
@@ -46,7 +46,7 @@ describe('a Wikipedia link in the reader\'s language', () => {
 
   it('asks nothing for a reader who reads English first', () => {
     order.current = ['en', 'ru'];
-    render(<PlaceLinks metadata={{ wikipediaUrl: ALTES }} />);
+    render(<PlaceLinks metadata={{ wikipediaUrl: ALTES }} websites={undefined} />);
 
     expect(screen.getByRole('link', { name: 'Wikipedia' })).toHaveAttribute('href', ALTES);
     expect(fetchEdition).not.toHaveBeenCalled();

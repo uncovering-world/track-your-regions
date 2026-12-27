@@ -1,5 +1,5 @@
 /**
- * "Read Wikipedia in" (#2209): the browser's languages shown as what links do
+ * "Read Wikipedia and official websites in" (#2209): the browser's languages shown as what links do
  * today, a change starting from them, and the way back to them.
  */
 

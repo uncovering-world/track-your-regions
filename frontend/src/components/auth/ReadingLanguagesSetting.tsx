@@ -1,6 +1,7 @@
 /**
- * "Read Wikipedia in": the languages a place's, a part's and a work's
- * Wikipedia link opens in, first choice first (#2209).
+ * "Read Wikipedia and official websites in": the languages a place's, a part's
+ * and a work's Wikipedia link opens in, first choice first (#2209), and an
+ * official website that stands at an address for each of its languages (#1799).
  *
  * A link opens the same item's article in the first of these the item has,
  * then the English one the catalogue links. With no list of one's own the
@@ -45,7 +46,7 @@ export function ReadingLanguagesSetting({ signedIn }: { signedIn: boolean }) {
   return (
     <FormControl component="fieldset" disabled={locked} sx={{ width: '100%' }}>
       <Typography component="legend" variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-        Read Wikipedia in
+        Read Wikipedia and official websites in
       </Typography>
       <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mb: 1 }}>
         {/* A plain label with its own named buttons beside it: a button inside a deletable
@@ -79,8 +80,8 @@ export function ReadingLanguagesSetting({ signedIn }: { signedIn: boolean }) {
       </Box>
       <Typography variant="caption" color="text.secondary">
         {chosen === null
-          ? 'Your browser\'s languages, then English. A link opens the article in the first of them it is written in.'
-          : 'A link opens the article in the first of these it is written in, then in English.'}
+          ? 'Your browser\'s languages, then English. A link opens the article, or the official website, in the first of them it has.'
+          : 'A link opens the article, or the official website, in the first of these it has, then in English.'}
         {' '}
         {signedIn ? 'Saved with your account, on every device you sign in on.' : 'Kept in this browser.'}
       </Typography>
