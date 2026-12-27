@@ -136,6 +136,7 @@ export function completionMessage(
     + `${progress.errors} errors${skipped}${pinsSentence(progress.pins, progress.dryRun)}`
     + visitQuestionsSentence(progress.visitQuestions, progress.dryRun)
     + timeProposalsSentence(progress.timeProposals, progress.dryRun)
+    + (progress.addresses ? addressSentence('Wikidata', progress.addresses) : '')
     + lifeMarkersSentence(progress.lifeMarkers)
     + lifeHomesSentence(progress.lifeHomes)
     + partYearsSentence(progress.partYears)
