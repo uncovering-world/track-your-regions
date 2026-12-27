@@ -55,7 +55,7 @@ items:
       notes: "Every job installs with npm ci from a tracked lockfile, whose entries carry integrity hashes. npm audit is a gate."
     python:
       status: pass
-      notes: "Two lockfiles name every library with its hashes, and every install refuses one they do not name (ADR-0297). pip-audit is a gate."
+      notes: "Two lockfiles and martin/ground/requirements.txt name every library with its hashes, and every install refuses one they do not name (ADR-0297). pip-audit is a gate."
     updates:
       status: pass
       notes: "Dependabot's alerts and security updates are on (R: security_and_analysis, R/automated-security-fixes), so a hole in an npm or pip package opens a pull request by itself. Its version updates cover one action alone, anthropics/claude-code-action (.github/dependabot.yml); what it leaves out is under actions below."
@@ -87,7 +87,7 @@ items:
     desc: "A job reaches only the secrets, permissions and machines it uses"
     token:
       status: pass
-      notes: "The default token reads (R/actions/permissions/workflow: read, cannot approve a pull request). Every workflow states its permissions: ci.yml and live-questions.yml hold contents: read, and ci.yml's Changes job also actions: read, to see on a push which jobs the merge queue has passed; the one job that writes, claude-review.yml's subscribe, runs no model and no code of the branch."
+      notes: "The default token reads (R/actions/permissions/workflow: read, cannot approve a pull request). Every workflow states its permissions: ci.yml and live-questions.yml hold contents: read, and ci.yml's Changes job also actions: read, to see on a push which jobs the merge queue has passed; two jobs write, claude-review.yml's subscribe and ground.yml's publish, and neither runs a model or code of the branch: what draws the map's relief runs in a job of its own, whose token reads, and publish is handed its files."
     secrets_per_job:
       status: pass
       notes: "CI reads two secrets, DOCKERHUB_USER and DOCKERHUB_TOKEN (read-only), each in the login step alone; a job's environment holds only whether they are set. CLAUDE_CODE_OAUTH_TOKEN is read by the two review workflows."
@@ -135,7 +135,7 @@ items:
     desc: "What is built is what is run, and it can be proved"
     artifacts:
       status: n/a
-      notes: "The pipeline publishes nothing: its artifacts are test reports: Playwright's, kept for seven days, and Lighthouse's, kept for fourteen. #1324 builds the first images people are served, and records their digests."
+      notes: "The pipeline publishes no program. It publishes the pictures of the map's relief, as a release named after their recipe, and what fetches them holds each to the sum in martin/ground/ground.sha256. Its artifacts are those pictures on their way to the release and test reports: Playwright's, kept for seven days, and Lighthouse's, kept for fourteen. #1324 builds the first images people are served, and records their digests."
     commits:
       status: partial
       issue: "#2898"

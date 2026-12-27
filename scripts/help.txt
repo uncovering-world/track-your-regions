@@ -31,7 +31,7 @@ Python (cv-python):
   lint:py:fix              Ruff lint + auto-fix
   format:py                Ruff format check
   format:py:fix            Ruff format apply
-  typecheck:py             mypy on cv-python/app and the loaders in db/
+  typecheck:py             mypy on cv-python/app, the loaders in db/ and martin/
   check:py                 lint:py + format:py + typecheck:py
   test:py                  cv-python pytest with coverage + the GADM loader tests
 
@@ -122,7 +122,7 @@ Security:
   deps:age                 What is behind its latest version, and what its publisher stops supporting (a report)
   security:py:bandit       Python SAST (Bandit) on cv-python/app and the loaders in db/
   security:py:semgrep      Semgrep SAST scan (cv-python, via Docker)
-  security:py:deps         The lockfiles of cv-python answer their sources; pip-audit on them and on db/requirements.txt
+  security:py:deps         The lockfiles of cv-python answer their sources; pip-audit on them, db/requirements.txt and martin/ground/requirements.txt
   security:py:all          Run all Python security scans
   security:image           Build every image of the stack and run the Trivy CVE scan
   security:sbom            The same scan of the backend, dump-worker, frontend and cv-python images, and what each holds as a CycloneDX file in sbom/

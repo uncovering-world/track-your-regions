@@ -605,6 +605,7 @@ describe('the CI outputs', () => {
       compose: '.env.example',
       python: 'cv-python/app/a.py',
       'db-python': 'db/gadm_levels.py',
+      'martin-python': 'martin/ground/draw.py',
       'db-image': 'db/Dockerfile',
       coverage: 'db/catalogue-coverage/expectations/rome.jsonl',
       gold: 'db/catalogue-coverage/gold/rome/colosseum.yaml',

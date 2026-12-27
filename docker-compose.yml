@@ -296,6 +296,25 @@ services:
     memswap_limit: 4g
     pids_limit: 2048
 
+  # Brings the relief Martin serves from the release this checkout names, once:
+  # what the volume holds already is kept, and a failure leaves the map without
+  # relief and the stack up (martin/ground/fetch.sh).
+  ground:
+    <<: *least-privilege
+    image: curlimages/curl:8.17.0@sha256:935d9100e9ba842cdb060de42472c7ca90cfe9a7c96e4dacb55e79e560b3ff40
+    container_name: ${STACK_NAME:-tyr-ng}-ground
+    volumes:
+      - ./martin/ground:/recipe:ro,z
+      # The image's own home, so that a new volume belongs to the user it runs as.
+      - ground:/home/curl_user
+    environment:
+      GROUND_URL: ${GROUND_URL:-}
+    entrypoint: ["sh", "/recipe/fetch.sh", "/home/curl_user"]
+    read_only: true
+    mem_limit: 256m
+    memswap_limit: 256m
+    pids_limit: 64
+
   # Martin Vector Tile Server
   # Serves MVT tiles directly from PostGIS for fast map rendering. Pinned by tag
   # and digest, so the image is the one the tiles were compared on; moving it
@@ -311,12 +330,15 @@ services:
       - "${MARTIN_PORT:-3000}:3000"
     volumes:
       - ./martin/config.yaml:/config.yaml:ro,z
+      - ground:/ground:ro
     depends_on:
       db:
         condition: service_healthy
+      ground:
+        condition: service_completed_successfully
     command: ["--config", "/config.yaml"]
     # The image names no user and would run as root. This is its `nobody`: it
-    # reads one file, writes none and listens above port 1024.
+    # reads three files, writes none and listens above port 1024.
     user: "65534:65534"
     read_only: true
     mem_limit: 2g
@@ -392,3 +414,4 @@ services:
 volumes:
   postgres18_data:
   cv_models:
+  ground:

@@ -145,6 +145,14 @@ export const INPUTS = [
       + ' pip-audit reads the versions their image carries (#1782, db/requirements.txt).',
   },
   {
+    id: 'martin-python',
+    paths: [/^martin\/.*\.py$/, 'martin/pyproject.toml', /^martin\/.*requirements\.txt$/],
+    note:
+      'What draws the files Martin serves: check:py and Bandit read it with'
+      + ' martin/’s own configuration, and pip-audit reads the versions it is'
+      + ' drawn with. It has no tests, so the Python test lane does not read it.',
+  },
+  {
     id: 'db-image',
     paths: ['db/Dockerfile'],
     note:
@@ -514,9 +522,9 @@ export const GATES = [
   // unless a commit names it (#537): no other gate reads what a document holds.
   // Every class, since a truncating write can land on any file.
   { id: 'lint:shrunk', tier: 'check', inputs: INPUTS.map((input) => input.id), command: ['node', 'scripts/check-shrunk-files.mjs'], job: 'check', setup: 'docs', uncached: BASE_SIZES },
-  { id: 'check:py', tier: 'check', inputs: ['python', 'db-python'], command: ['npm', 'run', 'check:py'], job: 'check', setup: 'python', config: ['scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },
-  { id: 'security:py:bandit', tier: 'check', inputs: ['python', 'db-python'], command: ['npm', 'run', 'security:py:bandit'], job: 'check', setup: 'python', config: ['scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },
-  { id: 'security:py:deps', tier: 'check', inputs: ['python', 'db-python', 'db-image'], command: ['npm', 'run', 'security:py:deps'], job: 'check', setup: 'python', uncached: ADVISORIES, config: ['scripts/audit-python.sh', 'scripts/lock-python.sh', 'scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },
+  { id: 'check:py', tier: 'check', inputs: ['python', 'db-python', 'martin-python'], command: ['npm', 'run', 'check:py'], job: 'check', setup: 'python', config: ['scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },
+  { id: 'security:py:bandit', tier: 'check', inputs: ['python', 'db-python', 'martin-python'], command: ['npm', 'run', 'security:py:bandit'], job: 'check', setup: 'python', config: ['scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },
+  { id: 'security:py:deps', tier: 'check', inputs: ['python', 'db-python', 'martin-python', 'db-image'], command: ['npm', 'run', 'security:py:deps'], job: 'check', setup: 'python', uncached: ADVISORIES, config: ['scripts/audit-python.sh', 'scripts/lock-python.sh', 'scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },
   { id: 'test:backend', tier: 'test', inputs: ['backend', 'web', 'shared', 'database', 'tiles', 'scripts', 'compose', 'coverage', 'gold'], command: ['node', 'scripts/test-report.mjs', 'backend-unit'], job: 'test', setup: 'node', config: ['.github/workflows/ci.yml', 'docs/tech/gates.md', 'package.json'] },
   { id: 'test:frontend', tier: 'test', inputs: ['web', 'shared', 'runners', 'compose'], command: ['node', 'scripts/test-report.mjs', 'frontend-unit'], job: 'test', setup: 'node' },
   { id: 'test:py', tier: 'test', inputs: ['python', 'db-python'], command: ['npm', 'run', 'test:py'], job: 'python-tests', setup: 'python', config: ['scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },

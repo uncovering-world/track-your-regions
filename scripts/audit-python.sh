@@ -3,7 +3,8 @@
 # What `npm run security:py:deps` asks of the Python libraries (ADR-0297): the
 # lockfiles answer their sources, and no library one names has a known
 # vulnerability. cv-python's own and its tools are read from the lockfiles; what
-# the GADM loader's image carries, from db/requirements.txt (#1782).
+# the GADM loader's image carries, from db/requirements.txt (#1782), and what
+# draws the map's relief, from martin/ground/requirements.txt.
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -24,4 +25,6 @@ for lockfile in requirements.txt requirements-dev.txt; do
   "$pip_audit" --strict --disable-pip -r "$scratch/$lockfile" --ignore-vuln GHSA-rr9w-vmjp-9cg9 || failed=1
 done
 "$pip_audit" --no-deps --disable-pip -r ../db/requirements.txt || failed=1
+# It draws pictures of its own with Pillow and opens none, so the ignore holds here too.
+"$pip_audit" --no-deps --disable-pip -r ../martin/ground/requirements.txt --ignore-vuln GHSA-rr9w-vmjp-9cg9 || failed=1
 exit "$failed"
