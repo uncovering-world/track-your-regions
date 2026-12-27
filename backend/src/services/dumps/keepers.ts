@@ -7,7 +7,8 @@
  * counts (#1650), the Wikidata items every Wikivoyage edition uses, the
  * travel-guide witness of a place a visitor goes to (#1768), English
  * Wikivoyage's articles the world-view extraction reads (#2089), what Wikimedia
- * Commons says of its pictures (#3463, ADR-0332), and the OpenStreetMap layer
+ * Commons says of its pictures (#3463, ADR-0332), the articles about famous
+ * people (#3384, ADR-0336), and the OpenStreetMap layer
  * cut from the planet (#1437, ADR-0134).
  */
 
@@ -20,6 +21,8 @@ import { buildLayer, hasCurrentPlanet, readOutlinesAgain, updateLayer } from './
 import { keptLayer } from './osm/layerRules.js';
 import { DEFAULT_EVERY_DAYS } from './osm/layerSchedule.js';
 import { scheduleOf, setScheduleOf, type CopySchedule } from './copySchedule.js';
+import { buildPersonArticles } from './personArticles/personBuild.js';
+import { latestPersonArticles } from './personArticles/personTables.js';
 import type { ReadOptions } from './read.js';
 import { buildReadership, latestReadership, readershipArchives, refuseOverlappingYear } from './readership/readershipBuild.js';
 import { buildRedirects } from './wikipedia/redirectBuild.js';
@@ -161,7 +164,7 @@ export interface Keeper {
   followsInputs?: true;
   /**
    * False for a copy no sync run reads: English Wikivoyage's articles, which
-   * the world-view extraction reads. A run's row does not name it (#2415).
+   * the world-view extraction reads, and the articles about famous people. A run's row does not name it (#2415).
    */
   readByRuns?: false;
 }
@@ -173,7 +176,8 @@ export interface Keeper {
  * published monthly, and a week's interval brings it in soon after. The articles
  * about houses are cut from some 170 GB, and what one says of who lived there
  * seldom changes, so an admin starts their build (ADR-0300); the files of
- * Wikimedia Commons, some 150 GB, are the same (ADR-0332).
+ * Wikimedia Commons, some 150 GB, are the same (ADR-0332). So are the articles
+ * about famous people, read by thousands of requests to the host (ADR-0336).
  */
 const scheduled = (dump: DumpKey, defaultEveryDays: number | null): Keeper['schedule'] => ({
   defaultEveryDays,
@@ -225,6 +229,11 @@ const KEEPERS: Partial<Record<DumpKey, Keeper>> = {
     title: 'Articles about houses', feeds: 'Famous people\'s houses finds in them whose home a house was.', build: buildArticles, latest: latestArticles,
     samples: false, fromCopy: false, keepsAsItGoes: true,
     schedule: scheduled('wikipedia-articles', BY_HAND),
+  },
+  'person-articles': {
+    title: 'Articles about famous people', feeds: 'Nothing reads it yet. The places of famous people\'s lives will be read in it.', build: buildPersonArticles, latest: latestPersonArticles,
+    samples: false, fromCopy: false, readByRuns: false,
+    schedule: scheduled('person-articles', BY_HAND),
   },
   'commons-files': {
     title: 'Pictures on Wikimedia Commons', feeds: 'Famous people\'s markers and houses take from it the photo of a place whose source names none. It also tells what a plaque says where the map does not.',

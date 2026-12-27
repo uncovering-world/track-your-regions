@@ -7,8 +7,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import type { DumpFile } from './catalog.js';
-import { openStream } from './fetch.js';
-import { countLines, CutDownload, holdVerifiedCopy, readDump, sizeWords, type DumpConsumer } from './read.js';
+import { hostFailure, openStream } from './fetch.js';
+import { countLines, CutDownload, holdVerifiedCopy, isDamagedRead, readDump, readStreams, sizeWords, type DumpConsumer } from './read.js';
 import { ScopeReader } from './wikidata/scopeReader.js';
 import { storedZip } from './zipEntries.fixtures.js';
 
@@ -48,6 +48,9 @@ const files = new Map<string, Buffer>([
   ['/unesco-20261208-whc001.json', Buffer.from(WHC001)],
   ['/unesco-20261209-whc001.json', Buffer.from('{"error_code":"ODSQLError"}')],
 ]);
+/** Two bzip2 streams end to end, as a multistream dump is written. */
+const STREAMS = ['one\nпервый\n', 'two\n'].map(text => execFileSync('/usr/bin/bzip2', ['-c'], { input: Buffer.from(text) }));
+files.set('/multistream.xml.bz2', Buffer.concat(STREAMS));
 /** Every request the host was sent, with the range it asked for. */
 const asked: string[] = [];
 /** How many more requests of a file the host cuts halfway through (#2419), as dumps.wikimedia.org closed long downloads on 2026-11-10. */
@@ -546,5 +549,30 @@ describe("the host's connection cap", () => {
     } finally {
       for (const stream of held) stream.destroy();
     }
+  });
+});
+
+describe('reading some streams of a file of many (ADR-0336)', () => {
+  const multistream = file.bind(null, '/multistream.xml.bz2');
+  const [first, second] = STREAMS.map(({ length }) => length);
+
+  it('reads one stream by its bytes, and streams end to end as one text', async () => {
+    expect(await readStreams(multistream(), first, first + second - 1, signal())).toBe('two\n');
+    expect(asked.at(-1)).toBe(`GET /multistream.xml.bz2 bytes=${first}-${first + second - 1}`);
+    expect(await readStreams(multistream(), 0, first + second - 1, signal())).toBe('one\nпервый\ntwo\n');
+  });
+
+  it('refuses a stream that does not end where it was said to, or start there', async () => {
+    const short = await readStreams(multistream(), 0, first - 2, signal()).catch((error: unknown) => error);
+    expect(isDamagedRead(short)).toBe(true);
+    expect((short as Error).message).toContain('multistream.xml.bz2 from byte 0: bzip2 failed');
+    expect(isDamagedRead(await readStreams(multistream(), 3, first - 1, signal()).catch((error: unknown) => error))).toBe(true);
+  });
+
+  it('says the network cut a range that came short, and never reads the half that came', async () => {
+    severing.set('/multistream.xml.bz2', 1);
+    expect(hostFailure(await readStreams(multistream(), 0, first - 1, signal()).catch((error: unknown) => error))).toBe('closed');
+    // The host's file ends before the range does.
+    expect(hostFailure(await readStreams(multistream(), first, first + second + 9, signal()).catch((error: unknown) => error))).toBe('closed');
   });
 });

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   contentDirectories, datedDirectories, dumpNamed, md5Of, NotOnHost, sha1Of, sha256Of, wikipediaTableFile, wikiRunFile, type TextReader,
+  multistreamFiles,
   searchIndexPartOf,
   searchIndexParts,
   searchIndexRuns,
@@ -166,6 +167,35 @@ describe('the dump catalog', () => {
       await expect(parts()).rejects.toThrow('lists no part');
       await expect(searchIndexParts(pages({}), '../enwiki', '20261220')).rejects.toThrow('Refusing');
     });
+  });
+
+  it('takes the joined index of English Wikipedia\'s articles, and pairs each edition\'s index with its articles (ADR-0336)', async () => {
+    const host = 'https://dumps.wikimedia.org';
+    const [index, articles] = ['pages-articles-multistream-index.txt.bz2', 'pages-articles-multistream.xml.bz2'];
+    // As enwiki's status file of 2026-12-01 gives them: the parts in one job, the joined pair in the next.
+    const status = (wiki: string, joined: string) => JSON.stringify({ jobs: {
+      articlesmultistreamdump: { status: 'done', files: { [`${wiki}-20261201-pages-articles-multistream1.xml-p1p41242.bz2`]: { size: 301862734, sha1: SHA } } },
+      articlesmultistreamdumprecombine: { status: joined, files: {
+        [`${wiki}-20261201-${articles}`]: { size: 27131096080, sha1: SHA }, [`${wiki}-20261201-${index}`]: { size: 286507574, sha1: SHA },
+      } },
+    } });
+    const read = pages({
+      [`${host}/enwiki/`]: '<a href="20261201/">a</a>', [`${host}/enwiki/20261201/dumpstatus.json`]: status('enwiki', 'done'),
+      [`${host}/ukwiki/20261201/dumpstatus.json`]: status('ukwiki', 'in-progress'),
+    });
+    const people = dumpNamed('person-articles')!;
+    const own = await people.resolve(read, noSize);
+    expect(own).toEqual({
+      key: 'person-articles', fileName: `enwiki-20261201-${index}`, url: `${host}/enwiki/20261201/enwiki-20261201-${index}`, date: '2026-12-01',
+      checksum: { kind: 'sha1', value: SHA }, expectedBytes: 286507574, compression: 'bzip2',
+    });
+    expect(await multistreamFiles(read, 'enwiki', '20261201')).toMatchObject({ index: own, articles: { fileName: `enwiki-20261201-${articles}`, expectedBytes: 27131096080 } });
+    expect(await multistreamFiles(read, 'ukwiki', '20261201')).toBeNull();
+    expect(people.isFileName(`enwiki-20261201-${index}`)).toBe(true);
+    expect(people.isFileName(`ruwiki-20261201-${index}`)).toBe(false);
+    expect(people.readsAlso!(`ruwiki-20261201-${index}`)).toBe(true);
+    // The articles are never held, only read by ranges.
+    expect(people.readsAlso!(`ruwiki-20261201-${articles}`)).toBe(false);
   });
 
   it('takes the first file of the newest run that has finished the files of Wikimedia Commons (ADR-0332)', async () => {
