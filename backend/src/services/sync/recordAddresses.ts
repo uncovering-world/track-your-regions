@@ -1,7 +1,8 @@
 /**
  * What a run says of the addresses of its places, and how it writes that on
- * their records (#1193, ADR-0312): the houses of Famous people's places
- * (`lifeHomes/houseAddresses.ts`) go through here. Which address a place shows
+ * their records (#1193, ADR-0312): Art Museums (`museum/museumAddresses.ts`)
+ * and the houses of Famous people's places (`lifeHomes/houseAddresses.ts`) go
+ * through here. Which address a place shows
  * is the catalogue's rule, and a curator's own comes before every source's.
  *
  * A source answers one of three things of a place: its address; none, which
