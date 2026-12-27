@@ -411,6 +411,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0332](0332-wikimedia-commons-is-read-whole-from-its-weekly-search-index.md) | Wikimedia Commons is read whole from its weekly search index | Accepted — decisions 3 and 4 narrowed by [0337](0337-a-famous-persons-place-takes-a-photo-that-names-them-in-full.md) | 2026-12-27 |
 | [0333](0333-the-heat-is-stepped-and-madder.md) | The heat is drawn in steps, in madder | Accepted | 2026-12-26 |
 | [0334](0334-a-run-does-not-start-without-the-copies-it-reads.md) | A run does not start without the copies it reads | Accepted | 2026-12-27 |
+| [0336](0336-where-a-famous-person-lived-and-worked-is-read-in-their-biographies.md) | Where a famous person lived and worked is read in their biographies | Accepted | 2026-12-27 |
 | [0337](0337-a-famous-persons-place-takes-a-photo-that-names-them-in-full.md) | A famous person's place takes a photo that names them in full | Accepted | 2026-12-27 |
 | [0338](0338-a-visit-that-names-no-part-says-some-of-its-places.md) | A visit that names no part says "Some of 182 places", and the way to name them stays | Accepted | 2026-12-27 |
 | [adr-template](adr-template.md) | — Template — | — | — |
