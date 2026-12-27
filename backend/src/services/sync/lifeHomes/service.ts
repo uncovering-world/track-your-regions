@@ -23,6 +23,10 @@
  * (ADR-0143), and a person's marker within 150 m becomes the house
  * (`controllers/experience/lifeHouseJoin.ts`). It runs alone, never in the place pass.
  *
+ * Each house gets the address Wikidata gives it and the one the map gives the
+ * marker at it (`houseAddresses.ts`, ADR-0312). Neither waits for a curator,
+ * and neither is a change of the place in the run's report.
+ *
  * It reads no dates of a house: one pulled down is still where somebody lived
  * (ADR-0293 decision 8).
  */
@@ -41,7 +45,7 @@ import { whoTheyWere, type WhoTheyWere } from '../places/whoTheyWere.js';
 import { latestArticles } from '../../dumps/houseArticles/articleTables.js';
 import { subsetPlacedPoolOfIds } from '../subset/publicArt.js';
 import { subsetRunner } from '../subset/reader.js';
-import { subsetRunDoor, unreadOnSubset } from '../subset/runDoor.js';
+import { subsetRunDoor, unreadOnSubset, wikidataReadDay } from '../subset/runDoor.js';
 import type { FetchResult, ProcessItemResult, SyncRunContext, SyncServiceConfig } from '../syncContract.js';
 import { orchestrateSync } from '../syncOrchestrator.js';
 import type { SyncProgress, SyncRunOptions } from '../types.js';
@@ -57,6 +61,7 @@ import { heldLifePlace, livesAfter, madeOf } from '../lifeMarkers/lifePlace.js';
 import { studiedOnly } from '../lifeMarkers/studies.js';
 import { articleOf, databaseArticles, type ArticleStore } from './articleStore.js';
 import { isTheirMuseum, type ChosenHome, type HeldHomes, type HomeLife, type HomePlace } from './choice.js';
+import { addressesOfHouses, NO_ADDRESSES, renewOtherAddresses, writeHouseAddresses, type HouseAddresses } from './houseAddresses.js';
 import { homeKey } from './homeText.js';
 import { chooseCheckedHomes, type CheckedHomes } from './namesakes.js';
 import { candidateHomes, heldHomes } from './pool.js';
@@ -119,6 +124,7 @@ interface RunState {
   /** The markers of the kind no house has taken yet, and what joins them with the houses near them. */
   markers: LifePlace[];
   joinMarkers: JoinMarkers;
+  addresses: HouseAddresses;
 }
 
 /**
@@ -200,9 +206,14 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
   state.markers = await placesOfSource(LIFE_MARKERS_SOURCE_ID);
   state.stored = await readStoredCredits(LIFE_HOMES_SOURCE_ID);
   state.credits = await creditsForRun(items.map(({ facts }) => facts.imageUrl), progress);
+  const readAt = await wikidataReadDay(LIFE_HOMES_SOURCE_ID);
+  const { said, tally } = await addressesOfHouses(items.map(houseOf), listed, state.markers, readAt);
+  state.addresses = said;
+  if (!progress.dryRun) await renewOtherAddresses(items.map(({ place }) => place.item), readAt);
   progress.lifeHomes = {
     articles, standing: standing.length, waiting, noArticle, unknown: unknown.size, why: unreadWhy, actsUnread, namesakes, posts, undrawn,
     studied: homes.length - items.length,
+    addresses: tally,
     calls: run.spend.calls, usd: usdOfTokens(run.spend.inputTokens), limitUsd: run.spend.mostUsd,
   };
   return {
@@ -249,6 +260,9 @@ export function subjectsOfHome(
   });
 }
 
+const houseOf = ({ facts, place, lives }: WrittenHome): House =>
+  ({ externalId: place.item, lon: facts.lon, lat: facts.lat, people: lives.map(({ person }) => person) });
+
 /** Joins the house with the markers that are it, which no later house then takes. Answers whether one waits for the house to be written. */
 async function joinWith(state: RunState, house: House, syncLogId: number | null): Promise<boolean> {
   const { left, waiting } = await state.joinMarkers([house], state.markers, syncLogId);
@@ -259,7 +273,7 @@ async function joinWith(state: RunState, house: House, syncLogId: number | null)
 async function writeHome(state: RunState, home: WrittenHome, context: SyncRunContext): Promise<ProcessItemResult> {
   const { facts, place: { item } } = home;
   const commemorates: Commemorates = { via: LIFE_HOUSE, subjects: subjectsOfHome(home, state) };
-  const house = { externalId: item, lon: facts.lon, lat: facts.lat, people: home.lives.map(({ person }) => person) };
+  const house = houseOf(home);
   const waits = !context.dryRun && await joinWith(state, house, context.syncLogId);
   const held = await heldLifePlace(pool, { sourceId: LIFE_HOMES_SOURCE_ID, ref: item });
   const { type, types } = madeOf(held, livesAfter(held, commemorates))!;
@@ -290,13 +304,16 @@ async function writeHome(state: RunState, home: WrittenHome, context: SyncRunCon
     subjects: { commemorates, depicts: null },
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
   if (waits) await joinWith(state, house, context.syncLogId);
-  if (!context.dryRun && groundMoved) context.onLocationsChanged(experienceId);
+  if (!context.dryRun) {
+    if (groundMoved) context.onLocationsChanged(experienceId);
+    await writeHouseAddresses(item, state.addresses);
+  }
   return { outcome: changeSet.changeType, experienceId: experienceId || null, nameSnapshot, changeSet, returnedFromMissing };
 }
 
 /** The source's run, as the orchestrator takes it. */
 export function lifeHomesSource(joinMarkers: JoinMarkers): SyncServiceConfig<WrittenHome> {
-  const state: RunState = { credits: new Map(), stored: new Map(), acts: new Map(), who: new Map(), markers: [], joinMarkers };
+  const state: RunState = { credits: new Map(), stored: new Map(), acts: new Map(), who: new Map(), markers: [], joinMarkers, addresses: NO_ADDRESSES };
   return {
     sourceId: LIFE_HOMES_SOURCE_ID,
     logPrefix: LOG_PREFIX,

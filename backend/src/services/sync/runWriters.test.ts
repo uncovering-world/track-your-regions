@@ -110,6 +110,8 @@ const OUTSIDE: Record<string, string> = {
   'osm/liveOutlines.ts:readLiveOutlines': VIEW,
   'osm/placesOutlines.ts:readPlacesOutlines': VIEW,
   'services/dumps/osm/layerBuild.ts:linesFrom': VIEW,
+  'lifeHomes/houseAddresses.ts:writeHouseAddresses': 'the address Wikidata gives a house and the map\'s of the marker at it: every value passes unasked, and a curator\'s own stands before it (#1193, ADR-0312 decision 4)',
+  'lifeHomes/houseAddresses.ts:renewOtherAddresses': 'Wikidata\'s address on a record that is no house any more, which passes as a house\'s does (#1193, ADR-0312 decision 4)',
   'lifeMarkers/service.ts:writeMarker': 'the map\'s address of a marker, which follows from the position already accepted and never waits (ADR-0312 decision 3)',
   'places/personPortraits.ts:refreshPortraits': 'a famous person\'s portrait, which is no fact of a place and waits for nobody (ADR-0313 decision 5)',
 };
