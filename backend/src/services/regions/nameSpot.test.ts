@@ -50,6 +50,15 @@ describe('nameSpots', () => {
     expect(Math.abs(turnOf(line))).toBeLessThan(60);
   });
 
+  it('runs a name along a long land, and keeps it level in a round one that lies as much aslant', async () => {
+    // Two boxes turned by 30 degrees: over twice as long as wide, and one and a third.
+    const box = (long: number, wide: number) => land(...([[-long, -wide], [long, -wide], [long, wide], [-long, wide]] as const)
+      .map(([x, y]): [number, number] => [x * 0.866 - y * 0.5, x * 0.5 + y * 0.866]));
+    const rise = async (outline: string) => { const { line } = (await spotOf('Burgenland', outline)).rows[0]; return line.at(-1)![1] - line[0][1]; };
+    expect(await rise(box(2.2, 1))).toBeGreaterThan(0.5);
+    expect(await rise(box(2, 1.5))).toBe(0);
+  });
+
   it('bends the way the land does', async () => {
     expect(turnOf((await spotOf('Along the bay', BOW)).rows[0].line)).toBeGreaterThan(15);
   });
