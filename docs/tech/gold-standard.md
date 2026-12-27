@@ -568,6 +568,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   which point was off. A part of a ground takes its own point from the map, not the ground's.
 - **An outline comes from OpenStreetMap where it draws the place, and from another open source where it does not**
   (#3430). The gold is not tied to what the catalogue reads.
+  - A big park or range can reach beyond a city's extract of the map and be missing from it, as Bolivia's Amboró was. It is
+    looked up by its item in the copy of the map in the development database (`workbench.osm_objects`) first.
   - What counts: open data of a city, region or state, a statistics office's bounds of a town or a quarter, a register
     of protected areas or heritage zones, a site's own published layer.
   - What does not: a shape drawn by hand or traced from a picture, a box or a circle round a point, a dataset made from
@@ -711,6 +713,9 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - A founding told by tradition carries `?`, and its note says so. A legend with no year is prose.
   - A house is not founded: its beginning is its `construction` and its `stood`. A shop that moved states the
     year the business began as `founded`, and the years at this address as its `use`.
+  - A decree that allows a building dates neither its `construction` nor its `stood`, and the first year a house is heard of
+    is no beginning: Santa Cruz's Mercado Los Pozos, allowed in 1979, and the house of El Aljibe, known in 1880. Both are
+    `stood: true`, and the notes tell the year.
   - The catalogue holds a founding of an institution alone, which its curator dates on an art museum's card.
     So the field is `acceptable`, and a quarter's founding is held to nothing yet.
 - **A work states when it was made (`made`)**, as its museum or another page dates it: `from` alone for one date, `from`
@@ -885,6 +890,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     edition a primary page gives, one edition and no more.
     It may still be to come. Its note then says "announced", and which edition a page shows to have been held last:
     Auckland's Lantern Festival of 18 to 21 February 2027, and before it the one of 26 February to 1 March 2026.
+    The press tells of a feast days ahead as if it were held, so only a page written after it shows that it was: Santa
+    Cruz's food fair of 6 September 2026 stood on pages of the 3rd and the 4th.
     A feast by a calendar of sun and moon keeps to a month or two, so it has its season: Diwali is `held:10/11`. One by
     a calendar of the moon alone goes round the whole year, and is a gap of the class `moving-season`: the Eid at
     Delhi's Jama Masjid.
