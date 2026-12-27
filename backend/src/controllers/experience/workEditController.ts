@@ -31,6 +31,7 @@ import { userAgent } from '../../config/userAgent.js';
 import type { FieldChange } from '../../services/sync/changeSet.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
+import { releasedBy, requireAsLeft, restoresDetail, valuesOf, withPins, type Restoration } from './editRestoration.js';
 import { correctWork, lockWork, type HeldMakers, type StoredWork } from './workWriter.js';
 
 /**
@@ -79,9 +80,23 @@ function withClaims(stored: string[], added: Claim[]): string[] {
 }
 
 export async function editWork(
-  { params: { id: experienceId, treasureId }, body: { name, artists, attributedArtists = [], made: madeDay, imageUrl }, caller }: {
+  { params: { id: experienceId, treasureId }, body, caller }: {
     params: z.output<typeof workEditParamsSchema>; body: z.output<typeof editWorkBodySchema>; caller: Express.User;
   },
+): Promise<WorkEditResult> {
+  return writeWorkEdit(experienceId, treasureId, body, caller);
+}
+
+/**
+ * Write a correction with its scope check, its locks and its history row: a
+ * curator's, or one that puts back the old values of the correction `restoring`
+ * names. No column of a work is derived from its sources, so a field handed back
+ * holds the old value until the next run writes its own.
+ */
+export async function writeWorkEdit(
+  experienceId: number, treasureId: number,
+  { name, artists, attributedArtists = [], made: madeDay, imageUrl }: z.output<typeof editWorkBodySchema>, caller: Express.User,
+  restoring?: Restoration,
 ): Promise<WorkEditResult> {
   const userId = caller.id;
   const userRole = caller.role;
@@ -163,6 +178,10 @@ export async function editWork(
     // an unlocked read and this write would be undone by the rewrite below.
     const before = await lockWork(client, locked.lock, treasureId);
     if (!before) throw notFound('Work not found in this experience');
+    const claimsBefore = before.curated_fields ?? [];
+    await requireAsLeft(client, restoring, { rowPlaceId: experienceId, treasureId }, { values: valuesOf({ ...before }), claims: claimsBefore }, caller);
+    const released = releasedBy(restoring);
+    const curatedFields = withClaims(claimsBefore, claims).filter(claim => !released.includes(claim));
 
     // Asked of the date held, since an end the curator left as it was keeps its span and circa.
     const made = madeDay && correctedMade(before.made, madeDay);
@@ -170,7 +189,7 @@ export async function editWork(
 
     await correctWork(client, locked.lock, treasureId, {
       name, makers, made, picture, credit,
-      curatedFields: withClaims(before.curated_fields ?? [], claims),
+      curatedFields,
     });
 
     // Only the keys this edit actually changed. The queue's claim attribution
@@ -181,15 +200,18 @@ export async function editWork(
       experienceId, curatorId: userId, action: 'work_edited', regionId: logRegionId,
       details: {
         treasureId,
-        ...(name === undefined ? {} : { name: { old: before.name, new: name } }),
-        ...makersEdit(before, makers),
-        ...(made === undefined ? {} : { made: { old: before.made, new: made } }),
-        // Under the column's name, as its three neighbours are: the trail is
-        // read by asking whether it names a column. The credit is not a second
-        // entry — it has no claim of its own here and moved as part of this one.
-        ...(picture === undefined
-          ? {}
-          : { image_url: { old: before.image_url, new: picture } }),
+        ...withPins({
+          ...(name === undefined ? {} : { name: { old: before.name, new: name } }),
+          ...makersEdit(before, makers),
+          ...(made === undefined ? {} : { made: { old: before.made, new: made } }),
+          // Under the column's name, as its three neighbours are: the trail is
+          // read by asking whether it names a column. The credit is not a second
+          // entry — it has no claim of its own here and moved as part of this one.
+          ...(picture === undefined
+            ? {}
+            : { image_url: { old: before.image_url, new: picture } }),
+        }, claimsBefore, curatedFields),
+        ...restoresDetail(restoring),
       },
     });
     await client.query('COMMIT');

@@ -23,7 +23,6 @@ import {
   PointNamesakesAnswer,
   MergeProposalsAnswered,
   MergeProposalTakenBack,
-  CurationLog,
   PointItemTakenBack,
   CatalogueRefusalTakenBack,
   DeclineHeldResult,
@@ -111,7 +110,6 @@ import {
   removeExperienceFromRegion,
   createManualExperience,
   editExperience,
-  getCurationLog,
   getReviewQueue,
   setRunAside,
   bringRunBack,
@@ -475,15 +473,6 @@ export const experienceCurationRoutes = [
     params: idParamSchema,
     response: PictureClasses,
     handler: getPictureClasses,
-  }),
-
-  // Get curation log for an experience
-  defineRoute({
-    method: 'get', path: '/:id/curation-log', access: 'curator', cache: 'no-store',
-    summary: 'Get who curated an experience and how, limited to the regions the caller covers',
-    params: idParamSchema,
-    response: CurationLog,
-    handler: getCurationLog,
   }),
 
   // Records that the reader has now seen these chips. A POST because it writes:

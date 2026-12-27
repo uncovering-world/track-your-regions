@@ -257,7 +257,8 @@ describe('editWork', () => {
     const details = JSON.parse(String(log.params[4]));
     expect(details).toEqual({
       treasureId: TREASURE_ID,
-      artists: { old: ['Agasias of Ephesus', 'Nicolas Cordier'], new: ['Agasias of Ephesus'] },
+      // Nobody held the makers before this edit, which its take-back gives back (#958).
+      artists: { old: ['Agasias of Ephesus', 'Nicolas Cordier'], new: ['Agasias of Ephesus'], pinned: { before: false, after: true } },
     });
     // A key present and null would make this edit answer for the title too.
     expect(Object.keys(details)).not.toContain('name');
@@ -274,6 +275,7 @@ describe('editWork', () => {
     expect(only(queries, 'UPDATE treasures').params.slice(20)).toEqual([['Agasias of Ephesus']]);
     expect(JSON.parse(String(only(queries, 'experience_curation_log').params[4])).artists).toEqual({
       old: ['Agasias of Ephesus', 'Nicolas Cordier'], new: ['Agasias of Ephesus'], attributed: { old: [], new: ['Agasias of Ephesus'] },
+      pinned: { before: false, after: true },
     });
   });
 
@@ -295,6 +297,7 @@ describe('editWork', () => {
     expect(details.made).toEqual({
       old: { year: -100, month: null, day: null, span: null, circa: true },
       new: { year: -100, month: null, day: null, span: null, circa: false },
+      pinned: { before: false, after: true },
     });
   });
 
@@ -408,7 +411,7 @@ describe('editWork', () => {
     const details = JSON.parse(String(only(queries, 'experience_curation_log').params[4]));
     expect(details).toEqual({
       treasureId: TREASURE_ID,
-      image_url: { old: null, new: COMMONS_FILE },
+      image_url: { old: null, new: COMMONS_FILE, pinned: { before: false, after: true } },
     });
   });
 

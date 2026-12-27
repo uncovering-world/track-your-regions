@@ -14654,56 +14654,6 @@
         }
       }
     },
-    "/api/experiences/{id}/curation-log": {
-      "get": {
-        "operationId": "getExperiencesByIdCurationLog",
-        "summary": "Get who curated an experience and how, limited to the regions the caller covers",
-        "tags": [
-          "experiences"
-        ],
-        "description": "Requires a curator or an admin.",
-        "x-access": "curator",
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CurationLog"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/experiences/new-badges/seen": {
       "post": {
         "operationId": "postExperiencesNewBadgesSeen",
@@ -19363,6 +19313,116 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/KindRule"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/curation-log": {
+      "get": {
+        "operationId": "getExperiencesByIdCurationLog",
+        "summary": "Get who curated an experience and how, limited to the regions the caller covers",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurationLog"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/curation-log/{logId}/take-back": {
+      "post": {
+        "operationId": "postExperiencesByIdCurationLogByLogIdTakeBack",
+        "summary": "Put back the old values of one edit in an experience's history, refused where one has changed since",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "logId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EditTakenBack"
                 }
               }
             }
@@ -32235,6 +32295,48 @@
             ]
           }
         }
+      },
+      "EditTakenBack": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true
+          },
+          "experienceId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "stands": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "The field by its name in the act's details."
+                },
+                "value": {
+                  "description": "What the place holds now, in the shape the log writes it."
+                }
+              },
+              "required": [
+                "field",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The restored fields that show another value than the old one: they went back to their sources, which give this now."
+          }
+        },
+        "required": [
+          "success",
+          "experienceId",
+          "stands"
+        ],
+        "additionalProperties": false,
+        "description": "A curator's edit taken back (#958): every field it changed holds its old value, and the pin it had before the edit."
       },
       "EditWorkBody": {
         "type": "object",

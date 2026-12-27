@@ -345,7 +345,7 @@ describe('the address a curator gives a place (ADR-0312, #1193)', () => {
     await edit({ address });
     expect((await edit({ address: null })).curatedFields).not.toContain('address');
     expect(await shown(HOUSE)).toEqual(FROM_MAP);
-    expect(await logged()).toEqual({ address: { old: address || null, new: 'Mountain Lane 19', handedBack: true } });
+    expect(await logged()).toEqual({ address: { old: address || null, new: 'Mountain Lane 19', handedBack: true, pinned: { before: true, after: false } } });
     await marker('Berggasse 21');
     expect(await text()).toBe('Berggasse 21');
   });
