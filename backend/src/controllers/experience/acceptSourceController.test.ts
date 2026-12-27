@@ -509,7 +509,7 @@ describe('acceptSourceValue', () => {
       makeRes() as never,
     );
 
-    expect(creditForOneImage).toHaveBeenCalledWith(PICTURE, expect.any(String));
+    expect(creditForOneImage).toHaveBeenCalledWith(PICTURE, expect.any(String), expect.anything());
     const update = queries.find(q => q.sql.includes('UPDATE experiences'))!;
     expect(update.params).toContain(JSON.stringify({ website: 'https://curator.example', imageCredit: COMMONS_CREDIT }));
   });

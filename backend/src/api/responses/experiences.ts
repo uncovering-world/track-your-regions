@@ -13,7 +13,7 @@ import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { TEXT_SOURCES } from '@tyr/shared/textCredits';
 import { DATE_SPANS, LINK_ENDINGS, LISTING_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
-import { ImageCredit, ListedImageCredit } from './imageCredit.js';
+import { ImageCredit, ImageShape, ListedImageCredit } from './imageCredit.js';
 import { PlaceLine } from './placeCards.js';
 import {
   AttributedArtists, CommemoratedSubject, InscriptionTyped, ListedPersonPortrait, MarkedLife, PersonKnownWorldwide, PersonPortrait, PlaceMaker, PortraitChoice,
@@ -291,6 +291,7 @@ export const Experience = z.strictObject({
     'Only on a row a list with `cards` sent without its card: the place has a picture. Its `image_url` and'
     + ' `image_credit` are then absent, and so is a `subtitle` the row can wait for, and `GET /cards` gives them (#3718).',
   ),
+  image_shape: ImageShape,
   in_danger: z.boolean(),
   danger_since: z.number().int().nullable()
     .describe('The year the site was listed in danger. Null where the listing carries no year.'),

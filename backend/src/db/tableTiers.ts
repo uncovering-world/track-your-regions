@@ -171,6 +171,7 @@ export const TABLE_TIERS: Record<RelationName, Tier> = {
   region_map_images: 'workbench',
   region_match_suggestions: 'serving',
   region_member_effective_geom: 'serving',
+  picture_shapes: 'serving',
   region_member_group_assignments: 'serving',
   region_members: 'serving',
   region_render_geom: 'serving',

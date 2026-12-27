@@ -33,3 +33,8 @@ export const ListedImageCredit = ImageCredit.extend({
   ),
 }).describe('Who a picture is credited to, as a region\'s list and pins send it (#657).');
 export type ListedImageCredit = z.infer<typeof ListedImageCredit>;
+
+export const ImageShape = z.number().positive().optional().describe(
+  'The picture\'s width over its height, to two decimals, so that a list can lay it out whole before it has loaded'
+  + ' (#3700): 0.67 for a photograph taken upright. Absent where nobody has read it, and where there is no picture.',
+);

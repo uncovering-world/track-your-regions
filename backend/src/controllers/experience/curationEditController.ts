@@ -12,8 +12,8 @@ import type { editExperienceBodySchema, idParamSchema } from '../../types/index.
 import type { UserRole } from '../../types/auth.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { METADATA_CLAIM_PREFIX } from '../../services/sync/changeSet.js';
-import { creditForOneImage, type ImageCredit } from '../../services/sync/imageCredit.js';
-import { userAgent } from '../../config/userAgent.js';
+import { creditOfChosen } from '../../services/sync/commonsCredits.js';
+import type { ImageCredit } from '../../services/sync/imageCredit.js';
 import {
   isStorableHttpUrl, isDisplayablePictureUrl, STORABLE_HTTP_URL_MESSAGE, DISPLAYABLE_PICTURE_URL_MESSAGE,
 } from '../../types/urlSafety.js';
@@ -559,12 +559,7 @@ export async function writeEdit(
   // come back inside five seconds; the write below is the same either way.
   const imageUpdate = payload.updates.find((u) => u.column === 'image_url');
   if (imageUpdate) {
-    payload.imageCredit = await creditForOneImage(
-      typeof imageUpdate.value === 'string' ? imageUpdate.value : null,
-      // A curator is waiting on this save, so the header carries no bot marker,
-      // unlike the same read inside a run (#864).
-      userAgent(),
-    );
+    payload.imageCredit = await creditOfChosen(typeof imageUpdate.value === 'string' ? imageUpdate.value : null);
   }
 
   // `pool.query('BEGIN')` does NOT pin a connection — each call checks out

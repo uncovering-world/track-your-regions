@@ -27,8 +27,8 @@ import { resolveExperienceScope } from './experienceScope.js';
 import { correctPlace as writeCorrection, lockPlaces, type LockedExperience, type PlaceCorrection } from '../../db/experienceWriter.js';
 import { followTheirRecords } from '../../db/partFieldsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
-import { userAgent } from '../../config/userAgent.js';
-import { creditForOneImage, type ImageCredit } from '../../services/sync/imageCredit.js';
+import { creditOfChosen } from '../../services/sync/commonsCredits.js';
+import type { ImageCredit } from '../../services/sync/imageCredit.js';
 import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { answeringPlaceOfSql } from '../../db/placeWholes.js';
 import { releaseConflictRefusals } from './conflictDecisions.js';
@@ -205,7 +205,7 @@ export async function writePlaceCorrection(
   // Whose photograph the new one is, asked before the transaction opens: a
   // request to Commons is not something to hold a lock across. A curator's
   // save, not a run: no bot marker (#864).
-  const credit: ImageCredit | null = edit.picture ? await creditForOneImage(edit.picture, userAgent()) : null;
+  const credit: ImageCredit | null = edit.picture ? await creditOfChosen(edit.picture) : null;
 
   const client = await pool.connect();
   let unusable: Error | undefined;

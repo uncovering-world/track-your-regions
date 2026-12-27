@@ -26,8 +26,8 @@ import { createError, notFound } from '../../middleware/errorHandler.js';
 import type { editWorkBodySchema, workEditParamsSchema } from '../../types/index.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { placedLinkSql } from '../../db/readerPredicates.js';
-import { creditForOneImage, type ImageCredit } from '../../services/sync/imageCredit.js';
-import { userAgent } from '../../config/userAgent.js';
+import { creditOfChosen } from '../../services/sync/commonsCredits.js';
+import type { ImageCredit } from '../../services/sync/imageCredit.js';
 import type { FieldChange } from '../../services/sync/changeSet.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
@@ -152,7 +152,7 @@ export async function writeWorkEdit(
   const credit: ImageCredit | null = picture === undefined
     ? null
     // A curator's save, not a run: no bot marker on this one (#864).
-    : await creditForOneImage(picture, userAgent());
+    : await creditOfChosen(picture);
 
   const makers = artists && { artists, attributed: attributedArtists };
   const client = await pool.connect();

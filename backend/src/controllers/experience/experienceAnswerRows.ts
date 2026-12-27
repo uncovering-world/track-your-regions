@@ -210,6 +210,8 @@ export interface ExperienceListRow extends PlacePosition, AddressRow {
   kinds: PlaceKind[] | null;
   image_url: string | null;
   image_credit: ImageCredit | null;
+  /** Width over height, null where nobody has read it (`pictureShapeSql`). */
+  image_shape?: number | null;
   in_danger: boolean;
   danger_since: number | null;
   location_count: number;
@@ -263,6 +265,7 @@ export function experienceOf(row: ExperienceListRow): Experience {
     kind_id: row.kind_id,
     image_url: row.image_url,
     image_credit: listedCreditOf(creditOf(row.image_credit), row.image_url),
+    ...(row.image_shape ? { image_shape: row.image_shape } : {}),
     in_danger: row.in_danger,
     danger_since: row.danger_since,
     ...positionOf(row),

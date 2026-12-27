@@ -1,7 +1,7 @@
 /** What one run asks outside services (ADR-0303): counted by host, kept apart by run, held to its share. */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  countingLiveRequests, countLiveRequest, LIVE_REQUESTS_PER_RUN, liveRequestsOfRun, logLiveRequests, mayAskLive, spendLiveRequest,
+  countingLiveRequests, countLiveRequest, leavingLiveRequests, LIVE_REQUESTS_PER_RUN, liveRequestsOfRun, logLiveRequests, mayAskLive, spendLiveRequest,
 } from './liveRequests.js';
 
 const COMMONS = 'https://commons.wikimedia.org/w/api.php?action=query';
@@ -40,6 +40,23 @@ describe('a run\'s live requests', () => {
       for (let n = 0; n < LIVE_REQUESTS_PER_RUN + 1; n += 1) spendLiveRequest(COMMONS);
       expect(mayAskLive()).toBe(false);
     }, LIVE_REQUESTS_PER_RUN + 1);
+  });
+
+  it('does not say its share is spent where a reading only left the rest to a later one', async () => {
+    await countingLiveRequests(async () => {
+      for (let n = 0; n < 5; n += 1) spendLiveRequest(COMMONS);
+      expect(await leavingLiveRequests(() => 5, async () => mayAskLive())).toBe(false);
+      expect(liveRequestsOfRun()).toMatchObject({ total: 5, stopped: false });
+    }, 10);
+  });
+
+  it('says its share is spent where a reading was refused and a later one sent the rest', async () => {
+    await countingLiveRequests(async () => {
+      for (let n = 0; n < 5; n += 1) spendLiveRequest(COMMONS);
+      expect(await leavingLiveRequests(() => 5, async () => mayAskLive())).toBe(false);
+      for (let n = 0; n < 5; n += 1) spendLiveRequest(COMMONS);
+      expect(liveRequestsOfRun()).toMatchObject({ total: 10, stopped: true });
+    }, 10);
   });
 
   it('says what a run asked, by host, and that it stopped', async () => {

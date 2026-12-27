@@ -22,8 +22,7 @@ import { mayAnswerHeritage, openAnswerRefusal } from './heritageScope.js';
 import { claimKeyFor, METADATA_CLAIM_PREFIX } from '../../services/sync/changeSet.js';
 import { answeredHeldRows, heldRowKey, tidyNameValue } from './heldDecisions.js';
 import { acceptedWrites, type PictureCredit } from './acceptedWrites.js';
-import { creditForOneImage } from '../../services/sync/imageCredit.js';
-import { userAgent } from '../../config/userAgent.js';
+import { creditOfChosen } from '../../services/sync/commonsCredits.js';
 import { groundOf } from './movedGround.js';
 import { recordTakenViews } from './viewChoices.js';
 import { conflictChangeOpenSql } from './reviewQueuePredicates.js';
@@ -156,7 +155,7 @@ async function proposedPictureCredit(experienceId: number, fields: string[] | 'a
   const url = proposal?.rows[0]?.url;
   if (typeof url !== 'string' || url === '') return null;
   // A curator's answer, not a run: no bot marker on this one (#864).
-  return { url, credit: await creditForOneImage(url, userAgent()) };
+  return { url, credit: await creditOfChosen(url) };
 }
 
 /**

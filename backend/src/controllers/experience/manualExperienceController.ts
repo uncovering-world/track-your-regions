@@ -10,8 +10,8 @@ import { pool } from '../../db/index.js';
 import { badRequest, createError } from '../../middleware/errorHandler.js';
 import type { createManualExperienceBodySchema } from '../../types/index.js';
 import { checkCuratorScope } from '../../middleware/auth.js';
-import { creditForOneImage, type ImageCredit } from '../../services/sync/imageCredit.js';
-import { userAgent } from '../../config/userAgent.js';
+import { creditOfChosen } from '../../services/sync/commonsCredits.js';
+import type { ImageCredit } from '../../services/sync/imageCredit.js';
 import {
   isStorableHttpUrl, isDisplayablePictureUrl, STORABLE_HTTP_URL_MESSAGE, DISPLAYABLE_PICTURE_URL_MESSAGE,
 } from '../../types/urlSafety.js';
@@ -189,7 +189,7 @@ export async function createManualExperience(
   // long as they feel like taking. Answers null for anything that is not a
   // Commons file or does not come back inside five seconds — a save must not
   // fail, or wait, because a metadata endpoint is slow.
-  const imageCredit = await creditForOneImage(body.imageUrl as string | undefined, userAgent());
+  const imageCredit = await creditOfChosen(body.imageUrl as string | undefined);
 
   // Pin all five inserts (experience, location, region link, location-region
   // link, curation log) to a single client so they form a real transaction.
