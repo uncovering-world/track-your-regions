@@ -58,7 +58,7 @@ items:
       notes: "Two lockfiles and martin/ground/requirements.txt name every library with its hashes, and every install refuses one they do not name (ADR-0297). pip-audit is a gate."
     updates:
       status: pass
-      notes: "Dependabot's alerts and security updates are on (R: security_and_analysis, R/automated-security-fixes), so a hole in an npm or pip package opens a pull request by itself. Its version updates cover one action alone, anthropics/claude-code-action (.github/dependabot.yml); what it leaves out is under actions below."
+      notes: "Dependabot's alerts and security updates are on (R: security_and_analysis, R/automated-security-fixes), so a hole in an npm or pip package opens a pull request by itself. Its version updates cover one action alone, anthropics/claude-code-action (.github/dependabot.yml); what it leaves out is under actions below. Claude Code, which the two review workflows download as a binary from downloads.claude.ai, is one named version held to a committed SHA-256 and moves by hand (#3357)."
     install_scripts:
       status: pass
       notes: "Off in the three npm trees that hold a package with one (.npmrc), and `security:deps` stops a package that gains one (ADR-0297). pip installs wheels alone, which run nothing."
