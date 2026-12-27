@@ -45,12 +45,13 @@ export function streetLayers(mode: keyof typeof MAP): LayerSpecification[] {
   const c: MapTokens = MAP[mode];
   const of = { source: STREETS };
   const layers: LayerSpecification[] = [
+    // Under the woods and the parks: a quarter's area in the data runs on under the park it holds, as round the Retiro in Madrid.
+    { id: 'towns', type: 'fill', ...of, 'source-layer': 'landuse', filter: oneOf('class', 'residential', 'commercial', 'retail', 'industrial', 'suburb', 'neighbourhood'),
+      paint: { 'fill-color': c.town, 'fill-antialias': false, 'fill-opacity': zoomed([8, 0.6], [13, 0.9]) } },
     { id: 'woods', type: 'fill', ...of, 'source-layer': 'landcover', filter: oneOf('class', 'wood', 'forest'),
       paint: { 'fill-color': c.wood, 'fill-antialias': false, 'fill-opacity': zoomed([8, 0.45], [12, 0.8]) } },
     { id: 'parks', type: 'fill', ...of, 'source-layer': 'landcover', filter: oneOf('class', 'grass'), minzoom: 11,
-      paint: { 'fill-color': c.wood, 'fill-antialias': false, 'fill-opacity': 0.55 } },
-    { id: 'towns', type: 'fill', ...of, 'source-layer': 'landuse', filter: oneOf('class', 'residential', 'commercial', 'retail', 'industrial', 'suburb', 'neighbourhood'),
-      paint: { 'fill-color': c.town, 'fill-antialias': false, 'fill-opacity': zoomed([8, 0.6], [13, 0.9]) } },
+      paint: { 'fill-color': c.wood, 'fill-antialias': false, 'fill-opacity': 0.8 } },
     { id: 'rivers', type: 'line', ...of, 'source-layer': 'waterway', filter: oneOf('class', 'river', 'canal', 'stream'),
       paint: { 'line-color': c.river, 'line-width': zoomed([8, ['match', ['get', 'class'], 'river', 0.9, 0.3]], [14, ['match', ['get', 'class'], 'river', 3, 1.2]]) } },
     { id: 'water', type: 'fill', ...of, 'source-layer': 'water', filter: ['!=', ['get', 'brunnel'], 'tunnel'],

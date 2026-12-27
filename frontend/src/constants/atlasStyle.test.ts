@@ -18,6 +18,12 @@ describe.each(['light', 'dark'] as const)("the traveller's map in the %s theme (
     for (const layer of [...streetLayers(mode), ...nearNames(mode)]) expect([layer.id, layer.minzoom! >= STREETS_FROM]).toEqual([layer.id, true]);
   });
 
+  it('draws the woods and the parks over the quarters, whose area in the data runs on under them', () => {
+    const order = streetLayers(mode).map(({ id }) => id);
+    expect(order.indexOf('woods')).toBeGreaterThan(order.indexOf('towns'));
+    expect(order.indexOf('parks')).toBeGreaterThan(order.indexOf('towns'));
+  });
+
   it('keeps the relief until the streets have come in, so no zoom shows neither', () => {
     const relief = style.layers.find(({ id }) => id === 'relief')!;
     expect(relief.maxzoom).toBeGreaterThan(STREETS_FROM + 1);
