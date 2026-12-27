@@ -7,7 +7,7 @@ extend = "../cv-python/pyproject.toml"
 [tool.mypy]
 python_version = "3.12"
 # A new script of martin/ is added here, or ruff and Bandit read it and mypy does not.
-files = ["ground/draw.py"]
+files = ["ground/draw.py", "names/names.py"]
 # The libraries a drawing needs (martin/ground/requirements.txt) are not in the
 # venv the gates use, so they are read as untyped.
 ignore_missing_imports = true

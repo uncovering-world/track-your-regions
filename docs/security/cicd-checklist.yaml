@@ -87,7 +87,7 @@ items:
     desc: "A job reaches only the secrets, permissions and machines it uses"
     token:
       status: pass
-      notes: "The default token reads (R/actions/permissions/workflow: read, cannot approve a pull request). Every workflow states its permissions: ci.yml and live-questions.yml hold contents: read, and ci.yml's Changes job also actions: read, to see on a push which jobs the merge queue has passed; two jobs write, claude-review.yml's subscribe and ground.yml's publish, and neither runs a model or code of the branch: what draws the map's relief runs in a job of its own, whose token reads, and publish is handed its files."
+      notes: "The default token reads (R/actions/permissions/workflow: read, cannot approve a pull request). Every workflow states its permissions: ci.yml and live-questions.yml hold contents: read, and ci.yml's Changes job also actions: read, to see on a push which jobs the merge queue has passed; three jobs write, claude-review.yml's subscribe and ground.yml's two that publish, and none runs a model or code of the branch: what draws the map's relief and its names runs in jobs of their own, whose token reads, and the two are handed the files."
     secrets_per_job:
       status: pass
       notes: "CI reads two secrets, DOCKERHUB_USER and DOCKERHUB_TOKEN (read-only), each in the login step alone; a job's environment holds only whether they are set. CLAUDE_CODE_OAUTH_TOKEN is read by the two review workflows."
@@ -135,7 +135,7 @@ items:
     desc: "What is built is what is run, and it can be proved"
     artifacts:
       status: n/a
-      notes: "The pipeline publishes no program. It publishes the pictures of the map's relief, as a release named after their recipe, and what fetches them holds each to the sum in martin/ground/ground.sha256. Its artifacts are those pictures on their way to the release and test reports: Playwright's, kept for seven days, and Lighthouse's, kept for fourteen. #1324 builds the first images people are served, and records their digests."
+      notes: "The pipeline publishes no program. It publishes the pictures of the map's relief and the names on it, as releases named after their recipe or their sum, and what fetches them holds each to the sum committed in martin/ground/ground.sha256 or martin/names/names.sha256. Its artifacts are those pictures on their way to the release and test reports: Playwright's, kept for seven days, and Lighthouse's, kept for fourteen. #1324 builds the first images people are served, and records their digests."
     commits:
       status: partial
       issue: "#2898"

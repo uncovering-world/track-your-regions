@@ -16,7 +16,11 @@ on:
   workflow_dispatch: {}
   push:
     branches-ignore: ['gh-readonly-queue/**']
-    paths: ['martin/ground/**', '.github/workflows/ground.yml']
+    paths:
+      - 'martin/ground/**'
+      - 'martin/names/**'
+      - 'backend/src/services/regions/nameSpot.ts'
+      - '.github/workflows/ground.yml'
 
 permissions:
   contents: read
@@ -114,3 +118,93 @@ jobs:
           gh release create "$NAME" tiles/light.mbtiles tiles/dark.mbtiles --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" --latest=false --title "Relief of the map ($NAME)" \
             --notes "Relief, sea depths, lakes and rivers for the map, drawn by martin/ground/draw.py. Made from ETOPO 2022 (NOAA, CC0) and Natural Earth (public domain)."
+
+  # The names of the water and the land's shapes (martin/names/). They are worked
+  # out in a minute, so they always are, and published under the name of the file
+  # when they are not those the release in use holds.
+  names:
+    name: Names
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      made: ${{ steps.made.outputs.made }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+
+      - name: Work out the names
+        run: |
+          pip install --require-hashes --only-binary :all: -r martin/ground/requirements.txt
+          npm ci --prefix backend --ignore-scripts
+          martin/names/build.sh "$RUNNER_TEMP/sources" "$RUNNER_TEMP/tiles"
+
+      # By what they hold and not by the file's sum: SQLite and zlib write the same
+      # names in other bytes from one version to the next.
+      - name: Compare them with the names in use
+        id: made
+        env:
+          RELEASES: ${{ github.server_url }}/${{ github.repository }}/releases/download
+        run: |
+          in_use="$RUNNER_TEMP/in-use.mbtiles"
+          if curl -fsSL --retry 3 -o "$in_use" "$RELEASES/$(sh martin/names/name.sh)/names.mbtiles" &&
+            python martin/names/names.py same "$in_use" "$RUNNER_TEMP/tiles/names.mbtiles"; then
+            echo "The names in use are the same."
+          else
+            echo "made=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Hand them to the job that publishes
+        if: ${{ steps.made.outputs.made == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: names
+          path: ${{ runner.temp }}/tiles/names.mbtiles
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Ask for the new sum
+        if: ${{ steps.made.outputs.made == 'true' }}
+        run: |
+          cd "$RUNNER_TEMP/tiles"
+          sha256sum names.mbtiles | tee names.sha256
+          if ! diff -u "$GITHUB_WORKSPACE/martin/names/names.sha256" names.sha256; then
+            {
+              echo "Commit this line as martin/names/names.sha256:"
+              echo '```'
+              cat names.sha256
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+  publish-names:
+    name: Publish the names
+    needs: names
+    if: ${{ !cancelled() && needs.names.outputs.made == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: names
+
+      - name: Publish them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="ground-names-$(sha256sum names.mbtiles | cut -c1-12)"
+          gh release view "$name" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
+            gh release create "$name" names.mbtiles --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" --latest=false --title "Names of water and land on the map ($name)" \
+              --notes "Names of seas, rivers, lakes, mountains and deserts for the map, worked out by martin/names/. Made from Natural Earth (public domain)."
