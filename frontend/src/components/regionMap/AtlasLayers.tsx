@@ -9,7 +9,7 @@ import { useNameFont } from './nameFont';
 const WATER = 'italic 400 48px "Atlas Serif"';
 const LAND = '400 48px "Atlas Serif"';
 /** One letter of each file the near names are written with, which asks for the file. */
-const NEAR_LETTERS = 'Aāế';
+const NEAR_LETTERS = 'AāŁế';
 
 /**
  * The streets, the waters and the buildings of a city. A source in the style is asked for as the map is

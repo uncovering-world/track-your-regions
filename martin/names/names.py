@@ -159,6 +159,11 @@ class Course:
         return [self.at(start + length * i / (points - 1)) for i in range(points)]
 
 
+def short(number, parts):
+    """A number to the nearest of so many parts of one, whose bytes are then mostly zeros and pack away."""
+    return round(number * parts) / parts
+
+
 def stands(at, enters, size):
     """
     What the map tells a name's turn from. `x`, `y`, `z` say which way it faces. `enters` is the zoom its
@@ -167,11 +172,11 @@ def stands(at, enters, size):
     """
     lng, lat = at
     return {
-        "x": round(cos(lat) * cos(lng), 3),
-        "y": round(cos(lat) * sin(lng), 3),
-        "z": round(sin(lat), 3),
-        "enters": round(enters - math.log2(cos(lat)), 2),
-        "size": round(size * cos(lat), 4),
+        "x": short(cos(lat) * cos(lng), 128),
+        "y": short(cos(lat) * sin(lng), 128),
+        "z": short(sin(lat), 128),
+        "enters": short(enters - math.log2(cos(lat)), 64),
+        "size": short(size * cos(lat), 4096),
     }
 
 
@@ -238,7 +243,7 @@ def vector_tile(names):
         tags = b""
         for key, value in properties.items():
             coded = (
-                field(1, value.encode()) if isinstance(value, str) else varint(3 << 3 | 1) + struct.pack("<d", value)
+                field(1, value.encode()) if isinstance(value, str) else varint(2 << 3 | 5) + struct.pack("<f", value)
             )
             tags += varint(keys.setdefault(key, len(keys))) + varint(values.setdefault(coded, len(values)))
         shape = varint(1 << 3 | 1) + zigzag(line[0][0]) + zigzag(line[0][1]) + varint((len(line) - 1) << 3 | 2)

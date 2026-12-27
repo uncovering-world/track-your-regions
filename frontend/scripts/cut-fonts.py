@@ -35,18 +35,24 @@ SUBSETS = {
     'phonetic': PHONETIC,
     'vietnamese': ('U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,'
                    'U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB'),
+    # The few letters past `latin` in the names of the seas and the mountains, the ā of Tihāmah, which
+    # every map draws: 2 kB in place of latin-ext's and vietnamese's 33. Its face stands after
+    # theirs in fonts.css, since a browser takes a letter two faces claim from the later one.
+    'names': 'U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+016A-016B,U+0218-021B,U+1EA2-1EA3',
     'cyrillic': 'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116',
     'cyrillic-ext': 'U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F',
 }
+
+UPRIGHT = tuple(script for script in SUBSETS if script != 'names')
 
 # The TTF, the name of its cut, whether the font's own names stay in it, and the scripts it is cut to.
 # Charis's licence keeps that name for files nobody has cut, so its cut carries none and is served as
 # Atlas Serif. Its italic letters the water on the map, whose names come in Latin letters.
 FACES = [
-    ('AlegreyaSans-Medium.ttf', 'alegreya-sans-v28-500', True, SUBSETS),
-    ('AlegreyaSans-Bold.ttf', 'alegreya-sans-v28-700', True, SUBSETS),
-    ('CharisSIL-Regular.ttf', 'atlas-serif-v2-400', False, SUBSETS),
-    ('CharisSIL-Italic.ttf', 'atlas-serif-v2-400-italic', False, ('latin', 'latin-ext', 'vietnamese')),
+    ('AlegreyaSans-Medium.ttf', 'alegreya-sans-v28-500', True, UPRIGHT),
+    ('AlegreyaSans-Bold.ttf', 'alegreya-sans-v28-700', True, UPRIGHT),
+    ('CharisSIL-Regular.ttf', 'atlas-serif-v2-400', False, UPRIGHT),
+    ('CharisSIL-Italic.ttf', 'atlas-serif-v3-400-italic', False, ('latin', 'latin-ext', 'vietnamese', 'names')),
 ]
 
 

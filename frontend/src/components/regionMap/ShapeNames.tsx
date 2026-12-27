@@ -51,8 +51,8 @@ export function shapeNames(mode: keyof typeof MAP, [lng, lat]: Middle): SymbolLa
   };
 }
 
-/** One letter of each file the names are written with, which asks for the file. */
-const LETTERS = 'Aāế';
+/** One letter of each file these names are written with, which asks for the file: the second holds the few they have past plain Latin. */
+const LETTERS = 'Aā';
 
 /** They lie under the regions' names and give way to them. */
 export function ShapeNames() {
