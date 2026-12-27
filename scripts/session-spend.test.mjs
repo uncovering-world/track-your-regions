@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { levelsLine, limitLine, readTranscript, spendIn, spendLine, weightOf } from './session-spend.mjs';
+import { levelsLine, limitLine, paceLines, readTranscript, spendIn, spendLine, weightOf } from './session-spend.mjs';
 
 const now = Date.parse('2026-12-26T12:00:00Z');
 const answer = (over = {}) => JSON.stringify({
@@ -59,6 +59,42 @@ describe('session-spend', () => {
     it('asks for one after three months all the same', () => {
       expect(levelsLine([], Date.parse('2027-03-22T00:00:00Z'), checked)).toBeNull();
       expect(levelsLine([], Date.parse('2027-03-23T00:00:00Z'), checked)).toMatch(/last checked 93 days ago/);
+    });
+  });
+
+  describe('whether the week lasts', () => {
+    const HOUR = 3_600_000;
+    const start = new Date(2026, 11, 26, 16).getTime();
+    const figure = (hours, used, resets = start + 168 * HOUR) => ({ at: start + hours * HOUR, used, resets });
+
+    it('asks when the limit ends before its reset, and says the pace that would last', () => {
+      expect(paceLines([figure(20, 25)], start + 20 * HOUR)).toEqual([
+        '  ASKS: at 1.25% an hour since the reset it ends on 30.12 00:00, before the reset on 02.01 16:00; 0.51% an hour would last',
+      ]);
+    });
+
+    it('tells the pace of the last hours from the figure an idle session kept', () => {
+      const [, recent] = paceLines([figure(20, 25), figure(16, 24), figure(10, 23), figure(2, 5)], start + 20 * HOUR);
+      expect(recent).toBe('  at 0.20% an hour since 27.12 02:00 it lasts until the reset on 02.01 16:00');
+    });
+
+    it('does not ask over a difference one point of rounding makes', () => {
+      const [, recent] = paceLines([figure(60, 30), figure(55, 27)], start + 60 * HOUR);
+      expect(recent).toMatch(/^ {2}at 0\.60% an hour since 28\.12 23:00 it lasts/);
+      const [, over] = paceLines([figure(60, 30), figure(55, 26)], start + 60 * HOUR);
+      expect(over).toMatch(/^ {2}at 0\.80% an hour since 28\.12 23:00 it ends on/);
+      const [, asks] = paceLines([figure(60, 30), figure(55, 24)], start + 60 * HOUR);
+      expect(asks).toMatch(/^ {2}ASKS: at 1\.20% an hour/);
+    });
+
+    it('takes nothing from the week before', () => {
+      expect(paceLines([figure(20, 5), figure(-1, 98, start)], start + 20 * HOUR)).toHaveLength(1);
+    });
+
+    it('says nothing too early, after the reset, or once it is all used', () => {
+      expect(paceLines([figure(2, 3)], start + 2 * HOUR)).toEqual([]);
+      expect(paceLines([figure(100, 50)], start + 169 * HOUR)).toEqual([]);
+      expect(paceLines([figure(100, 100)], start + 100 * HOUR)).toEqual([]);
     });
   });
 
