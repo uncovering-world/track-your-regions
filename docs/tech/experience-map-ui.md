@@ -1054,7 +1054,7 @@ The spot is `nameSpot` of the subregions read: `point`, `size` (the size of the 
 
 MapLibre sets text along a line it is given and knows nothing of the land round it, which leaves three things to `setAtEachZoom`. It leaves out a name whose line is shorter than the name at its largest, so each whole zoom has a line of its own, long enough for that. It cuts a line at a tile's edge, so the source has the widest `buffer`. And it reads a filter and a `step` at whole zooms only, so a name that fits between two of them comes in at the lower one and fades in (`dawn`).
 
-**A name waits for its typeface** (`useNameFont`): MapLibre draws the letters from the page's own fonts and keeps the first drawing of each, so a name drawn too early would keep a fallback's letters.
+**A name waits for its typeface** (`useNameFont`): MapLibre draws the letters from the page's own fonts and keeps the first drawing of each, so a name drawn too early would keep a fallback's letters. The names of the streets' tiles wait for the files their own letters are in: a map standing where its page opened asks for no others (Madrid needs one file of each face, Prague two), and as it first moves it asks for all of them (`useNearLetters`, `AtlasLayers.tsx`) and draws the letters anew once they are in, since a tile may come before its letters.
 
 ### How a traveller's visits paint the regions
 
