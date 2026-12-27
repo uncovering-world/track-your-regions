@@ -35,7 +35,7 @@ export interface WorldPointsQuery {
   box: PointsBox | null;
 }
 
-/** What a pin carries into hover, the popup and the address. */
+/** What a pin carries into the hover, its card and the address. */
 export interface WorldPointProperties {
   /** The place the pin is (`placeId`), under the name hover and selection key a drawn pin by. */
   locationId: number;

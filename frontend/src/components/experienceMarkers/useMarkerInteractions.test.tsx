@@ -7,18 +7,6 @@ import type { MarkerData } from './buildMarkers';
 import { LAYER_HIGHLIGHT_POINT, LAYER_MARKERS } from './scene';
 import { useMarkerInteractions } from './useMarkerInteractions';
 
-/** The label at the pointer, line by line, as the map was last told to show it. */
-const said = vi.hoisted(() => ({ lines: [] as (string | null)[] }));
-
-vi.mock('maplibre-gl', () => ({
-  Popup: class {
-    setLngLat() { return this; }
-    setDOMContent(label: HTMLElement) { said.lines = [...label.children].map(line => line.textContent); return this; }
-    addTo() { return this; }
-    remove() { return this; }
-  },
-}));
-
 /**
  * What a pointer on the pins and the selected object's dots does (#1916): the
  * hover card and the click read the same feature, and the card carries what
@@ -140,7 +128,7 @@ describe('useMarkerInteractions', () => {
     expect(setHoverPreview).toHaveBeenLastCalledWith(expect.objectContaining({ experienceId: 11671, marks: expect.objectContaining({ closure }) }));
   });
 
-  it("names no part on the dot of a one-point place, and reads the place in the popup (#1917)", () => {
+  it("names no part on the dot of a one-point place, and reads the place on the card (#1917)", () => {
     // The Serapeum's one point carries no name of its own: the card shows the
     // place, no part line and no "whole site's picture" note.
     const ownPoint = feature(LAYER_HIGHLIGHT_POINT, { locationId: 14249, name: null }, SERAPEUM);
@@ -177,7 +165,6 @@ describe('useMarkerInteractions', () => {
       longitude: KUDRINSKAYA[0], latitude: KUDRINSKAYA[1], locationName: words.title, words,
     }]);
     emit('mousemove', LAYER_MARKERS, event);
-    expect(said.lines).toEqual(['Kudrinskaya Square Building', 'Part of Seven Sisters']);
     expect(setHoverPreview).toHaveBeenCalledWith(expect.objectContaining({ words }));
     expect(setHoverPreview.mock.lastCall?.[0]).not.toHaveProperty('subtitle');
   });
@@ -189,8 +176,17 @@ describe('useMarkerInteractions', () => {
       longitude: SERAPEUM[0], latitude: SERAPEUM[1], locationName: null, words,
     }]);
     emit('mousemove', LAYER_HIGHLIGHT_POINT, event);
-    expect(said.lines).toEqual([words.title, words.under]);
     expect(setHoverPreview).toHaveBeenCalledWith(expect.objectContaining({ words, subtitle: 'temple in Alexandria' }));
+  });
+
+  it("says it on the dot of an open place standing on its own outline, which names no point", () => {
+    const words = { title: serapeum.name, under: 'Part of Ancient Alexandria', isPart: false };
+    const { emit } = mount(() => [feature(LAYER_HIGHLIGHT_POINT, { locationId: null, name: null }, SERAPEUM)], [{
+      id: '13926', experienceId: 13926, experienceIds: [13926, 9], locationId: 13926, experience: serapeum,
+      longitude: SERAPEUM[0], latitude: SERAPEUM[1], locationName: null, words,
+    }]);
+    emit('mousemove', LAYER_HIGHLIGHT_POINT, event);
+    expect(setHoverPreview).toHaveBeenCalledWith(expect.objectContaining({ words }));
   });
 
   it('does nothing over empty map', () => {

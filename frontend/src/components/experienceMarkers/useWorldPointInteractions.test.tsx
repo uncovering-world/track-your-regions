@@ -8,18 +8,6 @@ import { PICTURE_REST_MS, useWorldPointInteractions } from './useWorldPointInter
 import { fetchExperiencePicture } from '../../api/experiences';
 import type { HoverPreview } from '../../hooks/useHoverContext';
 
-/** The label at the pointer, line by line. */
-const said = vi.hoisted(() => ({ lines: [] as (string | null)[] }));
-
-vi.mock('maplibre-gl', () => ({
-  Popup: class {
-    setLngLat() { return this; }
-    setDOMContent(label: HTMLElement) { said.lines = [...label.children].map(line => line.textContent); return this; }
-    addTo() { return this; }
-    remove() { return this; }
-  },
-}));
-
 vi.mock('../../api/experiences', () => ({ fetchExperiencePicture: vi.fn() }));
 
 /**
@@ -185,11 +173,11 @@ describe('useWorldPointInteractions — the hover card picture', () => {
     const moveOnto = mount();
     const named = (feature: MapGeoJSONFeature, more: object) => ({ ...feature, properties: { ...feature.properties, ...more } }) as MapGeoJSONFeature;
     moveOnto(named(tartu, { name: 'Tartu Observatory' }));
-    expect(said.lines).toEqual(['Tartu Observatory', 'Part of Struve Geodetic Arc']);
+    expect(lastPreview()).toMatchObject({ words: { title: 'Tartu Observatory', under: 'Part of Struve Geodetic Arc' } });
     moveOnto(named(pin(6977, 9003, 'Maman', [-2.93, 43.27]), { name: 'Bilbao', isCast: true }));
-    expect(said.lines).toEqual(['Maman', 'Bilbao']);
+    expect(lastPreview()).toMatchObject({ words: { title: 'Maman', under: 'Bilbao' } });
     moveOnto(named(pin(9004, 9004, 'Cologne Cathedral', [6.96, 50.94]), { name: 'Cologne Cathedral' }));
-    expect(said.lines).toEqual(['Cologne Cathedral']);
+    expect(lastPreview()).toMatchObject({ words: { title: 'Cologne Cathedral', under: null } });
   });
 
   it('tells the parts with no name of their own apart by where they stand', () => {
@@ -199,12 +187,12 @@ describe('useWorldPointInteractions — the hover card picture', () => {
       return { ...feature, properties: { ...feature.properties, name: null } } as unknown as MapGeoJSONFeature;
     };
     moveOnto(unnamed(9005, [12.52, 41.85]));
-    expect(said.lines).toEqual(['Via Appia. Regina Viarum', '41.85000, 12.52000']);
+    expect(lastPreview()).toMatchObject({ words: { title: 'Via Appia. Regina Viarum', under: '41.85000, 12.52000' } });
     moveOnto(unnamed(9006, [13.25, 41.29]));
-    expect(said.lines).toEqual(['Via Appia. Regina Viarum', '41.29000, 13.25000']);
+    expect(lastPreview()).toMatchObject({ words: { title: 'Via Appia. Regina Viarum', under: '41.29000, 13.25000' } });
     const named = unnamed(9007, [16.2, 41.13]);
     moveOnto({ ...named, properties: { ...named.properties, name: 'Via Appia. Regina Viarum' } } as unknown as MapGeoJSONFeature);
-    expect(said.lines).toEqual(['Via Appia. Regina Viarum', '41.13000, 16.20000']);
+    expect(lastPreview()).toMatchObject({ words: { title: 'Via Appia. Regina Viarum', under: '41.13000, 16.20000' } });
   });
 
   it('never draws an answer on a place the pointer has left', async () => {

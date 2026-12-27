@@ -6,7 +6,8 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import type { MapRef } from 'react-map-gl/maplibre';
 import { HoverProvider, useHoverActions } from '../../hooks/useHoverContext';
 import { HoverPreviewCard } from './HoverPreviewCard';
 
@@ -21,11 +22,11 @@ function GrabActions() {
   return null;
 }
 
-function renderCard() {
+function renderCard(mapRef: { current: MapRef | null } = { current: null }) {
   return render(
     <HoverProvider>
       <GrabActions />
-      <HoverPreviewCard mapRef={{ current: null }} mapLoaded={false} />
+      <HoverPreviewCard mapRef={mapRef} mapLoaded={mapRef.current !== null} />
     </HoverProvider>,
   );
 }
@@ -128,5 +129,93 @@ describe("the marks of the place's list row (#3309, ADR-0274 decision 5)", () =>
       ],
     }));
     expect(screen.queryByText('In ruins since 1943')).not.toBeInTheDocument();
+  });
+});
+
+describe('where the card stands (#3722)', () => {
+  /** A map 800 by 700 on which the place described stands at `at`. */
+  function mapWith(at: { x: number; y: number }, clientWidth = 800) {
+    const listeners = new Map<string, (event: unknown) => void>();
+    const map = {
+      project: () => at, getCanvas: () => ({ clientWidth, clientHeight: 700 }), getPadding: () => ({ bottom: 0 }),
+      on: (event: string, listener: (event: unknown) => void) => { listeners.set(event, listener); },
+      off: (event: string) => { listeners.delete(event); },
+    };
+    const point = (x: number, y: number) => act(() => { listeners.get('mousemove')?.({ point: { x, y } }); });
+    const leave = () => act(() => { listeners.get('mouseout')?.({}); });
+    return { ref: { current: { getMap: () => map } as unknown as MapRef }, point, leave };
+  }
+  const card = () => getComputedStyle(screen.getByText(preview.experienceName).closest('[data-hover-card]')!);
+
+  it('keeps one corner, wherever the place is', () => {
+    for (const at of [{ x: 700, y: 50 }, { x: 700, y: 650 }, { x: 100, y: 50 }]) {
+      const { unmount } = renderCard(mapWith(at).ref);
+      act(() => actions.setHoverPreview(preview));
+      expect(card().left).toBe('16px');
+      expect(card().bottom).not.toBe('');
+      expect(card().top).toBe('');
+      unmount();
+    }
+  });
+
+  it('stands aside for a place in that corner, and for a pointer that goes there along an outline', () => {
+    const { unmount } = renderCard(mapWith({ x: 100, y: 600 }).ref);
+    act(() => actions.setHoverPreview(preview));
+    expect(card().bottom).toBe('');
+    unmount();
+
+    const map = mapWith({ x: 600, y: 300 });
+    renderCard(map.ref);
+    act(() => actions.setHoverPreview(preview));
+    map.point(150, 600);
+    expect(card().bottom).toBe('');
+    map.point(600, 300);
+    expect(card().top).toBe('');
+  });
+
+  it('comes back once the pointer leaves the corner along an outline it came into there', () => {
+    const map = mapWith({ x: 100, y: 600 });
+    renderCard(map.ref);
+    act(() => actions.setHoverPreview(preview));
+    map.point(700, 100);
+    expect(card().top).toBe('');
+    map.leave();
+    expect(card().bottom).toBe('');
+  });
+
+  it('allows for the height of a list of places by how many there are', () => {
+    const map = mapWith({ x: 600, y: 300 });
+    renderCard(map.ref);
+    act(() => actions.setHoverPreview(preview));
+    const placesHere = ['Red Square', 'Kremlin', 'Alexander Garden', 'Arsenal', 'Senate'].map((name, id) => ({ experienceId: id + 1, name, kindName: null, color: '#000' }));
+    const list = () => getComputedStyle(screen.getByText('Red Square').closest('[data-hover-card]')!);
+    act(() => actions.setHoverPreview({ ...preview, placesHere: placesHere.slice(0, 2) }));
+    map.point(150, 250);
+    expect(list().top).toBe('');
+    // Five places reach the pointer from below and from above alike, so the card goes across the map.
+    act(() => actions.setHoverPreview({ ...preview, placesHere }));
+    map.point(150, 250);
+    expect(list()).toMatchObject({ right: '16px', left: '', top: '' });
+    map.point(150, 600);
+    expect(list()).toMatchObject({ left: '16px', bottom: '' });
+  });
+
+  it('keeps its corner on a map too narrow to stand anywhere else', () => {
+    renderCard(mapWith({ x: 150, y: 350 }, 380).ref);
+    act(() => actions.setHoverPreview(preview));
+    expect(card()).toMatchObject({ left: '16px', top: '' });
+  });
+
+  it('is put away with Escape', () => {
+    renderCard();
+    act(() => actions.setHoverPreview(preview));
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByText(preview.experienceName)).not.toBeInTheDocument();
+    // Its outline or its picture comes in and the preview is written again: the pointer has not moved.
+    act(() => actions.setHoverPreview({ ...preview, imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Late.jpg' }));
+    expect(screen.queryByText(preview.experienceName)).not.toBeInTheDocument();
+    act(() => actions.setHoverPreview(null));
+    act(() => actions.setHoverPreview(preview));
+    expect(screen.getByText(preview.experienceName)).toBeInTheDocument();
   });
 });

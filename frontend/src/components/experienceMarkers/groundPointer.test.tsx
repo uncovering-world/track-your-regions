@@ -10,15 +10,6 @@ import { GroundChooser, GroundPlacesList } from './GroundChooser';
 import { LAYER_HIGHLIGHT_POINT, LAYER_MARKERS, EMPTY_FC } from './scene';
 import { useMarkerInteractions } from './useMarkerInteractions';
 
-vi.mock('maplibre-gl', () => ({
-  Popup: class {
-    setLngLat() { return this; }
-    setDOMContent() { return this; }
-    addTo() { return this; }
-    remove() { return this; }
-  },
-}));
-
 /**
  * A place's outline or line answers the pointer as its pin does (#2776), on
  * real places: Meidan Emam in Esfahan, a square drawn as its outline at zoom
