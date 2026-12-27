@@ -7352,7 +7352,8 @@ lose one, in a dry run too, which writes none. A curator's own address is neithe
 
 - **Wikidata's** (origin `wikidata`, read from the item on the day of the subset's dump). `wikidataAddress` reads the
   stated street address (`P6375`), else the street the house is on with its number there (`P669` with `P670`); a street
-  with no number is none. A deprecated statement is never read, and a preferred one comes first. Of several alike, one
+  with no number is none, save for a monument or a work of public art. A stated street with no number gives way to the
+  same street with one. A deprecated statement is never read, nor one that ended (`P582`), and a preferred one comes first. Of several alike, one
   in a language the place's own town is named in (`P1705`, `P1448` of the nearest place it lies in) comes first, then
   one in any language but English, then the lowest statement id. The next is asked where one names no street,
   or is in letters the town does not write its own name in: a Russian name of a street in Baghdati is none, and an English
@@ -7374,9 +7375,12 @@ or by a house's number, with that number and the house's own name before it.
 | 624600, Свердловская обл, Алапаевск г, ул. Ленина, д. 30 | ул. Ленина, д. 30 |
 | Obere Hauptstraße, Rohrau 25 | Obere Hauptstraße 25, as the house lies in Rohrau |
 | Hauptstraße, Kierling 187 | none: the number may be the street's or the village's |
+| 100 North Jefferson Street Lexington VA 24450 | 100 North Jefferson Street |
+| 奈良県高市郡高取町壺阪3 | 壺阪3: the prefecture, the county and the town go |
 | Rua das Janelas Verdes 1249 - 017 | Rua das Janelas Verdes, as the number is a postcode |
 | Museo Czartoryski ul. Św. Jana 19, 31-017 | ul. Św. Jana 19: the place's own name goes where a street's word follows it |
 | 3400 Hillerød; Isola Caprera, La Maddalena | none: no street |
+| Sangkat Chey Chumneas, 13; Regio VII - Insula 7 - 32 | none: a quarter with a number |
 | Żelazowa Wola 15, 96-503 Sochaczew | none: the village with a number |
 | Hampton Court Palace, East Molesey KT8 9AU | none: the place's own name |
 
@@ -7384,7 +7388,9 @@ The towns are known by the names of the places up to three steps above the item 
 door: the Sigmund Freud Museum lies in "Berggasse 19". `text_en` is an English
 value with the same numbers, or the street's English label with the same number, and never a transcript. A street's name
 is taken from its label only where it is no translation (`localName`): of "Moyka embankment" and "quai de la Moïka"
-neither is what the street is called, so it gives no address and the map's is shown.
+neither is what the street is called, so it gives no address and the map's is shown. Nor does a numbered street of
+New York with no side: 20 East and 20 West 34th Street are two doors. The streets and squares an item says it is on or
+lies in are known by their names too, so "Krakowskie Przedmieście" and "Millbank", which hold no street's word, are lines.
 
 **The address of a museum** (`museum/museumAddresses.ts`, `recordAddresses.ts`, #1193). A run of Art Museums writes
 Wikidata's address on each museum's record, read as a house's is, and on the other records of the item, so a museum
@@ -7393,8 +7399,7 @@ one held, and one the local copy of Wikidata does not hold leaves it. A run that
 address, and every one stands. A World Heritage site gets none, also where it is a museum. No curator is asked. The
 closing line says how many of the run's museums gain, change and lose one, in a dry run too, which writes none. A
 museum that left the kind keeps its address up to date by this run alone (`renewLeftMuseums`), unless it is a house of
-Famous people's places, which its own run writes as a house. A street typed with none of the words a street is known by
-gives no line: "Millbank", of Tate Britain.
+Famous people's places, which its own run writes as a house.
 
 **A house that is gone, or closed** (ADR-0293 decision 8). The place is the spot where the life happened, so a
 house pulled down stays in the kind: neither run reads when a building ended, and an end another kind reads

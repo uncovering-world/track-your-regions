@@ -9,7 +9,8 @@ const on = (id: string, street: string, number?: string, rank?: CompactStatement
   ({ id, value: street, ...(number ? { qualifiers: { P670: [number] } } : {}), ...(rank ? { rank } : {}) });
 const street = (labels: Record<string, string>, more: Partial<StreetFacts> = {}): StreetFacts => ({ labels, articles: {}, ownNames: [], ...more });
 const facts = (more: Partial<AddressFacts>): AddressFacts => ({
-  names: new Set(), towns: new Set(), postcodes: new Set(), stated: [], onStreet: [], streets: new Map(), spokenAs: new Set(), townNames: [], country: null, ...more,
+  names: new Set(), towns: new Set(), postcodes: new Set(), streetNames: new Set(), stated: [], onStreet: [], streets: new Map(), spokenAs: new Set(), townNames: [],
+  country: null, streetAlone: false, ...more,
 });
 
 describe('which of the stated addresses is the place\'s (#1193)', () => {
@@ -70,6 +71,27 @@ describe('the street a place is on, with its number', () => {
     expect(wikidataAddress(facts({ onStreet: [on('Q1$2', 'Q9')], streets: berggasse })).refused).toEqual(['no-number']);
     expect(wikidataAddress(facts({ onStreet: [on('Q1$2', 'Q9', '19', 'deprecated')], streets: berggasse })).refused).toEqual(['deprecated']);
     expect(wikidataAddress(facts({ onStreet: [on('Q1$2', 'Q9', '19')], streets: berggasse, country: 'AT', names: new Set([foldName('Berggasse 19')]) })).refused).toEqual(['own-name']);
+  });
+
+  it('is an answer by itself only where a street alone is one, after a street with a number', () => {
+    const square = new Map([['Q8', street({ mul: 'Praça dos Três Poderes', en: 'Three Powers Plaza' })], ['Q9', street({ mul: 'Berggasse' })]]);
+    expect(wikidataAddress(facts({ onStreet: [on('Q1$2', 'Q8')], streets: square, streetAlone: true })).line).toEqual({ text: 'Praça dos Três Poderes', textEn: 'Three Powers Plaza' });
+    expect(wikidataAddress(facts({ onStreet: [on('Q1$2', 'Q8')], streets: square })).line).toBeNull();
+    expect(wikidataAddress(facts({ onStreet: [on('Q1$2', 'Q8'), on('Q1$3', 'Q9', '19')], streets: square, streetAlone: true, country: 'AT' })).line?.text).toBe('Berggasse 19');
+  });
+
+  it('gives its number to a stated line that is that street alone', () => {
+    const siroka = new Map([['Q9', street({ cs: 'Široká', en: 'Široká' })]]);
+    expect(wikidataAddress(facts({ stated: [stated('Q1$1', 'Široká ulice', 'cs')], onStreet: [on('Q1$2', 'Q9', '3')], streets: siroka, country: 'CZ' })))
+      .toMatchObject({ line: { text: 'Široká 3' }, from: 'P669' });
+    expect(wikidataAddress(facts({ stated: [stated('Q1$1', 'Pařížská ulice', 'cs')], onStreet: [on('Q1$2', 'Q9', '3')], streets: siroka, country: 'CZ' })).line?.text).toBe('Pařížská ulice');
+  });
+
+  it('is none once the statement ended, nor by a number that has no side of the town', () => {
+    const until = (statement: CompactStatement) => ({ ...statement, qualifiers: { ...statement.qualifiers, P582: ['+1956-01-01T00:00:00Z'] } }) as CompactStatement;
+    expect(wikidataAddress(facts({ stated: [until(stated('Q1$1', 'Stalinplatz 4', 'de'))], onStreet: [until(on('Q1$2', 'Q9', '19'))], streets: berggasse, country: 'AT' })))
+      .toMatchObject({ line: null, refused: ['ended'] });
+    expect(wikidataAddress(facts({ onStreet: [on('Q1$2', 'Q9', '20')], streets: new Map([['Q9', street({ mul: '34th Street' })]]), country: 'US' })).refused).toEqual(['street-name-unsure']);
   });
 
   it('is called what it is called there, and by no translation', () => {

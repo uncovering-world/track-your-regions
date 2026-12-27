@@ -59,7 +59,7 @@ export async function placesHeld(sourceId: number, items: readonly string[]): Pr
 
 /** What Wikidata says of each place, as its copy of the day `readAt` has it; no entry for one the copy does not hold. */
 export async function fromWikidata(placed: readonly PlacedItem[], readAt: string): Promise<Said> {
-  const read = await subsetAddresses(placed);
+  const read = await subsetAddresses(placed, new Set());
   return new Map([...read].map(([item, { line }]) => [item, line && { ...line, readFrom: item, readAt }]));
 }
 
