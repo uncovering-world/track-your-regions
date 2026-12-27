@@ -122,11 +122,11 @@ describe('createManualExperience curation state', () => {
     expect(membershipParams).toEqual([EXPERIENCE_ID, SOURCE_ID, expect.stringMatching(/^curator-\d+-\d+$/), null]);
 
     // The state values are literals, not new bound parameters; the type within
-    // the kind went to the membership (ADR-0084), so the place binds nine.
+    // the kind went to the membership (ADR-0084), so the place binds ten.
     const [, params] = mockClientQuery.mock.calls.find(
       ([callSql]) => typeof callSql === 'string' && /INSERT INTO experiences/.test(callSql),
     ) as [string, unknown[]];
-    expect(params).toHaveLength(9);
+    expect(params).toHaveLength(10);
 
     expect(res.status).toHaveBeenCalledWith(201);
   });
@@ -143,6 +143,12 @@ describe('createManualExperience curation state', () => {
     await answerRoute(postRoot, { body: { ...BODY, websiteUrl: 'https://overlook.example/' }, user: ADMIN } as never, makeRes() as never);
     const linked = mockClientQuery.mock.calls.find(([sql]) => typeof sql === 'string' && sql.includes('INSERT INTO experiences'));
     expect(linked?.[1]?.at(-1)).toEqual(['name', 'location', 'description', 'metadata.website']);
+
+    mockClientQuery.mockClear();
+    queueQueries();
+    await answerRoute(postRoot, { body: { ...BODY, address: ' Berggasse 19 ' }, user: ADMIN } as never, makeRes() as never);
+    const addressed = mockClientQuery.mock.calls.find(([sql]) => typeof sql === 'string' && sql.includes('INSERT INTO experiences'));
+    expect(addressed?.[1]?.slice(-2)).toEqual(['Berggasse 19', ['name', 'location', 'description', 'address']]);
   });
 
   it('records the region it was created in, why, and the curator\'s words (#863)', async () => {

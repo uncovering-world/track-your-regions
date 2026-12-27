@@ -35,6 +35,7 @@ interface CreateManualBody {
   kindId?: unknown;
   websiteUrl?: unknown;
   wikipediaUrl?: unknown;
+  address?: string;
   reasonCode?: CurationReasonCode;
   note?: string;
 }
@@ -64,6 +65,7 @@ function writtenFields(body: CreateManualBody): string[] {
     ...(body.imageUrl ? ['image_url'] : []),
     ...(body.wikipediaUrl ? ['metadata.wikipediaUrl'] : []),
     ...(body.websiteUrl ? ['metadata.website'] : []),
+    ...(body.address ? ['address'] : []),
   ];
 }
 
@@ -110,6 +112,7 @@ async function insertManualExperience(
     imageUrl: body.imageUrl || null,
     tags: body.tags ? JSON.stringify(body.tags) : null,
     metadata,
+    address: body.address || null,
     createdBy: userId,
     claims: writtenFields(body),
   });
@@ -141,7 +144,7 @@ async function insertManualExperience(
 /**
  * Create a new manual experience
  * POST /api/experiences
- * Body: { name, description?, type?, longitude, latitude, imageUrl?, tags?, regionId, kindId, websiteUrl?, wikipediaUrl? }
+ * Body: { name, description?, type?, longitude, latitude, imageUrl?, tags?, regionId, kindId, websiteUrl?, wikipediaUrl?, address? }
  */
 export async function createManualExperience(
   { body, caller }: { body: z.output<typeof createManualExperienceBodySchema>; caller: Express.User },

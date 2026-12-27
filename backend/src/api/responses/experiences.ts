@@ -18,7 +18,7 @@ import {
   AttributedArtists, CommemoratedSubject, InscriptionTyped, ListedPersonPortrait, MarkedLife, PersonKnownWorldwide, PersonPortrait, PlaceMaker, PortraitChoice,
 } from './placePeople.js';
 import { ListedKind, PlaceKind } from './placeKind.js';
-import { PlaceAddress } from './placeAddress.js';
+import { AddressTyped, PlaceAddress } from './placeAddress.js';
 import { ClosureMark, PartClosure, PartSeason, SeasonMark } from './openingMarks.js';
 
 /** Whose text the description is, which the reader is shown beside it (ADR-0149). */
@@ -382,6 +382,7 @@ export const Experience = z.strictObject({
   person_known_worldwide: PersonKnownWorldwide.optional(),
   marked_lives: z.array(MarkedLife).optional().describe('Only on a place of a famous person\'s life, whichever of its kinds the row is under: whose, in the marker\'s order.'),
   address: PlaceAddress.optional().describe('Its address, where one is known (ADR-0312). Absent in a list read as of a year it stood at another site.'),
+  address_typed: AddressTyped.optional(),
   is_rejected: z.boolean().optional().describe('Only for a curator whose scope reaches the region.'),
   can_curate: z.boolean().optional()
     .describe('Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613).'),
@@ -577,6 +578,7 @@ export const ExperienceDetail = z.strictObject({
     .describe("The source's metadata, as an open record until #574 settles its model."),
   inscription_typed: InscriptionTyped.optional(),
   address: PlaceAddress.optional().describe('Its address, where one is known (ADR-0312): most often on a famous person\'s place.'),
+  address_typed: AddressTyped.optional(),
   date_inscribed: z.string().nullable()
     .describe('The year UNESCO inscribed the site, off its World Heritage membership: null for a site no membership holds, one a curator judged former (delisted), or one refused (#2068).'),
   joined_list: JoinedList.nullable().describe(

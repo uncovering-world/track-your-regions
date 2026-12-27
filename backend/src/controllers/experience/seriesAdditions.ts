@@ -98,7 +98,7 @@ export async function addSelectedPlaces(
   for (const row of rows) {
     const place = await insertCuratedExperience(client, {
       name: row.label, latitude: row.latitude, longitude: row.longitude, createdBy: caller.id,
-      description: null, imageUrl: null, tags: null, metadata: null,
+      description: null, imageUrl: null, tags: null, metadata: null, address: null,
       // The name and the coordinate are the item's, which a source that lists it may correct.
       claims: [],
     });

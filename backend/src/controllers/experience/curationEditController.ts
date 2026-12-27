@@ -29,6 +29,7 @@ import { refusalFor } from './curatedUrlRefusal.js';
 import { heldSettledDetails, settleHeldByEdit } from './heldSettledByEdit.js';
 import { recordConflictRefusals } from './conflictDecisions.js';
 import { CURATED_KEY_BY_FIELD } from '../../services/sync/changeSet.js';
+import { ADDRESS_LINE } from './shownAddress.js';
 import { HELD_CREDIT_FIELD } from '@tyr/shared/pictures';
 import {
   CURATOR_COMMEMORATION, lifeOf, SUBJECT_LINE_FIELDS, SUBJECT_LINES, type CommemoratedSubject, type Commemorates, type SubjectLine,
@@ -83,7 +84,12 @@ const EDIT_FIELD_MAP: Record<string, string> = {
   type: 'type',
   imageUrl: 'image_url',
   tags: 'tags',
+  address: 'address',
 };
+
+/** Whether the edit hands the address back to the sources: null, where `''` is the curator's word that there is none. */
+const handsAddressBack = (payload: Pick<EditPayload, 'updates'>): boolean =>
+  payload.updates.some(u => u.column === 'address' && u.value === null);
 
 function parseEditPayload(body: Record<string, unknown>): EditPayload {
   const updates: FieldUpdate[] = [];
@@ -218,6 +224,11 @@ function buildUpdateQuery(
     }
     paramIdx++;
   }
+  // A curator's address is one line and no source's, so what goes with a source's leaves in the same statement:
+  // its English line, which is shown first, and where it was read, which the map's credit follows (ADR-0312).
+  if (updates.some(u => u.column === 'address')) {
+    setClauses.push('address_en = NULL', 'address_origin = NULL', 'address_read_from = NULL');
+  }
 
   const patch = metadataPatchOf(payload);
   if (patch) {
@@ -242,7 +253,9 @@ function buildUpdateQuery(
     // The makers' list, the empty one too: the curator's word that the place names none.
     ...(payload.makers !== undefined ? [MAKERS_FIELD] : []),
   ];
-  const newCurated = [...new Set([...existingCurated, ...curatedFieldNames])];
+  // The database shows the records' address again as the claim goes (`address_follows_claim()`).
+  const released = handsAddressBack(payload) ? 'address' : null;
+  const newCurated = [...new Set([...existingCurated, ...curatedFieldNames])].filter(field => field !== released);
   setClauses.push(`curated_fields = $${paramIdx}::varchar[]`);
   values.push(newCurated);
 
@@ -310,6 +323,28 @@ function buildEditAuditDetails(
   if (payload.makers !== undefined) details[MAKERS_FIELD] = { old: listOrNull(makers), new: listOrNull(payload.makers) };
   if (payload.shape !== undefined) details.shape = { old: existing.shape ?? null, new: payload.shape };
   return details;
+}
+
+/**
+ * Refuses to hand back an address no curator holds: the place shows its
+ * sources' already, and the write would take that away with no claim let go to
+ * bring it back.
+ */
+function requireOwnAddress(payload: EditPayload, claimed: readonly string[]): void {
+  if (handsAddressBack(payload) && !claimed.includes('address')) {
+    throw createError('This place shows the address its sources give already. Nothing was saved.', 409);
+  }
+}
+
+/** The address the place shows once handed back, for the trail; nothing where the edit does not hand it back. */
+async function addressHandedBack(
+  client: PoolClient, lock: LockedExperience, payload: EditPayload, before: Record<string, unknown>,
+): Promise<{ address?: { old: unknown; new: unknown; handedBack: true } }> {
+  if (!handsAddressBack(payload)) return {};
+  const { rows } = await client.query<{ address: string | null }>(
+    `SELECT ${ADDRESS_LINE} AS address FROM experiences WHERE id = $1`, [lock.id],
+  );
+  return { address: { old: before.address ?? null, new: rows[0]?.address ?? null, handedBack: true } };
 }
 
 /** A list as the trail and the changeset write one: null where it is empty. */
@@ -434,9 +469,10 @@ export function oneLineRefusal(error: unknown, payload: Pick<EditPayload, 'comme
 /**
  * Edit an experience's fields
  * PATCH /api/experiences/:id/edit
- * Body: { name?, description?, subtitle?, type?, imageUrl?, tags?, websiteUrl?, wikipediaUrl?, descriptionAdapted?, commemorates?, inscription?, depicts?, makers?, shape? }
+ * Body: { name?, description?, subtitle?, type?, imageUrl?, tags?, websiteUrl?, wikipediaUrl?, descriptionAdapted?, commemorates?, inscription?, depicts?, makers?, shape?, address? }
  * An empty string clears the field: the column is stored as NULL, and the
- * clearing is claimed like any other edit (`clearedToNull`).
+ * clearing is claimed like any other edit (`clearedToNull`). A null `address`
+ * hands the field back to the place's sources.
  *
  * Updates curated_fields so syncs won't overwrite curator edits.
  * Logs old/new values to curation_log, under a region the caller has scope
@@ -509,7 +545,7 @@ export async function editExperience(
     // removed; and the `old` values in the audit row would name a version that
     // was already gone when the edit was written.
     const locked = await lockExperience<typeof existing>(
-      client, experienceId, 'curated_fields, name, description, subtitle, image_url, tags, metadata, shape',
+      client, experienceId, `curated_fields, name, description, subtitle, image_url, tags, metadata, shape, ${ADDRESS_LINE} AS address`,
     );
     // A row deleted since the read above has nothing to lock and nothing to
     // edit: 404, as the read would have answered a moment later. The catch
@@ -518,6 +554,7 @@ export async function editExperience(
     const linesBefore = await placeSubjectLines(client, locked.lock.id);
     const makersBefore = await placeMakers(client, locked.lock.id);
     const before: Record<string, unknown> = { ...locked.row };
+    requireOwnAddress(payload, (before.curated_fields as string[]) || []);
     // The type within the kind is the membership's (ADR-0084), claimed there:
     // for a type edit the shown membership read above, whose source's scope the
     // edit passed; otherwise the shown one, for whether its type is claimed.
@@ -559,7 +596,10 @@ export async function editExperience(
       client, locked.lock, userId, editedFields(payload), typeEdit ? shownSource : undefined,
     );
     await refuseReplacedInscription(client, locked.lock, userId, payload.inscription, before);
-    const details = { ...buildEditAuditDetails(payload, before, linesBefore, makersBefore), ...followed, ...heldSettledDetails(heldSettled) };
+    const details = {
+      ...buildEditAuditDetails(payload, before, linesBefore, makersBefore), ...await addressHandedBack(client, locked.lock, payload, before),
+      ...followed, ...heldSettledDetails(heldSettled),
+    };
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'edited', regionId: logRegionId, membership: typeMembership, details,
     });

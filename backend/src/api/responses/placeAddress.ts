@@ -17,4 +17,8 @@ export const PlaceAddress = z.strictObject({
     'Only on an address read from OpenStreetMap: the surface that shows it says "© OpenStreetMap contributors" (ADR-0059).',
   ),
 }).describe('Where a place is, as a person says it (ADR-0312).');
+
+export const AddressTyped = z.literal(true).describe(
+  'Only where a curator typed the address or took it away (ADR-0312): it is shown as they typed it, and no run changes it.',
+);
 export type PlaceAddress = z.infer<typeof PlaceAddress>;
