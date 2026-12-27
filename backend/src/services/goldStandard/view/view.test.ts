@@ -12,7 +12,9 @@ import type { Alignment } from '../compare/align.js';
 import type { CatalogueSubject } from '../compare/types.js';
 import { goldRegistry } from '../registry.js';
 import { validateGold, type GoldRead } from '../validate.js';
-import { noLongerStands, renderView, venuesToday, viewCity, viewWants, type CardRead, type ViewReads } from './view.js';
+import { listIds } from '../../../scripts/goldStandardView.js';
+import type { ViewCheck } from './check.js';
+import { noLongerStands, renderView, venuesToday, VIEW_CHECKS, viewCity, viewWants, type CardRead, type ViewReads } from './view.js';
 
 const coverage = readCoverageFiles(repoFile('db', 'catalogue-coverage'));
 const registry = goldRegistry();
@@ -76,7 +78,8 @@ function held(sort: 'place' | 'work', id: number, name: string): CatalogueSubjec
 function card(id: number, name: string, extra: Partial<CardRead> = {}): CardRead {
   return {
     id, name, image_url: null, image_credit: null, part_of: null, lies_within: [],
-    regions: [{ id: 7, name: 'Berlin' }, { id: 1, name: 'Europe' }], leaf_region_names: ['Berlin'], ...extra,
+    regions: [{ id: 7, name: 'Berlin' }, { id: 1, name: 'Europe' }], leaf_region_names: ['Berlin'],
+    commemorates: [], depicts: [], time: { stood: [], founded: null }, date_inscribed: null, joined_list: null, kinds: [], ...extra,
   };
 }
 
@@ -116,12 +119,17 @@ function agreeing(): ViewReads {
       [2, card(2, 'Museum Island')],
       [3, card(3, 'Palast der Republik')],
     ]),
-    lists: new Map([[7, { name: 'Berlin', head: new Set([1, 2]), tail: new Set<number>(), noLonger: new Set([3]) }]]),
+    lists: new Map([[7, { name: 'Berlin', head: new Set([1, 2]), tail: new Set<number>(), noLonger: new Set([3]), facts: new Map() }]]),
     works: new Map([[1, [{ id: 1, is_iconic: true }]]]),
   };
 }
 
-const outcomes = (reads: ViewReads): Record<string, string> => Object.fromEntries(viewCity('berlin', gold.subjects, registry, alignment, reads)
+const view = (reads: ViewReads): ViewCheck[] => viewCity(
+  { city: 'berlin', subjects: gold.subjects, declared: gold.declared.get('berlin')!, registry, alignment, kindSlugs: new Map([[1, 'world-heritage']]) }, reads,
+);
+/** The outcomes of the checks this file holds; the facts a card composes are `cardFacts.test.ts`'s. */
+const OWN = Object.values(VIEW_CHECKS) as string[];
+const outcomes = (reads: ViewReads): Record<string, string> => Object.fromEntries(view(reads).filter((check) => OWN.includes(check.name))
   .map((check) => [check.name, `${check.counts.agree}/${check.counts.differ}/${check.counts.missing}`]));
 
 describe('what the gold says a traveller meets', () => {
@@ -158,7 +166,7 @@ describe('viewCity', () => {
       image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Altes%20Museum.jpg', image_credit: null,
       lies_within: [{ id: 9, name: 'Mitte' }],
     }));
-    reads.lists.set(7, { name: 'Berlin', head: new Set([2, 3]), tail: new Set<number>(), noLonger: new Set<number>() });
+    reads.lists.set(7, { name: 'Berlin', head: new Set([2, 3]), tail: new Set<number>(), noLonger: new Set<number>(), facts: new Map() });
     reads.works.set(1, [{ id: 1, is_iconic: false }]);
     expect(outcomes(reads)).toEqual({
       'on its region\'s list': '1/1/1',
@@ -185,7 +193,7 @@ describe('viewCity', () => {
 
   it('finds a standing place on the list though another kind\'s section of what no longer stands holds it too, and a place in no region on no list', () => {
     const reads = agreeing();
-    reads.lists.set(7, { name: 'Berlin', head: new Set([1, 2, 3]), tail: new Set<number>(), noLonger: new Set([1, 3]) });
+    reads.lists.set(7, { name: 'Berlin', head: new Set([1, 2, 3]), tail: new Set<number>(), noLonger: new Set([1, 3]), facts: new Map() });
     expect(outcomes(reads)['on its region\'s list']).toBe('3/0/0');
     reads.cards.set(2, { ...reads.cards.get(2)!, leaf_region_names: null });
     expect(outcomes(reads)['on its region\'s list']).toBe('2/0/1');
@@ -194,7 +202,7 @@ describe('viewCity', () => {
   it('renders one row a check, the cases that did not agree, and where on the list the places stand', () => {
     const reads = agreeing();
     reads.cards.set(3, card(3, 'Palace of the Republic'));
-    const checks = viewCity('berlin', gold.subjects, registry, alignment, reads);
+    const checks = view(reads);
     const text = renderView(checks, '# Berlin');
     expect(text).toContain('| name on the card | name | strict | 2 | 1 | 0 |');
     expect(text).toContain('| palast-der-republik | differ | Palast der Republik | Palace of the Republic |');
@@ -202,5 +210,42 @@ describe('viewCity', () => {
     expect(checks.find((check) => check.field === 'name')!.cases.map((entry) => entry.outcome).sort()).toEqual(['agree', 'agree', 'differ']);
     expect(text).not.toMatch(/\n\| [^|]+ \| agree \|/);
     expect(text).toContain('On the first screen 2, in the tail 0, under "no longer there" 1.');
+  });
+
+  it('reads the card and the rows of its region\'s list for the facts a card composes', () => {
+    const reads = agreeing();
+    const site = { name: 'Museum Island', latitude: null, longitude: null, image_url: null, gone: false };
+    reads.lists.set(7, listIds({
+      id: 7, name: 'Berlin', tail: [],
+      head: [{ ...site, id: 2, kind_id: 3, kind_name: 'Public art', in_danger: false, danger_since: null }, { ...site, id: 2, kind_id: 1, kind_name: 'World Heritage Sites', in_danger: true, danger_since: 2016 }],
+      noLonger: [
+        { ...site, id: 1, kind_id: 1, kind_name: 'World Heritage Sites', in_danger: false, danger_since: null, no_longer: { cause: 'delisted', ending: 'delisted', until: null } },
+        { ...site, id: 3, kind_id: 6, kind_name: 'Monuments & memorials', in_danger: false, danger_since: null, no_longer: { cause: 'delisted', ending: 'dropped', until: null } },
+      ],
+    }));
+    expect(reads.lists.get(7)!.facts.get(2)).toEqual({ inDanger: true, dangerSince: 2016, delisted: null });
+    expect(reads.lists.get(7)!.facts.get(1)!.delisted).not.toBeNull();
+    expect(reads.lists.get(7)!.facts.get(3)!.delisted).toBeNull();
+    reads.cards.set(2, card(2, 'Museum Island', { kinds: [{ kind_id: 1, kind_name: 'World Heritage Sites', type: 'natural' }] }));
+    const cases = view(reads).find((check) => check.field === 'type')!.cases;
+    expect(cases).toEqual([{ gold: 'museum-island', outcome: 'differ', goldSays: 'world-heritage: Cultural', viewShows: 'World Heritage Sites: Natural' }]);
+  });
+
+  it('says that a check has no case, or that its field is not annotated, rather than printing zeros', () => {
+    const reads = agreeing();
+    reads.cards.set(2, card(2, 'Museum Island', { time: { stood: [{ from: { year: 1830, month: null, day: null, span: null, circa: false, opening: false } }], founded: null } }));
+    const text = renderView(view(reads), '# Berlin');
+    expect(text).toContain('| its type in a kind | type | strict | no case in this city |  |  |');
+    expect(text).toContain('| the danger badge | danger | strict | not annotated in this city |  |  |');
+    expect(text).toContain('| the start on its dates line | stood | strict | 1 | 0 | 2 |');
+    expect(text).not.toContain('## the danger badge');
+  });
+
+  it('lists apart what it counts neither as right nor as wrong', () => {
+    const [check] = view(agreeing());
+    const text = renderView([{ ...check!, counts: { agree: 0, differ: 0, missing: 0 }, cases: [], apart: [{ gold: 'nikolaikirche', why: '#3209', goldSays: 'a', viewShows: 'b' }] }], '#');
+    expect(text).toContain('| none counted |');
+    expect(text).toContain('Counted neither as right nor as wrong: 1.\n\n| gold | why | the gold says | the traveller sees |');
+    expect(text).toContain('| nikolaikirche | #3209 | a | b |');
   });
 });

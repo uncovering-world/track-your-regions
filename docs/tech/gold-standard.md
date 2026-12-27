@@ -369,7 +369,8 @@ each venue's card (`/:id/treasures`). `GOLD_VIEW_API` names the backend, the dev
 reads are paced under the public read limit, so Rome takes about three minutes. It never blocks a merge,
 and on the dev stack it runs in a slot the keeper gives, as `gold:compare` does.
 
-Every expectation is read from a statement the gold already holds (`backend/src/services/goldStandard/view/view.ts`):
+Every expectation is read from a statement the gold already holds (`backend/src/services/goldStandard/view/view.ts`,
+and `cardFacts.ts` beside it for the facts the card composes itself):
 
 | check | read from | agrees when |
 | --- | --- | --- |
@@ -380,9 +381,36 @@ Every expectation is read from a statement the gold already holds (`backend/src/
 | its whole on the card | `part_of` | the card names the whole as the place's whole or as a place it lies within |
 | a work on its venue's card | `held_at` | a work's venue today, or a whole the venue stands in, lists it on its card |
 | the Iconic badge | `iconic` | the work's row on that card is marked iconic exactly when the gold says so |
+| whom it commemorates | `commemorates` | the card names somebody, and nobody the gold does not, each in the same role |
+| what it depicts | `depicts` | the same, on the card's line *Depicts* |
+| the start on its dates line | `stood` | the first start of the building's own, "Built" or "Opened", is the start of the first period it stood |
+| its arrival in the building | `use` | "In this building since" gives the start of a use of today, or of the building where it was put up for the museum |
+| its founding on the dates line | `founded` | "Founded", or "Opened", gives that date |
+| the danger badge | `danger` | the place's row is badged while a stay on the danger list is open, since that year, and not otherwise |
+| its World Heritage listing | `listed` | the card gives the year it was listed, or its row says it is no longer listed once the gold's listing has ended |
+| its type in a kind | `type` | in each kind the gold files it under and the card shows it in, the type is the gold's |
 
 A check is counted as agree, differ or missing, and has the class of the field it reads; the credit is
-strict. Whether a place belongs on the first screen or in the tail is not judged here. The coverage report
+strict. A check with no case in the city says so in place of its counts.
+
+The facts the card composes itself, from *whom it commemorates* on, are not scored where the city has not declared the
+field, and the report says so. They are judged by the card's own rules, through the modules it reads them from:
+- **Which start the dates line gives** is `besideFounding`'s to say, and its word `startWord`'s (`@tyr/shared/lifetime`).
+  Each start is held to the statement it stands for. A standing that starts on the founding is one sentence, "Founded in
+  1830", so it is held to `founded`, or to `stood` where the gold states no founding. Dates agree at the coarser of their
+  two precisions. The report prints a start to its year or span with the exact date beside it where that says more, and does not check how the
+  card writes a day. Later starts ("Rebuilt"), and a start in one kind ("Opened as an art museum"), are not read.
+- **Two cases are counted neither as right nor as wrong**, and listed apart under their check. One is a start the gold gives
+  no date for, `stood: true` among them: *no statement*. The other is a place whose first stated `construction` begins
+  only after it already `stood`: St. Nicholas in Hamburg stands on a church's site of 1195 in a building of 1846–1874,
+  and which of the two its card should give is #3209's to decide.
+- **The danger badge and the end of a listing** are read from the place's rows on its region's list, where the place page
+  takes them from. Shakhrisyabz, in danger since 2016, expects a badge; Wieliczka and Bochnia, in danger from 1989 to
+  1998, none. A listing is World Heritage's alone: no card says what is on UNESCO's lists of living heritage.
+- **A subject line, a founding or a start the gold says nothing of** is no difference here. A badge, an inscription or a
+  type it says nothing of is one, since those fields are strict.
+
+Whether a place belongs on the first screen or in the tail is not judged here. The coverage report
 asks it of each survey entry, as offered or shadowed, by the map's crowding rule (`catalogue-coverage.md`
 § What a survey demands), and a gold subject names its survey entry in `expectation`. The report counts
 where the places stand, beside the check.

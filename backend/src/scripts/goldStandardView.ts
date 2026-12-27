@@ -12,13 +12,20 @@
  */
 import { pathToFileURL } from 'node:url';
 import { goldApi, reader, readCards, readRegionList, type PublicGet, type RegionList } from '../services/goldStandard/publicReads.js';
-import { ownRegions, renderView, viewCity, viewWants, type CardRead, type ListRead, type ViewReads, type WorkRead } from '../services/goldStandard/view/view.js';
+import type { RowFacts } from '../services/goldStandard/view/cardFacts.js';
+import { joinRows, ownRegions, renderView, viewCity, viewWants, type CardRead, type ListRead, type ViewReads, type WorkRead } from '../services/goldStandard/view/view.js';
+import { WORLD_HERITAGE_KIND_ID } from '../db/inscription.js';
 import { cityOrExit, CityReadError, readCity } from './goldStandardCompare.js';
 
 /** A region's list as the view's checks read it: which places each part of it shows. */
 export function listIds(list: RegionList): ListRead {
   const ids = (rows: { id: number }[]): Set<number> => new Set(rows.map((row) => row.id));
-  return { name: list.name, head: ids(list.head), tail: ids(list.tail), noLonger: ids(list.noLonger) };
+  const facts = new Map<number, RowFacts>();
+  for (const row of [...list.head, ...list.tail, ...list.noLonger]) {
+    const delisted = row.no_longer?.cause === 'delisted' && row.kind_id === WORLD_HERITAGE_KIND_ID ? row.no_longer : null;
+    facts.set(row.id, joinRows(facts.get(row.id) ?? null, { inDanger: row.in_danger, dangerSince: row.danger_since, delisted }));
+  }
+  return { name: list.name, facts, head: ids(list.head), tail: ids(list.tail), noLonger: ids(list.noLonger) };
 }
 
 /** The lists of each region the cards name as their own, by region id. */
@@ -49,7 +56,7 @@ async function main(): Promise<void> {
   const api = goldApi();
   const wants = viewWants(read.city, read.subjects, read.alignment);
   const reads = await readAll(api, wants.places, wants.venues, (line) => console.error(line));
-  const checks = viewCity(read.city, read.subjects, read.registry, read.alignment, reads);
+  const checks = viewCity(read, reads);
   const header = [
     `# The traveller's view of ${read.city}'s gold`,
     '',
