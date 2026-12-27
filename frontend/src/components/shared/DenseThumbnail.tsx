@@ -21,7 +21,7 @@ import { Box, ButtonBase, type SxProps, type Theme } from '@mui/material';
 import type { ImageCredit } from '../../api/experiences';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { ImageCreditLine } from './ImageCreditLine';
-import { PictureLightbox } from './PictureLightbox';
+import { LazyPictureLightbox } from './LazyPictureLightbox';
 
 export function DenseThumbnail({
   imageUrl, title, credit, width = 64, height = 56, reserve = false, enlarge = true, thumbnailWidth = 120, frameSx,
@@ -78,7 +78,7 @@ export function DenseThumbnail({
       ) : picture}
       <ImageCreditLine credit={credit} surface="badge" />
       {enlarge && (
-        <PictureLightbox open={open} onClose={() => setOpen(false)} imageUrl={imageUrl} title={title} credit={credit} />
+        <LazyPictureLightbox open={open} onClose={() => setOpen(false)} imageUrl={imageUrl} title={title} credit={credit} />
       )}
     </Box>
   );

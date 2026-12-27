@@ -3,7 +3,7 @@ import { Box, ButtonBase } from '@mui/material';
 import type { ImageCredit } from '../../api/experiences';
 import type { ArtworkPreview } from '../../hooks/useExperienceContext';
 import { ImageCreditLine } from './ImageCreditLine';
-import { PictureLightbox } from './PictureLightbox';
+import { LazyPictureLightbox } from './LazyPictureLightbox';
 
 /**
  * A work's 48 px picture in a list row, and the larger copy it opens over the
@@ -100,7 +100,7 @@ export function WorkThumbnail({ url, previewUrl, alt, credit, failed, onFailed, 
       ) : picture}
       {picture && <ImageCreditLine credit={credit} surface="badge" />}
       {picture && enlargeUrl && (
-        <PictureLightbox open={open} onClose={() => setOpen(false)} imageUrl={enlargeUrl} title={alt} credit={credit} />
+        <LazyPictureLightbox open={open} onClose={() => setOpen(false)} imageUrl={enlargeUrl} title={alt} credit={credit} />
       )}
     </Box>
   );

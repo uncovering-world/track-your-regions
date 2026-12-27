@@ -38,9 +38,9 @@ describe('Map mode with no world view to show', () => {
     expect(navState.retryWorldViews).toHaveBeenCalledTimes(1);
   });
 
-  it('shows the setup steps where the server holds none', () => {
+  it('shows the setup steps where the server holds none', async () => {
     open(false);
-    expect(screen.getByText(/fresh installation/)).toBeInTheDocument();
+    expect(await screen.findByText(/fresh installation/)).toBeInTheDocument();
     expect(screen.queryByRole('alert')).toBeNull();
   });
 });

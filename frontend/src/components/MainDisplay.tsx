@@ -1,8 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Box } from '@mui/material';
-import { RegionMapVT } from './RegionMapVT';
 import { MapPanel } from './MapPanel';
-import { SetupInstructions } from './SetupInstructions';
 import { SiteFooter } from './shared/SiteFooter';
 import { useNavigation } from '../hooks/useNavigation';
 import { useAuth } from '../hooks/useAuth';
@@ -10,6 +8,15 @@ import { useAppAddress } from '../hooks/useAppAddress';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { ExperienceProvider, useExperienceContext } from '../hooks/useExperienceContext';
 import { RegionsFailedNote } from './shared/RegionsFailedNote';
+import { ChunkBoundary } from './shared/ChunkBoundary';
+import { lazyChunk } from '../utils/lazyChunk';
+
+// The map is of this screen alone: Discover and the pages of text load without it.
+const loadRegionMap = () => import('./RegionMapVT').then(m => ({ default: m.RegionMapVT }));
+const RegionMapVT = lazyChunk(loadRegionMap);
+
+// Seen on a fresh installation alone, so it is no part of what every page loads.
+const SetupInstructions = lazyChunk(() => import('./SetupInstructions').then(m => ({ default: m.SetupInstructions })));
 
 /** The tab names the place: the open card, then the region. */
 function MapPageTitle() {
@@ -35,6 +42,9 @@ export function MainDisplay() {
   const { isAuthenticated } = useAuth();
   const { address } = useAppAddress();
   const [listsPlaces, setListsPlaces] = useState(false);
+  // Asked for beside the world views the map waits for, so its code costs the map no wait of its own.
+  // A failure is told where the map would stand.
+  useEffect(() => { void loadRegionMap().catch(() => undefined); }, []);
   // A place in the address opens over the panel with the places listed under it, so its way back lands on them.
   //
   // Scoped to the region the card belongs to, the way `ExperienceProvider`
@@ -78,7 +88,7 @@ export function MainDisplay() {
   if (!isLoading && worldViews.length === 0) {
     return (
       <>
-        <Box sx={{ overflow: 'auto', p: 3 }}><SetupInstructions isAuthenticated={isAuthenticated} /></Box>
+        <Box sx={{ overflow: 'auto', p: 3 }}><ChunkBoundary><SetupInstructions isAuthenticated={isAuthenticated} /></ChunkBoundary></Box>
         <SiteFooter />
       </>
     );
@@ -98,7 +108,7 @@ export function MainDisplay() {
           <MapPanel tab={isExploring ? 'places' : 'regions'} onTab={tab => setListsPlaces(tab === 'places')} />
         </Box>
         <Box data-map-area="" sx={{ position: 'relative', flex: { xs: `0 0 ${PHONE_MAP_HEIGHT}`, sm: '1 1 0' }, minWidth: 0 }}>
-          {!isLoading && <RegionMapVT />}
+          {!isLoading && <ChunkBoundary isPage><RegionMapVT /></ChunkBoundary>}
         </Box>
       </Box>
     </ExperienceProvider>
