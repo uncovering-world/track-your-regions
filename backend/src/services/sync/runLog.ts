@@ -293,7 +293,7 @@ export function lifeMarkersSentence(tally: LifeMarkersTally | undefined): string
   if (!tally) return '';
   const silent = `. Markers without an inscription on OpenStreetMap: ${tally.fromPhotos} told by a photo on Commons, ${tally.silent} by nothing`;
   const photos = tally.photosStanding + tally.photosWaiting === 0 ? ''
-    : `, and ${tally.photosStanding + tally.photosWaiting} whose photos a run does not ask Commons for: `
+    : `, and ${tally.photosStanding + tally.photosWaiting} whose photos the copy of Commons was not looked through for: `
       + `${tally.photosStanding} on places left as they are, ${tally.photosWaiting} left out`;
   const studied = studiedSentence(tally.studied);
   const unread = tally.why === null ? '' : `. Inscriptions left unread, as ${UNREAD_AS[tally.why]}: `

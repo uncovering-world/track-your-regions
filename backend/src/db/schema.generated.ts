@@ -1337,15 +1337,6 @@ export interface LifeMarkerAddressesRow {
   build_id: number;
 }
 
-/** The table `life_marker_photos`. */
-export interface LifeMarkerPhotosRow {
-  marker: string;
-  lon: number;
-  lat: number;
-  photos: unknown;
-  asked_at: Date;
-}
-
 /** The table `life_marker_readings`. */
 export interface LifeMarkerReadingsRow {
   id: number;
@@ -2461,7 +2452,6 @@ export const RELATION_SCHEMAS = {
   life_home_act_readings: "workbench",
   life_home_readings: "workbench",
   life_marker_addresses: "workbench",
-  life_marker_photos: "workbench",
   life_marker_readings: "workbench",
   membership_crowding: "public",
   membership_fame: "public",
@@ -2881,9 +2871,6 @@ export const COLUMN_WIDTHS = {
   life_marker_addresses: {
     marker: 40,
     read_from: 40,
-  },
-  life_marker_photos: {
-    marker: 40,
   },
   life_marker_readings: {
     person: 16,

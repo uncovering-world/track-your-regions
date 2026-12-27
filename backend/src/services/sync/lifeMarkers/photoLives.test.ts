@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ListedPerson } from '../../famousPeople/people.js';
-import type { MarkerPhoto } from './photoStore.js';
+import type { NearPhoto } from './photoStore.js';
 import { actsFiledAs, actsSaidOf, namesInFull, photoWord } from './photoLives.js';
 
 /** Every photo and category here is one of Commons', read on 2026-12-22. */
@@ -9,7 +9,7 @@ const person = (wikidata: string, name: string): ListedPerson => ({ wikidata, na
 const EINSTEIN = person('Q937', 'Albert Einstein');
 const HEMINGWAY = person('Q23434', 'Ernest Hemingway');
 const TORRENTE = person('Q318481', 'Gonzalo Torrente Ballester');
-const photo = (file: string, distanceM: number, ...categories: string[]): MarkerPhoto => ({ file, distanceM, categories });
+const photo = (file: string, distanceM: number, ...categories: string[]): NearPhoto => ({ file, distanceM, categories });
 const NAMES = new Map([EINSTEIN, HEMINGWAY, TORRENTE].map(each => [each.wikidata, [each.name]]));
 
 describe('what a category says was done where the plaque hangs', () => {
@@ -50,6 +50,14 @@ describe('a photo that names somebody', () => {
     expect(namesInFull(photo('Petőfi Sándor plaque Kossuth Lajos street.jpg', 1), ['Sándor Petőfi', 'Petőfi Sándor'])).toBe(true);
     expect(namesInFull(photo('Weißer Hirsch 07.jpg', 1, 'Martin Andersen Nexø'), ['Martin Andersen Nexø'])).toBe(true);
     expect(namesInFull(photo('GEDENKTAFEL ALBERT EINSTEIN.JPG', 1), ['Albert Einstein'])).toBe(true);
+  });
+
+  it('does not by a street named after them, unless it names them beside it', () => {
+    const kossuth = ['Lajos Kossuth', 'Kossuth Lajos'];
+    const ornithologist = photo('Gedenktafel Gál, Kossuth Lajos Straße 7, 2026 Szombathely.jpg', 4, 'Kossuth Lajos utca 7, Szombathely', 'Here-was-born plaques in Szombathely');
+    expect(namesInFull(ornithologist, kossuth)).toBe(false);
+    expect(namesInFull(photo('Genève -Rue Jean Calvin - panoramio.jpg', 19), ['Jean Calvin'])).toBe(false);
+    expect(namesInFull({ ...ornithologist, categories: [...ornithologist.categories, 'Plaques to Kossuth Lajos'] }, kossuth)).toBe(true);
   });
 
   it('does not by the surname alone, nor by a part of a longer word', () => {

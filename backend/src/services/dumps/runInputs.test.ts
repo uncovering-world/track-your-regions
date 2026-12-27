@@ -130,8 +130,8 @@ describe('the copies a run would miss (#3459)', () => {
     expect(await copiesMissing(['wikidata-entities', 'enwiki-page', 'wikivoyage-usage'])).toEqual(['wikipedia-redirects', 'pageviews-user']);
   });
 
-  it('leaves out what no run reads, and the articles whose reader refuses by itself', async () => {
-    holding({ 'wikivoyage-pages': null, 'wikipedia-articles': null });
+  it('leaves out what no run reads, and the articles and the pictures whose readers refuse by themselves', async () => {
+    holding({ 'wikivoyage-pages': null, 'wikipedia-articles': null, 'commons-files': null });
     expect(await copiesMissing()).toEqual([]);
   });
 });

@@ -12,6 +12,7 @@ import { syncLifeMarkers } from '../../services/sync/lifeMarkers/service.js';
 import type { MarkerAddress } from '../../services/sync/lifeMarkers/address.js';
 import { replaceMarkerAddresses } from '../../services/sync/lifeMarkers/addressStore.js';
 import type { SyncRunOptions } from '../../services/sync/types.js';
+import { clearCommonsCopy, commonsCopyOf, type CopiedPhoto } from '../../testSupport/commonsCopy.js';
 import { repoFile } from '../../testSupport/repoFile.js';
 import { joinMarkers } from './lifeHouseJoin.js';
 import { acceptSourceUnderLock } from './acceptSourceController.js';
@@ -19,7 +20,7 @@ import { acceptSourceUnderLock } from './acceptSourceController.js';
 /**
  * Whole runs of Famous people's markers (ADR-0277) over a small layer, against
  * PostgreSQL. Jev and Commons are the only things not run: what Commons holds beside
- * KAFKA_SILENT is a kept answer, of no photo unless a case says otherwise; Jev answers by a
+ * KAFKA_SILENT is its kept copy's word, of no photo unless a case says otherwise; Jev answers by a
  * word of the inscription, for whether it was a life and for what they did there, and Commons credits every file it is asked about.
  *
  * The layer, in Prague, Harmannsdorf and Merano:
@@ -115,16 +116,13 @@ async function addressed(said: Record<number, Partial<MarkerAddress>>): Promise<
 
 async function clearPlaces(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id IN (SELECT experience_id FROM source_records WHERE source_id = $1)', [LIFE_MARKERS]);
-  await pool.query('TRUNCATE workbench.life_marker_readings, workbench.life_act_readings, workbench.life_marker_photos');
+  await pool.query('TRUNCATE workbench.life_marker_readings, workbench.life_act_readings');
   await pool.query("DELETE FROM wikidata_sitelinks WHERE id = 'Q905' AND site = 'cswiki'");
 }
 
-/** The photos kept beside KAFKA_SILENT, and the name a copy holds of Kafka, without which nothing found is no answer. */
-async function photosBesideSilent(...photos: { file: string; distanceM: number; categories: string[] }[]): Promise<void> {
-  await pool.query(
-    `INSERT INTO workbench.life_marker_photos (marker, lon, lat, photos) VALUES ($1, 14.5, 50.1, $2)
-     ON CONFLICT (marker) DO UPDATE SET photos = EXCLUDED.photos`, [refOf(KAFKA_SILENT), JSON.stringify(photos)],
-  );
+/** The copy of Commons looked through beside KAFKA_SILENT alone, and the name a copy holds of Kafka, without which nothing found is no answer. */
+async function photosBesideSilent(...photos: Pick<CopiedPhoto, 'file' | 'metres' | 'categories'>[]): Promise<void> {
+  await commonsCopyOf({ [refOf(KAFKA_SILENT)]: [14.5, 50.1] }, photos.map(photo => ({ ...photo, lon: 14.5, lat: 50.1 })));
   await pool.query("INSERT INTO wikidata_sitelinks (id, site, title) VALUES ('Q905', 'cswiki', 'Franz Kafka') ON CONFLICT DO NOTHING");
 }
 
@@ -193,6 +191,7 @@ beforeEach(async () => {
 afterAll(async () => {
   await clearPlaces();
   await clearLayer();
+  await clearCommonsCopy();
   await pool.query('DELETE FROM experience_sync_logs WHERE id = ANY($1::int[])', [runs]);
   await pool.query('DELETE FROM users WHERE uuid = $1', [ADMIN]);
   await pool.end();
@@ -584,7 +583,7 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
   });
 
   it('admits a marker without words by the photo beside it, and leaves it standing where its photos were not read, asking Commons for none (ADR-0294, ADR-0300)', async () => {
-    await photosBesideSilent({ file: 'Franz Kafka plaque.jpg', distanceM: 3, categories: ['Here-lived plaques in Prague'] });
+    await photosBesideSilent({ file: 'Franz Kafka plaque.jpg', metres: 3, categories: ['Here-lived plaques in Prague'] });
     expect((await run()).line).toContain('on OpenStreetMap: 1 told by a photo on Commons, 0 by nothing');
     const place = async () => (await pool.query(
       `SELECT e.name, m.type, m.curation_state, e.image_url, e.metadata ? 'inscription' AS inscribed, e.metadata->'markerObject'->>'photo' AS photo, s.read_from, s.acts, s.near
@@ -599,10 +598,10 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     expect((await run()).line).toMatch(/0 created, 0 updated, 3 unchanged/);
 
     // The photos kept were read where the marker no longer stands.
-    await pool.query('UPDATE workbench.life_marker_photos SET lon = 14.6');
+    await pool.query('UPDATE commons_files_sought SET lon = 14.6');
     const door = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('a run asks nothing outside here'));
     try {
-      expect((await run()).line).toContain('and 1 whose photos a run does not ask Commons for: 1 on places left as they are, 0 left out');
+      expect((await run()).line).toContain('and 1 whose photos the copy of Commons was not looked through for: 1 on places left as they are, 0 left out');
       expect(door).not.toHaveBeenCalled();
     } finally {
       door.mockRestore();
@@ -610,10 +609,21 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     expect(await place()).toEqual(lived);
     // Photos read beside it that do not speak of him take it off.
     await photosBesideSilent();
-    await pool.query('UPDATE workbench.life_marker_photos SET lon = 14.5');
     await run();
     expect(await place()).toEqual([]);
   }, 30_000);
+
+  it('does not start without a whole copy of what Commons says of its pictures, a preview neither, and says what to build', async () => {
+    const refused = 'The copy of the pictures on Wikimedia Commons is missing or not whole: start its build under Public Dumps';
+    await photosBesideSilent({ file: 'Franz Kafka plaque.jpg', metres: 3 });
+    // The build's record outlives its rows, then goes too.
+    await pool.query('TRUNCATE commons_files');
+    await expect(run()).rejects.toThrow(refused);
+    await clearCommonsCopy();
+    await expect(run()).rejects.toThrow(refused);
+    await expect(run({ dryRun: true })).rejects.toThrow(refused);
+    expect(await held()).toEqual({});
+  });
 
   it('leaves out a place where the person only studied, but not the house beside it, nor one where a curator knows more (ADR-0294)', async () => {
     vi.mocked(askJevChoice).mockResolvedValue({ choice: 'life', confidence: 0.9, probabilities: { life: 0.9 }, model: JEV_MODEL, inputTokens: 600 });

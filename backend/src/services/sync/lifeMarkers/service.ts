@@ -56,7 +56,7 @@ import { placesOfSource, type JoinMarkers } from './houses.js';
 import { heldLifePlace, livesAfter, madeOf } from './lifePlace.js';
 import { namesOfPeople } from './personNames.js';
 import { photoWord } from './photoLives.js';
-import { photosKept } from './photoStore.js';
+import { needCommonsCopy, photosBeside } from './photoStore.js';
 import { pictureOf } from './picture.js';
 import { refreshPortraits } from '../places/personPortraits.js';
 import { whoTheyWere, type WhoTheyWere } from '../places/whoTheyWere.js';
@@ -91,12 +91,12 @@ export async function markersOfTheLayer(): Promise<{ markers: LifeMarker[]; curr
 
 /**
  * What the photos beside each marker with no words say of its people. A marker
- * whose photos were not read is missing, and so is one that names somebody the
+ * the copy was not looked through for is missing, and so is one that names somebody the
  * kept copies hold no name of, where nothing was found: neither is a no.
  */
 async function photoWordsOf(markers: readonly LifeMarker[]): Promise<PhotoWords> {
   const silent = markers.filter(({ inscription }) => inscription === null);
-  const beside = await photosKept(silent);
+  const beside = await photosBeside(silent);
   const names = await namesOfPeople(silent.flatMap(({ people }) => people));
   return new Map(silent.flatMap(({ ref, people }) => {
     const photos = beside.get(ref);
@@ -165,6 +165,7 @@ async function studiesAmong(state: RunState, chosen: readonly ChosenMarker[], pr
 }
 
 async function fetchMarkers(state: RunState, progress: SyncProgress, joinMarkers: JoinMarkers): Promise<FetchResult<ChosenMarker>> {
+  await needCommonsCopy();
   progress.statusMessage = 'Reading the markers of famous people from the OpenStreetMap layer...';
   const { markers, currentTo } = await markersOfTheLayer();
   const photos = await photoWordsOf(markers);

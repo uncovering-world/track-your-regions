@@ -5,6 +5,7 @@
 -- database empties what is unlogged, the record of the files read together with their rows.
 
 -- The files kept, one row each. Writer: services/dumps/commonsFiles/fileTables.ts.
+-- Reader: services/sync/lifeMarkers/photoStore.ts, for a run of Famous people's markers.
 CREATE TABLE IF NOT EXISTS workbench.commons_files (
     -- its title on Commons, without the namespace: 'Finca Vigía 01.jpg'
     title            text NOT NULL CONSTRAINT commons_files_pkey PRIMARY KEY,
@@ -26,10 +27,12 @@ CREATE TABLE IF NOT EXISTS workbench.commons_files (
     kept_for         text[] NOT NULL CONSTRAINT commons_files_kept_for_check
         CHECK (cardinality(kept_for) > 0 AND kept_for <@ ARRAY['category', 'depicts', 'near', 'plaque'])
 );
+-- The photos beside a point, by their distance in metres. Reader: services/sync/lifeMarkers/photoStore.ts.
+CREATE INDEX IF NOT EXISTS idx_commons_files_near ON workbench.commons_files USING gist ((point::geography)) WHERE 'near' = ANY (kept_for);
 
 -- What the kept copy was looked through for: the Commons category and the Wikidata item of each place held,
 -- and each point with no picture. A marker with no row here was not looked for, which is never "no photo".
--- Writer: services/dumps/commonsFiles/fileTables.ts.
+-- Writer: services/dumps/commonsFiles/fileTables.ts. Reader: services/sync/lifeMarkers/photoStore.ts.
 CREATE TABLE IF NOT EXISTS workbench.commons_files_sought (
     what text NOT NULL CONSTRAINT commons_files_sought_what_check CHECK (what IN ('category', 'item', 'point')),
     -- 'Finca Vigía', 'Q5449801', and for a point 'place/123' or the marker's object, 'node/671785382'
