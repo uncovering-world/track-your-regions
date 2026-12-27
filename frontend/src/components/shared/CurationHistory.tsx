@@ -15,6 +15,9 @@
  * out of a kind (#3084), from its card or a crowded city's window: it is put
  * back into the kind as the card's put-back puts it.
  *
+ * An edit puts its old values back from its row (#958) while they stand as it
+ * left them; one with none to put back says why once opened (`editNote`).
+ *
  * A place a merge folded another entry into reads that entry's history too
  * (#1366): what was decided about it came along with what the merge moved, a
  * pin among them. Those rows say which entry they were about and offer nothing
@@ -35,7 +38,7 @@ import { LoadingSpinner } from './LoadingSpinner';
 import { CurationActTable, type ActEntry } from './CurationActTable';
 import { catalogueActor } from './curationLog';
 import { TakeBackButton } from './TakeBackButton';
-import { takeBackKey, takeBackLabel, takeBacksOf } from './takeBacks';
+import { editNote, takeBackKey, takeBackLabel, takeBacksOf } from './takeBacks';
 import { useTakeBack } from './useTakeBack';
 import { placeInSentence } from '@tyr/shared/commemorates';
 
@@ -43,6 +46,16 @@ interface CurationHistoryProps {
   experienceId: number;
   /** The region the dialog was opened in, whose lists an undo changes. */
   regionId: number | null;
+}
+
+/** Where an edit with no button is changed back by hand, read inside the Curate dialog. */
+const IN_THIS_WINDOW = 'Change it back in this window.';
+const IN_THE_WORKS = "Change it back in the museum's list of works, on the work's own picture.";
+
+/** Why an edit's row has no button; a row about an entry since merged in offers nothing and says nothing of it. */
+function historyNote(row: ActEntry): string | null {
+  if (row.about) return null;
+  return editNote(row, row.action === 'work_edited' ? IN_THE_WORKS : IN_THIS_WINDOW);
 }
 
 /** A History entry as the audit table reads it: who acted, and the folded entry it was about. */
@@ -116,6 +129,7 @@ export function CurationHistory({ experienceId, regionId }: CurationHistoryProps
             <CurationActTable
               entries={log.map(actEntryOf)}
               variant="history"
+              rowNote={historyNote}
               rowActions={(row) => takeBacksOf(log.find(e => e.id === row.id)!, log, experienceId).map(act => (
                 <TakeBackButton
                   key={takeBackKey(act)}

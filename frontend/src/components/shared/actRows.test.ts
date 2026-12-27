@@ -24,6 +24,15 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     ]);
   });
 
+  it('says of an edit that it took an earlier one back, and that the sources had moved (#958)', () => {
+    const name = { old: 'Bulguksa Temple', new: 'Bulguk-sa', pinned: { before: true, after: false } };
+    expect(actRows(act('edited', { name, restores: { logId: 7 } }))).toEqual([
+      { fact: 'Name', before: 'Bulguksa Temple', after: 'Bulguk-sa' }, { fact: null, note: 'An earlier edit taken back' },
+    ]);
+    expect(actRows(act('edited', { name, restores: { logId: 7, sources: true } }))[1].note)
+      .toBe('An earlier edit taken back. The sources had changed, and give this value now');
+  });
+
   it('writes a corrected World Heritage fact in words, as the History line does (#2648)', () => {
     const [criteria, stays] = actRows(act('edited', {
       'heritage.criteria': { old: ['(i)', '(ii)', '(iii)'], new: ['(i)', '(ii)', '(iii)', '(vi)'] },

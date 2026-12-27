@@ -14398,7 +14398,7 @@ the pass, its point moved out of reach, loses the mark with the row.
 
 **An admin takes an act back from the trail too** (#958). Which act a row can still take back
 (`takeBacks.ts`) and how it is sent (`useTakeBack`) are one mechanism for a place's History and the
-admin's trail: a merge, a separation, a component's item, a pair, a series question, and the four
+admin's trail: a merge, a separation, a component's item, a pair, a series question, and the five
 below. The trail's entries do not carry the place's later
 acts, so its row offers the button on what the act alone says (`offeredLabels`) and
 `useTrailTakeBack` reads `GET /api/experiences/:id/curation-log` afresh when it is pressed. The act
@@ -14416,6 +14416,7 @@ with no button says, once opened, which screen takes the act back or that none d
 | `rejected` from a region | *Unreject* | `POST /:id/unreject` for the row's region, while no later act placed, rejected or removed it there. A region deleted since took the rejection with it, so its row has no button |
 | `contents_refused` | *Ask again* | `POST /:id/unrefuse-contents` with the points and works the act turned down (`refusedRecordIds`, `refusedTreasureIds`) that no later act has answered. A row logged before it named the works it turned down has no button and names the review page's list |
 | `marked_former` for the whole place | *Take the verdict back* | `POST /:id/state` with `present`, expecting the place as the verdict left it. One kind's listing ended has no button |
+| `edited`, `location_edited`, `work_edited` | What it does: *Restore the old name*, *Remove the website*, *Restore the old values* for several (`restoreLabel`) | `POST /:id/curation-log/:logId/take-back`. The trail sends it without reading the history first, since the server alone sees a value a run moved, and the refusal names the later act. A History offers it while the newest later act it lists on each field left the same value (`stillAsLeft`). The trail's row then says the sources' value where that shows instead of the old one |
 
 **An edit's old values are put back from its row** (#958), by
 `POST /:id/curation-log/:logId/take-back`. An edit's row holds, per field, the old value, the one it

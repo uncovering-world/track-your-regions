@@ -98,6 +98,8 @@ function editRows(d: Record<string, unknown>, part = ''): ActRow[] {
       after: factValue(key, changeOf(value)!.new, changeOf(value)!.attributed?.new),
     }));
   if ((d.address as { handedBack?: unknown } | undefined)?.handedBack === true) rows.push({ fact: null, note: 'Address handed back to its sources' });
+  const restores = d.restores as { sources?: boolean } | undefined;
+  if (restores) rows.push({ fact: null, note: `An earlier edit taken back${restores.sources ? '. The sources had changed, and give this value now' : ''}` });
   for (const settled of entriesOf(d.heldSettled)) {
     if (settled.answer === 'refused' && typeof settled.field === 'string') {
       rows.push({ fact: fieldLabel(settled.field), note: `Turned down the run's: ${factValue(settled.field, settled.proposed)}` });
