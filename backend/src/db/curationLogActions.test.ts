@@ -179,7 +179,7 @@ describe('the subject vocabularies both sides import (#2650)', () => {
 
   it('name exactly the acts a marker of a famous life may say (ADR-0277)', () => {
     expectTypeOf<LifeAct>().toEqualTypeOf<CheckValue<'experience_subjects', 'acts'>>();
-    for (const table of ['experience_subjects', 'life_act_readings', 'life_home_act_readings'] as const) {
+    for (const table of ['experience_subjects', 'life_act_readings', 'life_home_act_readings', 'life_biography_readings'] as const) {
       expect([...LIFE_ACTS]).toEqual([...CHECK_VALUES[table].acts]);
     }
   });

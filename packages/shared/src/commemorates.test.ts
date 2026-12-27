@@ -32,6 +32,8 @@ describe('whom a place commemorates, as stored (#2144)', () => {
     expect(read({ acts: ['lived'], near: true })).toMatchObject({ near: true });
     // A photo says it of a marker with no words.
     expect(read({ readFrom: 'photo', acts: ['lived'] })).toMatchObject({ readFrom: 'photo', acts: ['lived'] });
+    // And the article about the person says it of a place it names (ADR-0336).
+    expect(read({ readFrom: 'biography', acts: ['worked'] })).toMatchObject({ readFrom: 'biography', acts: ['worked'] });
     // Near nothing, where no act was read.
     expect(read({ acts: [], near: true })).toMatchObject({ acts: [], near: false });
     // The years only beside the acts, each where it is a year, and never backwards.

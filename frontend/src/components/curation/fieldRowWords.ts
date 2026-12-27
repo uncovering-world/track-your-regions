@@ -256,6 +256,8 @@ function subjectSource(subject: CommemoratedSubject, via: CommemorationVia, plac
     label: 'OpenStreetMap and Wikimedia Commons', href: null, detail: 'how a photo taken there is filed. © OpenStreetMap contributors',
   };
   if (subject.readFrom === 'article') return { label: 'Wikipedia', href: article, detail: 'the place’s article' };
+  // The house's own article may say nothing of them (ADR-0336). Which of theirs was read is not kept, so none is linked.
+  if (subject.readFrom === 'biography') return { label: 'Wikipedia', href: null, detail: `an article about ${subject.label}` };
   // A house's statement is the person's own: where they were born, lived, worked or died (ADR-0293).
   if (subject.readFrom === 'statement' && via === LIFE_HOUSE) {
     return { label: `Wikidata ${subject.item}`, href: wikidataPage(subject.item, undefined), detail: `a statement about ${subject.label}` };

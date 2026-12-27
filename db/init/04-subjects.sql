@@ -72,7 +72,7 @@ CREATE TABLE IF NOT EXISTS experience_subjects (
 );
 ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_read_from_check;
 ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_read_from_check
-    CHECK (read_from IN ('statement', 'category', 'lead-reading', 'map-tag', 'photo', 'article', 'curator'));
+    CHECK (read_from IN ('statement', 'category', 'lead-reading', 'map-tag', 'photo', 'article', 'biography', 'curator'));
 ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_article_url_check;
 ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_article_url_check
     CHECK (article_url ~ '^https://[a-z][a-z-]{1,15}\.wikipedia\.org/wiki/.+');
@@ -101,7 +101,7 @@ ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_acts_check
 ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_acts_read;
 ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_acts_read
     CHECK ((acts IS NULL) = (near IS NULL) AND NOT (near AND acts = '{}')
-        AND (acts IS NULL OR (line = 'commemorates' AND read_from IN ('map-tag', 'photo', 'article', 'statement', 'curator'))));
+        AND (acts IS NULL OR (line = 'commemorates' AND read_from IN ('map-tag', 'photo', 'article', 'biography', 'statement', 'curator'))));
 -- The years the inscription or the article says they were there (ADR-0280): 1723 and 1759 on George Frideric Handel's
 -- plaque in London, the same year twice where it names one, and one of the two where it says only when
 -- they came or left: Golda Meir lived at her marker in Kyiv until 1903. NULL where it says neither, on

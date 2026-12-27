@@ -1302,6 +1302,22 @@ export interface LifeActReadingsRow {
   until_year: number | null;
 }
 
+/** The table `life_biography_readings`. */
+export interface LifeBiographyReadingsRow {
+  id: number;
+  person: string;
+  item: string;
+  place: string;
+  text_sha256: string;
+  question: number;
+  model: string;
+  life: boolean | null;
+  acts: string[] | null;
+  answers: unknown;
+  input_tokens: number;
+  asked_at: Date;
+}
+
 /** The table `life_home_act_readings`. */
 export interface LifeHomeActReadingsRow {
   id: number;
@@ -2534,6 +2550,7 @@ export const RELATION_SCHEMAS = {
   import_runs: "public",
   lead_dedication_readings: "workbench",
   life_act_readings: "workbench",
+  life_biography_readings: "workbench",
   life_home_act_readings: "workbench",
   life_home_readings: "workbench",
   life_marker_addresses: "workbench",
@@ -2949,6 +2966,13 @@ export const COLUMN_WIDTHS = {
     model: 40,
     acts: 8,
   },
+  life_biography_readings: {
+    person: 16,
+    item: 16,
+    text_sha256: 64,
+    model: 40,
+    acts: 8,
+  },
   life_home_act_readings: {
     person: 16,
     text_sha256: 64,
@@ -3280,7 +3304,7 @@ export const CHECK_VALUES = {
   },
   experience_subjects: {
     acts: ["born", "lived", "studied", "worked", "died"],
-    read_from: ["statement", "category", "lead-reading", "map-tag", "photo", "article", "curator"],
+    read_from: ["statement", "category", "lead-reading", "map-tag", "photo", "article", "biography", "curator"],
   },
   experience_sync_bars: {
     signal: ["editions", "readers", "guided_readers"],
@@ -3354,6 +3378,9 @@ export const CHECK_VALUES = {
     status: ["running", "matching", "reviewing", "failed"],
   },
   life_act_readings: {
+    acts: ["born", "lived", "studied", "worked", "died"],
+  },
+  life_biography_readings: {
     acts: ["born", "lived", "studied", "worked", "died"],
   },
   life_home_act_readings: {
