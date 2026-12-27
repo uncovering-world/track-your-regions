@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  agree, cardsOf, closingComment, driftOf, faultOf, holderOf, leadsOf, mayNotClose, ownedDebts, pathsIn, plain, report, sampleOf, similar, staleBecause,
+  agree, cardsOf, closingComment, driftOf, faultOf, fullSweepLine, goesOn, holderOf, leadsOf, leftOfFull, mayNotClose, ownedDebts, pathsIn, plain, report, sampleOf, similar, staleBecause, wantsSecond,
 } from './issues-sweep.mjs';
 
 const issue = (number, over = {}) => ({
@@ -68,6 +68,9 @@ describe('issues-sweep: what is due', () => {
     expect(staleBecause(issue(1, { updatedAt: '2026-12-02T00:00:00Z' }), verdict, new Set())).toBe('the issue changed');
     expect(staleBecause(issue(1, { pulls: [{ number: 7, mergedAt: '2026-12-02T00:00:00Z' }, { number: 8, mergedAt: null }] }), verdict, new Set())).toBe('#7 merged');
     expect(staleBecause(issue(1, { body: 'db/init/01-schema.sql' }), verdict, new Set(['db/init/01-schema.sql']))).toBe('db/init/01-schema.sql changed');
+    const both = 'docs/tech/experiences.md and docs/decisions/0001-a.md';
+    expect(staleBecause(issue(1, { body: both }), verdict, new Set(['docs/tech/experiences.md']))).toBeNull();
+    expect(staleBecause(issue(1, { body: both }), verdict, new Set(['docs/decisions/0001-a.md']))).toBe('docs/decisions/0001-a.md changed');
   });
 
   it('draws the same sample for the same seed, over every area', () => {
@@ -171,4 +174,48 @@ it('reports the counts, where two readers differ and the odd priorities', () => 
   expect(text).toMatch('2 of 3 open issues judged: done 1, duplicate 0');
   expect(text).toMatch('#1: done / valid: Half.');
   expect(text).toMatch('#2 High, yet nobody sees it');
+});
+
+describe('issues-sweep: the full sweep after a milestone', () => {
+  const closed = [{ title: 'Old', closed_at: '2026-09-28T22:00:00Z' }, { title: 'Model', closed_at: '2026-12-27T00:34:37Z' }];
+  const full = { startedAt: '2026-12-27T12:00:00.000Z', issues: [1, 2, 3] };
+  const at = (number, when) => ({ [number]: { number, verdict: 'valid', at: when } });
+
+  it('is owed from the last milestone closed until one has begun', () => {
+    expect(fullSweepLine(closed, undefined)).toMatch('ASKS: the milestone "Model" closed on 2026-12-27');
+    expect(fullSweepLine(closed, { ...full, startedAt: '2026-12-26T12:00:00.000Z' })).toMatch('ASKS: the milestone "Model"');
+    expect(fullSweepLine([], undefined)).not.toMatch('ASKS');
+  });
+
+  it('asks until every issue free at its start and still open and free is read again', () => {
+    const snapshot = { open: [issue(1), issue(2), issue(3, { holder: 'queue #9, next' }), issue(4)] };
+    const ledger = { ...at(1, '2026-12-27T12:00:00.000Z'), ...at(2, '2026-12-20T12:00:00.000Z') };
+    expect(fullSweepLine(closed, full, snapshot, ledger)).toBe('ASKS: the full sweep begun on 2026-12-27 has 1 issues left to read, a first or a second time: /issues-sweep full goes on with it');
+    expect(fullSweepLine(closed, full, snapshot, { ...ledger, ...at(2, '2026-12-28T12:00:00.000Z') })).toBe('the last full sweep began on 2026-12-27 and is read to its end');
+  });
+
+  it('is not at its end while a verdict that would end an issue waits for its second reader', () => {
+    const first = { number: 1, verdict: 'obsolete', why: 'x', at: '2026-12-27T13:00:00.000Z' };
+    const snapshot = { open: [issue(1)] };
+    expect(fullSweepLine(closed, full, snapshot, { 1: first })).toMatch('has 1 issues left to read');
+    expect(goesOn(closed, full, snapshot, { 1: first })).toBe(true);
+    expect(report({ 1: first }, open)).toMatch('to be read a second time: #1');
+    expect(fullSweepLine(closed, full, snapshot, { 1: { ...first, second: { verdict: 'valid' } } })).toMatch('read to its end');
+    expect(wantsSecond({ verdict: 'valid' })).toBe(false);
+  });
+
+  it('is gone on with while unfinished, and begun anew once finished or once another milestone closes', () => {
+    const snapshot = { open: [issue(1), issue(2)] };
+    const half = at(1, '2026-12-27T13:00:00.000Z');
+    expect(goesOn(closed, full, snapshot, half)).toBe(true);
+    expect(goesOn(closed, full, snapshot, { ...half, ...at(2, '2026-12-27T13:00:00.000Z') })).toBe(false);
+    expect(goesOn([...closed, { title: 'Next', closed_at: '2027-01-20T00:00:00Z' }], full, snapshot, half)).toBe(false);
+    expect(goesOn([], undefined, snapshot, {})).toBe(false);
+  });
+
+  it('reads an issue again only when the sweep took it in', () => {
+    expect(leftOfFull(issue(2), at(2, '2026-12-20T12:00:00.000Z')[2], full)).toBe(true);
+    expect(leftOfFull(issue(4), undefined, full)).toBe(false);
+    expect(leftOfFull(issue(2), undefined, undefined)).toBe(false);
+  });
 });

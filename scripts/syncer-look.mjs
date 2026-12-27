@@ -2,7 +2,7 @@
 /**
  * One look over everything the coordinating session watches (`/syncer look`):
  * main's CI, what each open pull request asks for, what the sessions spent of
- * the account's limits, the heavy locks, the machine and what runs on the dev
+ * the account's limits, whether a sweep of the issues is owed, the heavy locks, the machine and what runs on the dev
  * stack. It reads and prints; it changes nothing.
  *
  *   node scripts/syncer-look.mjs [--setup <file>]
@@ -23,6 +23,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { sweepDue } from './issues-sweep.mjs';
 import { assess, readArgs, waitingFor } from './pr-watch.mjs';
 import { limitsReport } from './session-spend.mjs';
 
@@ -162,6 +163,7 @@ async function main(args) {
     ['pull requests', pullRequests()],
     // Said without a setup too: only the account's own figure needs one.
     ['limits', setup.then((s) => s.limits, () => null).then((folder) => limitsReport(folder))],
+    ['sweep of the issues', sweepDue()],
     ['dev stack', setup.then(stand)],
   ];
   const results = await Promise.allSettled(parts.map(([, promise]) => promise));

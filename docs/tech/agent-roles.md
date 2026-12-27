@@ -9,8 +9,8 @@ Ask what happens when the helper gets it wrong.
 | The work | How to tell | Role | Level |
 |---|---|---|---|
 | Mechanical | The steps are known beforehand, and a command shows at once whether the result is right: a measurement, a batch of checks, settled values carried into many files | `task-runner` | Sonnet, medium |
-| Ordinary | Something is decided on the way, and tests, a review or a second reader come after it | `slice-builder` for code | Opus, medium |
-| The last check | Nobody after it catches what it passes over | `change-reviewer` for a change, `gold-reader` for a block of the gold standard | Opus, high |
+| Ordinary | Something is decided on the way, and tests, a review or a second reader come after it | `slice-builder` for code, `issue-reader` for the first reading of open issues | Opus, medium |
+| The last check | Nobody after it catches what it passes over | `change-reviewer` for a change, `gold-reader` for a block of the gold standard, `issue-second-reader` for an issue that may be closed | Opus, high |
 
 In doubt the work is ordinary. Two roles stand outside the table:
 

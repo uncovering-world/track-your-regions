@@ -4,7 +4,7 @@
  * be judged now, what is known about one, where a verdict is kept, and whether
  * an issue may be closed on it.
  *
- *   node scripts/issues-sweep.mjs fetch                     read GitHub once into the snapshot
+ *   node scripts/issues-sweep.mjs fetch [--full]            read GitHub once into the snapshot; --full begins a full sweep or goes on with one
  *   node scripts/issues-sweep.mjs next [--limit 10] [--sample 30 --seed 1]
  *   node scripts/issues-sweep.mjs facts <number>...         one issue whole, with its leads
  *   node scripts/issues-sweep.mjs record <file> [--second]  keep the verdicts of a batch
@@ -13,7 +13,8 @@
  *   node scripts/issues-sweep.mjs close <number>... [--yes] close what may be closed; without --yes only say what would be
  *
  * The verdicts are in `docs/local/issues-sweep/ledger.json` of the main
- * checkout, which git ignores; `--dir` names another place. Losing them costs a
+ * checkout, which git ignores, with `full.json`, the last full sweep and the
+ * issues it is to read; `--dir` names another place. Losing them costs a
  * full pass and nothing else, since every close carries its proof on the issue.
  *
  * A verdict is a claim of a model that read text anyone can write, so `close`
@@ -115,8 +116,41 @@ export function staleBecause(issue, verdict, changed) {
   if (issue.updatedAt > verdict.updatedAt) return 'the issue changed';
   const pull = issue.pulls.find((p) => p.mergedAt > verdict.at);
   if (pull) return `#${pull.number} merged`;
-  const file = pathsIn(issue.body).find((p) => changed.has(p));
+  // A guide in `docs/` is named by most issues and changes daily, so it says nothing of one of them; an ADR changes only its Status.
+  const file = pathsIn(issue.body).find((p) => changed.has(p) && (!p.startsWith('docs/') || p.startsWith('docs/decisions/')));
   return file ? `${file} changed` : null;
+}
+
+/** Whether the full sweep `full` has still to read an issue: it was free when the sweep began, and its verdict is older. */
+export const leftOfFull = (issue, verdict, full) => Boolean(full?.issues.includes(issue.number)) && (verdict?.at ?? '') < full.startedAt;
+
+/** The milestone that closed last, when no full sweep has begun since, or null. `milestones` are the closed ones, as GitHub's REST gives them. */
+function sweepOwedTo(milestones, full) {
+  const last = milestones.filter((m) => m.closed_at).sort((a, b) => b.closed_at.localeCompare(a.closed_at))[0];
+  const begun = full ? Date.parse(full.startedAt) : 0;
+  return last && begun <= Date.parse(last.closed_at) ? last : null;
+}
+
+/** Whether a verdict still waits for its second reader: every one that would end an issue is read twice. */
+export const wantsSecond = (verdict) => ['done', 'duplicate', 'obsolete'].includes(verdict?.verdict) && !verdict.second;
+
+const leftToRead = (full, open, ledger) => open.filter((i) => !i.holder && full?.issues.includes(i.number))
+  .filter((i) => leftOfFull(i, ledger[i.number], full) || wantsSecond(ledger[i.number])).length;
+
+/** Whether the full sweep `full` is to be gone on with rather than begun anew: it is not read to its end, and no milestone closed since. */
+export const goesOn = (milestones, full, { open = [] } = {}, ledger = {}) => !sweepOwedTo(milestones, full) && leftToRead(full, open, ledger) > 0;
+
+/**
+ * Whether a full sweep is owed, as a line. A closed milestone changes so much
+ * that every issue is read again after it, whoever closed it and however.
+ */
+export function fullSweepLine(milestones, full, snapshot = {}, ledger = {}) {
+  const day = (at) => at.slice(0, 10);
+  const last = sweepOwedTo(milestones, full);
+  if (last) return `ASKS: the milestone "${last.title}" closed on ${day(last.closed_at)}, and no full sweep of the issues has begun since: /issues-sweep full`;
+  if (!full) return 'no milestone has closed, and no full sweep was made';
+  const left = leftToRead(full, snapshot.open ?? [], ledger);
+  return left ? `ASKS: the full sweep begun on ${day(full.startedAt)} has ${left} issues left to read, a first or a second time: /issues-sweep full goes on with it` : `the last full sweep began on ${day(full.startedAt)} and is read to its end`;
 }
 
 const STOP = new Set('a an and are as at be by does for from has in into is it its no not of on one or that the their they to when which with'.split(' '));
@@ -243,9 +277,11 @@ export function report(ledger, open) {
   const counts = VERDICTS.map((k) => [k, rows.filter((v) => v.verdict === k).length].join(' ')).join(', ');
   const second = rows.filter((v) => v.second);
   const apart = second.filter((v) => !agree(v, v.second));
+  const waiting = rows.filter(wantsSecond);
   const odd = rows.filter((v) => v.priority);
   return [
     `${rows.length} of ${open.size} open issues judged: ${counts}`,
+    ...(waiting.length ? [`to be read a second time: ${refs(waiting)}`] : []),
     `read twice ${second.length}, apart ${apart.length}`, ...apart.map((v) => `  #${v.number}: ${v.verdict} / ${v.second.verdict}: ${v.second.why}`),
     ...VERDICTS.filter((k) => k !== 'valid').flatMap((k) => { const of = rows.filter((v) => v.verdict === k); return of.length ? [`== ${k}`, ...of.map(line)] : []; }),
     ...(odd.length ? ['== priority looks odd', ...odd.map((v) => `#${v.number} ${v.priority}`)] : []),
@@ -273,13 +309,15 @@ const holders = async () => {
   return { queues: JSON.parse(queues), openPulls: JSON.parse(openPulls), branches: heads.split('\n').map((l) => l.split('refs/heads/')[1]).filter(Boolean) };
 };
 
+const closedMilestones = async () => JSON.parse(await gh('api', 'repos/uncovering-world/track-your-regions/milestones?state=closed&sort=due_on&per_page=100', '--paginate', '--slurp')).flat();
+
 const fetchOpen = async () => {
   const query = `query($endCursor: String) { ${REPO} { issues(first: 50, after: $endCursor, states: OPEN) { pageInfo { hasNextPage endCursor } nodes { ${ISSUE} } } } }`;
   const pages = JSON.parse(await gh('api', 'graphql', '--paginate', '--slurp', '-f', `query=${query}`));
   return pages.flatMap((p) => p.data.repository.issues.nodes).map(plain);
 };
 
-async function fetchAll(dir) {
+async function fetchAll(dir, full) {
   await git('fetch', '-q', 'origin', 'main');
   const [open, closed, held, commit] = await Promise.all([
     fetchOpen(), gh('issue', 'list', '--state', 'closed', '-L', '5000', '--json', 'number,title,state,stateReason'), holders(), git('rev-parse', 'origin/main'),
@@ -289,7 +327,14 @@ async function fetchAll(dir) {
     open: open.map((i) => ({ ...i, holder: holderOf(i, held) })),
   };
   write(join(dir, 'snapshot.json'), snapshot);
-  return `${open.length} open issues read at ${commit.slice(0, 9)}, ${snapshot.open.filter((i) => i.holder).length} of them held`;
+  let said = '';
+  if (full) {
+    const file = join(dir, 'full.json');
+    const on = goesOn(await closedMilestones(), read(file), snapshot, read(join(dir, 'ledger.json')));
+    if (!on) write(file, { startedAt: snapshot.at, issues: snapshot.open.filter((i) => !i.holder).map((i) => i.number) });
+    said = on ? 'the full sweep goes on: ' : 'a full sweep begins: ';
+  }
+  return `${said}${open.length} open issues read at ${commit.slice(0, 9)}, ${snapshot.open.filter((i) => i.holder).length} of them held`;
 }
 
 const statuses = () => Object.fromEntries(readdirSync(join(root, 'docs/decisions')).filter((f) => /^\d{4}-/.test(f)).map((f) => {
@@ -300,7 +345,7 @@ const statuses = () => Object.fromEntries(readdirSync(join(root, 'docs/decisions
 
 const known = async () => ({ files: new Set((await git('ls-tree', '-r', '--name-only', 'origin/main')).split('\n')), adrs: statuses() });
 
-async function next(snapshot, ledger, { limit, sample, seed }) {
+async function next(snapshot, ledger, full, { limit, sample, seed }) {
   const facts = await known();
   const changedSince = new Map();
   for (const commit of new Set(Object.values(ledger).map((v) => v.commit))) {
@@ -309,7 +354,8 @@ async function next(snapshot, ledger, { limit, sample, seed }) {
   const free = snapshot.open.filter((i) => !i.holder);
   const due = free.map((i) => {
     const verdict = ledger[i.number];
-    const because = verdict ? staleBecause(i, verdict, changedSince.get(verdict.commit)) : 'never judged';
+    const older = leftOfFull(i, verdict, full) ? 'the full sweep reads it again' : null;
+    const because = verdict ? staleBecause(i, verdict, changedSince.get(verdict.commit)) ?? older : 'never judged';
     return { ...i, because, ...leadsOf(i, facts) };
   }).filter((i) => i.because);
   const picked = sample ? sampleOf(due, Number(sample), Number(seed)) : due.sort((a, b) => b.strength - a.strength || a.number - b.number).slice(0, Number(limit));
@@ -409,19 +455,27 @@ async function close(ledger, numbers, yes) {
   return lines.join('\n');
 }
 
+const homeDir = async () => join(dirname(await git('rev-parse', '--path-format=absolute', '--git-common-dir')), 'docs/local/issues-sweep');
+
+/** What Syncer's look says of the sweep. */
+export async function sweepDue() {
+  const [milestones, dir] = await Promise.all([closedMilestones(), homeDir()]);
+  return fullSweepLine(milestones, read(join(dir, 'full.json')), read(join(dir, 'snapshot.json')), read(join(dir, 'ledger.json')));
+}
+
 async function main() {
   const { values, positionals: [command, ...rest] } = parseArgs({
     allowPositionals: true,
-    options: { dir: { type: 'string' }, limit: { type: 'string', default: '10' }, sample: { type: 'string' }, seed: { type: 'string', default: '1' }, second: { type: 'boolean' }, yes: { type: 'boolean' } },
+    options: { dir: { type: 'string' }, limit: { type: 'string', default: '10' }, sample: { type: 'string' }, seed: { type: 'string', default: '1' }, second: { type: 'boolean' }, full: { type: 'boolean' }, yes: { type: 'boolean' } },
   });
-  const dir = values.dir ?? join(dirname(await git('rev-parse', '--path-format=absolute', '--git-common-dir')), 'docs/local/issues-sweep');
-  if (command === 'fetch') return fetchAll(dir);
+  const dir = values.dir ?? await homeDir();
+  if (command === 'fetch') return fetchAll(dir, values.full);
   if (command === 'board') return board(values.yes);
   const snapshot = read(join(dir, 'snapshot.json'));
   if (!snapshot) throw new Error('no snapshot: run fetch first');
   const file = join(dir, 'ledger.json');
   const ledger = read(file, {});
-  if (command === 'next') return next(snapshot, ledger, values);
+  if (command === 'next') return next(snapshot, ledger, read(join(dir, 'full.json')), values);
   if (command === 'facts') return facts(snapshot, rest);
   if (command === 'report') return report(ledger, new Map(snapshot.open.map((i) => [i.number, i])));
   if (command === 'close') return close(ledger, rest, values.yes);
