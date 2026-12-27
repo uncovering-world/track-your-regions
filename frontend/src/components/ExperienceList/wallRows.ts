@@ -10,6 +10,7 @@ import type { Experience, ExperienceLocation } from '../../api/experiences';
 import { groupByPerson, showsMapAddress, type ListedPlace, type PersonGroup } from '../../utils/personRows';
 import { byFame, inNameOrder, shownInKind } from '../../utils/placeKinds';
 import { cardImageUrl } from '../../utils/imagePreload';
+import { photoRows } from '../shared/photoRows';
 
 /** Places kept out of the list until asked for: a crowded city's lesser-known, what no longer stands, what a curator refused. */
 export interface Fold {
@@ -125,47 +126,11 @@ const WIDE_LIST = 480;
 /** How high a row of photographs wants to be, and the first of a wide list. */
 const ROW_HEIGHT = 150;
 const OPENING_HEIGHT = 210;
-/** Between two photographs of a row. */
-export const PHOTO_GAP = 14;
-/** A photograph is shown whole while its shape is between these; a taller or a longer one is trimmed to the nearer. */
-const [TALLEST, LONGEST] = [0.66, 2];
-/** The shape a photograph takes while nobody has read its own. */
-const UNREAD = 4 / 3;
 
-/** The shape a photograph is drawn in, its width over its height. */
-export const drawnShape = ({ image_shape }: Pick<Experience, 'image_shape'>): number =>
-  Math.min(LONGEST, Math.max(TALLEST, image_shape ?? UNREAD));
-
-/** How high a row of these stands when it fills the width. */
-const filledHeight = (row: readonly ListedPlace[], width: number): number =>
-  (width - PHOTO_GAP * (row.length - 1)) / row.reduce((sum, place) => sum + drawnShape(place), 0);
-
-/**
- * How many of the places, from the first, stand in a row: as many as bring its height nearest the
- * one wanted. Its photographs are one height, each as wide as its own shape asks (#3700).
- */
-function rowLength(places: readonly ListedPlace[], width: number, wanted: number): number {
-  for (let count = 1; count < places.length; count++) {
-    const height = filledHeight(places.slice(0, count), width);
-    const withNext = filledHeight(places.slice(0, count + 1), width);
-    if (withNext <= wanted) return height - wanted < wanted - withNext ? count : count + 1;
-  }
-  return places.length;
-}
-
-/** The places as rows of photographs across the width. The last row is no higher than the rest, so it may end short. */
-function tileRows(places: readonly ListedPlace[], width: number, group: string, opensLarge: boolean): ListRow[] {
-  const rows: ListRow[] = [];
-  let from = 0;
-  while (from < places.length) {
-    const wanted = opensLarge && from === 0 && width >= WIDE_LIST ? OPENING_HEIGHT : ROW_HEIGHT;
-    const row = places.slice(from, from + rowLength(places.slice(from, from + 12), width, wanted));
-    from += row.length;
-    const height = filledHeight(row, width);
-    rows.push({ kind: 'tiles', key: `${group}:${row[0].id}:${row.length}`, places: row, height: from < places.length ? height : Math.min(height, wanted) });
-  }
-  return rows;
-}
+/** The places as rows of photographs across the width. */
+const tileRows = (places: readonly ListedPlace[], width: number, group: string, opensLarge: boolean): ListRow[] =>
+  photoRows(places, width, ROW_HEIGHT, opensLarge && width >= WIDE_LIST ? OPENING_HEIGHT : ROW_HEIGHT)
+    .map(({ pictures, height }) => ({ kind: 'tiles', key: `${group}:${pictures[0].id}:${pictures.length}`, places: pictures, height }));
 
 const placeRow = (group: string) => (place: ListedPlace): ListRow =>
   ({ kind: 'place', key: `${group}:${place.id}:${place.under_person ?? ''}`, place });

@@ -17,7 +17,6 @@ export const OUT_OF_REGION_INITIAL = 3;
  * so a cap with a way past it is the shape that fits.
  */
 export const IN_REGION_INITIAL = 20;
-export const ARTWORKS_INITIAL_LIMIT = 10;
 
 /**
  * Whether a hover names an in-region place the cap is currently hiding.

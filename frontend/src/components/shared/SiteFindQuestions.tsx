@@ -198,7 +198,7 @@ function LinkByHand({ siteId, busy, onLink }: {
  * (#2304): its name, what it is and when, the museums that show it, as words,
  * and its own picture with whose photograph it is (`PictureWithCredit`), which
  * a curator who does not know the object reads first. Not the reader card's
- * row (`FindRow` in `SiteFinds.tsx`): the dialog is a lazy chunk, and a module
+ * row (`FindTile` in `SiteFinds.tsx`): the dialog is a lazy chunk, and a module
  * it shares with the startup chunk is split into a file of its own that every
  * page preloads, so the dialog draws its own row rather than share the card's.
  */

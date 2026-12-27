@@ -1,36 +1,8 @@
-/**
- * Tests for what a works list does when a picture does not arrive.
- *
- * Both cases below are pinned rather than argued in a comment, because each is
- * a way of getting the first one wrong.
- *
- * The first: a credit line outside the thumbnail's own guard leaves a
- * photographer named under nothing when the request fails — the exact claim the
- * whole feature exists to avoid making.
- *
- * The second follows from fixing the first. Hiding the picture by emptying the
- * URL unmounts the wrapper that carries `onMouseLeave`, and that handler is the
- * only thing that closes the map's artwork overlay: a failure while the pointer
- * rests on the row then leaves a sheet painted over the whole map with
- * nothing able to lift it. So the frame hangs on the URL rather than on
- * whether the picture loaded, and only the `<img>` and the credit answer to the
- * failure — an arrangement one refactor could undo silently, since the comment
- * that explains it is not executable and this file is.
- */
+/** What a place's works show, and what a reader can do with each. */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import type { ExperienceTreasure } from '../../api/experiences';
-
-const setArtworkPreview = vi.fn();
-
-vi.mock('../../hooks/useExperienceContext', async () => {
-  const actual = await vi.importActual<Record<string, unknown>>('../../utils/imageUrl');
-  return {
-    useExperienceContext: () => ({ setArtworkPreview }),
-    toThumbnailUrl: actual.toThumbnailUrl,
-  };
-});
 
 // Mutable, because the tick box only exists for somebody with an account to
 // record against — so a fixed `false` puts the labelled control out of reach of
@@ -39,11 +11,18 @@ let signedIn = false;
 /** Which works this reader has already seen, so the flipped label can be reached. */
 const viewed = new Set<number>();
 let visitWritePending = false;
+const markViewed = vi.fn();
+const unmarkViewed = vi.fn();
 vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: signedIn }) }));
+
+// The work's own window at once: a press is answered in the same breath here.
+vi.mock('./LazyWorkDialog', async () => ({ LazyWorkDialog: (await import('./WorkDialog')).WorkDialog }));
+
+vi.mock('../shared/lazyVisitTrips', () => ({ LazyVisitDateLine: () => <p>the date line</p>, LazyTripsSection: () => <><p>the trips</p><div role="combobox" aria-label="Year" /></> }));
 
 vi.mock('../../hooks/useVisitedExperiences', () => ({
   useViewedTreasures: () => ({
-    viewedIds: viewed, viewedCount: viewed.size, markViewed: vi.fn(), unmarkViewed: vi.fn(),
+    viewedIds: viewed, viewedCount: viewed.size, markViewed, unmarkViewed,
   }),
   useVisitWritePending: () => visitWritePending,
 }));
@@ -96,14 +75,12 @@ describe('who made a work', () => {
       work({ id: 1, name: 'Ghent Altarpiece', artists: ['Jan van Eyck', 'Hubert van Eyck'], attributed_artists: ['Hubert van Eyck'] }),
       work({ id: 2, name: 'Mona Lisa', artists: ['Leonardo da Vinci'] }),
     ]);
-    expect(screen.getByText(/^Jan van Eyck and Hubert van Eyck \(attributed\)/)).not.toHaveClass('MuiTypography-noWrap');
-    expect(screen.getByText(/^Leonardo da Vinci/)).toHaveClass('MuiTypography-noWrap');
+    expect(screen.getByText(/^Jan van Eyck and Hubert van Eyck \(attributed\)/)).not.toHaveStyle({ whiteSpace: 'nowrap' });
+    expect(screen.getByText(/^Leonardo da Vinci/)).toHaveStyle({ whiteSpace: 'nowrap' });
   });
 });
 
 describe('when a work was made', () => {
-  beforeEach(() => setArtworkPreview.mockReset());
-
   it('says it in words, as precisely as its source states it (#2651)', () => {
     // The Mona Lisa to its year, a bronze to its century, the Borghese Gladiator about 100 BC.
     const made = (year: number, span: 'century' | null = null, circa = false) => ({ year, month: null, day: null, span, circa });
@@ -113,15 +90,14 @@ describe('when a work was made', () => {
       work({ id: 3, name: 'Borghese Gladiator', treasure_type: 'statue', made: made(-100, null, true) }),
     ]);
 
-    expect(screen.getByText(/Leonardo da Vinci · 1503 · painting/)).toBeInTheDocument();
+    expect(screen.getByText('Leonardo da Vinci')).toBeInTheDocument();
+    expect(screen.getByText('1503 · painting')).toBeInTheDocument();
     expect(screen.getByText(/16th century · sculpture/)).toBeInTheDocument();
     expect(screen.getByText(/about 100 BC · statue/)).toBeInTheDocument();
   });
 });
 
 describe('a work with more than one maker', () => {
-  beforeEach(() => setArtworkPreview.mockReset());
-
   it('names both, because that is the fact rather than a summary of it', () => {
     // Shishkin painted the forest and Savitsky the bears. Naming one was the
     // catalogue picking a winner the source never picked (#720).
@@ -236,7 +212,7 @@ describe('a work that was dug up somewhere', () => {
 
   it('names the site a curator confirmed a find comes from, where its item names no find spot', () => {
     // The Dendera zodiac in the Louvre: cut from the temple's ceiling, not dug
-    // up, so the row says "from", never "found at" (#2242).
+    // up, so the tile says "from", never "found at" (#2242).
     render(
       <MemoryRouter initialEntries={['/wv/5/r/6918-attica/e/14551-athens']}>
         <ArtworksList
@@ -259,153 +235,148 @@ describe('a work that was dug up somewhere', () => {
   });
 });
 
-describe('a work whose picture does not arrive', () => {
-  beforeEach(() => setArtworkPreview.mockReset());
+/** The picture of the first work on the wall, which its name under it stands for. */
+const picture = (container: HTMLElement) => container.querySelector('section img')!;
+const openWork = (name: string) => {
+  fireEvent.click(screen.getByText(name));
+  return screen.getByRole('dialog', { name });
+};
 
-  it('names the photographer while the picture is on screen, as the badge on it', () => {
-    renderList();
-
-    // A dense row: the credit is the © on the thumbnail (ADR-0182).
+describe('a work on the wall', () => {
+  it('carries its credit as the badge on its picture, and loses both when the picture does not arrive', () => {
+    const { container } = renderList();
     expect(screen.getByRole('button', { name: /^Picture credit: © Mbzt/ })).toBeInTheDocument();
-  });
-
-  it('opens the picture enlarged, with its full credit', async () => {
-    renderList();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Mesha Stele — enlarge the picture' }));
-
-    const enlarged = await screen.findByRole('dialog', { name: 'Mesha Stele' });
-    expect(within(enlarged).getByRole('img', { name: 'Mesha Stele' }))
-      .toHaveAttribute('src', expect.stringContaining('width=960'));
-    expect(enlarged).toHaveTextContent('© Mbzt · CC BY-SA 4.0');
-  });
-
-  it('takes the credit away with the picture that failed', () => {
-    renderList();
-    fireEvent.error(screen.getByAltText('Mesha Stele'));
-
-    // A photographer named under no photograph is credited for nothing.
+    fireEvent.error(picture(container));
+    // A photographer named under no photograph is credited for nothing (#557).
     expect(screen.queryByRole('button', { name: /Picture credit/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /enlarge the picture/ })).not.toBeInTheDocument();
+    expect(screen.getByText('Mesha Stele')).toBeInTheDocument();
   });
 
-  it('still closes the map overlay when the picture fails under the pointer', () => {
-    const { container } = renderList();
-    // The thumbnail's frame, which outlives the picture: the press inside it does not.
-    const frame = container.querySelector('img')!.closest('div')!;
-
-    fireEvent.mouseEnter(frame);
-    // The 500 px copy, sized once from the stored value: `toThumbnailUrl`
-    // appends its width unconditionally, so sizing the 48 px answer again
-    // would hand the overlay `?width=120?width=500` — which the extraction
-    // of `WorkThumbnail` did for one review round (#894).
-    expect(setArtworkPreview).toHaveBeenLastCalledWith({
-      url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mesha%20stele.jpg?width=500',
-      credit: expect.objectContaining({ author: 'Mbzt' }),
-    });
-
-    // The failure arrives while the pointer is still on the row — the ordering
-    // `loading="lazy"` makes ordinary, since the request often starts at hover.
-    fireEvent.error(screen.getByAltText('Mesha Stele'));
-    fireEvent.mouseLeave(frame);
-
-    // If the frame had been unmounted by the failure, this would never fire and
-    // the overlay would stay painted over the map until some other row was hovered.
-    expect(setArtworkPreview).toHaveBeenLastCalledWith(null);
+  it('stands before the works that have no picture, whichever is better known', () => {
+    renderList([
+      work({ id: 1, name: 'Sala delle Asse', image_url: null }),
+      work({ id: 2, name: 'Mesha Stele' }),
+    ]);
+    const names = screen.getAllByText(/^(Sala delle Asse|Mesha Stele)$/).map(each => each.textContent);
+    expect(names).toEqual(['Mesha Stele', 'Sala delle Asse']);
   });
 
-  it('offers no preview once the picture is known to have failed', () => {
-    const { container } = renderList();
-    // The thumbnail's frame, which outlives the picture: the press inside it does not.
-    const frame = container.querySelector('img')!.closest('div')!;
+  it('opens large, with the whole credit', () => {
+    renderList();
+    const opened = openWork('Mesha Stele');
+    expect(within(opened).getByRole('img', { name: 'Mesha Stele' })).toHaveAttribute('src', expect.stringContaining('width=960'));
+    expect(opened).toHaveTextContent('© Mbzt · CC BY-SA 4.0');
+  });
 
-    fireEvent.error(screen.getByAltText('Mesha Stele'));
-    setArtworkPreview.mockReset();
-    fireEvent.mouseEnter(frame);
-
-    // The larger copy is the same file, so there is nothing to show.
-    expect(setArtworkPreview).not.toHaveBeenCalled();
+  it('says so where the large picture does not arrive, and credits nobody for it', () => {
+    renderList();
+    const opened = openWork('Mesha Stele');
+    fireEvent.error(within(opened).getByRole('img', { name: 'Mesha Stele' }));
+    expect(opened).toHaveTextContent('This picture could not be loaded.');
+    expect(opened).not.toHaveTextContent('Mbzt');
   });
 });
 
-/**
- * The way past the first ten works.
- *
- * This list has no fold and no heading — it renders `ARTWORKS_INITIAL_LIMIT`
- * works and hides the rest behind one reveal. So that control is the only route
- * to works eleven and up, and as a `<div onClick>` it was a route for a mouse
- * alone: a keyboard reader could tick off ten of the Louvre's holdings and reach
- * none of the other hundred-odd. Nothing in the gates would say so — `jsx-a11y`
- * is not installed — so the check is here.
- */
-describe('the way past the first ten works', () => {
-  function many(n: number) {
-    return Array.from({ length: n }, (_, i) => work({ id: i + 1, name: `Work ${i + 1}` }));
-  }
+describe('from one work to the next', () => {
+  const three = [work({ id: 1, name: 'The Hunters in the Snow' }), work({ id: 2, name: 'The Art of Painting' }), work({ id: 3, name: 'Jupiter and Io', image_url: null })];
 
-  it('is a control the keyboard can reach and operate', () => {
-    renderList(many(12));
+  it('steps by the buttons and by the arrow keys, and stops at either end', () => {
+    renderList(three);
+    const opened = openWork('The Hunters in the Snow');
+    expect(opened).toHaveTextContent('1 of 3');
+    expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    expect(screen.getByRole('dialog', { name: 'The Art of Painting' })).toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'ArrowRight' });
+    // A work with no picture opens too: its words are what the catalogue has of it.
+    const last = screen.getByRole('dialog', { name: 'Jupiter and Io' });
+    expect(within(last).queryByRole('img')).toBeNull();
+    fireEvent.keyDown(last, { key: 'ArrowRight' });
+    expect(screen.getByRole('dialog', { name: 'Jupiter and Io' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
+  });
 
-    // Eleven and twelve are not rendered at all until this is pressed.
-    expect(screen.queryByText('Work 11')).not.toBeInTheDocument();
+  it('offers no way to step where the place holds one work', () => {
+    renderList();
+    openWork('Mesha Stele');
+    expect(screen.queryByRole('button', { name: 'Next' })).toBeNull();
+  });
 
-    const reveal = screen.getByRole('button', { name: /Show all 12 works/ });
-    expect(reveal).toHaveAttribute('tabindex', '0');
-    fireEvent.keyDown(reveal, { key: 'Enter' });
+  it('gives a curator the way to correct the work opened, and nobody else', () => {
+    const onCorrect = vi.fn();
+    const { unmount } = render(<ArtworksList contents={three} total={3} experienceId={7} onCorrect={onCorrect} />);
+    openWork('The Art of Painting');
+    fireEvent.click(screen.getByRole('button', { name: 'Correct this work' }));
+    expect(onCorrect).toHaveBeenCalledWith(three[1]);
+    unmount();
+    renderList(three);
+    openWork('The Art of Painting');
+    expect(screen.queryByRole('button', { name: 'Correct this work' })).toBeNull();
+  });
+});
 
-    expect(screen.getByText('Work 11')).toBeInTheDocument();
-    expect(screen.getByText('Work 12')).toBeInTheDocument();
+describe('the way past the first works', () => {
+  const many = (n: number) => Array.from({ length: n }, (_, i) => work({ id: i + 1, name: `Work ${i + 1}` }));
+
+  it('shows fourteen, and the rest behind a button', () => {
+    renderList(many(16));
+    expect(screen.getByText('Work 14')).toBeInTheDocument();
+    expect(screen.queryByText('Work 15')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Show all 16 works' }));
+    expect(screen.getByText('Work 16')).toBeInTheDocument();
   });
 
   it('is absent when there is nothing behind it', () => {
-    renderList(many(3));
-
+    renderList(many(14));
     expect(screen.queryByRole('button', { name: /Show all/ })).not.toBeInTheDocument();
   });
 });
 
-/**
- * The tick box beside a work.
- *
- * A bare `Checkbox` is announced as "checkbox, not checked" and nothing else —
- * neither which work it is nor what ticking it says about it — which on a list of
- * a hundred and twenty is unusable. It is also a native checkbox, so it answers
- * Space and not Enter; the tile in Discover is a button and answers both, and the
- * two are easy to state as one rule and get wrong.
- */
-describe('the tick box beside a work', () => {
-  beforeEach(() => { signedIn = true; });
+describe('the tick of a work', () => {
+  beforeEach(() => { signedIn = true; markViewed.mockReset(); unmarkViewed.mockReset(); });
   afterEach(() => { signedIn = false; viewed.clear(); });
 
-  it('names the work and what ticking it will do', () => {
+  it('says the work was seen at this place, from the wall and from the opened work', () => {
     renderList();
-
-    expect(screen.getByRole('checkbox', { name: /Mesha Stele — mark as seen/ }))
-      .toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'I saw it: Mesha Stele' }));
+    expect(markViewed).toHaveBeenLastCalledWith({ treasureId: 1, experienceId: 7 });
+    openWork('Mesha Stele');
+    fireEvent.click(screen.getByRole('button', { name: 'I saw it' }));
+    expect(markViewed).toHaveBeenCalledTimes(2);
   });
 
-  it('names the other outcome once the work is recorded', () => {
+  it('leaves the arrow keys to the date of a trip', () => {
+    viewed.add(1);
+    renderList([work({ id: 1, name: 'The Hunters in the Snow' }), work({ id: 2, name: 'The Art of Painting' })]);
+    const opened = openWork('The Hunters in the Snow');
+    fireEvent.keyDown(within(opened).getByRole('combobox', { name: 'Year' }), { key: 'ArrowRight' });
+    expect(opened).toHaveTextContent('1 of 2');
+  });
+
+  it('takes back what was said, and shows the trips to a work seen', () => {
     viewed.add(1);
     renderList();
-
-    expect(screen.getByRole('checkbox', { name: /Mesha Stele — mark as not seen/ }))
-      .toBeInTheDocument();
+    const tick = screen.getByRole('button', { name: 'I saw it: Mesha Stele' });
+    expect(tick).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(tick);
+    expect(unmarkViewed).toHaveBeenLastCalledWith(1);
+    expect(openWork('Mesha Stele')).toHaveTextContent('the trips');
   });
 
-  it('offers no box on a work a curator\'s list shows before it is published (#2856)', () => {
+  it('offers none on a work a curator\'s list shows before it is published (#2856)', () => {
     // The Louvre as a curator reads it: the Mona Lisa waits for a curator, and
     // the tick's own gate would refuse it.
     render(<ArtworksList contents={[work({ id: 436, name: 'Mona Lisa', tickable: false })]} total={1} experienceId={6184} />);
 
     expect(screen.getByText('Mona Lisa')).toBeInTheDocument();
-    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /I saw it/ })).not.toBeInTheDocument();
   });
 
-  it('keeps the box of a work ticked before, so it can be unticked', () => {
+  it('keeps the tick of a work ticked before, so it can be unticked', () => {
     viewed.add(436);
     render(<ArtworksList contents={[work({ id: 436, name: 'Mona Lisa', tickable: false })]} total={1} experienceId={6184} />);
 
-    expect(screen.getByRole('checkbox', { name: /Mona Lisa — mark as not seen/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'I saw it: Mona Lisa' })).toBeInTheDocument();
   });
 });
 
@@ -421,16 +392,16 @@ describe('what the box of holdings is called', () => {
   const ART_MUSEUMS = 2;
 
   it('calls an archaeology museum\'s holdings finds, heading and control alike', () => {
-    const finds = Array.from({ length: 12 }, (_, i) => work({ id: i + 1, name: `Find ${i + 1}` }));
+    const finds = Array.from({ length: 16 }, (_, i) => work({ id: i + 1, name: `Find ${i + 1}` }));
     render(
-      <ArtworksList contents={finds} total={12} experienceId={7} kindId={ARCHAEOLOGY} />,
+      <ArtworksList contents={finds} total={16} experienceId={7} kindId={ARCHAEOLOGY} />,
     );
 
-    expect(screen.getByText(/Notable finds \(12\)/)).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Notable finds' })).toBeInTheDocument();
     // The control that opens the rest of the list names the same things the
-    // heading does: "Notable finds" over "Show all 12 works" is one box giving a
+    // heading does: "Notable finds" over "Show all 16 works" is one box giving a
     // traveller two words for one case of steles.
-    expect(screen.getByRole('button', { name: /Show all 12 finds/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Show all 16 finds/ })).toBeInTheDocument();
   });
 
   it('calls every other kind\'s holdings works, as it always has', () => {
@@ -438,13 +409,13 @@ describe('what the box of holdings is called', () => {
       <ArtworksList contents={[work()]} total={1} experienceId={7} kindId={ART_MUSEUMS} />,
     );
 
-    expect(screen.getByText(/Notable works \(1\)/)).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Notable works' })).toBeInTheDocument();
   });
 
   it('says works where no kind came with the row', () => {
     renderList();
 
-    expect(screen.getByText(/Notable works \(1\)/)).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Notable works' })).toBeInTheDocument();
   });
 });
 
@@ -469,14 +440,13 @@ describe('a place in several kinds lists its works once, chosen by kind (#1263)'
 
     expect(screen.getByText('Capitoline Wolf')).toBeInTheDocument();
     expect(screen.queryByText('The Fortune Teller')).toBeNull();
-    expect(screen.getByText('Notable finds (1)')).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Notable finds' })).toHaveTextContent('1 in all');
     expect(screen.getByText('Art Museums +1')).toBeInTheDocument();
-    expect(screen.getByLabelText('Held by Art Museums and Archaeology')).toBeInTheDocument();
 
     fireEvent.click(screen.getByText('Art Museums +1'));
 
     expect(screen.getByText('The Fortune Teller')).toBeInTheDocument();
-    expect(screen.getByText('Notable works (2)')).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Notable works' })).toHaveTextContent('2 in all');
     expect(screen.getByText('Art Museums · 2')).toBeInTheDocument();
   });
 
@@ -500,32 +470,30 @@ describe('a place in several kinds lists its works once, chosen by kind (#1263)'
     viewed.add(11).add(12);
     try {
       renderPlace(5);
-      expect(screen.getByText('Notable finds (1) · 1 seen')).toBeInTheDocument();
+      expect(screen.getByText('You saw 1 of 1')).toBeInTheDocument();
     } finally {
       signedIn = false;
       viewed.clear();
     }
   });
 
-  it('draws no chip and no mark for a place in one kind', () => {
+  it('draws no chip for a place in one kind', () => {
     render(<ArtworksList contents={[painting]} total={1} experienceId={6229} kindId={2} placeKinds={[ART]} />);
     expect(screen.queryByText(/Art Museums/)).toBeNull();
-    expect(screen.queryByLabelText(/Held by/)).toBeNull();
   });
 });
 
-/** A work's Wikipedia article on the visitor's row (#1191, #2717). */
+/** The Wikipedia article of the opened work (#1191, #2717). */
 describe("a work's article", () => {
   it('links the English article a works run stored, straight to it (#1608)', () => {
     renderList([work({
       name: 'Mesha Stele', external_id: 'Q724954', wikipedia_url: 'https://en.wikipedia.org/wiki/Mesha_Stele',
     })]);
 
+    openWork('Mesha Stele');
     const link = screen.getByRole('link', { name: 'Mesha Stele on Wikipedia' });
     expect(link).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Mesha_Stele');
     expect(link).toHaveAttribute('target', '_blank');
-    // The name stays plain text, so it can be selected and copied.
-    expect(screen.getByText('Mesha Stele').closest('a')).toBeNull();
   });
 
   it('links a work whose stored article is German to it, and says it is in German', () => {
@@ -535,6 +503,7 @@ describe("a work's article", () => {
       wikipedia_url: 'https://de.wikipedia.org/wiki/Kopf_einer_alten_B%C3%A4uerin',
     })]);
 
+    openWork('Head of an Old Peasant Woman');
     const link = screen.getByRole('link', { name: 'Head of an Old Peasant Woman on Wikipedia (Deutsch)' });
     expect(link).toHaveAttribute('href', 'https://de.wikipedia.org/wiki/Kopf_einer_alten_B%C3%A4uerin');
     expect(link).toHaveTextContent('Wikipedia (Deutsch)');
@@ -544,6 +513,7 @@ describe("a work's article", () => {
     // The Pfirtscher Altarpiece's Saint Erasmus panel is written about in no Wikipedia.
     renderList([work({ name: 'Pfirtscher Altarpiece: Saint Erasmus', external_id: 'Q29906221', wikipedia_url: null })]);
 
+    openWork('Pfirtscher Altarpiece: Saint Erasmus');
     expect(screen.queryByRole('link', { name: /Wikipedia/ })).toBeNull();
   });
 });
@@ -557,11 +527,11 @@ describe("a work's seen toggle while a visit write is on its way", () => {
     signedIn = true;
     visitWritePending = true;
     const { unmount } = renderList();
-    expect(screen.getByRole('checkbox', { name: /Mesha Stele — mark as seen/ })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'I saw it: Mesha Stele' })).toBeDisabled();
     unmount();
     visitWritePending = false;
     renderList();
-    expect(screen.getByRole('checkbox', { name: /Mesha Stele — mark as seen/ })).not.toBeDisabled();
+    expect(screen.getByRole('button', { name: 'I saw it: Mesha Stele' })).not.toBeDisabled();
   });
 });
 
@@ -594,7 +564,7 @@ describe('the works that left (#2622)', () => {
     viewed.add(1).add(11).add(99);
     try {
       render(<ArtworksList contents={[work()]} total={1} noLonger={gone} experienceId={7} />);
-      expect(screen.getByText(/\(1\) · 1 seen$/)).toBeInTheDocument();
+      expect(screen.getByText('You saw 1 of 1')).toBeInTheDocument();
     } finally {
       signedIn = false;
       viewed.clear();
@@ -646,7 +616,7 @@ describe('the works that left (#2622)', () => {
     render(<ArtworksList contents={[]} total={0} noLonger={gone} experienceId={7} />);
     expect(screen.getByRole('button', { name: /No longer here \(2\)/ })).toBeInTheDocument();
     expect(screen.queryByText(/Notable works/)).not.toBeInTheDocument();
-    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /I saw it/ })).not.toBeInTheDocument();
   });
 
   it('keeps the kinds to choose from where every work left, counting the works that left on them', () => {

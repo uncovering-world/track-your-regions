@@ -60,7 +60,7 @@ import { NoPlaceShownNote } from '../shared/NoPlaceShownNote';
 import type { Reasoned } from '../shared/reasonList';
 import type { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import { ArtworksList } from '../ExperienceList/ArtworksList';
-import { SiteFindsList } from '../ExperienceList/SiteFindsList';
+import { SiteFinds } from '../shared/SiteFinds';
 import { PlaceActions } from './PlaceActions';
 import { cardVisitCount } from '../shared/visitWords';
 import { CastGroupLine } from '../shared/CastGroupNote';
@@ -340,7 +340,7 @@ export function PlacePage({
       {/* What comes from this site and where a traveller sees it — a site's
           counterpart of the works list below, which a site never has. */}
       {findsData && findsData.finds.length > 0 && (
-        <SiteFindsList finds={findsData.finds} />
+        <SiteFinds finds={findsData.finds} />
       )}
 
       {/* Artworks / Contents list, there too where its only works left it (#2622) */}

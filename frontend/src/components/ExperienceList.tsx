@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Box, Button, List, Typography } from '@mui/material';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { listedPinsBy, type Experience, type ExperienceLocation, type PersonPortrait } from '../api/experiences';
@@ -24,15 +24,13 @@ import { useListInView } from './ExperienceList/useListInView';
 import { useReading } from './ExperienceList/useReading';
 import { useUnfoldedWholes } from './ExperienceList/useUnfoldedWholes';
 import { partsUnderWholes } from '../utils/partsUnderWholes';
-import { listRows, PHOTO_GAP, placesOf, rowHeight, type ListRow } from './ExperienceList/wallRows';
+import { listRows, placesOf, rowHeight, type ListRow } from './ExperienceList/wallRows';
 import { LazyAddExperienceDialog } from './shared/lazyCurationDialogs';
 import { LazyVisitDateLine, LazyVisitRemovedLine } from './shared/lazyVisitTrips';
 import { ReadFailedNote } from './shared/ReadFailedNote';
 import { LoadingSpinner } from './shared/LoadingSpinner';
+import { PHOTO_GAP, useRowsWidth } from './shared/photoRows';
 import { VirtualRow } from './shared/VirtualRow';
-
-/** The list is laid out anew when its width moves by this much, not at every pixel of a drag: a row fills what is left. */
-const WIDTH_STEP = 8;
 
 /**
  * The region's places (ADR-0314): what to list, and one list of it, the best known first and
@@ -80,17 +78,16 @@ export function ExperienceList() {
     tail: inView.tail, tailCountState: inView.tailCountState, gone: inView.noLongerRows, rejected: curates ? rejected : NO_PLACES,
   });
 
-  const width = useWidth(scrollRef, experiencesLoading);
+  const width = useRowsWidth(scrollRef, experiencesLoading);
   const [foldedPeople, setFoldedPeople] = useState<ReadonlySet<string>>(new Set());
   const togglePerson = useCallback((qid: string) => setFoldedPeople((folded) => {
     const next = new Set(folded);
     if (!next.delete(qid)) next.add(qid);
     return next;
   }), []);
-  const laidOut = width === null ? null : Math.floor(width / WIDTH_STEP) * WIDTH_STEP;
   const rows = useMemo(
-    () => (hasBeenSeen && laidOut !== null ? listRows({ places: inView.listedExperiences, kindId, width: laidOut, folds, foldedPeople, wholes }) : []),
-    [hasBeenSeen, laidOut, inView.listedExperiences, kindId, folds, foldedPeople, wholes],
+    () => (hasBeenSeen && width !== null ? listRows({ places: inView.listedExperiences, kindId, width, folds, foldedPeople, wholes }) : []),
+    [hasBeenSeen, width, inView.listedExperiences, kindId, folds, foldedPeople, wholes],
   );
 
   const virtualizer = useVirtualizer({
@@ -270,24 +267,6 @@ function useHasBeenSeen(regionId: number | null, isInSight: boolean): boolean {
   const [seenIn, setSeenIn] = useState<number | null>(null);
   if (isInSight && seenIn !== regionId) setSeenIn(regionId);
   return isInSight || seenIn === regionId;
-}
-
-/**
- * The width of what an element holds, its padding left out, followed as the panel is resized. Null
- * until it is measured: a row drawn before that loads photographs of another size.
- */
-function useWidth(ref: React.RefObject<HTMLElement | null>, waits: boolean): number | null {
-  const [width, setWidth] = useState<number | null>(null);
-  useLayoutEffect(() => {
-    const element = ref.current;
-    if (!element) return undefined;
-    const { paddingLeft, paddingRight } = getComputedStyle(element);
-    setWidth(Math.round(element.clientWidth - (parseFloat(paddingLeft) || 0) - (parseFloat(paddingRight) || 0)));
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width)));
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [ref, waits]);
-  return width;
 }
 
 /** The row a part was opened from: two wholes can each list it. */

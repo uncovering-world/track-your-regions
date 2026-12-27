@@ -60,7 +60,7 @@ export function TickButton({ name, visited, disabled, onClick, onPhoto = false }
   );
 }
 
-function TickCircle({ visited, onPhoto }: { visited: boolean; onPhoto: boolean }) {
+export function TickCircle({ visited, onPhoto }: { visited: boolean; onPhoto: boolean }) {
   const { bgcolor, borderColor } = visited
     ? { bgcolor: 'success.main', borderColor: onPhoto ? 'common.white' : 'success.main' }
     : { bgcolor: onPhoto ? PHOTO_SCRIM : 'transparent', borderColor: onPhoto ? 'common.white' : 'text.disabled' };

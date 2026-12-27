@@ -46,10 +46,10 @@ function find(over: Partial<SiteFind> = {}): SiteFind {
   };
 }
 
-function renderFinds(finds: SiteFind[], onPreview?: () => void) {
+function renderFinds(finds: SiteFind[]) {
   return render(
     <MemoryRouter initialEntries={['/wv/5/r/6922-peloponnese/e/14730-mycenae']}>
-      <SiteFinds finds={finds} onPreview={onPreview} />
+      <SiteFinds finds={finds} />
     </MemoryRouter>,
   );
 }
@@ -81,27 +81,16 @@ describe('SiteFinds', () => {
     // A dense row: the credit is the © on the thumbnail (ADR-0182).
     expect(screen.getByRole('button', { name: /^Picture credit: © Gleb Simonov/ })).toBeInTheDocument();
 
-    fireEvent.error(screen.getByRole('img', { name: 'Mask of Agamemnon' }));
+    fireEvent.error(document.querySelector('section img')!);
 
     // A photographer named under nothing credits nobody (#557).
     expect(screen.queryByRole('button', { name: /Picture credit/ })).not.toBeInTheDocument();
   });
 
-  it('opens the larger picture over the map only where a surface has a map to draw on', () => {
-    const onPreview = vi.fn();
-    renderFinds([find()], onPreview);
-
-    fireEvent.mouseEnter(screen.getByRole('img', { name: 'Mask of Agamemnon' }).parentElement!);
-    // The 500 px copy, sized once from the stored value: `toThumbnailUrl`
-    // appends its width unconditionally, so sizing the 48 px answer again
-    // would hand the overlay `?width=120?width=500`.
-    expect(onPreview).toHaveBeenCalledWith({
-      url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Athens%20%E2%80%94%20Mask%20of%20Agamemnon.jpg?width=500',
-      credit: expect.objectContaining({ author: 'Gleb Simonov' }),
-    });
-
-    fireEvent.mouseLeave(screen.getByRole('img', { name: 'Mask of Agamemnon' }).parentElement!);
-    expect(onPreview).toHaveBeenLastCalledWith(null);
+  it('opens the find large, with the whole credit', async () => {
+    renderFinds([find()]);
+    fireEvent.click(screen.getByRole('button', { name: 'Mask of Agamemnon' }));
+    expect(await screen.findByRole('dialog', { name: 'Mask of Agamemnon' })).toHaveTextContent('© Gleb Simonov');
   });
 
   it('draws nothing at all for a site with no find to list', () => {
@@ -123,11 +112,11 @@ describe('SiteFinds', () => {
     expect(screen.queryByText(/dug up/i)).not.toBeInTheDocument();
   });
 
-  it('mounts ten and puts the rest behind a control', () => {
+  it('shows nine and puts the rest behind a control', () => {
     const many = Array.from({ length: 12 }, (_, i) => find({ id: i + 1, name: `Find ${i + 1}` }));
     renderFinds(many);
 
-    expect(screen.queryByText('Find 11')).not.toBeInTheDocument();
+    expect(screen.queryByText('Find 10')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Show all 12 finds' }));
     expect(screen.getByText('Find 12')).toBeInTheDocument();
   });

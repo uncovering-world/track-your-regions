@@ -15,7 +15,7 @@
  * - `line` — a card (the place card, the hover cards): one line, "© Author ·
  *   Licence", cut with an ellipsis, whole on hover and focus, the author linked
  *   to the file page.
- * - `full` — a full-size view (an enlargement, the preview over the map): the
+ * - `full` — a full-size view (an enlargement, an open work): the
  *   whole credit, wrapping.
  *
  * A picture whose licence asks for no credit shows none on any surface
