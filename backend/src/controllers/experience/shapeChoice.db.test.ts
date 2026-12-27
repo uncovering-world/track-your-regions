@@ -1,5 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
+import { ExperienceDetail } from '../../api/responses/experiences.js';
 import { editExperience } from './curationEditController.js';
 import { getExperience } from './experienceQueryController.js';
 import { editExperienceBodySchema } from '../../types/index.js';
@@ -199,6 +200,22 @@ describe("a curator's shape for a place", () => {
     await edit(HERMITAGE, { shape: 'point' });
     expect(await ground(HERMITAGE)).toMatchObject({ shape: 'point', pinned: true, located: true, pinX: 30.3146, extent: null });
     expect(await shapeBy(HERMITAGE)).toBe('curator');
+  });
+
+  it('hands over an outline of one piece, thinned as too large to draw, as the MultiPolygon the answer declares (#3708)', async () => {
+    await place(HERMITAGE, MUSEUMS, 'Q9479001', 'A lake of one piece (fixture)', 30.3146, null);
+    // A circle of 8,000 points, as Lake Baikal's shore is one ring of many.
+    await pool.query(
+      `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+       SELECT r.id, r.experience_id, 'outline', ST_Multi(ST_Buffer(ST_SetSRID(ST_MakePoint(30.3146, 59.939), 4326), 0.3, 2000)),
+              '{way/1}', 'local', NOW()
+         FROM source_records r WHERE r.experience_id = $1`,
+      [HERMITAGE],
+    );
+    const { boundary_geojson: outline } = await getExperience({ params: { id: HERMITAGE }, caller: undefined });
+    expect(ExperienceDetail.shape.boundary_geojson.safeParse(outline).error).toBeUndefined();
+    expect(outline?.coordinates).toHaveLength(1);
+    expect(outline?.coordinates[0][0].length).toBeLessThan(5000);
   });
 
   it('keeps a World Heritage site with components shown by its parts, whatever is chosen', async () => {

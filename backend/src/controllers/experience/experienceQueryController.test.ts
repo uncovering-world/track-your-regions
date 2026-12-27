@@ -807,7 +807,7 @@ describe('the extent a by-id read hands over', () => {
     // Stored whole and cut on the way out: what the catalogue holds is what OSM
     // drew, and what a browser is asked to draw is what a browser can draw.
     expect(sql).toContain('ST_NPoints(e.boundary) > 5000');
-    expect(sql).toContain('ST_SimplifyPreserveTopology(e.boundary, 0.0002)');
+    expect(sql).toContain('ST_Multi(ST_SimplifyPreserveTopology(e.boundary, 0.0002))');
     // And the other arm, spelled out: a polygon under the threshold is handed
     // over exactly as it is stored. Without pinning it, a `CASE` whose ELSE
     // simplified too — or returned NULL — would pass every assertion above
