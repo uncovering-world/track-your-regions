@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { compareApproximate } from './approximateDates.js';
 import {
-  bridgedStanding, comparePlaceDates, correctedMade, madeDateFrom, sameMadeDate, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth,
+  besideFounding, bridgedStanding, comparePlaceDates, correctedMade, madeDateFrom, sameMadeDate, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth,
   longGapsOf, periodsFault, positionOrder, positionsFault, conditionOrder, conditionsFault, isCondition, PLACE_RUINED, PLACE_SECULAR, samePlaceDate,
   isOpening, OPENING_PROPERTY, samePeriod, standsBy, startOrder, startWord, keyOfUse, withOpening, type PlaceDate, type PlacePeriod,
 } from './lifetime.js';
@@ -535,5 +535,29 @@ describe('when a work was made: one date, or a range (#3354, ADR-0306)', () => {
     expect(sameMadeDate(range, { ...date(1494), until: date(1498, { circa: true }) })).toBe(false);
     expect(sameMadeDate(null, null)).toBe(true);
     expect(sameMadeDate(date(1494), null)).toBe(false);
+  });
+});
+
+describe('a standing beside the founding of the institution (#3105)', () => {
+  const start = (year: number, opening = false) => ({ ...date(year), opening });
+  const since = (from: ReturnType<typeof start> | null) => ({ from, ended: false, until: null });
+
+  it('leaves the standing as it is where nothing was founded, or its start is not known', () => {
+    expect(besideFounding(null, [since(start(1809))])).toEqual({ arrived: null, stood: [since(start(1809))] });
+    expect(besideFounding(start(1830), [since(null)])).toEqual({ arrived: null, stood: [since(null)] });
+  });
+
+  it('says nothing more of a start that is the founding, and says when a museum came to its building', () => {
+    expect(besideFounding(start(1830), [since(start(1830))])).toEqual({ arrived: null, stood: [since(null)] });
+    expect(besideFounding(start(1830), [since(start(1998))])).toEqual({ arrived: start(1998), stood: [since(null)] });
+  });
+
+  it('takes two openings that may be one day as one', () => {
+    const day = { ...date(1902, { month: 5, day: 5 }), opening: true };
+    expect(besideFounding(start(1902, true), [since(day)])).toEqual({ arrived: null, stood: [since(null)] });
+  });
+
+  it('keeps a start before the founding as the building\'s, built and not opened', () => {
+    expect(besideFounding(start(1887), [since(start(1563, true))])).toEqual({ arrived: null, stood: [since(start(1563))] });
   });
 });

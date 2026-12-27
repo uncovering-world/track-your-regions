@@ -684,7 +684,7 @@ its start and a day ahead are refused (400), and so is a use already held with t
   site or a ruin outside (`strandedPeriod`, by the edit and the run alike) are left as they stand,
   and so is a membership's own standing (a museum's closing). The Dates section lists the founding first, "Founded 1830",
   and its standing as the card's dates line reads it beside the founding (`besideFounding` in
-  `components/shared/periodWords.ts`, which `datesLine` reads too): no "Built 1830" where the
+  `@tyr/shared/lifetime`, which `datesLine` reads too): no "Built 1830" where the
   standing starts on the founding, and "In this building since 1998" where it starts later. The
   log records `edited` with the founding before and after, and the standing's start where it moved
   (`stoodFrom`), which the history words as `Founding: "1930" → "1830"`, or `→ "none"`, and `Standing

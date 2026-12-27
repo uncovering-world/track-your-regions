@@ -10,13 +10,13 @@
  */
 
 import { readsAbout } from '@tyr/shared/dateWords';
-import { MEMBERSHIP_ENDING, periodOf, startOrder, startWord, type PlaceCondition, type PlaceEnding } from '@tyr/shared/lifetime';
+import { besideFounding, MEMBERSHIP_ENDING, periodOf, startOrder, startWord, type PlaceCondition, type PlaceEnding } from '@tyr/shared/lifetime';
 import { FAMOUS_PEOPLES_PLACES_KIND_ID, typeLabelOf } from '@tyr/shared/placeTypes';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import type { ConditionMark, NoLongerMark, PlaceTime, WorkLeft } from '../../api/experiences';
 import type { NotYetMark, SectionKind, SectionMark } from './sectionMarks';
 import { kindNoun, withArticle } from '../../utils/experienceTypes';
-import { besideFounding, dateCoreWords, endingWord } from './periodWords';
+import { dateCoreWords, endingWord } from './periodWords';
 
 /** One end of a period: a year, with a month and a day where known, a span where coarser, and circa. */
 type EndDate = NonNullable<NoLongerMark['until']>;
