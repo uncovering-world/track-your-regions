@@ -8,15 +8,17 @@
  * A run computes the whole membership again: the buildings the listed people's
  * statements name (`statements.ts`), the places that may be a home
  * (`candidates.ts`), their articles (`articleStore.ts`), what each
- * says of the people it names (`whose.ts`), whose house each is (`choice.ts`), and
+ * says of the people it names (`whose.ts`), what the people's own biographies tell of
+ * the places they link (`biographies.ts`, ADR-0336), whose house each is (`choice.ts`), and
  * whether the article means that person or a namesake and what they did there
  * (`namesakes.ts`). What it does not choose leaves by the
- * ordinary sweep (ADR-0024), except a held house it could not read, which
- * stands (`FetchResult.unread`).
+ * ordinary sweep (ADR-0024), except a held house it could not read, or whose
+ * biography it could not, which stands (`FetchResult.unread`).
  *
  * The articles come from the copy cut from Wikimedia's weekly search indexes
  * (ADR-0300), and without a whole one the run does not start, nor without the copy
- * of what Commons says of its pictures (`needCommonsCopy`). Every answer is
+ * of what Commons says of its pictures (`needCommonsCopy`). Without the copy of the
+ * biographies it goes on, and says so. Every answer is
  * kept as it comes, so a run cancelled, cut off or stopped by its own limit
  * (`RUN_LIMIT_USD`) goes on from there the next time.
  *
@@ -44,13 +46,14 @@ import { liveSparql } from '../landmarkSyncService.js';
 import { refreshPortraits } from '../places/personPortraits.js';
 import { whoTheyWere, type WhoTheyWere } from '../places/whoTheyWere.js';
 import { latestArticles } from '../../dumps/houseArticles/articleTables.js';
+import { latestPersonArticles } from '../../dumps/personArticles/personTables.js';
 import { subsetPlacedPoolOfIds } from '../subset/publicArt.js';
 import { subsetRunner } from '../subset/reader.js';
 import { subsetRunDoor, unreadOnSubset, wikidataReadDay } from '../subset/runDoor.js';
 import type { FetchResult, ProcessItemResult, SyncRunContext, SyncServiceConfig, UnnamedRow } from '../syncContract.js';
 import { orchestrateSync } from '../syncOrchestrator.js';
 import { isGone, whyPlacesOut } from '../unnamedPlaces.js';
-import type { SyncProgress, SyncRunOptions } from '../types.js';
+import type { LifeBiographiesTally, SyncProgress, SyncRunOptions } from '../types.js';
 import { chunk, type QueryRunner } from '../wikidataQueries.js';
 import { delay, isQid, SPARQL_DELAY_MS } from '../wikidataUtils.js';
 import { why, type AdmissionWhy } from '@tyr/shared/admission';
@@ -63,12 +66,15 @@ import { heldLifePlace, livesAfter, madeOf } from '../lifeMarkers/lifePlace.js';
 import { creditedPicture, NO_PLACE_PHOTOS, photosOfPlaces, placePhotosTally, type PlacePhotos } from '../lifeMarkers/placePhotos.js';
 import { needCommonsCopy } from '../lifeMarkers/photoStore.js';
 import { studiedOnly, type Studied } from '../lifeMarkers/studies.js';
+import { knownPlaces } from '../lifeMarkers/whyOut.js';
 import { articleOf, databaseArticles, type ArticleStore } from './articleStore.js';
+import { toldByBiographies, withoutParts } from './biographies.js';
+import { givingWayAmong } from './biographyPlaces.js';
 import { isTheirMuseum, type ChosenHome, type HeldHomes, type HomeLife, type HomePlace } from './choice.js';
 import { addressesOfHouses, NO_ADDRESSES, renewOtherAddresses, writeHouseAddresses, type HouseAddresses } from './houseAddresses.js';
 import { homeKey } from './homeText.js';
 import { chooseCheckedHomes, type CheckedHomes } from './namesakes.js';
-import { candidateHomes, heldHomes } from './pool.js';
+import { candidateHomes, heldFromBiographies, heldHomes, type HeldFromBiography } from './pool.js';
 import { databaseHomeReadings, type HomeReadingStore } from './readingStore.js';
 import { namesOfPeople } from './statements.js';
 import { whoseHomes, type WhoseHomes } from './whose.js';
@@ -96,26 +102,29 @@ export interface WrittenHome extends ChosenHome {
 export interface HomeRun {
   articles: ArticleStore;
   readings: HomeReadingStore;
+  /** Whether the copy of people's biographies is in place, and whom the source holds places for by them. */
+  biographies: { readable: boolean; heldFrom: ReadonlyMap<string, HeldFromBiography> };
   wikidata: QueryRunner;
   spend: RunSpend;
   isCancelled: () => boolean;
   onPhase: (message: string) => void;
 }
 
-/** What the articles say, and which places the run chooses by them and by the people's statements. */
+/** What the houses' articles and the people's biographies say, and which places the run chooses by them and by the people's statements. */
 export async function readAndChoose(
   places: readonly HomePlace[], listed: ReadonlyMap<string, ListedPerson>, held: HeldHomes, run: HomeRun,
-): Promise<CheckedHomes & Omit<WhoseHomes, 'read' | 'why'>> {
+): Promise<CheckedHomes & Omit<WhoseHomes, 'read' | 'why'> & { biographies: LifeBiographiesTally | null }> {
   const { isCancelled, onPhase, spend } = run;
   const jev = { store: run.readings, isCancelled, spend };
   const { read, why: articlesUnread, ...rest } = await whoseHomes(places, {
     store: run.articles, listed, onPhase, namesIn: languages => namesOfPeople(run.wikidata, [...listed.keys()], languages), jev,
   });
-  const checked = await chooseCheckedHomes(places, { read, listed, held, unknown: rest.unknown, why: articlesUnread }, {
+  const told = await toldByBiographies(places, { ...jev, ...run.biographies, listed, held, onPhase });
+  const checked = await chooseCheckedHomes(told.places, { read, listed, held, unknown: rest.unknown, why: told.why ?? articlesUnread }, {
     ...jev, whoTheyWere,
     onAsked: (asked, of) => onPhase(`Reading what each person did there: ${asked} of ${of}`),
   });
-  return { ...checked, ...rest };
+  return { ...checked, ...rest, biographies: told.tally };
 }
 
 /** What a run holds between its fetch and its writes. */
@@ -159,25 +168,36 @@ export async function withFacts(chosen: readonly ChosenHome[]): Promise<WrittenH
  * The houses but those where the people only studied (ADR-0294 decision 6): a
  * school stays only as the museum of somebody who went to it. A curator's own
  * word on the acts, and the acts a held place keeps, are weighed as the write
- * weighs them.
+ * weighs them. `named` is whom each house left will name, and `curated` the houses
+ * where that is a curator's own list.
  */
-export async function withoutStudies(homes: readonly WrittenHome[], acts: RunState['acts']): Promise<{ items: WrittenHome[]; studied: Studied }> {
+export async function withoutStudies(homes: readonly WrittenHome[], acts: RunState['acts']): Promise<{
+  items: WrittenHome[]; studied: Studied; named: Map<string, string[]>; curated: string[];
+}> {
   const items: WrittenHome[] = [];
+  const named = new Map<string, string[]>();
+  const curated: string[] = [];
   const studied = new Map<string, readonly string[]>();
   for (const home of homes) {
     const held = await heldLifePlace(pool, { sourceId: LIFE_HOMES_SOURCE_ID, ref: home.place.item });
     const lives = livesAfter(held, { via: LIFE_HOUSE, subjects: subjectsOfHome(home, { acts, who: new Map() }) });
-    if (!studiedOnly(lives) || isTheirMuseum(home)) items.push(home);
-    else studied.set(home.place.item, lives.map(({ label }) => label));
+    if (studiedOnly(lives) && !isTheirMuseum(home)) {
+      studied.set(home.place.item, lives.map(({ label }) => label));
+      continue;
+    }
+    items.push(home);
+    named.set(home.place.item, lives.map(({ item }) => item));
+    if (held?.livesClaimed) curated.push(home.place.item);
   }
-  return { items, studied };
+  return { items, studied, named, curated };
 }
 
-function runOf(progress: SyncProgress): HomeRun {
+function runOf(progress: SyncProgress, biographies: HomeRun['biographies']): HomeRun {
   const live = liveSparql(progress);
   return {
     articles: databaseArticles,
     readings: databaseHomeReadings,
+    biographies,
     wikidata: {
       sparql: live,
       phase: (message) => { progress.statusMessage = message; },
@@ -200,18 +220,23 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
     throw new Error('The copy of the articles about houses is missing or not whole: start its build under Public Dumps, then start this sync again');
   }
   await needCommonsCopy();
-  const run = runOf(progress);
+  const run = runOf(progress, { readable: (await latestPersonArticles())?.readable ?? false, heldFrom: await heldFromBiographies() });
   const listed = readFamousPeople();
   const [held, gone] = [await heldHomes(), await unreadOnSubset(LIFE_HOMES_SOURCE_ID)];
   // What the subset does not hold it says nothing about: such a house stands.
   for (const { externalId } of gone) held.delete(externalId);
   const places = await candidateHomes(listed, held, run);
-  const { chosen, standing, waiting, articles, noArticle, unknown, namesakes, posts, undrawn, acts, who, actsUnread, why: unreadWhy } = await readAndChoose(places, listed, held, run);
+  const { chosen, standing, waiting, articles, noArticle, unknown, namesakes, posts, undrawn, acts, who, actsUnread, biographies, why: unreadWhy } = await readAndChoose(places, listed, held, run);
   if (progress.cancel) throw new Error('Sync cancelled');
   state.acts = acts;
   state.who = who;
   const homes = await withFacts(chosen);
-  const { items, studied } = await withoutStudies(homes, acts);
+  const { items: lived, studied, named, curated } = await withoutStudies(homes, acts);
+  for (const { item } of standing) named.set(item, held.get(item) ?? []);
+  const givingWay = await givingWayAmong([...named.keys()]);
+  // Who was at a house whose list a curator wrote is the curator's word.
+  for (const item of curated) givingWay.delete(item);
+  const { items, gaveWay } = withoutParts(lived, givingWay, named);
   state.markers = await placesOfSource(LIFE_MARKERS_SOURCE_ID);
   state.stored = await readStoredCredits(LIFE_HOMES_SOURCE_ID);
   state.photos = await photosOfPlaces(LIFE_HOMES_SOURCE_ID, items.filter(({ facts }) => facts.imageUrl === null)
@@ -224,6 +249,7 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
   progress.lifeHomes = {
     articles, standing: standing.length, waiting, noArticle, unknown: unknown.size, why: unreadWhy, actsUnread, namesakes, posts, undrawn,
     studied: studied.size,
+    biographies,
     addresses: tally,
     photos: placePhotosTally(state.photos, state.credits, state.stored),
     calls: run.spend.calls, usd: usdOfTokens(run.spend.inputTokens), limitUsd: run.spend.mostUsd,
@@ -232,7 +258,7 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
     items,
     fetchedCount: places.length,
     typeVocabulary: TYPES,
-    whyOut: rows => whyHomesOut(rows, { places, studied }),
+    whyOut: rows => whyHomesOut(rows, { places, studied, gaveWay }),
     unread: [...gone, ...standing.map(({ item, titles }) => ({ externalId: item, name: Object.values(titles)[0] ?? item }))],
   };
 }
@@ -240,20 +266,23 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
 /**
  * Why each house the source holds and the run did not choose is out (#3887):
  * its item gone or with nowhere to stand, a tomb, a place where they only
- * studied, or one nothing read ties to the life of somebody a traveller would
- * come for.
+ * studied, one that gave way to another place of the same person, or one
+ * nothing read ties to the life of somebody a traveller would come for.
  */
 export async function whyHomesOut(
-  rows: readonly UnnamedRow[], { places, studied }: { places: readonly HomePlace[]; studied: Studied },
+  rows: readonly UnnamedRow[], { places, studied, gaveWay }: { places: readonly HomePlace[]; studied: Studied; gaveWay: ReadonlyMap<string, string> },
 ): Promise<Map<string, AdmissionWhy>> {
   const gone = new Map([...await whyPlacesOut(rows, true)].filter(([, reason]) => isGone(reason)));
   const tombs = new Set(places.filter(({ tomb }) => tomb).map(({ item }) => item));
+  const known = await knownPlaces(rows.flatMap(({ externalId }) => gaveWay.get(externalId) ?? []));
   // A record a curator wrote is no item the run could read of.
   return new Map(rows.filter(({ externalId }) => isQid(externalId)).map(({ externalId }) => {
     const school = studied.get(externalId);
+    const into = gaveWay.get(externalId);
     const reason = gone.get(externalId)
       ?? (tombs.has(externalId) ? why('not-this-kind', { label: 'tomb' }) : null)
-      ?? (school ? why('only-studied', { people: school }) : why('no-part-of-life', { readFrom: 'article' }));
+      ?? (school ? why('only-studied', { people: school }) : null)
+      ?? (into ? why('beside-their-place', { into, intoLabel: known.get(into)?.name ?? null, offered: known.get(into)?.offered ?? true }) : why('no-part-of-life', { readFrom: 'article' }));
     return [externalId, reason];
   }));
 }
@@ -265,12 +294,18 @@ export function homeAdmittedFor({ lives }: Pick<ChosenHome, 'lives'>): Admission
   return why('famous-life', { list: best ?? 'none', people: lives.map(({ person }) => person) });
 }
 
-/** What one person did at the house: what the article says, and what their own statements do; null where neither was read. */
-function lifeHere({ person, statements, article }: HomeLife, acts: ReadonlyMap<string, ActsReading>): Partial<CommemoratedSubject> {
+/** What one person did at the house: what the article says, and what their own statements and biography do; nothing where none was read. */
+function lifeHere({ person, statements, article, biography }: HomeLife, acts: ReadonlyMap<string, ActsReading>): Partial<CommemoratedSubject> {
   const read = article ? acts.get(homeKey(person, article)) : undefined;
-  if (article && !read && statements.length === 0) return {};
-  const did = new Set([...(read?.acts ?? []), ...statements.map(({ act }) => act)]);
+  if (article && !read && statements.length === 0 && !biography) return {};
+  const did = new Set([...(read?.acts ?? []), ...statements.map(({ act }) => act), ...(biography?.acts ?? [])]);
   return lifeOf({ acts: LIFE_ACTS.filter(act => did.has(act)), fromYear: read?.fromYear, untilYear: read?.untilYear });
+}
+
+/** Where it was read that the place was part of their life: about the house before the person, and a statement before a biography. */
+function readFromOf({ article, statements }: HomeLife): Pick<CommemoratedSubject, 'readFrom' | 'statement'> {
+  if (article) return { readFrom: 'article' };
+  return statements.length > 0 ? { readFrom: 'statement', statement: statements[0].statement } : { readFrom: 'biography' };
 }
 
 /**
@@ -288,7 +323,7 @@ export function subjectsOfHome(
       label: life.name,
       articleUrl,
       ...(description ? { description } : {}),
-      ...(life.article ? { readFrom: 'article' as const } : { readFrom: 'statement' as const, statement: life.statements[0]?.statement }),
+      ...readFromOf(life),
       ...lifeHere(life, acts),
     };
   });

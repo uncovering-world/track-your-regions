@@ -245,6 +245,18 @@ export interface PartYearsTally {
   failed?: true;
 }
 
+/** What Famous people's houses read in the biographies of famous people (ADR-0336). */
+export interface LifeBiographiesTally {
+  /** A person and a place their biography names, each asked about once. */
+  pairs: number;
+  /** Those read as a place of their life. */
+  taken: number;
+  /** Those Jev has not answered of yet, left for the next run. */
+  unread: number;
+  /** What this run paid for the reading, in US dollars. */
+  usd: number;
+}
+
 /**
  * What one run of Famous people's houses read (ADR-0293): the articles of the
  * places that may be somebody's home, and the houses it had to leave as they are.
@@ -270,7 +282,9 @@ export interface LifeHomesTally {
   unknown: number;
   /** Why Jev left any unread; null where it answered of every person. */
   why: UnreadWhy | null;
-  /** People of the houses written, there by their own statement, of whom the article was not read for what they did. */
+  /** What was read in the biographies; null where their copy is not built, so that none was. */
+  biographies: LifeBiographiesTally | null;
+  /** People of the houses written, there by their own statement or biography, of whom the article was not read for what they did. */
   actsUnread: number;
   /** What the run changes of the houses' addresses, by who says them (#1193). */
   addresses: Record<'wikidata' | 'osm', AddressTally>;

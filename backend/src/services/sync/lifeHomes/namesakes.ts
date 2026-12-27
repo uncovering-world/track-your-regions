@@ -19,7 +19,8 @@
  *   known for what they did, for whom one would come. Kelmscott Manor is William Morris's; Woburn Abbey is not
  *   visited for the present duke. One such person keeps the house for everybody it was read for.
  * - **Somebody whose own statement names the house is no namesake,** whatever
- *   the article is read as.
+ *   the article is read as. One whose biography tells of it stays by the biography
+ *   alone (ADR-0336): the house's article may mean another, and their own does not.
  * - **An answer that did not come is neither yes nor no.** Until it does, a held
  *   house stands, and a new one is given to the others it was read for, or waits
  *   where there are none.
@@ -60,14 +61,17 @@ export interface CheckedHomes extends HomeChoice {
   posts: number;
   /** Houses left out, as no list names anybody there and none of them draws a traveller. */
   undrawn: number;
-  /** People of the chosen houses, there by their own statement, whose article was not read for what they did. */
+  /** People of the chosen houses, there by their own statement or biography, whose article was not read for what they did. */
   actsUnread: number;
   /** Why any answer did not come, of either question: the latest cause, so the limit that ended the asking and not a call that failed before it. */
   why: UnreadWhy | null;
 }
 
-/** Whether only the article says the house was theirs, so that it may mean a namesake. */
+/** Whether the article says the house was theirs and no statement does, so that it may mean a namesake. */
 const byArticleAlone = ({ article, statements }: HomeLife): boolean => article !== null && statements.length === 0;
+
+/** Whether nothing but an article that may mean a namesake speaks for them. */
+const needsCheck = (life: HomeLife): boolean => byArticleAlone(life) && life.biography === undefined;
 
 const readingOf = ({ person, article }: HomeLife, acts: ReadonlyMap<string, HomeActsReading>) =>
   (article ? acts.get(homeKey(person, article)) : undefined);
@@ -157,12 +161,13 @@ function withoutUndrawn({ chosen, ...choice }: HomeChoice, held: HeldHomes, acts
 
 /**
  * The choice without the people nobody could check: a new house is given to the others, and waits where there are
- * none; a held one stands as it is. Somebody there by their own statement needs no check.
+ * none; a held one stands as it is. Somebody there by their own statement or biography needs no check, and a house
+ * held for one their biography tells of stands all the same until the article is read for what they did.
  */
 function withoutUnchecked({ chosen, ...choice }: HomeChoice, held: HeldHomes, acts: ReadonlyMap<string, HomeActsReading>): HomeChoice & { actsUnread: number } {
   const unread = (life: HomeLife) => life.article !== null && !readingOf(life, acts);
-  const isUnchecked = (life: HomeLife) => byArticleAlone(life) && unread(life);
-  const stand = chosen.filter(({ place, lives }) => held.has(place.item) && lives.some(isUnchecked)).map(({ place }) => place);
+  const isUnchecked = (life: HomeLife) => needsCheck(life) && unread(life);
+  const stand = chosen.filter(({ place, lives }) => held.has(place.item) && lives.some(life => byArticleAlone(life) && unread(life))).map(({ place }) => place);
   const others = chosen.filter(({ place }) => !stand.includes(place))
     .map(({ place, lives }) => ({ place, lives: lives.filter(life => !isUnchecked(life)) }));
   const checked = others.filter(({ lives }) => lives.length > 0);

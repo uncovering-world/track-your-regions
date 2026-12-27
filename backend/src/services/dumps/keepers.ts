@@ -164,7 +164,7 @@ export interface Keeper {
   followsInputs?: true;
   /**
    * False for a copy no sync run reads: English Wikivoyage's articles, which
-   * the world-view extraction reads, and the articles about famous people. A run's row does not name it (#2415).
+   * the world-view extraction reads. A run's row does not name it (#2415).
    */
   readByRuns?: false;
 }
@@ -231,8 +231,8 @@ const KEEPERS: Partial<Record<DumpKey, Keeper>> = {
     schedule: scheduled('wikipedia-articles', BY_HAND),
   },
   'person-articles': {
-    title: 'Articles about famous people', feeds: 'Nothing reads it yet. The places of famous people\'s lives will be read in it.', build: buildPersonArticles, latest: latestPersonArticles,
-    samples: false, fromCopy: false, readByRuns: false,
+    title: 'Articles about famous people', feeds: 'Famous people\'s houses finds in them where these people were born, lived, worked and died. Without them it reads the articles about houses alone.', build: buildPersonArticles, latest: latestPersonArticles,
+    samples: false, fromCopy: false,
     schedule: scheduled('person-articles', BY_HAND),
   },
   'commons-files': {

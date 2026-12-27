@@ -55,6 +55,29 @@ describe('which houses become places (ADR-0293)', () => {
       .toEqual({ chosen: [['Q10', 'Q7327']], standing: [], waiting: 0, noArticle: 0 });
   });
 
+  it('takes a person by their biography, beside whom the house\'s article names, and once where both do (ADR-0336)', () => {
+    const told = { lives: [{ person: 'Q7327', acts: ['worked' as const] }], unread: false };
+    const { chosen } = chooseHomes(
+      [place('Q10', 0, { biographies: told }), place('Q11', 3, { biographies: told }), place('Q12', 3, { biographies: told }), place('Q13', 9, { tomb: true, biographies: told })],
+      new Map([['Q11', says('Q1001', 'Q900')], ['Q12', says('Q7327')]]), LISTED, new Map(), new Set(),
+    );
+    expect(chosen.map(home => [home.place.item, ...home.lives.map(({ name, article, biography }) => [name, article !== null, biography?.acts])])).toEqual([
+      ['Q10', ['Yuri Gagarin', false, ['worked']]],
+      ['Q11', ['Mahatma Gandhi', true, undefined], ['Yuri Gagarin', false, ['worked']]],
+      ['Q12', ['Yuri Gagarin', true, ['worked']]],
+    ]);
+  });
+
+  it('leaves a held house standing where a biography went unread, and a new one waiting or in by what was read', () => {
+    const unread = { lives: [], unread: true };
+    const places = [
+      place('Q10', 3, { biographies: unread }), place('Q11', 3, { biographies: unread }), place('Q12', 3, { biographies: unread }),
+      place('Q13', 3, { biographies: { lives: [], unread: false } }),
+    ];
+    expect(choose(places, { Q10: says('Q7327'), Q12: says('Q7327') }, { Q10: ['Q7327'], Q13: ['Q7327'] }))
+      .toEqual({ chosen: [['Q12', 'Q7327']], standing: ['Q10'], waiting: 1, noArticle: 0 });
+  });
+
   it('leaves a held house standing where the Wikidata copy no longer holds its person, and lets it go where it does', () => {
     const places = [place('Q10', 3), place('Q11', 3)];
     const { chosen, standing } = choose(places, { Q10: [], Q11: [] }, { Q10: ['Q900'], Q11: ['Q901'] }, ['Q900']);
