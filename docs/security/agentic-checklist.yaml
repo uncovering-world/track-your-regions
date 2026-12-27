@@ -88,7 +88,7 @@ items:
     desc: "What the agent runs (its action, harness, plugins, MCP servers) is pinned and moved by review"
     A1_pr_reviewer:
       status: pass
-      notes: "anthropics/claude-code-action pinned by commit; .github/dependabot.yml moves it, and a person merges that PR."
+      notes: "anthropics/claude-code-action pinned by commit; .github/dependabot.yml moves it, and a person merges that PR. Claude Code itself is one named version held to its SHA-256, moved by hand (#3357)."
     A2_dependabot_reviewer:
       status: pass
       notes: "The same pin and the same Dependabot entry."

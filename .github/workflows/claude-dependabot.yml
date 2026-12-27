@@ -135,11 +135,34 @@ jobs:
           chmod 755 "$bin/review-pr"
           echo "$bin" >> "$GITHUB_PATH"
 
+      # The pinned release of the action installs Claude Code 2.1.345, which
+      # does not know Opus 5.6 (2.1.354 is the first that does), so the job
+      # brings its own (#3357). It is one binary, taken from Anthropic's
+      # release bucket and held to the checksum its manifest gives, and it
+      # lands outside the checkout a pull request controls. This step and
+      # `path_to_claude_code_executable` go when the pinned action installs
+      # 2.1.354 or later by itself.
+      - name: Install Claude Code
+        id: claude_code
+        env:
+          VERSION: 2.1.358
+          SHA256: b4867406bbf4053e627d466a46dde08b509962e4f0cd240deefc08ed440617d5
+        run: |
+          bin="$RUNNER_TEMP/claude-code"
+          mkdir -p "$bin"
+          curl -fsSL --retry 3 --retry-all-errors --connect-timeout 10 --max-time 120 \
+            -o "$bin/claude" "https://downloads.claude.ai/claude-code-releases/$VERSION/linux-x64/claude"
+          echo "$SHA256  $bin/claude" | sha256sum --check --strict
+          chmod 755 "$bin/claude"
+          "$bin/claude" --version
+          echo "path=$bin/claude" >> "$GITHUB_OUTPUT"
+
       - name: Run Claude Code
         id: claude
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          path_to_claude_code_executable: ${{ steps.claude_code.outputs.path }}
 
           # Required: action blocks bot-authored PRs by default per
           # docs/security.md. Allow only dependabot[bot] explicitly —
@@ -229,8 +252,8 @@ jobs:
           # out mid-analysis posts a truncated verdict rather than failing
           # loudly — so leave headroom. Unused turns cost nothing.
           #
-          # --effort is set explicitly: Opus 5.5 defaults to medium, so the
-          # level is chosen here rather than inherited.
+          # --effort is set explicitly, so a new default never moves it: the
+          # level claude-review.yml chose on Opus 5.6, for its reasons (#3357).
           #
           # A search goes through the action's Grep tool; the shell's grep and
           # rg are denied, since `rg --pre <command>` runs a command on every
@@ -250,8 +273,8 @@ jobs:
           # otherwise runs in auto or acceptEdits, where Edit and Write, which
           # no rule names, could change the checkout on a PR body's word.
           claude_args: |
-            --model claude-opus-5-5
-            --effort high
+            --model claude-opus-5-6
+            --effort medium
             --max-turns 40
             --permission-mode default
             --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(review-pr:*)"

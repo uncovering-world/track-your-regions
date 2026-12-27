@@ -34,5 +34,5 @@ A new model moves what a level means, what it costs and which instructions help.
 1. Read the new model's *What's new*, migration guide and prompting guide on platform.claude.com, whole, and the Claude Code page on [model configuration](https://code.claude.com/docs/en/model-config).
 2. Compare two levels on our own work, one role at a time: like tasks in pairs, one level each, judged by somebody who is not told which is which. Count the faults, and take the cost of the finished task and not of a token.
 3. Change the role, or leave it, and say in the pull request what was measured. Change an instruction only where a fault was seen that the guide describes.
-4. Look at the places that name a model of their own, a workflow being tried on pull requests already merged before it moves: `--model` and `--effort` in `.github/workflows/claude-review.yml` and `claude-dependabot.yml` (their move to Opus 5.6 is #3357), and the prices in `scripts/session-spend.mjs`.
+4. Look at the places that name a model of their own, a workflow being tried on pull requests already merged before it moves: `--model` and `--effort` in `.github/workflows/claude-review.yml` and `claude-dependabot.yml`, and the prices in `scripts/session-spend.mjs`.
 5. Set `LEVELS_CHECKED`.
