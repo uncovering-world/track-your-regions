@@ -89,7 +89,7 @@ What follows from the split, in the code as it stands:
   **A part's component record holds the website of its item** while a record in a kind reads that item: what is accepted there is written on it (`ITEM_COLUMNS`, `db/acceptedReadings.ts`), since no World Heritage run reads a part's website yet (#3650), and it makes nothing wait. So the Solomon R. Guggenheim Museum, a part of Frank Lloyd Wright's site, shows its website while its Art Museums record waits for a curator, and that record's own once it is published.
 
   Migration 368 gave each Wikidata record the website its place held, or, as what its source reports, the one a held proposal of its run waits with, and accepted that place's makers of each record that had read them. Where no record in a kind counted, the line of the same item took the website too. `shownValues.db.test.ts` executes the rules.
-- **A place's address is derived the same way** ([ADR-0312](../decisions/0312-a-places-address-is-one-line-shown-as-the-order-of-its-sources-gives-it.md), `db/init/20-addresses.sql`). It is one line as a person says it, with no town: "Palais Wilczek, Herrengasse 5". `record_addresses` holds what each source gives, one row per record and origin (`osm`, `wikidata`), as it is written there and in English where the source has that, with the object it was read from; `db/recordAddressWriter.ts` is its one writer. `settle_shown_addresses()` writes what the place shows into `experiences.address`, `address_en`, `address_origin` and `address_read_from`: a curator's claim (`address` in `curated_fields`), else, of the records that count, Wikidata's, then the map's, then the older record's. It has no accepted reading, no choice and no review card. A place whose records count and give none shows none, and so does one that holds records but none in a kind, unless a line of its site's list that counts gives one: a part of a site that lost its last kind has no address of its own. A place keeps the one it shows where none of its records in a kind counts, and where a join has left it no record at all, since undoing the join brings them back. Triggers settle it as a reading or a record is written, moves with a merge or a separation, or stops counting, and as a claim is let go. Famous people's places alone have addresses, all of the map's (§ The address of a marker); Wikidata's reader and a curator's correction are #1193. The region's row and the place's own read send it as `address` (`controllers/experience/shownAddress.ts`): `text`, `text_en` where there is one, and `from_map` where it owes the map's credit. A list read as of a year the place stood elsewhere leaves it out.
+- **A place's address is derived the same way** ([ADR-0312](../decisions/0312-a-places-address-is-one-line-shown-as-the-order-of-its-sources-gives-it.md), `db/init/20-addresses.sql`). It is one line as a person says it, with no town: "Palais Wilczek, Herrengasse 5". `record_addresses` holds what each source gives, one row per record and origin (`osm`, `wikidata`), as it is written there and in English where the source has that, with the object it was read from; `db/recordAddressWriter.ts` is its one writer. `settle_shown_addresses()` writes what the place shows into `experiences.address`, `address_en`, `address_origin` and `address_read_from`: a curator's claim (`address` in `curated_fields`), else, of the records that count, Wikidata's, then the map's, then the older record's. It has no accepted reading, no choice and no review card. A place whose records count and give none shows none, and so does one that holds records but none in a kind, unless a line of its site's list that counts gives one: a part of a site that lost its last kind has no address of its own. A place keeps the one it shows where none of its records in a kind counts, and where a join has left it no record at all, since undoing the join brings them back. Triggers settle it as a reading or a record is written, moves with a merge or a separation, or stops counting, and as a claim is let go. Famous people's places alone have addresses: the map's, of a marker (§ The address of a marker), and Wikidata's, of a house (§ The address of a house). The region's row and the place's own read send it as `address` (`controllers/experience/shownAddress.ts`): `text`, `text_en` where there is one, and `from_map` where it owes the map's credit. A list read as of a year the place stood elsewhere leaves it out.
 - **What of a source's view is accepted stands beside it** ([ADR-0287](../decisions/0287-a-places-shown-value-follows-the-fields-order-of-sources-over-accepted-views.md), #3350). Each record holds, beside `reported_name`, `reported_subtitle`, `reported_image_url`, `reported_image_credit`, `reported_location`, `reported_wikipedia_url`, `reported_website` and `reported_makers`, the accepted reading of the same (`accepted_*`). What a place in a kind shows is derived from them (the bullet above).
   - **A run the gate does not hold** has every reading accepted, an emptied one included; a coordinate its source does not report says nothing and leaves the accepted one (#3068), and so do makers a run did not read.
   - **A held run** (`acceptedOnRun.ts`, called by the upsert) has every reading accepted that changes nothing the place shows, since nobody is left to ask: Archaeology calling Nemrut Dağ "Mount Nemrut" is accepted, and the place goes on showing the World Heritage list's name. A field the gate holds stays as it was accepted before, so while Marble Arch waits to be named "Marble Arch (London)" its record's accepted name is "Marble Arch"; so does one a curator's claim refuses, and a value a curator said no to. A field whose rewrite passes the gate takes the reported value. A picture is accepted with its credit, so a credit that waits keeps both.
@@ -6890,8 +6890,8 @@ run writes none. The line is made by `addressLine`:
   script leaves a house with a number with no English line, which would lose the number. Of the 612 markers above, 41
   have an English line; the streets of Saint Petersburg mostly have no English name on the map and stay in Russian.
 
-A marker whose record goes to the house it hangs on (ADR-0293 decision 6) takes its address along, and no later run
-reads it again. A house that had a place of its own before its marker was found shows no address.
+A marker whose record goes to the house it hangs on (ADR-0293 decision 6) takes its address along, and the run of the
+houses reads it from then on (§ The address of a house).
 
 **One place per person within 150 m** (`choice.ts`). Of one person's markers standing together the
 run keeps the one the source already offers, so a place keeps its visits. Next comes one a curator
@@ -7253,6 +7253,47 @@ holds already is the same place with one more membership: it keeps its name, its
 in this kind it is shown by what happened there. Each person, on a list or not, has who they were and their
 article from the kept copies (`whoTheyWere`), as at a marker. A curator corrects the people, the acts and the
 years in the same dialog as a marker's, which hides the inscription of a place that has none.
+
+**The address of a house** (`houseAddresses.ts`, `streetAddress/`, `subset/addresses.ts`, #1193). The run writes two:
+Wikidata's on every record of the house's item (ADR-0312 decision 5) and the map's on the house's own. Each is as its
+source says it now, and is taken away where its source gives none any more. The run renews Wikidata's on the record of a
+house that left the kind too, and on the others of its item (`renewOtherAddresses`), and leaves the address of an item
+its copy of Wikidata does not hold. A house that is a World Heritage site itself, as the Wartburg is, gets none from
+either (#1193). Neither waits for a curator, and neither is a change of the place in the run's report. The closing line says how many of the run's own houses gain, change and
+lose one, in a dry run too, which writes none. A curator has no field for an address yet (#1193).
+
+- **Wikidata's** (origin `wikidata`, read from the item on the day of the subset's dump). `wikidataAddress` reads the
+  stated street address (`P6375`), else the street the house is on with its number there (`P669` with `P670`); a street
+  with no number is none. A deprecated statement is never read, and a preferred one comes first. Of several alike, one
+  in a language the place's own town is named in (`P1705`, `P1448` of the nearest place it lies in) comes first, then
+  one in any language but English, then the lowest statement id. The next is asked where one names no street,
+  or is in letters the town does not write its own name in: a Russian name of a street in Baghdati is none, and an English
+  one is.
+- **The map's** (origin `osm`), of the marker at the house: one within 150 m that marks the life of the house's own
+  people alone by the kept answers, so the run asks Jev nothing. A marker is at one house, the one that holds its
+  address or else the nearest, and never at one a curator set it apart from. The address the house holds stands where
+  no layer is held, where no build has looked at the marker, or where a marker the map gives no words of may be the
+  house's.
+
+`statedLine` makes a stated address the line a person says. Wikidata's editors write the town first or last, the number
+before or after the street, and a district, a region or a floor beside them, so the line is found and not cut out: the
+part that names a street, by a street's word in its own language (`streetWords.ts`, a list of words and of no countries)
+or by a house's number, with that number and the house's own name before it.
+
+| Stated | Line |
+|--------|------|
+| Kramgasse 49, 3011 Bern | Kramgasse 49 |
+| 624600, Свердловская обл, Алапаевск г, ул. Ленина, д. 30 | ул. Ленина, д. 30 |
+| Obere Hauptstraße, Rohrau 25 | Obere Hauptstraße 25, as the house lies in Rohrau |
+| Hauptstraße, Kierling 187 | none: the number may be the street's or the village's |
+| 3400 Hillerød; Isola Caprera, La Maddalena | none: no street |
+| Żelazowa Wola 15, 96-503 Sochaczew | none: the village with a number |
+| Hampton Court Palace, East Molesey KT8 9AU | none: the place's own name |
+
+The towns are known by the names of the places up to three steps above the item (`P131`, `P276`). `text_en` is an English
+value with the same numbers, or the street's English label with the same number, and never a transcript. A street's name
+is taken from its label only where it is no translation (`localName`): of "Moyka embankment" and "quai de la Moïka"
+neither is what the street is called, so it gives no address and the map's is shown.
 
 **A house that is gone, or closed** (ADR-0293 decision 8). The place is the spot where the life happened, so a
 house pulled down stays in the kind: neither run reads when a building ended, and an end another kind reads

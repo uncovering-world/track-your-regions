@@ -76,3 +76,8 @@ what the reading was measured on.
   dwelling besides: about half of those read were nobody's home.
 - An item's own statements name whom a museum is about (`P547`, `P138`) and not that they lived there, so
   only the person's own (`P19`, `P20`, `P551`, `P937`) admit a building without its article.
+- An item gives the house's address (`P6375`, else `P669` with `P670`), CC0, so it owes no credit. On the dump of
+  2026-12-21, of 2,040 houses 1,033 state one and 855 give a line with a street, five
+  of them World Heritage sites, which show none. Of the rest most name only a town
+  or a district, a street with no number, or the house itself. A few are of another place: Villa Atma in Zakopane states
+  an address in Kraków. The rule is `docs/tech/experiences.md` § The address of a house.
