@@ -1482,23 +1482,19 @@ The panel says which file of the run a build is at, "file 4 of 133". No schedule
 copy serves for ninety days (`COPY_SERVES_DAYS`), and until then the card says that it is still recent
 enough: a build every three months is what ADR-0332 proposes.
 
-**What it takes** is not measured yet over a whole run. One file of the 133, the first of the run of
-2026-12-20, was read through the build's own rules on a laptop on 2026-12-27:
+**What it took,** on the mini-PC on 2026-12-27 (build 55, the run of 2026-12-20):
 
 | | |
 |---|---|
-| Read | 1.14 GB, 1,164,870 pages, 1,046,598 of them pictures, in 154 seconds on one core |
-| Kept | 14,869 pictures, some of them for more than one reason |
-| In the category of a place | 7,715 |
-| Depicting a place | 6,727 |
-| Taken near a point | 275, about half of them beside a place and half beside a marker |
-| A plaque with a point | 2,227 |
-| On the disk | `commons_files` 10.0 MB with its key, its staging 9.1 MB |
-
-Were the other files like it, the copy would hold some two million pictures in 1.3 GB. Before the
-swap the staging, the new copy and the write-ahead log of it stand together, which is the 4 GB a build
-asks of the database's disk (`TABLE_BYTES`). At the pace the articles about houses came in, about 7 MB a
-second, the 152 GB take some six hours.
+| Read | 152.5 GB, 133 files, 309.9 million lines |
+| Time | 3 h 59 min, about 11 MB a second; the list of what to look for took 1 min of it and the swap 16 s |
+| Memory of the worker's container | not measured |
+| Disk while it ran | not measured. Before the swap the staging, the new copy and its write-ahead log stand together: the 4 GB a build asks of the database's disk for them (`TABLE_BYTES`) is an estimate from one file of the 133 |
+| Kept | 1,954,121 pictures, some of them for more than one reason: `commons_files` 1.2 GB with its indexes |
+| In the category of a place | 1,016,308 |
+| Depicting a place | 894,064 |
+| Taken near a point | 38,172 |
+| A plaque with a point | 293,010 |
 
 ## The OpenStreetMap layer
 
