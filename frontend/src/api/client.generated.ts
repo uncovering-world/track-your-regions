@@ -5404,6 +5404,11 @@ export interface ExperienceLocationDetail {
      */
   wikipedia_url: string | null;
   /**
+     * A part's own official website, read off its Wikidata item (#3650). Never the whole's, which its own read gives. Null where the part holds none and on any other pin.
+     * @nullable
+     */
+  website: string | null;
+  /**
      * The leaf region the place lies in, with its ancestors, in the world view of the region asked about, such as `Europe > France > Paris`. The card shows it for a place outside that region. Null where no region was asked about, or the place lies in no region of its world view.
      * @nullable
      */
@@ -10157,6 +10162,7 @@ export const PointItemTakenBackClearedItem = {
   image_url: 'image_url',
   description: 'description',
   metadatawikipediaUrl: 'metadata.wikipediaUrl',
+  metadatawebsite: 'metadata.website',
 } as const;
 
 export type PointItemTakenBackFollowedItem = typeof PointItemTakenBackFollowedItem[keyof typeof PointItemTakenBackFollowedItem];
@@ -10166,6 +10172,7 @@ export const PointItemTakenBackFollowedItem = {
   image_url: 'image_url',
   description: 'description',
   metadatawikipediaUrl: 'metadata.wikipediaUrl',
+  metadatawebsite: 'metadata.website',
 } as const;
 
 /**
@@ -12744,6 +12751,7 @@ export const PartItemsKeepsItemField = {
   image_url: 'image_url',
   subtitle: 'subtitle',
   metadatawikipediaUrl: 'metadata.wikipediaUrl',
+  metadatawebsite: 'metadata.website',
 } as const;
 
 /**
@@ -12764,7 +12772,7 @@ export type PartItemsKeepsItem = {
 };
 
 /**
- * The curator's choice on the part's record in another site, where one stands: no run writes the part's picture, subtitle and article while it does, so handing this record back to the run gives the part that choice's instead.
+ * The curator's choice on the part's record in another site, where one stands: no run writes the part's picture, subtitle, article and website while it does, so handing this record back to the run gives the part that choice's instead.
  */
 export type PartItemsRecordsItemOtherChoice = {
   /** The other site. */
@@ -12802,12 +12810,12 @@ export type PartItemsRecordsItem = {
   chosen: boolean;
   /** The other parts of the site the record's item holds: it may name more than this part. Empty once a curator answered for the item: chose it, or said it only refers to the part. */
   holds: PartsAnItemHolds;
-  /** The curator's choice on the part's record in another site, where one stands: no run writes the part's picture, subtitle and article while it does, so handing this record back to the run gives the part that choice's instead. */
+  /** The curator's choice on the part's record in another site, where one stands: no run writes the part's picture, subtitle, article and website while it does, so handing this record back to the run gives the part that choice's instead. */
   otherChoice: PartItemsRecordsItemOtherChoice;
 };
 
 /**
- * A part's records in its sites, each with the Wikidata item that gives the part its picture, subtitle and article (#1944).
+ * A part's records in its sites, each with the Wikidata item that gives the part its picture, subtitle, article and website (#1944).
  */
 export interface PartItems {
   /**
@@ -12861,6 +12869,11 @@ export interface PartItemPreview {
      * @nullable
      */
   articleUrl: string | null;
+  /**
+     * The item's official website (#3650), or null where it states none.
+     * @nullable
+     */
+  websiteUrl: string | null;
   /** How far the item's coordinate is from the part's point on the World Heritage List. */
   metres: number | null;
   /** The part or place the item already is, which refuses it here; null where none is. */
@@ -12879,6 +12892,7 @@ export const PartItemSetFieldsItem = {
   image_url: 'image_url',
   subtitle: 'subtitle',
   metadatawikipediaUrl: 'metadata.wikipediaUrl',
+  metadatawebsite: 'metadata.website',
 } as const;
 
 /**

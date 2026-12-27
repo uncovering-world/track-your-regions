@@ -71,6 +71,7 @@ const OUTSIDE: Record<string, string> = {
   'statementPartWriter.ts:withdrawStatementPartRecord': 'a curator takes back an answer of the catalogue (ADR-0225 decision 20)',
 
   'acceptedRunWrite.ts:acceptRunReadings': 'accepts what the upsert\'s gate left nobody to ask about (ADR-0287)',
+  'chosenItemWebsites.ts:fillChosenItemWebsites': 'fills a website where the part shows none, off the item a curator chose, never over a curator\'s own (#3650); a published kind\'s record of the item decides (ADR-0287)',
   'componentLineWriter.ts:clearLineItems': 'takes off the items `releaseNumberItems` asked the gate about (ADR-0298)',
 
   'lifetimeWrites.ts:settleRoles': 'keeps every kind\'s standing as it was once one was decided (ADR-0273)',

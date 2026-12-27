@@ -123,7 +123,7 @@ describe('one reading of a candidate item on both cards (#2188)', () => {
     await askHints();
 
     const readContents = async (items: readonly string[]) => new Map(items.map(item => [
-      item, { imageUrl: null, credit: null, description: null, articleUrl: null },
+      item, { imageUrl: null, credit: null, description: null, articleUrl: null, websiteUrl: null },
     ]));
     expect(await answerSureReadings(SITE, { readContents })).toEqual({ accepted: 0, refused: 0, sites: 0, leftForNextPass: 0 });
 

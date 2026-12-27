@@ -107,7 +107,10 @@ export async function readItemContents(
       // Commons' failures are swallowed upstream; under `strict` an item with a
       // missing credit is left out, or its part would keep no picture for good.
       if (strict && content.image && !credit) continue;
-      contents.set(item, { imageUrl: content.image, credit, description: content.description, articleUrl: content.article });
+      contents.set(item, {
+        imageUrl: content.image, credit, description: content.description, articleUrl: content.article,
+        websiteUrl: content.website,
+      });
     }
   } catch (error) {
     if (strict) throw error;
@@ -240,7 +243,7 @@ export async function writeAnswers(
 
   const confirmed = answers.filter(one => one.answer === 'accepted').map(one => found.get(keyOf(one))!);
   const turnedDown = answers.filter(one => one.answer === 'refused').map(one => found.get(keyOf(one))!);
-  const nothing: ClaimedItemContent = { imageUrl: null, credit: null, description: null, articleUrl: null };
+  const nothing: ClaimedItemContent = { imageUrl: null, credit: null, description: null, articleUrl: null, websiteUrl: null };
   const accepted: ReturnType<typeof logged>[] = [];
   let pictured = 0;
   for (const candidate of confirmed) {

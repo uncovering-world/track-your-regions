@@ -21,7 +21,7 @@ const LINE = { name: 'Kakadu National Park (East Alligator)', ref: '9864quater-0
 const SECOND = { name: 'Kakadu National Park (South Alligator)', ref: '9864quater-002', lon: 132.40, lat: -13.30 };
 const ITEM = 'Q98641';
 const CHOSEN = 'Q98642';
-const NOTHING = { imageUrl: null, credit: null, description: null, articleUrl: null };
+const NOTHING = { imageUrl: null, credit: null, description: null, articleUrl: null, websiteUrl: null };
 
 let run: { sourceId: number; syncLogId: number | null };
 

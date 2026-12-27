@@ -1,5 +1,9 @@
-import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('./subset/websites.js', () => ({ subsetWebsites: vi.fn(async () => new Map()) }));
+
 import { pool } from '../../db/index.js';
+import { subsetWebsites } from './subset/websites.js';
 import { componentPictures, newComponentReport, resolveSiteComponents } from './unescoComponents.js';
 import { indexWorldHeritageFacts } from './unescoWikidata.js';
 
@@ -132,6 +136,16 @@ describe("a World Heritage run's components, resolved to their items (#2708)", (
       ]],
     ]);
     expect(report).toMatchObject({ resolved: 1, total: 2 });
+  });
+
+  it('gives Weiße Stadt the website of the item a curator chose for it, which the run does not read (#3650)', async () => {
+    await pool.query(`UPDATE source_records SET curated_fields = '{wikidata_items}' WHERE whole_id = $1 AND external_id = '1239bis-005'`, [BERLIN]);
+    vi.mocked(subsetWebsites).mockResolvedValueOnce(new Map([['Q251873', 'https://weisse-stadt.example/']]));
+    const { changed } = await runComponents(true);
+    expect(changed.filter(({ item }) => item.ref === '1239bis-005')).toEqual([
+      { item: { name: 'Weiße Stadt', ref: '1239bis-005' },
+        fields: [expect.objectContaining({ field: 'metadata.website', old: null, new: 'https://weisse-stadt.example/' })] },
+    ]);
   });
 
   it('never empties Weiße Stadt where nothing is gated, while a source that changed an item writes its change', async () => {

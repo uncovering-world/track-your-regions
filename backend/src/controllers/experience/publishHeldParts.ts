@@ -429,7 +429,7 @@ export async function applyHeldPartWrites(
   const applied: AppliedPart[] = [];
   for (const write of plan.writes) {
     let keptOut: string[] = [];
-    // A held picture, subtitle or article a curator's choice of the part's item kept out is skipped as a claimed field is.
+    // A held picture, subtitle, article or website a curator's choice of the part's item kept out is skipped as a claimed field is.
     if (write.line) ({ keptOut } = await writeHeldLineFields(client, lock, write.line.id, write.line.fields));
     else if (write.work) await writeHeldWorkFields(client, lock, write.work.id, write.work.fields);
     // The periods the curator was shown, decided by them, which the runs then keep (`linkPeriodWrites.ts`).

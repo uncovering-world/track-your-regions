@@ -453,7 +453,7 @@ describe('the run after a refusal', () => {
     expect(report.notBelieved).toEqual([{ site: String(VIKING), ref: '9660-074', name: VICUS, item: MANSION, label: 'Rusovce mansion', refused: true }]);
     // The writer asks for itself, under the site's lock: a refusal made since the run read the lines holds too.
     expect(await writeLineItems(VIKING, [{ ref: '9660-074', item: MANSION }])).toBe(0);
-    const mansion = { ref: '9660-074', imageUrl: commons('Mansion.jpg'), imageCredit: CREDIT, subtitle: 'mansion in Bratislava', articleUrl: null };
+    const mansion = { ref: '9660-074', imageUrl: commons('Mansion.jpg'), imageCredit: CREDIT, subtitle: 'mansion in Bratislava', articleUrl: null, websiteUrl: null };
     expect(await writeComponentContents(VIKING, [{ ...mansion, item: MANSION }], { sourceId: 1, syncLogId: null })).toEqual([]);
     expect(await shown(parts[VICUS])).toMatchObject({ image: null, subtitle: null });
     // Another item is not refused by it.

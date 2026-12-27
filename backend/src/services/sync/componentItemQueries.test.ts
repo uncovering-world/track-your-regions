@@ -33,6 +33,12 @@ describe('contentsOf', () => {
               { rank: 'deprecated', mainsnak: { datavalue: { value: { latitude: 1, longitude: 2 } } } },
               { rank: 'normal', mainsnak: { datavalue: { value: { latitude: 46.9, longitude: 23.0 } } } },
             ],
+            P856: [
+              { rank: 'normal', mainsnak: { datavalue: { value: 'https://an-older-address.example/' } } },
+              { rank: 'preferred', mainsnak: { datavalue: { value: 'http://whc.unesco.org/en/list/906' } } },
+              { rank: 'preferred', mainsnak: { datavalue: { value: 'https://castra.example/ro' } } },
+              { rank: 'preferred', mainsnak: { datavalue: { value: 'https://castra.example/' } } },
+            ],
           },
         },
         Q98502: { claims: {} },
@@ -53,10 +59,12 @@ describe('contentsOf', () => {
       description: 'Roman fort in Cluj County, Romania',
       // The title as an article address, parentheses kept as MediaWiki writes them.
       article: 'https://en.wikipedia.org/wiki/Castra_of_Bologa_(Cluj)',
+      // The first stated of the best-ranked ones, the World Heritage Centre's page being none.
+      website: 'https://castra.example/ro',
       label: 'Castra of Bologa',
       point: { lon: 23.0, lat: 46.9 },
     });
-    expect(contents.get('Q98502')).toEqual({ image: null, description: null, article: null, label: null, point: null });
+    expect(contents.get('Q98502')).toEqual({ image: null, description: null, article: null, website: null, label: null, point: null });
     expect(contents.has('Q98503')).toBe(false);
     // Only the item with no English article asks the chooser.
     expect(vi.mocked(otherLanguageArticles)).toHaveBeenLastCalledWith(['Q98502']);

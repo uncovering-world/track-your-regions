@@ -33606,6 +33606,13 @@
               "null"
             ]
           },
+          "website": {
+            "description": "A part's own official website, read off its Wikidata item (#3650). Never the whole's, which its own read gives. Null where the part holds none and on any other pin.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "region_path": {
             "description": "The leaf region the place lies in, with its ancestors, in the world view of the region asked about, such as `Europe > France > Paris`. The card shows it for a place outside that region. Null where no region was asked about, or the place lies in no region of its world view.",
             "type": [
@@ -33664,6 +33671,7 @@
           "image_credit",
           "curated_fields",
           "wikipedia_url",
+          "website",
           "region_path",
           "description",
           "wikidata_item",
@@ -43829,6 +43837,13 @@
               "null"
             ]
           },
+          "websiteUrl": {
+            "description": "The item's official website (#3650), or null where it states none.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "metres": {
             "anyOf": [
               {
@@ -43876,6 +43891,7 @@
           "imageUrl",
           "imageCredit",
           "articleUrl",
+          "websiteUrl",
           "metres",
           "heldBy"
         ],
@@ -43931,7 +43947,8 @@
               "enum": [
                 "image_url",
                 "subtitle",
-                "metadata.wikipediaUrl"
+                "metadata.wikipediaUrl",
+                "metadata.website"
               ]
             },
             "description": "The part's fields written or cleared with the item; one a curator claimed stays."
@@ -43965,7 +43982,8 @@
                   "enum": [
                     "image_url",
                     "subtitle",
-                    "metadata.wikipediaUrl"
+                    "metadata.wikipediaUrl",
+                    "metadata.website"
                   ]
                 },
                 "because": {
@@ -44052,7 +44070,7 @@
                       "type": "null"
                     }
                   ],
-                  "description": "The curator's choice on the part's record in another site, where one stands: no run writes the part's picture, subtitle and article while it does, so handing this record back to the run gives the part that choice's instead."
+                  "description": "The curator's choice on the part's record in another site, where one stands: no run writes the part's picture, subtitle, article and website while it does, so handing this record back to the run gives the part that choice's instead."
                 }
               },
               "required": [
@@ -44075,7 +44093,7 @@
           "records"
         ],
         "additionalProperties": false,
-        "description": "A part's records in its sites, each with the Wikidata item that gives the part its picture, subtitle and article (#1944)."
+        "description": "A part's records in its sites, each with the Wikidata item that gives the part its picture, subtitle, article and website (#1944)."
       },
       "PartLineMoved": {
         "type": "object",
@@ -49188,7 +49206,8 @@
               "enum": [
                 "image_url",
                 "description",
-                "metadata.wikipediaUrl"
+                "metadata.wikipediaUrl",
+                "metadata.website"
               ]
             },
             "description": "What the confirmation had written with the item and came off with it; a field a curator claimed since stays."
@@ -49200,7 +49219,8 @@
               "enum": [
                 "image_url",
                 "description",
-                "metadata.wikipediaUrl"
+                "metadata.wikipediaUrl",
+                "metadata.website"
               ]
             },
             "description": "What changed to the item another site's curator chose for the same part, which the part shows now (#1944); empty where no such choice stands."

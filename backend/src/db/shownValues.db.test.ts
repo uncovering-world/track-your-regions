@@ -553,7 +553,7 @@ describe('what a place in a kind shows (ADR-0287)', () => {
     });
 
     it("shows the website its line holds of an item until the kind that reads the item is published, and that kind's from then on (#3549)", async () => {
-      const [OLD, NEW] = ['http://old.example/', 'https://new.example/'];
+      const [OLD, NEW, OWN] = ['http://old.example/', 'https://new.example/', 'https://own.example/'];
       // Skyscrapers come after the World Heritage components in the order of the sources.
       const KIND = 'Skyscrapers';
       const item = itemOf(TARRACO);
@@ -575,10 +575,10 @@ describe('what a place in a kind shows (ADR-0287)', () => {
         await hold(`reported_website = '${OLD}', accepted_website = '${OLD}'`, part);
         await reads(read);
         expect(await website(part)).toBe(OLD);
-        // Another item is another thing, whose website is not this one's.
-        await hold(`wikidata_items = '{Q93506999}', accepted_subtitle = 'another'`, part);
-        expect(await website(part)).toBeNull();
-        await hold(`wikidata_items = ARRAY['${item}'], accepted_subtitle = NULL`, part);
+        // The website is its component's item's own, whether or not a kind reads that item too (#3650).
+        await hold(`wikidata_items = '{Q93506999}', reported_website = '${OWN}', accepted_website = '${OWN}'`, part);
+        expect(await website(part)).toBe(OWN);
+        await hold(`wikidata_items = ARRAY['${item}'], reported_website = '${OLD}', accepted_website = '${OLD}'`, part);
         expect(await website(part)).toBe(OLD);
 
         await publish(part, KIND);
@@ -596,6 +596,33 @@ describe('what a place in a kind shows (ADR-0287)', () => {
       }
     });
 
+    it("in no kind shows the website accepted of its item, whatever settles it, and keeps the one held while another waits (#3650)", async () => {
+      await place(TARRACO, 'Tárraco');
+      await lines(TARRACO, [line(TARRACO, 1, 'A tower', 1.36), line(TARRACO, 2, 'Amphitheatre', 1.26)]);
+      const part = await partOf(TARRACO, `${TARRACO}-001`, itemOf(TARRACO));
+      const website = async () => (await pool.query<{ website: string | null }>("SELECT metadata ->> 'website' AS website FROM experiences WHERE id = $1", [part])).rows[0].website;
+      const line10 = (sql: string) => pool.query(`UPDATE source_records SET ${sql} WHERE experience_id = $1 AND source_id = 10`, [part]);
+      await line10(`reported_website = 'https://item.example/', accepted_website = 'https://item.example/'`);
+      expect(await website()).toBe('https://item.example/');
+      // A kind that gives another one shows it, and leaves the item's behind it.
+      await pool.query(
+        `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, accepted_name, accepted_website)
+         SELECT $1, kind_id, id, 'Q93506998', 'auto', NOW(), 'A tower', 'https://kind.example/' FROM experience_sources WHERE id = $2`, [part, sources[ARCHAEOLOGY]],
+      );
+      expect(await website()).toBe('https://kind.example/');
+      await pool.query('DELETE FROM source_records WHERE experience_id = $1 AND source_id = $2', [part, sources[ARCHAEOLOGY]]);
+      expect(await website()).toBe('https://item.example/');
+      // One reported and not accepted waits: what the part holds stays.
+      await line10(`accepted_website = NULL, reported_website = 'https://next.example/'`);
+      expect(await website()).toBe('https://item.example/');
+      await line10(`reported_website = NULL, accepted_subtitle = 'a tower'`);
+      expect(await website()).toBeNull();
+      // A curator's own stays.
+      await pool.query(`UPDATE experiences SET metadata = coalesce(metadata, '{}') || '{"website": "https://curator.example/"}', curated_fields = '{metadata.website}' WHERE id = $1`, [part]);
+      await line10(`reported_website = 'https://item.example/', accepted_website = 'https://item.example/'`);
+      expect(await website()).toBe('https://curator.example/');
+    });
+
     it("keeps the subtitle its item gives over two runs of its own site's record, which has none, until the list drops the line", async () => {
       // Zacatecas, a site of its own and a stop of the Camino Real.
       await place(CAMINO, 'Camino Real de Tierra Adentro');
@@ -603,7 +630,7 @@ describe('what a place in a kind shows (ADR-0287)', () => {
       await lines(CAMINO, given);
       const zacatecas = await partOf(CAMINO, `${CAMINO}-001`, itemOf(CAMINO));
       const itemGives = () => writeComponentContents(CAMINO, [
-        { ref: `${CAMINO}-001`, imageUrl: null, imageCredit: null, subtitle: 'city in Mexico', articleUrl: null },
+        { ref: `${CAMINO}-001`, imageUrl: null, imageCredit: null, subtitle: 'city in Mexico', articleUrl: null, websiteUrl: null },
       ], { sourceId: sources[HERITAGE], syncLogId: null });
       await itemGives();
       await recordOf(zacatecas, HERITAGE, `${CAMINO}676`, 'auto');

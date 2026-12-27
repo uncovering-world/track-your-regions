@@ -16,7 +16,7 @@
  * place, so a token for one site cannot be spent on another's candidates.
  *
  * The item itself, and what it gives a part — its picture with its credit,
- * its subtitle and its article — are written through `db/partFieldsWriter.ts`
+ * its subtitle, its article and its website — are written through `db/partFieldsWriter.ts`
  * (`writeRecordItems`, `writePartPlaceFields`), by `claimRecordItem` and
  * `releaseRecordItem` below, and by `setPartRecordItem`, a part's item named
  * on its own card (#1944).
@@ -156,6 +156,8 @@ export interface ClaimedItemContent {
   description: string | null;
   /** The item's Wikipedia article, English or the one the chooser takes (#1963, #1964). */
   articleUrl: string | null;
+  /** The item's official website (#3650). */
+  websiteUrl: string | null;
 }
 
 /** A component's record as a confirmation or a take-back finds it: its part, and what the part holds and claims. */
@@ -170,6 +172,7 @@ interface RecordHeld {
   part_image: string | null;
   part_subtitle: string | null;
   part_article: string | null;
+  part_website: string | null;
 }
 
 /** The record `recordId` the locked place answers for, with its part as it stands; none where it answers for no such record. */
@@ -180,13 +183,17 @@ async function recordHeld(client: PoolClient, lock: LockedExperience, recordId: 
             EXISTS (SELECT 1 FROM ${MEMBERSHIPS} other
                      WHERE other.experience_id = rec.experience_id AND other.id <> rec.id AND ${partChoiceSql('other')}) AS other_chosen,
             part.curated_fields AS part_claims, NULLIF(part.image_url, '') AS part_image,
-            NULLIF(part.subtitle, '') AS part_subtitle, NULLIF(part.metadata ->> 'wikipediaUrl', '') AS part_article
+            NULLIF(part.subtitle, '') AS part_subtitle, NULLIF(part.metadata ->> 'wikipediaUrl', '') AS part_article,
+            NULLIF(part.metadata ->> 'website', '') AS part_website
        FROM ${MEMBERSHIPS} rec JOIN experiences part ON part.id = rec.experience_id
       WHERE rec.id = $1 AND ${componentRecordSql('rec')} AND ${recordAnswererSql('rec')} = $2`,
     [recordId, lock.id],
   );
   return found.rows[0] ?? null;
 }
+
+/** A link the item gives, where it is an address the catalogue stores. */
+const webAddress = (url: string | null): string | null => (url !== null && isStorableHttpUrl(url) ? url : null);
 
 /**
  * What a curator's chosen item gives the part, as the record's reading of it:
@@ -199,7 +206,8 @@ function readingOfItem(content: ClaimedItemContent): Record<PartField, unknown> 
     image_url: picture ? content.imageUrl : null,
     'metadata.imageCredit': picture ? content.credit : null,
     subtitle: content.description,
-    'metadata.wikipediaUrl': content.articleUrl !== null && isStorableHttpUrl(content.articleUrl) ? content.articleUrl : null,
+    'metadata.wikipediaUrl': webAddress(content.articleUrl),
+    'metadata.website': webAddress(content.websiteUrl),
   };
 }
 
@@ -208,7 +216,9 @@ const acceptReading = (client: PoolClient, lock: LockedExperience, recordId: num
   writeItemReadings(client, lock, [{ recordId, reported: reading, accepted: reading }]);
 
 /** The reading of a record that holds no item. */
-const NO_READING: ItemReading = { image_url: null, 'metadata.imageCredit': null, subtitle: null, 'metadata.wikipediaUrl': null };
+const NO_READING: ItemReading = {
+  image_url: null, 'metadata.imageCredit': null, subtitle: null, 'metadata.wikipediaUrl': null, 'metadata.website': null,
+};
 
 /**
  * The fields a confirmed item gives its part (ADR-0156 decision 3): each
@@ -218,7 +228,8 @@ const NO_READING: ItemReading = { image_url: null, 'metadata.imageCredit': null,
  */
 function partFieldsOfItem(row: RecordHeld, content: ClaimedItemContent): PartPlaceWrite['fields'] {
   const picture = content.imageUrl !== null && content.credit !== null && isCommonsPictureUrl(content.imageUrl);
-  const article = content.articleUrl !== null && isStorableHttpUrl(content.articleUrl) ? content.articleUrl : null;
+  const article = webAddress(content.articleUrl);
+  const website = webAddress(content.websiteUrl);
   const claims = new Set(row.part_claims ?? []);
   const open = (claim: string, held: string | null) => !claims.has(claim) && !(row.kinded && held !== null);
   const fields: PartPlaceWrite['fields'] = {};
@@ -228,6 +239,7 @@ function partFieldsOfItem(row: RecordHeld, content: ClaimedItemContent): PartPla
   }
   if (content.description !== null && open('subtitle', row.part_subtitle)) fields.subtitle = content.description;
   if (article !== null && open('metadata.wikipediaUrl', row.part_article)) fields['metadata.wikipediaUrl'] = article;
+  if (website !== null && open('metadata.website', row.part_website)) fields['metadata.website'] = website;
   return fields;
 }
 
@@ -240,7 +252,8 @@ function partFieldsOfItem(row: RecordHeld, content: ClaimedItemContent): PartPla
 function followedFields(row: RecordHeld, content: ClaimedItemContent): PartPlaceWrite['fields'] {
   const picture = content.imageUrl !== null && content.credit !== null && isCommonsPictureUrl(content.imageUrl);
   const image = picture ? content.imageUrl : null;
-  const article = content.articleUrl !== null && isStorableHttpUrl(content.articleUrl) ? content.articleUrl : null;
+  const article = webAddress(content.articleUrl);
+  const website = webAddress(content.websiteUrl);
   const claims = new Set(row.part_claims ?? []);
   const follows = (claim: string, held: string | null, next: string | null): boolean =>
     !claims.has(claim) && held !== next && (!row.kinded || (held === null && next !== null));
@@ -251,6 +264,7 @@ function followedFields(row: RecordHeld, content: ClaimedItemContent): PartPlace
   }
   if (follows('subtitle', row.part_subtitle, content.description)) fields.subtitle = content.description;
   if (follows('metadata.wikipediaUrl', row.part_article, article)) fields['metadata.wikipediaUrl'] = article;
+  if (follows('metadata.website', row.part_website, website)) fields['metadata.website'] = website;
   return fields;
 }
 
@@ -263,7 +277,7 @@ function followedFields(row: RecordHeld, content: ClaimedItemContent): PartPlace
  * edit writes one (ADR-0043): an item whose photograph nobody could credit
  * gives the part its identity and no picture — and only a Commons file, as
  * every writer of a picture refuses anything else. The item's article
- * goes with it (#1963), only a web address, since the run's content writer
+ * and its website go with it (#1963, #3650), only a web address, since the run's content writer
  * leaves a part whose item a curator chose alone. A site's record of its own
  * line takes the item alone (ADR-0200): the site holds its own picture and
  * text (#2117). Answers whether the item was recorded and whether the picture
@@ -295,7 +309,7 @@ export async function claimRecordItem(
  * A part's item named on its own card (#1944): the item, or none, written on
  * the part's record as the curator's choice, so no run puts back the item its
  * reference resolves to. The part's picture with its credit, its subtitle and
- * its article become the new item's, and one the new item does not give is
+ * its article and its website become the new item's, and one the new item does not give is
  * cleared, since the old one described another thing. A field a curator
  * claimed on the part is left alone, and a part that holds a kind of its own
  * is only filled, since its kind writes those fields too. Answers whether the
@@ -335,7 +349,7 @@ export async function setPartRecordItem(
  * it, named as the history names it — a part's subtitle is `description`
  * there.
  */
-export type ReleasedField = 'image_url' | 'description' | 'metadata.wikipediaUrl';
+export type ReleasedField = 'image_url' | 'description' | 'metadata.wikipediaUrl' | 'metadata.website';
 
 /** A released part's fields taken from the item its other record's curator chose. */
 async function followRemaining(
@@ -344,7 +358,7 @@ async function followRemaining(
   const fields = followedFields(row, remaining);
   const placed = await writePartPlaceFields(client, lock, [{ partId: row.part_id, fields }]);
   if (!placed.includes(row.part_id)) return [];
-  return (['image_url', 'subtitle', 'metadata.wikipediaUrl'] as const)
+  return (['image_url', 'subtitle', 'metadata.wikipediaUrl', 'metadata.website'] as const)
     .filter(field => field in fields)
     .map((field): ReleasedField => (field === 'subtitle' ? 'description' : field));
 }
@@ -352,9 +366,9 @@ async function followRemaining(
 /**
  * Take the confirmed item off a component's record (#1317): the item and the
  * claim on it go, and on a part with no kind of its own the picture with its
- * credit, the subtitle and the article (#1963) go where no curator has claimed
- * the field — a part with no item has no run-written picture, subtitle or
- * article, so an unclaimed one is what the confirmation wrote (ADR-0156
+ * credit, the subtitle, the article (#1963) and the website (#3650) go where no curator has claimed
+ * the field — a part with no item has no run-written picture, subtitle,
+ * article or website, so an unclaimed one is what the confirmation wrote (ADR-0156
  * decision 3). A part that holds a kind of its own shows what its sources
  * still give, once the record's reading is emptied (`shown_reading()`). A part whose record in another site holds a curator's
  * choice takes that choice's item's fields instead (`remaining`, read before
@@ -391,6 +405,10 @@ export async function releaseRecordItem(
   if (row.part_article && !claims.has('metadata.wikipediaUrl')) {
     fields['metadata.wikipediaUrl'] = null;
     cleared.push('metadata.wikipediaUrl');
+  }
+  if (row.part_website && !claims.has('metadata.website')) {
+    fields['metadata.website'] = null;
+    cleared.push('metadata.website');
   }
   // The part writer writes only a part of the locked site: a part taken out of it keeps its fields.
   const placed = await writePartPlaceFields(client, lock, [{ partId: row.part_id, fields }]);

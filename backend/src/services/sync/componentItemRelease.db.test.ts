@@ -29,15 +29,15 @@ const CARADON = 'Q64810759';
 const DAURSKY = 'Q64787575';
 const CRUCIFISSU = 'Q3874164';
 
-interface Statement { whc: string; item: string; label: string; point: string; image?: string; description?: string; article?: string }
+interface Statement { whc: string; item: string; label: string; point: string; image?: string; description?: string; article?: string; website?: string }
 
-const index = (statements: readonly Statement[]) => indexWorldHeritageFacts(statements.map(one => ({
+const index = (statements: readonly Statement[]) => ({ websites: new Map(statements.map(one => [one.item, one.website ?? null])), ...indexWorldHeritageFacts(statements.map(one => ({
   whc: { type: 'literal', value: one.whc }, item: { type: 'uri', value: `http://www.wikidata.org/entity/${one.item}` },
   label: { type: 'literal', value: one.label }, points: { type: 'literal', value: `Point(${one.point})` },
   ...(one.image ? { image: { type: 'uri', value: one.image } } : {}),
   ...(one.description ? { description: { type: 'literal', value: one.description } } : {}),
   ...(one.article ? { article: { type: 'uri', value: one.article } } : {}),
-})) as never);
+})) as never) });
 
 interface Listed { ref: string; name: string; lon: number; lat: number }
 
@@ -57,6 +57,7 @@ const CORNWALL_FACTS: Statement[] = [
   {
     whc: '1215-004', item: WENDRON, label: 'Wendron Mining District', point: '-5.2 50.15', image: commons('Poldark.JPG'),
     description: 'part of a World Heritage site in the United Kingdom', article: 'https://en.wikipedia.org/wiki/Wendron_Mining_District',
+    website: 'https://poldark.example/',
   },
   {
     whc: '1215-009', item: CARADON, label: 'Caradon Mining District', point: '-4.43333 50.5', image: commons('Caradon.jpg'),
@@ -93,12 +94,12 @@ async function part(whole: number, ordinal: number, line: Listed, from?: Stateme
   await pool.query(
     `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, wikidata_items, curation_state, published_at,
                                  reported_name, reported_location, listing_ordinal,
-                                 reported_image_url, reported_image_credit, reported_subtitle, reported_wikipedia_url,
-                                 accepted_image_url, accepted_image_credit, accepted_subtitle, accepted_wikipedia_url)
+                                 reported_image_url, reported_image_credit, reported_subtitle, reported_wikipedia_url, reported_website,
+                                 accepted_image_url, accepted_image_credit, accepted_subtitle, accepted_wikipedia_url, accepted_website)
      VALUES ($1, $2, 10, $3, $4, 'auto', NOW(), $5, ST_SetSRID(ST_MakePoint($6, $7), 4326), $8,
-             $9, $10, $11, $12, $9, $10, $11, $12)`,
+             $9, $10, $11, $12, $13, $9, $10, $11, $12, $13)`,
     [rows[0].id, whole, line.ref, from ? [from.item] : null, line.name, line.lon, line.lat, ordinal,
-      from?.image ?? null, credit && JSON.stringify(credit), from?.description ?? null, from?.article ?? null],
+      from?.image ?? null, credit && JSON.stringify(credit), from?.description ?? null, from?.article ?? null, from?.website ?? null],
   );
   return rows[0].id;
 }
@@ -117,9 +118,9 @@ async function listed(whole: number, name: string, lines: readonly Listed[], fac
 async function shown(name: string, whole = CORNWALL) {
   const { rows } = await pool.query(
     `SELECT rec.wikidata_items AS items, e.image_url AS image, e.metadata -> 'imageCredit' AS credit, e.subtitle,
-            e.metadata ->> 'wikipediaUrl' AS article,
-            num_nonnulls(rec.reported_image_url, rec.reported_image_credit, rec.reported_subtitle, rec.reported_wikipedia_url,
-                         rec.accepted_image_url, rec.accepted_image_credit, rec.accepted_subtitle, rec.accepted_wikipedia_url) AS readings
+            e.metadata ->> 'wikipediaUrl' AS article, e.metadata ->> 'website' AS website,
+            num_nonnulls(rec.reported_image_url, rec.reported_image_credit, rec.reported_subtitle, rec.reported_wikipedia_url, rec.reported_website,
+                         rec.accepted_image_url, rec.accepted_image_credit, rec.accepted_subtitle, rec.accepted_wikipedia_url, rec.accepted_website) AS readings
        FROM source_records rec JOIN experiences e ON e.id = rec.experience_id
       WHERE rec.experience_id = $1 AND rec.whole_id = $2`,
     [parts[name], whole],
@@ -127,7 +128,7 @@ async function shown(name: string, whole = CORNWALL) {
   return rows[0];
 }
 
-const NOTHING = { items: null, image: null, credit: null, subtitle: null, article: null, readings: 0 };
+const NOTHING = { items: null, image: null, credit: null, subtitle: null, article: null, website: null, readings: 0 };
 
 /** The site's component step, as the run calls it, with the source gated or not. */
 async function run(whole: number, number: string, lines: readonly Listed[], facts: readonly Statement[], gated = false) {
@@ -166,7 +167,7 @@ afterAll(async () => {
 });
 
 describe('what a part held by a number that is not believed', () => {
-  it('loses the item, its picture with the credit, its subtitle, its article and the record\'s readings of it', async () => {
+  it('loses the item, its picture with the credit, its subtitle, its article, its website and the record\'s readings of it', async () => {
     const { changed, released, report } = await runCornwall();
 
     expect(await shown('Trewavas (A3ii)')).toEqual(NOTHING);
@@ -178,7 +179,7 @@ describe('what a part held by a number that is not believed', () => {
     });
     expect(released.sort()).toEqual([parts['Trewavas (A3ii)'], parts['Wheal Peevor (A5ii)']].sort());
     expect(changed.map(entry => [entry.item.ref, entry.fields.map(field => [field.field, field.new])])).toEqual([
-      ['1215-004', [['image_url', null], ['metadata.imageCredit', null], ['subtitle', null], ['metadata.wikipediaUrl', null]]],
+      ['1215-004', [['image_url', null], ['metadata.imageCredit', null], ['subtitle', null], ['metadata.wikipediaUrl', null], ['metadata.website', null]]],
       ['1215-009', [['image_url', null], ['metadata.imageCredit', null], ['subtitle', null]]],
     ]);
     expect(report).toMatchObject({ resolved: 1, total: 5 });
@@ -294,7 +295,7 @@ describe('what a part held by a number that is not believed', () => {
     const { released } = await run(SARDINIA, '1730', lines, facts);
 
     expect(await shown('Domus de janas of Roccia dell’Elefante', SARDINIA)).toEqual({
-      items: null, image: facts[0].image, credit: CREDIT, subtitle: null, article: facts[0].article, readings: 0,
+      items: null, image: facts[0].image, credit: CREDIT, subtitle: null, article: facts[0].article, website: null, readings: 0,
     });
     expect(released).toEqual([elefante]);
     const kind = await pool.query(

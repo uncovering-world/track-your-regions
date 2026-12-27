@@ -14,6 +14,7 @@ import {
 } from './unescoComponents.js';
 import { readSiteComponentLines, type WikidataLine } from './unescoWikidataComponents.js';
 import { withOtherArticles } from './unescoArticles.js';
+import { withWebsites } from './unescoWebsites.js';
 import { subsetOnlyDoor, wikidataReaderOf } from './subset/reader.js';
 import type { SparqlFn } from './wikidataQueries.js';
 import { orchestrateSync, getSyncStatus, cancelSync } from './syncOrchestrator.js';
@@ -857,6 +858,7 @@ export function syncUnescoSites(
         facts = await withOtherArticles(answered, items.map((item) => ({
           site: itemId(item).trim(), name: 'listed' in item ? item.listed.name_en : item.delisted.name,
         })));
+        facts = await withWebsites(facts);
         credits = await creditsOfPictures(records, facts, progress, budget, items);
         readings = new Map();
         // The site's items come from the index, so only an answered one asks about its components.

@@ -6,10 +6,10 @@
  * The confirmation (#1314) wrote the item on the component's record — a
  * part's in its site, or a site's of its own list line — as the curator's
  * choice: `wikidata_items`, with a claim on it among that record's claims
- * (ADR-0200), and what the item gave a part: its picture, credit, description
- * and article. The take-back is the way back a merge has (ADR-0086): the item
- * and its claim come off, and the picture, the description and the article
- * come off with them where no curator has claimed the field since — a part
+ * (ADR-0200), and what the item gave a part: its picture, credit, description,
+ * article and website. The take-back is the way back a merge has (ADR-0086): the item
+ * and its claim come off, and the picture, the description, the article and
+ * the website come off with them where no curator has claimed the field since — a part
  * with no item has no run-written picture or description, so an unclaimed one
  * is the confirmation's; the candidate is open again (#1336), so the
  * component is asked about on the card with it at once — a no or a second yes

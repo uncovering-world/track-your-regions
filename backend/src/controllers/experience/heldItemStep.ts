@@ -400,7 +400,8 @@ async function emptySeparated(siteId: number | undefined, isCancelled: () => boo
         AND NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} own
                          WHERE own.experience_id = part.id AND ${componentRecordSql('own')}
                            AND (own.wikidata_items[1] IS NOT NULL OR ${claimedSql('own', 'wikidata_items')}))
-        AND COALESCE(NULLIF(part.image_url, ''), NULLIF(part.subtitle, ''), NULLIF(part.metadata ->> 'wikipediaUrl', '')) IS NOT NULL
+        AND COALESCE(NULLIF(part.image_url, ''), NULLIF(part.subtitle, ''), NULLIF(part.metadata ->> 'wikipediaUrl', ''),
+                     NULLIF(part.metadata ->> 'website', '')) IS NOT NULL
         AND ($1::int IS NULL OR $1 IN (rec.whole_id, rec.experience_id))
       GROUP BY rec.whole_id ORDER BY rec.whole_id`,
     [siteId ?? null],
@@ -408,7 +409,7 @@ async function emptySeparated(siteId: number | undefined, isCancelled: () => boo
   for (const { site, lines } of rows) {
     if (isCancelled()) break;
     await writeComponentContents(site, lines.map(({ ref, ordinal }) => ({
-      ref, ...(ordinal === null ? {} : { ordinal }), imageUrl: null, imageCredit: null, subtitle: null, articleUrl: null,
+      ref, ...(ordinal === null ? {} : { ordinal }), imageUrl: null, imageCredit: null, subtitle: null, articleUrl: null, websiteUrl: null,
     })), { sourceId: WORLD_HERITAGE_SOURCE_ID, syncLogId: null });
   }
 }

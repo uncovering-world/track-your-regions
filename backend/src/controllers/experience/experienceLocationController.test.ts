@@ -63,7 +63,7 @@ function pinRow(over: Record<string, unknown> = {}) {
   return {
     id: 42, experience_id: 42, name: 'Bodensee', external_ref: null,
     longitude: 9.4, latitude: 47.5, curated_fields: [], in_region: true, region_path: null,
-    approximate: null, image_url: null, image_credit: null, wikipedia_url: null,
+    approximate: null, image_url: null, image_credit: null, wikipedia_url: null, website: null,
     description: null, wikidata_item: null, is_part: false, unread: false, refused: false,
     ...over,
   };

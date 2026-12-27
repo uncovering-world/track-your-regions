@@ -616,9 +616,9 @@ export type ViewSuggestions = z.infer<typeof ViewSuggestions>;
 export const PointItemTakenBack = z.strictObject({
   recordId: z.number().int().describe("The component's record the item came off."),
   item: z.string().describe("The Wikidata item taken off the component's record."),
-  cleared: z.array(z.enum(['image_url', 'description', 'metadata.wikipediaUrl']))
+  cleared: z.array(z.enum(['image_url', 'description', 'metadata.wikipediaUrl', 'metadata.website']))
     .describe('What the confirmation had written with the item and came off with it; a field a curator claimed since stays.'),
-  followed: z.array(z.enum(['image_url', 'description', 'metadata.wikipediaUrl']))
+  followed: z.array(z.enum(['image_url', 'description', 'metadata.wikipediaUrl', 'metadata.website']))
     .describe("What changed to the item another site's curator chose for the same part, which the part shows now (#1944); empty where no such choice stands."),
 }).describe("A confirmed component item taken back (#1317): the component has no item again, and the candidate is back in the queue, open (#1336).");
 export type PointItemTakenBack = z.infer<typeof PointItemTakenBack>;
@@ -629,7 +629,7 @@ export const CatalogueRefusalTakenBack = z.strictObject({
 }).describe("The catalogue's refusal of a component candidate on Jev's reading taken back (#3139, ADR-0271): the candidate is back in the queue, open and marked taken back, so only a curator answers it again.");
 export type CatalogueRefusalTakenBack = z.infer<typeof CatalogueRefusalTakenBack>;
 
-const PartField = z.enum(['image_url', 'subtitle', 'metadata.wikipediaUrl']);
+const PartField = z.enum(['image_url', 'subtitle', 'metadata.wikipediaUrl', 'metadata.website']);
 
 export const PartItems = z.strictObject({
   experienceId: z.number().int().describe('The part.'),
@@ -649,11 +649,11 @@ export const PartItems = z.strictObject({
       siteName: z.string().describe('The other site.'),
       item: z.string().nullable().describe('The item a curator chose there, or null where they chose none.'),
     }).nullable().describe(
-      "The curator's choice on the part's record in another site, where one stands: no run writes the part's picture, subtitle"
-      + ' and article while it does, so handing this record back to the run gives the part that choice\'s instead.',
+      "The curator's choice on the part's record in another site, where one stands: no run writes the part's picture, subtitle,"
+      + ' article and website while it does, so handing this record back to the run gives the part that choice\'s instead.',
     ),
   })),
-}).describe("A part's records in its sites, each with the Wikidata item that gives the part its picture, subtitle and article (#1944).");
+}).describe("A part's records in its sites, each with the Wikidata item that gives the part its picture, subtitle, article and website (#1944).");
 export type PartItems = z.infer<typeof PartItems>;
 
 export const PartItemPreview = z.strictObject({
@@ -663,6 +663,7 @@ export const PartItemPreview = z.strictObject({
   imageUrl: z.string().nullable().describe("The item's picture, a Commons file address."),
   imageCredit: ImageCredit.nullable().describe("The picture's credit, as Commons gives it; null only with no picture. A file Commons no longer holds is read as no picture, and a credit Commons did not answer for refuses the preview."),
   articleUrl: z.string().nullable().describe("The item's Wikipedia article: its English one, else the one in another language the item links that the chooser takes (#1964)."),
+  websiteUrl: z.string().nullable().describe("The item's official website (#3650), or null where it states none."),
   metres: z.number().int().nullable().describe("How far the item's coordinate is from the part's point on the World Heritage List."),
   heldBy: z.strictObject({ id: z.number().int(), name: z.string() }).nullable()
     .describe('The part or place the item already is, which refuses it here; null where none is.'),

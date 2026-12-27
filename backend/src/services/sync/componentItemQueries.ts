@@ -2,7 +2,7 @@
  * What the component-item search (#1272) still asks of Wikidata's own API
  * (`wbgetentities`): the labels of the few items that stand close enough to
  * be candidates, in every language, every name of an item about to be refused
- * (ADR-0305), and the picture and description of an
+ * (ADR-0305), and the picture, the description, the article and the website of an
  * item a curator confirms. Everything else the search reads comes from the
  * local Wikidata subset (`subset/componentItems.ts`, #1435), which keeps
  * labels in eight languages only, while a component is often named in its
@@ -15,7 +15,7 @@ import { z } from 'zod/v4';
 import { wikiEnvelopeSchema, wikiMap } from '../actionApiAnswer.js';
 import { ANSWER_MEGABYTES } from '../outsideAnswer.js';
 import { otherLanguageArticles } from './articleChoice.js';
-import { articleUrl } from './subset/values.js';
+import { articleUrl, officialWebsiteOf } from './subset/values.js';
 import { askWikipediaOnce } from './wikipediaCategories.js';
 import { delay, SPARQL_DELAY_MS, WIKIDATA_USER_AGENT, type SourceWait, type WaitBudget } from './wikidataUtils.js';
 
@@ -99,7 +99,7 @@ export async function labelsOf(items: readonly string[], hooks: QueryHooks): Pro
   return labels;
 }
 
-/** What an item gives the component a curator confirms it is (#1272): its picture and its description. */
+/** What an item gives the component a curator confirms it is (#1272): its picture, its description, its article and its website. */
 export interface ItemContent {
   /** The item's picture as a Commons file address, or null where it states none. */
   image: string | null;
@@ -109,6 +109,8 @@ export interface ItemContent {
    * language the chooser keeps (#1964), or null where it has none.
    */
   article: string | null;
+  /** The item's official website (P856, #3650), or null where it states none. */
+  website: string | null;
   /** The item's English label, else its label for every language, for a curator to see which item it is. */
   label: string | null;
   /** The item's coordinate (P625, the first not deprecated), for a curator to see how far it is from the part. */
@@ -125,7 +127,7 @@ const entityContentsSchema = z.object({
   labels: textsByLanguage,
   descriptions: textsByLanguage,
   sitelinks: wikiMap(z.object({ enwiki: z.object({ title: z.string().optional() }).optional() }).optional()),
-  claims: wikiMap(z.object({ P18: statementsSchema, P625: statementsSchema }).optional()),
+  claims: wikiMap(z.object({ P18: statementsSchema, P625: statementsSchema, P856: statementsSchema }).optional()),
   /** Set on an id Wikidata does not have, which it answers as an empty entry rather than none. */
   missing: z.unknown().optional(),
 });
@@ -147,6 +149,14 @@ export function commonsFilePath(name: string): string {
   return `http://commons.wikimedia.org/wiki/Special:FilePath/${encoded}`;
 }
 
+/** The values of the statements `wdt:` reads: the preferred ones where there are any, else the normal ones. */
+function bestValues(statements: z.output<typeof statementsSchema>): unknown[] {
+  const all = statements ?? [];
+  const preferred = all.filter(claim => claim.rank === 'preferred');
+  return (preferred.length > 0 ? preferred : all.filter(claim => claim.rank !== 'deprecated'))
+    .map(claim => claim.mainsnak?.datavalue?.value);
+}
+
 /** What one item gives a part, as `wbgetentities` states it. */
 function contentOf(entity: Entity): ItemContent {
   const pictures = (entity.claims?.P18 ?? [])
@@ -164,13 +174,14 @@ function contentOf(entity: Entity): ItemContent {
     image: pictures[0] ?? null,
     description: entity.descriptions?.en?.value ?? null,
     article: title ? articleUrl(title) : null,
+    website: officialWebsiteOf(bestValues(entity.claims?.P856).filter(url => typeof url === 'string')),
     label: entity.labels?.en?.value ?? entity.labels?.mul?.value ?? null,
     point: at ? { lon: at.longitude as number, lat: at.latitude as number } : null,
   };
 }
 
 /**
- * The picture, the English description, the article, the label and the
+ * The picture, the English description, the article, the official website, the label and the
  * coordinate of each item, read when a curator confirms a candidate or names a
  * part's item: the run's index knows only the items that carry a World
  * Heritage reference the reader matched, and a candidate is read here whatever
