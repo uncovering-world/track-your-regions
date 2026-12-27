@@ -304,12 +304,12 @@ services:
     image: curlimages/curl:8.17.0@sha256:935d9100e9ba842cdb060de42472c7ca90cfe9a7c96e4dacb55e79e560b3ff40
     container_name: ${STACK_NAME:-tyr-ng}-ground
     volumes:
-      - ./martin/ground:/recipe:ro,z
+      - ./martin:/recipe:ro,z
       # The image's own home, so that a new volume belongs to the user it runs as.
       - ground:/home/curl_user
     environment:
       GROUND_URL: ${GROUND_URL:-}
-    entrypoint: ["sh", "/recipe/fetch.sh", "/home/curl_user"]
+    entrypoint: ["sh", "/recipe/ground/fetch.sh", "/home/curl_user"]
     read_only: true
     mem_limit: 256m
     memswap_limit: 256m

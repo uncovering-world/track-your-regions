@@ -27,7 +27,8 @@ import { useAfterPaint } from '../hooks/useAfterPaint';
 import { useVisitedRegions } from '../hooks/useVisitedRegions';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { HoverPreviewCard } from './regionMap/HoverPreviewCard';
-import { AtlasStreets, SeaNames } from './regionMap/AtlasLayers';
+import { AtlasStreets } from './regionMap/AtlasLayers';
+import { ShapeNames } from './regionMap/ShapeNames';
 import { RegionNames } from './regionMap/RegionNames';
 import { HoveredRegionTooltip } from './regionMap/HoveredRegionTooltip';
 import { ExperienceMarkers } from './ExperienceMarkers';
@@ -484,7 +485,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
         )}
 
         <AtlasStreets />
-        <SeaNames />
+        <ShapeNames />
 
         {/* What the list beside the map lists, by name; with places drawn, the names on the map are theirs. */}
         {isCustomWorldView && !isExploring && (

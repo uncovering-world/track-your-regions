@@ -695,7 +695,8 @@ page asks of it as it opens, in a window of 1350 × 940:
 | Austria | 4 | 91 kB |
 | Wien | 1 | 33 kB |
 
-The seas' names bring the italic face, 15.8 kB. The streets come from
+The names of the water and the land bring the italic face, 15.8 kB, and 20 to
+30 kB of vector tiles (`/ground-names`). The streets come from
 OpenFreeMap once the map is near a city, and no lane fetches them
 (`UNSERVED_BASEMAP_HOSTS`). The relief is ours to serve, so it
 counts toward a page's `requests-except:openstreetmap.org` lines (ADR-0118).

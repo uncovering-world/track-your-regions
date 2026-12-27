@@ -13,7 +13,11 @@ on:
   workflow_dispatch: {}
   push:
     branches-ignore: ['gh-readonly-queue/**']
-    paths: ['martin/ground/**', '.github/workflows/ground.yml']
+    paths:
+      - 'martin/ground/**'
+      - 'martin/names/**'
+      - 'backend/src/services/regions/nameSpot.ts'
+      - '.github/workflows/ground.yml'
 
 permissions:
   contents: read
@@ -76,6 +80,57 @@ jobs:
               echo "Commit these lines as martin/ground/ground.sha256:"
               echo '```'
               cat ground.sha256
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+  # The names of the water and the land's shapes (martin/names/). They are worked
+  # out in a minute, so they always are, and published under the name of the file.
+  names:
+    name: Names
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+
+      - name: Work out the names
+        run: |
+          pip install --only-binary :all: -r martin/ground/requirements.txt
+          npm ci --prefix backend --ignore-scripts
+          martin/names/build.sh "$RUNNER_TEMP/sources" "$RUNNER_TEMP/tiles"
+
+      - name: Publish them
+        run: |
+          cd "$RUNNER_TEMP/tiles"
+          sha256sum names.mbtiles | tee names.sha256
+          name="ground-names-$(cut -c1-12 names.sha256)"
+          gh release view "$name" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
+            gh release create "$name" names.mbtiles --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" --latest=false --title "Names of water and land on the map ($name)" \
+              --notes "Names of seas, rivers, lakes, mountains and deserts for the map, worked out by martin/names/. Made from Natural Earth (public domain)."
+
+      - name: Compare them with names.sha256
+        run: |
+          if ! diff -u martin/names/names.sha256 "$RUNNER_TEMP/tiles/names.sha256"; then
+            {
+              echo "Commit this line as martin/names/names.sha256:"
+              echo '```'
+              cat "$RUNNER_TEMP/tiles/names.sha256"
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
             exit 1
