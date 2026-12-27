@@ -6,6 +6,7 @@ statements:
   name: Manu National Park
   alias: [Manú National Park, Parque Nacional del Manu, Manu]
   shape: area
+  outline: {osm: relation/11256967}
   location: {value: {lat: -12.14, lon: -71.66}, source: https://es.wikipedia.org/wiki/Parque_nacional_del_Manu}
   placed_in:
     - {value: Peru > Cusco Region > Paucartambo, source: https://es.wikipedia.org/wiki/Parque_nacional_del_Manu, note: "the Andean side"}
