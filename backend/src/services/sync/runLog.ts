@@ -13,7 +13,7 @@ import { sentenceFor } from '../../api/readerFacingError.js';
 import { recordSyncChanges, type ChangeRecord } from './changeRecorder.js';
 import { CHANGESET_LOST_MARKER } from './syncLogMarkers.js';
 import type { SyncServiceConfig } from './syncContract.js';
-import type { SyncProgress, RunVerdict, ErrorDetail, PinTally, VisitQuestionTally, KeptGatherNote, LifeHomesTally, PartYearsTally, LifeMarkersTally, LineCheckTally, TimeProposalTally } from './types.js';
+import type { SyncProgress, RunVerdict, ErrorDetail, PinTally, VisitQuestionTally, KeptGatherNote, LifeHomesTally, PartYearsTally, LifeMarkersTally, AddressTally, LineCheckTally, TimeProposalTally } from './types.js';
 
 /**
  * Persist the per-object changeset, or leave a marker saying it was lost.
@@ -310,6 +310,11 @@ function jevCostSentence({ calls, usd, limitUsd }: Pick<LifeHomesTally, 'calls' 
   return `. Jev was asked ${calls} ${calls === 1 ? 'time' : 'times'} for ${cost}, of the $${limitUsd.toFixed(2)} a run may spend`;
 }
 
+/** What a run changes of the addresses one source gives, for its closing line; nothing where that is nothing. */
+function addressSentence(from: string, { gained, changed, lost }: AddressTally): string {
+  return gained + changed + lost === 0 ? '' : `. Addresses from ${from}: ${gained} new, ${changed} changed, ${lost} removed`;
+}
+
 /**
  * What Famous people's houses read of the articles, for the run's closing line,
  * what is left for the next run where anything could not be read (ADR-0293), and
@@ -330,7 +335,8 @@ export function lifeHomesSentence(tally: LifeHomesTally | undefined): string {
   const posts = tally.posts === 0 ? '' : `. Times somebody on no list was left out, as there for a post alone: ${tally.posts}`;
   const undrawn = tally.undrawn === 0 ? '' : `. Houses left out, as nobody there is on a list or draws a traveller by what they did: ${tally.undrawn}`;
   const unknown = tally.unknown === 0 ? '' : `. Linked articles not asked about, as the Wikidata copy does not hold them: ${tally.unknown}`;
-  return `${read}${unknown}${namesakes}${posts}${undrawn}${studiedSentence(tally.studied)}${standing}${alone}${waiting}${noArticle}${acts}${jevCostSentence(tally)}`;
+  const addresses = addressSentence('Wikidata', tally.addresses.wikidata) + addressSentence('the map', tally.addresses.osm);
+  return `${read}${unknown}${namesakes}${posts}${undrawn}${studiedSentence(tally.studied)}${standing}${alone}${waiting}${noArticle}${acts}${addresses}${jevCostSentence(tally)}`;
 }
 
 /** Why the parts of some extended sites were left unread. */

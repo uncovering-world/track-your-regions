@@ -1,8 +1,10 @@
 /**
  * The address each source gives of a place, on that source's record
  * (`record_addresses`, ADR-0312): the table's one writer (ADR-0069). Its
- * caller: the run of Famous people's places, for the address the map gives a
- * marker (`services/sync/lifeMarkers/service.ts`).
+ * callers: the run of Famous people's markers, for the address the map gives a
+ * marker (`services/sync/lifeMarkers/service.ts`), and the run of their houses,
+ * for what Wikidata gives a house and the map the marker at it
+ * (`services/sync/lifeHomes/houseAddresses.ts`).
  *
  * A writer states what its source says now, an address or none, and speaks for
  * its own origin alone. Which address the place shows follows by trigger
@@ -35,11 +37,17 @@ export interface AddressSaid {
   readAt: string;
 }
 
-/** The record, once its place is locked: a merge locks the place before it touches the record, so this does too. */
+/**
+ * The record, once its place is locked: a merge locks the place before it
+ * touches the record, so this does too. What Wikidata says of an item every
+ * record of the item holds (ADR-0312 decision 5): a house among the Art Museums
+ * too keeps its street where one of the two stops counting.
+ */
 const RECORD_LOCKED = `
   record AS MATERIALIZED (
-    SELECT r.id FROM source_records r JOIN experiences e ON e.id = r.experience_id
-     WHERE r.source_id = $1 AND r.external_id = $2 AND r.kind_id IS NOT NULL
+    SELECT r.id FROM source_records said JOIN experiences e ON e.id = said.experience_id
+      JOIN source_records r ON r.experience_id = e.id AND (r.id = said.id OR ($3 = 'wikidata' AND r.external_id = said.external_id))
+     WHERE said.source_id = $1 AND said.external_id = $2 AND said.kind_id IS NOT NULL AND r.kind_id IS NOT NULL
        ${OBJECT_LOCK} OF e)`;
 
 /**

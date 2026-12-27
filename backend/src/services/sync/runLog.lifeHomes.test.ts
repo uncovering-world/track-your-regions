@@ -3,7 +3,8 @@ import { lifeHomesSentence } from './runLog.js';
 import type { LifeHomesTally } from './types.js';
 
 const READ: LifeHomesTally = {
-  articles: 11000, standing: 0, waiting: 0, namesakes: 0, posts: 0, undrawn: 0, studied: 0, noArticle: 0, unknown: 0, why: null, actsUnread: 0, calls: 0, usd: 0, limitUsd: 0.5,
+  articles: 11000, standing: 0, waiting: 0, namesakes: 0, posts: 0, undrawn: 0, studied: 0, noArticle: 0, unknown: 0, why: null, actsUnread: 0,
+  addresses: { wikidata: { gained: 0, changed: 0, lost: 0 }, osm: { gained: 0, changed: 0, lost: 0 } }, calls: 0, usd: 0, limitUsd: 0.5,
 };
 const NOTHING_ASKED = '. Jev was asked nothing';
 
@@ -61,6 +62,14 @@ describe('the closing line on the houses of famous people (ADR-0293)', () => {
   it('says how many houses were left out as places of study', () => {
     expect(lifeHomesSentence({ ...READ, studied: 4 }))
       .toBe(`. Articles read of places that may be a home: 11000. Places where the person only studied, left out: 4${NOTHING_ASKED}`);
+  });
+
+  it('says what it changes of the addresses, by who gives them (#1193)', () => {
+    expect(lifeHomesSentence({ ...READ, addresses: { wikidata: { gained: 865, changed: 0, lost: 2 }, osm: { gained: 0, changed: 0, lost: 0 } } }))
+      .toBe(`. Articles read of places that may be a home: 11000. Addresses from Wikidata: 865 new, 0 changed, 2 removed${NOTHING_ASKED}`);
+    expect(lifeHomesSentence({ ...READ, addresses: { ...READ.addresses, osm: { gained: 0, changed: 1, lost: 0 } } }))
+      .toContain('. Addresses from the map: 0 new, 1 changed, 0 removed');
+    expect(lifeHomesSentence(READ)).not.toContain('Addresses');
   });
 
   it("says nothing of another source's run", () => {

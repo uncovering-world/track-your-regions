@@ -7,6 +7,7 @@ import { HOUSE_EDITIONS } from '../../services/dumps/houseArticles/editions.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from '../../services/sync/experienceUpsert.js';
 import { syncLifeHomes } from '../../services/sync/lifeHomes/service.js';
 import { buildingsOfLives } from '../../services/sync/lifeHomes/statements.js';
+import { replaceMarkerAddresses } from '../../services/sync/lifeMarkers/addressStore.js';
 import { syncLifeMarkers } from '../../services/sync/lifeMarkers/service.js';
 import { getSyncStatus } from '../../services/sync/syncOrchestrator.js';
 import { editExperience } from './curationEditController.js';
@@ -107,7 +108,7 @@ async function actsByWord(state: Record<string, unknown>, questions: Record<stri
 const SUBSET = 'wikidata_entities, wikidata_claims, wikidata_labels, wikidata_sitelinks, wikidata_class_closure, wikidata_subset_builds';
 
 async function clearSubset(): Promise<void> {
-  await pool.query(`TRUNCATE ${SUBSET}, osm_layer_builds, osm_objects`);
+  await pool.query(`TRUNCATE ${SUBSET}, osm_layer_builds, osm_objects, life_marker_addresses`);
   await pool.query("DELETE FROM dump_builds WHERE dump IN ('wikidata-entities', 'osm-planet')");
 }
 
@@ -497,6 +498,190 @@ describe('a house another kind holds already', () => {
     await upsertExperienceRecord(monument(reading));
     expect((await card(experienceId)).commemorates).toMatchObject([{ qid: KAHLO, acts: ['born', 'lived', 'died'] }]);
     expect(await runHomes()).toMatch(/0 created, 0 updated, 3 unchanged/);
+  });
+});
+
+describe('the address of a house (#1193, ADR-0312)', () => {
+  /** What Wikidata states of the address of a house. */
+  const wikidataSays = (item: string, ...texts: string[]) => pool.query(
+    "UPDATE wikidata_entities SET entity = jsonb_set(entity, '{claims,P6375}', $2::jsonb) WHERE id = $1",
+    [item, JSON.stringify(texts.map((text, n) => ({ id: `${item}$${n + 6}`, value: { text, language: 'ru' } })))],
+  );
+  /** What the map's build read of a plaque, the one at the gate of the Finca Vigía where none is named. */
+  const mapSays = async (street: string | null, houseNumber: string | null = null, plaque = HEMINGWAY_PLAQUE) => {
+    const { rows: [build] } = await pool.query<{ id: number }>("SELECT id FROM dump_builds WHERE dump = 'osm-planet'");
+    const address = { street, streetEn: null, houseNumber, houseName: null, houseNameEn: null, readFrom: street && 'way/990018841' };
+    await replaceMarkerAddresses(new Map([[plaqueRef(plaque), address]]), build.id);
+  };
+  const held = async (item: string) => (await pool.query(
+    `SELECT a.origin, a.text, a.read_from, a.read_at::text AS read_at, e.address
+       FROM source_records m JOIN record_addresses a ON a.record_id = m.id JOIN experiences e ON e.id = m.experience_id
+      WHERE m.source_id = $1 AND m.external_id = $2 ORDER BY a.origin`, [LIFE_HOMES_SOURCE_ID, item],
+  )).rows;
+  const wikidatas = (text: string) => ({ origin: 'wikidata', text, read_from: KLUSHINO, read_at: DUMP_DAY, address: text });
+  const maps = (text: string) => ({ origin: 'osm', text, read_from: 'way/990018841', read_at: DUMP_DAY, address: text });
+
+  it("is Wikidata's, without its town, asked of no curator, and follows it until it states none", async () => {
+    await wikidataSays(KLUSHINO, 'Смоленская обл., с. Клушино, ул. Гагарина, д. 9');
+    expect(await runHomes({ dryRun: true })).toContain('. Addresses from Wikidata: 1 new, 0 changed, 0 removed');
+    expect(await kindHolds()).toEqual({});
+    await runHomes();
+    expect(await held(KLUSHINO)).toEqual([wikidatas('ул. Гагарина, д. 9')]);
+    expect(await runHomes()).not.toContain('Addresses');
+
+    await wikidataSays(KLUSHINO, 'ул. Гагарина, д. 10');
+    expect(await runHomes({ dryRun: true })).toContain('. Addresses from Wikidata: 0 new, 1 changed, 0 removed');
+    expect(await held(KLUSHINO)).toEqual([wikidatas('ул. Гагарина, д. 9')]);
+    // Beside a run's report: the address is no change of the place.
+    expect(await runHomes()).toMatch(/0 updated, 3 unchanged/);
+    expect(await held(KLUSHINO)).toEqual([wikidatas('ул. Гагарина, д. 10')]);
+
+    await wikidataSays(KLUSHINO, 'с. Клушино');
+    expect(await runHomes()).toContain('. Addresses from Wikidata: 0 new, 0 changed, 1 removed');
+    expect(await held(KLUSHINO)).toEqual([]);
+  });
+
+  it("is on every record of the house's item, and the map's on the house's own alone", async () => {
+    const sources = async (origin: string) => (await pool.query<{ source_id: number }>(
+      `SELECT m.source_id FROM record_addresses a JOIN source_records m ON m.id = a.record_id
+        WHERE m.external_id = $1 AND a.origin = $2 ORDER BY m.source_id`, [CASA_AZUL, origin],
+    )).rows.map(({ source_id }) => source_id);
+    await upsertExperienceRecord(monument());
+    await wikidataSays(CASA_AZUL, 'Londres 247');
+    await runHomes();
+    expect(await sources('wikidata')).toEqual([MONUMENTS_SOURCE_ID, LIFE_HOMES_SOURCE_ID]);
+    await writeRecordAddress(pool, { sourceId: LIFE_HOMES_SOURCE_ID, externalId: CASA_AZUL, origin: 'osm' }, { text: 'Londres 247', textEn: null, readFrom: 'way/1', readAt: DUMP_DAY });
+    expect(await sources('osm')).toEqual([LIFE_HOMES_SOURCE_ID]);
+
+    await wikidataSays(CASA_AZUL);
+    await runHomes();
+    expect(await sources('wikidata')).toEqual([]);
+  });
+
+  it('is renewed, and taken away, on the monument that was a house', async () => {
+    const { experienceId } = await upsertExperienceRecord(monument());
+    await wikidataSays(CASA_AZUL, 'Londres 247');
+    await runHomes();
+    const shown = async () => (await pool.query<{ address: string | null }>('SELECT address FROM experiences WHERE id = $1', [experienceId])).rows[0].address;
+    await articlesOf(opening(({ item }) => (item === CASA_AZUL ? 'A blue building in Mexico City.' : undefined)));
+    await wikidataSays(CASA_AZUL, 'Londres 249');
+    await runHomes({ dryRun: true });
+    expect(await shown()).toBe('Londres 247');
+    await runHomes();
+    expect((await kindHolds())[CASA_AZUL]?.admission).not.toBe('admitted');
+    expect(await shown()).toBe('Londres 249');
+    await wikidataSays(CASA_AZUL);
+    await runHomes();
+    expect(await shown()).toBeNull();
+  });
+
+  it('is told from its town by the places the house lies in, and not from its street, which it may lie in too', async () => {
+    const lies: Array<[item: string, property: string, label: string, is: string]> = [
+      ['Q990033492', 'P131', 'Kluschino', 'Q532'], ['Q990033493', 'P276', 'Obere Hauptstraße', 'Q79007'],
+    ];
+    for (const [item, property, label, is] of lies) {
+      await pool.query('INSERT INTO wikidata_entities (id, sitelink_count, entity) VALUES ($1, 0, $2)',
+        [item, JSON.stringify({ id: item, labels: { de: label }, claims: { P31: [{ id: `${item}$1`, value: is }] }, sitelinks: {} })]);
+      await pool.query('INSERT INTO wikidata_claims (subject, property, statement_id, rank, value_item) VALUES ($1, $2, $3, 0, $4)',
+        [KLUSHINO, property, `${KLUSHINO}$${property}`, item]);
+    }
+    await wikidataSays(KLUSHINO, 'Obere Hauptstraße, Kluschino 25');
+    await runHomes();
+    expect(await held(KLUSHINO)).toEqual([wikidatas('Obere Hauptstraße 25')]);
+  });
+
+  it("stays at a house the copy of Wikidata does not hold", async () => {
+    await upsertExperienceRecord(monument());
+    await wikidataSays(CASA_AZUL, 'Londres 247');
+    await runHomes();
+    const kept = await held(CASA_AZUL);
+    expect(kept).toHaveLength(1);
+    await pool.query('DELETE FROM wikidata_entities WHERE id = $1', [CASA_AZUL]);
+    await syncLifeHomes(null, {}, joinMarkers);
+    expect((await kindHolds())[CASA_AZUL].admission).toBe('admitted');
+    expect(await held(CASA_AZUL)).toEqual(kept);
+  });
+
+  it('is none at a World Heritage site held by its number alone, the first time the house is read', async () => {
+    const { experienceId } = await upsertExperienceRecord(monument());
+    await pool.query("INSERT INTO source_records (experience_id, source_id, kind_id, external_id, wikidata_items) VALUES ($1, 1, 1, '990033491', $2)", [experienceId, [CASA_AZUL]]);
+    await pool.query('DELETE FROM source_records WHERE source_id = $1 AND external_id = $2', [MONUMENTS_SOURCE_ID, CASA_AZUL]);
+    await wikidataSays(CASA_AZUL, 'Londres 247');
+    expect(await runHomes()).not.toContain('Addresses');
+    expect(await placeOf(CASA_AZUL)).toBe(experienceId);
+    expect(await held(CASA_AZUL)).toEqual([]);
+  });
+
+  it("is not the map's either once the house is a World Heritage site", async () => {
+    await mapSays('Calle Vigía', '1');
+    await runMarkers();
+    await runHomes();
+    expect(await held(FINCA)).toEqual([maps('Calle Vigía 1')]);
+    await pool.query("INSERT INTO source_records (experience_id, source_id, kind_id, external_id) VALUES ($1, 1, 1, '990033491')", [await placeOf(FINCA)]);
+    expect(await runHomes()).toContain('. Addresses from the map: 0 new, 0 changed, 1 removed');
+    expect(await held(FINCA)).toEqual([]);
+  });
+
+  it('is not of a marker a curator set apart from the place that becomes the house', async () => {
+    const { experienceId } = await upsertExperienceRecord(monument());
+    await mapSays('Calle Londres', '247', KAHLO_PLAQUE);
+    await runMarkers();
+    await pool.query("INSERT INTO experience_separations (original_id, separated_id, separated_by, moved) VALUES ($1, $2, $3, '{}')", [experienceId, await placeOf(plaqueRef(KAHLO_PLAQUE)), adminId]);
+    await runHomes();
+    expect(await placeOf(CASA_AZUL)).toBe(experienceId);
+    expect(await held(CASA_AZUL)).toEqual([]);
+  });
+
+  it('is asked of the place the house itself is, beside another place that holds its item', async () => {
+    await runHomes();
+    // The monument a curator set apart from it, which holds the item too and is a World Heritage site.
+    const { rows: [other] } = await pool.query<{ id: number }>("INSERT INTO experiences (name, location) VALUES ('Frida Kahlo Museum', ST_SetSRID(ST_MakePoint(-99.1625, 19.3551), 4326)) RETURNING id");
+    await pool.query("INSERT INTO source_records (experience_id, source_id, kind_id, external_id) VALUES ($1, $2, $2, $3), ($1, 1, 1, '990033491')", [other.id, MONUMENTS_SOURCE_ID, CASA_AZUL]);
+    await wikidataSays(CASA_AZUL, 'Londres 247');
+    await runHomes();
+    expect((await held(CASA_AZUL)).filter(({ origin }) => origin === 'wikidata')).toHaveLength(1);
+  });
+
+  it("leaves a curator's own as it is", async () => {
+    await wikidataSays(KLUSHINO, 'ул. Гагарина, д. 9');
+    await runHomes();
+    const place = await placeOf(KLUSHINO);
+    await pool.query("UPDATE experiences SET address = 'улица Гагарина, 9А', address_en = NULL, curated_fields = array_append(curated_fields, 'address') WHERE id = $1", [place]);
+    await wikidataSays(KLUSHINO, 'ул. Гагарина, д. 10');
+    await runHomes();
+    expect(await held(KLUSHINO)).toEqual([{ ...wikidatas('ул. Гагарина, д. 10'), address: 'улица Гагарина, 9А' }]);
+    await wikidataSays(KLUSHINO);
+    await runHomes();
+    expect((await pool.query('SELECT address FROM experiences WHERE id = $1', [place])).rows).toEqual([{ address: 'улица Гагарина, 9А' }]);
+  });
+
+  it("is the map's of the marker that became the house, read again by every run, and gone where the map gives none", async () => {
+    await mapSays('Calle Vigía', '1');
+    await runMarkers();
+    await runHomes();
+    expect(await kindHolds()).not.toHaveProperty([plaqueRef(HEMINGWAY_PLAQUE)]);
+    expect(await held(FINCA)).toEqual([maps('Calle Vigía 1')]);
+
+    await mapSays('Calle Vigía', '2');
+    await runHomes({ dryRun: true });
+    expect(await held(FINCA)).toEqual([maps('Calle Vigía 1')]);
+    expect(await runHomes()).toContain('. Addresses from the map: 0 new, 1 changed, 0 removed');
+    expect(await held(FINCA)).toEqual([maps('Calle Vigía 2')]);
+
+    await mapSays(null);
+    expect(await runHomes()).toContain('. Addresses from the map: 0 new, 0 changed, 1 removed');
+    expect(await held(FINCA)).toEqual([]);
+  });
+
+  it('is given to a house whose marker the map gave no address before', async () => {
+    await runMarkers();
+    const plaque = await placeOf(plaqueRef(HEMINGWAY_PLAQUE));
+    await runHomes();
+    expect(await placeOf(FINCA)).toBe(plaque);
+    expect(await held(FINCA)).toEqual([]);
+    await mapSays('Calle Vigía', '1');
+    expect(await runHomes()).toContain('. Addresses from the map: 1 new, 0 changed, 0 removed');
+    expect(await held(FINCA)).toEqual([maps('Calle Vigía 1')]);
   });
 });
 
