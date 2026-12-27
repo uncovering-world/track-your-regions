@@ -7,7 +7,7 @@
 - cause: missing-famous-peoples-places
   finding: Homes, graves and birthplaces of famous people are missing, since the kind holds what a marker on a wall led to
   verdict: asked
-  issues: [3349, 3460]
+  issues: [3384, 3460]
   match:
     - {field: found, outcome: [missing], live: true, kinds: [famous-peoples-places]}
 
@@ -138,7 +138,7 @@
 - cause: no-picture
   finding: A place shows no picture, and Wikimedia Commons holds one
   verdict: asked
-  issues: [3463]
+  issues: [745]
   match:
     - {field: picture, outcome: [only in the gold]}
 
