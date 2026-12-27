@@ -100,7 +100,7 @@ function admittedNatureOf(
  * A find as this kind stores it: the museum import's treasure, saying where it
  * was dug up, and badged by its readers where the door opened for it (ADR-0164).
  */
-const treasureOf = (find: PoolWork, facts: Map<string, FindFacts>, door: ReadershipDoor | null): ProcessedContent => ({
+export const treasureOf = (find: PoolWork, facts: Map<string, FindFacts>, door: ReadershipDoor | null): ProcessedContent => ({
   ...readContent(find, door),
   findSpot: facts.get(find.qid)?.discoveryPlace ?? null,
 });

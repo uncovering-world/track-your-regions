@@ -19,10 +19,10 @@
  */
 
 import { upsertExperienceRecord } from '../syncUtils.js';
-import type { ProcessItemResult, SyncRunContext } from '../syncContract.js';
+import type { AfterItemsOutcome, ProcessItemResult, SyncRunContext } from '../syncContract.js';
 import type { SyncProgress, ContentsDelta } from '../types.js';
 import type { LinePair } from '../sourceLine.js';
-import { upsertVenueTreasures } from '../museum/treasureWriter.js';
+import { writeUnwrittenVenues, writeWorks, type UnwrittenRun, type WorksRun } from '../museum/unwrittenVenues.js';
 import { creditToWrite, type ImageCredit, type StoredCredit } from '../imageCredit.js';
 import type { CollectedArchaeologyItem, CollectedArchaeologyMuseum } from './pipeline.js';
 import type { CollectedArchaeologySite } from './proposal.js';
@@ -40,7 +40,7 @@ const LOG_PREFIX = '[Archaeology Sync]';
  *
  * Both in one map deliberately — it is what stops the Rosetta Stone and the
  * British Museum crediting the same file differently — which is why
- * `processMuseum` hands this same map to `upsertVenueTreasures`.
+ * `worksRun` hands this same map to the works writer.
  *
  * Module state for the reason the museum run keeps its credits that way: the
  * orchestrator hands `processItem` one museum at a time, and asking Commons per
@@ -61,14 +61,14 @@ let storedCredits = new Map<string, StoredCredit>();
 let storedTreasureCredits = new Map<string, StoredCredit>();
 
 /**
- * Where this run places each find, by the find's id: the admitted museums
- * holding it in the proposal. Built once in `fetchArchaeologyItems` and read
- * per museum in `processMuseum`, for the hold on a moved find's old link
- * (ADR-0044 decision 5): the museum it moved to may be written after the one it
- * left, so the writer cannot learn from the table alone that a new museum is
- * coming.
+ * Where this run places each find, by the find's id (`WorksRun.placedThisRun`):
+ * the admitted museums, and the museums this source holds a record of and does
+ * not write (#3252). Built once in `fetchArchaeologyItems`.
  */
-let placedThisRun = new Map<string, Set<string>>();
+let placedThisRun: WorksRun['placedThisRun'] = new Map();
+
+/** The museums this source holds a record of and this run does not write, each with the finds it places there (#3252). */
+let unwritten: UnwrittenRun = { venues: [], skippedReason: null };
 
 /**
  * The line this run's finds are judged by, read off the source row with the
@@ -119,16 +119,15 @@ function theFindsLine(): LinePair {
 }
 
 /**
- * The finds this run places at another admitted museum and not at this one.
- * What the writer holds a visible link for while the new museum is unread.
+ * What this run tells the works writer, at every museum it writes finds at.
+ * The line is the one the museum's own badge was read at, so the find's
+ * must-see flag cannot disagree with it about the same find (ADR-0023
+ * decision 2).
  */
-function placedElsewhereFor(museumQid: string): string[] {
-  const elsewhere: string[] = [];
-  for (const [find, venues] of placedThisRun) {
-    if (!venues.has(museumQid) && venues.size > 0) elsewhere.push(find);
-  }
-  return elsewhere;
-}
+const worksRun = (): WorksRun => ({
+  sourceId: ARCHAEOLOGY_SOURCE_ID, logPrefix: LOG_PREFIX,
+  credits: { fetched: imageCredits, stored: storedTreasureCredits }, iconicLine: theFindsLine(), placedThisRun,
+});
 
 /** The door, or the run's own mistake said out loud — `theFindsLine`'s rule. */
 function theOsmDoor(): OsmReaderName {
@@ -160,7 +159,8 @@ export function rememberRun(facts: {
   imageCredits: Map<string, ImageCredit>;
   storedCredits: Map<string, StoredCredit>;
   storedTreasureCredits: Map<string, StoredCredit>;
-  placedThisRun: Map<string, Set<string>>;
+  placedThisRun: WorksRun['placedThisRun'];
+  unwritten: UnwrittenRun;
   findsLine: LinePair;
   osmDoor: OsmReaderName;
   refusedOutlines: readonly RefusedOutline[];
@@ -170,6 +170,7 @@ export function rememberRun(facts: {
   storedCredits = facts.storedCredits;
   storedTreasureCredits = facts.storedTreasureCredits;
   placedThisRun = facts.placedThisRun;
+  unwritten = facts.unwritten;
   findsLine = facts.findsLine;
   osmDoor = facts.osmDoor;
   refusedOutlines = facts.refusedOutlines;
@@ -179,11 +180,9 @@ export function rememberRun(facts: {
 /**
  * Once every item is written: the outline of each refused site this run
  * judged, on its record while another kind admits its place, and none on a
- * refused record whose place no other kind admits (ADR-0236). A preview writes
- * nothing.
+ * refused record whose place no other kind admits (ADR-0236).
  */
-export async function writeRefusedSites(_progress: SyncProgress, context: SyncRunContext): Promise<void> {
-  if (context.dryRun) return;
+async function writeRefusedSites(context: SyncRunContext): Promise<void> {
   const changed = await writeRefusedOutlines(pool, refusedOutlines, {
     door: theOsmDoor(), admitted: writtenItems, onChanged: context.onLocationsChanged,
   });
@@ -192,6 +191,18 @@ export async function writeRefusedSites(_progress: SyncProgress, context: SyncRu
     `${LOG_PREFIX} Refused sites: ${refusedOutlines.length} judged, ${drawn} with an area on the map, `
     + `${changed.length} places whose outline changed`,
   );
+}
+
+/**
+ * What the run does once every item is written: the refused sites' outlines,
+ * then the finds at the museums this source holds a record of and the run does
+ * not write (#3252). The finds last, so a failure of the outlines, which ends
+ * the step, never loses the answer of finds already moved.
+ */
+export async function writeAfterItems(_progress: SyncProgress, context: SyncRunContext): Promise<AfterItemsOutcome[]> {
+  if (context.dryRun) return [];
+  await writeRefusedSites(context);
+  return writeUnwrittenVenues(worksRun(), unwritten, context);
 }
 
 /**
@@ -269,7 +280,7 @@ async function processMuseum(
 
   if (!context.dryRun) {
     // The place holds the coordinate and the record its view of it (#1246);
-    // registered here rather than returned: `upsertVenueTreasures` runs after
+    // registered here rather than returned: `writeWorks` runs after
     // this and can throw, and a returned field would be lost with it while the
     // place had already moved on disk.
     if (groundMoved) context.onLocationsChanged(experienceId);
@@ -278,19 +289,8 @@ async function processMuseum(
     // where the collector, up in `fetchArchaeologyItems`, saw enough of the
     // finds to vouch for what left. Each find carries where it was dug up, and
     // the writer stores that beside its picture credit (ADR-0058 decision 3).
-    treasures = await upsertVenueTreasures(
-      experienceId,
-      item.treasures,
-      { fetched: imageCredits, stored: storedTreasureCredits },
-      {
-        syncLogId: context.syncLogId,
-        withdrawalSkippedReason: context.withdrawalSkippedReason,
-        sourceId: ARCHAEOLOGY_SOURCE_ID,
-        // The line the museum's own badge was read at, so the find's must-see
-        // flag cannot disagree with it about the same find (ADR-0023 decision 2).
-        iconicLine: theFindsLine(),
-      },
-      placedElsewhereFor(item.qid),
+    treasures = await writeWorks(
+      worksRun(), experienceId, { qid: item.qid, artworks: item.treasures }, context, context.withdrawalSkippedReason,
     );
   }
 

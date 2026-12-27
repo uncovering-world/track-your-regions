@@ -1,7 +1,7 @@
 # ADR-0110: A works floor counts the source's own works, less what its fame line decides
 
 **Date:** 2026-10-15
-**Status:** Accepted
+**Status:** Accepted — decision *A fame decision* narrowed by [ADR-0339](0339-a-find-archaeologys-own-rule-refuses-leaves-a-museum-the-run-no-longer-admits.md)
 **Issue:** [#1536](https://github.com/uncovering-world/track-your-regions/issues/1536)
 **Narrows:** [ADR-0044](0044-a-work-leaves-a-museum-behind-a-floor-measured-on-works.md) decision 2
 
