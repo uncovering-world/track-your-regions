@@ -470,12 +470,14 @@ export function RegionList() {
                   narrow={(
                     <>
                       {waits(region.id) && (
-                        <RegionNarrowLine
-                          region={region}
-                          readsVisited={id => howOf(id) !== null}
-                          disabled={visitWritePending}
-                          onPick={(regionId) => narrowTo(region.id, regionId)}
-                        />
+                        <Box sx={{ pl: 2 }}>
+                          <RegionNarrowLine
+                            region={region}
+                            readsVisited={id => howOf(id) !== null}
+                            disabled={visitWritePending}
+                            onPick={(regionId) => narrowTo(region.id, regionId)}
+                          />
+                        </Box>
                       )}
                       {askedOn(region.id).map(place => (
                         <PlaceSideLine

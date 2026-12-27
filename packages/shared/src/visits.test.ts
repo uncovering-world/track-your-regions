@@ -6,7 +6,7 @@ describe("a whole's count over its offered leaves (ADR-0206)", () => {
     expect(wholeProgress(1, 34, true)).toEqual({ visited: 1, total: 34 });
   });
 
-  it('reads a whole visited with no offered leaf named as ? of N', () => {
+  it('reads a whole visited with no offered leaf named as some of N places', () => {
     expect(wholeProgress(0, 34, true)).toEqual({ visited: null, total: 34 });
   });
 

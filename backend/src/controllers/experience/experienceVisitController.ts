@@ -129,7 +129,7 @@ export async function unmarkVisited(
  * visited. `wholeTickedIds` holds the wholes ticked as a whole, which the
  * whole's card offers to take back. `wholeProgress` holds the count of every
  * whole the reader has been to over its offered leaves (`wholeProgress`): the
- * Arc after one station reads 1 of 34, and ticked as a whole "? of 34".
+ * Arc after one station reads 1 of 34, and ticked as a whole "Some of 34 places".
  * `pinTickedIds` holds the places with a pin ticked by a visit of their own,
  * or by a seen work they are one object with (`ticked` in `visitStatesSql`,
  * ADR-0225 decision 28: the Temple of Dendur seen at the Met), which a pin's

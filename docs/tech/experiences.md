@@ -11633,7 +11633,7 @@ What a traveller has visited is read one way, in `db/visits.ts`, for Map mode an
   Haghpat and Sanahin with two of its three monasteries visited is `visited`, in the status mark
   both lists show in place of a tick, and how much of it is left is its
   count (below). A visit to a part since withdrawn still makes its whole visited, and the whole
-  reads "?" of the parts still offered when none of those is visited. A place of no
+  reads "Some of" the parts still offered when none of those is visited. A place of no
   parts shows its own tick, given or not. A work cast more than once is a whole of its casts, so one
   tick on any cast makes it `visited`, and it carries no count (ADR-0232 decision 4);
 - `GET /visited-experiences/ids` answers `visitedIds`, the places the traveller ticked and every
@@ -11675,7 +11675,7 @@ What a traveller has visited is read one way, in `db/visits.ts`, for Map mode an
   statement, counts the site's visit and leaves it reading "of 4", as its card's "Part of … · 4
   places" does (`part_of.places`); Hadrian's Wall, a part of the Frontiers of the Roman Empire by its
   P361, is none of the site's places, while the wall made a group of the stretches the site lists
-  reads "? of N" by them. Each such stretch is then a part of both, and counts once in each: the
+  reads "Some of N places" by them. Each such stretch is then a part of both, and counts once in each: the
   Upper Germanic-Rhaetian Limes, which the World Heritage list makes a group of the Frontiers'
   watchtowers along it (ADR-0260, ADR-0263), reads "of 220", and the Frontiers still "of 420". A whole a Wikidata statement or a curator makes, the Town Hall and Roland
   on the Marketplace of Bremen holding the Roland, is visited with its part and reads no count, nor
@@ -11684,7 +11684,7 @@ What a traveller has visited is read one way, in `db/visits.ts`, for Map mode an
   the traveller visited, a place being visited when it, or a place under it, is (`visitStatesSql`,
   which tests each counted place against `touched`),
   so k never counts a place N does not and a second chapel of one component adds nothing, and
-  `wholeProgress` (`@tyr/shared/visits`) turns the two into the count, with k shown as "?" (null)
+  `wholeProgress` (`@tyr/shared/visits`) turns the two into the count, with k null, read "Some of N places" (ADR-0338),
   when the whole is visited and none of its places is: a tick on the whole, a tick on a whole
   nested in it, or a visit to a leaf since withdrawn. The same answer carries `wholeProgress`, one
   entry per whole

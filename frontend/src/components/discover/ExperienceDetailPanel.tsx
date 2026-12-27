@@ -365,11 +365,11 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
               ticked={isWholeTicked(experience.id)}
               onToggle={() => (isWholeTicked(experience.id) ? unmarkVisited(experience.id) : markVisited(experience.id))}
             />
-            {/* Which places, under the tick: the date it offers stands under
-                the place's row in the list, so nothing comes between (#2121). */}
-            <WholeVisitAsk experienceId={experience.id} />
           </Box>
         )}
+        {/* Which places, under the tick: the date it offers stands under
+            the place's row in the list, so nothing comes between (#2121). */}
+        {isAuthenticated && experience.has_parts && <WholeVisitAsk experienceId={experience.id} />}
 
         {/* Which side of a place in two regions, and the trips of the traveller's own visit, as on Map mode's card. */}
         {isAuthenticated && <PlaceSidesOnCard placeId={experience.id} worldViewId={sidesIn} />}

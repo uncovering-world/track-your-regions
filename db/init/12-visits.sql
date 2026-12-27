@@ -1,6 +1,6 @@
 -- A traveller's visits (#2653, ADR-0219 decisions 1 and 2, ADR-0225 decision 40, ADR-0227): one row per
 -- traveller and thing met, on exactly one of three: a place of the catalogue (the Uffizi; a station of
--- the Struve Geodetic Arc; a whole ticked as a whole, read "? of N"), a work seen in a museum (the Mona
+-- the Struve Geodetic Arc; a whole ticked as a whole, no place of it named), a work seen in a museum (the Mona
 -- Lisa), or a region of a world view (Toscana). Trips hang under a visit of any of the three, the same
 -- way: "somewhere in Tuscany, around 2015" is a tick on Toscana with one trip of the year 2015. The
 -- traveller's own data: read and written only under /api/users/me, by its owner.

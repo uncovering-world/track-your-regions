@@ -517,7 +517,7 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
     expect(await counted()).toEqual([CAST_A, CAST_B]);
   });
 
-  it('reads a whole ticked as a whole, or through a whole inside it, as ? of N', async () => {
+  it('reads a whole ticked as a whole, or through a whole inside it, as some of N places', async () => {
     await nestSite();
     await visit(SITE);
 

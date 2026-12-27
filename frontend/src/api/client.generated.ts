@@ -2095,7 +2095,7 @@ export type VisitedExperienceIdsWholeProgressItem = {
      * @maximum 9007199254740991
      */
   experienceId: number;
-  /** The offered leaves the reader visited; null for "?": the whole visited and none of them named. */
+  /** The offered leaves the reader visited; null where it reads "Some of N places": the whole visited and none of them named. */
   visited: number | null;
   /**
      * The whole's offered leaves, one or more.
@@ -2137,7 +2137,7 @@ export interface VisitedExperienceIds {
      * @items.maximum 9007199254740991
      */
   pinTickedIds: number[];
-  /** Every whole the reader has been to, at any depth, with its count over its offered leaves (ADR-0206): the Struve Geodetic Arc after one station reads 1 of 34 in every region it is listed in, and ticked as a whole "? of 34". A whole with no offered leaf is not listed, nor one whose places no source lists in full: a whole of parts a Wikidata statement or a curator claims, and a work cast more than once (#2125). */
+  /** Every whole the reader has been to, at any depth, with its count over its offered leaves (ADR-0206): the Struve Geodetic Arc after one station reads 1 of 34 in every region it is listed in, and ticked as a whole "Some of 34 places". A whole with no offered leaf is not listed, nor one whose places no source lists in full: a whole of parts a Wikidata statement or a curator claims, and a work cast more than once (#2125). */
   wholeProgress: VisitedExperienceIdsWholeProgressItem[];
   /** The places visited only because a place the reader ticked lies within them (#2125): Palace Square, counted from a visit to the Alexander Column. */
   countedFrom: VisitedExperienceIdsCountedFromItem[];

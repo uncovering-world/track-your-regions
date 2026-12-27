@@ -33,7 +33,7 @@ describe('the whole tick on a card', () => {
     expect(offersWholeTick(maman, SHOWS_ONLY_PARTS, { ticked: true, progress: undefined })).toBe(true);
   });
 
-  it('stays offered while the whole reads "? of 34", ticked as a whole', () => {
+  it('stays offered while the whole reads "Some of 34 places", ticked as a whole', () => {
     const ticked = { ticked: true, progress: { visited: null, total: 34 } };
     expect(offersWholeTick(STRUVE, SHOWS_ONLY_PARTS, ticked)).toBe(true);
   });
@@ -51,9 +51,11 @@ describe("a whole's count", () => {
       .toEqual({ text: '1 of 34', name: '1 of 34 places visited', share: 1 / 34 });
   });
 
-  it('reads "?" when the whole is visited and no place of it is named', () => {
-    expect(wholeCountLabel(34, { visited: null, total: 34 }, true))
-      .toMatchObject({ text: '? of 34', name: 'Visited, places not named, of 34 places', share: 0 });
+  it('says that some were seen when the whole is visited and no place of it is named: Hadrian\'s Wall', () => {
+    expect(wholeCountLabel(182, { visited: null, total: 182 }, true))
+      .toMatchObject({ text: 'Some of 182 places', name: 'Visited, not said which of 182 places', share: 0 });
+    // Of two, "some" would leave out the traveller who saw one.
+    expect(wholeCountLabel(2, { visited: null, total: 2 }, true)?.text).toBe('At least 1 of 2 places');
   });
 
   it('reads 0 of N to a traveller who has not been there, and N places to a visitor signed out', () => {
