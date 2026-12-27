@@ -93,6 +93,16 @@
   match:
     - {field: name, outcome: [differ]}
 
+- cause: maker-by-tradition
+  finding: >-
+    The catalogue names a maker whom the pages hold for one of several rivals, a patron or a legend, such as Leochares for
+    the Apollo Belvedere, or states as certain one they hold as probable, such as Hemiunu for the Great Pyramid
+  verdict: asked
+  issues: [3477]
+  match:
+    - {field: maker, outcome: [only in the catalogue]}
+    - {field: maker, outcome: [differ], catalogue: states a guess as a fact}
+
 - cause: facts-only-the-article-states
   finding: >-
     When a place was built, who made it, what it was before, when it was a ruin or shut, and whom it honours are missing
@@ -171,13 +181,6 @@
   reason: The catalogue derives the pin of an area or a line from its shape (ADR-0218), so it stores no point for one.
   match:
     - {field: location, outcome: [only in the gold]}
-
-- cause: maker-by-tradition
-  finding: The catalogue names a maker the gold leaves out, such as Leochares for the Apollo Belvedere
-  verdict: asked
-  issues: [3645]
-  match:
-    - {field: maker, outcome: [only in the catalogue]}
 
 - cause: website-taken-over
   finding: A place's official website leads to a gambling site, since its domain lapsed and somebody else took it
