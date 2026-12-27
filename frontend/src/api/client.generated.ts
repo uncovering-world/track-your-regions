@@ -2807,6 +2807,11 @@ export interface PlaceAddress {
   from_map?: true;
 }
 
+/**
+ * Only where a curator typed the address or took it away (ADR-0312): it is shown as they typed it, and no run changes it.
+ */
+export type AddressTyped = true;
+
 export type ExperienceSourceMembership = typeof ExperienceSourceMembership[keyof typeof ExperienceSourceMembership];
 
 
@@ -2997,6 +3002,7 @@ export interface Experience {
   marked_lives?: MarkedLife[];
   /** Its address, where one is known (ADR-0312). Absent in a list read as of a year it stood at another site. */
   address?: PlaceAddress;
+  address_typed?: AddressTyped;
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
   /** Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613). */
@@ -3189,6 +3195,7 @@ export interface NoLongerExperience {
   marked_lives?: MarkedLife[];
   /** Its address, where one is known (ADR-0312). Absent in a list read as of a year it stood at another site. */
   address?: PlaceAddress;
+  address_typed?: AddressTyped;
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
   /** Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613). */
@@ -3345,6 +3352,7 @@ export interface NotYetExperience {
   marked_lives?: MarkedLife[];
   /** Its address, where one is known (ADR-0312). Absent in a list read as of a year it stood at another site. */
   address?: PlaceAddress;
+  address_typed?: AddressTyped;
   /** Only for a curator whose scope reaches the region. */
   is_rejected?: boolean;
   /** Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613). */
@@ -5311,6 +5319,7 @@ export interface ExperienceDetail {
   inscription_typed?: InscriptionTyped;
   /** Its address, where one is known (ADR-0312): most often on a famous person's place. */
   address?: PlaceAddress;
+  address_typed?: AddressTyped;
   /**
      * The year UNESCO inscribed the site, off its World Heritage membership: null for a site no membership holds, one a curator judged former (delisted), or one refused (#2068).
      * @nullable
@@ -5984,6 +5993,11 @@ export interface CreateManualExperienceBody {
   kindId: number;
   websiteUrl?: string;
   wikipediaUrl?: string;
+  /**
+     * The place's address, one line with no town.
+     * @maxLength 500
+     */
+  address?: string;
   /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
   reasonCode: CreateManualExperienceBodyReasonCode;
   /**
@@ -6181,6 +6195,8 @@ export interface EditExperienceBody {
   tags?: string[];
   websiteUrl?: string;
   wikipediaUrl?: string;
+  /** The place's address, one line with no town. Empty takes it away, and null hands it back to the sources. */
+  address?: string | null;
   descriptionAdapted?: boolean;
   /** @maxItems 50 */
   commemorates?: EditExperienceBodyCommemoratesItem[];

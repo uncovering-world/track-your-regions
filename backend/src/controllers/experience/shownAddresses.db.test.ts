@@ -3,6 +3,10 @@ import { pool } from '../../db/index.js';
 import { writeRecordAddress, type AddressOrigin } from '../../db/recordAddressWriter.js';
 import { mergePlaces, undoMerge } from './placeMerge.js';
 import { separateMembership } from './membershipSeparation.js';
+import { editExperience } from './curationEditController.js';
+import { getExperience } from './experienceQueryController.js';
+import { editExperienceBodySchema } from '../../types/index.js';
+import { insertCuratedExperience } from '../../db/experienceWriter.js';
 
 /**
  * The address a place shows, derived from the ones its records hold
@@ -268,5 +272,111 @@ describe('the address a place shows (ADR-0312)', () => {
     ['an empty address', "address = ''"],
   ])('refuses a place %s', async (_, to) => {
     await expect(pool.query(`UPDATE experiences SET ${to} WHERE id = $1`, [HOUSE])).rejects.toMatchObject({ code: '23514' });
+  });
+});
+
+describe('the address a curator gives a place (ADR-0312, #1193)', () => {
+  /** What the curation dialog sends, through the request's own schema. */
+  const edit = (body: Record<string, unknown>) => editExperience({
+    params: { id: HOUSE }, body: editExperienceBodySchema.parse(body), caller: { id: curatorId, role: 'admin' } as Express.User,
+  });
+  const runSettles = () => pool.query('SELECT settle_shown_addresses(ARRAY[$1::integer])', [HOUSE]);
+  const claims = async (): Promise<string[]> =>
+    (await pool.query<{ curated_fields: string[] }>('SELECT curated_fields FROM experiences WHERE id = $1', [HOUSE])).rows[0].curated_fields;
+  const logged = async () => (await pool.query<{ details: Record<string, unknown> }>(
+    "SELECT details FROM experience_curation_log WHERE experience_id = $1 AND action = 'edited' ORDER BY id DESC LIMIT 1", [HOUSE],
+  )).rows[0].details;
+  const read = async () => {
+    const { address, address_typed } = await getExperience({ params: { id: HOUSE }, caller: undefined });
+    return { address, address_typed };
+  };
+  const FROM_MAP = { text: 'Berggasse 19', en: 'Mountain Lane 19', origin: 'osm', from: 'way/93121' };
+
+  beforeEach(async () => {
+    await record(HOUSE, MARKERS, MARKER);
+    await marker('Berggasse 19', { textEn: 'Mountain Lane 19' });
+  });
+
+  it('replaces a source\'s with its English line and its credit, as typed, and no run writes over it', async () => {
+    const typed = '<b>c/o</b> Freud & Sons, Berggasse 19';
+    expect((await edit({ address: `  ${typed} ` })).curatedFields).toContain('address');
+    expect(await shown(HOUSE)).toEqual({ ...NONE, text: typed });
+    expect(await logged()).toMatchObject({ address: { old: 'Mountain Lane 19', new: typed } });
+    await runSettles();
+    await marker('Berggasse 21');
+    expect(await shown(HOUSE)).toEqual({ ...NONE, text: typed });
+    expect(await read()).toEqual({ address: { text: typed }, address_typed: true });
+  });
+
+  it('is entered on a place whose sources give none, and stays once one does', async () => {
+    await marker(null);
+    expect(await shown(HOUSE)).toEqual(NONE);
+    await edit({ address: 'Berggasse 19, first floor' });
+    await runSettles();
+    await marker('Berggasse 21');
+    expect(await shown(HOUSE)).toEqual({ ...NONE, text: 'Berggasse 19, first floor' });
+  });
+
+  it('is entered on a World Heritage site, which no source gives one', async () => {
+    await pool.query('DELETE FROM source_records WHERE experience_id = $1', [HOUSE]);
+    await record(HOUSE, 1, '93121');
+    expect(await shown(HOUSE)).toEqual(NONE);
+    await edit({ address: 'Berggasse 19' });
+    await runSettles();
+    expect(await shown(HOUSE)).toEqual({ ...NONE, text: 'Berggasse 19' });
+  });
+
+  it('is none where the curator took it away, and no run fills it in', async () => {
+    await edit({ address: '' });
+    await runSettles();
+    await marker('Berggasse 21');
+    expect(await shown(HOUSE)).toEqual(NONE);
+    expect(await claims()).toContain('address');
+    expect(await read()).toEqual({ address: undefined, address_typed: true });
+  });
+
+  it('is not claimed by an edit of another field', async () => {
+    await edit({ subtitle: 'The house of Sigmund Freud' });
+    expect(await claims()).toEqual(['subtitle']);
+    expect(await shown(HOUSE)).toEqual(FROM_MAP);
+  });
+
+  it.each([['typed', 'Berggasse 1'], ['taken away', '']])('is the sources\' again once handed back, %s, and follows the next run', async (_, address) => {
+    await edit({ address });
+    expect((await edit({ address: null })).curatedFields).not.toContain('address');
+    expect(await shown(HOUSE)).toEqual(FROM_MAP);
+    expect(await logged()).toEqual({ address: { old: address || null, new: 'Mountain Lane 19', handedBack: true } });
+    await marker('Berggasse 21');
+    expect(await text()).toBe('Berggasse 21');
+  });
+
+  it('is gone once handed back on a place whose records do not count, rather than left as nobody\'s', async () => {
+    await pool.query("UPDATE source_records SET missing_since = NOW() WHERE experience_id = $1", [HOUSE]);
+    await edit({ address: 'Berggasse 1' });
+    await edit({ address: null });
+    expect(await shown(HOUSE)).toEqual(NONE);
+  });
+
+  it('refuses to hand back an address no curator holds, and leaves the source\'s', async () => {
+    await expect(edit({ address: null, subtitle: 'Not saved' })).rejects.toMatchObject({ statusCode: 409 });
+    expect(await shown(HOUSE)).toEqual(FROM_MAP);
+    expect(await claims()).toEqual([]);
+  });
+
+  it('is the curator\'s from the start on a place they add by hand', async () => {
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      const { id } = await insertCuratedExperience(client, {
+        name: NAME, description: null, longitude: 16.36, latitude: 48.22, imageUrl: null, tags: null, metadata: null,
+        address: 'Berggasse 19', createdBy: curatorId, claims: ['name', 'location', 'address'],
+      });
+      await client.query('SELECT settle_shown_addresses(ARRAY[$1::integer])', [id]);
+      const { rows } = await client.query('SELECT address, address_origin FROM experiences WHERE id = $1', [id]);
+      expect(rows).toEqual([{ address: 'Berggasse 19', address_origin: null }]);
+    } finally {
+      await client.query('ROLLBACK');
+      client.release();
+    }
   });
 });

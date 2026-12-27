@@ -110,6 +110,10 @@ export const searchQuerySchema = z.object({
 const storedName = (max: number) =>
   z.string().transform(tidyLabel).pipe(z.string().min(1).max(max));
 
+/** A place's address as a curator types it: one line, kept as written (ADR-0312). `''` is none. */
+const typedAddress = z.string().trim().max(500)
+  .refine(line => !/\p{Cc}/u.test(line), 'An address is one line of text');
+
 // =============================================================================
 // Reusable param schemas (for path params)
 // =============================================================================
@@ -358,6 +362,9 @@ export const editExperienceBodySchema = z.object({
   tags: z.array(z.string().max(100)).max(50).optional(),
   websiteUrl: safeUrlSchema,
   wikipediaUrl: safeUrlSchema,
+  // Claimed as the links are, `''` too. Null lets the claim go, and the place shows what its records give (ADR-0312).
+  address: typedAddress.nullable().optional()
+    .describe("The place's address, one line with no town. Empty takes it away, and null hands it back to the sources."),
   // Whether the description is the curator's edit of UNESCO's text, which keeps
   // its credit as an adaptation, or the curator's own, which carries none
   // (ADR-0149). Sent with a description of a place the UNESCO source holds.
@@ -394,6 +401,7 @@ export const createManualExperienceBodySchema = z.object({
   kindId: bodyRowIdSchema,
   websiteUrl: safeUrlSchema,
   wikipediaUrl: safeUrlSchema,
+  address: typedAddress.optional().describe("The place's address, one line with no town."),
   reasonCode: additionReasonSchema,
   note: z.string().max(1000).optional().describe('The curator\'s words beside the reason, kept in the log entry.'),
 }).refine(offNullIsland, NULL_ISLAND_REFUSAL);

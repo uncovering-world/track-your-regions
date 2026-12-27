@@ -485,6 +485,7 @@ export async function insertCuratedExperience(
     imageUrl: unknown;
     tags: string | null;
     metadata: string | null;
+    address: string | null;
     createdBy: number;
     /** The fields the curator wrote, claimed from the start (below). */
     claims: readonly string[];
@@ -494,21 +495,21 @@ export async function insertCuratedExperience(
     INSERT INTO experiences (
       name, description,
       location, image_url, tags,
-      metadata, is_manual, created_by, status, curated_fields
+      metadata, is_manual, created_by, status, address, curated_fields
     ) VALUES (
       $1, $2,
       ST_SetSRID(ST_MakePoint($3, $4), 4326), $5, $6,
-      $7, true, $8, 'active',
+      $7, true, $8, 'active', $9,
       -- What the curator wrote is claimed from the start: a merge that later
       -- brings a source's membership here neither shows that source's value over
       -- it (shown_reading(), ADR-0287) nor credits the text to that source, and
       -- no run replaces it (ADR-0149).
-      $9::varchar[]
+      $10::varchar[]
     ) RETURNING id
   `, [
     row.name, row.description,
     row.longitude, row.latitude, row.imageUrl, row.tags,
-    row.metadata, row.createdBy, row.claims,
+    row.metadata, row.createdBy, row.address, row.claims,
   ]);
   return { id: inserted.rows[0].id as number } as LockedExperience;
 }

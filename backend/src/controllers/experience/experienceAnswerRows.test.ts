@@ -31,7 +31,7 @@ const ACROPOLIS: ExperienceDetailRow = {
   holds_within: [],
   square: false,
   time: null,
-  address: null, address_en: null, address_from_map: false,
+  address: null, address_en: null, address_from_map: false, address_typed: false,
 };
 
 describe('experienceDetailOf', () => {
@@ -151,7 +151,7 @@ const ACROPOLIS_ROW: ExperienceListRow = {
   image_url: null, image_credit: null, latitude: 37.9715, longitude: 23.7263, focus: null,
   in_danger: false, danger_since: null, location_count: 1, cast_group: false, has_parts: false, leaf_count: null, treasure_count: 0, finds_count: 6,
   person_known_worldwide: false, marked_lives: null, source_membership: 'present', gone: false, missing_since: null, is_new: false,
-  address: null, address_en: null, address_from_map: false,
+  address: null, address_en: null, address_from_map: false, address_typed: false,
 };
 
 /** A place Famous people's places holds, on its row under another kind: a house that is a museum too. */
@@ -193,6 +193,17 @@ describe('experienceOf', () => {
       expect(Experience.safeParse(JSON.parse(JSON.stringify(row))).success).toBe(true);
       expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(card))).success).toBe(true);
     }
+    // A curator's word says so, "none" too, on the row and on the card (#1193).
+    for (const [address, sent] of [['c/o Freud', { address: { text: 'c/o Freud' }, address_typed: true }], [null, { address_typed: true }]] as const) {
+      const row = experienceOf({ ...LIFE_ROW, address, address_typed: true });
+      const card = experienceDetailOf({ ...ACROPOLIS, address, address_typed: true }, []);
+      expect(row).toMatchObject(sent);
+      expect(card).toMatchObject(sent);
+      expect('address' in row).toBe(address !== null);
+      expect(Experience.safeParse(JSON.parse(JSON.stringify(row))).success).toBe(true);
+      expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(card))).success).toBe(true);
+    }
+    expect(experienceOf(LIFE_ROW)).not.toHaveProperty('address_typed');
     expect(experienceOf(LIFE_ROW)).not.toHaveProperty('address');
     expect(experienceDetailOf(ACROPOLIS, [])).not.toHaveProperty('address');
     // As of a year it stood elsewhere, today's address is another place's.

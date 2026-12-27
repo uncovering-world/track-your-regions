@@ -21327,6 +21327,11 @@
         "additionalProperties": false,
         "description": "A kind the caller may put the place into (#2035)."
       },
+      "AddressTyped": {
+        "type": "boolean",
+        "const": true,
+        "description": "Only where a curator typed the address or took it away (ADR-0312): it is shown as they typed it, and no run changes it."
+      },
       "AdjacencyEdge": {
         "type": "object",
         "properties": {
@@ -27150,6 +27155,11 @@
           "wikipediaUrl": {
             "type": "string"
           },
+          "address": {
+            "description": "The place's address, one line with no town.",
+            "type": "string",
+            "maxLength": 500
+          },
           "reasonCode": {
             "type": "string",
             "enum": [
@@ -32064,6 +32074,18 @@
           "wikipediaUrl": {
             "type": "string"
           },
+          "address": {
+            "description": "The place's address, one line with no town. Empty takes it away, and null hands it back to the sources.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "descriptionAdapted": {
             "type": "boolean"
           },
@@ -32551,6 +32573,9 @@
             "description": "Its address, where one is known (ADR-0312). Absent in a list read as of a year it stood at another site.",
             "$ref": "#/components/schemas/PlaceAddress"
           },
+          "address_typed": {
+            "$ref": "#/components/schemas/AddressTyped"
+          },
           "is_rejected": {
             "description": "Only for a curator whose scope reaches the region.",
             "type": "boolean"
@@ -32866,6 +32891,9 @@
           "address": {
             "description": "Its address, where one is known (ADR-0312): most often on a famous person's place.",
             "$ref": "#/components/schemas/PlaceAddress"
+          },
+          "address_typed": {
+            "$ref": "#/components/schemas/AddressTyped"
           },
           "date_inscribed": {
             "description": "The year UNESCO inscribed the site, off its World Heritage membership: null for a site no membership holds, one a curator judged former (delisted), or one refused (#2068).",
@@ -42583,6 +42611,9 @@
             "description": "Its address, where one is known (ADR-0312). Absent in a list read as of a year it stood at another site.",
             "$ref": "#/components/schemas/PlaceAddress"
           },
+          "address_typed": {
+            "$ref": "#/components/schemas/AddressTyped"
+          },
           "is_rejected": {
             "description": "Only for a curator whose scope reaches the region.",
             "type": "boolean"
@@ -43145,6 +43176,9 @@
           "address": {
             "description": "Its address, where one is known (ADR-0312). Absent in a list read as of a year it stood at another site.",
             "$ref": "#/components/schemas/PlaceAddress"
+          },
+          "address_typed": {
+            "$ref": "#/components/schemas/AddressTyped"
           },
           "is_rejected": {
             "description": "Only for a curator whose scope reaches the region.",

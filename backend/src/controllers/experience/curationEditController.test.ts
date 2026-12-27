@@ -507,6 +507,41 @@ describe('editExperience and an emptied field', () => {
   });
 });
 
+describe('editExperience and the address (ADR-0312)', () => {
+  const editWith = async (body: Record<string, unknown>) => {
+    const res = makeRes();
+    await answerRoute(patchEdit, { params: { id: String(EXPERIENCE_ID) }, body, user: ADMIN } as never, res as never);
+    return res;
+  };
+  const update = () => mockClientQuery.mock.calls.find(
+    ([sql]) => typeof sql === 'string' && sql.includes('UPDATE experiences'),
+  ) as [string, unknown[]] | undefined;
+
+  it('writes it as typed, with the source and the English line of the old one cleared in the same statement', async () => {
+    queueQueries({ lockedCurated: [] });
+    await editWith({ address: ' c/o Freud ' });
+    const [sql, params] = update()!;
+    expect(sql).toMatch(/address = \$2,\s+address_en = NULL,\s+address_origin = NULL,\s+address_read_from = NULL/);
+    expect(params).toEqual([EXPERIENCE_ID, 'c/o Freud', ['address']]);
+  });
+
+  it('lets the claim go where it is handed back, and refuses to where there is none', async () => {
+    queueQueries({ lockedCurated: ['name', 'address'] });
+    await editWith({ address: null });
+    expect(update()![1]).toEqual([EXPERIENCE_ID, null, ['name']]);
+
+    queueQueries({ lockedCurated: ['name'] });
+    expect((await editWith({ address: null })).status).toHaveBeenCalledWith(409);
+    expect(update()).toBeUndefined();
+  });
+
+  it.each([['longer than 500 characters', 'a'.repeat(501)], ['of two lines', 'Berggasse 19\n1090 Wien']])('refuses one %s', async (_, address) => {
+    queueQueries({ lockedCurated: [] });
+    await expect(editWith({ address })).rejects.toMatchObject({ issues: [{ path: ['address'] }] });
+    expect(update()).toBeUndefined();
+  });
+});
+
 /**
  * The column the type rename removed (#824).
  *
