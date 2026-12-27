@@ -1,8 +1,19 @@
-import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { AddressLine } from './AddressLine';
 
+afterEach(() => vi.unstubAllGlobals());
+
 describe('AddressLine (ADR-0312)', () => {
+  it('copies the line as it is shown, by a button named for it', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
+    render(<AddressLine place={{}} details={{ address: { text: 'набережная реки Мойки 12', text_en: 'Moyka Embankment 12', from_map: true } }} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Copy the address Moyka Embankment 12' }));
+    expect(writeText).toHaveBeenCalledWith('Moyka Embankment 12');
+    expect(await screen.findByText('Copied')).toBeInTheDocument();
+  });
+
   it('says the address in English where there is one, and as it is written there otherwise', () => {
     const { rerender } = render(<AddressLine place={{}} details={{ address: { text: 'ნიკო ფიროსმანის ქუჩა 29', text_en: 'Niko Pirosmani Street 29', from_map: true } }} />);
     expect(screen.getByText('Niko Pirosmani Street 29')).toBeInTheDocument();
