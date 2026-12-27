@@ -587,8 +587,7 @@ main against a branch would not stand on the same inputs.
   Wikivoyage uses and the OpenStreetMap layer's build and update. Readership
   keeps each month in its own step, so each month waits in the same way. English
   Wikivoyage's articles are read by the world-view extraction, not by a run, and
-  their swap waits for nothing. The articles about famous people wait, though no run
-  reads them.
+  their swap waits for nothing.
 - **One lock, `SWAP_LOCK`**, a session advisory lock that four parties take:
   - **A swap** takes it alone (`pg_try_advisory_lock`) and swaps only where no run is
     alive besides. Otherwise it lets the lock go and asks again every 30 seconds.
@@ -612,8 +611,7 @@ main against a branch would not stand on the same inputs.
   ends the wait with its own reason.
 - **Each run's log row names the copies it read** (`copies_read`, migration 226): the dump
   date of every copy in place when it started, written under the same lock
-  (`copiesInPlace`). English Wikivoyage's articles and the articles about famous people are
-  left out, since no run reads them (`readByRuns: false` on their keepers). Readership's dump date stays the same through a refold,
+  (`copiesInPlace`). English Wikivoyage's articles are left out, since no run reads them (`readByRuns: false` on their keeper). Readership's dump date stays the same through a refold,
   so its entry also carries which redirects builds folded its twelve months, after a `#`
   (`Kept.revision`, `59@2026-10-01×8,64@2026-11-01×4` halfway through a refold), answered as
   `revision`. The run history shows them on each row, readership with the dates of the redirects
@@ -1458,8 +1456,9 @@ Famous people's houses reads the copy and does not start without a whole one (`l
 Code: `backend/src/services/dumps/personArticles/`. A keeping build of `person-articles`
 (`buildPersonArticles`, `personBuild.ts`,
 [ADR-0336](../decisions/0336-where-a-famous-person-lived-and-worked-is-read-in-their-biographies.md))
-keeps the wikitext of the two longest articles about each of the 500 people of the world list. No
-code reads the copy.
+keeps the wikitext of the two longest articles about each of the 500 people of the world list. A run
+of Famous people's houses reads in them where each person lived and worked, and goes on without them where there is no copy
+([experiences.md](experiences.md#famous-peoples-houses-lifehomests)).
 
 - **Whose articles** (`articlesLookedFor`, `lookedFor.ts`): the people of `db/famous-people/people.jsonl`
   on the `world` list, by the title the local Wikidata copy gives each one's article in an edition.
