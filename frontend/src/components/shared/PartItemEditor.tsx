@@ -1,7 +1,7 @@
 /**
  * A serial site's part's Wikidata item, corrected on the part's own card
- * (#1944): the item gives the part its picture, subtitle and Wikipedia
- * article, and a part whose reference led to something wider — the Praetorium
+ * (#1944): the item gives the part its picture, subtitle, Wikipedia
+ * article and official website, and a part whose reference led to something wider — the Praetorium
  * of Cologne showing a church of the Roman city — is given another item, has
  * it taken off, or hands it back to the run. Each act opens one step that
  * shows the part's fields now and after, and saves with a button that says
@@ -31,6 +31,7 @@ export interface PartShown {
   imageCredit: ImageCredit | null;
   subtitle: string | null;
   wikipediaUrl: string | null;
+  website: string | null;
 }
 
 type Record = PartItems['records'][number];
@@ -67,7 +68,7 @@ function FieldRow({ label, now, after, kept }: { label: string; now: React.React
 }
 
 /**
- * The part's picture, subtitle and article now and after the write: `after`
+ * The part's picture, subtitle, article and website now and after the write: `after`
  * the item named, or `from`, said in place of each field the part takes from
  * another site's chosen item on a release.
  */
@@ -76,6 +77,8 @@ function NowAndAfter({ shown, after, keeps, from }: {
 }) {
   const kept = (field: Field) => keeps.find(keep => keep.field === field)?.because ?? null;
   const text = (value: string | null, emptyWord?: string) => (value ? value : <None>{emptyWord}</None>);
+  // An address has no blanks to break at, and the step is narrow.
+  const address = (value: string | null) => (value ? <Box component="span" sx={{ overflowWrap: 'anywhere' }}>{value}</Box> : <None />);
   const later = (node: React.ReactNode) => (from ? <Typography variant="caption" color="text.secondary">{from}</Typography> : node);
   return (
     <Table size="small" sx={{ mb: 1 }}>
@@ -97,6 +100,12 @@ function NowAndAfter({ shown, after, keeps, from }: {
           kept={kept('metadata.wikipediaUrl')}
           now={text(shown.wikipediaUrl ? wikipediaTitleWords(shown.wikipediaUrl) : null)}
           after={later(text(after?.articleUrl ? wikipediaTitleWords(after.articleUrl) : null))}
+        />
+        <FieldRow
+          label="Official website"
+          kept={kept('metadata.website')}
+          now={address(shown.website)}
+          after={later(address(after?.websiteUrl ?? null))}
         />
       </TableBody>
     </Table>
@@ -226,7 +235,7 @@ function RecordItem({ experienceId, record, shown, keeps }: { experienceId: numb
         {record.chosen && <Chip size="small" label="a curator’s choice" variant="outlined" />}
       </Stack>
       <Typography variant="caption" color="text.secondary" display="block">
-        Part {record.ref} of {record.siteName}. Its item gives it a picture, a subtitle and a Wikipedia article.
+        Part {record.ref} of {record.siteName}. Its item gives it a picture, a subtitle, a Wikipedia article and an official website.
       </Typography>
       {record.item && heldPartsSentence(record.holds) && (
         // Shown, never refused (#1944): the curator corrects it with the buttons below.

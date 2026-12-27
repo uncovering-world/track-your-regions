@@ -20,7 +20,7 @@ import { fetchPartItems, fetchPlaceIdentifiers, settlePlaceIdentifier } from '..
 import { PlaceIdentifiers, identifierHref } from './PlaceIdentifiers';
 
 const BELEM_PART = 40369;
-const SHOWN = { name: 'Jerónimos Monastery', imageUrl: null, imageCredit: null, subtitle: null, wikipediaUrl: null };
+const SHOWN = { name: 'Jerónimos Monastery', imageUrl: null, imageCredit: null, subtitle: null, wikipediaUrl: null, website: null };
 
 const row = (over: Partial<PlaceIdentifier> = {}): PlaceIdentifier => ({
   scheme: 'wikidata', value: 'Q215003', identifies: false, claimsIdentity: true, basis: ['component-item'],

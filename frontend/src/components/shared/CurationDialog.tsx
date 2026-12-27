@@ -680,6 +680,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
             imageCredit: detailQuery.data.image_credit,
             subtitle: detailQuery.data.subtitle,
             wikipediaUrl: text(metadata?.wikipediaUrl) || null,
+            website: text(metadata?.website) || null,
           } : null}
           retryShown={detailQuery.isError ? () => { void detailQuery.refetch(); } : undefined}
         />

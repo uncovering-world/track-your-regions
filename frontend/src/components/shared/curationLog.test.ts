@@ -547,6 +547,8 @@ describe('a confirmed component item taken back (#1317)', () => {
   it('reads as the point, the item and what came off with it', () => {
     expect(formatLogDetails(entry('component_item_taken_back', takenBack.details)))
       .toBe('Bologa: Castrul Bologa (Q98501) taken back; the picture and the description came off with it');
+    expect(formatLogDetails(entry('component_item_taken_back', { ...takenBack.details, cleared: ['metadata.wikipediaUrl', 'metadata.website'] })))
+      .toBe('Bologa: Castrul Bologa (Q98501) taken back; the Wikipedia article and the official website came off with it');
     expect(formatLogDetails(entry('component_item_taken_back', { ...takenBack.details, cleared: [] })))
       .toBe('Bologa: Castrul Bologa (Q98501) taken back');
   });
