@@ -8,6 +8,7 @@
  * measuring the same thing.
  */
 
+import { pictureShapeSql } from '../../db/pictureShapes.js';
 import { canCurateExperienceSql } from '../../middleware/auth.js';
 import {
   lifecycleSelectSql,
@@ -129,6 +130,7 @@ export function rowColumnsSql(
         -- Commons, and the licences most of them carry ask one thing of a page
         -- showing a picture: that whoever took it is named wherever it appears.
         e.metadata->'imageCredit' as image_credit,
+        ${pictureShapeSql('e')} AS image_shape,
       ${readerPositionSql('e')},
         -- As of a past date, where it stood then if it has moved since (#2893); NULL today.
         ${days === TODAY ? 'NULL::jsonb' : stoodAtOnDaysSql('e', days)} AS stood_at,

@@ -12,13 +12,20 @@
  * or the run had sent its share of requests (`liveRequests.ts`), is absent from
  * the result, and `creditToWrite` decides what the row says then. The next run
  * asks about it first.
+ *
+ * How wide and how high a picture is comes in the same answer and is kept in
+ * `picture_shapes` (#3700), so a file replaced on Commons under its own name has
+ * its new shape once its credit is renewed. A picture with a credit and no shape
+ * is taken from our own copy of the Commons files, else asked about again.
  */
 
 // ADR-0064: raw parameterized SQL on the pool, typed by the generated rows.
 import { pool } from '../../db/index.js';
 import type { CommonsCreditsRow } from '../../db/schema.generated.js';
 import { userAgent } from '../../config/userAgent.js';
-import { askCommonsCredits, commonsFileName, creditForOneImage, creditToWrite, resent, type ImageCredit } from './imageCredit.js';
+import {
+  askCommonsCredits, canonicalFileName, commonsFileName, creditForOneImage, creditToWrite, resent, type ImageCredit, type PictureShape,
+} from './imageCredit.js';
 import type { SourceWait } from './sourceRetry.js';
 import type { SyncProgress } from './types.js';
 import { delay, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, WaitBudget, waitMessage, WIKIDATA_USER_AGENT } from './wikidataUtils.js';
@@ -27,16 +34,19 @@ import { delay, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, WaitBudget, waitMessage,
 export const CREDIT_KEPT_DAYS = 90;
 /** How many old answers one run renews: five requests. */
 export const CREDITS_RENEWED_PER_RUN = 250;
+/** How many pictures one run asks about again for their shape alone: twenty requests. */
+export const SHAPES_READ_PER_RUN = 1000;
 
-/** How many each run has renewed so far: a run that asks twice, for its places and for its people, renews no more than one that asks once. */
-const renewedInRun = new WeakMap<SyncProgress, number>();
+/** How many of each a run has asked about so far: a run that asks twice, for its places and for its people, asks no more than one that asks once. */
+const askedAgainInRun = new WeakMap<SyncProgress, { old: number; shapeless: number }>();
 
-type Held = Pick<CommonsCreditsRow, 'image_url'> & { credit: ImageCredit | null; old: boolean };
+type Held = Pick<CommonsCreditsRow, 'image_url'> & { credit: ImageCredit | null; old: boolean; shapeless: boolean };
 
 async function readHeld(urls: readonly string[]): Promise<Held[]> {
   const { rows } = await pool.query<Held>(
-    `SELECT image_url, credit, read_at < now() - make_interval(days => $2) AS old
-       FROM workbench.commons_credits
+    `SELECT image_url, credit, read_at < now() - make_interval(days => $2) AS old,
+            credit IS NOT NULL AND NOT EXISTS (SELECT 1 FROM picture_shapes s WHERE s.image_url = c.image_url) AS shapeless
+       FROM workbench.commons_credits c
       WHERE image_url = ANY($1::text[])
       ORDER BY read_at, image_url`,
     [urls, CREDIT_KEPT_DAYS],
@@ -54,6 +64,31 @@ async function keep(answers: ReadonlyMap<string, ImageCredit | null>): Promise<v
   );
 }
 
+async function keepShapes(shapes: ReadonlyMap<string, PictureShape>): Promise<void> {
+  if (shapes.size === 0) return;
+  const said = [...shapes.values()];
+  await pool.query(
+    `INSERT INTO picture_shapes (image_url, width, height)
+     SELECT * FROM unnest($1::text[], $2::int[], $3::int[])
+     ON CONFLICT (image_url) DO UPDATE SET width = EXCLUDED.width, height = EXCLUDED.height
+      WHERE (picture_shapes.width, picture_shapes.height) IS DISTINCT FROM (EXCLUDED.width, EXCLUDED.height)`,
+    [[...shapes.keys()], said.map(({ width }) => width), said.map(({ height }) => height)],
+  );
+}
+
+/** The shapes our own copy of the Commons files holds, for the pictures that have none yet: nobody is asked for those. */
+async function shapesFromOurCopy(urls: readonly string[]): Promise<void> {
+  await pool.query(
+    `INSERT INTO picture_shapes (image_url, width, height)
+     SELECT a.image_url, f.width, f.height
+       FROM unnest($1::text[], $2::text[]) AS a(image_url, title)
+       JOIN workbench.commons_files f ON f.title = a.title
+      WHERE f.width > 0 AND f.height > 0
+     ON CONFLICT (image_url) DO NOTHING`,
+    [urls, urls.map((url) => canonicalFileName(commonsFileName(url)!))],
+  );
+}
+
 /** The credits of a run's pictures by their address, those Commons states none for left out. */
 export async function creditsForRun(
   urls: Iterable<string | null | undefined>,
@@ -63,14 +98,18 @@ export async function creditsForRun(
   const wanted = [...new Set([...urls].filter((url): url is string => commonsFileName(url) !== null))];
   if (wanted.length === 0) return new Map();
 
+  await shapesFromOurCopy(wanted);
   const held = await readHeld(wanted);
   const known = new Map(held.map(({ image_url, credit }) => [image_url, credit && resent(credit)]));
   const unread = wanted.filter((url) => !known.has(url));
-  const before = renewedInRun.get(progress) ?? 0;
-  const renewed = held.filter(({ old }) => old).slice(0, CREDITS_RENEWED_PER_RUN - before).map(({ image_url }) => image_url);
-  renewedInRun.set(progress, before + renewed.length);
+  const before = askedAgainInRun.get(progress) ?? { old: 0, shapeless: 0 };
+  const old = held.filter((each) => each.old).slice(0, CREDITS_RENEWED_PER_RUN - before.old);
+  const shapeless = held.filter((each) => each.shapeless && !each.old).slice(0, SHAPES_READ_PER_RUN - before.shapeless);
+  askedAgainInRun.set(progress, { old: before.old + old.length, shapeless: before.shapeless + shapeless.length });
+  const renewed = [...old, ...shapeless].map(({ image_url }) => image_url);
 
   if (unread.length + renewed.length > 0) progress.statusMessage = 'Asking Commons who took the pictures...';
+  const shapes = new Map<string, PictureShape>();
   const answers = await askCommonsCredits([...unread, ...renewed], {
     userAgent: WIKIDATA_USER_AGENT,
     budget,
@@ -80,8 +119,10 @@ export async function creditsForRun(
       else progress.statusMessage = waitMessage('Commons', wait, budget);
     },
     pause: () => delay(SPARQL_DELAY_MS),
+    onShape: (url, shape) => { shapes.set(url, shape); },
   });
   await keep(answers);
+  await keepShapes(shapes);
 
   const readNow = unread.filter((url) => answers.has(url)).length;
   const renewedNow = renewed.filter((url) => answers.has(url)).length;
@@ -91,13 +132,25 @@ export async function creditsForRun(
 }
 
 /**
+ * The credit of a picture a curator just chose (`creditForOneImage`), its shape
+ * kept with it: a run asks about its source's pictures, never about theirs. They
+ * wait on the save, so the User-Agent carries no bot marker (#864).
+ */
+export async function creditOfChosen(imageUrl: string | null | undefined): Promise<ImageCredit | null> {
+  const shapes = new Map<string, PictureShape>();
+  const credit = await creditForOneImage(imageUrl, userAgent(), { onShape: (url, shape) => { shapes.set(url, shape); } });
+  await keepShapes(shapes);
+  return credit;
+}
+
+/**
  * The credit of one Commons picture for a curator who waits on a save: the one
  * read before, else Commons asked once and briefly (`creditForOneImage`), else
  * the file's own page. There is always one to store.
  */
 export async function creditForSave(imageUrl: string): Promise<ImageCredit> {
   const [held] = await readHeld([imageUrl]);
-  const read = held?.credit ? resent(held.credit) : await creditForOneImage(imageUrl, userAgent());
+  const read = held?.credit ? resent(held.credit) : await creditOfChosen(imageUrl);
   if (read && !held?.credit) await keep(new Map([[imageUrl, read]]));
   // A Commons picture always has a credit to write.
   return creditToWrite(read ?? undefined, undefined, imageUrl).imageCredit!;

@@ -2951,6 +2951,11 @@ export interface Experience {
   image_url: string | null;
   /** Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043). */
   image_credit: ListedImageCredit | null;
+  /**
+     * The picture's width over its height, to two decimals, so that a list can lay it out whole before it has loaded (#3700): 0.67 for a photograph taken upright. Absent where nobody has read it, and where there is no picture.
+     * @exclusiveMinimum 0
+     */
+  image_shape?: number;
   in_danger: boolean;
   /** The year the site was listed in danger. Null where the listing carries no year. */
   danger_since: number | null;
@@ -3144,6 +3149,11 @@ export interface NoLongerExperience {
   image_url: string | null;
   /** Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043). */
   image_credit: ListedImageCredit | null;
+  /**
+     * The picture's width over its height, to two decimals, so that a list can lay it out whole before it has loaded (#3700): 0.67 for a photograph taken upright. Absent where nobody has read it, and where there is no picture.
+     * @exclusiveMinimum 0
+     */
+  image_shape?: number;
   in_danger: boolean;
   /** The year the site was listed in danger. Null where the listing carries no year. */
   danger_since: number | null;
@@ -3301,6 +3311,11 @@ export interface NotYetExperience {
   image_url: string | null;
   /** Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043). */
   image_credit: ListedImageCredit | null;
+  /**
+     * The picture's width over its height, to two decimals, so that a list can lay it out whole before it has loaded (#3700): 0.67 for a photograph taken upright. Absent where nobody has read it, and where there is no picture.
+     * @exclusiveMinimum 0
+     */
+  image_shape?: number;
   in_danger: boolean;
   /** The year the site was listed in danger. Null where the listing carries no year. */
   danger_since: number | null;

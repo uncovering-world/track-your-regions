@@ -361,7 +361,7 @@ describe('editWork', () => {
     // A lock held across a request to somebody else's server is a lock held for
     // as long as they feel like taking. `connect` is what opens the transaction,
     // and the credit has to be in hand before it.
-    expect(mockedCredit).toHaveBeenCalledWith(COMMONS_FILE, expect.any(String));
+    expect(mockedCredit).toHaveBeenCalledWith(COMMONS_FILE, expect.any(String), expect.anything());
     expect(mockedCredit.mock.invocationCallOrder[0])
       .toBeLessThan(mockedConnect.mock.invocationCallOrder[0]);
   });
@@ -379,7 +379,7 @@ describe('editWork', () => {
     expect(write.params[7]).toBe(true);
     expect(write.params[8]).toBeNull();
     expect(JSON.parse(String(write.params[9]))).toEqual({ imageCredit: null });
-    expect(mockedCredit).toHaveBeenCalledWith(null, expect.any(String));
+    expect(mockedCredit).toHaveBeenCalledWith(null, expect.any(String), expect.anything());
   });
 
   it('leaves the picture and its credit alone when the request does not name one', async () => {

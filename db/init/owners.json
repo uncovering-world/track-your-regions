@@ -1364,6 +1364,12 @@
    "when": "a run that writes pictures, a dry run included, and the repair of missing pictures: one row per picture Commons answered about, as each run's questions are answered"
   },
   {
+   "table": "picture_shapes",
+   "writer": "services/sync/commonsCredits.ts",
+   "reader": "db/pictureShapes.ts",
+   "when": "with commons_credits: one row per picture of the run whose size our copy of the Commons files or Commons itself says"
+  },
+  {
    "table": "life_home_readings",
    "writer": "services/sync/lifeHomes/readingStore.ts",
    "reader": "services/sync/lifeHomes/readingStore.ts",

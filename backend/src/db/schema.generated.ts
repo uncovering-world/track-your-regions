@@ -1474,6 +1474,13 @@ export interface PersonPortraitsRow {
   chosen_at_id: number | null;
 }
 
+/** The table `picture_shapes`. */
+export interface PictureShapesRow {
+  image_url: string;
+  width: number;
+  height: number;
+}
+
 /** The table `place_ground_marks`. */
 export interface PlaceGroundMarksRow {
   id: string;
@@ -2507,6 +2514,7 @@ export const RELATION_SCHEMAS = {
   person_article_staging: "workbench",
   person_articles: "workbench",
   person_portraits: "public",
+  picture_shapes: "public",
   place_ground_marks: "public",
   place_identifier_verdicts: "public",
   place_identifiers: "public",

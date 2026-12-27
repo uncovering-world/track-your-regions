@@ -349,6 +349,10 @@ export const Experience = z.strictObject({
   image_url: z.string().nullable(),
   image_credit: ListedImageCredit.nullable()
     .describe('Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043).'),
+  image_shape: z.number().positive().optional().describe(
+    'The picture\'s width over its height, to two decimals, so that a list can lay it out whole before it has loaded'
+    + ' (#3700): 0.67 for a photograph taken upright. Absent where nobody has read it, and where there is no picture.',
+  ),
   in_danger: z.boolean(),
   danger_since: z.number().int().nullable()
     .describe('The year the site was listed in danger. Null where the listing carries no year.'),
