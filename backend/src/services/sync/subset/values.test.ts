@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { commonsPictureUrl } from '@tyr/shared/pictures';
-import { articleUrl, bestStatements, outrankedStatements, picturesOf, standingStatements, wktOf, yearOf } from './values.js';
+import { articleUrl, bestStatements, outrankedStatements, picturesOf, standingStatements, websiteOf, wktOf, yearOf } from './values.js';
 
 /** The values the syncs compare, spelled as WDQS spells them (#1459); the expected spellings are WDQS's own, from the run cache. */
 
@@ -51,6 +51,17 @@ describe('values spelled as the live service spells them (#1459)', () => {
     const deprecated = { id: 'i', value: 'Old.jpg', rank: 'deprecated' as const };
     expect(picturesOf([second, first, deprecated, first])).toEqual([commonsPictureUrl(first.value), commonsPictureUrl(second.value)]);
     expect(picturesOf(undefined)).toEqual([]);
+  });
+
+  it("reads the official website, the first of the best statements that is not the World Heritage Centre's page (#1851)", () => {
+    const centre = { id: 'j', value: 'http://whc.unesco.org/en/list/710' };
+    const unknown = { id: 'k', value: { somevalue: true } };
+    const own = { id: 'l', value: 'https://www.casabatllo.es/ca/' };
+    const other = { id: 'm', value: 'https://www.casabatllo.cn/' };
+    expect(websiteOf([centre, unknown, own, other])).toBe(own.value);
+    expect(websiteOf([own, { ...other, rank: 'preferred' }])).toBe(other.value);
+    expect(websiteOf([centre])).toBeNull();
+    expect(websiteOf(undefined)).toBeNull();
   });
 
   it('reads an end time of no value as no end, as WDQS writes it with no pq: triple', () => {

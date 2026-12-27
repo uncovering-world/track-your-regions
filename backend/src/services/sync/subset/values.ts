@@ -7,6 +7,7 @@
  * exception kept on purpose: a year before the common era (`yearOf`).
  */
 
+import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import { ATTRIBUTION_QUALIFIER_PROPERTIES } from '@tyr/shared/makers';
 import { commonsPictureUrl } from '@tyr/shared/pictures';
 import type { CompactStatement, CompactValue } from '../../dumps/wikidata/compactEntity.js';
@@ -84,6 +85,21 @@ export function picturesOf(statements: CompactStatement[] | undefined): string[]
 /** The one picture a run keeps of an item's best `P18` statements: `preferredPicture`'s fold of `picturesOf`; null without one. */
 export function pictureOf(statements: CompactStatement[] | undefined): string | null {
   return picturesOf(statements).reduce<string | null>((kept, url) => preferredPicture(kept, url), null);
+}
+
+/**
+ * The official website among an item's best-ranked `P856` addresses: the first
+ * in the order given that is not the World Heritage Centre's, whose page about
+ * a site is never the place's own website; null where there is none. The one
+ * rule every reader of a website applies, whichever way it reads the item.
+ */
+export function officialWebsiteOf(addresses: ReadonlyArray<string | null>): string | null {
+  return addresses.find(url => url && !isWorldHeritageCentreUrl(url)) ?? null;
+}
+
+/** The official website an item of the subset states (`P856`), as `officialWebsiteOf` chooses it, in the statements' order. */
+export function websiteOf(statements: CompactStatement[] | undefined): string | null {
+  return officialWebsiteOf(bestStatements(statements).map(statement => textOf(statement.value)));
 }
 
 /**

@@ -21,10 +21,9 @@ import { isQid, parseWktPoint, preferredCoordinate } from '../wikidataUtils.js';
 import { BEST, entitiesOf, STANDING, termsOf, type Kept, type Terms } from './entities.js';
 import { namedTermsOf } from './names.js';
 import { subsetClassTree } from './kit.js';
-import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import {
   articleUrl, bestStatements, hasEnded, isNoValue, itemOf, itemsOf, natureOf, pictureOf, picturesOf, standingStatements,
-  textOf, wktOf,
+  websiteOf, wktOf,
 } from './values.js';
 import { JULIAN_CALENDAR, statedDateOf, statedTime } from './standing.js';
 import { madeDateOf, type StatedDate } from '../statedDate.js';
@@ -213,7 +212,7 @@ export async function subsetEntityDetails(qids: string[]): Promise<Map<string, E
       lon: at?.lon ?? null,
       imageUrl: pictureOf(claims.P18),
       itemPictures: picturesOf(claims.P18),
-      website: bestStatements(claims.P856).map(s => textOf(s.value)).find(url => url && !isWorldHeritageCentreUrl(url)) ?? null,
+      website: websiteOf(claims.P856),
       articleUrl: entity.sitelinks.enwiki ? articleUrl(entity.sitelinks.enwiki) : null,
       sitelinks,
     });
