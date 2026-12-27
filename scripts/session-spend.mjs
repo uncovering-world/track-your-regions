@@ -28,6 +28,7 @@ export const WINDOWS = [1, 5, 24];
 // A day's work is at a transcript's end, and some grow past a gigabyte.
 const TAIL_BYTES = 150_000_000;
 const SHOWN = 8;
+const WEEK = 'seven_day';
 // A figure is a whole per cent, so a pace over fewer hours says little.
 const PACE_HOURS = 5;
 
@@ -96,9 +97,24 @@ export function spendIn(transcripts, hours, now) {
     unpriced += own.unpriced;
     sessions.set(session, sum);
   }
-  const rows = [...sessions].map(([id, s]) => ({ ...s, name: s.name ?? id.slice(0, 8) }))
+  const rows = [...sessions].map(([id, s]) => ({ ...s, id, name: s.name ?? id.slice(0, 8) }))
     .filter((s) => s.weight > 0).sort((a, b) => b.weight - a.weight);
   return { rows, total: rows.reduce((sum, s) => sum + s.weight, 0), unpriced };
+}
+
+/**
+ * What each session took of the week's limit since it was reset, as a line. The
+ * limit's own figure is shared out by weight, so it is a near guess: a session
+ * on another machine is not seen, and its part falls to those that are. `cut`
+ * names the sessions whose transcript was too long to be read from the reset.
+ */
+export function weekLine({ rows, total }, used, cut = new Set()) {
+  // A session started anew goes on under its name, and so does its share.
+  const byName = Map.groupBy(rows, (s) => s.name);
+  const shares = [...byName].map(([name, own]) => ({ name: shortName({ name }), own, share: own.reduce((sum, s) => sum + (used * s.weight) / total, 0) }));
+  const each = shares.filter(({ share }) => share >= 0.1).sort((a, b) => b.share - a.share)
+    .map(({ name, own, share }) => `${name} ${share.toFixed(1)}%${own.some((s) => cut.has(s.id)) ? ' or more' : ''}`);
+  return `of the week's limit since the reset, about: ${each.join(', ') || 'nothing'}`;
 }
 
 /** Says that the roles' levels are to be checked again: for a model they were not checked for, or by age. */
@@ -112,12 +128,14 @@ export function levelsLine(transcripts, now, { on, models } = LEVELS_CHECKED) {
   return days > LEVELS_LAST_DAYS ? `levels: last checked ${days} days ago, see ${where}` : null;
 }
 
+const shortName = ({ name }) => name.replace(/\s+/g, ' ').slice(0, 40);
 const percent = (part, whole) => Math.round((100 * part) / whole);
 
-function shareLine({ name, weight, helpers }, total) {
+function shareLine(session, total) {
+  const { weight, helpers } = session;
   const ofHelpers = percent(helpers, weight);
   const note = ofHelpers ? ` (its helpers ${ofHelpers}% of that)` : '';
-  return `${name.replace(/\s+/g, ' ').slice(0, 40)} ${percent(weight, total)}%${note}`;
+  return `${shortName(session)} ${percent(weight, total)}%${note}`;
 }
 
 /** One window as a line. */
@@ -163,36 +181,53 @@ export function paceLines(figures, now) {
   });
 }
 
-function limitLines(folder, now) {
-  return readdirSync(folder).sort().flatMap((name) => {
-    const files = readdirSync(join(folder, name)).map((f) => join(folder, name, f)).map((f) => ({ f, at: statSync(f).mtimeMs }));
-    if (!files.length) return `${name}: no figure saved`;
-    const figures = files.map(({ f, at }) => ({ at, ...JSON.parse(readFileSync(f, 'utf8')) }));
-    const last = figures.reduce((a, b) => (b.at > a.at ? b : a));
-    const pace = name === 'seven_day' ? paceLines(figures.map((f) => ({ at: f.at, used: f.used_percentage, resets: f.resets_at * 1000 })), now) : [];
-    return [limitLine(name, last, last.at, now), ...pace];
-  });
+/** The saved figures of each limit: `[name, figures]`, a figure with the time it was saved. */
+function savedLimits(folder) {
+  return readdirSync(folder).sort().map((name) => [name, readdirSync(join(folder, name)).map((f) => join(folder, name, f))
+    .map((f) => ({ ...JSON.parse(readFileSync(f, 'utf8')), at: statSync(f).mtimeMs }))]);
 }
 
-/** The transcripts written to within the longest window. */
-async function transcripts(now) {
+const newest = (figures) => figures.reduce((a, b) => (b.at > a.at ? b : a));
+
+function limitLines([name, figures], now) {
+  if (!figures.length) return [`${name}: no figure saved`];
+  const last = newest(figures);
+  const pace = name === WEEK ? paceLines(figures.map((f) => ({ at: f.at, used: f.used_percentage, resets: f.resets_at * 1000 })), now) : [];
+  return [limitLine(name, last, last.at, now), ...pace];
+}
+
+/** The week's last figure while its week runs, with the hours since the reset, or null. */
+function weekOf(limits, now) {
+  const figures = limits.find(([name]) => name === WEEK)?.[1] ?? [];
+  if (!figures.length) return null;
+  const { used_percentage: used, resets_at: resets } = newest(figures);
+  return resets * 1000 > now ? { used, hours: 7 * 24 - (resets * 1000 - now) / HOUR } : null;
+}
+
+/** The transcripts written to within so many hours. */
+async function transcripts(now, hours) {
   const root = join(process.env.CLAUDE_CONFIG_DIR ?? join(homedir(), '.claude'), 'projects');
   const recent = readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.jsonl')).map((f) => join(root, f))
-    .map((file) => ({ file, stat: statSync(file) })).filter(({ stat }) => stat.mtimeMs > now - Math.max(...WINDOWS) * HOUR);
+    .map((file) => ({ file, stat: statSync(file) })).filter(({ stat }) => stat.mtimeMs > now - hours * HOUR);
   return Promise.all(recent.map(async ({ file, stat }) => {
     // <project>/<session>.jsonl, and a helper's under <project>/<session>/subagents/
     const [, session, ...inside] = relative(root, file).split(sep);
     const lines = createInterface({ input: createReadStream(file, { start: Math.max(0, stat.size - TAIL_BYTES) }), crlfDelay: Infinity });
-    return { session: session.replace(/\.jsonl$/, ''), helper: inside.length > 0, ...await readTranscript(lines) };
+    return { session: session.replace(/\.jsonl$/, ''), helper: inside.length > 0, whole: stat.size <= TAIL_BYTES, ...await readTranscript(lines) };
   }));
 }
 
 /** The whole part as text. */
 export async function limitsReport(folder, now = Date.now()) {
-  const read = await transcripts(now);
+  const limits = folder ? savedLimits(folder) : [];
+  const week = weekOf(limits, now);
+  const read = await transcripts(now, Math.max(...WINDOWS, week?.hours ?? 0));
+  const told = folder ? limits.flatMap((limit) => limitLines(limit, now)) : ['the account\'s figure: unknown, setup.json names no "limits" folder'];
+  const from = week && now - week.hours * HOUR;
+  const cut = new Set(read.filter((t) => week && !t.whole && t.answers.every((a) => a.at > from)).map((t) => t.session));
+  const shares = week ? [weekLine(spendIn(read, week.hours, now), week.used, cut)] : [];
   const spend = WINDOWS.map((hours) => spendLine(hours, spendIn(read, hours, now)));
-  const limits = folder ? limitLines(folder, now) : ['the account\'s figure: unknown, setup.json names no "limits" folder'];
-  return [...limits, ...spend, levelsLine(read, now)].filter(Boolean).join('\n');
+  return [...told, ...shares, ...spend, levelsLine(read, now)].filter(Boolean).join('\n');
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) console.log(await limitsReport(process.argv[2]));

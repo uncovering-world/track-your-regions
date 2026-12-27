@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { levelsLine, limitLine, paceLines, readTranscript, spendIn, spendLine, weightOf } from './session-spend.mjs';
+import { levelsLine, limitLine, paceLines, readTranscript, spendIn, spendLine, weekLine, weightOf } from './session-spend.mjs';
 
 const now = Date.parse('2026-12-26T12:00:00Z');
 const answer = (over = {}) => JSON.stringify({
@@ -33,7 +33,7 @@ describe('session-spend', () => {
     const helper = await read([answer()], { helper: true });
     const { rows, total } = spendIn([own, helper], 5, now);
     expect(total).toBeCloseTo(40);
-    expect(rows).toEqual([{ name: 'Map', weight: 40, helpers: 20 }]);
+    expect(rows).toEqual([{ id: 'abcdef0123', name: 'Map', weight: 40, helpers: 20 }]);
     expect(spendLine(5, { rows, total, unpriced: 0 })).toBe('last 5 h, weight 40: Map 100% (its helpers 50% of that)');
   });
 
@@ -60,6 +60,14 @@ describe('session-spend', () => {
       expect(levelsLine([], Date.parse('2027-03-22T00:00:00Z'), checked)).toBeNull();
       expect(levelsLine([], Date.parse('2027-03-23T00:00:00Z'), checked)).toMatch(/last checked 93 days ago/);
     });
+  });
+
+  it('shares the week\'s figure out by weight, and marks a transcript not read whole', () => {
+    const week = { total: 200, rows: [{ id: 'a', name: 'Golden', weight: 150 }, { id: 'b', name: 'Syncer', weight: 29.9 }, { id: 'd', name: 'Syncer', weight: 20 }, { id: 'c', name: 'idle', weight: 0.1 }] };
+    expect(weekLine(week, 28, new Set(['b']))).toBe("of the week's limit since the reset, about: Golden 21.0%, Syncer 7.0% or more");
+    expect(weekLine({ rows: [], total: 0 }, 28)).toMatch('nothing');
+    const long = 'a name longer than the forty characters shown';
+    expect(weekLine({ total: 2, rows: [{ id: 'a', name: `${long} one`, weight: 1 }, { id: 'b', name: `${long} two`, weight: 1 }] }, 28).match(/14\.0%/g)).toHaveLength(2);
   });
 
   describe('whether the week lasts', () => {

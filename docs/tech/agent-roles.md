@@ -15,7 +15,7 @@ Ask what happens when the helper gets it wrong.
 In doubt the work is ordinary. Two roles stand outside the table:
 
 - `plain-reader` is of use because it knows nothing of the project;
-- `gold-writer` does ordinary work and takes the ordinary level only once a trial on the blocks of #3629 has shown no loss.
+- `gold-writer` does ordinary work at the last check's level, Opus at high: in the trial on the blocks of #3629 medium cost as much for a file and made slightly more errors.
 
 A helper started with no role (`general-purpose`) runs at whatever level the session stands at, so it is for work no role describes. Name its model and effort in the call then.
 
