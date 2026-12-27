@@ -13,7 +13,7 @@
 #
 # Requirements:
 #   - Martin at the version docker-compose.yml pins (MARTIN_VERSION below):
-#     cargo install martin --locked --version 1.16.1, or that release's binary
+#     cargo install martin --locked --version 2.1.0, or that release's binary
 #   - PostgreSQL with PostGIS running
 #
 # =============================================================================
@@ -27,9 +27,8 @@ ACTIVE_DB_FILE="$PROJECT_ROOT/.active-db"
 ENV_FILE="$PROJECT_ROOT/.env"
 ENV_EXAMPLE="$PROJECT_ROOT/.env.example"
 # The version docker-compose.yml pins; the install lines below name it, since
-# GitHub's "latest" release is a later major than the one config.yaml is
-# written for.
-MARTIN_VERSION="1.16.1"
+# GitHub's "latest" release moves on from the one config.yaml is written for.
+MARTIN_VERSION="2.1.0"
 RELEASE_URL="https://github.com/maplibre/martin/releases/download/martin-v${MARTIN_VERSION}"
 
 # Colors for output
@@ -106,7 +105,7 @@ if ! command -v martin &> /dev/null; then
         echo "Detected: macOS"
         echo ""
         echo "Recommended installation:"
-        echo -e "  ${GREEN}brew install maplibre/martin/martin${NC}"
+        echo -e "  ${GREEN}brew install martin${NC}"
         echo ""
         echo "Alternative:"
         echo "  cargo install martin --locked --version ${MARTIN_VERSION}"

@@ -318,13 +318,13 @@ services:
   # Martin Vector Tile Server
   # Serves MVT tiles directly from PostGIS for fast map rendering. Pinned by tag
   # and digest, so the image is the one the tiles were compared on; moving it
-  # follows martin/README.md (the 1.x line's tags carry no "v").
+  # follows martin/README.md (the tags carry no "v").
   martin:
     <<: *least-privilege
-    image: ghcr.io/maplibre/martin:1.16.1@sha256:59902019bf9038926ff0c71174237d6852e64c457830a6349abe7090be8818ca
+    image: ghcr.io/maplibre/martin:2.1.0@sha256:9c65d7f9cff64805d9cc0a1e7d36ce37e5ed525949d1c9a1ea19f8dcbc7d1493
     container_name: ${STACK_NAME:-tyr-ng}-martin
     environment:
-      # Read by martin/config.yaml; see there why it is not DATABASE_URL.
+      # Read by martin/config.yaml.
       TILES_DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@db:5432/${DB_NAME:-track_regions}
     ports:
       - "${MARTIN_PORT:-3000}:3000"
@@ -337,7 +337,7 @@ services:
       ground:
         condition: service_completed_successfully
     command: ["--config", "/config.yaml"]
-    # The image names no user and would run as root. This is its `nobody`: it
+    # As `nobody` rather than the user the image names, so no image decides it: it
     # reads three files, writes none and listens above port 1024.
     user: "65534:65534"
     read_only: true

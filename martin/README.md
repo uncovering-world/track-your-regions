@@ -2,8 +2,8 @@
 
 This directory contains the configuration for [Martin](https://maplibre.org/martin/), a PostGIS-based vector tile server that serves MVT (Mapbox Vector Tiles) directly from the database.
 
-The stack runs **Martin 1.16.1**, the newest release of the 1.x line: `docker-compose.yml`
-pins the image by tag and digest (`ghcr.io/maplibre/martin:1.16.1@sha256:…`), and
+The stack runs **Martin 2.1.0**: `docker-compose.yml`
+pins the image by tag and digest (`ghcr.io/maplibre/martin:2.1.0@sha256:…`), and
 `run-martin.sh` names the same version for a standalone install. Moving it is a
 migration rather than a bump: Martin's config keys and defaults change between
 versions, so a move reads the changelog against `config.yaml` and compares the tiles
@@ -67,14 +67,14 @@ Martin will be available at `http://localhost:3000`.
 First, install Martin:
 
 ```bash
-# macOS (the tap installs its latest release: check `martin --version`)
-brew install maplibre/martin/martin
+# macOS (installs the latest release: check `martin --version`)
+brew install martin
 
 # Linux / Cargo, at the version docker-compose.yml pins
-cargo install martin --locked --version 1.16.1
+cargo install martin --locked --version 2.1.0
 
 # Or download that release's binary
-# https://github.com/maplibre/martin/releases/tag/martin-v1.16.1
+# https://github.com/maplibre/martin/releases/tag/martin-v2.1.0
 ```
 
 Then run with npm script or directly:
@@ -253,7 +253,7 @@ curl http://localhost:3000/tile_world_view_root_regions
 
 ### View tiles in browser
 
-Martin's web UI is off (`web_ui` defaults to `disable`), so `http://localhost:3000/`
+Martin's web UI is off (`web_ui: disable` in `config.yaml`), so `http://localhost:3000/`
 answers a line of text pointing at `/catalog`. Look at a tile in the app's own map, or
 decode it with `@mapbox/vector-tile`.
 
@@ -287,7 +287,7 @@ be read.
 #### 2. Restart Martin (nuclear option)
 
 Replacing a tile function (`CREATE OR REPLACE`, when `db/init/23-tiles.sql` is
-re-applied) does not empty the cache: measured on Martin 1.16.1, a tile already served
+re-applied) does not empty the cache: measured on Martin 2.1.0, a tile already served
 kept its old bytes after its function was replaced and the discovery had run again,
 while a tile not yet served came from the new definition. A restart empties it.
 
