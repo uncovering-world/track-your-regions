@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { AddressSaid } from '../../../db/recordAddressWriter.js';
 import type { LifeMarker } from '../lifeMarkers/candidates.js';
 import { pairKey } from '../lifeMarkers/pairs.js';
-import { addressAt, addressTally, livesMarked, markersAtHouses } from './houseAddresses.js';
+import { addressAt, livesMarked, markersAtHouses } from './houseAddresses.js';
 
 const KAFKA = 'Q905';
 const BROD = 'Q84211';
@@ -51,11 +51,5 @@ describe('what the markers at a house say of its address', () => {
     expect(addressAt({ markers, unsure: false }, new Map([['node/1', null]]))).toBeUndefined();
     expect(addressAt({ markers: [], unsure: true }, new Map())).toBeUndefined();
     expect(addressAt({ markers: [], unsure: false }, new Map())).toBeNull();
-  });
-
-  it('is counted by what it changes', () => {
-    const now = new Map([['Q1', said('A 1')], ['Q2', said('B 2')], ['Q3', null], ['Q4', said('D 4')], ['Q5', null]]);
-    const held = new Map([['Q2', said('B 1')], ['Q3', said('C 3')], ['Q4', said('D 4')]]);
-    expect(addressTally(now, item => held.get(item))).toEqual({ gained: 1, changed: 1, lost: 1 });
   });
 });

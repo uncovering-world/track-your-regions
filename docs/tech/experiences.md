@@ -7319,7 +7319,7 @@ in this kind it is shown by what happened there. Each person, on a list or not, 
 article from the kept copies (`whoTheyWere`), as at a marker. A curator corrects the people, the acts and the
 years in the same dialog as a marker's, which hides the inscription of a place that has none.
 
-**The address of a house** (`houseAddresses.ts`, `streetAddress/`, `subset/addresses.ts`, #1193). The run writes two:
+**The address of a house** (`houseAddresses.ts`, `recordAddresses.ts`, `streetAddress/`, `subset/addresses.ts`, #1193). The run writes two:
 Wikidata's on every record of the house's item (ADR-0312 decision 5) and the map's on the house's own. Each is as its
 source says it now, and is taken away where its source gives none any more. The run renews Wikidata's on the record of a
 house that left the kind too, and on the others of its item (`renewOtherAddresses`), and leaves the address of an item
