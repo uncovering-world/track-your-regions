@@ -2408,6 +2408,38 @@ export interface ImageCredit {
 }
 
 /**
+ * The curator's why, from the reasons the act offers; null where they picked none.
+ */
+export type CuratorActivityEntryReasonCode = typeof CuratorActivityEntryReasonCode[keyof typeof CuratorActivityEntryReasonCode] | null;
+
+
+export const CuratorActivityEntryReasonCode = {
+  'not-this-kind': 'not-this-kind',
+  'not-worth-a-visit': 'not-worth-a-visit',
+  'not-one-place': 'not-one-place',
+  'wrong-place': 'wrong-place',
+  duplicate: 'duplicate',
+  gone: 'gone',
+  'source-text': 'source-text',
+  'missing-from-rule': 'missing-from-rule',
+  'never-gone': 'never-gone',
+  rebuilt: 'rebuilt',
+  'source-page': 'source-page',
+  'place-history': 'place-history',
+  'own-website': 'own-website',
+  'official-notice': 'official-notice',
+  reopened: 'reopened',
+  'never-closed': 'never-closed',
+  'no-longer-seasonal': 'no-longer-seasonal',
+  'never-seasonal': 'never-seasonal',
+  'same-spot': 'same-spot',
+  'never-there': 'never-there',
+  'never-ruined': 'never-ruined',
+  'services-held': 'services-held',
+  other: 'other',
+} as const;
+
+/**
  * What the act changed, in the shape its action writes.
  */
 export type CuratorActivityEntryDetails = {[key: string]: unknown} | null;
@@ -2464,6 +2496,8 @@ export interface CuratorActivityEntry {
      * @nullable
      */
   kind_name: string | null;
+  /** The curator's why, from the reasons the act offers; null where they picked none. */
+  reason_code: CuratorActivityEntryReasonCode;
   /** A batch this entry stands for (#957): the acts one click made over many places, of one action; null for an act on one place. */
   batch: CuratorActivityEntryBatch;
   region_id: number | null;
@@ -6521,6 +6555,7 @@ export type GetAdminCuratorsByUserIdActivityParams = {
   q?: string;
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
   batchId?: string;
+  withWords?: GetAdminCuratorsByUserIdActivityWithWords;
 };
 
 export type GetAdminCuratorsByUserIdActivityAction = typeof GetAdminCuratorsByUserIdActivityAction[keyof typeof GetAdminCuratorsByUserIdActivityAction];
@@ -6587,6 +6622,14 @@ export const GetAdminCuratorsByUserIdActivityAction = {
   portrait_changed: 'portrait_changed',
 } as const;
 
+export type GetAdminCuratorsByUserIdActivityWithWords = typeof GetAdminCuratorsByUserIdActivityWithWords[keyof typeof GetAdminCuratorsByUserIdActivityWithWords];
+
+
+export const GetAdminCuratorsByUserIdActivityWithWords = {
+  true: 'true',
+  false: 'false',
+} as const;
+
 export type GetAdminCurationActivityParams = {
   /**
    * @minimum 1
@@ -6614,6 +6657,7 @@ export type GetAdminCurationActivityParams = {
   q?: string;
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
   batchId?: string;
+  withWords?: GetAdminCurationActivityWithWords;
   /**
    * @maximum 2147483647
    * @exclusiveMinimum 0
@@ -6683,6 +6727,14 @@ export const GetAdminCurationActivityAction = {
   ruin_changed: 'ruin_changed',
   worship_changed: 'worship_changed',
   portrait_changed: 'portrait_changed',
+} as const;
+
+export type GetAdminCurationActivityWithWords = typeof GetAdminCurationActivityWithWords[keyof typeof GetAdminCurationActivityWithWords];
+
+
+export const GetAdminCurationActivityWithWords = {
+  true: 'true',
+  false: 'false',
 } as const;
 
 export type GetAdminUsersSearchParams = {

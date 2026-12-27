@@ -15,7 +15,7 @@
  */
 
 import { CLOSED_SYNC_STATUSES, SYNC_LOG_STATUSES, SYNC_RUN_MODES } from '@tyr/shared/runStatuses';
-import { CURATION_LOG_ACTIONS } from '@tyr/shared/curationLog';
+import { CURATION_LOG_ACTIONS, CURATION_REASON_CODES } from '@tyr/shared/curationLog';
 import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { CuratorScope, UserRole } from './auth.js';
@@ -488,6 +488,7 @@ export const CuratorActivityEntry = z.strictObject({
   experience_image_credit: ImageCredit.nullable().describe("The picture's credit, shown with it (ADR-0043)."),
   kind_id: z.number().int().nullable().describe('The kind the act was about; null where it names none.'),
   kind_name: z.string().nullable().describe('The kind the act was about, by name; null where it names none.'),
+  reason_code: z.enum(CURATION_REASON_CODES).nullable().describe("The curator's why, from the reasons the act offers; null where they picked none."),
   batch: z.strictObject({
     id: z.uuid().describe("The batch's id: `batchId` reads its own acts."),
     count: z.number().int().describe('How many places the act was taken on in the one click.'),

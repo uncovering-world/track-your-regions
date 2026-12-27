@@ -7678,6 +7678,18 @@
               "format": "uuid",
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
             }
+          },
+          {
+            "in": "query",
+            "name": "withWords",
+            "schema": {
+              "default": "false",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
           }
         ],
         "responses": {
@@ -7862,6 +7874,18 @@
               "type": "string",
               "format": "uuid",
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          {
+            "in": "query",
+            "name": "withWords",
+            "schema": {
+              "default": "false",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
             }
           },
           {
@@ -28748,6 +28772,42 @@
               "null"
             ]
           },
+          "reason_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "not-this-kind",
+                  "not-worth-a-visit",
+                  "not-one-place",
+                  "wrong-place",
+                  "duplicate",
+                  "gone",
+                  "source-text",
+                  "missing-from-rule",
+                  "never-gone",
+                  "rebuilt",
+                  "source-page",
+                  "place-history",
+                  "own-website",
+                  "official-notice",
+                  "reopened",
+                  "never-closed",
+                  "no-longer-seasonal",
+                  "never-seasonal",
+                  "same-spot",
+                  "never-there",
+                  "never-ruined",
+                  "services-held",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The curator's why, from the reasons the act offers; null where they picked none."
+          },
           "batch": {
             "anyOf": [
               {
@@ -28836,6 +28896,7 @@
           "experience_image_credit",
           "kind_id",
           "kind_name",
+          "reason_code",
           "batch",
           "region_id",
           "region_name",

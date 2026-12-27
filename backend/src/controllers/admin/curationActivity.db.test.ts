@@ -166,6 +166,24 @@ describe('the curation activity feed (#611)', () => {
     expect(named(await feed({ q: '100%' }))).toEqual([]);
   });
 
+  it("carries the reason a curator picked, and keeps only the acts they gave one for when asked (#959)", async () => {
+    const said = async (name: string, action: string, code: string | null, details: object, curatorId: number | null = curator) => {
+      await act(name, KINKAKU, curatorId, action, '2001-12-01T09:00:00Z');
+      await pool.query('UPDATE experience_curation_log SET reason_code = $2, details = $3 WHERE id = $1', [logIds[name], code, JSON.stringify(details)]);
+    };
+    await said('picked', 'kept_out', 'not-worth-a-visit', { note: null });
+    await said('wrote', 'edited', null, { note: 'The sign at the gate says so' });
+    await said('rejected', 'rejected', null, { reason: 'It stands in Nara' });
+    await said('blank', 'edited', null, { note: ' \n\t ' });
+    await said('ruled', 'admission_confirmed', null, { reason: 'no temple class' });
+    await said('mergedAlone', 'merged', null, { reason: 'equal_wikidata_item' }, null);
+    const answer = await feed({ withWords: 'true' });
+    expect(named(answer)).toEqual(['rejected', 'wrote', 'picked']);
+    expect(answer.total).toBe(3);
+    expect(answer.activity.map(entry => entry.reason_code)).toEqual([null, null, 'not-worth-a-visit']);
+    expect((await feed({ withWords: 'false' })).total).toBe(11);
+  });
+
   it('reads the acts of one click as one entry with its count, first names and kind, and counts every place of it (#957)', async () => {
     const PUT_BACK = '0f9b6a52-9711-4d2e-8a3c-000000000001';
     for (const [i, place] of [KINKAKU, ITSUKUSHIMA, COLOGNE].entries()) {
