@@ -10,7 +10,7 @@ import { pool } from '../../../db/index.js';
 import { inWorkbench } from '../../../db/workbench.js';
 import type { CopyNeeds } from '../wikidata/buildRules.js';
 import { cancellable, indexesOf } from '../wikidata/subsetTables.js';
-import type { DumpPage } from './pageLine.js';
+import type { DumpPage } from '../xmlPages.js';
 
 const TABLE = 'wikivoyage_pages';
 const NEXT = inWorkbench(`${TABLE}_next`);

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { PageReader, unescapeXml, type DumpPage } from './pageLine.js';
+import { PageReader, unescapeXml, type DumpPage } from './xmlPages.js';
 
 /**
- * Reading English Wikivoyage's XML content export (#2089, #2355), in the
+ * Reading the pages of a wiki's XML dump: English Wikivoyage's content export (#2089, #2355), in the
  * shape the 2026-10-01 export writes a page: the page's own id before its
  * revision's, a redirect's target as an attribute, and a text over many lines.
  */
@@ -21,6 +21,8 @@ const ALGERIA = page([
   '    <id>2195</id>',
   '    <revision>',
   '      <id>5049871</id>',
+  '      <parentid>5049870</parentid>',
+  '      <timestamp>2026-09-28T10:11:12Z</timestamp>',
   '      <contributor>',
   '        <id>12</id>',
   '      </contributor>',
@@ -33,11 +35,11 @@ const ALGERIA = page([
   '    </revision>',
 ]);
 
-describe("English Wikivoyage's pages from its dump", () => {
-  it("keeps an article's own id and its text whole, unescaped", () => {
+describe("a wiki's pages from its XML dump", () => {
+  it("keeps an article's own id, its revision and its text whole, unescaped", () => {
     const { pages, reader } = read(ALGERIA);
     expect(pages).toEqual([{
-      id: 2195, title: 'Algeria', redirectTo: null,
+      id: 2195, title: 'Algeria', redirectTo: null, revision: 5049871, timestamp: '2026-09-28T10:11:12Z',
       wikitext: '{{pagebanner|Algeria banner.jpg}}\n==Regions==\n{{Regionlist\n| region1name=[[Northern Algeria]] & the coast\n}}\n<!-- a comment -->',
     }]);
     expect(reader.open).toBe(false);
@@ -51,7 +53,7 @@ describe("English Wikivoyage's pages from its dump", () => {
       '      <text bytes="30" xml:space="preserve">#REDIRECT [[Algiers#Understand]]</text>',
       '    </revision>',
     ]));
-    expect(pages).toEqual([{ id: 40211, title: 'Alger', redirectTo: 'Algiers', wikitext: '#REDIRECT [[Algiers#Understand]]' }]);
+    expect(pages).toEqual([{ id: 40211, title: 'Alger', redirectTo: 'Algiers', revision: 4000001, timestamp: null, wikitext: '#REDIRECT [[Algiers#Understand]]' }]);
   });
 
   it('passes over a page of another namespace and a text the dump left out', () => {
@@ -60,11 +62,11 @@ describe("English Wikivoyage's pages from its dump", () => {
         '      <text bytes="9" xml:space="preserve">{{{1}}}', '</text>']),
       ...page(['    <title>Atlantis</title>', '    <ns>0</ns>', '    <id>78</id>', '      <text bytes="0" />']),
     ]);
-    expect(pages).toEqual([{ id: 78, title: 'Atlantis', redirectTo: null, wikitext: '' }]);
+    expect(pages).toEqual([{ id: 78, title: 'Atlantis', redirectTo: null, revision: null, timestamp: null, wikitext: '' }]);
   });
 
   it('says a file that ends inside a text is open', () => {
-    const { pages, reader } = read(ALGERIA.slice(0, 11));
+    const { pages, reader } = read(ALGERIA.slice(0, 13));
     expect(pages).toEqual([]);
     expect(reader.open).toBe(true);
   });
