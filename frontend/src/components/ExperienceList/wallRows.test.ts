@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { Experience, ExperienceLocation } from '../../api/experiences';
 import { PORTRAIT_SIZE } from '../shared/PersonPortrait';
-import { bestFirst, listRows, PARTS_INITIAL, placesOf, rowHeight, type Fold, type ListRow } from './wallRows';
+import { bestFirst, drawnShape, listRows, PARTS_INITIAL, PHOTO_GAP, placesOf, rowHeight, type Fold, type ListRow } from './wallRows';
 
 const HERITAGE = 1;
 const MUSEUMS = 2;
@@ -34,12 +34,12 @@ const FREUD = place('Sigmund Freud: lived here', FAMOUS_PEOPLES_PLACES_KIND_ID);
 
 const names = (places: readonly { name: string }[]) => places.map(each => each.name);
 const rowsOf = (over: Partial<Parameters<typeof listRows>[0]>) =>
-  listRows({ places: [], kindId: null, columns: 3, folds: [], foldedPeople: new Set(), wholes: { partsOf: () => [], open: new Set(), all: new Set() }, ...over });
+  listRows({ places: [], kindId: null, width: 520, folds: [], foldedPeople: new Set(), wholes: { partsOf: () => [], open: new Set(), all: new Set() }, ...over });
 const shape = (rows: ListRow[]) => rows.map((row) => {
   if (row.kind === 'heading') return `# ${row.text}`;
   if (row.kind === 'person') return `P ${row.person.name}`;
   if (row.kind === 'fold') return `F ${row.fold.label}`;
-  return `${row.kind === 'tiles' ? row.columns : '-'} ${names(placesOf(row)).join(' | ')}`;
+  return `${row.kind === 'tiles' ? row.places.length : '-'} ${names(placesOf(row)).join(' | ')}`;
 });
 
 describe('bestFirst', () => {
@@ -96,7 +96,7 @@ describe('listRows', () => {
     expect(kinds({ open: new Set() })).toEqual(['tiles', 'tiles']);
   });
 
-  it('opens on two large photographs, then three abreast, and lists what has none by name', () => {
+  it('opens on larger photographs, and lists what has none by name', () => {
     expect(shape(rowsOf({ places: [SCHONBRUNN, KUNSTHISTORISCHES, STEPHEN, LIMES, BELVEDERE, JUDENPLATZ] }))).toEqual([
       `2 ${SCHONBRUNN.name} | ${KUNSTHISTORISCHES.name}`,
       `3 ${STEPHEN.name} | ${LIMES.name} | ${BELVEDERE.name}`,
@@ -105,9 +105,9 @@ describe('listRows', () => {
     ]);
   });
 
-  it('stands two abreast on a narrow panel, and heads nothing where no place has a photograph', () => {
-    expect(shape(rowsOf({ places: [SCHONBRUNN, KUNSTHISTORISCHES, STEPHEN], columns: 2 })))
-      .toEqual([`2 ${SCHONBRUNN.name} | ${KUNSTHISTORISCHES.name}`, `2 ${STEPHEN.name}`]);
+  it('stands two abreast on a phone, and heads nothing where no place has a photograph', () => {
+    expect(shape(rowsOf({ places: [SCHONBRUNN, KUNSTHISTORISCHES, STEPHEN], width: 358 })))
+      .toEqual([`2 ${SCHONBRUNN.name} | ${KUNSTHISTORISCHES.name}`, `1 ${STEPHEN.name}`]);
     expect(shape(rowsOf({ places: [JUDENPLATZ] }))).toEqual([`- ${JUDENPLATZ.name}`]);
   });
 
@@ -122,7 +122,7 @@ describe('listRows', () => {
     expect(open.map(row => row.kind)).toEqual(['person', 'place', 'place']);
     expect(folded.map(row => row.kind)).toEqual(['person']);
     // The portrait in the head, its padding and its border.
-    expect(rowHeight(folded[0], 400)).toBe(PORTRAIT_SIZE + 17);
+    expect(rowHeight(folded[0])).toBe(PORTRAIT_SIZE + 17);
   });
 
   it('credits the map once where it gave an address of theirs', () => {
@@ -136,7 +136,7 @@ describe('listRows', () => {
   it('ends with what is folded, its places drawn only while it is open', () => {
     const fold = (open: boolean, key = 'tail:4'): Fold => ({ key, label: `Fold ${key}`, open, onToggle: () => {}, places: [KARLSKIRCHE] });
     expect(shape(rowsOf({ places: [STEPHEN], folds: [fold(false), fold(true, 'gone:6')] })))
-      .toEqual([`2 ${STEPHEN.name}`, 'F Fold tail:4', 'F Fold gone:6', `3 ${KARLSKIRCHE.name}`]);
+      .toEqual([`1 ${STEPHEN.name}`, 'F Fold tail:4', 'F Fold gone:6', `1 ${KARLSKIRCHE.name}`]);
   });
 
   it('keys every row apart, one place in the list and in a fold included', () => {
@@ -145,9 +145,33 @@ describe('listRows', () => {
     expect(new Set(keys).size).toBe(keys.length);
   });
 
-  it('guesses a photograph row by the width it is given', () => {
-    const [two] = rowsOf({ places: [SCHONBRUNN, STEPHEN] });
-    expect(rowHeight(two, 600)).toBeGreaterThan(rowHeight(two, 400));
-    expect(rowHeight(undefined, 400)).toBeGreaterThan(0);
+  /** The width a row's photographs take together, at its height and in the shapes they are drawn in. */
+  const widthOf = (row: Extract<ListRow, { kind: 'tiles' }>) =>
+    row.places.reduce((sum, each) => sum + drawnShape(each) * row.height, PHOTO_GAP * (row.places.length - 1));
+  const tilesOf = (rows: ListRow[]) => rows.filter(row => row.kind === 'tiles');
+
+  it('stands photographs of every shape in rows that fill the width, each row one height (#3700)', () => {
+    // Upright towers, a square, ordinary photographs and a panorama, as a city has them.
+    const shapes = [0.67, 1.5, 1, 1.33, 4.1, 0.75, 0.56, 1.5, 1.78, 0.67, 0.8, 1.33, 1.5];
+    const places = shapes.map((image_shape, i) => place(`Sight ${i}`, SQUARES, { image_shape }));
+    for (const width of [358, 525, 700]) {
+      const rows = tilesOf(rowsOf({ places, width }));
+      expect(rows.flatMap(row => row.places)).toHaveLength(places.length);
+      for (const row of rows.slice(0, -1)) {
+        expect(widthOf(row)).toBeCloseTo(width, 3);
+        expect(row.height).toBeGreaterThan(95);
+        expect(row.height).toBeLessThan(290);
+      }
+    }
+  });
+
+  it('ends on a row no higher than the rest, though one photograph is all it holds', () => {
+    const [row] = tilesOf(rowsOf({ places: [{ ...SCHONBRUNN, image_shape: 1.5 }], width: 358 }));
+    expect(row.height).toBe(150);
+    expect(rowHeight(row)).toBeGreaterThan(row.height);
+  });
+
+  it('draws a photograph in its own shape, trims the longest and the tallest, and takes 4 to 3 where nobody read it', () => {
+    expect([0.75, 1.5, 4.1, 0.4, undefined].map(image_shape => drawnShape({ image_shape }))).toEqual([0.75, 1.5, 2, 0.72, 4 / 3]);
   });
 });

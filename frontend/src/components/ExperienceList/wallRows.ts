@@ -27,7 +27,8 @@ export interface Fold {
 }
 
 export type ListRow =
-  | { kind: 'tiles'; key: string; places: ListedPlace[]; columns: number }
+  /** Photographs of one height, side by side. */
+  | { kind: 'tiles'; key: string; places: ListedPlace[]; height: number }
   | { kind: 'place'; key: string; place: ListedPlace }
   | { kind: 'heading'; key: string; text: string }
   | { kind: 'person'; key: string; person: PersonGroup }
@@ -119,15 +120,49 @@ export function bestFirst(places: readonly Experience[], kindId: number | null):
   return [...places].sort((a, b) => at(a).rank - at(b).rank || at(a).priority - at(b).priority);
 }
 
-/** Two large photographs to open on, then rows of `columns`. */
-function tileRows(places: readonly ListedPlace[], columns: number, group: string, opensLarge: boolean): ListRow[] {
+/** A list this wide or wider opens on photographs larger than the rest. */
+const WIDE_LIST = 480;
+/** How high a row of photographs wants to be, and the first of a wide list. */
+const ROW_HEIGHT = 150;
+const OPENING_HEIGHT = 210;
+/** Between two photographs of a row. */
+export const PHOTO_GAP = 14;
+/** A photograph is shown whole while its shape is between these; a taller or a longer one is trimmed to the nearer. */
+const [TALLEST, LONGEST] = [0.72, 2];
+/** The shape a photograph takes while nobody has read its own. */
+const UNREAD = 4 / 3;
+
+/** The shape a photograph is drawn in, its width over its height. */
+export const drawnShape = ({ image_shape }: Pick<Experience, 'image_shape'>): number =>
+  Math.min(LONGEST, Math.max(TALLEST, image_shape ?? UNREAD));
+
+/** How high a row of these stands when it fills the width. */
+const filledHeight = (row: readonly ListedPlace[], width: number): number =>
+  (width - PHOTO_GAP * (row.length - 1)) / row.reduce((sum, place) => sum + drawnShape(place), 0);
+
+/**
+ * How many of the places, from the first, stand in a row: as many as bring its height nearest the
+ * one wanted. Its photographs are one height, each as wide as its own shape asks (#3700).
+ */
+function rowLength(places: readonly ListedPlace[], width: number, wanted: number): number {
+  for (let count = 1; count < places.length; count++) {
+    const height = filledHeight(places.slice(0, count), width);
+    const withNext = filledHeight(places.slice(0, count + 1), width);
+    if (withNext <= wanted) return height - wanted < wanted - withNext ? count : count + 1;
+  }
+  return places.length;
+}
+
+/** The places as rows of photographs across the width. The last row is no higher than the rest, so it may end short. */
+function tileRows(places: readonly ListedPlace[], width: number, group: string, opensLarge: boolean): ListRow[] {
   const rows: ListRow[] = [];
   let from = 0;
   while (from < places.length) {
-    const inRow = opensLarge && from === 0 ? 2 : columns;
-    const row = places.slice(from, from + inRow);
-    rows.push({ kind: 'tiles', key: `${group}:${row[0].id}:${inRow}`, places: row, columns: inRow });
-    from += inRow;
+    const wanted = opensLarge && from === 0 && width >= WIDE_LIST ? OPENING_HEIGHT : ROW_HEIGHT;
+    const row = places.slice(from, from + rowLength(places.slice(from, from + 12), width, wanted));
+    from += row.length;
+    const height = filledHeight(row, width);
+    rows.push({ kind: 'tiles', key: `${group}:${row[0].id}:${row.length}`, places: row, height: from < places.length ? height : Math.min(height, wanted) });
   }
   return rows;
 }
@@ -136,11 +171,11 @@ const placeRow = (group: string) => (place: ListedPlace): ListRow =>
   ({ kind: 'place', key: `${group}:${place.id}:${place.under_person ?? ''}`, place });
 
 /** A set of places: a wall of the photographed, then the others, both in the order given. */
-function wall(places: readonly ListedPlace[], columns: number, group: string, opensLarge = false): ListRow[] {
+function wall(places: readonly ListedPlace[], width: number, group: string, opensLarge = false): ListRow[] {
   const pictured = places.filter(hasPhoto);
   const plain = places.filter(place => !hasPhoto(place));
   return [
-    ...tileRows(pictured, columns, group, opensLarge),
+    ...tileRows(pictured, width, group, opensLarge),
     ...(pictured.length > 0 && plain.length > 0 ? [{ kind: 'heading' as const, key: `${group}:plain`, text: 'Without a photo' }] : []),
     ...plain.map(placeRow(group)),
   ];
@@ -175,22 +210,22 @@ function withParts(rows: ListRow[], { partsOf, open, all }: UnfoldedWholes): Lis
   })]);
 }
 
-export function listRows({ places, kindId, columns, folds, foldedPeople, wholes }: {
+export function listRows({ places, kindId, width, folds, foldedPeople, wholes }: {
   places: readonly Experience[];
   /** The one kind on screen, or null for all of them. */
   kindId: number | null;
-  /** How many photographs stand side by side. */
-  columns: number;
+  /** The list's width, which its rows of photographs fill. */
+  width: number;
   folds: readonly Fold[];
   foldedPeople: ReadonlySet<string>;
   wholes: UnfoldedWholes;
 }): ListRow[] {
   const ordered = bestFirst(places, kindId);
-  const main = kindId === FAMOUS_PEOPLES_PLACES_KIND_ID ? byPerson(ordered, foldedPeople) : wall(ordered, columns, 'main', columns > 2);
+  const main = kindId === FAMOUS_PEOPLES_PLACES_KIND_ID ? byPerson(ordered, foldedPeople) : wall(ordered, width, 'main', true);
   return withParts([
     ...main,
     ...folds.flatMap((fold): ListRow[] => [
-      { kind: 'fold', key: fold.key, fold }, ...(fold.open ? wall(fold.places ?? [], columns, fold.key) : []),
+      { kind: 'fold', key: fold.key, fold }, ...(fold.open ? wall(fold.places ?? [], width, fold.key) : []),
     ]),
   ], wholes);
 }
@@ -201,10 +236,10 @@ export function placesOf(row: ListRow | undefined): readonly ListedPlace[] {
   return row?.kind === 'place' ? [row.place] : [];
 }
 
-/** A row's height before it is measured, from the list's width: a photograph is three high to four wide, over two or three lines. */
-export function rowHeight(row: ListRow | undefined, width: number): number {
+/** A row's height before it is measured: photographs stand over two or three lines of words. */
+export function rowHeight(row: ListRow | undefined): number {
   switch (row?.kind) {
-    case 'tiles': return (width / row.columns) * 0.75 + 66;
+    case 'tiles': return row.height + 66;
     case 'person': return 57;
     case 'fold': return 56;
     case 'heading': return 52;
