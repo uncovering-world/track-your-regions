@@ -700,12 +700,38 @@ OpenFreeMap once the map is near a city, and no lane fetches them
 (`UNSERVED_BASEMAP_HOSTS`). The relief is ours to serve, so it
 counts toward a page's `requests-except:openstreetmap.org` lines (ADR-0118).
 
+From zoom 8 the streets and rivers are named too, in letters the page cannot know
+beforehand, so the Latin Extended and Vietnamese files of both atlas faces come
+as well, 68 kB.
+
 Without a graphics chip, as Lighthouse runs here, the map blocks the page about
 twice as long as the flat one did. MapLibre builds a dozen shader programs for a
 globe with letters where the flat map had nine, and each takes 100 to 200 ms in
-software. With a chip it does not: in an ordinary Chrome with an integrated one,
-on the dev stack, the world and Europe blocked for 0 ms before and after, and the
-Prado for 81 ms before and 98 ms after.
+software. Medians of three runs of `perf:local` on 2026-12-27, before (e9280e67b)
+and after:
+
+| Page | blocked, ms | first screen's main element, ms | requests | kB |
+|------|-------------|---------------------------------|----------|----|
+| the world | 1 176 → 2 511 | 968 → 968 | 57 → 77 | 966 → 1 357 |
+| Europe | 920 → 2 232 | 1 186 → 1 576 | 56 → 72 | 1 250 → 1 477 |
+| the Prado | 1 833 → 3 073 | 2 555 → 2 290 | 95 → 107 | 1 974 → 2 174 |
+
+Europe's main element is another one now. It was the region's name, and it is the
+line that credits the map, which grew longer than the name and is drawn with the map.
+
+With a chip the two maps are alike. Medians of three loads each in an ordinary
+Chrome with an integrated chip (Radeon 890M), on the dev stack's data the same day:
+
+| Page | blocked, ms | the name is drawn, ms |
+|------|-------------|-----------------------|
+| the world | 0 → 0 | 120 → 140 |
+| Europe | 0 → 0 | 276 → 252 |
+| the Prado | 78 → 83 | 1 060 → 1 012 |
+
+The lane draws in software, so its lines for the map's pages are set from this
+map's own figures and watch for the next growth. Whether the map is quick enough is
+judged with a chip (#3692). A slow laptop and a real phone are not measured yet (#3717).
+#3718 judges these lines again, with what makes the pages heavy.
 
 ### A region's header paints before its map starts — 2026-12-14
 
@@ -1595,24 +1621,34 @@ kinds came in.
 | `resource-summary:script:size` | error | 620 000 B | 562 066 B transferred — every script the page loads at startup, whatever its chunks are called (+ ~5 %; was 925 000 B until #643). The admin screens' endpoints then grew the startup chunk week by week, to 589.8 kB on every page of the CI lane (#1862's run, 2026-10-22) and 590 021 B locally: a function the generated client defines stays in its module's chunk wherever it is called from. Since #1850 the `admin` operations are a module of their own that only the admin screens load, and the lane measures 586.9 kB on each of its four pages. The line stayed: it was already within 1 % of the page, and a saving smaller than its headroom earns no ratchet. It was 590 000 B until #2010 credited UNESCO's description wherever it is shown (CC BY-SA 4.0 asks for the credit on every surface that shows the text): `perf:local` then measured 590 476 B on each of its four pages on 2026-10-25, and the line moved with the measurement, as the admin panel's did for #1613, rather than refusing the next feature for a margin of bytes. It was 600 000 B until #2224 gave Discover a crowded city's tail and the fame order of a kind's list: `perf:local` measured 599 432 B on `main` on 2026-11-01, 568 B under the line, and 600 241 B on the branch on each of its four pages, the tail's read with the subregions and its rows in the list's window being Discover's, which the entry chunk carries. Splitting Discover out was measured before (above) and grows what the page loads, so the line moved with the measurement. It was 610 000 B until #2652 drew an area as its outline and a line as itself on both experience maps: the CI lane measured 609 943 B on `main`, 57 B under the line, and 611 796 B on the branch on each of its four pages. That drawing is the startup chunk's growth (§ the startup shared chunk's row above), and a lazy chunk for it was weighed there and is no saving, so the line moved with the measurement. The line stayed at #3658, whose heat in steps and rows read by view took Discover to 621 004 B in CI and, once the full-size picture and the setup steps were chunks of their own (`LazyPictureLightbox`, `SetupInstructions`), to 620 053 B in `perf:local`. The map itself then became a chunk (`RegionMapVT`, 42.6 kB raw), which Discover and the pages of text load without: with what the two maps share kept in one file (§ The shell's shared code in one chunk), Discover's scripts are 10 kB, gzip, under `main`'s on one machine's builds. The map screen asks for it as it mounts, beside the world views the map waits for anyway (`MainDisplay`). An open place's page as a chunk was weighed beside it and saved Discover 0.9 kB, since Discover draws most of its parts. |
 | `resource-summary:stylesheet:size` | error | 12 100 B | 11 503 B, the app's CSS with the `@font-face` rules in it (#653; 13 000 B over 12 377 B before, when the Google Fonts stylesheet was a second one) |
 | `resource-summary:font:size` | error | 58 000 B | 55 300 B, the two Latin faces the first paint drew (Figtree and Syne, served first-party since #653); since ADR-0324 a first paint in English draws three files of two faces, 34 332 B of Alegreya Sans and Atlas Serif together, so the measured size is under the line, and the line waits for a measurement before it ratchets. No `third-party` line beside it: on the fixture that row is 34 / 35 requests, every one the stack's own backend and tile server or the OpenStreetMap basemap, so a budget there would gate the stack's shape |
-| map view `/wv/9001` and Discover `/discover/wv/9001`: `requests-except:openstreetmap.org:size` | error | 715 000 B | 685 827 B on the map view on #2312's head, the heavier of the two, + ~4 %, the region and card pages' line (#2290). Everything the page fetched but the OpenStreetMap basemap, which held to within 5 B: 684 187–684 192 B on the map view and 681 426–681 431 B on Discover across nine CI runs on three heads with one frontend (603 342 B of script, #2257, #2267, #2271, 2026-11-03) |
-| map view: `requests-except:openstreetmap.org:count` | error | 54 | 42 requests on every one of those runs, under the count line the page carried before (#2290), a quarter of headroom — an N+1 shows up here as tens |
+| Discover `/discover/wv/9001`: `requests-except:openstreetmap.org:size` | error | 715 000 B | 685 827 B on the map view on #2312's head, the heavier of the two, + ~4 %, the region and card pages' line (#2290). Everything the page fetched but the OpenStreetMap basemap, which held to within 5 B: 684 187–684 192 B on the map view and 681 426–681 431 B on Discover across nine CI runs on three heads with one frontend (603 342 B of script, #2257, #2267, #2271, 2026-11-03) |
+| a page with no line of its own: `requests-except:openstreetmap.org:count` | error | 54 | 42 requests on the map view on every one of those runs, under the count line the page carried before (#2290), a quarter of headroom — an N+1 shows up here as tens |
 | Discover: `requests-except:openstreetmap.org:count` | error | 38 | 30 requests on every one of those runs, with the same quarter of headroom: the map view's 54 would let an N+1 of two dozen reads pass here (#2290) |
-| map view and Discover: `resource-summary:total:size` | warn | 845 000 B | 804 243 B on Discover, the heaviest of twenty-one CI runs on 2026-11-03, its 25 basemap tiles included (+ ~5 %). Read, not gated, since #2290: on one frontend the tiles weighed 120.9–122.6 kB, and on #2285, which changed no frontend file, the total reached 805 304 B and failed the lane at the error line of 805 000 B, which it carried until then over 765 698 B (1 140 000 B until #643) |
-| map view and Discover: `resource-summary:total:count` | warn | 67 | 52 / 53 requests on the map view / Discover, 12 / 25 of them tiles, with the quarter of headroom; an error line of 54 until #2290, over 42 / 43 once an anonymous read stopped paying a preflight (#1542) |
+| Discover: `resource-summary:total:size` | warn | 845 000 B | 804 243 B on Discover, the heaviest of twenty-one CI runs on 2026-11-03, its 25 basemap tiles included (+ ~5 %). Read, not gated, since #2290: on one frontend the tiles weighed 120.9–122.6 kB, and on #2285, which changed no frontend file, the total reached 805 304 B and failed the lane at the error line of 805 000 B, which it carried until then over 765 698 B (1 140 000 B until #643) |
+| Discover: `resource-summary:total:count` | warn | 67 | 52 / 53 requests on the map view / Discover, 12 / 25 of them tiles, with the quarter of headroom; an error line of 54 until #2290, over 42 / 43 once an anonymous read stopped paying a preflight (#1542) |
 | `largest-contentful-paint` | error | 2 000 ms | 1.33–1.49 s on the CI runner (1.38 / 1.39 s locally); network-simulated, so the least noisy timing |
 | `total-blocking-time` | error | 300 ms | 0–128 ms on the CI runner (229 ms locally, quiet); the noisiest number the lane has, hence the widest headroom |
 | `cumulative-layout-shift` | error | 0.02 | 0.001–0.006 / 0.000 on the CI runner |
 | `interactive` | error | 2 500 ms | 1.33–1.64 s on the CI runner (1.90 / 1.59 s locally) |
 | `categories:performance` | warn | 0.8 | informational — the composite score moves ±5 points on identical hardware and is not a gate |
-| region page `/wv/9001/r/9001` and card page `/wv/9001/r/9001/e/9001`: `requests-except:openstreetmap.org:size` | error | 715 000 B | 682 912 B, the heaviest of eighteen CI runs on #1641, #1644 and #1646 (+ ~5 %): everything the page fetched but the OpenStreetMap basemap, which held within 5 kB |
+| map root `/wv/9001`, its own lines: `requests-except:openstreetmap.org:size` and `:count` | error | 880 000 B, 84 | 836 311 B on 67 requests on #3714's head on CI (+ ~5 %, and the quarter of headroom on the count), 153 kB of it eleven tiles of the relief, which is ours to serve and so counts (§ The drawn ground). Discover keeps the shells' lines |
+| map root: `resource-summary:total:size` and `:count` | warn | 880 000 B, 84 | the same figures and the same lines as above: the map asks OpenStreetMap's tile server for nothing now, so all it fetches is what the lines above count |
+| map root and card page: `categories:performance` | warn | 0.6 | 0.65–0.66 and 0.68–0.69 over three runs each on #3714's head on CI; the score is mostly the blocking time above, and is no gate |
+| map root: `total-blocking-time`, `interactive` | warn | 1 850 ms, 3 500 ms | the globe is drawn in software here, so both follow the processor CI happens to give. The same page code took 1 290 ms and 2.87 s on one with a `benchmarkIndex` of 3 470, and 2 222 ms and 3.82 s on one of 2 400 (#3714). A limit loose enough for the second would let a third more work through on the first, so the lines that hold are the bytes and the requests, which no processor changes. Judged with a graphics chip instead (#3692) |
+| region page and card page: `resource-summary:font:size` | error | 126 000 B | 119 411 B on each of three runs of #3714 on CI (+ ~5 %): the fixture's region opens near enough for the names of streets and rivers |
+| region page `/wv/9001/r/9001` and card page `/wv/9001/r/9001/e/9001`: `requests-except:openstreetmap.org:size` | error | 812 000 B | 772 848 B on the card page on #3714's head (+ ~5 %), 119 kB of it letters and 17 kB a tile of the relief. It was 715 000 B over 682 912 B, the heaviest of eighteen CI runs on #1641, #1644 and #1646 (+ ~5 %): everything the page fetched but the OpenStreetMap basemap, which held within 5 kB |
 | both pages: `requests-except:openstreetmap.org:count` | error | 57 | 42 / 45 requests on the region / card page, the same on each of three CI runs on #1900, with the shells' quarter of headroom over the heavier. Was 105 over 44–122: the map flew to the region from the whole world and fetched Martin's vector tiles at every zoom the animation rendered; it now frames the region at once, and fetches the tiles of zoom 1 and of the region's zoom only (#1842) |
 | both pages: `resource-summary:total:size` and `:count` | warn | 1 065 000 B, 79 | 1 006 525–1 011 773 B on 60 / 63 requests on the region / card page on each of three CI runs of #1900, the basemap's 18 raster tiles included (+ ~5 %, and the quarter of headroom on the count). Was 2 200 000 B and 145 over 1 365 877–2 317 656 B on 108–132 requests, while a flight into the region fetched 34–52 tiles (#1842). Read, not gated, while the basemap is a public server's (#651) |
-| both pages: `largest-contentful-paint`, `total-blocking-time`, `interactive` | warn | the shells' 2 000 ms / 300 ms / 2 500 ms, as the pages' own lines | LCP 0.93–1.30 s, TBT 125–304 ms, TTI 1.51–1.78 s on the CI runner across #1641 and #1644. `error` once more CI runs show where they sit |
+| both pages: `largest-contentful-paint`, `total-blocking-time`, `interactive` | warn | 2 000 ms / 430 ms on the region page and 850 ms on the card page / 2 500 ms | TBT 295–340 and 654–713 ms on #3714's head on CI, where the atlas is drawn in software. Before it: LCP 0.93–1.30 s, TBT 125–304 ms, TTI 1.51–1.78 s on the CI runner across #1641 and #1644. `error` once more CI runs show where they sit |
 | region page: `cumulative-layout-shift` | warn | the shells' 0.02 | 0.011 on the CI runner, 0.001–0.017 on the mini PC |
 | card page: `cumulative-layout-shift` | error | the shells' 0.02 | 0.00005 on each of three runs on the mini PC, where main measured 0.259–0.309 (#1639) |
 
-The local run has its own file, `frontend/perf/lighthouse-budgets.local.json`,
+The local run has its own file, `frontend/perf/lighthouse-budgets.local.json`.
+Since the relief (§ The drawn ground) the map's pages have lines of their own in it,
+from the runs of 2026-12-27 on #3714 + ~5 % and a quarter on the counts: 1 425 000 B
+and 94 requests for the map root, 1 550 000 B and 88 for Europe, 2 285 000 B and 131
+for the Prado's card, and warnings for the time each blocks. Discover keeps the lines
+the map root had. The figures before the relief: the file came
 with the same script and stylesheet lines, a font line at 85 000 B — the
 real catalogue's names reach past Latin-1 (Łódź, Plzeň), which fetches each
 family's Latin Extended file beside the Latin one, 80.3 kB for the two — a
