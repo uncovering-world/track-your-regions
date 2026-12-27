@@ -14,20 +14,22 @@ import { isAnswerablePin } from '../../api/worldPoints';
 import type { Region } from '../../types';
 import type { AnchorPoint, FocusBbox } from '../../api/regions';
 
-/** The least zoom the whole world is shown at. */
+/** The zoom the whole world is shown at before the map has a size. */
 export const WORLD_ZOOM = 1;
 
-/** The side of the whole world at zoom 0, in CSS pixels: MapLibre's tile size. */
-const WORLD_SIZE_AT_ZOOM_0 = 512;
+/** Where the globe is turned to when it shows the whole world: Europe and Africa, with the Arctic out of the way. */
+export const WORLD_MIDDLE = { longitude: 15, latitude: 28 };
+/** The globe's width at zoom 0, in CSS pixels, and how much of the map's shorter side it fills. */
+const GLOBE_AT_ZOOM_0 = 157;
+const GLOBE_FILLS = 0.92;
 
-/**
- * The zoom at which the map shows the whole world once: `WORLD_ZOOM`, or more on
- * a container wider or taller than the world drawn at that zoom (1 024 px at zoom
- * 1, doubling per level), so a wide screen shows no continent twice.
- */
-export function wholeWorldZoom({ clientWidth, clientHeight }: Pick<HTMLElement, 'clientWidth' | 'clientHeight'>): number {
-  return Math.max(WORLD_ZOOM, Math.log2(Math.max(clientWidth, clientHeight) / WORLD_SIZE_AT_ZOOM_0));
+/** The zoom at which the whole globe stands with a little air round it in what a phone's sheet, `covered` pixels high, leaves of the map. */
+export function wholeWorldZoom({ clientWidth, clientHeight }: Pick<HTMLElement, 'clientWidth' | 'clientHeight'>, covered = 0): number {
+  return Math.max(0, Math.log2((Math.min(clientWidth, clientHeight - covered) * GLOBE_FILLS) / GLOBE_AT_ZOOM_0));
 }
+
+/** That zoom for a map on the screen, whose own padding is the strip the sheet covers. */
+const globeZoomIn = (map: Pick<MapRef, 'getContainer' | 'getPadding'>) => wholeWorldZoom(map.getContainer(), map.getPadding().bottom);
 
 /** The room left round a framed selection: the usual 60 or 100 px, and less on a phone's low map, where it would take most of it. */
 export function framePadding(map: Pick<MapRef, 'getContainer'>, room: number): number {
@@ -45,9 +47,9 @@ export function framePadding(map: Pick<MapRef, 'getContainer'>, room: number): n
  * map frames the selection at once. From a region it flies, since the movement
  * says where the next region lies.
  */
-export function selectionDuration(map: Pick<MapRef, 'getZoom' | 'getContainer'>, flight: number): number {
+export function selectionDuration(map: Pick<MapRef, 'getZoom' | 'getContainer' | 'getPadding'>, flight: number): number {
   // A hundredth of a level absorbs the float the clamp leaves behind.
-  return map.getZoom() <= wholeWorldZoom(map.getContainer()) + 0.01 ? 0 : flight;
+  return map.getZoom() <= globeZoomIn(map) + 0.01 ? 0 : flight;
 }
 
 /**
@@ -64,7 +66,7 @@ export function selectionDuration(map: Pick<MapRef, 'getZoom' | 'getContainer'>,
  */
 export function openingView(area: HTMLElement | null, box: FocusBbox | null | undefined, covered = 0) {
   const padding = { top: 0, right: 0, left: 0, bottom: covered };
-  if (!area || !box) return { longitude: 0, latitude: 15, zoom: area ? wholeWorldZoom(area) : WORLD_ZOOM, padding };
+  if (!area || !box) return { ...WORLD_MIDDLE, zoom: area ? wholeWorldZoom(area, covered) : WORLD_ZOOM, padding };
   const { bounds, maxZoom } = boxToFrame(box);
   const room = framePadding({ getContainer: () => area }, 60);
   const high = room + covered / 2;
@@ -296,8 +298,8 @@ export function useMapInteractions({
 
     if (isCustomWorldView && prevRegionIdRef.current !== undefined && currentRegionId === null) {
       mapRef.current.flyTo({
-        center: [0, 15],
-        zoom: wholeWorldZoom(mapRef.current.getContainer()),
+        center: [WORLD_MIDDLE.longitude, WORLD_MIDDLE.latitude],
+        zoom: globeZoomIn(mapRef.current),
         duration: 500,
       });
     }

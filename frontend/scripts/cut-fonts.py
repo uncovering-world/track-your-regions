@@ -12,6 +12,7 @@ Python ones cover cv-python/ and db/.
 """
 
 import sys
+from collections.abc import Iterable
 from pathlib import Path
 
 from fontTools import subset
@@ -38,12 +39,14 @@ SUBSETS = {
     'cyrillic-ext': 'U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F',
 }
 
-# The TTF, the name of its cut, and whether the font's own names stay in it. Charis's licence keeps
-# that name for files nobody has cut, so its cut carries none and is served as Atlas Serif.
+# The TTF, the name of its cut, whether the font's own names stay in it, and the scripts it is cut to.
+# Charis's licence keeps that name for files nobody has cut, so its cut carries none and is served as
+# Atlas Serif. Its italic letters the water on the map, whose names come in Latin letters.
 FACES = [
-    ('AlegreyaSans-Medium.ttf', 'alegreya-sans-v28-500', True),
-    ('AlegreyaSans-Bold.ttf', 'alegreya-sans-v28-700', True),
-    ('CharisSIL-Regular.ttf', 'atlas-serif-v2-400', False),
+    ('AlegreyaSans-Medium.ttf', 'alegreya-sans-v28-500', True, SUBSETS),
+    ('AlegreyaSans-Bold.ttf', 'alegreya-sans-v28-700', True, SUBSETS),
+    ('CharisSIL-Regular.ttf', 'atlas-serif-v2-400', False, SUBSETS),
+    ('CharisSIL-Italic.ttf', 'atlas-serif-v2-400-italic', False, ('latin', 'latin-ext', 'vietnamese')),
 ]
 
 
@@ -55,9 +58,9 @@ def lining_figures(font: TTFont) -> None:
                 table.cmap[code] = f'{glyph}.lf'
 
 
-def cut(source: Path, name: str, names_stay: bool) -> None:
+def cut(source: Path, name: str, names_stay: bool, scripts: Iterable[str]) -> None:
     """Write one file for each script subset of a face."""
-    for script, unicodes in SUBSETS.items():
+    for script in scripts:
         options = subset.Options()
         options.flavor = 'woff2'
         options.hinting = False
@@ -67,11 +70,11 @@ def cut(source: Path, name: str, names_stay: bool) -> None:
         font = TTFont(source)
         lining_figures(font)
         subsetter = subset.Subsetter(options)
-        subsetter.populate(unicodes=subset.parse_unicodes(unicodes))
+        subsetter.populate(unicodes=subset.parse_unicodes(SUBSETS[script]))
         subsetter.subset(font)
         subset.save_font(font, OUT / f'{name}-{script}.woff2', options)
 
 
 if __name__ == '__main__':
-    for file, name, names_stay in FACES:
-        cut(Path(sys.argv[1]) / file, name, names_stay)
+    for file, name, names_stay, scripts in FACES:
+        cut(Path(sys.argv[1]) / file, name, names_stay, scripts)

@@ -1,7 +1,7 @@
 # ADR-0314: A traveller's screen is the map and one still panel, and green says only "I was here"
 
 **Date:** 2026-12-24
-**Status:** Accepted — decision 7 replaced by [ADR-0324](0324-the-interface-is-set-in-alegreya-sans-and-titles-in-charis.md): the interface is set in Alegreya Sans and titles in Charis; the heat's colour in decision 4 replaced by [ADR-0333](0333-the-heat-is-stepped-and-madder.md)
+**Status:** Accepted — decision 7 replaced by [ADR-0324](0324-the-interface-is-set-in-alegreya-sans-and-titles-in-charis.md): the interface is set in Alegreya Sans and titles in Charis; the faded street tiles in decision 5 replaced by [ADR-0315](0315-the-travellers-map-is-a-relief-globe-of-our-own-and-streets-come-in-near.md); the heat's colour in decision 4 replaced by [ADR-0333](0333-the-heat-is-stepped-and-madder.md)
 
 ---
 

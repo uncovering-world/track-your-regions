@@ -165,8 +165,8 @@ export const heatmapLayer: HeatmapLayerProps = {
     'heatmap-intensity': heatIntensity(1),
     'heatmap-color': HEAT.light,
     // Fades out across the same band the markers fade in over, so the two cross
-    // rather than hand over at a line. Never quite solid: the street tiles'
-    // names are under it.
+    // rather than hand over at a line. Never quite solid: the relief
+    // is under it.
     'heatmap-opacity': ['interpolate', ['linear'], ['zoom'],
       0, 0.78, MARKER_FADE_START, 0.78, HEATMAP_MAX_ZOOM, 0],
   },

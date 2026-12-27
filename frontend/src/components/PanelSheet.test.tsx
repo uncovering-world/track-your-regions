@@ -136,6 +136,10 @@ describe('the heights', () => {
     expect(mapCovered('full', FRAME)).toBe(mapCovered('half', FRAME));
   });
 
+  it('cover the map no less than the sheet as it is drawn, whose height is a share of the screen', () => {
+    expect(mapCovered('half', 844)).toBeGreaterThanOrEqual(844 * 0.62);
+  });
+
   it('are never taller than a screen turned on its side', () => {
     expect(sheetPixels('low', 150)).toBe(150);
     expect(nearestStop(150, 150)).not.toBeUndefined();
