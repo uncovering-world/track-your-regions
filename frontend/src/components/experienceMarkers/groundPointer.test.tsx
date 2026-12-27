@@ -214,12 +214,13 @@ const markers: MarkerData[] = [
   {
     id: '2001-71', experienceId: berlinEstates.id, experienceIds: [berlinEstates.id], locationId: 71, experience: berlinEstates,
     longitude: 13.5583, latitude: 52.4136, locationName: 'Gartenstadt Falkenberg',
+    words: { title: 'Gartenstadt Falkenberg', under: `Part of ${berlinEstates.name}`, isPart: true },
     location: { id: 71, name: 'Gartenstadt Falkenberg', image_url: FALKENBERG_PICTURE } as unknown as ExperienceLocation,
     ground: { shape: 'area', pin: [13.5583, 52.4136], extent: [13.5560, 52.4120, 13.5610, 52.4150], shape_min_zoom: 14 },
   },
   {
     id: '591-null', experienceId: meidanEmam.id, experienceIds: [meidanEmam.id], locationId: null, experience: meidanEmam,
-    longitude: PIN[0], latitude: PIN[1], locationName: null,
+    longitude: PIN[0], latitude: PIN[1], locationName: null, words: { title: meidanEmam.name, under: null, isPart: false },
     ground: { shape: 'area', pin: PIN, extent: [51.6760, 32.6550, 51.6786, 32.6600], shape_min_zoom: 11 },
   },
 ];

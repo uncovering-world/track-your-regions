@@ -62,7 +62,7 @@ vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
 vi.mock('../hooks/useGroundsInView', () => ({ useGroundsInView: () => ({ [MEIDAN_EMAM.id]: SQUARE_SHAPE }) }));
 vi.mock('../hooks/useRegionLocations', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../hooks/useRegionLocations')>()),
-  useRegionLocations: () => ({ locationsByExperience: {}, groundsByExperience: { [MEIDAN_EMAM.id]: SQUARE_GROUND } }),
+  useRegionLocations: () => ({ locationsByExperience: PARTS, groundsByExperience: { [MEIDAN_EMAM.id]: SQUARE_GROUND } }),
 }));
 
 import { ExperienceMarkers } from './ExperienceMarkers';
@@ -82,6 +82,9 @@ const SQUARE_SHAPE: GroundShape = {
   type: 'MultiPolygon',
   coordinates: [[[[51.6760, 32.6550], [51.6786, 32.6550], [51.6786, 32.6600], [51.6760, 32.6600], [51.6760, 32.6550]]]],
 };
+
+/** The square's list row unfolded: a part of it with its own name. */
+const PARTS = { 591: [{ id: 700, experience_id: 591, name: 'Ali Qapu', external_ref: null, longitude: 51.6767, latitude: 32.6573, in_region: true }] };
 
 let actions: ReturnType<typeof useHoverActions>;
 function GrabActions() {
@@ -117,6 +120,12 @@ describe("a row's hover in Map mode (#2772)", () => {
 
     act(() => actions.setHoveredFromList(null));
     expect(map.calls.setFeatureState.at(-1)).toEqual([{ source: 'exp-ground', id: MEIDAN_EMAM.id }, { hovered: false }]);
+  });
+
+  it("heads the card of a part's row with the part, as its dot does (#3684)", () => {
+    mount();
+    act(() => actions.setHoveredFromList(MEIDAN_EMAM.id, 700));
+    expect(actions.store.getState().hoverPreview?.words).toEqual({ title: 'Ali Qapu', under: 'Part of Meidan Emam, Esfahan', isPart: true });
   });
 
   it('rings the Shah Mosque at every zoom, and marks no outline', () => {

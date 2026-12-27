@@ -28,6 +28,8 @@ import type { RowMarks } from '../components/shared/OpeningMarks';
 export interface HoverPreview {
   experienceId: number;
   experienceName: string;
+  /** What the dot is called, and the whole it is a part of (`dotWords`); absent where only the object is named. */
+  words?: { title: string; under: string | null };
   /** What the place is, in a line under its name (#1795). */
   subtitle?: string | null;
   /** Whether that line says who a famous person was, and so may take two (`PlaceSubtitle`). */

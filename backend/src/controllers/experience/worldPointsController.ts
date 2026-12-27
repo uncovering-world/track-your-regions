@@ -66,6 +66,7 @@ import { TODAY } from '../../db/readDays.js';
 import { bboxIntersectsSql, parseBbox } from '../../db/bboxEnvelopes.js';
 import { nameInKind, namingLivesSql, type NamingLife } from '../../db/lifePlaceNames.js';
 import { overPlacePins, pinNameSql, pinRoughSql, type PlacePinArm } from '../../db/placePins.js';
+import { castGroupSql } from '../../db/visits.js';
 
 /**
  * Decimals a coordinate is rounded to, per tier.
@@ -167,6 +168,8 @@ interface PointRow {
   experience_name?: string;
   /** The lives the map of Famous people's places names it by (`namingLivesSql`); absent on every other map. */
   naming_lives?: NamingLife[] | null;
+  /** One of the casts of a work, whose pin is called by the work. */
+  is_cast?: boolean;
   kind_id?: number | null;
   type?: string | null;
   kinds?: PointKind[];
@@ -208,6 +211,8 @@ function selectSql(
       kindsJoined ? `COALESCE(wk.kinds, '[]'::json) AS kinds` : `${placeShownKindsSql('e', TODAY)} AS kinds`,
       // Whether the source placed it only roughly (#1912), which the pin draws as a ring.
       `${pinRoughSql(source.pin)} IS NOT NULL AS approximate`,
+      // A cast is called by its work (ADR-0232 decision 4); only a whole's places can be casts.
+      `${arm === 0 ? 'false' : castGroupSql('e.id')} AS is_cast`,
     );
   }
   return columns.join(',\n        ');
@@ -451,5 +456,7 @@ function toColumns(rows: PointRow[], kindId: number | null, truncated = false): 
       if (answer.approximate) answer.approximate[index] = row.approximate === true;
     }
   }
+  const casts = rows.filter(row => row.is_cast).map(row => row.place_id);
+  if (casts.length > 0) answer.casts = casts;
   return answer;
 }

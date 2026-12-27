@@ -47,6 +47,7 @@ import { buildGroundFeatures, GROUND_ORDER, GROUND_PROMOTE_ID, SOURCE_GROUND } f
 import { markHoveredGround } from './experienceMarkers/groundPointer';
 import { GroundChooser } from './experienceMarkers/GroundChooser';
 import { partOfPin } from './experienceMarkers/partOfPin';
+import { dotWords } from './experienceMarkers/dotWords';
 import { GroundCredit } from './experienceMarkers/GroundCredit';
 import { ownPoint } from '../utils/placePosition';
 import {
@@ -99,10 +100,13 @@ function tryHoverSpecificLocation(
   const ground = loc.id === expId ? undefined : grounds[loc.id];
   const exp = getExperienceById(expId);
   if (exp) {
+    // Called what its dot is called (#3684).
+    const words = dotWords(exp, loc, places.length);
     setHoverPreview({
       experienceId: exp.id,
       experienceName: exp.name,
-      ...subtitleOf(exp),
+      words,
+      ...(words.isPart ? {} : subtitleOf(exp)),
       locationId: loc.id,
       locationName: pinLabel(loc, places.length),
       kindName: placeKindNames(exp),

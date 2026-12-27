@@ -28,6 +28,7 @@ import {
   groundHoverKey, groundsUnderPointer, markHoveredGround, placeIds, wireGroundHover, type GroundUnder,
 } from './groundPointer';
 import type { MarkerData } from './buildMarkers';
+import { dotLabel, dotWords } from './dotWords';
 import type { HoverPreview } from '../../hooks/useHoverContext';
 import type { Experience, ExperienceLocation } from '../../api/experiences';
 import { placeKindNames } from '../../utils/placeKinds';
@@ -35,27 +36,14 @@ import { pointPicture } from '../../utils/pointPicture';
 import { subtitleOf } from '../shared/lifeWords';
 import { marksOfRow } from '../shared/OpeningMarks';
 
-/**
- * Popup body for a marker: the name as text, never as markup.
- *
- * `setHTML` would interpolate it raw, and the name is not ours — sources ship
- * markup in it (20 rows in a development database carry tags such as
- * `<em>Stato da Terra</em>`) and curators can edit it, which makes anything
- * stored there executable. Built as a DOM node so the browser cannot read it as
- * anything but text.
- */
-function buildPopupContent(name: string): HTMLElement {
-  const strong = document.createElement('strong');
-  strong.textContent = name;
-  return strong;
-}
-
 /** The pin's hover card for a marker, described at `at`: its own point, or the pointer on its ground. */
 function previewOfMarker(marker: MarkerData, at: [number, number]): HoverPreview {
   return {
     experienceId: marker.experienceId,
     experienceName: marker.experience.name,
-    ...subtitleOf(marker.experience),
+    words: marker.words,
+    // The line is about the whole, and a part's card is headed by the part.
+    ...(marker.words.isPart ? {} : subtitleOf(marker.experience)),
     locationId: marker.locationId,
     locationName: marker.locationName,
     kindName: placeKindNames(marker.experience),
@@ -208,15 +196,15 @@ export function useMarkerInteractions({
       // A pin over an outline answers for itself, and the outline is not hovered.
       markHoveredGround(map, []);
 
+      const marker = markersRef.current.find(
+        m => m.experienceId === experienceId && (locationId == null || m.locationId === locationId));
       popup
         .setLngLat(coordinates)
-        .setDOMContent(buildPopupContent(pin.name))
+        .setDOMContent(dotLabel(marker?.words ?? { title: pin.name, under: null }))
         .addTo(map);
 
       // Tell the hover store, which is what draws the row and the card.
       setHoveredRef.current(experienceId, locationId);
-      const marker = markersRef.current.find(
-        m => m.experienceId === experienceId && (locationId == null || m.locationId === locationId));
       if (marker) setHoverPreview(previewOfMarker(marker, [marker.longitude, marker.latitude]));
     };
 
@@ -255,11 +243,13 @@ export function useMarkerInteractions({
       mapCurrentHoveredKey = key;
       setHoverData(EMPTY_FC);
       markHoveredGround(map, placeIds(places));
-      popup.setDOMContent(buildPopupContent(groundPopupName(places))).addTo(map);
+      const preview = groundPreview(places, at);
+      const words = places.length === 1 ? preview?.words : undefined;
+      popup.setDOMContent(dotLabel(words ?? { title: groundPopupName(places), under: null })).addTo(map);
 
       const [first] = places;
       setHoveredRef.current(first.experienceId, first.locationId ?? null);
-      setHoverPreview(groundPreview(places, at));
+      setHoverPreview(preview);
     };
 
     /** The pointer has left the grounds: what they set comes down, and a pin's hover is left to the pin. */
@@ -280,9 +270,18 @@ export function useMarkerInteractions({
       // A dot over an outline answers for itself, as a pin does.
       markHoveredGround(map, []);
 
+      // The point as the region's batch holds it, whether or not a pin draws it: the highlight shows
+      // the selected object's places, out-of-region ones included.
+      const point = selExpId == null || locationId == null ? null : getLocationRef.current(selExpId, locationId);
+      // Where a pin draws the point too, the dot is called what the pin is: a place listed by itself says its whole.
+      const pin = markersRef.current.find(m => m.experienceId === selExpId && m.locationId === locationId);
+      const words = pin?.words ?? (exp && (point && dot.name
+        ? dotWords(exp, point, 2)
+        : { title: exp.name, under: dot.name && dot.name !== exp.name ? dot.name : null, isPart: false }));
+
       popup
         .setLngLat(coordinates)
-        .setDOMContent(buildPopupContent(dot.name || exp?.name || ''))
+        .setDOMContent(dotLabel(words ?? { title: dot.name, under: null }))
         .addTo(map);
 
       if (selExpId == null) return;
@@ -291,7 +290,8 @@ export function useMarkerInteractions({
       setHoverPreview({
         experienceId: exp.id,
         experienceName: exp.name,
-        ...subtitleOf(exp),
+        words,
+        ...(words?.isPart ? {} : subtitleOf(exp)),
         locationId,
         locationName: dot.name || null,
         kindName: placeKindNames(exp),
@@ -300,10 +300,7 @@ export function useMarkerInteractions({
         findsCount: exp.finds_count,
         marks: marksOfRow(exp),
         castGroup: exp.cast_group,
-        // The point as the region's batch holds it, whether or not a
-        // pin draws it: the highlight shows the selected object's
-        // places, out-of-region ones included.
-        ...pointPicture(exp, locationId == null ? null : getLocationRef.current(selExpId, locationId)),
+        ...pointPicture(exp, point),
         longitude: coordinates[0],
         latitude: coordinates[1],
       });

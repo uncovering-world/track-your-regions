@@ -8,10 +8,13 @@ import { PICTURE_REST_MS, useWorldPointInteractions } from './useWorldPointInter
 import { fetchExperiencePicture } from '../../api/experiences';
 import type { HoverPreview } from '../../hooks/useHoverContext';
 
+/** The label at the pointer, line by line. */
+const said = vi.hoisted(() => ({ lines: [] as (string | null)[] }));
+
 vi.mock('maplibre-gl', () => ({
   Popup: class {
     setLngLat() { return this; }
-    setDOMContent() { return this; }
+    setDOMContent(label: HTMLElement) { said.lines = [...label.children].map(line => line.textContent); return this; }
     addTo() { return this; }
     remove() { return this; }
   },
@@ -176,6 +179,32 @@ describe('useWorldPointInteractions — the hover card picture', () => {
     await vi.advanceTimersByTimeAsync(0);
 
     expect(lastPreview()).toBeNull();
+  });
+
+  it('heads a part by its own name, and a cast of a work by the work (#3684)', () => {
+    const moveOnto = mount();
+    const named = (feature: MapGeoJSONFeature, more: object) => ({ ...feature, properties: { ...feature.properties, ...more } }) as MapGeoJSONFeature;
+    moveOnto(named(tartu, { name: 'Tartu Observatory' }));
+    expect(said.lines).toEqual(['Tartu Observatory', 'Part of Struve Geodetic Arc']);
+    moveOnto(named(pin(6977, 9003, 'Maman', [-2.93, 43.27]), { name: 'Bilbao', isCast: true }));
+    expect(said.lines).toEqual(['Maman', 'Bilbao']);
+    moveOnto(named(pin(9004, 9004, 'Cologne Cathedral', [6.96, 50.94]), { name: 'Cologne Cathedral' }));
+    expect(said.lines).toEqual(['Cologne Cathedral']);
+  });
+
+  it('tells the parts with no name of their own apart by where they stand', () => {
+    const moveOnto = mount();
+    const unnamed = (id: number, at: [number, number]) => {
+      const feature = pin(6977, id, 'Via Appia. Regina Viarum', at);
+      return { ...feature, properties: { ...feature.properties, name: null } } as unknown as MapGeoJSONFeature;
+    };
+    moveOnto(unnamed(9005, [12.52, 41.85]));
+    expect(said.lines).toEqual(['Via Appia. Regina Viarum', '41.85000, 12.52000']);
+    moveOnto(unnamed(9006, [13.25, 41.29]));
+    expect(said.lines).toEqual(['Via Appia. Regina Viarum', '41.29000, 13.25000']);
+    const named = unnamed(9007, [16.2, 41.13]);
+    moveOnto({ ...named, properties: { ...named.properties, name: 'Via Appia. Regina Viarum' } } as unknown as MapGeoJSONFeature);
+    expect(said.lines).toEqual(['Via Appia. Regina Viarum', '41.13000, 16.20000']);
   });
 
   it('never draws an answer on a place the pointer has left', async () => {
