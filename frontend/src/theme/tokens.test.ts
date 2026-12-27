@@ -47,6 +47,13 @@ describe.each(['light', 'dark'] as const)('on the %s map', (mode) => {
     }
   });
 
+  it('the names of regions, waters and mountains read on the land, and of a visited region on its glow', () => {
+    const { name, water, shape, beenName, beenHalo, land } = MAP[mode];
+    for (const [ink, under] of [[name, land], [water, land], [shape, land], [beenName, beenHalo]]) {
+      expect([ink, getContrastRatio(ink, under) >= 4.5]).toEqual([ink, true]);
+    }
+  });
+
   it('a visited place is told from the others by its lightness, not by its colour alone', () => {
     for (const { place, been } of [PIN, GROUND[mode]]) expect(getContrastRatio(place, been)).toBeGreaterThanOrEqual(3);
     expect(getContrastRatio(GROUND[mode].been, MAP[mode].land)).toBeGreaterThanOrEqual(3);

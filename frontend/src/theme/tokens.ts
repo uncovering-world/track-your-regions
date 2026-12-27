@@ -151,7 +151,7 @@ export interface MapTokens {
 export const MAP: Record<'light' | 'dark', MapTokens> = {
   light: {
     land: '#eeead4', sea: '#c3dce0', river: '#7fb0c0', wood: '#cddbb0', town: '#e6d8bd', building: '#cfb691', buildingEdge: '#a98b66', road: '#fbf7ea',
-    been: '#1f6b41', beenName: '#0d3a20', beenHalo: '#a9c79f', ink: '#2a2620', border: '#9a634b', name: '#6b3f2a', water: '#1f6480', shape: '#574e3e', halo: '#f1ead4', space: '#e9eeeb',
+    been: '#1f6b41', beenName: '#0d3a20', beenHalo: '#a9c79f', ink: '#2a2620', border: '#9a634b', name: '#45261a', water: '#1f6480', shape: '#574e3e', halo: '#f1ead4', space: '#e9eeeb',
     heat: ['#eadbb9', '#e5c8a3', '#dbaf8b', '#cb9274', '#b6715c', '#964c44'],
   },
   dark: {
