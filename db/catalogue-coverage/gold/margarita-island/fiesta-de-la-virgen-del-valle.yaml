@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fiesta-de-la-virgen-del-valle
+ids: {wikidata: Q142432298}
+statements:
+  name: Fiesta de la Virgen del Valle
+  alias: [Día de la Virgen del Valle]
+  shape: none
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > El Valle del Espíritu Santo
+  held_at:
+    - {value: basilica-de-nuestra-senora-del-valle, source: "https://eldiario.com/2026/09/08/celebracion-virgen-del-valle/"}
+    - {value: pampatar, source: "https://eldiario.com/2026/09/08/barloventeo-virgen-del-valle/", note: "the Barloventeo, the procession of boats in its bay on the same day"}
+  season: {value: "held:09-01/09-08", source: "https://eldiario.com/2025/09/02/calendario-celebraciones-virgen-del-valle-isla-de-margarita/", note: "from the day the image is brought down to its feast"}
+  season_rule: {value: "Every year from 1 to 8 September, with the chief day on 8 September; masses go on to the octave on 15 September, and on 8 December the image is taken up again", source: "https://eldiario.com/2025/09/02/calendario-celebraciones-virgen-del-valle-isla-de-margarita/"}
+  occurrence: {from: "2026-09-08", until: "2026-09-08", source: "https://eldiario.com/2026/09/08/celebracion-virgen-del-valle/", note: "the chief day"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Virgen_del_Valle_(Venezuela)"
+  picture: {value: "Dia Virgen del Valle.jpg", note: "the crowd before the basilica, by 2005"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://eldiario.com/2025/09/02/calendario-celebraciones-virgen-del-valle-isla-de-margarita/"
+  - "https://eldiario.com/2026/09/08/celebracion-virgen-del-valle/"
+  - "https://eldiario.com/2026/09/08/barloventeo-virgen-del-valle/"
+  - "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_El_Valle"
+  - "https://es.wikipedia.org/wiki/Virgen_del_Valle_(Venezuela)"
+  - "https://es.wikivoyage.org/wiki/Isla_de_Margarita"
+  - "https://commons.wikimedia.org/wiki/File:Dia_Virgen_del_Valle.jpg"
+unmodelled:
+  - fact: "By the Spanish article the feast is kept on 8 September because the image was crowned on that day in 1911"
+    class: first-date
+    missing: "the year a recurring feast was first held; occurrence holds the days of one edition"
+notes: |
+  The greatest feast of the island, for the Virgin who is patron of eastern Venezuela and its fishermen. Pilgrims come from the whole country. Masses are said through the night, at midnight and 2:30, the bishop's mass is at 8:00, and at 17:00 the image is carried through El Valle del Espíritu Santo. On each day of the feast it wears a robe made of cloth the faithful have given. Spanish Wikivoyage ties the day to the birth of Mary, and not to the crowning of 1911.
+  Off Pampatar more than 800 boats decked with flowers and flags sailed in the Barloventeo of 2026. The mayor said that a family of the island had begun it about 29 years before.
+  In 2026 the bishop left out the fireworks and the lights on the front of the church, for the victims of the earthquakes of 24 June on the mainland. Since 2011 the chief mass has been held outdoors on the ground beside the church (English article).
+  By the programme of 2025 the church was to close at noon on the eve to be decorated.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: playa-puerto-cruz
+ids: {wikidata: Q7203154}
+statements:
+  name: Playa Puerto Cruz
+  shape: area
+  outline: {osm: way/88090979}
+  location: {lat: 11.12487, lon: -63.92773}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Gómez, source: "https://elsoldemargarita.com.ve/posts/post/id:190302", note: "beside Pedro González, a village of that municipality"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Playa_Puerto_Cruz"
+  picture: {value: "Playa Puerto Cruz.JPG", note: "the beach from the lighthouse, with the hotels behind, in August 2006"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Playa_Puerto_Cruz"
+  - "https://es.wikipedia.org/wiki/Playa_Puerto_Cruz"
+  - "https://www.venezuelatuya.com/margarita/norte.htm"
+  - "https://www.venezuelatuya.com/margarita/playas.htm"
+  - "https://elsoldemargarita.com.ve/posts/post/id:190302"
+  - "https://elsoldemargarita.com.ve/posts/post/id:137460"
+  - "https://commons.wikimedia.org/wiki/File:Playa_Puerto_Cruz.JPG"
+unmodelled: []
+notes: |
+  A white beach about a kilometre long on the north coast, near Pedro González and beside the hotel Dunes. The water is open sea, rather deep and a little cold, with moderate to strong waves.
+  A lighthouse stands on one of the two hills that close the bay; one climbs to it from the next beach, Playa Zaragoza, and sees both. The beach can also be seen whole from the road.
+  Films and advertisements have been shot here. A small wooden tower that stood on the sand was swept away by a swell in November 2004.
+  No page of 2025 or 2026 read speaks of this beach.

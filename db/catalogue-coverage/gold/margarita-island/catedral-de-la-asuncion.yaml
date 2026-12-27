@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: catedral-de-la-asuncion
+ids: {wikidata: Q15207978}
+statements:
+  name: Catedral de Nuestra Señora de La Asunción
+  alias: [La Asunción Cathedral, Catedral de Margarita, Cathedral of Our Lady of the Assumption]
+  shape: point
+  location: {lat: 11.02973, lon: -63.86679}
+  address: {value: "Between Calle Independencia, Calle Cedeño and Bulevar 5 de Julio, La Asunción", source: "https://iamvenezuela.org/2019/04/5-antiguas-iglesias-de-venezuela/"}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > La Asunción
+  within: {value: la-asuncion, source: "https://es.wikipedia.org/wiki/Catedral_de_Nuestra_Señora_de_la_Asunción_(La_Asunción)"}
+  stood:
+    - {from: "1621", source: "https://iamvenezuela.org/2017/06/se-estremecen-los-cimientos-de-la-catedral-de-la-asuncion/", note: "the present church, finished; so three pages, while the English article on the town has 1612 and an author quoted by IAM Venezuela 1617"}
+    - {from: "1571", until: "1602~", reason: destroyed, source: "https://en.wikipedia.org/wiki/La_Asunción_Cathedral", note: "the first church, broken by the French; it was reported in ruins in 1602. The Spanish article gives both 1540 and 1571 for its beginning"}
+  construction:
+    - {from: "1609", until: "1621", source: "https://iamvenezuela.org/2017/06/se-estremecen-los-cimientos-de-la-catedral-de-la-asuncion/", note: "the present church, under Governor Bernardo Vargas Machuca"}
+    - {until: "1599", source: "https://es.wikipedia.org/wiki/Catedral_de_Nuestra_Señora_de_la_Asunción_(La_Asunción)", note: "the bell tower, which the architect Graziano Gasparini calls the only one finished in Venezuela in the 16th century; other sources have the tower finished on 6 June 1699, by IAM Venezuela"}
+    - {from: "1571", until: "1571", source: "https://iamvenezuela.org/2017/06/se-estremecen-los-cimientos-de-la-catedral-de-la-asuncion/", note: "the first church, of wattle and daub, by the Dominican Juan de Manzanillo; the English article has it begun in 1570 and never completed"}
+  use:
+    - {value: cathedral, from: "1969-07-18", source: "https://es.wikipedia.org/wiki/Catedral_de_Nuestra_Señora_de_la_Asunción_(La_Asunción)", note: "the day the diocese of Margarita was created"}
+    - {value: church, from: "1621", until: "1969-07-18", source: "https://es.wikipedia.org/wiki/Catedral_de_Nuestra_Señora_de_la_Asunción_(La_Asunción)"}
+    - {value: church, from: "1571", until: "1602~", source: "https://en.wikipedia.org/wiki/La_Asunción_Cathedral"}
+  dedicated_to: [Q162691]
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/La_Asunción_Cathedral"
+  picture: {value: "Catedral de La Asunción, Isla de Margarita.jpg", note: "the tower, in April 2014"}
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/La_Asunción_Cathedral"
+  - "https://es.wikipedia.org/wiki/Catedral_de_Nuestra_Señora_de_la_Asunción_(La_Asunción)"
+  - "https://en.wikipedia.org/wiki/La_Asunción"
+  - "https://iamvenezuela.org/2017/06/se-estremecen-los-cimientos-de-la-catedral-de-la-asuncion/"
+  - "https://iamvenezuela.org/2019/04/5-antiguas-iglesias-de-venezuela/"
+  - "https://ultimasnoticias.com.ve/nueva-esparta/realizan-trabajos-de-restauracion-en-catedral-de-la-asuncion/"
+  - "https://elsoldemargarita.com.ve/posts/post/id:184913"
+  - "https://elsoldemargarita.com.ve/posts/post/id:253736/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:258393/a"
+unmodelled:
+  - fact: "The church is given to Bartolomé de Naveda, who also finished the cathedral of Coro; a church chronicle quoted on the same page gives both churches to Gabriel de Naveda"
+    class: attributed-maker
+    missing: "a maker who is held by attribution: maker states who made it"
+notes: |
+  One of the oldest churches of Venezuela: a plain hall of 17 by 48 metres with thick walls, two rows of Tuscan columns inside, a doorway in the style of the Renaissance and a square bell tower of four storeys at its side.
+  Whether it is open to visitors outside its services in December 2026 is not known, and no page read says how to dress. In July 2026 the services for the feast of 15 August were announced, without the usual festival because of the earthquakes in the middle of the country in June. For that day in 2024 the paper announced bells at 6:00, the bishop's mass at 10:00 and a procession with the image at 19:00.
+  In June 2017 the mayor closed the street beside it to cars, for fear that their shaking would harm its weak foundations, and repairs were under way in December 2021. It has been a national monument since August 1960.

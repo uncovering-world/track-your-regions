@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: playa-puerto-viejo
+ids: {wikidata: Q142314694}
+statements:
+  name: Playa Puerto Viejo
+  shape: area
+  outline: {osm: way/88735013}
+  location: {lat: 11.1293, lon: -63.92029}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Gómez, source: "https://elsoldemargarita.com.ve/posts/post/id:136749"}
+  access: open
+  visible: something
+  picture: {value: "Pto viejo margarita.JPG", note: "at the end of the day, in March 2014"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.venezuelatuya.com/margarita/norte.htm"
+  - "https://elsoldemargarita.com.ve/posts/post/id:136749"
+  - "https://elsoldemargarita.com.ve/posts/post/id:137460"
+  - "https://commons.wikimedia.org/wiki/File:Pto_viejo_margarita.JPG"
+unmodelled: []
+notes: |
+  A beach on the north coast near Pedro González, beside the hotel Hesperia Isla Bonita with its golf course, and next to Playa Puerto Cruz. Both beaches can be seen whole from the road and from the lighthouse above Playa Zaragoza (venezuelatuya.com, undated).
+  It was among the beaches found fit for bathing in August 2014. No page of 2025 or 2026 read speaks of it.

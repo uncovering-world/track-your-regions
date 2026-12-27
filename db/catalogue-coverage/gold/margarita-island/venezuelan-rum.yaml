@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: venezuelan-rum
+ids: {wikidata: Q6111639}
+statements:
+  name: Venezuelan rum
+  alias: [Ron de Venezuela]
+  shape: none
+  placed_in: {value: Venezuela, source: "https://en.wikipedia.org/wiki/Venezuelan_rum"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Venezuelan_rum"
+  picture: {value: "Botella de Ron Cacique.JPG", note: "a bottle of Cacique, in October 2008"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Venezuelan_rum"
+  - "https://es.wikipedia.org/wiki/Ron_de_Venezuela"
+  - "https://en.wikivoyage.org/wiki/Venezuela"
+  - "https://en.wikivoyage.org/wiki/Margarita_Island"
+  - "https://es.wikivoyage.org/wiki/Isla_de_Margarita"
+  - "https://www.venezuelatuya.com/margarita/porlamar.htm"
+  - "https://commons.wikimedia.org/wiki/File:Botella_de_Ron_Cacique.JPG"
+unmodelled:
+  - fact: "\"Ron de Venezuela\" is a protected designation of origin, granted by the office SAPI since 2003"
+    class: product-label
+    missing: "a protected name of a drink, and when it was granted"
+  - fact: "Venezuelan rum is a product of the whole country, which a traveller on Margarita expects to taste and to buy there"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in it, it is not listed on the island"
+  - fact: "It is poured in the bars and sold in the liquor shops of the whole island"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places, none of which has a file"
+notes: |
+  Dark rum aged in casks. To bear the name, all of it must have lain at least two years in white oak and have 40 % of alcohol, with no colour, flavour or scent added and no molasses or alcohol from abroad.
+  Cacique, Santa Teresa, Pampero, Diplomático, Carúpano and Roble Viejo are the best known brands. English Wikivoyage praises the 1796 of Santa Teresa, and gives a way of drinking Pampero Aniversario on the island: with a piece of lime dipped in brown sugar and instant coffee.
+  No page read names a distillery on the island. As a free port it sells spirits cheaper than the mainland, in shops called bodegones. Spanish Wikivoyage warns against bottles from street sellers, which may have been refilled.

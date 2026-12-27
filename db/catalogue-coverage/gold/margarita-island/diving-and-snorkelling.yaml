@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: diving-and-snorkelling
+statements:
+  name: Diving and snorkelling off Margarita
+  alias: [Buceo, Snorkel]
+  shape: none
+  is_class: true
+  placed_in: {value: Venezuela > Nueva Esparta, source: "https://www.venezuelatuya.com/excursiones/submarinismo_snorkeling.htm"}
+  held_at:
+    - {value: islas-los-frailes, source: "https://es.wikipedia.org/wiki/Archipiélago_de_Los_Frailes", note: "day trips for diving and snorkelling"}
+    - {value: isla-de-cubagua, source: "https://ultimasnoticias.com.ve/especial/nueva-esparta-desata-su-potencial-ecoturistico/", note: "in clear water, with archaeological remains"}
+    - {value: isla-de-coche, source: "https://elsoldemargarita.com.ve/posts/post/id:143785", note: "boats go out to corals for snorkelling"}
+    - {value: playa-punta-arenas, source: "https://en.wikipedia.org/wiki/Macanao_Peninsula_Municipality"}
+  season_rule: {value: "Best from June to November", source: "https://www.venezuelatuya.com/excursiones/submarinismo_snorkeling.htm"}
+  picture: {rule: "A photograph taken under water of a diver or a snorkeller off Margarita, Coche, Cubagua or Los Frailes", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.venezuelatuya.com/excursiones/submarinismo_snorkeling.htm"
+  - "https://www.venezuelatuya.com/margarita/losfrailes.htm"
+  - "https://es.wikipedia.org/wiki/Archipiélago_de_Los_Frailes"
+  - "https://en.wikipedia.org/wiki/Macanao_Peninsula_Municipality"
+  - "https://es.wikipedia.org/wiki/Playa_Punta_Arenas"
+  - "https://es.wikipedia.org/wiki/Isla_de_Cubagua"
+  - "https://ultimasnoticias.com.ve/especial/nueva-esparta-desata-su-potencial-ecoturistico/"
+  - "https://elsoldemargarita.com.ve/posts/post/id:143785"
+  - "https://elsoldemargarita.com.ve/posts/post/id:239629"
+  - "https://elsoldemargarita.com.ve/posts/post/id:238538"
+  - "https://elsoldemargarita.com.ve/posts/post/id:240128"
+  - "https://elsoldemargarita.com.ve/posts/post/id:240618"
+unmodelled:
+  - fact: "Divers also go down at the Farallón, a rock off Pampatar known as La Roca de los Pájaros, where a statue of the Virgin of the Valley stands under water"
+    class: one-of-many-places
+    missing: "a place where an activity is offered that has no file of its own"
+notes: |
+  A coral ground rich in plants and animals lies off Margarita and its neighbours. A trip to Los Frailes sets out from El Tirano and gives two spells of snorkelling round rocky shores that have no beach. Off Punta Arenas, where the water is warmest, there are giant starfish, and off Coche seahorses. Near Cubagua divers see a double row of stone pillars on the sea floor.
+  To dive with a tank one needs training and a certificate, and the firm should have the licence of a diving federation; snorkelling asks only that one can float (venezuelatuya.com, undated).
+  In July 2021 divers of the group D'buceo found the statue off Pampatar fallen from its base and covered in shells. A museum of thirty sculptures under water near that rock was planned in 2021; no page read says that it was made.
+  Whether diving schools and trips work in December 2026 is not known. The last dated word is of July 2025, when Últimas Noticias named diving among what draws visitors to Cubagua.

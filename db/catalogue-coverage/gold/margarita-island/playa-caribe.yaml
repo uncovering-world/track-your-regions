@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: playa-caribe
+ids: {wikidata: Q9060606}
+statements:
+  name: Playa Caribe
+  shape: area
+  outline: {osm: way/144114335}
+  location: {lat: 11.10972, lon: -63.97083}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Gómez, source: "https://elsoldemargarita.com.ve/posts/post/id:257682", note: "on the boundary with the municipality of Marcano, by the Spanish article"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:257682", note: "on the ministry's list of bathing beaches for Holy Week 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Playa_Caribe"
+  picture: {value: "Playa Caribe.jpg", note: "in 2008"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Playa_Caribe"
+  - "https://es.wikipedia.org/wiki/Playa_Caribe"
+  - "https://www.venezuelatuya.com/margarita/playas.htm"
+  - "https://elsoldemargarita.com.ve/posts/post/id:131163"
+  - "https://elsoldemargarita.com.ve/posts/post/id:136749"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257682"
+  - "https://eldiario.com/2026/03/02/nueva-esparta-protocolo-proteger-desove-tortugas-cardon/"
+unmodelled: []
+notes: |
+  A beach of 1,200 metres in a small bay of the west coast, a few minutes north of Juan Griego. It is an open beach with moderate waves, and several restaurants and food stalls stand along it. In Holy Week 2014 it was mostly young people of the area who came, since the way back from the beaches further off was hard to find and taxis were dear.
+  Leatherback turtles lay their eggs here, and in March 2026 the authorities were to set hours and limits for the use of the beaches at laying time.

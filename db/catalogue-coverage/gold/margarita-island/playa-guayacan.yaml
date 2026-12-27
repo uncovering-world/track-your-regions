@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: playa-guayacan
+ids: {wikidata: Q142314695}
+statements:
+  name: Playa Guayacán
+  alias: [Guayacán]
+  shape: area
+  outline: {osm: way/89479476}
+  location: {lat: 11.13579, lon: -63.91406}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Gómez, source: "https://elsoldemargarita.com.ve/posts/post/id:136749"}
+  access: open
+  visible: something
+  picture: {value: "Playa Guayacan con un nino y un bote.jpg", note: "a boy and a boat on the sand, by March 2006"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.venezuelatuya.com/margarita/norte.htm"
+  - "https://elsoldemargarita.com.ve/posts/post/id:136749"
+  - "https://ultimasnoticias.com.ve/nueva-esparta/consultas-populares-fortalecen-la-faena-pesquera-en-el-estado-nueva-esparta/"
+  - "https://commons.wikimedia.org/wiki/File:Playa_Guayacan_con_un_nino_y_un_bote.jpg"
+unmodelled: []
+notes: |
+  A fairly calm beach of fishermen on the north coast that few visitors know. When the nets come in, the birds and the fishermen's families gather round (venezuelatuya.com, undated). The hamlet still fishes: its spokesman was among those who were given gear in March 2026.
+  It was among the beaches found fit for bathing in August 2014.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: playa-guacuco
+ids: {wikidata: Q31996883}
+statements:
+  name: Playa Guacuco
+  alias: [Guacuco]
+  shape: area
+  outline: {osm: way/169666642}
+  location: {lat: 11.05245, lon: -63.81447}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Arismendi, source: "https://elsoldemargarita.com.ve/posts/post/id:257315"}
+  access: {value: open, source: "https://ultimasnoticias.com.ve/nueva-esparta/toman-medidas-para-proteger-las-tortugas/", note: "three kilometres of shore with free access, by a page of 2 March 2026. The authorities were to control music, lights and cars in Holy Week 2026, for the turtles' sake"}
+  visible: something
+  picture: {value: "Playa Guacuco - Nva. Esparta.JPG", note: "in December 2010"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.venezuelatuya.com/margarita/guacuco.htm"
+  - "https://www.venezuelatuya.com/margarita/playas.htm"
+  - "https://ultimasnoticias.com.ve/nueva-esparta/toman-medidas-para-proteger-las-tortugas/"
+  - "https://elsoldemargarita.com.ve/posts/post/id:136749"
+  - "https://elsoldemargarita.com.ve/posts/post/id:138142"
+  - "https://elsoldemargarita.com.ve/posts/post/id:140665"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257315"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257380"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257705"
+  - "https://elsoldemargarita.com.ve/posts/post/id:258846"
+  - "https://elsoldemargarita.com.ve/posts/post/id:259523"
+  - "https://elsoldemargarita.com.ve/posts/post/id:48989"
+unmodelled: []
+notes: |
+  A beach near La Asunción, Pampatar and Porlamar, less crowded than those further north. A great many coconut palms give shade, so that one need not hire a sunshade. The waves are good enough to ride, but milder than in the north and with less undertow; in some seasons seaweed drifts in. Restaurants hire out sunshades and have toilets, and handmade jewellery is sold here, or made to order (venezuelatuya.com, undated).
+  It is called after the guacuco, a small clam (Tivela mactroides) dug from the sand and eaten here.
+  Leatherback turtles nest here. A brigade walks the beach by night, and eggs laid where they are in danger are moved to a hatchery.
+  A cleaning of the shore by more than 300 workers, set to last a week, began on 9 February 2026, before Carnival. In December 2026 the government ordered a new coastal strip ("cinta costera") to be built at the beach.

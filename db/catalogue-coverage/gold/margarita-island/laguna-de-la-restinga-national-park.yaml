@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: laguna-de-la-restinga-national-park
+ids: {wikidata: Q6473006}
+statements:
+  name: Laguna de La Restinga National Park
+  alias: [Parque Nacional Laguna de La Restinga, La Restinga]
+  shape: area
+  outline: {osm: relation/13496982}
+  location: {lat: 10.98518, lon: -64.14814}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Tubores, source: "https://es.wikipedia.org/wiki/Parque_nacional_Laguna_de_La_Restinga"}
+  founded: {from: "1974-02-06", source: "https://en.wikipedia.org/wiki/Laguna_de_la_Restinga", note: "by a decree of the government"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:257682", note: "its beach was on the ministry's list of bathing beaches for Holy Week 2026, and in October 2026 the authorities looked over the services for its visitors. Entry to the park is paid, by an undated page of venezuelatuya.com; no page read gives the price. The British foreign office advises against all but essential travel to Margarita, as to every part of Venezuela it does not warn against altogether; nearly all states outside Caracas, it says, have \"issues, including criminality, prolonged power cuts, water and fuel shortages and a general lack of essential services\" (page updated on 18 November 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Laguna_de_la_Restinga"
+  picture: {value: "Laguna de la Restinga.jpg", note: "the lagoon and the long bar from the air, in August 2011"}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Laguna_de_la_Restinga"
+  - "https://es.wikipedia.org/wiki/Parque_nacional_Laguna_de_La_Restinga"
+  - "https://ultimasnoticias.com.ve/especial/nueva-esparta-desata-su-potencial-ecoturistico/"
+  - "https://ultimasnoticias.com.ve/actualidad/inparques-celebra-su-53-o-aniversario-con-reforestacion-de-manglares-en-la-restinga/"
+  - "https://ultimasnoticias.com.ve/nueva-esparta/plan-chuquisaca-impulsa-reforestacion-en-el-parque-nacional-de-la-restinga/"
+  - "https://elsoldemargarita.com.ve/posts/post/id:101068/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:137460"
+  - "https://elsoldemargarita.com.ve/posts/post/id:138142"
+  - "https://elsoldemargarita.com.ve/posts/post/id:250716"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257682"
+  - "https://elsoldemargarita.com.ve/posts/post/id:258960"
+  - "https://www.venezuelatuya.com/margarita/larestinga.htm"
+  - "https://www.venezuelatuya.com/margarita/playas.htm"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela/regional-risks"
+unmodelled: []
+notes: |
+  A salt lagoon full of mangroves between the two halves of Margarita, parted from the sea on the north by a long bar of sand and shells; on the south a broad channel joins it to the sea. The bar is what joins the peninsula of Macanao to the rest of the island. It is given as 24 kilometres long by the English article and 23 by Últimas Noticias, and its beach as 22 by venezuelatuya.com.
+  The lagoon covers 2,500 hectares, with 18 kilometres of channels, and is nowhere deeper than 2.4 metres. Mangroves cover 910 hectares. The park measured 10,700 hectares at first and has about 18,700 today, 18,862 by El Sol de Margarita. It is on the Ramsar list of wetlands.
+  Scarlet ibis, flamingos, herons, frigatebirds and cormorants feed here, and sea turtles lay their eggs on the beach. A deer, a rabbit and a snake have forms of their own that live only on the island. Oysters grow on the mangrove roots; in 2023 an association of 29 women gathered them from small boats.
+  The way to the beach is by boat through the channels, from the pier just before the bridge to Macanao, or by car round the lagoon: over the bridge, right, and after some ten kilometres right again on a dirt road. The beach has waves and coarse sand, sunshades and several restaurants, and people dig small clams, guacucos and chipi chipis, where the waves break. The bridge dates from 1963.
+  The pier is ten minutes from the ferries of Punta de Piedras, 15 from the airport and half an hour from Porlamar. Mangroves were planted again in October 2026, 1,500 of them by El Sol de Margarita.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: boca-del-rio
+ids: {wikidata: Q2908241}
+statements:
+  name: Boca del Río
+  alias: [Boca de Río]
+  shape: area
+  outline: {osm: relation/14426830}
+  location: {lat: 10.96225, lon: -64.18314}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > Península de Macanao
+  within: {value: macanao-peninsula, source: "https://www.venezuelatuya.com/margarita/macanao.htm"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Boca_del_Río,_Nueva_Esparta"
+  picture: {value: "Church of Boca de Río, Margarita Island.jpg", note: "the church, in May 2013"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Boca_del_Río,_Nueva_Esparta"
+  - "https://es.wikipedia.org/wiki/Boca_del_Río_(Venezuela)"
+  - "https://fr.wikipedia.org/wiki/Boca_de_Río"
+  - "https://elsoldemargarita.com.ve/posts/post/id:101068/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:159649"
+  - "https://elsoldemargarita.com.ve/posts/post/id:139283"
+  - "https://www.venezuelatuya.com/margarita/macanao.htm"
+unmodelled: []
+notes: |
+  A fishing town, the largest place of the peninsula of Macanao and the seat of its municipality, on the way to the beaches of the west. A creek cuts it in two, and many of its streets are dead ends (Spanish article).
+  Most people come for the Museo Marino. Early in the morning one can buy fish almost on the beach, and boats bring in tuna, mullet, snook and ray from the waters off Cubagua (El Sol de Margarita, 2013 and 2015). Fish sausage is eaten here, with arepa or fried plantain. The Spanish article says that there is no guest house.
+  No page read dates the town. The English and French articles' point, 10.9673, -64.1811, is in the same town, further inland.

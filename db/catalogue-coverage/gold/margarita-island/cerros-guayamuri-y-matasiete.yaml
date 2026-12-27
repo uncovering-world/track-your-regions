@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cerros-guayamuri-y-matasiete
+ids: {wikidata: Q5763109}
+statements:
+  name: Cerros Guayamurí y Matasiete
+  alias: [Monumento Natural Cerros Guayamurí y Matasiete, Monumento Natural Cerro Matasiete y Guayamurí]
+  shape: area
+  outline: {osm: relation/12810368}
+  location: {lat: 11.06646, lon: -63.83866}
+  placed_in:
+    - {value: Venezuela > Nueva Esparta > Margarita Island > La Asunción, source: "https://en.wikipedia.org/wiki/Battle_of_Matasiete", note: "the side of Matasiete, near the town"}
+    - {value: Venezuela > Nueva Esparta > Margarita Island > Antolín del Campo, source: "https://ultimasnoticias.com.ve/mas-vida/en-margarita-tambien-se-hace-turismo-de-montana/", note: "Guayamurí"}
+  founded: {from: "1974-02-27", source: "https://elsoldemargarita.com.ve/posts/post/id:154244/a", note: "declared a natural monument by decree 1,634"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Cerro_Matasiete"
+  picture: {value: "Panoramic View of La Asunción Montain Matasiete.jpg", note: "Matasiete behind La Asunción, in May 2014"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Cerro_Matasiete"
+  - "https://es.wikipedia.org/wiki/Batalla_de_Matasiete"
+  - "https://en.wikipedia.org/wiki/Battle_of_Matasiete"
+  - "https://ultimasnoticias.com.ve/mas-vida/en-margarita-tambien-se-hace-turismo-de-montana/"
+  - "https://elsoldemargarita.com.ve/posts/post/id:136420"
+  - "https://elsoldemargarita.com.ve/posts/post/id:154244/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:210549"
+  - "https://elsoldemargarita.com.ve/posts/post/id:231638"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela/regional-risks"
+unmodelled: []
+notes: |
+  Two hills in the east of the island, protected together. Matasiete, 660 m, rises beside La Asunción. Guayamurí, 470 m by Últimas Noticias, has the shape of a volcano and stands over the coast further north.
+  On Matasiete some hundreds of islanders under Francisco Esteban Gómez beat about 3,000 men of the Spanish general Pablo Morillo on 31 July 1817, and the day is a holiday of remembrance on the island. The tale that the hill is called so because one stone thrown from it killed seven men ("mata siete") is not true: the name is on a map of 1777. Its older, native name was Guayatamo (Spanish article).
+  A path climbs Guayamurí, five kilometres there and back, first in full sun, then through cloud forest with copey trees on their stilt roots and red bromeliads. It is moderate to hard; go with a guide, with water and firm shoes (Últimas Noticias, April 2024). On Matasiete there were no services in July 2014.
+  Whether the paths are open in December 2026 is not known. The British foreign office advised at that time against all but essential travel to the island, as to every part of Venezuela it did not warn against altogether, and named crime, long power cuts and shortages of water and fuel in nearly all states outside Caracas.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: playa-el-tirano
+ids: {wikidata: Q31996702}
+statements:
+  name: Playa El Tirano
+  alias: [El Tirano]
+  shape: area
+  outline: {osm: way/974601070}
+  location: {lat: 11.11242, lon: -63.84419}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Antolín del Campo, source: "https://elsoldemargarita.com.ve/posts/post/id:136749"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:257682", note: "on the ministry's list of bathing beaches for Holy Week 2026"}
+  visible: something
+  picture: {value: "Playa el Tirano, Margarita.JPG", note: "the sand and its palms, in February 2000"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.venezuelatuya.com/margarita/playas.htm"
+  - "https://www.venezuelatuya.com/margarita/losfrailes.htm"
+  - "https://elsoldemargarita.com.ve/posts/post/id:136749"
+  - "https://elsoldemargarita.com.ve/posts/post/id:152475"
+  - "https://elsoldemargarita.com.ve/posts/post/id:152957"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257682"
+unmodelled: []
+notes: |
+  A fairly small beach with palms on the east coast, not much crowded; the guests of the hotel Barceló use the best part (venezuelatuya.com, undated).
+  The place is also called Puerto Fermín. Some 300 fishermen worked from it in 2015, most with nasas, large fish traps that they make themselves from wire and mountain wood, a skill handed down in the families.
+  Boats for the islands of Los Frailes, which are seen from the beach, leave from here. The sea is rough at the start.

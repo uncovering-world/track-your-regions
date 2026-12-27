@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: islas-los-frailes
+ids: {wikidata: Q1685696}
+statements:
+  name: Islas Los Frailes
+  alias: [Los Frailes, Archipiélago de Los Frailes, Los Frailes Archipelago]
+  shape: area
+  outline: {osm: relation/8066823}
+  location: {lat: 11.2, lon: -63.75}
+  placed_in: {value: Venezuela > Federal Dependencies > Los Frailes, source: "https://en.wikipedia.org/wiki/Los_Frailes_Archipelago"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Los_Frailes_Archipelago"
+  picture: {value: "Los frailes.jpg", note: "one of the islands from the sea, in March 2014"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Los_Frailes_Archipelago"
+  - "https://es.wikipedia.org/wiki/Archipiélago_de_Los_Frailes"
+  - "https://de.wikipedia.org/wiki/Los_Frailes_(Inselgruppe)"
+  - "https://fr.wikipedia.org/wiki/Archipel_de_Los_Frailes"
+  - "https://www.venezuelatuya.com/margarita/losfrailes.htm"
+  - "https://elsoldemargarita.com.ve/posts/post/id:152475"
+  - "https://elsoldemargarita.com.ve/posts/post/id:152957"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257188"
+  - "https://elsoldemargarita.com.ve/posts/post/id:259408"
+  - "https://eldiario.com/2023/03/23/naufragio-en-el-archipielago-de-los-frailes/"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela/regional-risks"
+unmodelled: []
+notes: |
+  Ten small, bare islands of rock off the north-east coast of Margarita, 1.92 square kilometres in all, which are seen from the beaches of Guacuco, El Tirano, Parguito and El Agua. The largest, Fraile Grande or Puerto Real, is 2.2 kilometres long. They belong to Venezuela's Federal Dependencies, not to Margarita's state.
+  They are some 13 kilometres from the coast in a straight line by the Spanish article, which also says 30, and 20 by the German one. The Spanish, German and French articles call them uninhabited, and the English one counts about six people; an undated page of venezuelatuya.com found a fishermen's hamlet with 20 to 30 people.
+  A day trip left El Tirano at 9:00 in open boats for 25 people and took half an hour, rough at first. There is no beach; people snorkel twice, eat fish in a hut and see the pelicans fed. Whether it runs in December 2026 is not known, but the new pier of Pampatar, shown to the public that month, has berths for tourist boats to the islands.
+  Fishermen of Margarita set traps in these waters. In March 2023 a fishing boat was wrecked near the islands.
+  A Spanish fleet under Alonso de Ojeda saw them in 1499. On 2 May 1816 Luis Brión won a sea battle here for the patriots and took two Spanish ships.
+  The British foreign office advised in November 2026 against all but essential travel to every part of Venezuela it did not warn against altogether.

@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: basilica-de-nuestra-senora-del-valle
+ids: {wikidata: Q5721943}
+statements:
+  name: Basílica Menor de Nuestra Señora del Valle
+  alias: [Basilica of Our Lady of El Valle, Basílica de la Virgen del Valle]
+  shape: point
+  location: {lat: 10.98269, lon: -63.88417}
+  address: {value: "Avenida Concepción Mariño, El Valle del Espíritu Santo", source: "https://iamvenezuela.org/2023/09/nuestra-senora-del-valle-de-capilla-de-bahareque-a-basilica-menor/", note: "at the corner of the main street, facing the Plaza Santiago Mariño"}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > El Valle del Espíritu Santo
+  stood:
+    - {from: "1901~", source: "https://iamvenezuela.org/2023/09/nuestra-senora-del-valle-de-capilla-de-bahareque-a-basilica-menor/", note: "the present church, from the year its nave was finished"}
+    - {from: "1561", until: "1894", reason: demolished, source: "https://iamvenezuela.org/2023/09/nuestra-senora-del-valle-de-capilla-de-bahareque-a-basilica-menor/", note: "the old church, at first a small chapel of wattle and daub, rebuilt about 1733 and pulled down when work on the present one began; the article on the Virgin has a hermitage here in 1555, and the Spanish article on the church a first one between 1510 and 1518"}
+  construction:
+    - {from: "1894-02", until: "1920~", source: "https://iamvenezuela.org/2023/09/nuestra-senora-del-valle-de-capilla-de-bahareque-a-basilica-menor/", note: "the nave in 1900 and 1901, the clock tower about ten years later, the bell tower near the 1920s; the month is the Spanish article's, and the German one has the church with its towers finished by 1940"}
+    - {from: "1733~", until: "1733~", source: "https://iamvenezuela.org/2023/09/nuestra-senora-del-valle-de-capilla-de-bahareque-a-basilica-menor/", note: "the chapel built anew by Father Felipe Martínez; the English and the German article call it one of several changes"}
+    - {from: "1561", until: "1561", source: "https://iamvenezuela.org/2023/09/nuestra-senora-del-valle-de-capilla-de-bahareque-a-basilica-menor/", note: "the first chapel"}
+  maker:
+    - {value: Carlos Monagas, role: designer, source: "https://iamvenezuela.org/2023/09/nuestra-senora-del-valle-de-capilla-de-bahareque-a-basilica-menor/", note: "the engineer of the present church, from Trinidad"}
+    - {value: León Fermín, role: builder, source: "https://iamvenezuela.org/2023/09/nuestra-senora-del-valle-de-capilla-de-bahareque-a-basilica-menor/", note: "the chief mason"}
+    - {value: Plácido Marcano, role: builder, source: "https://iamvenezuela.org/2023/09/nuestra-senora-del-valle-de-capilla-de-bahareque-a-basilica-menor/"}
+    - {value: Hermenegildo Espinoza, role: builder, source: "https://iamvenezuela.org/2023/09/nuestra-senora-del-valle-de-capilla-de-bahareque-a-basilica-menor/"}
+    - {value: Ramón Gómez, role: artist, source: "https://iamvenezuela.org/2023/09/nuestra-senora-del-valle-de-capilla-de-bahareque-a-basilica-menor/", note: "the paintings inside, finished in 1903"}
+  use:
+    - {value: church, from: "1901~", source: "https://iamvenezuela.org/2023/09/nuestra-senora-del-valle-de-capilla-de-bahareque-a-basilica-menor/", note: "a minor basilica since 1995; the English and the Spanish article also give 8 September 1955"}
+    - {value: church, from: "1561", until: "1894", source: "https://iamvenezuela.org/2023/09/nuestra-senora-del-valle-de-capilla-de-bahareque-a-basilica-menor/"}
+  dedicated_to: [Q76194516]
+  access: {value: open, source: "https://eldiario.com/2026/09/08/celebracion-virgen-del-valle/", note: "Monday to Friday 7:00-13:00 and 15:00-18:00; Saturdays, Sundays and in the holiday seasons 7:00-18:00 (Spanish article). Nobody is let in wearing shorts (Spanish Wikivoyage)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_El_Valle"
+  picture: {value: "Basílica Menor de Nuestra Señora del Valle, Isla Margarita.jpg", note: "the front, in May 2014"}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_El_Valle"
+  - "https://es.wikipedia.org/wiki/Basílica_de_Nuestra_Señora_del_Valle_(Isla_Margarita)"
+  - "https://de.wikipedia.org/wiki/Basilika_Unserer_Lieben_Frau_von_El_Valle"
+  - "https://es.wikipedia.org/wiki/Virgen_del_Valle_(Venezuela)"
+  - "https://iamvenezuela.org/2023/09/nuestra-senora-del-valle-de-capilla-de-bahareque-a-basilica-menor/"
+  - "https://eldiario.com/2025/09/02/calendario-celebraciones-virgen-del-valle-isla-de-margarita/"
+  - "https://eldiario.com/2026/09/08/celebracion-virgen-del-valle/"
+  - "https://elsoldemargarita.com.ve/posts/post/id:241436"
+  - "https://es.wikivoyage.org/wiki/Isla_de_Margarita"
+unmodelled: []
+notes: |
+  The shrine of the Virgen del Valle, patron of eastern Venezuela, of its fishermen and of the navy: a small neo-Gothic church with two towers, stained glass and a dome over the crossing. The village is about 20 minutes from Porlamar.
+  The image, brought from Spain, stood first in Nueva Cádiz on Cubagua and came here after the storm of December 1541. It stands in a niche high above the altar, and comes down to the nave from 1 September to 8 December. It was crowned on 8 September 1911, the day still kept as its feast.
+  The diocesan museum beside the church shows what the faithful have given: pearls, robes for the image, model boats, a pearl in the shape of a leg from a diver who was healed. In November 2009 many of the gifts were stolen (El Sol de Margarita).
+  The church has been a national monument since August 1960. Stalls around it sell keepsakes, and empanadas are fried to order about 100 metres away.

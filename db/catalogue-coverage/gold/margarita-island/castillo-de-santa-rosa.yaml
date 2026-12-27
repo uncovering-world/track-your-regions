@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: castillo-de-santa-rosa
+ids: {wikidata: Q7419927}
+statements:
+  name: Castillo de Santa Rosa de la Eminencia
+  alias: [Castillo de Santa Rosa, Fuerte de Santa Rosa de La Eminencia, Santa Rosa de la Eminencia castle, Castillo de La Asunción]
+  shape: point
+  location: {lat: 11.02688, lon: -63.86727}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > La Asunción
+  within: {value: la-asuncion, source: "https://es.wikipedia.org/wiki/Castillo_de_Santa_Rosa_(Venezuela)"}
+  stood: {from: "1682", source: "https://iamvenezuela.org/2016/09/castillo-santa-rosa-de-la-eminencia/", note: "finished in September, by the inscription over its gate; the English article has about 1683"}
+  construction: {from: "1677", until: "1682-09", source: "https://elsoldemargarita.com.ve/posts/post/id:143170", note: "on 24 March by this page and the English article, on 24 September by IAM Venezuela, on 21 March 1681 by the inscription over the gate. The English article on the castle of Pampatar has Governor Gadea reach the island only in August 1677. Begun by Governor Juan Muñoz de Gadea after French pirates had sacked the town, and finished under Governor Juan Fermín de Huidobro."}
+  use:
+    - {value: museum, from: "1955", source: "https://en.wikipedia.org/wiki/Santa_Rosa_de_la_Eminencia_castle", note: "a museum of war"}
+    - {value: barracks, from: "1901", until: "1935", source: "https://en.wikipedia.org/wiki/Santa_Rosa_de_la_Eminencia_castle", note: "of the national army, which left it when President Gómez died"}
+    - {value: headquarters, from: "1863", until: "", source: "https://iamvenezuela.org/2016/09/castillo-santa-rosa-de-la-eminencia/", note: "of the military command of Margarita; the English article names it so by 1899"}
+    - {value: powder magazine, from: "1830", until: "1840", source: "https://iamvenezuela.org/2016/09/castillo-santa-rosa-de-la-eminencia/", note: "the English article has it barracks and an armoury two years after 1830"}
+    - {value: barracks, from: "1818", until: "1821", source: "https://en.wikipedia.org/wiki/Santa_Rosa_de_la_Eminencia_castle", note: "of the artillery, after a repair"}
+    - {value: fortress, from: "1682", until: "1816-05", source: "https://en.wikipedia.org/wiki/Santa_Rosa_de_la_Eminencia_castle", note: "the Spanish troops broke part of it and left when Bolívar landed on the island"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Santa_Rosa_de_la_Eminencia_castle"
+  picture: {value: "VE-islamarg-asunc-cast-s-rosa.jpg", note: "in November 2011"}
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Santa_Rosa_de_la_Eminencia_castle"
+  - "https://es.wikipedia.org/wiki/Castillo_de_Santa_Rosa_(Venezuela)"
+  - "https://en.wikipedia.org/wiki/San_Carlos_de_Borromeo_Fortress"
+  - "https://iamvenezuela.org/2016/09/castillo-santa-rosa-de-la-eminencia/"
+  - "https://elsoldemargarita.com.ve/posts/post/id:143170"
+  - "https://elsoldemargarita.com.ve/posts/post/id:184913"
+  - "https://ultimasnoticias.com.ve/general/inicia-restauracion-del-castillo-santa-rosa-en-la-isla-de-margarita/"
+  - "https://ultimasnoticias.com.ve/cultura/culmina-restauracion-del-baluarte-del-castillo-santa-rosa-en-la-asuncion/"
+  - "https://ultimasnoticias.com.ve/nueva-esparta/margarita-atesora-edificaciones-historicas/"
+  - "https://www.venezuelatuya.com/margarita/castilloasuncion.htm"
+unmodelled:
+  - fact: "Luisa Cáceres de Arismendi was held prisoner here from November 1815 to January 1816, to break her husband, who led the patriots of the island; the child she bore in the cell on 26 January 1816 died at birth"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The fort on the hill above La Asunción, with a wide view of the town, the valley of Santa Lucía and the hills Guayamurí and Matasiete. It was built after the pirates of the Marquis de Maintenon had sacked the town in January 1677, on the site of the older fort of San Bernardo (English article).
+  Its best known room is the dark cell by the gate where Luisa Cáceres de Arismendi was kept. She was 16, by the inscription there. Offered her freedom for her husband's prisoners, she answered that without a homeland she wanted no husband (Spanish article). Another prison on two levels is called "el cuarto del olvido", the room of oblivion.
+  Six rooms show pictures, armour and weapons, and cannon stand on the upper level. Most of the walls are the old ones.
+  Whether it is open in December 2026 is not known. In December 2014 it was open every day, 9:00-12:30 and 14:00-17:30. The rains of 2022 brought down a front wall, which was rebuilt by 21 April 2023, and in January 2023 the castle stayed open beside the works. It has been a national monument since 26 October 1965.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: isla-de-cubagua
+ids: {wikidata: Q1142895}
+statements:
+  name: Isla de Cubagua
+  alias: [Cubagua, Cubagua Island]
+  shape: area
+  outline: {osm: relation/8122293}
+  location: {lat: 10.81167, lon: -64.19306}
+  placed_in: {value: Venezuela > Nueva Esparta > Cubagua, source: "https://en.wikipedia.org/wiki/Cubagua_Island", note: "in the municipality of Tubores"}
+  access: {value: open, source: "https://ultimasnoticias.com.ve/especial/nueva-esparta-desata-su-potencial-ecoturistico/", note: "told of in July 2025 for its ruins and its diving. Day trips by catamaran leave from Punta de Piedras on Margarita, 40 to 45 minutes by Últimas Noticias in July 2024; whether they run in December 2026 is not known. The British foreign office advises against all but essential travel to the island, as to every part of Venezuela it does not warn against altogether; nearly all states outside Caracas, it says, have \"issues, including criminality, prolonged power cuts, water and fuel shortages and a general lack of essential services\" (page updated on 18 November 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cubagua_Island"
+  picture: {value: "El Faro de Isla de cubagua.jpg", note: "a lighthouse on the low coast, in May 2014"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cubagua_Island"
+  - "https://es.wikipedia.org/wiki/Isla_de_Cubagua"
+  - "https://de.wikipedia.org/wiki/Cubagua"
+  - "https://fr.wikipedia.org/wiki/Cubagua"
+  - "https://ultimasnoticias.com.ve/turismo/cubagua-es-historia-y-diversion-bajo-el-sol/"
+  - "https://ultimasnoticias.com.ve/especial/nueva-esparta-desata-su-potencial-ecoturistico/"
+  - "https://elsoldemargarita.com.ve/posts/post/id:216010"
+  - "https://elsoldemargarita.com.ve/posts/post/id:235055"
+  - "https://elsoldemargarita.com.ve/posts/post/id:240128"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela/regional-risks"
+unmodelled:
+  - fact: "The chronicler Juan de Castellanos lived on Cubagua and told of what he saw there"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A small desert island south of Margarita, 9.2 kilometres long and at most 32 metres high, with cacti, cliffs and some beaches, and neither roads nor fresh water on the surface. It has about 22.4 square kilometres by the English article and 24.5 by the Spanish one. A count of August 2007 found 51 people, 19 of them children; with the fishermen of the season they can be more than 300.
+  A day trip goes to a camp by the sea, with lunch, a mud bath, and a boat to the ruins of Nueva Cádiz with a guide. The camp Cubagua Lodge Glamping also put people up for the night in July 2024. A full day cost a visitor 40 dollars (USD) in January 2019. At Las Calderas there is a canyon in old rock, at La Brea gas comes out of the ground, and divers go to a double row of stone pillars under the sea.
+  People came here for oysters as early as 2325 BC. Columbus saw the island in August 1498, and Spaniards soon came for its pearls. They enslaved the native people as divers, and by 1513 that people had been devastated. They also brought Lucayans from the Bahamas, of whom as many as 40,000 may have been carried away by 1513. Enslaved Africans came in 1526 and 1527. By 1531 the oysters were giving out.
+  The oyster beds were wholly exhausted in 1857, and since then fishermen have come and put up huts. The town of Nueva Cádiz had been destroyed in 1541, and French pirates burned what was left of it in 1543.

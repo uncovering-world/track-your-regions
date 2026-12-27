@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: horse-riding
+statements:
+  name: Horse riding on Margarita
+  alias: [Paseo a caballo]
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Venezuela > Nueva Esparta > Margarita Island > Península de Macanao, source: "https://www.venezuelatuya.com/margarita/macanao.htm"}
+    - {value: Venezuela > Nueva Esparta > Margarita Island > Díaz, source: "https://es.wikipedia.org/wiki/La_Guardia_(Nueva_Esparta)", note: "at La Guardia"}
+  held_at:
+    - {value: macanao-peninsula, source: "https://www.venezuelatuya.com/margarita/macanao.htm", note: "at the ranch Cabatucán"}
+    - {value: la-guardia, source: "https://es.wikipedia.org/wiki/La_Guardia_(Nueva_Esparta)", note: "along the bay"}
+  picture: {value: "El Atardecer mas hermoso de la ISLA DE MARGARITA - PLAYA LA GUARDIA.jpg", note: "a ride at sunset on the bay of La Guardia, by the Spanish article's caption, in November 2023"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.venezuelatuya.com/margarita/macanao.htm"
+  - "https://en.wikipedia.org/wiki/Macanao_Peninsula_Municipality"
+  - "https://es.wikipedia.org/wiki/La_Guardia_(Nueva_Esparta)"
+  - "https://elsoldemargarita.com.ve/posts/post/id:194706"
+  - "https://ultimasnoticias.com.ve/nueva-esparta/descubra-la-fachada-extrema-de-margarita/"
+  - "https://commons.wikimedia.org/wiki/File:El_Atardecer_mas_hermoso_de_la_ISLA_DE_MARGARITA_-_PLAYA_LA_GUARDIA.jpg"
+unmodelled: []
+notes: |
+  A ride through the dry, empty country of Macanao and along the edge of the sea. The ranch Cabatucán takes riders with practice and people who have never sat on a horse (venezuelatuya.com, undated).
+  In August 2017 the state's tourist route offered the ride at Cabatucán. Últimas Noticias still named riding over the sands among things to do on the island in December 2023, without a place or a price. Whether rides are offered in December 2026 is not known.

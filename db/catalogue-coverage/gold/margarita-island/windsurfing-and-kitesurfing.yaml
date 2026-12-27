@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: windsurfing-and-kitesurfing
+statements:
+  name: Windsurfing and kitesurfing on Margarita
+  alias: [Windsurf, Kitesurf]
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Venezuela > Nueva Esparta > Margarita Island > Díaz, source: "https://ultimasnoticias.com.ve/nueva-esparta/el-yaque-se-consolida-como-epicentro-turistico-esta-semana-santa/", note: "at El Yaque"}
+    - {value: Venezuela > Nueva Esparta > Coche, source: "https://ultimasnoticias.com.ve/especial/nueva-esparta-desata-su-potencial-ecoturistico/"}
+  held_at:
+    - {value: playa-el-yaque, source: "https://ultimasnoticias.com.ve/nueva-esparta/el-yaque-se-consolida-como-epicentro-turistico-esta-semana-santa/", note: "schools, and gear for hire"}
+    - {value: playa-la-punta-coche, source: "https://elsoldemargarita.com.ve/posts/post/id:143785"}
+  season_rule: {value: "Wind for almost all of the year, steadiest from October to April", source: "https://www.venezuelatuya.com/margarita/yaque.htm"}
+  picture: {value: "Kitesurfing in El Yaque Beach.jpg", note: "a kite on the sand at El Yaque and others out at sea, in May 2013"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://ultimasnoticias.com.ve/nueva-esparta/el-yaque-se-consolida-como-epicentro-turistico-esta-semana-santa/"
+  - "https://ultimasnoticias.com.ve/especial/nueva-esparta-desata-su-potencial-ecoturistico/"
+  - "https://es.wikipedia.org/wiki/Playa_El_Yaque"
+  - "https://www.venezuelatuya.com/margarita/yaque.htm"
+  - "https://www.venezuelatuya.com/margarita/coche.htm"
+  - "https://www.venezuelatuya.com/kitesurf/index.htm"
+  - "https://elsoldemargarita.com.ve/posts/post/id:140665"
+  - "https://elsoldemargarita.com.ve/posts/post/id:143785"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257751"
+  - "https://elsoldemargarita.com.ve/posts/post/id:259082"
+unmodelled: []
+notes: |
+  Riding a board with a sail, or behind a kite, over the shallow and warm water in the south of the island. At El Yaque the wind is steady and blows along the beach, and the water is shallow for several hundred metres, which suits beginners. Several schools teach there and hire out the gear; venezuelatuya.com found many of their teachers and guests to be Europeans, on an undated page.
+  Coche, some eight kilometres across from El Yaque and 20 to 30 minutes by boat, has flat, clear water, with a wind that blows off the land. A fisherman's boat is taken along there for rescue. Some sail over from El Yaque; El Sol de Margarita calls it ten kilometres.
+  José "Gollito" Estredo, world champion of windsurfing six times between 2006 and 2014 and eight times in all by a page of April 2026, and Ricardo Campello, champion from 2003 to 2005, took their first steps at El Yaque. Adolfo Fernández, 16, who trains there and at Pampatar, was chosen for the Youth Olympic Games in Dakar in the autumn of 2026.
+  The school El Yaque Kite invited people to come in Holy Week 2026, and children can begin with windsurfing. No page read tells of a rule or a price for all the schools.

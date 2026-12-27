@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bahia-de-juan-griego
+ids: {wikidata: Q32363686}
+statements:
+  name: Bahía de Juan Griego
+  alias: [Bahía de Juangriego, Playa Juan Griego]
+  shape: area
+  location: {lat: 11.08139, lon: -63.98778}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Juan Griego, source: "https://elsoldemargarita.com.ve/posts/post/id:187021"}
+  access: open
+  visible: something
+  picture: {value: "Atardecer en la bahía de Juan Griego.jpg", note: "sunset over the bay, in January 2026"}
+kinds:
+  natural-landmarks: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://elsoldemargarita.com.ve/posts/post/id:186486"
+  - "https://elsoldemargarita.com.ve/posts/post/id:187021"
+  - "https://elsoldemargarita.com.ve/posts/post/id:131163"
+  - "https://elsoldemargarita.com.ve/posts/post/id:136749"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257901/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:48989"
+  - "https://es.wikipedia.org/wiki/Juan_Griego"
+  - "https://es.wikivoyage.org/wiki/Isla_de_Margarita"
+  - "https://commons.wikimedia.org/wiki/File:Atardecer_en_la_bahía_de_Juan_Griego.jpg"
+unmodelled: []
+notes: |
+  A calm bay in the north-west, with fishing boats, a pier and the town along the shore. People come in the late afternoon to see the sun go down into the sea. The wide view is from the fort of La Galera, a kilometre from the town, which looks over this bay and the next one, La Galera.
+  The town's own beach has quiet water and restaurants by the sea. It had a bad name for sewage that ran from the lagoon of Los Mártires; the pipe was moved, and the treatment works were remodelled and enlarged after the landslide of 2010 (El Sol de Margarita, April 2017). It was among the beaches found fit for bathing in August 2014, but the list for Holy Week 2026 names only La Galera and Taguantar in this municipality.
+  Bolívar landed in the bay in May 1816, coming from Haiti.

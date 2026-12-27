@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: playa-manzanillo
+ids: {wikidata: Q43015938}
+statements:
+  name: Playa Manzanillo
+  alias: [Manzanillo, Balneario Playa Manzanillo]
+  shape: area
+  outline: {osm: way/89481716}
+  location: {lat: 11.15775, lon: -63.89267}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Antolín del Campo, source: "https://elsoldemargarita.com.ve/posts/post/id:211461"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:257682", note: "on the ministry's list of bathing beaches for Holy Week 2026"}
+  visible: something
+  picture: {value: "Bahia de Manzanillo desde lo alto.jpg", note: "the bay with its boats from the hillside, in March 2006"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://elsoldemargarita.com.ve/posts/post/id:211461"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257682"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257380"
+  - "https://elsoldemargarita.com.ve/posts/post/id:136749"
+  - "https://elsoldemargarita.com.ve/posts/post/id:48989"
+  - "https://www.venezuelatuya.com/margarita/norte.htm"
+  - "https://www.venezuelatuya.com/margarita/playas.htm"
+  - "https://ultimasnoticias.com.ve/nueva-esparta/cabo-negro-es-un-paraiso-escondido-en-margarita/"
+  - "https://ultimasnoticias.com.ve/noticias/pulso/el-agua-sera-la-playa-modelo-de-venezuela.html"
+  - "https://commons.wikimedia.org/wiki/File:Bahia_de_Manzanillo_desde_lo_alto.jpg"
+unmodelled: []
+notes: |
+  A bay of fishermen in the far north of the island, 30 kilometres from Porlamar, with a fairly calm beach that is not too crowded. In a groundswell its waves too have been higher than usual.
+  The village lives by fishing. From its pier boats can be taken to Cabo Negro, a small beach of clear water at the island's northern tip that has no services at all (Últimas Noticias, May 2023). The feast of its patron, San Agustín, is on 28 August.
+  Two tales explain the name: a priest called Juan de Manzanilla, or the manzanillo trees that grew here, whose fruit is poisonous.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tetas-de-maria-guevara
+ids: {wikidata: Q7706033}
+statements:
+  name: Las Tetas de María Guevara
+  alias: [Tetas de María Guevara, Monumento Natural Las Tetas de María Guevara]
+  shape: area
+  outline: {osm: relation/12686336}
+  location: {lat: 10.9575, lon: -64.1208}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Tubores, source: "https://es.wikipedia.org/wiki/Las_Tetas_de_María_Guevara"}
+  founded: {from: "1974-02-27", source: "https://es.wikipedia.org/wiki/Las_Tetas_de_María_Guevara", note: "declared a natural monument; the head of the parks office in the state gave 26 February in 2016"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tetas_de_María_Guevara"
+  picture: {value: "Tetas de Maria Guevara - Edo. Nva. Esparta.JPG", note: "the two hills from Boca de Río, in December 2010"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tetas_de_María_Guevara"
+  - "https://es.wikipedia.org/wiki/Las_Tetas_de_María_Guevara"
+  - "https://elsoldemargarita.com.ve/posts/post/id:146427"
+  - "https://elsoldemargarita.com.ve/posts/post/id:149852"
+  - "https://elsoldemargarita.com.ve/posts/post/id:163902/a"
+  - "https://www.venezuelatuya.com/margarita/museomarino.htm"
+  - "https://commons.wikimedia.org/wiki/File:Tetas_de_Maria_Guevara_-_Edo._Nva._Esparta.JPG"
+unmodelled: []
+notes: |
+  Two rounded hills side by side on a flat, dry plain near the lagoon of La Restinga, shaped like a woman's breasts, which is what the name says. Fishermen steer by them, and travellers see them from the ferry. An upper window of the marine museum in Boca de Río looks out on them too.
+  The western hill is the higher, 75 metres by both articles; the Spanish one also gives each about 135. The natural monument round them covers 1,670 hectares, with three lagoons among mangroves.
+  All the tales name them after María Guevara of Cumaná. By one she traded in fish at Punta de Piedras in the early 20th century, was godmother to many of the village's children, and was in fact small-breasted, so that her men at sea joked about "the boss's breasts" when the hills came into sight. By another she fought in the War of Independence and is buried beneath the hills.

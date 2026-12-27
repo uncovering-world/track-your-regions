@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: avenida-santiago-marino
+ids: {wikidata: Q20994999}
+statements:
+  name: Avenida Santiago Mariño
+  alias: [Santiago Mariño Avenue]
+  shape: line
+  line: [{osm: way/37372402}, {osm: way/37372405}, {osm: way/37372406}, {osm: way/119056357}, {osm: way/941662544}, {osm: way/941662545}, {osm: way/945782676}, {osm: way/945782677}]
+  location: {lat: 10.96, lon: -63.843}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > Porlamar
+  within: {value: porlamar, source: "https://elsoldemargarita.com.ve/posts/post/id:257410/a"}
+  stood: true
+  access: open
+  visible: something
+  picture: {value: "Santiago Mariño Avenue.JPG", note: "in May 2014"}
+kinds:
+  squares-and-streets: {type: street}
+  markets: {}
+sources:
+  - "https://elsoldemargarita.com.ve/posts/post/id:135724"
+  - "https://elsoldemargarita.com.ve/posts/post/id:238516/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:256964/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257134/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257410/a"
+  - "https://www.venezuelatuya.com/margarita/porlamar.htm"
+  - "https://de.wikipedia.org/wiki/Isla_Margarita"
+  - "https://es.wikipedia.org/wiki/Avenida_Santiago_Mariño"
+unmodelled: []
+notes: |
+  The free port's smart shopping avenue, where holidaymakers bought clothes and shoes of known brands from the 1970s to the 1990s. The big malls and then the country's crisis emptied it: in May 2021 only 30% of the shops were open.
+  It has begun to come back. In December 2025 the shop Big Ben, an outlet of Adidas and a flying school opened, and a pharmacy and a liquor and food shop were announced for the weeks after (El Sol de Margarita, 19 January 2026). In February 2026 the mayor said that the restoration of the colonial house fronts, then under way in the Calle La Marina, was part of a plan that takes in this avenue.
+  It starts near the sea, by the Río El Valle and the Paseo Rómulo Gallegos (Spanish article). It is called after the general of the war of independence who was born at El Valle del Espíritu Santo. No page read says when it was laid out.
