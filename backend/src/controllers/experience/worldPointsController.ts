@@ -195,6 +195,7 @@ function selectSql(
     `${coordinateSql('Y', at, detail)} AS lat`,
     `${source.pin}.id AS place_id`,
   ];
+  if (detail === 'overview') columns.push(`${arm === 0 ? 'NULL::int' : source.placeId} AS whole_id`);
   if (detail === 'markers') {
     columns.push(
       `${arm} AS arm`,
@@ -299,7 +300,10 @@ interface CellRow { lng: number; lat: number; weight: number; truncated: boolean
  *
  * A place both arms read is counted once (`GROUP BY place_id`), as
  * `onePerPlace` draws it once among the markers: the heat must not count
- * Seville Cathedral twice. Both groupings are hashed, never sorted, and the
+ * Seville Cathedral twice. A whole counts once as well, however many places it
+ * is seen by (ADR-0333): its own pin, where it has one, and each of its places
+ * that is none of its own kind weigh a share, or the hundreds of towers of a Roman frontier would be the densest
+ * spot of Europe. The groupings are hashed, never sorted, and the
  * pins are read once a grid; a coarser grid reads them again, which happens
  * only once the catalogue has outgrown the finer one.
  */
@@ -309,12 +313,15 @@ async function overviewCells(pins: string, params: number[]): Promise<WorldPoint
     ({ rows } = await pool.query<CellRow>(
       `WITH pins AS (${pins}
             LIMIT ${OVERVIEW_ROWS + 1}),
-          places AS (SELECT min(lng) AS lng, min(lat) AS lat FROM pins GROUP BY place_id)
+          places AS (SELECT min(lng) AS lng, min(lat) AS lat,
+                            CASE WHEN bool_and(whole_id IS NOT NULL) THEN min(whole_id) ELSE place_id END AS counted_as
+                       FROM pins GROUP BY place_id),
+          wholes AS (SELECT counted_as, count(*) AS seen_by FROM places GROUP BY counted_as HAVING count(*) > 1)
        SELECT round(avg(lng)::numeric, ${DECIMALS.overview})::float8 AS lng,
               round(avg(lat)::numeric, ${DECIMALS.overview})::float8 AS lat,
-              count(*)::int AS weight,
+              round(sum(COALESCE(1.0 / seen_by, 1)), 6)::float8 AS weight,
               (SELECT count(*) FROM pins) > ${OVERVIEW_ROWS} AS truncated
-         FROM places
+         FROM places LEFT JOIN wholes USING (counted_as)
         GROUP BY floor(lng / ${cell}), floor(lat / ${cell})`,
       params,
     ));

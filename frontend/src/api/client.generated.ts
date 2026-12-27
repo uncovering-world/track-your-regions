@@ -3986,11 +3986,7 @@ export interface WorldPointsResponse {
   truncated?: true;
   lng: number[];
   lat: number[];
-  /**
-     * Overview only: how many places the point stands for. The overview answers one point per cell of a grid (a tenth of a degree, coarser only for a catalogue that outgrows it), at the mean of its places (#3100).
-     * @items.minimum -9007199254740991
-     * @items.maximum 9007199254740991
-     */
+  /** Overview only: how many places the point stands for. A site seen by its parts counts once in all, a share at each part that is no place of a kind of its own. The overview answers one point per cell of a grid (a tenth of a degree, coarser only for a catalogue that outgrows it), at the mean of its places (#3100). */
   weight?: number[];
   /**
      * Markers only: the place whose pin it is, for hover and for opening a card. One pin per place (ADR-0232 decision 3).

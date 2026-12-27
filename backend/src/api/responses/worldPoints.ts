@@ -25,8 +25,9 @@ export const WorldPointsResponse = z.strictObject({
   ),
   lng: z.array(z.number()),
   lat: z.array(z.number()),
-  weight: z.array(z.number().int()).optional().describe(
-    'Overview only: how many places the point stands for. The overview answers one point per cell of a grid'
+  weight: z.array(z.number()).optional().describe(
+    'Overview only: how many places the point stands for. A site seen by its parts counts once in all, a share at'
+    + ' each part that is no place of a kind of its own. The overview answers one point per cell of a grid'
     + ' (a tenth of a degree, coarser only for a catalogue that outgrows it), at the mean of its places (#3100).',
   ),
   placeId: z.array(z.number().int()).optional().describe(

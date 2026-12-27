@@ -41,7 +41,10 @@ const CATHEDRAL = 9251;
 const ALCAZAR = 9252;
 const ARCHIVO = 9253;
 const MUSEUM = 9254;
-const PLACES = [SEVILLE, CATHEDRAL, ALCAZAR, ARCHIVO, MUSEUM];
+/** Two parts of the museum, which one test gives it. */
+const WING = 9255;
+const ANNEX = 9256;
+const PLACES = [SEVILLE, CATHEDRAL, ALCAZAR, ARCHIVO, MUSEUM, WING, ANNEX];
 const TRAVELLER = '00000000-0000-4000-8000-000000009250';
 const ALCAZAR_PICTURE = 'http://commons.wikimedia.org/wiki/Special:FilePath/Alcazar%20fixture.jpg';
 
@@ -75,12 +78,12 @@ async function kindRecord(id: number, sourceId: number, at: [number, number] | n
   );
 }
 
-/** A component of Seville's site, its record in the whole under the list's reference. */
-async function component(id: number, name: string, ref: string, lon: number, lat: number): Promise<void> {
+/** A component of Seville's site, or of the whole named, its record in the whole under the list's reference. */
+async function component(id: number, name: string, ref: string, lon: number, lat: number, whole = SEVILLE): Promise<void> {
   await place(id, name, lon, lat);
   await pool.query(
     `INSERT INTO ${MEMBERSHIPS} (experience_id, whole_id, source_id, external_id) VALUES ($1, $2, 10, $3)`,
-    [id, SEVILLE, ref],
+    [id, whole, ref],
   );
 }
 
@@ -205,12 +208,22 @@ describe('a place is one pin, and a whole its leaves\' (ADR-0232 decision 3)', (
     const world = await getWorldPoints({ query: worldPointsQuerySchema.parse({ detail: 'markers' }) });
     const at = (world.placeId ?? []).indexOf(CATHEDRAL);
     expect(world.kinds?.[at]?.map(kind => kind.kindId).sort()).toEqual([1, 4]);
-    // The heat weighs as many places as the markers draw, in cells (#3100): the
-    // site's three places share a tenth of a degree, the cathedral counted once.
+    // The heat counts the site once (ADR-0333): the cathedral, a place of worship, weighs one, and the
+    // site's other two places share its one, though all three stand in a tenth of a degree (#3100).
     const heat = await getWorldPoints({ query: worldPointsQuerySchema.parse({}) });
-    expect(heat.weight!.reduce((sum, weight) => sum + weight, 0)).toBe(world.count);
     const seville = heat.lng.findIndex((lng, i) => Math.abs(lng + 5.992) < 0.01 && Math.abs(heat.lat[i] - 37.384) < 0.01);
-    expect(heat.weight![seville]).toBe(3);
+    expect(heat.weight![seville]).toBe(2);
+  });
+
+  it('counts a place with a pin of its own and parts drawn beside it once in the heat (ADR-0333)', async () => {
+    // As Pompeii is: a place on the map itself, whose houses are its parts and no places of a kind of their own.
+    await pool.query(`UPDATE experiences SET shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1`, [MUSEUM, userId]);
+    await component(WING, 'East wing (pins fixture)', '9254-001', -3.6915, 40.4141, MUSEUM);
+    await component(ANNEX, 'Annex (pins fixture)', '9254-002', -3.6930, 40.4135, MUSEUM);
+    expect((await markers()).filter(([, object]) => object === MUSEUM)).toEqual([[MUSEUM, MUSEUM], [WING, MUSEUM], [ANNEX, MUSEUM]]);
+    const heat = await getWorldPoints({ query: worldPointsQuerySchema.parse({}) });
+    const madrid = heat.lng.findIndex((lng, i) => Math.abs(lng + 3.692) < 0.01 && Math.abs(heat.lat[i] - 40.414) < 0.01);
+    expect(heat.weight![madrid]).toBe(1);
   });
 
   it("counts the site's places in its region's list, and frames it by them with no coordinate (#2122)", async () => {

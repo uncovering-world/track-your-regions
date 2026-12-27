@@ -251,8 +251,8 @@ describe('getWorldPoints', () => {
     it('counts a place both arms read once in the heat too', async () => {
       // Seville Cathedral is one place in its cell, not two.
       const { sql } = await ask();
-      expect(sql).toMatch(/places AS \(SELECT min\(lng\) AS lng, min\(lat\) AS lat FROM pins GROUP BY place_id\)/);
-      expect(sql).toMatch(/count\(\*\)::int AS weight[\s\S]*FROM places\s+GROUP BY floor\(lng \/ 0\.1\), floor\(lat \/ 0\.1\)/);
+      expect(sql).toMatch(/places AS \(SELECT min\(lng\) AS lng, min\(lat\) AS lat,[\s\S]*?FROM pins GROUP BY place_id\)/);
+      expect(sql).toMatch(/AS weight[\s\S]*FROM places LEFT JOIN wholes USING \(counted_as\)\s+GROUP BY floor\(lng \/ 0\.1\), floor\(lat \/ 0\.1\)/);
     });
   });
 
@@ -359,6 +359,13 @@ describe('getWorldPoints', () => {
       const { sql } = await ask();
       expect(sql).toContain('GROUP BY floor(lng / 0.1), floor(lat / 0.1)');
       expect(mockedQuery).toHaveBeenCalledTimes(1);
+    });
+
+    it('counts a whole once over the places it is seen by, and a place of its own kind as itself (#3658)', async () => {
+      const sql = (await ask()).sql.replace(/\s+/g, ' ');
+      expect(sql).toContain('NULL::int AS whole_id');
+      expect(sql).toContain('sum(COALESCE(1.0 / seen_by, 1))');
+      expect((await ask({ detail: 'markers' })).sql).not.toContain('AS whole_id');
     });
 
     it('takes a coarser grid only where the cells would pass the cap, so the answer never cuts the world', async () => {

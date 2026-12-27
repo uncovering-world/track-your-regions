@@ -373,7 +373,9 @@ catalogue of 2026-12-17. At and above the band a pin carries its place (`placeId
 its kind and its type. Each place is counted once: among the markers a place its
 own arm and its whole's both read — Seville Cathedral, a place of worship and a part of
 its site — is one pin opening the place itself, with the kinds of both rows (`onePerPlace`),
-and in the overview it is one place in its cell's weight. A place holding two points is one pin too, the Monastery of Saint
+and in the overview it is one place in its cell's weight. A site seen by its places counts once too:
+its own pin, where it has one, and each place that is none of a kind of its own weigh a share, as on a region's map (§ What the heat counts), so a Roman
+frontier of hundreds of towers is no hotspot. A pin of the marker tier weighs one, since the heat fades out there. A place holding two points is one pin too, the Monastery of Saint
 John of Rila among them, since a place holds one pin whatever number of points its sources gave. `worldPointsView.ts` decides which tier and how much world: the
 overview is always the whole world, so panning there is one cache entry and no request, while
 the marker tier is boxed to the viewport snapped outward to a quarter of its span, which is
