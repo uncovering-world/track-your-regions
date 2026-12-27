@@ -34,8 +34,8 @@ interface RunTally {
   spent: number;
   /** How many of the share the reading now under way leaves for a later one (`leavingLiveRequests`). */
   left: () => number;
-  /** Whether something was left unasked because the run had sent its share. */
-  stopped: boolean;
+  /** Whether a question was left unasked: the share was spent, or the rest of it kept for a later reading. */
+  refused: boolean;
 }
 
 /** What a run asked outside, for its log and its closing line. */
@@ -43,6 +43,7 @@ export interface LiveRequests {
   total: number;
   share: number;
   byHost: Record<string, number>;
+  /** Whether the run sent its whole share and left something unasked. */
   stopped: boolean;
 }
 
@@ -58,7 +59,7 @@ export class LiveRequestsSpent extends Error {
 
 /** Run `work` as one run: what it asks outside is counted together, and apart from any other run's. */
 export function countingLiveRequests<T>(work: () => Promise<T>, share = LIVE_REQUESTS_PER_RUN): Promise<T> {
-  return running.run({ share, byHost: new Map(), spent: 0, left: () => 0, stopped: false }, work);
+  return running.run({ share, byHost: new Map(), spent: 0, left: () => 0, refused: false }, work);
 }
 
 /**
@@ -85,11 +86,11 @@ export function countLiveRequest(url: string | URL): void {
   tally.byHost.set(host, (tally.byHost.get(host) ?? 0) + 1);
 }
 
-/** Whether the run has a request of its share left; a no is remembered, for the run says it stopped. */
+/** Whether the run has a request of its share left; a no is remembered, for the run may say it stopped. */
 export function mayAskLive(): boolean {
   const tally = running.getStore();
   if (!tally || tally.spent < tally.share - tally.left()) return true;
-  tally.stopped = true;
+  tally.refused = true;
   return false;
 }
 
@@ -109,7 +110,13 @@ export function spendLiveRequest(url: string | URL): void {
 /** What the current run has asked so far; undefined outside a run. */
 export function liveRequestsOfRun(): LiveRequests | undefined {
   const tally = running.getStore();
-  return tally && { share: tally.share, total: [...tally.byHost.values()].reduce((sum, n) => sum + n, 0), byHost: Object.fromEntries(tally.byHost), stopped: tally.stopped };
+  return tally && {
+    share: tally.share,
+    total: [...tally.byHost.values()].reduce((sum, n) => sum + n, 0),
+    byHost: Object.fromEntries(tally.byHost),
+    // Requests kept for a later reading and never sent are not spent.
+    stopped: tally.refused && tally.spent >= tally.share,
+  };
 }
 
 /** The run's own line of what it asked outside; nothing outside a run. */

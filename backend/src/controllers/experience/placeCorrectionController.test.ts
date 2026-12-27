@@ -149,7 +149,7 @@ describe('correctPlace', () => {
       mockedConnect.mockResolvedValue(client);
       const res = makeRes();
       await answerRoute(patchPlace, { params: { id: String(LUXOR) }, body: { imageUrl: RIESI }, user: CURATOR } as never, res as never);
-      expect(creditForOneImage).toHaveBeenCalledWith(RIESI, expect.any(String));
+      expect(creditForOneImage).toHaveBeenCalledWith(RIESI, expect.any(String), expect.anything());
       expect(res.status).not.toHaveBeenCalledWith(400);
     });
   });

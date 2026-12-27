@@ -2702,6 +2702,12 @@ export type PastRegionListResponsePortraits = {[key: string]: ListedPersonPortra
 export type PlaceLine = string | null;
 
 /**
+ * The picture's width over its height, to two decimals, so that a list can lay it out whole before it has loaded (#3700): 0.67 for a photograph taken upright. Absent where nobody has read it, and where there is no picture.
+ * @exclusiveMinimum 0
+ */
+export type ImageShape = number;
+
+/**
  * Where a whole is, measured over the places of it this caller is shown, as a region's frame is (#2122): the Struve Geodetic Arc from Hammerfest to the Black Sea. A whole has no coordinate of its own.
  */
 export interface PlaceFocus {
@@ -2955,6 +2961,7 @@ export interface Experience {
   image_credit?: ListedImageCredit | null;
   /** Only on a row a list with `cards` sent without its card: the place has a picture. Its `image_url` and `image_credit` are then absent, and so is a `subtitle` the row can wait for, and `GET /cards` gives them (#3718). */
   has_picture?: boolean;
+  image_shape?: ImageShape;
   in_danger: boolean;
   /** The year the site was listed in danger. Null where the listing carries no year. */
   danger_since: number | null;
@@ -3152,6 +3159,7 @@ export interface NoLongerExperience {
   image_credit?: ListedImageCredit | null;
   /** Only on a row a list with `cards` sent without its card: the place has a picture. Its `image_url` and `image_credit` are then absent, and so is a `subtitle` the row can wait for, and `GET /cards` gives them (#3718). */
   has_picture?: boolean;
+  image_shape?: ImageShape;
   in_danger: boolean;
   /** The year the site was listed in danger. Null where the listing carries no year. */
   danger_since: number | null;
@@ -3313,6 +3321,7 @@ export interface NotYetExperience {
   image_credit?: ListedImageCredit | null;
   /** Only on a row a list with `cards` sent without its card: the place has a picture. Its `image_url` and `image_credit` are then absent, and so is a `subtitle` the row can wait for, and `GET /cards` gives them (#3718). */
   has_picture?: boolean;
+  image_shape?: ImageShape;
   in_danger: boolean;
   /** The year the site was listed in danger. Null where the listing carries no year. */
   danger_since: number | null;

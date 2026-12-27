@@ -11,8 +11,9 @@ vi.mock('./imageCredit.js', async (importOriginal) => ({
 }));
 
 import { pool } from '../../db/index.js';
-import { creditForSave, creditsForRun, CREDITS_RENEWED_PER_RUN, CREDIT_KEPT_DAYS } from './commonsCredits.js';
-import { askCommonsCredits, creditForOneImage, creditOnFilePage, type ImageCredit } from './imageCredit.js';
+import { countingLiveRequests, LIVE_REQUESTS_PER_RUN, mayAskLive, spendLiveRequest } from '../liveRequests.js';
+import { creditForSave, creditsForRun, CREDITS_RENEWED_PER_RUN, CREDIT_KEPT_DAYS, SHAPES_READ_PER_RUN } from './commonsCredits.js';
+import { askCommonsCredits, creditForOneImage, creditOnFilePage, type ImageCredit, type PictureShape } from './imageCredit.js';
 import { makeProgress } from './syncOrchestrator.fixtures.js';
 
 const at = (file: string) => `http://commons.wikimedia.org/wiki/Special:FilePath/${file}`;
@@ -26,23 +27,34 @@ const by = (author: string): ImageCredit => ({
 });
 
 const door = vi.mocked(askCommonsCredits);
-/** Commons answers these, and leaves out what is not among them. */
-const commonsSays = (answers: Record<string, ImageCredit | null>) => door.mockImplementation(async (urls) => new Map(
-  urls.flatMap((url): Array<[string, ImageCredit | null]> => (url && url in answers ? [[url, answers[url]]] : [])),
-));
+/** Commons answers these, and leaves out what is not among them. It says how large each is, unless `size` is null. */
+const commonsSays = (answers: Record<string, ImageCredit | null>, size: PictureShape | null = { width: 1500, height: 1000 }) =>
+  door.mockImplementation(async (urls, { onShape }) => new Map(
+    urls.flatMap((url): Array<[string, ImageCredit | null]> => {
+      if (!url || !(url in answers)) return [];
+      if (answers[url] && size) onShape?.(url, size);
+      return [[url, answers[url]]];
+    }),
+  ));
 const asked = () => door.mock.calls.map(([urls]) => urls);
 const ageBy = (url: string, days: number) => pool.query(
   'UPDATE workbench.commons_credits SET read_at = now() - make_interval(days => $2) WHERE image_url = $1', [url, days],
 );
 
-beforeEach(async () => {
+const forget = async () => {
   await pool.query('DELETE FROM workbench.commons_credits');
+  await pool.query('DELETE FROM picture_shapes');
+  await pool.query("DELETE FROM workbench.commons_files WHERE title = 'Finca Vigía.jpg'");
+};
+
+beforeEach(async () => {
+  await forget();
   door.mockReset();
   vi.mocked(creditForOneImage).mockReset();
   vi.spyOn(console, 'log').mockImplementation(() => undefined);
 });
 
-afterAll(async () => { await pool.query('DELETE FROM workbench.commons_credits'); });
+afterAll(forget);
 
 describe('who took a run\'s pictures', () => {
   it('asks Commons about a picture once, and answers the next run from what was kept', async () => {
@@ -109,6 +121,78 @@ describe('who took a run\'s pictures', () => {
   });
 });
 
+describe('how wide and how high the pictures are (#3700)', () => {
+  const shapes = async () => Object.fromEntries((await pool.query<{ image_url: string; shape: string }>(
+    "SELECT image_url, width || 'x' || height AS shape FROM picture_shapes ORDER BY image_url",
+  )).rows.map(({ image_url, shape }) => [image_url, shape]));
+  const commonsMeasures = (width: number, height: number) => commonsSays({ [FINCA]: by('Lisa Brown'), [GONE]: null }, { width, height });
+
+  it('is kept with the credit, and written anew when the credit is renewed', async () => {
+    commonsMeasures(3000, 2000);
+    await creditsForRun([FINCA], makeProgress({}));
+    expect(await shapes()).toEqual({ [FINCA]: '3000x2000' });
+    await ageBy(FINCA, CREDIT_KEPT_DAYS + 1);
+    commonsMeasures(2000, 3000);
+    await creditsForRun([FINCA], makeProgress({}));
+    expect(await shapes()).toEqual({ [FINCA]: '2000x3000' });
+  });
+
+  it('is taken from our copy of the Commons files, by the title an address spells, with Commons not asked for it', async () => {
+    const lower = at('finca_Vig%C3%ADa.jpg');
+    await pool.query(
+      `INSERT INTO workbench.commons_files (title, categories, depicts, mime, width, height, bytes, licences, kept_for)
+       VALUES ('Finca Vigía.jpg', '{}', '{}', 'image/jpeg', 1600, 1200, 1, '{}', '{depicts}')`,
+    );
+    commonsSays({ [lower]: by('Lisa Brown') }, null);
+    await creditsForRun([lower], makeProgress({}));
+    await creditsForRun([lower], makeProgress({}));
+    expect(await shapes()).toEqual({ [lower]: '1600x1200' });
+    expect(asked()).toEqual([[lower], []]);
+  });
+
+  it('is asked for once more where a credit was kept without it, and never for a file Commons does not have', async () => {
+    commonsSays({ [FINCA]: by('Lisa Brown'), [GONE]: null }, null);
+    await creditsForRun([FINCA, GONE], makeProgress({}));
+    commonsMeasures(3000, 2000);
+    await creditsForRun([FINCA, GONE], makeProgress({}));
+    await creditsForRun([FINCA, GONE], makeProgress({}));
+    expect(asked()).toEqual([[FINCA, GONE], [], [FINCA], []]);
+  });
+
+  it('is asked for about so many pictures a run and no more', async () => {
+    const files = Array.from({ length: SHAPES_READ_PER_RUN + 1 }, (_, n) => at(`${n}.jpg`));
+    await pool.query("INSERT INTO workbench.commons_credits (image_url, credit) SELECT url, '{}' FROM unnest($1::text[]) AS u(url)", [files]);
+    commonsSays({});
+    const run = makeProgress({});
+    await creditsForRun(files, run);
+    await creditsForRun(files, run);
+    expect(asked().map(urls => urls.length)).toEqual([0, SHAPES_READ_PER_RUN, 0]);
+  });
+
+  it('is asked for only out of the requests the run has over', async () => {
+    commonsSays({ [FINCA]: by('Lisa Brown') }, null);
+    await creditsForRun([FINCA], makeProgress({}));
+    const left: boolean[] = [];
+    door.mockImplementation(async () => { left.push(mayAskLive()); return new Map(); });
+    await countingLiveRequests(async () => {
+      for (let sent = 0; sent < LIVE_REQUESTS_PER_RUN / 2; sent++) spendLiveRequest(FINCA);
+      await creditsForRun([FINCA], makeProgress({}));
+      expect(mayAskLive()).toBe(true);
+    });
+    // Asked who took new pictures it still may; asked for a shape it no longer does.
+    expect(left).toEqual([true, false]);
+  });
+
+  it('is kept for a picture a curator saves', async () => {
+    vi.mocked(creditForOneImage).mockImplementation(async (url, _agent, { onShape } = {}) => {
+      onShape?.(String(url), { width: 800, height: 1200 });
+      return by('Lisa Brown');
+    });
+    await creditForSave(FINCA);
+    expect(await shapes()).toEqual({ [FINCA]: '800x1200' });
+  });
+});
+
 describe('whose the picture is that a curator saves (ADR-0316)', () => {
   const one = vi.mocked(creditForOneImage);
 
@@ -120,7 +204,10 @@ describe('whose the picture is that a curator saves (ADR-0316)', () => {
   });
 
   it('is asked of Commons once and kept for the next run and the next save', async () => {
-    one.mockResolvedValue(by('Lisa Brown'));
+    one.mockImplementation(async (url, _agent, { onShape } = {}) => {
+      onShape?.(String(url), { width: 1500, height: 1000 });
+      return by('Lisa Brown');
+    });
     expect(await creditForSave(FINCA)).toEqual(by('Lisa Brown'));
     expect(await creditForSave(FINCA)).toEqual(by('Lisa Brown'));
     expect(one).toHaveBeenCalledTimes(1);

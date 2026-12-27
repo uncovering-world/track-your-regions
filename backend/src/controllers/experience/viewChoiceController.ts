@@ -26,8 +26,8 @@ import {
 } from '../../db/sourceViews.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { chooseViewsBodySchema, idParamSchema } from '../../types/index.js';
-import { creditForOneImage, type ImageCredit } from '../../services/sync/imageCredit.js';
-import { userAgent } from '../../config/userAgent.js';
+import { creditOfChosen } from '../../services/sync/commonsCredits.js';
+import type { ImageCredit } from '../../services/sync/imageCredit.js';
 import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { resolveEverySourceScope } from './experienceScope.js';
 import { groundOf } from './movedGround.js';
@@ -82,7 +82,7 @@ async function missingPictureCredit(
   );
   const found = view.rows[0];
   if (!found?.url || found.credit !== null) return null;
-  const credit = await creditForOneImage(found.url, userAgent());
+  const credit = await creditOfChosen(found.url);
   return credit ? { url: found.url, credit } : null;
 }
 

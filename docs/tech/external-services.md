@@ -182,6 +182,10 @@ and is switched off in June 2027, and its hostname does not move over.
     `pictureClass/pictureClasses.ts`, `sync/commonsNearby.ts`, `worldViewImport/geoshapeCache.ts`
     (a Commons `.map` file) and `services/pictureFetch.ts`. What Commons says of its files in bulk
     comes from its weekly search index (dumps.wikimedia.org below, ADR-0332)
+    The size of a shown picture (`size`, #3700) comes with its credit, which no dump holds, so a new picture
+    costs no request more. The 8,354 of the 22,588 shown on 2026-12-27 that our copy of that index does not hold are
+    asked about once, 168 requests in all, last in a run and only while more than 25 of its requests are left: three
+    runs of a kind at most. Keeping them in the copy would save none of that later, and its build reads 152.5 GB
   - Wikivoyage: `wikivoyageExtract/fetcher.ts` (the AI *suggest children* review),
     `worldViewImport/pointMatcher.ts` `fetchWikitextForPage`, `wvImportMapshapeController.ts`,
     `wvImportMatchMarkers.ts` and the coverage `lookup`. The bulk extraction reads the dump (#2089).

@@ -258,7 +258,9 @@ const creditAnswerSchema = z.object({
     pages: z.array(z.object({
       title: z.string().optional(),
       missing: z.unknown().optional(),
-      imageinfo: z.array(z.object({ extmetadata: extmetadataSchema })).optional(),
+      imageinfo: z.array(z.object({
+        extmetadata: extmetadataSchema, width: z.number().optional(), height: z.number().optional(),
+      })).optional(),
     })).optional(),
   }).optional(),
 });
@@ -350,7 +352,7 @@ async function askCommons(
     format: 'json',
     formatversion: '2',
     prop: 'imageinfo',
-    iiprop: 'extmetadata',
+    iiprop: 'extmetadata|size',
     iiextmetadatafilter: CREDIT_EXTMETADATA,
     titles: names.map((n) => `File:${n}`).join('|'),
   });
@@ -372,6 +374,8 @@ async function askCommons(
   }
 }
 
+export interface PictureShape { width: number; height: number }
+
 export interface CreditOptions {
   userAgent: string;
   budget: WaitBudget;
@@ -384,6 +388,8 @@ export interface CreditOptions {
    * afternoon; a curator waiting on a save does not, and passes something short.
    */
   timeoutMs?: number;
+  /** Told how wide and how high each answered picture is, by the address it was asked by. */
+  onShape?: (url: string, shape: PictureShape) => void;
 }
 
 /**
@@ -523,7 +529,7 @@ export function creditToWrite(
 export async function creditForOneImage(
   url: string | null | undefined,
   userAgent: string,
-  timeoutMs = 5000,
+  { timeoutMs = 5000, onShape }: Pick<CreditOptions, 'timeoutMs' | 'onShape'> = {},
 ): Promise<ImageCredit | null> {
   if (!commonsFileName(url)) return null;
   const credits = await fetchCommonsCredits([url], {
@@ -532,6 +538,7 @@ export async function creditForOneImage(
     // pressed Save is watching.
     budget: new WaitBudget(0),
     timeoutMs,
+    onShape,
   });
   return credits.get(url!) ?? null;
 }
@@ -615,8 +622,10 @@ async function readBatch(
   return (await creditBatch(batch, options) ?? []).flatMap((page): Array<[string, ImageCredit | null]> => {
     if (!page.title || !(page.missing || page.imageinfo?.length)) return [];
     const read = readCredit(page);
-    return (byName.get(page.title.replace(/^File:/, '')) ?? [])
-      .map((url) => [url, read && { ...read.credit, detailsUrl: commonsFilePage(url) }]);
+    const urls = byName.get(page.title.replace(/^File:/, '')) ?? [];
+    const { width, height } = page.imageinfo?.[0] ?? {};
+    if (width && height) for (const url of urls) options.onShape?.(url, { width, height });
+    return urls.map((url) => [url, read && { ...read.credit, detailsUrl: commonsFilePage(url) }]);
   });
 }
 
