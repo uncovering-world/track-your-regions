@@ -1,6 +1,6 @@
 /**
  * Which photo of Commons shows a famous person's place that its source names no
- * picture of (#3463, ADR-0332): one taken within 60 m that names a listed person
+ * picture of (#3463, ADR-0337): one taken within 60 m that names a listed person
  * of the place in full (`namesInFull`), so Mozart's place in Ebury Street in
  * London shows the plaque on its wall. It says nothing of what the person did
  * there: only `photoLives.ts` reads that.

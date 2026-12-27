@@ -1,6 +1,6 @@
 /**
  * The photos of Commons a run gives the places its source names no picture of
- * (#3463, ADR-0332): Famous people's markers and Famous people's houses read
+ * (#3463, ADR-0337): Famous people's markers and Famous people's houses read
  * them here alike. The rule is `placePhoto.ts`'s and the photos are the kept
  * copy's (`photoStore.ts`); their credits a run asks Commons for, since the copy
  * holds none, and a photo whose credit names nobody is not written.

@@ -6878,7 +6878,7 @@ it was looked through for (`commons_files_sought`). A marker not among them, or 
 unread, never "no photo": a held place stands, and a new one is left out. Without a whole copy the run does not
 start, a preview neither, and says which build to start (`needCommonsCopy`). Neither is it "no" where the kept copies hold no name of the person.
 
-**The photo of a place whose source names none** (`placePhoto.ts`, `placePhotos.ts`, #3463, [ADR-0332](../decisions/0332-wikimedia-commons-is-read-whole-from-its-weekly-search-index.md)).
+**The photo of a place whose source names none** (`placePhoto.ts`, `placePhotos.ts`, #3463, [ADR-0337](../decisions/0337-a-famous-persons-place-takes-a-photo-that-names-them-in-full.md)).
 The markers and the houses (§ Famous people's houses) take it from the same copy by one rule: a photo within 60 m that names a
 listed person of the place in full. *Kohlmarkt 11.jpg*, filed under "Gedenktafel für Joseph Haydn", shows where Haydn
 lived in Vienna. It says nothing of what he did there, which only the rule above reads.
