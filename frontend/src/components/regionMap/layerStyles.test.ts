@@ -9,6 +9,7 @@ import {
   islandFillPaint,
   islandOutlinePaint,
   rootRegionBorderPaint,
+  visitedBandPaint,
   type ExploringParams,
 } from './layerStyles';
 import { MAP } from '../../theme/tokens';
@@ -93,7 +94,7 @@ describe('regionFillPaint', () => {
 
   it('fills a counted region strongest, and the open one not at all, so its ground reads', () => {
     // Order: counted, selected, hovered, somewhere, default
-    expect(caseValues(paint!['fill-opacity'])).toEqual([0.48, 0, 0.16, 0.14, 0]);
+    expect(caseValues(paint!['fill-opacity'])).toEqual([0.34, 0, 0.16, 0.11, 0]);
   });
 
   it('keeps the green of a visit on the open region (ADR-0314)', () => {
@@ -132,7 +133,7 @@ describe('hullFillPaint', () => {
 
   it('fills a hull as a region, lighter', () => {
     const opacities = caseValues(paint!['fill-opacity']);
-    expect(opacities).toEqual([0.36, 0, 0.12, 0.10, 0]);
+    expect(opacities).toEqual([0.27, 0, 0.12, 0.09, 0]);
   });
 
   it('hull opacities are lower than region opacities', () => {
@@ -159,13 +160,14 @@ describe('regionOutlinePaint — normal mode', () => {
     expect(selectedValue(paint!['line-color'], 5)).toBe(MAP.light.ink);
   });
 
-  it('selected width (2) > hovered (1.5) > visited (1.2) > default (0.9)', () => {
+  it('the open region has the widest line', () => {
     const widths = caseValues(paint!['line-width']);
-    expect(widths).toEqual([2, 1.5, 1.2, 0.9]);
+    expect(widths).toEqual([2, 1.5, 1.2, 1.5]);
   });
 
   it('draws the lines between the regions of an open one to be read, and leaves them out of the globe', () => {
-    expect(caseValues(paint!['line-opacity'])).toEqual([0.8, 0.6, 0.75]);
+    expect(caseValues(paint!['line-opacity'])).toEqual([0.75, 0.8, 0.5, 0.36]);
+    expect(selectedValue(paint!['line-opacity'], 5)).toBe(0.75);
     const world = regionOutlinePaint(undefined)!;
     expect(caseValues(world['line-width'])).toEqual([2, 1.5, 1.2, 0.6]);
     const [, , , , afar, , near] = world['line-opacity'] as unknown[];
@@ -189,16 +191,24 @@ describe('regionOutlinePaint — exploration mode', () => {
   it('non-leaf: shows all children outlines in ink', () => {
     const exploring: ExploringParams = { active: true, hasSubregions: true };
     const paint = regionOutlinePaint(7, exploring);
-    expect(paint!['line-color']).toBe(MAP.light.ink);
-    expect(paint!['line-width']).toBe(1.5);
-    expect(paint!['line-opacity']).toBeCloseTo(0.6, 3);
+    expect((paint!['line-color'] as unknown[]).slice(2)).toEqual([MAP.light.ink, MAP.light.ink]);
+    expect(caseValues(paint!['line-width'])).toEqual([1.5, 1.5]);
+    expect(caseValues(paint!['line-opacity'])).toEqual([0.6, 0.6]);
+  });
+
+  it.each([true, false])('asks each region, as the outline it takes turns with does: a plain value makes MapLibre throw on a hover (subregions: %s)', (hasSubregions) => {
+    const paint = regionOutlinePaint(7, { active: true, hasSubregions }) as Record<string, unknown>;
+    const usual = regionOutlinePaint(7) as Record<string, unknown>;
+    const asksEach = Object.keys(usual).filter(property => Array.isArray(usual[property]));
+    expect(asksEach).toContain('line-color');
+    for (const property of asksEach) expect(Array.isArray(paint[property]), property).toBe(true);
   });
 
   it('leaf: selected region outline is visible, siblings hidden', () => {
     const exploring: ExploringParams = { active: true, hasSubregions: false };
     const paint = regionOutlinePaint(7, exploring);
 
-    expect(paint!['line-color']).toBe(MAP.light.ink);
+    expect((paint!['line-color'] as unknown[]).slice(2)).toEqual([MAP.light.ink, MAP.light.ink]);
 
     // Width: selected → 1.8, others → 0
     const widths = caseValues(paint!['line-width']);
@@ -233,29 +243,40 @@ describe('contextFillPaint', () => {
 describe('contextOutlinePaint', () => {
   const paint = contextOutlinePaint(20);
 
-  it('outlines what the open region lies in as a border, only firmer', () => {
-    expect(selectedValue(paint!['line-color'], 20)).toBe(MAP.light.border);
+  it('draws what the open region lies in wider than its regions, and faint, so a coast stays one line', () => {
+    expect(selectedValue(paint!['line-width'], 20)).toBeGreaterThan(fallbackValue(regionOutlinePaint(5)!['line-width']) as number);
+    expect(selectedValue(paint!['line-opacity'], 20)).toBeLessThan(fallbackValue(regionOutlinePaint(5)!['line-opacity']) as number);
   });
 
   it('default sibling outline is the quiet border', () => {
     expect(fallbackValue(paint!['line-color'])).toBe(MAP.light.border);
   });
 
-  it('selected and hovered are wider than the rest', () => {
-    const widths = caseValues(paint!['line-width']);
-    expect(widths).toEqual([1.4, 1.5, 0.5]);
+  it('draws a hovered neighbour wider and stronger than the rest', () => {
+    expect(caseValues(paint!['line-width'])).toEqual([2.2, 1.5, 0.8]);
+    expect(caseValues(paint!['line-opacity'])).toEqual([0.28, 0.5, 0.3]);
   });
 
-  it('selected and hovered are stronger than the rest', () => {
-    const opacities = caseValues(paint!['line-opacity']);
-    expect(opacities).toEqual([0.6, 0.5, 0.25]);
-  });
-
-  it('context outline widths are thinner than main outline widths', () => {
+  it('a neighbour of the open region is drawn thinner than the regions in it', () => {
     const contextWidths = caseValues(paint!['line-width']);
     const regionWidths = caseValues(regionOutlinePaint(20)!['line-width']);
-    // Context selected width < region selected width
-    expect(contextWidths[0]).toBeLessThanOrEqual(regionWidths[0]);
+    expect(contextWidths.at(-1)).toBeLessThan(regionWidths.at(-1)!);
+  });
+});
+
+// ── visitedBandPaint ─────────────────────────────────────────────────
+
+describe('visitedBandPaint', () => {
+  it('bands a visited region only, in the green of its theme', () => {
+    expect(fallbackValue(visitedBandPaint()!['line-opacity'])).toBe(0);
+    expect(JSON.stringify(visitedBandPaint()!['line-opacity'])).toContain('"somewhere"');
+    expect(visitedBandPaint(MAP.dark)!['line-color']).toBe(MAP.dark.been);
+  });
+
+  it('lies inside the border at every zoom: moved in by half its width', () => {
+    const stops = (key: 'line-width' | 'line-offset') => (visitedBandPaint()![key] as unknown[]).slice(3) as number[];
+    const [z1, w1, z2, w2] = stops('line-width');
+    expect(stops('line-offset')).toEqual([z1, w1 / 2, z2, w2 / 2]);
   });
 });
 
