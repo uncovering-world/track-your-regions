@@ -55,3 +55,13 @@ postgres:
 
   # Default pool settings
   pool_size: 20
+
+# The ground of the traveller's map (ADR-0315): relief and sea depths, one file
+# for each theme, drawn by ground/draw.py and fetched by the `ground` service of
+# docker-compose.yml. A file that could not be fetched is said in the log, and
+# the rest is served without it.
+on_invalid: warn
+mbtiles:
+  sources:
+    ground-light: /ground/light.mbtiles
+    ground-dark: /ground/dark.mbtiles
