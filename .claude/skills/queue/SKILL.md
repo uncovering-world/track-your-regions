@@ -332,6 +332,9 @@ hides the merges before it.
    ```bash
    gh issue close <n> --reason completed
    ```
+5. **When the queue's milestone closes with it, a full sweep of the open issues follows.** Tell
+   Syncer, who runs `/issues-sweep full`; where there is no Syncer, run it yourself. The queue is
+   not held open for it.
 
 ### `status`
 

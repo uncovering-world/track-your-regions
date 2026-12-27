@@ -85,7 +85,7 @@ node scripts/syncer-look.mjs
 ```
 
 and `ListAgents`. The script prints main's CI, what each open pull request asks for, how much of
-the account's limits is used and by whom, the locks, the memory and disk, and what runs on the stack. It changes nothing. A part it could not read is
+the account's limits is used and by whom, whether a sweep of the issues is owed, the locks, the memory and disk, and what runs on the stack. It changes nothing. A part it could not read is
 marked `NOT READ`: read that part by hand, never as "all is well".
 
 Then go through this list, and act on what you find:
@@ -116,7 +116,10 @@ Then go through this list, and act on what you find:
 8. **A `levels:` line.** A session uses a model the roles' levels were not checked for, or they were
    checked long ago. Tell the maintainer once, note it in `state.md`, and propose who does
    `docs/tech/agent-roles.md` § When a model changes.
-9. **The next thing you owe** (`state.md`). Do it now if the stack is free for it, sooner than
+9. **`ASKS` under `sweep of the issues`.** A milestone closed, and the open issues were not all read
+   again since. Run `/issues-sweep full` yourself, when the week's limit has room for it, and tell
+   the maintainer when it has to wait.
+10. **The next thing you owe** (`state.md`). Do it now if the stack is free for it, sooner than
    planned when finished work waits for it.
 
 When everything moves, one short sentence to the maintainer is enough.
