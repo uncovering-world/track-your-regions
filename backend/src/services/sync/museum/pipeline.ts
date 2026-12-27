@@ -22,6 +22,7 @@ import { museumRule, type VenueRule } from './venueTest.js';
 import type { Fold } from './venueFolds.js';
 import type { Resolution } from './resolveVenue.js';
 import { applyFolds, foldVenues, survivorOf, type VenueGraph } from './venueGraph.js';
+import { placedAnywhere, placedWhateverAdmits, unwrittenVenuesOf, type UnwrittenVenue } from './unwrittenVenues.js';
 import { linkTimesOf, type LinkTimes } from './linkPeriods.js';
 import type { LinkPeriod } from '../../../db/linkPeriodsWriter.js';
 import {
@@ -84,19 +85,6 @@ export interface PipelineDeps {
    * the run (`readRecordedVenues`); the test passes none.
    */
   recorded?: ReadonlySet<string>;
-}
-
-/**
- * A venue this source holds a record of that the run does not write (#3236),
- * with the works the run places there: the Scrovegni Chapel below the tier's
- * line, holding Giotto's *Lamentation*, or an admitted museum with no
- * coordinate. Its works are written as a written museum's are; the venue's own
- * record is not.
- */
-export interface UnwrittenVenue {
-  qid: string;
-  /** What hangs there today with when it came, then what left on a stated day, as an item's `artworks`. */
-  artworks: ProcessedContent[];
 }
 
 export interface PipelineResult {
@@ -471,7 +459,6 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
   // object read from the venue's side was never put to the art test — its placements are the
   // folded ones — and the same filter keeps it to the museums the test admitted.
   const current: Record<string, string[]> = {};
-  const placedAt: Record<string, string[]> = {};
   for (const [qid, work] of pool) {
     // A pool work the art test placed nowhere that the venue-side read then
     // placed at an admitted museum — by a shelf (ADR-0166) or handed over by
@@ -479,13 +466,13 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
     const readPlaced = work.placedBy === 'shelf' || work.handedBy !== undefined;
     const venues = (readPlaced ? afterFolds[qid] : afterArtTest[qid] ?? afterFolds[qid]) ?? [];
     current[qid] = venues.filter((venue) => admitted.has(venue));
-    // Where the run places the work today whatever admits the venue (#3236):
-    // the placements before the art test, which asks only whether a venue is
-    // an art museum. A venue it refuses still holds the work (the Imperial War
-    // Museum, Sargent's *Gassed*); a site or a virtual museum never got this far
-    // (`venueVerdict`). An entity kept out by name is left out here too.
-    placedAt[qid] = (afterFolds[qid] ?? []).filter((venue) => !EDITORIAL_OUT[venue]);
   }
+  // Where the run places each work today whatever admits the venue (#3236):
+  // the placements before the art test, which asks only whether a venue is
+  // an art museum. A venue it refuses still holds the work (the Imperial War
+  // Museum, Sargent's *Gassed*); a site or a virtual museum never got this far
+  // (`venueVerdict`). An entity kept out by name is left out here too.
+  const placedAt = placedWhateverAdmits(pool.keys(), afterFolds, EDITORIAL_OUT);
 
   // The run writes works at the museums it admits and at every venue this
   // source holds a record of, whether it writes that venue or not (#3236).
@@ -502,11 +489,7 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
   });
   const items = buildItems(tier, pool, graph, door, artworksOf(pool, current, door, times));
   const written = new Set(items.map((item) => item.qid));
-  const unwrittenAt = artworksOf(pool, placedAt, door, times);
-  // An entity kept out by name is left alone: the run places nothing there,
-  // and a venue it places nothing at would have every link withdrawn.
-  const unwritten = [...recorded].filter((venue) => !written.has(venue) && !EDITORIAL_OUT[venue])
-    .map((venue) => ({ qid: venue, artworks: unwrittenAt(venue) }));
+  const unwritten = unwrittenVenuesOf(recorded, written, artworksOf(pool, placedAt, door, times), EDITORIAL_OUT);
   await withArticles(run, [...items, ...unwritten].flatMap((venue) => venue.artworks));
   // The article a museum with no English one stores (#1964), once the venue
   // side has read the English articles it finds a collection's holdings by (ADR-0166).
@@ -565,6 +548,6 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
     refusedContents,
     diff,
     unwritten,
-    placedToday: Object.keys(placedAt).filter((qid) => placedAt[qid].length > 0),
+    placedToday: placedAnywhere(placedAt),
   };
 }
