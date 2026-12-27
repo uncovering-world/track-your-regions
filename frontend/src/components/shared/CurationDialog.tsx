@@ -1,7 +1,7 @@
 /**
  * CurationDialog — Shared dialog for curator actions on an experience.
  *
- * Supports editing (name, subtitle, description, type, picture, links, whom it
+ * Supports editing (name, address, subtitle, description, type, picture, links, whom it
  * commemorates and, where the card can carry the line, what it depicts), rejecting, and
  * unrejecting an experience within a region, sets the parts of a place and the
  * wholes it is a part of (`PlaceParts`), and lists the places the object
@@ -69,6 +69,7 @@ import { CurationPlaces } from './CurationPlaces';
 import { CurationHistory } from './CurationHistory';
 import { SubjectLinesFields, subjectValues } from './SubjectLinesFields';
 import { isHouseOfALife, marksALife } from './LifeMarkerFields';
+import { addressText } from '../../utils/placeAddress';
 import { inscriptionLines, isCutInscription } from '../../utils/inscription';
 import { MakersField, makerValues, tidyMakers } from './MakersField';
 import { PlacePins } from './AdmissionPins';
@@ -82,6 +83,7 @@ import { ClosuresSection } from './ClosuresSection';
 import { PlaceKinds } from './PlaceKinds';
 import { PlaceParts } from '../curation/parts/PlaceParts';
 import { PlaceShapeField } from './PlaceShapeField';
+import { AddressField } from './AddressField';
 import type { Reasoned } from './reasonList';
 import { ReasonedButton } from './ReasonPick';
 import { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
@@ -143,7 +145,7 @@ function creditForPreview(editImageUrl: string, row: CurationTarget): ImageCredi
 /** What the edit form holds, named by the request body's keys (ADR-0076). */
 type EditFields = Required<Pick<Parameters<typeof editExperience>[1],
   'name' | 'subtitle' | 'description' | 'type' | 'imageUrl' | 'websiteUrl' | 'wikipediaUrl' | 'descriptionAdapted'
-  | 'commemorates' | 'inscription' | 'depicts' | 'makers' | 'shape'>>;
+  | 'commemorates' | 'inscription' | 'depicts' | 'makers' | 'shape'>> & { address: string };
 
 /** The source whose run writes a place's description (ADR-0149). */
 const UNESCO_SOURCE_ID = 1;
@@ -255,6 +257,8 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
       imageUrl: experience?.image_url ?? '',
       websiteUrl: text(metadata?.website),
       wikipediaUrl: text(metadata?.wikipediaUrl),
+      // The line readers are shown, so saving it untouched is no change and claims nothing (ADR-0312).
+      address: addressText(detailQuery.data ?? {}) ?? '',
       // Whose text the description is, for a place the UNESCO source holds: an
       // edit of UNESCO's unless the curator once said it is their own.
       descriptionAdapted: stored?.description_source === 'unesco',
@@ -295,6 +299,8 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
   // closes or says it saved without waiting for the queue's re-read.
   const answerOptions = { placeId: experience?.id, regionId, waitsForQueue: false } as const;
   const edit = useReviewAnswer({ ...answerOptions, scope: 'edit' });
+  // Handing the address back is saved at once, and its refusal is said under the field.
+  const addressBack = useReviewAnswer({ ...answerOptions, scope: 'address' });
   const [saved, setSaved] = useState(false);
   // Every source of the place stopped listing it, as a curator recorded it.
   const recordedDelisted = experience?.source_membership === 'former';
@@ -351,7 +357,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
   // Every write from this dialog, including the lifecycle correction: they all
   // act on the same row, and one left enabled while another is in flight is an
   // invitation to send two verdicts about the same object.
-  const isPending = edit.busy || region.busy || lifecycle.busy;
+  const isPending = edit.busy || addressBack.busy || region.busy || lifecycle.busy;
 
   return (
     <Dialog
@@ -418,6 +424,16 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
             regionNames={detailQuery.data?.leaf_region_names}
             objectMissingSince={experience.missing_since}
           />
+          <AddressField
+            key={`address-${experience.id}`}
+            experienceId={experience.id}
+            field={form.field('address', { helperText: 'Street and number, without the town' })}
+            dirty={form.isDirty('address')}
+            detail={detailQuery.data}
+            answer={addressBack}
+            busy={isPending}
+            onHandedBack={() => form.resetField('address')}
+          />
           {/* Two texts, each with its own meaning (#1795): the line under the
               name, and the paragraph a reader opens. */}
           <TextField
@@ -439,7 +455,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
               and asks again, rather than leaving the field shut unexplained (#657). */}
           {detailQuery.isError && (
             <ReadFailedNote onRetry={() => { void detailQuery.refetch(); }} sx={{ mt: -1 }}>
-              The stored description did not load, so it cannot be edited yet.
+              The stored address and description did not load, so they cannot be edited yet.
             </ReadFailedNote>
           )}
           {/* On a World Heritage place the curator says whose text the description is:

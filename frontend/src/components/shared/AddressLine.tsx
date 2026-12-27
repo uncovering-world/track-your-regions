@@ -18,11 +18,11 @@ interface AddressLineProps {
   /** The place as its list shows it, now or as of a past year. */
   place: Pick<Experience, 'stood_at'>;
   /** The place as its own read answers it, or undefined while that read is on its way. */
-  details: Pick<ExperienceDetail, 'address'> | undefined;
+  details: Pick<ExperienceDetail, 'address' | 'address_typed'> | undefined;
 }
 
 export function AddressLine({ place, details }: AddressLineProps) {
-  const text = addressText(details?.address);
+  const text = addressText(details ?? {});
   if (text === null || place.stood_at) return null;
   return (
     // The button follows the last word of a line that wraps, and makes the line no taller than its text.

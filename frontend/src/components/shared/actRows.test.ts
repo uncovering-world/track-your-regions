@@ -17,6 +17,13 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     expect(rows.every((row) => row.fact)).toBe(true);
   });
 
+  it('says an address was handed back to its sources (ADR-0312)', () => {
+    expect(actRows(act('edited', { address: { old: 'Berggasse 1', new: 'Berggasse 19', handedBack: true } }))).toEqual([
+      { fact: 'Address', before: 'Berggasse 1', after: 'Berggasse 19' },
+      { fact: null, note: 'Address handed back to its sources' },
+    ]);
+  });
+
   it('writes a corrected World Heritage fact in words, as the History line does (#2648)', () => {
     const [criteria, stays] = actRows(act('edited', {
       'heritage.criteria': { old: ['(i)', '(ii)', '(iii)'], new: ['(i)', '(ii)', '(iii)', '(vi)'] },

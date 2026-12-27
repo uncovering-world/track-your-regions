@@ -166,7 +166,7 @@ interface WordsUnderPerson {
  * here", then the address of a named house and the subtitle. A place with
  * neither opens with what they did. The person is named above it and never again.
  */
-export function wordsUnderPerson(qid: string, place: Pick<Experience, 'name' | 'subtitle' | 'marked_lives' | 'address'>): WordsUnderPerson {
+export function wordsUnderPerson(qid: string, place: Pick<Experience, 'name' | 'subtitle' | 'marked_lives' | 'address' | 'address_typed'>): WordsUnderPerson {
   const life = place.marked_lives?.find(person => person.qid === qid);
   const said = { acts: life?.acts, near: life?.near, from: life?.from_year, until: life?.until_year };
   const did = deeds(said)?.replace(/^was /, '') ?? `${SPENT_TIME} here${when(said)}`;
@@ -174,7 +174,7 @@ export function wordsUnderPerson(qid: string, place: Pick<Experience, 'name' | '
   const name = `${life?.label ?? place.name}: ${did}`;
   const ownName = isMadeOfLives(place.name) ? null : place.name;
   const subtitle = place.subtitle?.trim();
-  const address = addressText(place.address);
+  const address = addressText(place);
   if (ownName !== null) {
     return { title: ownName, line: [deed, addressBeside(ownName, address), subtitle].filter(Boolean).join(' · '), name: `${name}, ${ownName}` };
   }
