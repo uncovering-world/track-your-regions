@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: avenida-monsenor-rivero
+ids: {wikidata: Q2365779}
+statements:
+  name: Avenida Monseñor Rivero
+  alias: [Monseñor Rivero, Boulevard Cruceño]
+  shape: line
+  line: [{osm: way/27819670}, {osm: way/437682646}, {osm: way/437683967}, {osm: way/439821963}, {osm: way/471929565}, {osm: way/481862036}, {osm: way/612699530}, {osm: way/612699531}, {osm: way/669527168}, {osm: way/674845976}, {osm: way/1125987816}, {osm: way/1125987817}]
+  location: {lat: -17.77307, lon: -63.18236}
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  construction:
+    - {until: "2003", source: "https://en.wikipedia.org/wiki/Avenida_Monseñor_Rivero", note: "a lit fountain of glass, taken away in 2008"}
+    - {until: "2008", source: "https://en.wikipedia.org/wiki/Avenida_Monseñor_Rivero", note: "the street renewed"}
+  stood: true
+  access: {value: open, source: "https://eldeber.com.bo/santa-cruz/guardianes-del-bosque-los-primeros-perezosos-de-acero-que-embellecen-santa-cruz_513795/", note: "a public street; a steel sloth had been set up in it by May 2025"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Avenida_Monseñor_Rivero"
+  picture: "Avenida Monseñor Rivero.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://en.wikipedia.org/wiki/Avenida_Monseñor_Rivero"
+  - "https://fr.wikipedia.org/wiki/Avenida_Monseñor_Rivero"
+  - "https://en.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://eju.tv/2014/09/el-cristo-redentor-es-un-icono-de-los-crucenos/"
+  - "https://eldeber.com.bo/opinion/paz-santa-cruz-cristo-redentor-segundo-anillo_1789093634"
+  - "https://eldeber.com.bo/santa-cruz/el-edificio-en-ruinas-de-la-fiscalia-es-refugio-del-lumpen-y-hay-temor-en-los-vecinos_503054/"
+  - "https://eldeber.com.bo/santa-cruz/guardianes-del-bosque-los-primeros-perezosos-de-acero-que-embellecen-santa-cruz_513795/"
+  - "https://www.wikidata.org/wiki/Q2365779"
+unmodelled: []
+notes: |
+  A street of cafés, restaurants and bars between the first and the second ring road, where people come in the late afternoon, from about 17:00, for a coffee, an ice cream or a drink.
+  At its northern end stands the Cristo Redentor, a bronze Christ 7.5 m high with open arms, by the sculptor Emiliano Luján, inaugurated in August 1961; the English article has 1960. Pope Francis said mass there in 2015, and the city holds its great rallies at its feet. The Palace of Justice of 1996 closes the other end. By the English article the carnival parade goes up one side of the street and down the other; since 2015 it has been held on the Cambódromo.
+  In February 2025 it had come down: the strip in the middle was shabby, and shopkeepers told of thefts by people who sheltered in the burnt-out prosecutors' office by the Christ. Architects were drawing up a plan to renew the street.

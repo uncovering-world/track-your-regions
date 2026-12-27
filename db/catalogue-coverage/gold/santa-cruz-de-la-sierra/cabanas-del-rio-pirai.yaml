@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cabanas-del-rio-pirai
+ids: {wikidata: Q115799453}
+statements:
+  name: Cabañas del Río Piraí
+  alias: [Las Cabañas, Cabañas del Piraí]
+  shape: area
+  location: {value: {lat: -17.78259, lon: -63.22461}, source: "https://www.openstreetmap.org/way/441488470"}
+  outline: {osm: way/441488470}
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  founded: {from: "1962", source: "https://es.wikipedia.org/wiki/Cabañas_del_Rio_Piraí", note: "on the bank of the river, in another spot"}
+  stood: {from: "1983-09-10", source: "https://eldeber.com.bo/edicion-impresa/las-cabanas-del-pirai-medio-siglo-conservando-el-sabor-tipico-cruceno_339445/", note: "set up again on the ground of the old botanic garden after the flood of March 1983"}
+  use: {value: eating houses, from: "1983-09-10", source: "https://eldeber.com.bo/edicion-impresa/las-cabanas-del-pirai-medio-siglo-conservando-el-sabor-tipico-cruceno_339445/"}
+  access: {value: open, source: "https://eldeber.com.bo/pais/sonso-11-metros-cierra-mes-festivo-cruceno-cabanas-pirai_1791146264", note: "full of visitors on 4 October 2026; every day from 8:00 to the end of the afternoon, in September 2023 (https://eldeber.com.bo/edicion-impresa/las-cabanas-del-pirai-medio-siglo-conservando-el-sabor-tipico-cruceno_339445/)"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Cabañas_del_Rio_Piraí"
+  picture: {rule: "The huts roofed with palm leaves and their wood ovens", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Cabañas_del_Rio_Piraí"
+  - "https://eldeber.com.bo/edicion-impresa/las-cabanas-del-pirai-medio-siglo-conservando-el-sabor-tipico-cruceno_339445/"
+  - "https://eldeber.com.bo/santa-cruz/cabanas-del-rio-pirai-y-porongo-santa-cruz-inicia-septiembre-con-actividades-culturales-y-gastronomicas_528425/"
+  - "https://eldeber.com.bo/pais/sonso-11-metros-cierra-mes-festivo-cruceno-cabanas-pirai_1791146264"
+  - "https://eju.tv/2026/09/sabor-cruceno-este-domingo-llega-el-festival-de-la-patasca-a-las-cabanas-del-rio-pirai/"
+  - "https://www.wikidata.org/wiki/Q115799453"
+  - "https://www.openstreetmap.org/way/441488470"
+unmodelled: []
+notes: |
+  Some fifty huts roofed with palm leaves among the trees by the Piraí, where families go for the food of the region cooked over wood: rice with duck, soup of hen, and things of cassava, maize and cheese from the oven, such as cuñapé and sonso.
+  One can ride a horse here, or a quad bike along the river. The lanes between the huts are of earth. In September 2023 the hut keepers said that patrols of their own had put a stop to the robberies here, and asked the authorities for a stronger watch round about, where crime was growing.
+  In 2022 the department declared the place its cultural and tourist heritage.
+  Before the flood of 1983 about a dozen huts stood on the bank, by the hut keepers' association; the Spanish article has some 25.
+  Every Sunday of September since 2000 there has been a festival of one dish, and part of it is given away. The last is for the sonso, which grows each year: on 4 October 2026 it was 11 m long.

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sopa-de-mani
+ids: {wikidata: Q130300381}
+statements:
+  name: Sopa de maní
+  shape: none
+  placed_in: {value: Bolivia, source: "https://es.wikipedia.org/wiki/Sopa_de_maní_(Bolivia)"}
+  access: {value: open, source: "https://eju.tv/2026/09/sabores-de-septiembre-la-gastronomia-crucena-se-convierte-en-el-gran-iman-para-locales-y-visitantes/", note: "in the eating halls of the city's markets, in September 2026"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Sopa_de_maní_(Bolivia)"
+  picture: {value: "Sopa de maní cochabambino, Bolivia.jpg", note: "as it is made in Cochabamba"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Sopa_de_maní_(Bolivia)"
+  - "https://eju.tv/2021/09/cual-es-el-plato-tipico-mas-consumido-en-santa-cruz/"
+  - "https://eju.tv/2026/09/sabores-de-septiembre-la-gastronomia-crucena-se-convierte-en-el-gran-iman-para-locales-y-visitantes/"
+unmodelled:
+  - fact: "Peanut soup is a dish of all Bolivia, which a traveller in Santa Cruz de la Sierra expects to find there"
+    class: belongs-elsewhere
+    missing: "a food of a whole country that a city's travellers expect: placed in Bolivia it is not listed in Santa Cruz de la Sierra"
+  - fact: "Peanut soup is served in the city's markets"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A creamy soup of ground peanuts in broth, with large macaroni or rice, in some kitchens with chicken, and with fried potatoes; llajwa, a hot sauce ground on a stone, goes with it.
+  It is not a dish of Santa Cruz: the survey of the department's food in 2021 lists it among those from elsewhere that the people here have made their own.

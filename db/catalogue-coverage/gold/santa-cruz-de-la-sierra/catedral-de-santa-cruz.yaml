@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: catedral-de-santa-cruz
+ids: {wikidata: Q5758383}
+statements:
+  name: Cathedral Basilica of St. Lawrence
+  alias: [Catedral de Santa Cruz de la Sierra, Catedral Metropolitana, Basílica Menor de San Lorenzo, Catedral Basílica de San Lorenzo, Santa Cruz de la Sierra Cathedral]
+  shape: point
+  location: {lat: -17.78417, lon: -63.18167}
+  address: "Plaza 24 de Septiembre, corner of Calle René Moreno, Santa Cruz de la Sierra"
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  construction:
+    - {from: "1595~", until: "", source: "https://es.wikipedia.org/wiki/Catedral_basílica_de_San_Lorenzo_(Santa_Cruz_de_la_Sierra)", note: "the first church, by the Mercedarian friar Diego de Porres; seat of the bishop since 1605"}
+    - {from: "1674", until: "1684", source: "https://es.wikipedia.org/wiki/Catedral_basílica_de_San_Lorenzo_(Santa_Cruz_de_la_Sierra)", note: "rebuilt after it fell down about 1666 and in 1674"}
+    - {from: "1727", until: "1735", source: "https://es.wikipedia.org/wiki/Catedral_basílica_de_San_Lorenzo_(Santa_Cruz_de_la_Sierra)", note: "rebuilt"}
+    - {from: "1768", until: "1771", source: "https://es.wikipedia.org/wiki/Catedral_basílica_de_San_Lorenzo_(Santa_Cruz_de_la_Sierra)", note: "rebuilt for the bishop Ramón de Herbosos, who gave the works to the sacristan Antonio Lombardo; the same article's text has 1770"}
+    - {from: "1838", until: "", source: "https://es.wikipedia.org/wiki/Catedral_basílica_de_San_Lorenzo_(Santa_Cruz_de_la_Sierra)", note: "the church of today, begun to the design of Felipe Bertrés; the works had stopped before 1904. By https://de.wikipedia.org/wiki/Kathedrale_von_Santa_Cruz_de_la_Sierra it was designed in 1845"}
+    - {from: "1904", until: "1915-08-18", source: "https://distritomunicipal11.gmsantacruz.gob.bo/catedral-metropolitana-basilica-menor-de-san-lorenzo/", note: "taken up again under León Mousnier, who gave it the wooden vaults, and consecrated on that day"}
+    - {from: "1945", until: "", source: "https://es.wikipedia.org/wiki/Catedral_basílica_de_San_Lorenzo_(Santa_Cruz_de_la_Sierra)", note: "the infobox names Demetrio Bruno as the architect of 1945 and has the rebuilding end in 1948; the architect Virgilio Suárez, on eju.tv in 2014, has it end in 1950"}
+  stood:
+    - {from: "1595~", until: "1674", reason: collapsed, source: "https://es.wikipedia.org/wiki/Catedral_basílica_de_San_Lorenzo_(Santa_Cruz_de_la_Sierra)", note: "the infobox has it fall down about 1666 too, and no page dates a rebuilding between the two"}
+    - {from: "1684", until: "1845", reason: demolished, source: "https://eju.tv/2022/10/la-cabeza-de-ignacio-warnes/", note: "pulled down to build the church of today; rebuilt in 1684 by https://es.wikipedia.org/wiki/Catedral_basílica_de_San_Lorenzo_(Santa_Cruz_de_la_Sierra)"}
+    - {from: "1915-08-18", source: "https://distritomunicipal11.gmsantacruz.gob.bo/catedral-metropolitana-basilica-menor-de-san-lorenzo/", note: "the day it was consecrated; El Deber in 2024 has the cathedral of today built in 1857"}
+  maker:
+    - {value: Felipe Bertrés, role: architect, source: "https://distritomunicipal11.gmsantacruz.gob.bo/catedral-metropolitana-basilica-menor-de-san-lorenzo/", note: "a Frenchman, who designed the church of today"}
+    - {value: León Mousnier, role: architect, source: "https://eldeber.com.bo/edicion-impresa/la-catedral-resiste_240243/", note: "from 1904 to 1915, with the wooden vaults; the German article writes León Musnier"}
+    - {value: Víctor Querezolo, role: architect, source: "https://de.wikipedia.org/wiki/Kathedrale_von_Santa_Cruz_de_la_Sierra", note: "an Italian, who finished it in 1915"}
+    - {value: Demetrio Bruno, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_basílica_de_San_Lorenzo_(Santa_Cruz_de_la_Sierra)", note: "in 1945"}
+  dedicated_to: [Q17590]
+  access: {value: open, source: "https://eju.tv/2026/07/catedral-metropolitana-de-santa-cruz-realiza-jornada-de-induccion-informativa-a-50-guias-de-turismo-para-difundir-con-precision-su-riqueza-historica-patrimonial-y-espiritual/", note: "hundreds of worshippers a day in July 2026, when fifty of the city's guides were shown round it. No page read gives the hours of the church"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Catedral_basílica_de_San_Lorenzo_(Santa_Cruz_de_la_Sierra)"
+  picture: "Catedral de Santa Cruz - Bolivia.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://es.wikipedia.org/wiki/Catedral_basílica_de_San_Lorenzo_(Santa_Cruz_de_la_Sierra)"
+  - "https://en.wikipedia.org/wiki/Cathedral_Basilica_of_St._Lawrence,_Santa_Cruz_de_la_Sierra"
+  - "https://de.wikipedia.org/wiki/Kathedrale_von_Santa_Cruz_de_la_Sierra"
+  - "https://distritomunicipal11.gmsantacruz.gob.bo/catedral-metropolitana-basilica-menor-de-san-lorenzo/"
+  - "https://distritomunicipal11.gmsantacruz.gob.bo/mi-distrito/centros-de-esparcimiento-y-recreacion/"
+  - "https://eldeber.com.bo/edicion-impresa/la-catedral-resiste_240243/"
+  - "https://eldeber.com.bo/santa-cruz/la-catedral-metropolitana-de-santa-cruz-ahora-patrimonio-historico-municipal/"
+  - "https://eju.tv/2012/10/los-edificios-de-la-manzana-uno/"
+  - "https://eju.tv/2014/09/la-catedral-la-obra-mas-grande-del-oriente-boliviano/"
+  - "https://eju.tv/2022/10/la-cabeza-de-ignacio-warnes/"
+  - "https://eju.tv/2026/07/catedral-metropolitana-de-santa-cruz-realiza-jornada-de-induccion-informativa-a-50-guias-de-turismo-para-difundir-con-precision-su-riqueza-historica-patrimonial-y-espiritual/"
+  - "https://www.wikidata.org/wiki/Q5758383"
+unmodelled: []
+notes: |
+  The brick church on the south side of the main square, with a tower at each side of a forecourt and a front set back between them. For a long time the bricks were hidden: a restoration of 1968, under the priest Carlos Gericke, took off a coat of lime and sand, which was to be put back, and the architects chose to leave them bare.
+  Inside look for the vaults, which are of wood and painted, and at the high altar for the carved silver from the Jesuit mission of San Pedro de Moxos, with four reliefs from the same place.
+  It is the fifth church, by the guides' course of July 2026, which counted four before it. The writer on eju.tv in 2022 has the old one, with a roof of two slopes, pulled down in 1845; the articles have it replaced from 1838 on. While the new one was being built the chapel of San Andrés served as the cathedral.
+  A door made in 2004 leads to the Manzana Uno behind. No page read says whether people of other faiths may come in, or how to dress.
+  The head of Ignacio Warnes, the governor who fell for independence in 1816, was buried here with honours in 1825, by the same writer.
+  The clock in the west tower was sent from Amsterdam in 1938 by the merchant Emilio Zeller, and in 2021 was still wound by hand every day.
+  It has the rank of a minor basilica: since 1980 by the German article, 1988 by the city's page and 1989 by El Deber. John Paul II came on 13 May 1988. The state declared it heritage in 2004 and the city by a law presented on 11 September 2024. In July 2026 works on the roof, the lighting and the wiring were being planned.

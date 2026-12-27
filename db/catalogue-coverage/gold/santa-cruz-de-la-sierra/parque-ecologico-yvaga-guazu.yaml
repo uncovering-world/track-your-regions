@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-ecologico-yvaga-guazu
+ids: {wikidata: Q65164710}
+statements:
+  name: Parque Ecológico Yvaga Guazú
+  alias: [Yvaga Guazú, Yvaga Guazu Park]
+  shape: area
+  location: {value: {lat: -17.86721, lon: -63.26951}, source: "https://www.openstreetmap.org/way/1471796654", note: "the end of the road named Acceso a Yvaga Guazú; the map does not draw the park"}
+  address: "Km 12½ of the Doble Vía La Guardia, Santa Cruz de la Sierra"
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  construction: {from: "1979", until: "", source: "https://es.wikipedia.org/wiki/Parque_ecológico_Yvaga_Guazú", note: "the park planted on ground that had been cleared for cattle"}
+  stood: {from: "1979", source: "https://es.wikipedia.org/wiki/Parque_ecológico_Yvaga_Guazú", note: "the year it was made, by this article; no page read tells when the planting was done. None gives the year it was opened to visitors: El Deber of 5 October 2026 has it born in 2023, which cannot be right, since eju.tv tells of visits in September 2022"}
+  maker: {value: Rebeca Rozenman Attie, role: designer, source: "https://es.wikipedia.org/wiki/Parque_ecológico_Yvaga_Guazú", note: "the landscape gardener who made it with her husband Francisco Hübsch, and owned it in 2022"}
+  access: {value: open, source: "https://eldeber.com.bo/pais/centro-custodia-animales-silvestres-educa-mascotismo_1791162550", note: "with a guide, on one of fifteen walks, for families and groups (October 2026). No hours were read. The last prices read are of September 2022: adults 30 bolivianos (BOB) and children of 5 to 11 years 15, or 50 and 30 for a full guided tour of two hours"}
+  visible: something
+  website: {value: "https://yvagaguazu.com/", note: "it answers, but its text is filled in by a script and was not read"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Parque_ecológico_Yvaga_Guazú"
+  picture: "Yvaga Guazú.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://es.wikipedia.org/wiki/Parque_ecológico_Yvaga_Guazú"
+  - "https://eldeber.com.bo/pais/centro-custodia-animales-silvestres-educa-mascotismo_1791162550"
+  - "https://eju.tv/?p=3040190"
+  - "https://eldeber.com.bo/bolivia/naturaleza-en-santa-cruz-5-escapadas-imperdibles-para-los-amantes-del-ecoturismo"
+  - "https://eju.tv/2025/12/estos-son-algunos-destinos-turisticos-que-puedes-visitar-en-santa-cruz-durante-el-feriado-largo/"
+  - "https://en.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://www.wikidata.org/wiki/Q65164710"
+  - "https://www.openstreetmap.org/way/1471796654"
+unmodelled: []
+notes: |
+  Fourteen hectares of trees on the road to La Guardia, some 15 to 20 minutes from the centre, with houses all round. The landscape gardener Rebeca Rozenman Attie and her husband Francisco Hübsch planted them from 1979 on land cleared for cattle; there are more than 6,300 forest trees, fruit trees and palms now. The name is Guaraní for "great paradise".
+  Come for the orchids: more than 650 kinds native to Bolivia by the Spanish article, 200 by a notice of 2022.
+  Wild animals taken from people who kept them as pets are nursed here, parrots and monkeys most of all; more than 200 have been. Other animals live free among the trees.
+  There is a restaurant.

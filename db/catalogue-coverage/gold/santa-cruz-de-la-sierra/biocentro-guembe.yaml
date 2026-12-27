@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: biocentro-guembe
+statements:
+  name: Biocentro Güembé
+  alias: [Güembé, Bioparque & Resort Güembé, Parque Ecológico y Acuático Güembé]
+  shape: area
+  location: {value: {lat: -17.76809, lon: -63.24971}, source: "https://www.openstreetmap.org/way/321631534"}
+  outline: {osm: way/321631534}
+  address: "Km 7 of the road to Porongo, Urubó"
+  placed_in: {value: Bolivia > Santa Cruz Department > Porongo, source: "https://www.opinion.com.bo/articulo/tendencias/tierra-oriental-porongo-puerta-iacute-so-terrenal/20180923175900678400.html", note: "at kilometre 7, inside the municipality; the town is 11 km further on"}
+  founded: {from: "2004-09-15", source: "https://eju.tv/2017/11/el-guembe-se-renueva-con-dos-microclimas-para-nuevas-especies-de-mariposas-y-monos/", note: "a piece of October 2013 on the same site has it begin seven years before"}
+  construction:
+    - {until: "2017-11", source: "https://eju.tv/2017/11/el-guembe-se-renueva-con-dos-microclimas-para-nuevas-especies-de-mariposas-y-monos/", note: "a house for butterflies that like the sun, and one of 640 square metres and 20 m high for spider monkeys, La Jungla, both to be shown on the 14th by a page of that morning"}
+  stood: {from: "2004-09-15", source: "https://eju.tv/2017/11/el-guembe-se-renueva-con-dos-microclimas-para-nuevas-especies-de-mariposas-y-monos/"}
+  access: {value: open, source: "https://biocentroguembe.com/descubre-guembe/", note: "Wednesday to Sunday and on holidays 9:30-17:30; from 13 to 59 years of age 160 bolivianos (BOB), from 5 to 12 and over 60 years 70, with the pools, the kayaks and a guided round of the butterflies, orchids and birds (page last changed in August 2026). El Deber gave 180 as the usual price for an adult on 24 September 2026"}
+  visible: something
+  website: "https://www.biocentroguembe.com/"
+  picture: {value: "Guembe.jpg", note: "a garden walk, in 2008"}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.biocentroguembe.com/"
+  - "https://biocentroguembe.com/descubre-guembe/"
+  - "https://biocentroguembe.com/areas/"
+  - "https://eju.tv/2013/10/biocentro-cruceno-guembe-un-espacio-de-vida/"
+  - "https://eju.tv/2017/11/el-guembe-se-renueva-con-dos-microclimas-para-nuevas-especies-de-mariposas-y-monos/"
+  - "https://eju.tv/2018/01/paseos-perfectos-para-refrescarse-en-verano/"
+  - "https://eldeber.com.bo/dinero/resorts-ofrecen-escapadas-santa-cruz_1790267326"
+  - "https://www.opinion.com.bo/articulo/tendencias/tierra-oriental-porongo-puerta-iacute-so-terrenal/20180923175900678400.html"
+  - "https://en.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://www.openstreetmap.org/way/321631534"
+unmodelled: []
+notes: |
+  Part zoo, part garden, part pools: a day out across the Piraí, in some 24 hectares. It began with butterflies, and still breeds about 55 kinds of the region.
+  The first butterfly house grew so thick that nobody could see the butterflies, and it became the aviary, a cage of almost 2,800 square metres, 35 m high by the park's page, that one walks through among almost a hundred birds. Two kinds of monkey live on an island in a lagoon, and there are a tapir, tortoises, stingless bees and tarantulas.
+  It keeps rescued wild animals, which the department sends; it takes none from the public.
+  One can stay the night: the hotel takes up to forty, and in September 2026 a cabin for two with breakfast and lunch cost 1,050 bolivianos.
+  From a lookout more than 25 m high one sees the city and the park of Amboró (eju.tv, 2013). In April 2018 a bus ran here from the Ventura Mall in the city, by the English Wikivoyage; no page of 2026 speaks of it.

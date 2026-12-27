@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: las-cuevas
+statements:
+  name: Las Cuevas
+  alias: [Cuevas, Cascadas de Cuevas, Cataratas de Cuevas, Centro Ecológico Cuevas]
+  shape: area
+  location: {value: {lat: -18.18627, lon: -63.7252}, source: "https://www.visorando.com/en/walk-codo-de-los-andes-5/", note: "the end of the walk of the Codo de los Andes, in Las Cuevas; a photograph of the river's valley was taken some 700 m south-west, at -18.1918, -63.72809"}
+  placed_in: {value: Bolivia > Santa Cruz Department > Samaipata, source: "https://eldeber.com.bo/santa-cruz/clausuran-el-centro-ecologico-cuevas-tras-registrarse-dos-muertes-el-fin-de-semana_353632", note: "20 km from the town"}
+  closure: {from: "2024-01-16", until: "", source: "https://eldeber.com.bo/santa-cruz/clausuran-el-centro-ecologico-cuevas-tras-registrarse-dos-muertes-el-fin-de-semana_353632", note: "shut by the municipality after two people drowned, until its keepers had their papers and a safety plan; they then said it was shut for good. No page tells of a reopening, and pages of 2025 and 2026 show people going there"}
+  access: {value: open, source: "https://www.visorando.com/en/walk-codo-de-los-andes-5/", note: "walkers who ended here in autumn 2025 wrote that someone may ask 10 bolivianos (BOB) a person, and that with nobody there the gates will probably be shut; tour firms still named the falls among their destinations on 24 September 2026"}
+  visible: something
+  picture: {value: "Cascadas de Cuevas Samaipata Santa Cruz Bolivia.jpg", note: "in October 2006"}
+kinds:
+  natural-landmarks: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://eldeber.com.bo/santa-cruz/clausuran-el-centro-ecologico-cuevas-tras-registrarse-dos-muertes-el-fin-de-semana_353632"
+  - "https://eldeber.com.bo/santa-cruz/tras-tragedia-centro-cuevas-cierra-de-forma-definitiva_354394/"
+  - "https://www.visorando.com/en/walk-codo-de-los-andes-5/"
+  - "https://eldeber.com.bo/santa-cruz/santa-cruz-queda-mucho-descubrir_1790200614"
+  - "https://eldeber.com.bo/santa-cruz/rotura-oleoducto-deja-intransitable-camino-cuevas-frena-llegada-ayuda-samaipata_1763556873"
+  - "https://eju.tv/2018/09/las-8-joyas-turisticas-de-santa-cruz-que-si-o-si-debes-visitar/"
+  - "https://en.wikipedia.org/wiki/Samaipata,_Bolivia"
+  - "https://en.wikivoyage.org/wiki/Samaipata"
+  - "https://es.wikivoyage.org/wiki/Samaipata"
+  - "https://commons.wikimedia.org/wiki/File:Contemplación_entre_montañas.jpg"
+unmodelled: []
+notes: |
+  Waterfalls and pools on the river Cuevas, 20 km from Samaipata by the road to Santa Cruz, where people came to bathe for decades. There are several pools with beaches, and camping is not allowed (the English article on Samaipata). A taxi from Samaipata and back, with a wait, costs 80 bolivianos (BOB) by Wikivoyage.
+  On 14 January 2024 a boy of 13 got into deep water in a pool, and he and his father, who jumped in after him, drowned. The municipality found neither signs nor what was needed to receive visitors, and shut the Centro Ecológico Cuevas, which also let cabins.
+  Whether a keeper runs it again is on no page read, so nobody should count on a lifeguard. In November 2025 heavy rain swelled the river and broke an oil pipeline near it, and the road could not be passed here.
+  The walk of the Codo de los Andes ends here.

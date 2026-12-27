@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jardin-de-las-delicias
+statements:
+  name: Jardín de las Delicias
+  alias: [El Jardín de las Delicias, Cataratas del Jardín de las Delicias]
+  shape: area
+  location: {value: {lat: -17.86358, lon: -63.51225}, source: "https://commons.wikimedia.org/wiki/File:Cascada_del_Jardín_de_las_Delicias_-_El_Torno,_Bolivia_(2025).jpg", note: "where a photograph of the fall was taken"}
+  placed_in: {value: Bolivia > Santa Cruz Department > El Torno, source: "https://eju.tv/2026/11/el-jardin-de-las-delicias-renace-en-el-torno-y-apuesta-por-el-turismo-comunitario-tras-la-riada/"}
+  within: {value: amboro-national-park, source: "https://eju.tv/2026/11/el-jardin-de-las-delicias-renace-en-el-torno-y-apuesta-por-el-turismo-comunitario-tras-la-riada/", note: "in the managed area"}
+  season_rule: {value: "all year, but not on rainy days", source: "https://eju.tv/2026/11/el-jardin-de-las-delicias-renace-en-el-torno-y-apuesta-por-el-turismo-comunitario-tras-la-riada/"}
+  access: {value: open, source: "https://eju.tv/2026/11/el-jardin-de-las-delicias-renace-en-el-torno-y-apuesta-por-el-turismo-comunitario-tras-la-riada/", note: "20 bolivianos (BOB), 10 for minors, on 13 November 2026; a four-wheel drive is advised"}
+  visible: something
+  picture: {value: "Cascada del Jardín de las Delicias - El Torno, Bolivia.jpg", note: "in January 2025, before the flood"}
+kinds:
+  natural-landmarks: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://eju.tv/2026/11/el-jardin-de-las-delicias-renace-en-el-torno-y-apuesta-por-el-turismo-comunitario-tras-la-riada/"
+  - "https://eju.tv/2018/01/paseos-perfectos-para-refrescarse-en-verano/"
+  - "https://eju.tv/2024/09/los-7-lugares-naturales-paradisiacos-de-santa-cruz-que-puede-visitar-este-feriado/"
+  - "https://www.opinion.com.bo/articulo/tendencias/hechizo-parque-amboro/20111011202400381076.html"
+  - "https://eldeber.com.bo/santa-cruz/turismo-local-visitar-santa-cruz-feriado-largo_1761839422"
+  - "https://eldeber.com.bo/santa-cruz/torno-21-fallecidos-600-familias-afectadas-severos-danos-sectores-productivos_1766157311"
+  - "https://eldeber.com.bo/santa-cruz/ano-tragedia-torno-dejo-veintena-muertos-reconstruccion-sigue-siendo-desafio_1797188724"
+  - "https://commons.wikimedia.org/wiki/File:Cascada_del_Jardín_de_las_Delicias_-_El_Torno,_Bolivia_(2025).jpg"
+unmodelled: []
+notes: |
+  Waterfalls in the forest at the edge of Amboró, with natural pools, looked after by the community that lives there. Paths lead to the top and to the foot of the falls.
+  Four falls of more than 100 m by the report of November 2026; an article of 2018 has 85 to 100 m, and one of 2024 falls of 90 and 195 m.
+  32 km from the city to El Torno and 30 km more into the hills, two hours in all. There is lodging and food, abseiling and a zip line.
+  On 13 December 2025 rain and floods struck eleven communities of El Torno, Jardín de las Delicias among them. 28 dead had been counted in the whole municipality by the end of that month. Bridges and roads were lost, and a year later rebuilding was still going on. The community wants its visitors back.

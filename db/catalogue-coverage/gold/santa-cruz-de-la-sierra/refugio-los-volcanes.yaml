@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: refugio-los-volcanes
+statements:
+  name: Refugio Los Volcanes
+  alias: [Refugio Volcanes, Refugio los Volcanes Lodge]
+  shape: area
+  location: {value: {lat: -18.10585, lon: -63.59795}, source: "https://commons.wikimedia.org/wiki/File:Refugio_Los_Volcanes_20240711_101210.jpg", note: "where a photograph of the refuge's meadow was taken in July 2024"}
+  placed_in: {value: Bolivia > Santa Cruz Department > Samaipata, source: "https://commons.wikimedia.org/wiki/File:Río_Elvira_cerca_a_Refugio_Los_Volcanes_en_Samaipata,_Bolivia.png", note: "near Bermejo, on the road from Santa Cruz to Samaipata"}
+  access: {value: open, source: "https://www.journeylatinamerica.com/destinations/bolivia/places-to-visit/santa-cruz-and-the-oriente/places-to-stay/refugio-los-volcanes/", note: "to guests, sold as a stay with meals on a page of 24 November 2026; Birds of Bolivia says that one has to book ahead and needs a guide, and advises a four-wheel-drive car. No page read gives a price"}
+  visible: something
+  picture: {value: "Refugio Los Volcanes 20240712 092558.jpg", note: "the meadow and the cliffs, in July 2024"}
+kinds:
+  national-parks-and-reserves: {}
+  restaurants-and-hotels: {}
+sources:
+  - "https://www.journeylatinamerica.com/destinations/bolivia/places-to-visit/santa-cruz-and-the-oriente/places-to-stay/refugio-los-volcanes/"
+  - "https://birdsofbolivia.org/?p=4595"
+  - "https://www.birdingecotours.com/?p=3555"
+  - "https://www.opinion.com.bo/articulo/tendencias/hechizo-parque-amboro/20111011202400381076.html"
+  - "https://eju.tv/2021/02/conozca-estos-sitios-turisticos-de-santa-cruz-que-han-encantado-a-expertos/"
+  - "https://eldeber.com.bo/santa-cruz/semana-santa-planes-para-el-fin-de-semana-largo_510835/"
+  - "https://eldeber.com.bo/santa-cruz/turismo-local-visitar-santa-cruz-feriado-largo_1761839422"
+  - "https://commons.wikimedia.org/wiki/File:Refugio_Los_Volcanes_20240711_101210.jpg"
+  - "https://commons.wikimedia.org/wiki/File:Río_Elvira_cerca_a_Refugio_Los_Volcanes_en_Samaipata,_Bolivia.png"
+unmodelled: []
+notes: |
+  A remote lodge in a bowl of forested red cliffs at the southern edge of Amboró, near Bermejo, 79 km from Santa Cruz. Paths start at the door and follow rivers, climb, or go through forest with orchids and butterflies. The rooms are plain, with their own hot showers and solar light, and the meals are part of the stay.
+  Watchers of birds stay two nights for military macaws, the Bolivian recurvebill and the rufescent screech owl.
+  There is no telephone signal, and on a clear night one sees the Milky Way (a guest on eju.tv, 2021). The department named it among the places to visit in April and in October 2025.
+  The pages put it on the border of the national park, at its edge, near its entrance or in the middle of it, so no page settles whether it lies inside. No page read says since when it has taken guests or who keeps it.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: manzana-uno
+ids: {wikidata: Q138511530}
+statements:
+  name: Manzana Uno
+  alias: [Manzana 1, Manzana 1 Espacio de Arte]
+  shape: point
+  location: {lat: -17.78413, lon: -63.18248}
+  address: "Calle Independencia, Santa Cruz de la Sierra"
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  construction: {until: "190X~", source: "https://eju.tv/2012/10/los-edificios-de-la-manzana-uno/", note: "the police building, at the beginning of the 20th century, paid for by the state"}
+  stood: {from: "190X~", source: "https://eju.tv/2012/10/los-edificios-de-la-manzana-uno/"}
+  founded: {from: "2005-09-27", source: "https://eldeber.com.bo/santa-cruz/manzana-1-en-terapia-intensiva-factores-economicos-amenazan-con-cerrar-este-espacio-cultural_515047/", note: "by the artists Ejti Stih, Juan Bustillos and Valia Carvalho; https://eju.tv/2012/10/los-edificios-de-la-manzana-uno/ has it opened on the 24th"}
+  use:
+    - {value: police station, from: "190X~", until: "", source: "https://eju.tv/2012/10/los-edificios-de-la-manzana-uno/", note: "it stood empty before 2005, by El Deber of May 2025"}
+    - {value: art gallery, from: "2005-09-27", source: "https://eldeber.com.bo/santa-cruz/manzana-1-en-terapia-intensiva-factores-economicos-amenazan-con-cerrar-este-espacio-cultural_515047/", note: "since 2018 in the open air in front as well, and since November 2022 on the upper floor"}
+  access: {value: open, source: "https://eldeber.com.bo/opinion/cara-cara_1788131882", note: "with an exhibition of photographs in August 2026; no page read gives the hours or a price"}
+  visible: something
+  picture: "Manzana Uno, Santa Cruz de la Sierra.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://eju.tv/2012/10/los-edificios-de-la-manzana-uno/"
+  - "https://eju.tv/2017/10/manzana-1-una-historia-forjada-para-regalarle-arte-a-santa-cruz/"
+  - "https://eldeber.com.bo/santa-cruz/manzana-1-en-terapia-intensiva-factores-economicos-amenazan-con-cerrar-este-espacio-cultural_515047/"
+  - "https://eldeber.com.bo/opinion/cara-cara_1788131882"
+  - "https://eldeber.com.bo/cultura-y-entretenimiento/sirari-trapiche-llevara-tradicion-artesania-manzana-uno_1789739919"
+  - "https://eldeber.com.bo/santa-cruz/santa-cruz-cumple-465-anos-dos-sitios-sostienen-identidad-convivencia_1772102162"
+  - "https://distritomunicipal11.gmsantacruz.gob.bo/mi-distrito/centros-de-esparcimiento-y-recreacion/"
+  - "https://en.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://www.wikidata.org/wiki/Q138511530"
+unmodelled: []
+notes: |
+  An art gallery in the old police building behind the cathedral, run by artists. When they got the key in 2005 the house stood empty and run down, and they repaired it with gifts. By 2017 it had put on 102 exhibitions; in 2025 it counted some 17,000 visits a month.
+  Large pictures hang outside as well, in the square in front, which has been joined to the Plaza 24 de Septiembre.
+  For four Sundays of September 2026, from 16:00 to 18:00, a craft fair was announced for the square.
+  In May 2025 the gallery feared that it would have to close that September, since the city had cut the wages it paid for the staff. It was still showing in August 2026, when photographs by Tony Suárez of the chewing of coca angered some people, and the show was vandalised.

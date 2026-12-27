@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lomas-de-arena
+ids: {wikidata: Q1868723}
+statements:
+  name: Lomas de Arena
+  alias: [Parque Regional Lomas de Arena, Lomas de Arena Regional Park]
+  shape: area
+  outline: {osm: relation/11123293}
+  location: {lat: -17.95194, lon: -63.1525}
+  placed_in:
+    - {value: Bolivia > Santa Cruz Department > La Guardia, source: "https://es.wikipedia.org/wiki/Parque_regional_Lomas_de_Arena", note: "91% of the ground"}
+    - {value: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra, source: "https://es.wikipedia.org/wiki/Parque_regional_Lomas_de_Arena", note: "5.6%"}
+    - {value: Bolivia > Santa Cruz Department > Cabezas, source: "https://es.wikipedia.org/wiki/Parque_regional_Lomas_de_Arena", note: "2.4%"}
+  founded: {from: "1989-06-06", source: "https://es.wikipedia.org/wiki/Parque_regional_Lomas_de_Arena", note: "by the forestry service of Santa Cruz. The supreme decree 22911 followed, on 25 September 1991 by this article's text and on 7 September 1990 by its infobox and by the text of https://de.wikipedia.org/wiki/Lomas_de_Arena"}
+  access: {value: open, source: "https://eldeber.com.bo/santa-cruz/santa-cruz-queda-mucho-descubrir_1790200614", note: "with day tours from the city in September 2026. The last price read at the gate is 10 bolivianos (BOB), in January 2019; no page read gives hours. Rain can cut the tracks (jornadanet.com, December 2026)"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Parque_regional_Lomas_de_Arena"
+  picture: {value: "Lomas de Arena - Santa Cruz, Bolivia.jpg", note: "dunes and a lagoon, in 2005"}
+kinds:
+  national-parks-and-reserves: {}
+  natural-landmarks: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Parque_regional_Lomas_de_Arena"
+  - "https://de.wikipedia.org/wiki/Lomas_de_Arena"
+  - "https://eldeber.com.bo/santa-cruz/santa-cruz-queda-mucho-descubrir_1790200614"
+  - "https://eldeber.com.bo/santa-cruz/vecinos-rescatan-nino-termino-semienterrado-lomas-arena_1788462818"
+  - "https://eju.tv/2016/11/turismo-las-lomas-de-arena-una-aventura-en-las-dunas/"
+  - "https://eju.tv/2018/01/paseos-perfectos-para-refrescarse-en-verano/"
+  - "https://eju.tv/2025/02/santa-cruz-zonificacion-de-lomas-de-arena-resguardara-el-area-de-recarga-hidrica-ante-posibles-avasallamientos/"
+  - "https://www.jornadanet.com/santa-cruz-de-la-sierra-que-ver/"
+  - "https://en.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://www.wikidata.org/wiki/Q1868723"
+unmodelled: []
+notes: |
+  Sand dunes with lagoons among them, in the middle of forest and grassland, less than 20 km from the main square. The pages do not agree on the height of the dunes: up to 12 m by the Spanish article, up to 50 m by the German one.
+  The gate is not at the dunes: a track of 7.5 km lies between, an hour and a half on foot. In 2019 minibus 21 stopped at the turn-off and motorcycle taxis waited at the gate, where water and food were sold too. A car needs four-wheel drive. Do not go on a windy day, when the sand stings. A visitor wrote in 2016 that the lagoons had been dry for years; the pages of 2026 tell of lagoons again.
+  Birds are the other reason to come: 286 species have been counted. Horses and carts go along a path of 5 km. At Los Chivatos pottery from a burial ground of the Chané people was found. The park has a visitors' centre that tells of it.
+  The park has 14,075.9 hectares by the Spanish article and some 13,300 by the German one, all of it private land. Water for the city sinks in here, and in 2025 the department was drawing up the limits of 661.8 hectares of it.
+  On 2 September 2026 a boy of eleven was half buried in a hole in the sand, and neighbours dug him out.

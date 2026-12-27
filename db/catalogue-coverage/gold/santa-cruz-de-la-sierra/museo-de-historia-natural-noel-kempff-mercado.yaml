@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-historia-natural-noel-kempff-mercado
+ids: {wikidata: Q21493730}
+statements:
+  name: Museo de Historia Natural Noel Kempff Mercado
+  alias: [Museo Noel Kempff Mercado]
+  shape: point
+  location: {lat: -17.79269, lon: -63.18189}
+  address: "Avenida Irala 565, Santa Cruz de la Sierra"
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  founded: {from: "1986-10-23", source: "https://museonoelkempff.org/museo/historia/", note: "by a resolution of the university's faculty of agriculture, which gave it its name; its first show had been in May 1985, in a room of the campus"}
+  use:
+    - {value: bank, until: "1992~", source: "https://museonoelkempff.org/museo/historia/", note: "the Central Bank of Bolivia; no page read gives the year it left"}
+    - {value: museum, from: "1992", source: "https://museonoelkempff.org/museo/historia/", note: "moved here from the campus"}
+  stood: true
+  commemorates: [Q353295]
+  access: {value: open, source: "https://museonoelkempff.org/museo/sala-de-exhibicion/", note: "the exhibition room, Monday to Friday 8:00-15:00; from abroad 10 bolivianos (BOB) and 5 for those under twelve, Bolivians 5 and their children 3, students of public schools and universities 2; a guided visit is asked for beforehand (page read in December 2026)"}
+  visible: something
+  website: "https://museonoelkempff.org/museo/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Museo_de_Historia_Natural_Noel_Kempff_Mercado"
+  picture: {rule: "The exhibition room with its stuffed animals and fossils", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://museonoelkempff.org/museo/"
+  - "https://museonoelkempff.org/museo/historia/"
+  - "https://museonoelkempff.org/museo/sala-de-exhibicion/"
+  - "https://es.wikipedia.org/wiki/Museo_de_Historia_Natural_Noel_Kempff_Mercado"
+  - "https://www.wikidata.org/wiki/Q21493730"
+unmodelled: []
+notes: |
+  The university's museum of the nature of eastern Bolivia, one room of cases and stuffed animals beside the offices of its scientists. It shows rocks, minerals and fossils, birds, fish and amphibians, insects, wild fruits, and scenes of the region's forests, one of them burning.
+  The finds include the remains of a Megatherium, a giant ground sloth, dug up at La Guardia, and a large collection of trilobites. What is shown is a small part of the more than a million samples kept here.
+  It bears the name of the naturalist Noel Kempff Mercado, who died in September 1986, a month before it was founded.
+  A small shop sells books and guides. The museum is shut at the weekend.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jesuit-missions-of-chiquitos
+ids: {wikidata: Q33934, whc: "529"}
+statements:
+  name: Jesuit Missions of Chiquitos
+  alias: [Jesuit Missions of the Chiquitos, Misiones jesuíticas de Chiquitos, Misiones jesuitas de Chiquitos]
+  shape: none
+  placed_in: {value: Bolivia > Santa Cruz Department, source: "https://en.wikipedia.org/wiki/Jesuit_Missions_of_Chiquitos", note: "six towns in three provinces: San Javier and Concepción in Ñuflo de Chávez, Santa Ana, San Miguel and San Rafael in José Miguel de Velasco, San José in Chiquitos"}
+  access: {value: open, source: "https://www.jornadanet.com/misiones-jesuiticas-chiquitos/", note: "churches in use, with masses, whose visiting hours are to be respected; no guide is needed (16 December 2026). Four or five days for the whole round, fewer for two or three towns"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jesuit_Missions_of_Chiquitos"
+  picture: {value: "Concepcion church interior.JPG", note: "inside the church of Concepción, in February 2009"}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1990", source: "https://en.wikipedia.org/wiki/Jesuit_Missions_of_Chiquitos"}
+    criterion: [iv, v]
+sources:
+  - "https://en.wikipedia.org/wiki/Jesuit_Missions_of_Chiquitos"
+  - "https://es.wikipedia.org/wiki/Misiones_jesuitas_de_Chiquitos"
+  - "https://de.wikipedia.org/wiki/Jesuitenreduktionen_der_Chiquitos"
+  - "https://en.wikivoyage.org/wiki/Jesuit_Missions_of_Chiquitos"
+  - "https://www.jornadanet.com/misiones-jesuiticas-chiquitos/"
+  - "https://festivalesapac.com/musica/festival-misiones-de-chiquitos/"
+  - "https://eju.tv/2026/12/santa-cruz-invita-a-recorrer-sus-cinco-regiones-durante-el-feriado-largo/"
+unmodelled:
+  - fact: "The church of San Miguel was probably built by Johann Messner, by the English article"
+    class: attributed-maker
+    missing: "a maker held by attribution, apart from a maker known for certain"
+notes: |
+  Six towns east of Santa Cruz that the Jesuits founded to gather and convert the Chiquitano and other peoples. People still live in them and pray in their churches, long halls under a wide roof on carved wooden columns.
+  San Javier, or San Xavier, was founded in 1691, and its church is of 1749 to 1752; San Rafael in 1695 or 1696, both in the English article, church 1747 to 1749; San José in 1698, church 1745 to 1760, in stone and by an architect not known; Concepción in 1699, church 1752 to 1756; San Miguel in 1721, church 1752 to 1759; Santa Ana in 1755, church 1770 to 1780, after the Jesuits were gone, built by the people of the town alone. Martin Schmid, a Swiss Jesuit, built those of San Javier, San Rafael and Concepción, the last with Johann Messner.
+  Spain expelled the Jesuits in 1767; 25 of them left at least 24,000 people here. Epidemics had killed many of the people in the missions.
+  From 1972 the Swiss architect Hans Roth restored the churches, and worked on them until his death in 1999. During that work thousands of sheets of music came to light, 5,500 in Chiquitos by the festival's keeper, which are played again at the festival of baroque music held every second year.
+  From the city the nearest is San Javier, 225 km and three to four hours, and Concepción is 80 km further. The road from there to San Ignacio is 170 km of sand and takes four to six hours. A train runs from San José to Santa Cruz (all by Wikivoyage). The dry months, May to October, are the best for the dirt roads.
+  San Ignacio, Santiago and Santo Corazón were missions too and are not listed.
+  There is no one point for the whole. No page read gives the area of the property.

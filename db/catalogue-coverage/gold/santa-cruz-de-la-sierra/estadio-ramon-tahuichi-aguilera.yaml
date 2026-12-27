@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: estadio-ramon-tahuichi-aguilera
+ids: {wikidata: Q2628469}
+statements:
+  name: Estadio Ramón Tahuichi Aguilera Costas
+  alias:
+    - El Tahuichi
+    - Estadio Ramón Tahuichi Aguilera
+    - Estadio Ramón Aguilera Costas
+    - {value: Estadio Departamental, until: "1972", source: "https://es.wikipedia.org/wiki/Estadio_Ramón_Aguilera_Costas"}
+    - {value: Estadio Willy Bendeck, from: "1972", until: "1979~", source: "https://es.wikipedia.org/wiki/Estadio_Ramón_Aguilera_Costas", note: "after a racing driver who died that year"}
+  shape: area
+  outline: {osm: way/612715495}
+  location: {lat: -17.79607, lon: -63.18387}
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  construction:
+    - {from: "1938-01-28", until: "1940-05-25", source: "https://en.wikipedia.org/wiki/Estadio_Ramón_Tahuichi_Aguilera", note: "the text of https://de.wikipedia.org/wiki/Estadio_Ramón_Tahuichi_Aguilera has it built in 1939, its table the same two days"}
+    - {from: "1995", until: "1997", source: "https://es.wikipedia.org/wiki/Estadio_Ramón_Aguilera_Costas", note: "enlarged for the Copa América, from the end of 1995; the English article has it done in 1996"}
+    - {from: "2014", until: "2021-02", source: "https://en.wikipedia.org/wiki/Estadio_Ramón_Tahuichi_Aguilera", note: "changing rooms, boxes, a car park under the ground and 14,300 seats"}
+    - {from: "2025-05-02", until: "2026-03", source: "https://es.wikipedia.org/wiki/Estadio_Ramón_Aguilera_Costas", note: "new grass, roof and floodlights, the running track taken out; the end is of https://eju.tv/2026/09/remozan-el-tahuichi-para-albergar-la-final-de-la-copa-sudamericana-2027/, by which a second phase is going on, to end in March 2027"}
+  stood: {from: "1940-05-25", source: "https://en.wikipedia.org/wiki/Estadio_Ramón_Tahuichi_Aguilera"}
+  use: {value: stadium, from: "1940-05-25", source: "https://en.wikipedia.org/wiki/Estadio_Ramón_Tahuichi_Aguilera", note: "football"}
+  closure: {from: "2025-04", until: "2026-01-25", source: "https://eldeber.com.bo/deportes/bolivia-cae-mexico-reapertura-tahuichi_1769378208", note: "for works; opened again with Bolivia against Mexico. It shut after the match of 13 April 2025, by https://eju.tv/2026/03/el-tahuichi-vuelve-a-brillar-de-noche-tras-once-meses/; El Deber counts a little over eight months"}
+  access: {value: open, source: "https://eju.tv/2026/11/desde-bs-30-asi-costaran-las-entradas-para-el-clasico-cruceno/", note: "for matches: in November 2026 Blooming against Oriente Petrolero cost from 30 to 250 bolivianos (BOB). No page read tells of a tour"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Estadio_Ramón_Aguilera_Costas"
+  picture: "Estadio Ramón Tahuichi Aguilera SC.jpg"
+kinds:
+  sports-venues: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Estadio_Ramón_Aguilera_Costas"
+  - "https://en.wikipedia.org/wiki/Estadio_Ramón_Tahuichi_Aguilera"
+  - "https://de.wikipedia.org/wiki/Estadio_Ramón_Tahuichi_Aguilera"
+  - "https://fr.wikipedia.org/wiki/Stade_Ramón_Aguilera"
+  - "https://eldeber.com.bo/deportes/bolivia-cae-mexico-reapertura-tahuichi_1769378208"
+  - "https://eju.tv/2026/01/a-20-dias-de-la-reapertura-el-tahuichi-espera-el-partido-bolivia-vs-mexico/"
+  - "https://eju.tv/2026/03/el-tahuichi-vuelve-a-brillar-de-noche-tras-once-meses/"
+  - "https://eju.tv/2026/09/remozan-el-tahuichi-para-albergar-la-final-de-la-copa-sudamericana-2027/"
+  - "https://eju.tv/2026/11/presidente-paz-anuncia-bs-51-millones-para-la-remodelacion-del-tahuichi/"
+  - "https://eju.tv/2026/11/desde-bs-30-asi-costaran-las-entradas-para-el-clasico-cruceno/"
+  - "https://en.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://www.wikidata.org/wiki/Q2628469"
+unmodelled: []
+notes: |
+  The city's football ground, between the first and the second ring road. Go for the clásico, when Oriente Petrolero and Blooming, the two big clubs, play each other; the crowd can be drunk and rough then. Bolivia plays friendly matches here too.
+  The pitch lies from east to west, where most lie from north to south, because of the strong north wind. The department gave the number of places as 31,400 in January 2026; the articles have between 31,400 and 38,500.
+  It is named after Ramón Aguilera, called Tahuichi, the founder of a football school whose boys won a tournament in Argentina in 1979.
+  The final of the Copa Sudamericana of 2025 was taken away from it because the works were late. That of 2027 is to be played here.

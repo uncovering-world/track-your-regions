@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: porongo
+ids: {wikidata: Q1670517}
+statements:
+  name: Porongo
+  alias: [San Juan Bautista de Porongo, Ayacucho]
+  shape: area
+  location: {lat: -17.85333, lon: -63.30861}
+  placed_in: Bolivia > Santa Cruz Department > Porongo
+  founded: {from: "1714-02-22", source: "https://eju.tv/2014/02/porongo-festejar-el-tricentenario-de-su-fundacin/", note: "as San Juan Bautista, by the Mercedarian friar Juan Santiago de Libero"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Porongo"
+  picture: {value: "Iglesia-porongo.JPG", note: "the church of San Juan Bautista"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Porongo"
+  - "https://de.wikipedia.org/wiki/Porongo"
+  - "https://eju.tv/2014/02/porongo-festejar-el-tricentenario-de-su-fundacin/"
+  - "https://www.opinion.com.bo/articulo/tendencias/tierra-oriental-porongo-puerta-iacute-so-terrenal/20180923175900678400.html"
+  - "https://eldeber.com.bo/santa-cruz/declaran-patrimonio-municipal-al-templo-de-porongo_520838/"
+  - "https://eldeber.com.bo/santa-cruz/porongo-presenta-agenda-religiosa-cultural-celebrar-san-juan_1782169431"
+  - "https://eldeber.com.bo/santa-cruz/achachairu-reina-feria-productiva-porongo_1766934135"
+  - "https://eldeber.com.bo/santa-cruz/feria-achachairu-porongo-endulzara-feria-llena-sabor-cultura_1768415938"
+unmodelled: []
+notes: |
+  A quiet small town, named after a wild fruit, across the river Piraí, 18 to 20 km from Santa Cruz by the bridge at Urubó, with old houses round its square.
+  Its church has been with it since 1714 (Opinión, 2018), is built like those of the Jesuit missions, and is a national monument; the bells and the font were made by the first people of the town. El Deber calls it a Jesuit church, though a Mercedarian founded the place. A law of the municipality, reported on 1 July 2025, made it a heritage of the municipality and lets the roof, then 104 years old, be renewed; no page read says that it has been. On the square stands a statue of Arcelio Salvatierra, el Chuto de Porongo, who met visitors at the way into the town with tunes played on a mandarin leaf.
+  The town calls itself the capital of the achachairú, a sweet and sour fruit, and holds fairs for it: one on 28 December 2025, and one announced for 18 January 2026.
+  The feast of Saint John is on 23 and 24 June, with a bonfire, people walking over the embers at midnight, a procession to the river and the Dance of the Turks before the church.

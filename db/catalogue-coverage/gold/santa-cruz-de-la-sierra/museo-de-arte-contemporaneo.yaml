@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-arte-contemporaneo
+ids: {wikidata: Q61976378}
+statements:
+  name: Museo de Arte Contemporáneo de Santa Cruz de la Sierra
+  alias:
+    - MAC
+    - Museo de Arte Contemporáneo
+    - {value: Casa de los Tres Pavos, source: "https://distritomunicipal11.gmsantacruz.gob.bo/museo-de-arte-contemporaneo/", note: "the house"}
+  shape: point
+  location: {lat: -17.78367, lon: -63.17666}
+  address: "Calle Sucre at the corner of Calle Potosí, Santa Cruz de la Sierra"
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  construction: {until: "1910~", source: "https://distritomunicipal11.gmsantacruz.gob.bo/museo-de-arte-contemporaneo/"}
+  stood: {from: "1910~", source: "https://distritomunicipal11.gmsantacruz.gob.bo/museo-de-arte-contemporaneo/"}
+  founded: {from: "1991-03-14", source: "https://es.wikipedia.org/wiki/Museo_de_Arte_Contemporáneo_de_Santa_Cruz_de_la_Sierra", note: "by the minister of education Mariano Baptista Gumucio and the head of the city's Casa de la Cultura"}
+  use:
+    - {value: school, until: "", source: "https://distritomunicipal11.gmsantacruz.gob.bo/museo-de-arte-contemporaneo/", note: "the Neftalí Sandoval school, set up in it when the family Frerking Osuna gave the house to the city"}
+    - {value: hospital, until: "", source: "https://distritomunicipal11.gmsantacruz.gob.bo/museo-de-arte-contemporaneo/", note: "during the Chaco War"}
+    - {value: museum, from: "1991", source: "https://distritomunicipal11.gmsantacruz.gob.bo/museo-de-arte-contemporaneo/"}
+  access: {value: open, source: "https://eldeber.com.bo/santa-cruz/teatro-cine-agenda-cultural-municipio_1794018117", note: "a group show had opened on 6 November 2026 and three more were to open the next day. No page read gives the hours or a price"}
+  visible: something
+  website: "https://distritomunicipal11.gmsantacruz.gob.bo/museo-de-arte-contemporaneo/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Museo_de_Arte_Contemporáneo_de_Santa_Cruz_de_la_Sierra"
+  picture: {value: "Museo de Arte Historico.jpg", note: "the courtyard, in 2018"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://distritomunicipal11.gmsantacruz.gob.bo/museo-de-arte-contemporaneo/"
+  - "https://es.wikipedia.org/wiki/Museo_de_Arte_Contemporáneo_de_Santa_Cruz_de_la_Sierra"
+  - "https://eldeber.com.bo/cultura-y-entretenimiento/apthapi-toborochi-muestra-arte-universal-elementos-crucenos_1790175293"
+  - "https://eldeber.com.bo/santa-cruz/teatro-cine-agenda-cultural-municipio_1794018117"
+  - "https://www.wikidata.org/wiki/Q61976378"
+unmodelled: []
+notes: |
+  The city's museum of Bolivian art from the second half of the 20th century on, four blocks from the main square: more than 300 paintings, sculptures, drawings and prints. It grows through the city's own art prizes.
+  The house is of about 1910, with a garden courtyard where the sculptures stand.
+  The shows change. On 26 September 2026 it was to open one of 35 photographs by Antonio Suárez and Armando de Urioste, in which famous paintings are played out again in the landscapes of La Paz and Santa Cruz.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jardin-botanico-municipal
+ids: {wikidata: Q3162405}
+statements:
+  name: Jardín Botánico Municipal de Santa Cruz de la Sierra
+  alias:
+    - Jardín Botánico Municipal
+    - Santa Cruz de la Sierra Botanical Garden
+    - {value: Hortus Amazonicus Tropicalis Boliviensis, until: "1983-03", source: "https://jardinbotanico.gmsantacruz.gob.bo/Institucional/Historia/", note: "the first garden, on other ground"}
+  shape: area
+  outline: {osm: way/351253055}
+  location: {lat: -17.77, lon: -63.06972}
+  address: "Km 8½ of the road to Cotoca, Guapilo, Santa Cruz de la Sierra"
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  founded: {from: "1973-03-28", source: "https://jardinbotanico.gmsantacruz.gob.bo/Institucional/Historia/", note: "the city's resolution 007/73, for the first garden near the river, which Noel Kempff Mercado had begun in the late 1960s"}
+  stood: {from: "1986", source: "https://jardinbotanico.gmsantacruz.gob.bo/Institucional/Historia/", note: "the garden of today; made on 25 September 1985 by https://es.wikipedia.org/wiki/Jardín_botánico_de_Santa_Cruz_de_la_Sierra and in 1984 by https://fr.wikipedia.org/wiki/Jardin_botanique_de_Santa_Cruz_de_la_Sierra"}
+  access: {value: open, source: "https://jardinbotanico.gmsantacruz.gob.bo/Tarifas-Horarios/", note: "every day, holidays too, 8:30-17:30; visitors from abroad 30 bolivianos (BOB), others 15 from the age of eleven and 5 from three to ten; school groups 5 a pupil in primary and 10 in secondary (page of December 2026). A guided walk of 45 minutes at 8:30, 10:30 or 14:00 costs 50 for a group of up to thirty; camping 30 a day, a grill 30 for four hours"}
+  visible: something
+  website: "https://jardinbotanico.gmsantacruz.gob.bo/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Jardín_botánico_de_Santa_Cruz_de_la_Sierra"
+  picture: {value: "Jardín Botánico Municipal.jpg", note: "the gate, in 2014"}
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://jardinbotanico.gmsantacruz.gob.bo/"
+  - "https://jardinbotanico.gmsantacruz.gob.bo/Institucional/Historia/"
+  - "https://jardinbotanico.gmsantacruz.gob.bo/Tarifas-Horarios/"
+  - "https://eju.tv/2026/12/conoce-las-opciones-para-disfrutar-este-feriado-de-navidad/"
+  - "https://eldeber.com.bo/santa-cruz/jardin-botanico-un-pedacito-del-eden-en-las-puertas-de-la-capital-crucena_201641/"
+  - "https://es.wikipedia.org/wiki/Jardín_botánico_de_Santa_Cruz_de_la_Sierra"
+  - "https://fr.wikipedia.org/wiki/Jardin_botanique_de_Santa_Cruz_de_la_Sierra"
+  - "https://www.wikidata.org/wiki/Q3162405"
+unmodelled: []
+notes: |
+  Native forest at the gates of the city, with paths, a playground and greenhouses of cacti and palms: 217 hectares by the garden's own page and the Spanish article, 186 by the French one. There are three kinds of forest, the dry one of the Chaco, the half-humid one of the Chiquitania and the green, half-humid one of the lowlands, and lagoons with herons.
+  From a lookout some 20 m high one sees over the trees to the city. Sloths, squirrels, monkeys and more than 200 kinds of birds live here, and some 6 km of paths go round; a round takes two to three hours. The nursery had more than 500 kinds of orchids in 2020, and the garden 65 of the 108 kinds of palm of Bolivia.
+  The first garden lay by the Piraí and was buried in the flood of March 1983. The teacher Noel Kempff Mercado, who had made it, found new ground for this one. Until 2003 it was a department of the municipal zoo.
+  At Christmas 2026 the city offered it for picnics, walks with a guide and camping.

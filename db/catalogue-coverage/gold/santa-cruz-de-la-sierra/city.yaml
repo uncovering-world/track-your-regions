@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema.generated.json
+notes: |
+  Every line of the survey has a file, and none is skipped.
+  The outlines and lines are read from OpenStreetMap's planet data of December 2026, and the point of a place whose
+  pages give none too. The Yvaga Guazú park and Equipetrol have the point of a road and a house beside them. The ethnographic
+  museum and the animal refuge of Samaipata have none: no page read gives one, the map does not name them, and Commons holds no
+  located photograph. Amboró's outline is the national park's; the managed area round it is another shape on the map.
+  Ten other grounds have no outline, among them Cotoca and Porongo. The sites of the parks service and of the state's open
+  data refuse programs, and the statistics office's map was not read.
+  The points of some waterfalls and walks are where a photograph was taken or a walk begins, and each file says so.
+  The six mission towns are told in the file of the whole and have no files of their own. The property lies outside the
+  reach of the survey, and has neither point nor outline.
+  Hours and prices come from the houses' own pages, the city's and the newspapers', and each file names the page and its day.
+  The dishes are placed where a page calls them home: in the department, or with Beni and Pando beside it.
+complete: true
+# The fields Santa Cruz de la Sierra's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
+# every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
+# description, subtitle, stops, arrival points, buffer outline and classifications.
+fields:
+  name: 1
+  stood: 1
+  founded: 1
+  alias: 1
+  picture: 1
+  wikipedia_url: 1
+  website: 1
+  address: 1
+  shape: 1
+  location: 1
+  outline: 1
+  line: 1
+  length_km: 1
+  placed_in: 1
+  hidden_in: 1
+  held_in: 1
+  claimed_by: 1
+  closure: 1
+  season: 1
+  season_rule: 1
+  occurrence: 1
+  construction: 1
+  use: 1
+  access: 1
+  visible: 1
+  replaced_by: 1
+  replica_of: 1
+  is_class: 1
+  part_of: 1
+  within: 1
+  commemorates: 1
+  depicts: 1
+  dedicated_to: 1
+  listed: 1
+  danger: 1
+  criterion: 1
+  area_ha: 1
+  buffer_ha: 1
+  type: 1
+  held_at: 1
+  maker: 1
+  made: 1
+  work_type: 1
+  copy_of: 1
+  iconic: 1
+  found_at: 1
+  found_at_item: 1
+  ruined: 1
+  not_in_worship: 1

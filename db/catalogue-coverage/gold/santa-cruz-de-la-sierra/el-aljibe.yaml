@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: el-aljibe
+statements:
+  name: El Aljibe
+  alias: [El Aljibe Comida Típica, Resto-Museo El Aljibe]
+  shape: point
+  location: {value: {lat: -17.78532, lon: -63.1771}, source: "https://www.openstreetmap.org/node/4139760547"}
+  address: "Calle Potosí at the corner of Calle Ñuflo de Chávez, Santa Cruz de la Sierra"
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  founded: {from: "2009-01-27", source: "https://www.elaljibecomidatipica.com/", note: "by Javier Libera Tapia, by El Deber"}
+  stood: true
+  use:
+    - {value: house, until: "", source: "https://www.elaljibecomidatipica.com/", note: "of Guillermo Menacho, who was mayor, and Bella Carrillo, who by this page was the first woman deputy of Bolivia"}
+    - {value: restaurant, from: "2009-01-27", source: "https://www.elaljibecomidatipica.com/"}
+  access: {value: open, source: "https://www.elaljibecomidatipica.com/", note: "Monday to Saturday 11:00-23:00, Sunday and holidays 11:00-16:00 (page read in December 2026)"}
+  visible: something
+  website: "https://www.elaljibecomidatipica.com/"
+  picture: {rule: "The courtyard with its well", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://www.elaljibecomidatipica.com/"
+  - "https://eldeber.com.bo/especial/sabores-el-llamado-salvar-la-comida-crucena_531084"
+  - "https://eldeber.com.bo/santa-cruz/majadango-festival-gastronomico-suma-actos-fundacion-santa-cruz-sierra_1772044716"
+  - "https://en.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://www.openstreetmap.org/node/4139760547"
+unmodelled: []
+notes: |
+  The place to eat the old dishes of Santa Cruz in an old house of Santa Cruz, four blocks from the main square. It is named after the well in its courtyard. The house is known since 1880, and no page read gives the year it was built. It was in a very bad state when the restaurant took it, and was repaired in some six months: walls, floors, woodwork, and columns replaced with old timber.
+  Besides the dishes one meets everywhere, majao with dried beef or duck, chicken soup and slow-baked beef, it cooks ones that had gone from the city's tables: sopa tapada, a pie of rice and minced dried beef; pipián, chicken in peanut sauce; almondrote, green plantain with cheese and egg. There are dishes for vegetarians and vegans.
+  A main dish cost about 35 bolivianos by the English Wikivoyage, which gives no date.

@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zoo-el-refugio-samaipata
+statements:
+  name: Animal refugio
+  shape: point
+  placed_in: {value: Bolivia > Santa Cruz Department > Samaipata, source: "https://en.wikivoyage.org/wiki/Samaipata", note: "2 km out of town, signposted from near the municipal market"}
+  stood: true
+  access: {value: open, source: "https://es.wikivoyage.org/wiki/Samaipata", note: "20 bolivianos (BOB), by a listing last edited on 3 June 2026; the same listing in English is of October 2018, and no other page confirms either"}
+  visible: something
+  picture: {rule: "the enclosures or the entrance of the animal refuge outside Samaipata", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Samaipata"
+  - "https://es.wikivoyage.org/wiki/Samaipata"
+  - "https://eju.tv/2022/07/santa-cruz-animales-custodiados-por-la-cad-son-trasladados-a-un-refugio-silvestre/"
+unmodelled: []
+notes: |
+  A small refuge with birds, monkeys and other animals, a walk of 2 km from the middle of Samaipata. Wikivoyage says that the animals like to play and come to say hello; it does not say whether they were rescued, nor whether they may be touched.
+  No page read gives its hours. The survey calls it Zoo El Refugio, a name that no page read prints: Wikivoyage has "Animal refugio", and elsewhere speaks only of the zoo. No page read says when it was opened, so `stood` has no year.
+  In July 2022 the department sent animals it had rescued or seized to a refuge in the municipality, Jacha Inti, which had by then more than twenty years of work with wild animals. No page read says that the two are the same place.

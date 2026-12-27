@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: festival-misiones-de-chiquitos
+statements:
+  name: "Festival Internacional de Música Renacentista y Barroca Americana «Misiones de Chiquitos»"
+  alias: [Festival de Chiquitos]
+  shape: none
+  placed_in:
+    - {value: Bolivia > Santa Cruz Department, source: "https://festivalesapac.com/musica/festival-misiones-de-chiquitos/", note: "in the churches of the mission towns"}
+    - {value: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra, source: "https://eju.tv/2026/04/se-inaugura-el-xv-festival-de-chiquitos-el-epicentro-mundial-del-barroco/", note: "where it opened in 2026"}
+  held_at: {value: jesuit-missions-of-chiquitos, source: "https://festivalesapac.com/xv-festival-internacional-de-musica-renacentista-y-barroca-americana-misiones-de-chiquitos-2026/"}
+  season: {value: "held:04/04", source: "https://festivalesapac.com/xv-festival-internacional-de-musica-renacentista-y-barroca-americana-misiones-de-chiquitos-2026/"}
+  season_rule: {value: "ten days in April of every second year, the even ones", source: "https://festivalesapac.com/xv-festival-internacional-de-musica-renacentista-y-barroca-americana-misiones-de-chiquitos-2026/", note: "the page has it every two years, and its table the even years from 1996, without 2020"}
+  occurrence: {from: "2026-04-17", until: "2026-04-26", source: "https://eju.tv/?p=4961982", note: "the fifteenth; closed on the Sunday in the church of San Roque"}
+  access: {value: open, source: "https://eju.tv/2026/04/se-inaugura-el-xv-festival-de-chiquitos-el-epicentro-mundial-del-barroco/", note: "no price at the door in 2026; each gave what he wished"}
+  website: "https://festivalesapac.com/musica/festival-misiones-de-chiquitos/"
+  picture: {rule: "A choir or orchestra playing in one of the mission churches during the festival", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://festivalesapac.com/musica/festival-misiones-de-chiquitos/"
+  - "https://festivalesapac.com/xv-festival-internacional-de-musica-renacentista-y-barroca-americana-misiones-de-chiquitos-2026/"
+  - "https://eju.tv/2026/04/se-inaugura-el-xv-festival-de-chiquitos-el-epicentro-mundial-del-barroco/"
+  - "https://eju.tv/?p=4961982"
+  - "https://en.wikipedia.org/wiki/Jesuit_Missions_of_Chiquitos"
+unmodelled:
+  - fact: "The festival was first held in 1996"
+    class: first-date
+    missing: "the year a recurring event was first held; occurrence holds the days of one edition"
+  - fact: "Concerts are given in many churches and halls, Los Huérfanos and San Roque in Santa Cruz among them"
+    class: one-of-many-places
+    missing: "an event spread over an open set of venues, of which held_at names only those with a file"
+notes: |
+  Renaissance and baroque music, played in the churches of the old Jesuit missions and in the city. Much of it is the missions' own: 5,500 sheets of sacred music of the 17th and 18th centuries were found in Chiquitos and 7,000 in Moxos while the churches were being restored. A meeting of scholars of early music goes with it. Places that were never missions take part too, and in 2026 Tarija, in the south of Bolivia, was to be one of them.
+  The association APAC holds it. It counts 147 concerts, groups from 16 countries and a public of 55,000 for 2026; its own announcement had 59 groups from 18 countries, and the press other figures again.
+  There was none in 2020, by APAC's table. The next even year is 2028; no page read gives its days.

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: masaco
+ids: {wikidata: Q61589233}
+statements:
+  name: Masaco
+  alias: [Masaco de plátano]
+  shape: none
+  placed_in:
+    - {value: Bolivia > Santa Cruz Department, source: "https://es.wikipedia.org/wiki/Masaco", note: "a dish of the lowlands of Bolivia, very popular in the city of Santa Cruz"}
+    - {value: Bolivia > Beni Department, source: "https://es.wikipedia.org/wiki/Masaco", note: "Trinidad holds a festival of it"}
+  season_rule: {value: "all year, with a hot drink after the siesta", source: "https://es.wikipedia.org/wiki/Masaco"}
+  access: {value: open, source: "https://eju.tv/2026/09/sabor-cruceno-este-domingo-llega-el-festival-de-la-patasca-a-las-cabanas-del-rio-pirai/", note: "announced among the baked things of a festival at the Cabañas del Río Piraí on 6 September 2026"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Masaco"
+  picture: {value: "Masaco de Yuca.jpg", note: "the one of cassava"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Masaco"
+  - "https://eju.tv/2026/09/sabor-cruceno-este-domingo-llega-el-festival-de-la-patasca-a-las-cabanas-del-rio-pirai/"
+  - "https://eju.tv/2021/09/cual-es-el-plato-tipico-mas-consumido-en-santa-cruz/"
+  - "https://eldeber.com.bo/sociales/las-bellas-dejaron-de-lado-las-dietas-y-degustaron-horneados"
+unmodelled:
+  - fact: "Masaco is sold in cake shops, in the street, in markets and in restaurants of local food"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Cooked cassava or plantain pounded in a wooden mortar, the tacú, to a coarse mash, with dried beef, pork or cheese. There are ones of rice and of maize too. Who eats no meat asks for the one with cheese.
+  Santa Cruz has held a festival of it for at least 25 years, by the Spanish article.

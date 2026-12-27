@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zoologico-municipal
+ids: {wikidata: Q6171768}
+statements:
+  name: Zoológico Municipal de Fauna Sudamericana Noel Kempff Mercado
+  alias: [Zoológico Municipal Fauna Sudamericana, Zoológico Municipal, Zoológico de Santa Cruz]
+  shape: area
+  outline: {osm: way/85949308}
+  location: {lat: -17.75935, lon: -63.18296}
+  address: "Avenida Noel Kempff Mercado, between the second and the third ring road, Santa Cruz de la Sierra"
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  construction:
+    - {until: "1979-08", source: "https://zoologico.gmsantacruz.gob.bo/Nosotros/Historia/", note: "the first zoo"}
+    - {until: "2007", source: "https://es.wikipedia.org/wiki/Zoológico_Municipal_de_Fauna_Sudamericana_Noel_Kempff_Mercado", note: "the aquarium"}
+  founded: {from: "1979-08-19", source: "https://zoologico.gmsantacruz.gob.bo/Nosotros/Historia/", note: "the day it was inaugurated; the Spanish article also has 5 August, and 12 August for the first visitors"}
+  stood: {from: "1979-08", source: "https://zoologico.gmsantacruz.gob.bo/Nosotros/Historia/"}
+  use: {value: zoo, from: "1979-08", source: "https://zoologico.gmsantacruz.gob.bo/Nosotros/Historia/"}
+  commemorates: [Q353295]
+  access: {value: open, source: "https://zoologico.gmsantacruz.gob.bo/Tarifas-Horarios/", note: "Tuesday to Sunday 9:00-17:00; adults 15 bolivianos (BOB), children 5 (page of December 2026); by eju.tv in December 2026 the lower price is for ages three to ten. El Deber has 17:30 as the closing hour on 23 December 2026"}
+  visible: something
+  website: "https://zoologico.gmsantacruz.gob.bo/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Zoológico_Municipal_de_Fauna_Sudamericana_Noel_Kempff_Mercado"
+  picture: {value: "Zoológico Municipal de Santa Cruz de la Sierra 02.jpg", note: "the statue of Noel Kempff Mercado at the entrance, in November 2026"}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://zoologico.gmsantacruz.gob.bo/Nosotros/Historia/"
+  - "https://zoologico.gmsantacruz.gob.bo/Tarifas-Horarios/"
+  - "https://es.wikipedia.org/wiki/Zoológico_Municipal_de_Fauna_Sudamericana_Noel_Kempff_Mercado"
+  - "https://eju.tv/2026/12/conoce-las-opciones-para-disfrutar-este-feriado-de-navidad/"
+  - "https://eldeber.com.bo/santa-cruz/plan-navidad-zoologico-municipal-lanza-sugerencia_1798069944"
+  - "https://eldeber.com.bo/santa-cruz/feriado-navidad-cientos-personas-abarrotan-zoologico-municipal-cruceno_1798242090"
+  - "https://eldeber.com.bo/santa-cruz/zoologico-santa-cruz-implementa-sistema-digitalizado-venta-entradas_1783613436"
+  - "https://www.wikidata.org/wiki/Q6171768"
+unmodelled: []
+notes: |
+  A city zoo that keeps the animals of South America. The naturalist Noel Kempff Mercado, whose statue stands at the entrance and whose name it bears, opened it with some 150 animals of 20 kinds; in December 2026 it counted 200 kinds.
+  It also takes in animals seized from the illegal trade.
+  Go early on a holiday: on 25 December 2026 people queued for more than an hour, and some were turned away. Buy the ticket at the zoo's own office: false ones were found in July 2026, when it was changing to a digital system.

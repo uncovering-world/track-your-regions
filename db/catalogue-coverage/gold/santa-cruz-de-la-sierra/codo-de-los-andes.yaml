@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: codo-de-los-andes
+statements:
+  name: Codo de los Andes
+  shape: area
+  location: {value: {lat: -18.22207, lon: -63.74982}, source: "https://www.visorando.com/en/walk-codo-de-los-andes-5/", note: "the start of the walk"}
+  length_km: {value: 11, source: "https://www.visorando.com/en/walk-codo-de-los-andes-5/", note: "one way, ending at Las Cuevas"}
+  placed_in: {value: Bolivia > Santa Cruz Department > Samaipata, source: "https://eldeber.com.bo/santa-cruz/santa-cruz-queda-mucho-descubrir_1790200614"}
+  access: {value: open, source: "https://www.visorando.com/en/walk-codo-de-los-andes-5/", note: "15 bolivianos (BOB) a person on a walk described in October and November 2025; no guide is needed, by the walkers. On 24 September 2026 El Deber called it one of the places travellers after adventure like best"}
+  visible: something
+  picture: {rule: "the view from the path over the ridges where the Andes bend", note: "the one photograph found on Commons with the name in its title says of itself that it was taken near Bermejo, at the Serranía de los Volcanes"}
+kinds:
+  viewpoints: {}
+  hiking-trails-and-walks: {}
+sources:
+  - "https://www.visorando.com/en/walk-codo-de-los-andes-5/"
+  - "https://eldeber.com.bo/santa-cruz/santa-cruz-queda-mucho-descubrir_1790200614"
+  - "https://eldeber.com.bo/santa-cruz/turismo-local-visitar-santa-cruz-feriado-largo_1761839422"
+  - "https://eldeber.com.bo/santa-cruz/semana-santa-planes-para-el-fin-de-semana-largo_510835/"
+  - "https://es.wikipedia.org/wiki/Parque_nacional_Amboró"
+  - "https://en.wikipedia.org/wiki/Amboró_National_Park"
+unmodelled: []
+notes: |
+  A mountain walk with wide views in the municipality of Samaipata. The Elbow of the Andes is also the name of the whole bend where the range changes direction, in which Amboró lies; this file is of the walk and its viewpoints.
+  The walk described on Visorando is 11 km long, climbs 600 m and takes six hours with breaks and a swim. It has some slightly technical stretches, and is to be avoided after heavy rain or with children. It passes waterfalls one can swim in a kilometre before its end at Las Cuevas. A taxi from Samaipata and back cost the walkers 250 bolivianos (BOB).
+  El Deber, in September 2026, says that mostly young people ask for it, and names trekking, long walks and a zipline.

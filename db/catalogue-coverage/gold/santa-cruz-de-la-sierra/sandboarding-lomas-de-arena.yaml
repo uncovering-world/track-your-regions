@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sandboarding-lomas-de-arena
+statements:
+  name: Sandboarding at Lomas de Arena
+  shape: none
+  placed_in: {value: Bolivia > Santa Cruz Department > La Guardia, source: judgement, note: "where 91% of the park lies"}
+  held_at: {value: lomas-de-arena, source: "https://eju.tv/2024/09/los-7-lugares-naturales-paradisiacos-de-santa-cruz-que-puede-visitar-este-feriado/"}
+  picture: {rule: "a person on a board on the dunes of Lomas de Arena", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://eju.tv/2024/09/los-7-lugares-naturales-paradisiacos-de-santa-cruz-que-puede-visitar-este-feriado/"
+  - "https://eldeber.com.bo/santa-cruz/santa-cruz-queda-mucho-descubrir_1790200614"
+  - "https://es.wikipedia.org/wiki/Parque_regional_Lomas_de_Arena"
+  - "https://de.wikipedia.org/wiki/Lomas_de_Arena"
+  - "https://eju.tv/2016/11/turismo-las-lomas-de-arena-una-aventura-en-las-dunas/"
+unmodelled: []
+notes: |
+  Down the slopes of the dunes south of the city on a board. The dunes are up to 12 m high by the Spanish article on the park and up to 50 m by the German one.
+  The one page read that names the sport there, on eju.tv in September 2024, calls the dunes ideal for it; it does not say who lends a board or for how much. Whether it is offered in December 2026 is not known. Two firms sold tours to the dunes in September 2026, their cheapest from 200 bolivianos (BOB); the page speaks of walking, not of boards.
+  The sand stings when the wind is strong.

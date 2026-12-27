@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: el-fuerte-de-samaipata
+ids: {wikidata: Q876451, whc: "883"}
+statements:
+  name: El Fuerte de Samaipata
+  alias: [Fuerte de Samaipata, Fort Samaipata, El Fuerte, Centro Ceremonial de Samaipata]
+  shape: area
+  outline: {osm: way/702931249}
+  location: {lat: -18.17836, lon: -63.81899}
+  placed_in: {value: Bolivia > Santa Cruz Department > Samaipata, source: "https://de.wikipedia.org/wiki/Fuerte_de_Samaipata"}
+  construction:
+    - {from: "0300~", source: "https://en.wikipedia.org/wiki/El_Fuerte_de_Samaipata", note: "the Chané begin to shape the rock; the Spanish article gives about 900 in one place and about 300 in another"}
+    - {from: "14XX", until: "15XX", source: "https://en.wikipedia.org/wiki/El_Fuerte_de_Samaipata", note: "the Inca plaza and houses, of the late 15th and early 16th centuries; the German article has the Inca take the region in the 14th century"}
+    - {from: "16XX", source: "https://en.wikipedia.org/wiki/El_Fuerte_de_Samaipata", note: "the Spanish settlement, begun in 1615, of which a house is left; the Spanish article has a base camp by 1600, and buildings of 1630"}
+  use:
+    - {value: ceremonial centre, from: "0300~", until: "", source: "https://en.wikipedia.org/wiki/El_Fuerte_de_Samaipata", note: "of the Chané, and then of the Inca"}
+    - {value: administrative centre of the Inca, from: "14XX", until: "", source: "https://en.wikipedia.org/wiki/El_Fuerte_de_Samaipata", note: "perhaps a provincial capital; the Guaraní took it in a war that many authorities put in the 1520s"}
+    - {value: Spanish settlement, from: "1615", until: "1618~", source: "https://en.wikipedia.org/wiki/El_Fuerte_de_Samaipata", note: "until the town was moved to the valley"}
+  ruined: {from: "1618~", source: "https://en.wikipedia.org/wiki/El_Fuerte_de_Samaipata", note: "the Spaniards soon left it and set up the town of Samaipata in 1618"}
+  stood: {from: "0300~", source: "https://en.wikipedia.org/wiki/El_Fuerte_de_Samaipata"}
+  access: {value: open, source: "https://eju.tv/2026/06/samaipata-se-alista-para-recibir-a-3-000-visitantes-en-el-ano-nuevo-andino-amazonico/", note: "25 bolivianos (BOB), and 30 on the day of the Andean New Year, by the head of the archaeological centre on 17 June 2026; Wikivoyage has 50. A raised walkway leads round the rock, on which nobody may walk"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/El_Fuerte_de_Samaipata"
+  picture: {value: "View of Fort Samaipata Rock.jpg", note: "the carved rock from the hill, in January 2023"}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1998", source: "https://es.wikipedia.org/wiki/Fuerte_de_Samaipata"}
+    criterion: [ii, iii]
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/El_Fuerte_de_Samaipata"
+  - "https://es.wikipedia.org/wiki/Fuerte_de_Samaipata"
+  - "https://de.wikipedia.org/wiki/Fuerte_de_Samaipata"
+  - "https://fr.wikipedia.org/wiki/Fuerte_de_Samaipata"
+  - "https://en.wikivoyage.org/wiki/Samaipata"
+  - "https://es.wikivoyage.org/wiki/Samaipata"
+  - "https://eju.tv/2026/06/samaipata-se-alista-para-recibir-a-3-000-visitantes-en-el-ano-nuevo-andino-amazonico/"
+unmodelled: []
+notes: |
+  A hill of sandstone carved all over with channels, niches, steps and animals, cats and snakes among them, and below it the remains of a town. The name is a mistake that stuck: the first Spaniards took the hilltop for a fortress, and it was above all a place of worship and of government.
+  The rock is about 220 by 60 m by the English and Spanish articles, 240 by 80 m by the German one. Two long parallel channels with zigzags beside them are called the back of the serpent. At the top is the choir of the priests, a ring with 18 niches cut as seats. South of the rock lies an Inca plaza some 100 m a side, with a hall, the kallanka, 70 m long and 16 m wide, which seems never to have been finished, and a house of women chosen to weave and to serve in ceremonies.
+  The Chané, the Inca, the Guaraní, whom the Spaniards called Chiriguanos, and the Spaniards all held it, and the Guaraní attacks went on into the Spanish years.
+  The soft stone wears away under rain and wind, and was worn by visitors' feet. Bolivia made it a national monument in 1951, which covers 20 ha; about 260 ha round it were given to the state in 1997. The German article counts about 40 ha for the whole site. No page read gives the area of the World Heritage property.
+  It stands about 1,900 m up. From Samaipata one goes 3 km east along the highway and about 6 km uphill, on foot or by taxi. On the night of 20 to 21 June people gather here for the Andean New Year and watch the first rays of the sun; 3,000 were expected in 2026.
+  Wikidata's point agrees with the English article's and lies some 75 m from the German one's.

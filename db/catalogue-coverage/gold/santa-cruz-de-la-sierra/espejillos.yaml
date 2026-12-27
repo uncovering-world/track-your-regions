@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: espejillos
+ids: {wikidata: Q119157465}
+statements:
+  name: Espejillos
+  alias: [Monumento Natural Espejillos, Parque Natural Espejillos, Cascadas de Espejillos]
+  shape: area
+  outline: {osm: relation/11123292}
+  location: {value: {lat: -17.90068, lon: -63.44281}, source: "https://commons.wikimedia.org/wiki/File:Cascada_de_Espejillos.jpg", note: "where a photograph of the fall was taken, in June 2024"}
+  placed_in: {value: Bolivia > Santa Cruz Department > Porongo, source: "https://www.opinion.com.bo/articulo/tendencias/tierra-oriental-porongo-puerta-iacute-so-terrenal/20180923175900678400.html", note: "eju.tv, in September 2024, also goes there by San José in the municipality of Porongo; El Deber put it in El Torno in September 2026"}
+  access: {value: open, source: "https://eldeber.com.bo/santa-cruz/santa-cruz-queda-mucho-descubrir_1790200614", note: "El Deber, in September 2026, named the falls among the sights of nature in which tour firms see visitors take an interest. A fee is taken (El Deber, 2024); no page read gives the sum. The last 18 km are a dirt road, for which a four-wheel drive is advised"}
+  visible: something
+  picture: {value: "Cascada de Espejillos.jpg", note: "the fall and its pool, in June 2024"}
+kinds:
+  natural-landmarks: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://www.opinion.com.bo/articulo/tendencias/tierra-oriental-porongo-puerta-iacute-so-terrenal/20180923175900678400.html"
+  - "https://eju.tv/2018/01/paseos-perfectos-para-refrescarse-en-verano/"
+  - "https://eldeber.com.bo/santa-cruz/espejillos-abrira-en-el-feriado-con-un-cupo-limitado-de-visitantes_206914/"
+  - "https://eju.tv/2021/09/10-maravillas-crucenas-que-debes-conocer-si-visitas-santa-cruz/"
+  - "https://eldeber.com.bo/bolivia/naturaleza-en-santa-cruz-5-escapadas-imperdibles-para-los-amantes-del-ecoturismo"
+  - "https://eju.tv/2024/09/los-7-lugares-naturales-paradisiacos-de-santa-cruz-que-puede-visitar-este-feriado/"
+  - "https://eldeber.com.bo/santa-cruz/turismo-local-visitar-santa-cruz-feriado-largo_1761839422"
+  - "https://eldeber.com.bo/santa-cruz/santa-cruz-queda-mucho-descubrir_1790200614"
+  - "https://commons.wikimedia.org/wiki/File:Cascada_de_Espejillos.jpg"
+unmodelled: []
+notes: |
+  Falls and clear pools in the forest south-west of Santa Cruz, where people from the city go to bathe in the heat. The highest fall is about 20 m. It is a natural monument of the department by Opinión (2018), and a municipal nature reserve by eju.tv (2024).
+  40 to 45 km from the city: by the old road to Cochabamba to San José at km 26, then right and 18 km over dirt. The way crosses a river. The press counts three and a half to four hours from the city.
+  There is a place to camp and a simple lodging, and food is sold at weekends (El Deber, 2024). In 2020 alcohol was not allowed in, and the hours were 9:00 to 16:00.
+  The flood of 13 December 2025 broke bridges and roads in the neighbouring municipality of El Torno; no page read says what it did here.

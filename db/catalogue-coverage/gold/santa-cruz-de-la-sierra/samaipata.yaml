@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: samaipata
+ids: {wikidata: Q1014461}
+statements:
+  name: Samaipata
+  alias: [Samaypata]
+  shape: area
+  outline: {osm: way/179358898}
+  location: {lat: -18.17944, lon: -63.87556}
+  placed_in: Bolivia > Santa Cruz Department > Samaipata
+  part_of: {value: ruta-del-che, role: member, source: "https://es.wikipedia.org/wiki/Ruta_del_Che", note: "taken by the guerrillas to get food and medicines"}
+  founded: {from: "1618-05-30", source: "https://es.wikipedia.org/wiki/Samaipata", note: "in the valley below the fort, by the Spanish captain Pedro Lucio Escalante y Mendoza, as Ciudad del Valle de la Purificación de la Santísima Virgen; the German article has 1623; the municipality dates from 25 September 1883"}
+  access: open
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Samaipata"
+  picture: {value: "CalleSamaipata.JPG", note: "a street of the town in October 2009"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Samaipata"
+  - "https://de.wikipedia.org/wiki/Samaipata"
+  - "https://en.wikipedia.org/wiki/Samaipata,_Bolivia"
+  - "https://fr.wikipedia.org/wiki/Samaipata"
+  - "https://es.wikipedia.org/wiki/Ruta_del_Che"
+  - "https://en.wikivoyage.org/wiki/Samaipata"
+  - "https://es.wikivoyage.org/wiki/Samaipata"
+  - "https://eldeber.com.bo/santa-cruz/10-razones-para-visitar-samaipata-municipio-cruceno-que-celebra-sus-405-anos-de-vida_326880/"
+  - "https://eju.tv/2026/06/samaipata-se-alista-para-recibir-a-3-000-visitantes-en-el-ano-nuevo-andino-amazonico/"
+  - "https://eju.tv/2026/09/samaipata-un-festival-de-aromas-que-eleva-la-experiencia-turistica-en-el-valle/"
+  - "https://eldeber.com.bo/te-puede-interesar/samaipata-devela-bolivia-nuevo-origen-sensorial-traves-mejor-cafe-vino-hospitalidad_1782503626"
+  - "https://eldeber.com.bo/santa-cruz/rotura-oleoducto-deja-intransitable-camino-cuevas-frena-llegada-ayuda-samaipata_1763556873"
+  - "https://eju.tv/2026/12/santa-cruz-invita-a-recorrer-sus-cinco-regiones-durante-el-feriado-largo/"
+  - "https://www.gov.uk/foreign-travel-advice/bolivia"
+unmodelled: []
+notes: |
+  A small town in the first folds of the Andes, at 1,670 m by the Spanish article and 1,646 m by the German one, cooler than the plain, where the people of Santa Cruz go for the weekend and travellers stay for the carved rock of El Fuerte, the southern side of Amboró and the waterfalls. The name is Quechua for a rest in the heights. The streets are narrow and cobbled, with houses of the colonial years. The town first stood at a place called Castilla and was moved to where it is, a few kilometres west (the English article).
+  119 km south-west of Santa Cruz by the old road to Cochabamba, 2.5 to 3 hours. A seat in a shared taxi or a minibus costs 30 bolivianos (BOB) by Wikivoyage. More people travel at weekends and on holidays.
+  Vines and coffee grow here side by side. The winery Uvairenda, whose wine is named 1750 for the height of its vines, shows visitors round and pours seven wines, and the coffee farm El Cafetal at Agua Rica teaches the way from the plant to the cup (September 2026). Grapes are picked from December to February. A coffee grown here by Óscar Crespo won Bolivia's tournament of coffees in November 2025.
+  On 6 July 1967 the guerrillas of Ernesto Guevara held the town for some hours.
+  On the night of 16 November 2025 six hours of heavy rain brought mud and landslides down on the municipality, Achira among the places hit hardest, and near Cuevas a burst oil pipeline made the road to Santa Cruz impassable. On 23 December 2026 the department said that the main roads of its provinces could be used. The British advice, read in December 2026, tells of a state of emergency, roadblocks and a strike of public transport in Bolivia, and does not name the town.
+  The World Heritage site is El Fuerte, not the town. The municipality had 11,843 people in 2024.
