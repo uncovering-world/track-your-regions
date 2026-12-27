@@ -1,13 +1,13 @@
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec';
 import { describe, expect, it } from 'vitest';
-import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, HEAT_SLOT, nearNames, PLACES_SLOT, seaNames, STREETS, STREETS_ATTRIBUTION, STREETS_FROM, STREETS_SLOT, streetLayers } from './atlasStyle';
+import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, HEAT_SLOT, nearNames, PLACES_SLOT, STREETS, STREETS_ATTRIBUTION, STREETS_FROM, STREETS_SLOT, streetLayers } from './atlasStyle';
 import { MAPLIBRE_ATTRIBUTION, OSM_ATTRIBUTION } from './mapStyles';
 
 describe.each(['light', 'dark'] as const)("the traveller's map in the %s theme (ADR-0315)", (mode) => {
   const style = ATLAS_MAP_STYLES[mode];
 
   it('is a style MapLibre can read, with the streets and the names on it', () => {
-    const layers = [...style.layers, ...streetLayers(mode), seaNames(mode), ...nearNames(mode)];
+    const layers = [...style.layers, ...streetLayers(mode), ...nearNames(mode)];
     const sources = { ...style.sources, [STREETS]: { type: 'vector', url: 'https://example.com/planet' } };
     expect(validateStyleMin({ ...style, sources, glyphs: 'https://example.com/{fontstack}/{range}.pbf', layers } as never).map(({ message }) => message)).toEqual([]);
   });

@@ -7,7 +7,6 @@ import type { ExpressionSpecification, LayerSpecification, SkySpecification, Sty
 import { MAP, type MapTokens } from '../theme/tokens';
 import { MARTIN_URL } from '../api/fetchUtils';
 import { MAPLIBRE_ATTRIBUTION, OSM_ATTRIBUTION } from './mapStyles';
-import { SEAS } from './seas';
 
 /** The faces the map is lettered in; MapLibre reads the weight and the slant off the first name. */
 export const LAND_FACE = ['Atlas Serif Regular', 'Atlas Serif', 'Georgia', 'serif'];
@@ -103,43 +102,6 @@ export function nearNames(mode: keyof typeof MAP): SymbolLayerSpecification[] {
   ];
 }
 
-/** How far apart a sea's letters stand, and the room one takes with its gap, beside its size. */
-const SEA_SPACING = 0.32;
-const SEA_LETTER = 1.05;
-const SEA_LEADING = 1.7;
-/** A sea's letters grow with the zoom, up to half as large again as their size. */
-const seaGrows = (zoom: number) => 0.8 + 0.7 * Math.max(0, Math.min(1, (zoom - 1) / 5));
-
-/** A sea's name in its rows, each on its parallel, so that it lies on the globe; a line for each whole zoom, as long as the row is there. */
-function seaRows([name, lng, lat, size, from]: (typeof SEAS)[number]): GeoJSON.Feature[] {
-  const rows = name.length > 9 ? name.split(/ (?=\S+$)/) : [name];
-  return Array.from({ length: STREETS_FROM - Math.floor(from) }, (_, i) => Math.floor(from) + i).flatMap(zoom => {
-    const degree = 360 / (512 * 2 ** zoom);
-    return rows.map((text, row): GeoJSON.Feature => {
-      const half = (text.length * SEA_LETTER * size * seaGrows(6) * degree) / 2;
-      const along = lat + ((rows.length - 1) / 2 - row) * SEA_LEADING * size * seaGrows(zoom) * degree * Math.cos((lat * Math.PI) / 180);
-      return {
-        type: 'Feature', properties: { name: text, size, from, zoom },
-        geometry: { type: 'LineString', coordinates: Array.from({ length: 13 }, (_, i) => [lng + half * (i / 6 - 1), along]) },
-      };
-    });
-  });
-}
-const seas: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: SEAS.flatMap(seaRows) };
-
-/** The seas' names, in the slant an atlas keeps for water. */
-export const seaNames = (mode: keyof typeof MAP): SymbolLayerSpecification => ({
-  id: 'sea-names', type: 'symbol', source: 'seas', maxzoom: STREETS_FROM,
-  filter: ['all', ['>=', ['zoom'], ['get', 'from']], ['step', ['zoom'], ['==', ['get', 'zoom'], 0],
-    ...Array.from({ length: STREETS_FROM }, (_, i) => [i + 1, ['==', ['get', 'zoom'], i + 1]]).flat()]] as unknown as ExpressionSpecification,
-  layout: {
-    'symbol-placement': 'line-center', 'text-max-angle': 180, 'text-pitch-alignment': 'map', 'text-allow-overlap': true,
-    'text-field': ['get', 'name'], 'text-font': WATER_FACE, 'text-size': zoomed([1, ['*', ['get', 'size'], 0.8]], [6, ['*', ['get', 'size'], 1.5]]),
-    'text-letter-spacing': SEA_SPACING,
-  },
-  paint: { 'text-color': MAP[mode].water },
-});
-
 const atlas = (mode: 'light' | 'dark') => {
   const c = MAP[mode];
   return {
@@ -149,7 +111,6 @@ const atlas = (mode: 'light' | 'dark') => {
     sky: { 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, mode === 'light' ? 0.7 : 0.45, 4, 0.3, 6, 0] } as SkySpecification,
     sources: {
       relief: { type: 'raster' as const, tiles: [`${MARTIN_URL}/ground-${mode}/{z}/{x}/{y}`], tileSize: 512, maxzoom: RELIEF_TO },
-      seas: { type: 'geojson' as const, buffer: 512, data: seas },
     },
     layers: [
       { id: 'ground', type: 'background' as const, paint: { 'background-color': zoomed([5, c.sea as never], [8, c.land as never]) } },

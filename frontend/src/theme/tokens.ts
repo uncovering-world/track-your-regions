@@ -136,9 +136,10 @@ export interface MapTokens {
   ink: string;
   /** Every other region's edge and faint fill. */
   border: string;
-  /** A land's name, a water's, and the thin glow that parts either from the relief. */
+  /** A region's name, a water's, a mountain range's or a plain's, and the thin glow that parts each from the relief. */
   name: string;
   water: string;
+  shape: string;
   halo: string;
   /** Where places are dense, from few to many: madder, which neither a visit nor the sea is drawn in. */
   heat: readonly [string, string, string, string, string, string];
@@ -150,12 +151,12 @@ export interface MapTokens {
 export const MAP: Record<'light' | 'dark', MapTokens> = {
   light: {
     land: '#eeead4', sea: '#c3dce0', river: '#7fb0c0', wood: '#cddbb0', town: '#e6d8bd', building: '#cfb691', buildingEdge: '#a98b66', road: '#fbf7ea',
-    been: '#1f6b41', beenName: '#0d3a20', beenHalo: '#a9c79f', ink: '#2a2620', border: '#9a634b', name: '#6b3f2a', water: '#1f6480', halo: '#f1ead4', space: '#e9eeeb',
+    been: '#1f6b41', beenName: '#0d3a20', beenHalo: '#a9c79f', ink: '#2a2620', border: '#9a634b', name: '#6b3f2a', water: '#1f6480', shape: '#574e3e', halo: '#f1ead4', space: '#e9eeeb',
     heat: ['#eadbb9', '#e5c8a3', '#dbaf8b', '#cb9274', '#b6715c', '#964c44'],
   },
   dark: {
     land: '#2d3a35', sea: '#1b3b47', river: '#3d7385', wood: '#2f4a3c', town: '#46473f', building: '#6a6557', buildingEdge: '#8a8371', road: '#5d5b50',
-    been: '#8fd19b', beenName: '#eefbea', beenHalo: '#2c4a38', ink: '#f0ede2', border: '#b39a80', name: '#ecdcc0', water: '#93bfca', halo: '#26332f', space: '#141d22',
+    been: '#8fd19b', beenName: '#eefbea', beenHalo: '#2c4a38', ink: '#f0ede2', border: '#b39a80', name: '#ecdcc0', water: '#93bfca', shape: '#c4bca6', halo: '#26332f', space: '#141d22',
     heat: ['#3f4239', '#544a3b', '#6f563f', '#8f6846', '#b48152', '#dba567'],
   },
 };
