@@ -170,6 +170,12 @@ function partRole(reason: string, partRoleOfRecord: string | null): string | und
   return reason === 'component' || reason === 'copy' ? reason : undefined;
 }
 
+interface MakerRow { maker_label: string; role: string | null; attributed: boolean }
+
+/** A maker in the gold's form: the name, its role where the table holds one, and the mark where it is held by attribution. */
+export const makerStatement = (maker: MakerRow): CatalogueStatement =>
+  ({ value: maker.maker_label, role: maker.role ?? undefined, ...(maker.attributed ? { attributed: true } : {}) });
+
 /** The place's wholes, the places it lies within, what it commemorates or depicts, and its makers. */
 async function readRelations(client: PoolClient, ids: number[], at: At): Promise<void> {
   for (const row of await rows<{ part_id: number; whole_id: number; reason: string; part_role: string | null }>(client,
@@ -201,10 +207,10 @@ async function readRelations(client: PoolClient, ids: number[], at: At): Promise
       WHERE experience_id = ANY($1::int[]) AND line IN ('commemorates', 'depicts') AND item IS NOT NULL ORDER BY experience_id, line, ordinal`, [ids])) {
     add(at(row.experience_id).statements, row.line, { value: row.item, role: row.role ?? undefined });
   }
-  for (const row of await rows<{ experience_id: number; maker_label: string; role: string | null }>(client,
-    `SELECT experience_id, maker_label, role FROM experience_makers
+  for (const row of await rows<MakerRow & { experience_id: number }>(client,
+    `SELECT experience_id, maker_label, role, attributed FROM experience_makers
       WHERE experience_id = ANY($1::int[]) AND maker_label IS NOT NULL ORDER BY experience_id, ordinal`, [ids])) {
-    add(at(row.experience_id).statements, 'maker', { value: row.maker_label, role: row.role ?? undefined });
+    add(at(row.experience_id).statements, 'maker', makerStatement(row));
   }
 }
 
@@ -260,22 +266,24 @@ async function readMemberships(
 
 interface WorkRow {
   id: number; name: string; external_id: string | null; image_url: string | null; wikipedia_url: string | null;
-  artists: string[] | null; treasure_type: string | null; is_iconic: boolean; found_at_item: string | null; made: MadeDate | null;
+  artists: string[] | null; attributed_artists: string[]; treasure_type: string | null; is_iconic: boolean; found_at_item: string | null; made: MadeDate | null;
 }
 
 /** When a work was made in the gold's form: one date as its `from` alone, a range as both its ends. */
 export const madeStatement = (made: MadeDate): CatalogueStatement =>
   ({ from: edtfEnd(made), ...(made.until ? { until: edtfEnd(made.until) } : {}) });
 
-/** A work's own columns as statements: its makers are names alone, with no role. */
-function workOf(work: WorkRow): CatalogueSubject {
+/** A work's own columns as statements: its makers are names with no role, some held by attribution. */
+export function workOf(work: WorkRow): CatalogueSubject {
   const statements: Record<string, CatalogueStatement[]> = {};
   const columns: [string, unknown][] = [
     ['name', work.name], ['picture', commonsFile(work.image_url)], ['wikipedia_url', work.wikipedia_url],
     ['work_type', work.treasure_type], ['found_at_item', work.found_at_item],
   ];
   for (const [field, value] of columns) if (value !== null && value !== undefined) add(statements, field, { value });
-  for (const artist of work.artists ?? []) add(statements, 'maker', { value: artist });
+  for (const artist of work.artists ?? []) {
+    add(statements, 'maker', makerStatement({ maker_label: artist, role: null, attributed: work.attributed_artists.includes(artist) }));
+  }
   if (work.is_iconic) add(statements, 'iconic', {});
   if (work.made) add(statements, 'made', madeStatement(work.made));
   return {
@@ -287,7 +295,7 @@ function workOf(work: WorkRow): CatalogueSubject {
 /** The works in scope: those a gold item names, and those published at a place read. */
 async function readWorks(client: PoolClient, scope: CatalogueScope, placeIds: number[]): Promise<CatalogueSubject[]> {
   const works = await rows<WorkRow>(client, `
-    SELECT t.id, t.name, t.external_id, t.image_url, t.wikipedia_url, t.artists, t.treasure_type, t.is_iconic, t.found_at_item, ${madeJsonSql('t')} AS made
+    SELECT t.id, t.name, t.external_id, t.image_url, t.wikipedia_url, t.artists, t.attributed_artists, t.treasure_type, t.is_iconic, t.found_at_item, ${madeJsonSql('t')} AS made
       FROM treasures t
      WHERE ${publishedContentSql('t')}
        AND (t.external_id = ANY($1::text[])

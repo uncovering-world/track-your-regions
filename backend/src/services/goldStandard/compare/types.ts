@@ -13,6 +13,8 @@ export interface CatalogueStatement {
   role?: string;
   from?: string;
   until?: string;
+  /** a maker held by attribution, not known for certain */
+  attributed?: true;
 }
 
 /** A catalogue subject: a place (`experiences`) or a work (`treasures`), with what the gold compares it on. */

@@ -52,7 +52,8 @@ snapshot of 2026-11-28 seeded it. A line the snapshot does not hold, or holds ot
 - `founded`, #3105;
 - `not_in_worship`, #3133 and ADR-0274;
 - `made`, #3354 and ADR-0306;
-- `within`, which takes no role only_inside, #3181.
+- `within`, which takes no role only_inside, #3181;
+- `maker`, which can be marked `attributed`, ADR-0320 and #3645.
 
 Each line gives the field's shape in the model: datatype, scope, whether it holds many values and whether
 it has periods, and its domain. Beside them stand the gold's columns:
@@ -165,6 +166,7 @@ list of them:
 | `months` | a window of the year, on a role that takes one (a `seen_here` part, a placement) |
 | `ordinal` | a stop's place in its itinerary's order, on a `member` part |
 | `withdrawn` | `true`: the fact does not hold |
+| `attributed` | `true`, on a `maker` alone: a source holds this person as the probable maker, not the certain one (ADR-0320) |
 | `reason` | one of the field's reasons (a `stood`'s ending) |
 | `source`, `note` | as above |
 
@@ -300,6 +302,11 @@ steps:
    - `within` is compared as the containment a visit reaches, on both sides: every place the subject
      reaches through `within` and `part_of`, save its direct whole. A route is reached through none of its
      stops: a temple in Ubud does not stand in the drive that stops at Ubud.
+   - A maker held by attribution agrees with one the catalogue marks so too, on a place
+     (`experience_makers.attributed`) and on a work (`treasures.attributed_artists`). The same person marked on one side
+     alone is one difference, told as "states a guess as a fact" where the catalogue is the sure one and as "states a
+     fact as a guess" where the gold is. A person stated for certain in one statement and by attribution in another is
+     certain (ADR-0320 decision 1), so the attributed one is not compared.
    - A withdrawn statement is not compared, and an end written `..` is as open as one not written.
    - A subject's live kinds are compared too, and each kind both hold, field by field.
 4. **The report.** It gives found, held in another shape and missing, per group: places in a live kind,

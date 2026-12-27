@@ -19,7 +19,7 @@ const registry = goldRegistry();
 
 const MUSEUM_SITE = 'https://www.smb.museum/en/museums-institutions/neues-museum/home/';
 
-const DECLARED = 'fields: {name: 1, shape: 1, location: 1, outline: 1, part_of: 1, construction: 1, maker: 1, held_at: 1, iconic: 1, placed_in: 1, type: 1, criterion: 1, listed: 1}\n';
+const DECLARED = 'fields: {name: 1, shape: 1, location: 1, outline: 1, part_of: 1, construction: 1, maker: 2, held_at: 1, iconic: 1, placed_in: 1, type: 1, criterion: 1, listed: 1}\n';
 
 const BERLIN: Record<string, string> = {
   'city.yaml': `complete: false\n${DECLARED}`,
@@ -131,6 +131,16 @@ describe('validateGold', () => {
     expect(problemsWith({ 'neues-museum.yaml': bad }).join('\n')).toMatch(/role wing is not one of/);
     const bare = BERLIN['neues-museum.yaml']?.replace('{value: museum-island, role: component}', 'museum-island') ?? '';
     expect(problemsWith({ 'neues-museum.yaml': bare }).join('\n')).toMatch(/part_of/);
+  });
+
+  it('takes a maker held by attribution, on a work and on a place, and refuses the mark on any other field', () => {
+    const bust = BERLIN['bust-of-nefertiti.yaml']!;
+    const museum = BERLIN['neues-museum.yaml']!;
+    const attributed = { 'bust-of-nefertiti.yaml': bust.replace('role: artist}', 'role: artist, attributed: true}') };
+    expect(problemsWith({ ...attributed, 'neues-museum.yaml': museum.replace('  shape: point', '  maker: {value: Friedrich August Stüler, attributed: true}\n  shape: point') })).toEqual([]);
+    expect(problemsWith({ 'neues-museum.yaml': museum.replace('role: component}', 'role: component, attributed: true}') }).join('\n'))
+      .toMatch(/part_of: attributed stands only on a maker/);
+    expect(problemsWith({ 'bust-of-nefertiti.yaml': bust.replace('role: artist}', 'role: artist, attributed: false}') })).not.toEqual([]);
   });
 
   it('refuses the role only_inside of within, which #3181 retired: a place seen only inside another is its feature', () => {
