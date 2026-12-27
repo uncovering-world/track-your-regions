@@ -279,13 +279,13 @@ describe('the pins a reader is shown', () => {
     const res = makeRes();
     await answerRoute(route, { params: { regionId: '6737' }, query: { bbox: '12.9,52.3,13.2,52.5', zoom: '12' } } as never, res as never);
     expect(groundShapesInView).toHaveBeenLastCalledWith({
-      regionId: 6737, includeChildren: true, box: { west: 12.9, south: 52.3, east: 13.2, north: 52.5 }, zoom: 12,
+      regionId: 6737, includeChildren: true, box: { west: 12.9, south: 52.3, east: 13.2, north: 52.5 }, zoom: 12, withRejected: false,
     });
     expect(res.json.mock.calls[0][0]).toEqual({ shapesByExperience: { 559: parks } });
 
     await answerRoute(route, { params: { regionId: '6737' }, query: { bbox: '170,-20,-170,-10', zoom: '5', includeChildren: 'false' } } as never, makeRes() as never);
     expect(groundShapesInView).toHaveBeenLastCalledWith({
-      regionId: 6737, includeChildren: false, box: { west: 170, south: -20, east: -170, north: -10 }, zoom: 5,
+      regionId: 6737, includeChildren: false, box: { west: 170, south: -20, east: -170, north: -10 }, zoom: 5, withRejected: false,
     });
   });
 

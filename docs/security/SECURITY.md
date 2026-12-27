@@ -78,6 +78,9 @@ The standard and its edition are named in the file's header comment or its `meta
     points read does not. `bbox` and `zoom` are required and validated (four finite numbers, a whole
     zoom from 0 to 24): a missing or malformed one is a 400, never a read of every ground of the
     region, and no ground is sent with more than 800 vertices. Again deliberately not a Martin source.
+  - REST API. `GET /api/experiences/by-region/:regionId/locations` answers no reader the points of a place
+    a curator rejected from the region. A curator whose scope covers the region, and an admin, get them,
+    as their list shows the place marked (`seesRejectedIn`).
   - REST API. `GET /api/experiences/by-region/:regionId/tail-counts` counts shadowed places in an exact
     box at a whole zoom, before their cards are read. It uses optional auth, the region's world-view
     scope (404 for hidden views), the view-read limiter, validated required `bbox` and `zoom` and bound

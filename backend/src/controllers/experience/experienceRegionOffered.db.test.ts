@@ -1,5 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
+import { getRegionExperienceLocations } from './experienceLocationController.js';
 import { getExperiencesByRegion } from './experienceQueryController.js';
 import { experiencesByRegionQuerySchema } from '../../types/index.js';
 
@@ -86,5 +87,22 @@ describe("a region's list and the place no membership offers (#1275)", () => {
     expect(rows).toHaveLength(1);
     // Under Art Museums alone: the Archaeology membership is admitted but unread.
     expect(rows[0].kinds.map(kind => kind.kind_name)).toEqual(['Art Museums']);
+  });
+});
+
+describe('a region\'s points and a place a curator rejected from it (#3658)', () => {
+  const pointsOf = async (caller?: Express.User) => {
+    const { locationsByExperience } = await getRegionExperienceLocations({ params: { regionId }, query: { includeChildren: 'false' }, caller });
+    return locationsByExperience[PLACE]?.length ?? 0;
+  };
+
+  it('answers no reader its points, and an admin, whose list marks it, still', async () => {
+    await pool.query(`UPDATE source_records SET admission = 'admitted', admission_code = NULL WHERE experience_id = $1 AND source_id = $2`, [PLACE, artSource]);
+    expect(await pointsOf()).toBe(1);
+
+    await pool.query('INSERT INTO experience_rejections (experience_id, region_id) VALUES ($1, $2)', [PLACE, regionId]);
+
+    expect(await pointsOf()).toBe(0);
+    expect(await pointsOf({ id: 1, role: 'admin' } as Express.User)).toBe(1);
   });
 });

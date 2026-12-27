@@ -14,7 +14,15 @@ import { answeringPlaceOfSql } from '../../db/placeWholes.js';
 import { placeViewSourcesSql } from '../../db/sourceViews.js';
 import { contentsMembershipToAnswerSql } from './waitingCounts.js';
 import type { UserRole } from '../../types/auth.js';
-import { CURATOR_PLACE_SCOPE_EXISTS, CURATOR_SCOPED_REGIONS_CTE, CURATOR_UNRESTRICTED_SCOPE_EXISTS } from '../../middleware/auth.js';
+import {
+  checkCuratorScope, CURATOR_PLACE_SCOPE_EXISTS, CURATOR_SCOPED_REGIONS_CTE, CURATOR_UNRESTRICTED_SCOPE_EXISTS,
+} from '../../middleware/auth.js';
+
+/** Whether a region's reads show this caller the places a curator rejected from it, marked: a curator whose scope covers the region, and an admin. */
+export async function seesRejectedIn(caller: Express.User | undefined, regionId: number): Promise<boolean> {
+  if (caller === undefined || (caller.role !== 'curator' && caller.role !== 'admin')) return false;
+  return checkCuratorScope(caller.id, caller.role, regionId);
+}
 
 /**
  * Resolve whether a caller may act on this experience, and which region the
