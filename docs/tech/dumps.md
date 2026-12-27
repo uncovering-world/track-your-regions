@@ -993,7 +993,9 @@ month not kept yet stays too, so a cut download resumes from it. Readership's ta
 record of the months kept among them: a crash that empties the months empties
 that record too, and the next build reads the year again rather than skipping
 months it no longer holds. A year folded with no redirects at all counts as
-missing for a run (`yearStanding`, ADR-0334). The panel's
+missing for a run (`yearStanding`, ADR-0334). Until there are redirects its card asks for nothing, since
+nothing could be folded again: the redirects' own card says there is no copy. Once they are built, the year's
+card says that the copy is not whole. The panel's
 *Build newest* runs it, and always ends the year at the newest month the host
 has finished: there is no *Build \<date\> copy* (`Keeper.fromCopy`), since the
 local copies are the current twelve, which *Build newest* reads anyway, and a
@@ -1166,7 +1168,10 @@ redirect table:
 
 The counted editions are those over 15 million views a year in the months
 kept (`countedEditions`, `COUNTED_EDITION_VIEWS`): 83 of 378 on 2026-10-18,
-99.3 % of the year's views. Their 2026-10-01 tables weigh 8.7 GB (page) and
+99.3 % of the year's views. While readership keeps no month, as in a new
+database or after a crash, the build reads the editions counted on 2026-12-27
+(`EDITIONS_WITHOUT_A_YEAR`), so the redirects are built first and the year is
+folded once (ADR-0334). Their 2026-10-01 tables weigh 8.7 GB (page) and
 0.67 GB (redirect), English 2.43 GB and 188 MB.
 
 How the build runs:
@@ -2209,7 +2214,7 @@ card gives:
 | `recompute`: the code now makes the derived tables differently | The app was updated, and the tables need recomputing | *Recompute*, a `rederive` (minutes) |
 | `rebuild`: the code now keeps or writes the copy differently, or no copy is in place | The app was updated, and the copy needs a full update | *Update* (*Build* where there is none) |
 | `rebuild` of a copy that follows another, its input moved and every part held (`inputsMoved`): readership after the redirects moved | The redirects were updated, so the copy is counted again with them; its schedule starts this (or, with the schedule off, it waits for *Update*), and the runs read the copy as it stood meanwhile | *Update* |
-| `rebuild` of a copy that follows another, a part missing: a month a stopped build never kept | Part of the copy is missing, so the runs cannot read it; its schedule starts the build (or, with the schedule off, it waits for *Update*), which reads what is missing and counts again any month the redirects moved under | *Update* |
+| `rebuild` of a copy that follows another, not readable (`partMissing`): a month a stopped build never kept, or a year folded with no redirects at all | The copy is not whole, so the runs cannot read it; its schedule starts the build (or, with the schedule off, it waits for *Update*), which reads what is missing and counts again the months whose redirects changed | *Update* |
 | `rebuild` of a copy that follows no other, a part missing (`partMissing`): the articles about houses after a stopped build | Part of the copy is missing: a build stopped before the end; the next build reads only what is missing | *Update* |
 | `nothing`, a newer dump being out that the copy still serves for: the articles about houses, for four weeks, and the pictures of Wikimedia Commons, for ninety days | "Up to date: a dump of … is out, and this copy is still recent enough." | none |
 | `nothing` otherwise | "Up to date: no newer finished dump is out.", with when the host was last asked, and a newer run it is still writing | none |

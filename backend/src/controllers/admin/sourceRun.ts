@@ -8,8 +8,10 @@
 import type { ExperienceSourcesRow } from '../../db/schema.generated.js';
 import { pool } from '../../db/index.js';
 import { badRequest, createError, notFound } from '../../middleware/errorHandler.js';
+import { copiesMissing } from '../../services/dumps/runInputs.js';
+import type { DumpKey } from '../../services/dumps/catalog.js';
 import { syncLifeHomes, syncLifeMarkers, syncPlacePass, syncUnescoSites } from '../../services/sync/index.js';
-import { passOf } from '../../services/sync/passes.js';
+import { passOf, PLACE_PASS } from '../../services/sync/passes.js';
 import { passIsRunning } from '../../services/sync/syncPass.js';
 import type { SyncRunOptions } from '../../services/sync/types.js';
 import { readOpenCandidates } from '../experience/componentItemSuggestionController.js';
@@ -19,6 +21,8 @@ import { readOpenPairs } from '../experience/mergeProposalSuggestionController.j
 import { answerSurePairs } from '../experience/sureNearPairs.js';
 import { answerSureReadings } from '../experience/sureReadings.js';
 import { afterRun } from './afterRun.js';
+
+const UNESCO_SOURCE_ID = 1;
 
 type PassSource = Pick<ExperienceSourcesRow, 'id' | 'name' | 'is_active' | 'wikidata_reader'>;
 
@@ -70,6 +74,35 @@ function refuseAPassItCannotRun(
   }
 }
 
+/**
+ * The copies a pass does not read, so an empty one does not stop it: the Wikivoyage usage outside the
+ * place kinds and English Wikipedia's structure in the World Heritage run. Wikidata's is never one:
+ * with a source set to the live service too, who a marker's people were and the articles that date a
+ * site's parts come from the copy. The crowded cities counted after a run keep what a missing copy
+ * last said.
+ */
+function copiesUnread(pass: readonly number[]): DumpKey[] {
+  return [
+    ...(pass.some((id) => PLACE_PASS.includes(id)) ? [] : ['wikivoyage-usage' as const]),
+    ...(pass.includes(UNESCO_SOURCE_ID) ? ['enwiki-page' as const] : []),
+  ];
+}
+
+/**
+ * Refuse a start over a copy the pass reads that is empty or not whole (ADR-0334). A step reads it as
+ * an answer, and the run would turn away what it could not read: the Kelvingrove Art Gallery stands on
+ * the readers of Dalí's *Christ of Saint John of the Cross* alone.
+ */
+async function refuseWithoutItsCopies(pass: readonly number[]): Promise<void> {
+  const missing = await copiesMissing(copiesUnread(pass));
+  if (missing.length === 0) return;
+  throw createError(
+    `The run did not start, because it reads data that is missing now: ${missing.join(', ')}. `
+    + `${missing.length === 1 ? 'Press Build or Update on its card' : 'Press Build or Update on each card in that order'} under Public Dumps, then start the run again.`,
+    409,
+  );
+}
+
 /** The source a run is asked for, by name, and every source it runs with in one pass (ADR-0132); refuses one that cannot run now. */
 export async function sourceToRun(sourceId: number): Promise<{ name: string; pass: readonly number[] }> {
   const pass = passOf(sourceId);
@@ -83,8 +116,10 @@ export async function sourceToRun(sourceId: number): Promise<{ name: string; pas
   refuseAPassItCannotRun(pass, members.rows);
   if (!syncRegistry[sourceId]) throw badRequest(`Sync not implemented for source: ${source.name}`);
 
+  await refuseWithoutItsCopies(pass);
   // A source that shares a gather starts its whole pass, so the start is
-  // refused while any source of the pass is running.
+  // refused while any source of the pass is running. Asked last, with nothing
+  // awaited after it: of two starts pressed together, the second finds the first.
   if (passIsRunning(pass)) {
     throw createError(
       pass.length > 1 ? 'Sync already in progress for this source or one it runs with' : 'Sync already in progress for this source',

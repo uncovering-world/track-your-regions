@@ -31782,7 +31782,7 @@
                         },
                         "partMissing": {
                           "type": "boolean",
-                          "description": "For a copy kept part by part (readership by month, the articles about houses by Wikipedia edition): its `rebuild` is for a part that was never kept, as after a build that was stopped."
+                          "description": "For a copy kept part by part (readership by month, the articles about houses by Wikipedia edition): its `rebuild` is for a copy the runs cannot read: a part was never kept, as after a build that was stopped, or the whole year of readership was counted before there were any redirects (ADR-0334)."
                         },
                         "archives": {
                           "type": "array",

@@ -19,12 +19,17 @@ vi.mock('../../services/sync/passes.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../services/sync/passes.js')>()),
   passOf: (sourceId: number) => ([3, 6].includes(sourceId) ? [3, 6] : [sourceId]),
 }));
+vi.mock('../../services/dumps/runInputs.js', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../services/dumps/runInputs.js')>()),
+  copiesMissing: vi.fn(async () => []),
+}));
 vi.mock('./afterRun.js', () => ({
   afterRun: vi.fn(async () => undefined),
 }));
 
 import { pool } from '../../db/index.js';
 import { runningSyncs, syncPlacePass } from '../../services/sync/index.js';
+import { copiesMissing } from '../../services/dumps/runInputs.js';
 import { afterRun } from './afterRun.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { adminDeclaredRoutes } from '../../routes/adminDeclaredRoutes.js';
@@ -60,6 +65,51 @@ describe('startSync for a source of a pass', () => {
       error: expect.stringMatching(/one it runs with/),
     }));
     expect(syncPlacePass).not.toHaveBeenCalled();
+  });
+
+  it('refuses to start while a copy the pass reads is empty, naming each and the button that builds it (#3493)', async () => {
+    const start = async (missing: string[]) => {
+      mockedQuery.mockResolvedValueOnce({ rows: [{ id: 3, name: 'Public art', is_active: true, wikidata_reader: 'subset' }] });
+      vi.mocked(copiesMissing).mockResolvedValueOnce(missing);
+      const res = makeRes();
+      await answerRoute(startRoute, request(3) as never, res as never);
+      expect(res.status).toHaveBeenCalledWith(409);
+      return (res.json.mock.calls[0][0] as { error: string }).error;
+    };
+
+    expect(await start(['Readership'])).toBe(
+      'The run did not start, because it reads data that is missing now: Readership. Press Build or Update on its card under Public Dumps, then start the run again.',
+    );
+    expect(await start(['Edition redirects', 'Readership'])).toMatch(/: Edition redirects, Readership\. Press Build or Update on each card in that order under Public Dumps/);
+    expect(syncPlacePass).not.toHaveBeenCalled();
+  });
+
+  it('refuses a start that another one overtook while the copies were checked (#3493)', async () => {
+    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 3, name: 'Public art', is_active: true, wikidata_reader: 'subset' }] });
+    vi.mocked(copiesMissing).mockImplementationOnce(async () => {
+      runningSyncs.set(3, { cancel: false, kind: 'sync', status: 'fetching' } as never);
+      return [];
+    });
+    const res = makeRes();
+    await answerRoute(startRoute, request(3) as never, res as never);
+    expect(res.status).toHaveBeenCalledWith(409);
+    expect(syncPlacePass).not.toHaveBeenCalled();
+    expect(afterRun).not.toHaveBeenCalled();
+  });
+
+  it('asks only after the copies the source reads (#3493)', async () => {
+    const unreadBy = async (id: number, wikidata_reader: string) => {
+      mockedQuery.mockResolvedValueOnce({ rows: [{ id, name: 'A source', is_active: true, wikidata_reader }] });
+      vi.mocked(copiesMissing).mockClear().mockResolvedValueOnce(['Readership']);
+      await answerRoute(startRoute, request(id) as never, makeRes() as never);
+      return vi.mocked(copiesMissing).mock.calls[0][0];
+    };
+
+    expect(await unreadBy(7, 'subset')).toEqual([]);
+    expect(await unreadBy(1, 'live')).toEqual(['wikivoyage-usage', 'enwiki-page']);
+    // Who its people were is read from the copy of Wikidata, whichever Wikidata the source is set to.
+    expect(await unreadBy(14, 'live')).toEqual(['wikivoyage-usage']);
+    expect(await unreadBy(15, 'subset')).toEqual(['wikivoyage-usage']);
   });
 
   it('refuses a pass one of whose sources is switched off, or reads another copy of Wikidata (#1820)', async () => {

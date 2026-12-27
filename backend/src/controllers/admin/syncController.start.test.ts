@@ -17,6 +17,10 @@ vi.mock('../../services/sync/index.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../services/sync/index.js')>()),
   syncPlacePass: vi.fn(),
 }));
+vi.mock('../../services/dumps/runInputs.js', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../services/dumps/runInputs.js')>()),
+  copiesMissing: vi.fn(async () => []),
+}));
 vi.mock('./afterRun.js', () => ({
   afterRun: vi.fn(async () => undefined),
 }));

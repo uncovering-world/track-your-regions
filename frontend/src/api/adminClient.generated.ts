@@ -703,7 +703,7 @@ export type DumpsDumpsItemKeeps = {
   followsInputs: boolean;
   /** For a copy that follows another: its `rebuild` is that input's move, every part being held and read as it stands meanwhile; false where a part is missing, or the copy needs nothing. */
   inputsMoved: boolean;
-  /** For a copy kept part by part (readership by month, the articles about houses by Wikipedia edition): its `rebuild` is for a part that was never kept, as after a build that was stopped. */
+  /** For a copy kept part by part (readership by month, the articles about houses by Wikipedia edition): its `rebuild` is for a copy the runs cannot read: a part was never kept, as after a build that was stopped, or the whole year of readership was counted before there were any redirects (ADR-0334). */
   partMissing: boolean;
   /** The earlier years kept beside the current one, each by the month it ends on (YYYY-MM), oldest first (readership, #2230): asked for with `windowEnd` on a keeping build, kept through the cleanup, read by no run. Empty for every other keeper. */
   archives: string[];

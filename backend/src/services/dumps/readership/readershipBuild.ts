@@ -360,11 +360,13 @@ export async function latestReadership(): Promise<{ dumpDate: string; swappedAt:
 /**
  * Where the current year stands: its newest month, whether it is whole (every
  * month of the twelve held and folded with the redirects in place), and
- * whether the runs can read it (every month held, folded with whichever
- * redirects). Once the redirects copy moves, the year is not whole until it is
- * folded again (`followsInputs`), but the runs go on reading the months as they
- * were folded meanwhile: a refold queued and run takes hours, and a few
- * articles renamed in a month are the whole difference.
+ * whether the runs can read it (every month held, and the year folded with
+ * whichever redirects: with none at all, a renamed article counts under its
+ * present title alone, and the year is no year to read, ADR-0334). Once the
+ * redirects copy moves, the year is not whole until it is folded again
+ * (`followsInputs`), but the runs go on reading the months as they were folded
+ * meanwhile: a refold queued and run takes hours, and a few articles renamed
+ * in a month are the whole difference.
  */
 export function yearStanding(kept: ReadonlyMap<string, KeptMonth>, redirects: number | null) {
   const months = [...kept.entries()].filter(([, month]) => month.windowEnd === null).map(([month]) => month).sort();
@@ -372,8 +374,13 @@ export function yearStanding(kept: ReadonlyMap<string, KeptMonth>, redirects: nu
   const newest = months[months.length - 1];
   const window = readershipWindow(newest);
   const held = window.map(month => kept.get(month)).filter(month => month !== undefined && month.windowEnd === null);
-  const readable = held.length === window.length;
-  return { newest, builtAt: kept.get(newest)!.builtAt, readable, revision: foldsOf(held), whole: readable && held.every(month => month!.redirects === redirects) };
+  const twelve = held.length === window.length;
+  return {
+    newest, builtAt: kept.get(newest)!.builtAt, revision: foldsOf(held),
+    readable: twelve && held.some(month => month!.redirects !== null),
+    // With no redirects in place there is nothing to fold again with, so no build is owed yet.
+    whole: twelve && held.every(month => month!.redirects === redirects),
+  };
 }
 
 /**

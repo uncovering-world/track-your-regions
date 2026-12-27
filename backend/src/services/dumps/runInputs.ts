@@ -13,7 +13,7 @@
 
 import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { DUMPS, dumpNamed } from './catalog.js';
+import { DUMPS, dumpNamed, type DumpKey } from './catalog.js';
 import { HostBusy, jobsAtWork } from './heavyJobs.js';
 import { keeperOf } from './keepers.js';
 import { newestRecordedCopies } from './recordedChecksums.js';
@@ -45,17 +45,23 @@ export async function copiesInPlace(): Promise<Record<string, string>> {
   return copies;
 }
 
+/** The copies each built with the one before it: the redirects are kept for the subset's articles, and readership folds the redirects. */
+const BUILD_ORDER: readonly DumpKey[] = ['wikidata-entities', 'wikipedia-redirects', 'pageviews-user'];
+
 /**
- * The copies a run reads that are not held, or not whole, by their keepers' titles (#3459). A crash
- * of the database empties an unlogged copy, and some steps read a missing one as an answer: with no
- * readership an art museum in for what the world reads is turned away. The articles about houses are
- * left out: their one reader refuses to run without them (`lifeHomes/service.ts`).
+ * The copies a run reads that are not held, or not whole, by their keepers' titles, in the order to
+ * build them (#3459). A crash of the database empties an unlogged copy, and some steps read a missing
+ * one as an answer: with no readership an art museum in for what the world reads is turned away. The
+ * articles about houses are left out: their one reader refuses to run without them
+ * (`lifeHomes/service.ts`). `unread` leaves out what the run asked for does not read.
  */
-export async function copiesMissing(): Promise<string[]> {
+export async function copiesMissing(unread: readonly DumpKey[] = []): Promise<string[]> {
   const missing: string[] = [];
-  for (const { key } of DUMPS) {
+  const keys = DUMPS.map(({ key }) => key);
+  const ordered = [...BUILD_ORDER.filter(key => keys.includes(key)), ...keys.filter(key => !BUILD_ORDER.includes(key))];
+  for (const key of ordered) {
     const keeper = keeperOf(key);
-    if (!keeper || keeper.readByRuns === false || key === 'wikipedia-articles') continue;
+    if (!keeper || keeper.readByRuns === false || key === 'wikipedia-articles' || unread.includes(key)) continue;
     const kept = await keeper.latest();
     // The subset's record is logged and outlives its emptied tables (`entitiesAreHeld`).
     const held = kept !== null && kept.readable !== false && (key !== 'wikidata-entities' || await entitiesAreHeld());
