@@ -28,6 +28,8 @@ export const WINDOWS = [1, 5, 24];
 // A day's work is at a transcript's end, and some grow past a gigabyte.
 const TAIL_BYTES = 150_000_000;
 const SHOWN = 8;
+// A figure is a whole per cent, so a pace over fewer hours says little.
+const PACE_HOURS = 5;
 
 // USD for a million tokens: input, output, cache read. A cache write is priced
 // from the input: 1.25 of it for five minutes, twice for an hour.
@@ -133,12 +135,42 @@ export function limitLine(name, { used_percentage: used, resets_at: resets }, sa
   return `${name}: ${used}% used, told ${Math.round((now - savedAt) / 60_000)} min ago, resets in ${left.toFixed(1)} h`;
 }
 
+const two = (n) => String(n).padStart(2, '0');
+const moment = (at) => { const d = new Date(at); return `${two(d.getDate())}.${two(d.getMonth() + 1)} ${two(d.getHours())}:${two(d.getMinutes())}`; };
+
+/**
+ * Whether the week's limit lasts until it resets, as lines: at the pace since
+ * the reset, and at the pace of the last hours. A session's file keeps the
+ * figure it was last told, so the files of idle sessions are the past figures.
+ * `figures` are `{ used, resets, at }`, times in milliseconds.
+ */
+export function paceLines(figures, now) {
+  const last = figures.reduce((a, b) => (b.at > a.at ? b : a));
+  const week = figures.filter((f) => f.resets === last.resets);
+  const past = week.filter((f) => f.at <= last.at - PACE_HOURS * HOUR).reduce((a, b) => (!a || b.at > a.at ? b : a), null);
+  const lines = [['since the reset', { at: last.resets - 7 * 24 * HOUR, used: 0 }], ...(past ? [[`since ${moment(past.at)}`, past]] : [])];
+  if (last.resets <= now || last.at - lines[0][1].at < PACE_HOURS * HOUR || last.used >= 100) return [];
+  const lasting = (100 - last.used) / ((last.resets - last.at) / HOUR);
+  return lines.map(([since, from]) => {
+    const hours = (last.at - from.at) / HOUR;
+    const pace = (last.used - from.used) / hours;
+    // Between two figures in whole per cents, one point may be rounding: it asks only when the pace is too high without it.
+    const sure = pace - 1 / hours > lasting;
+    const says = `at ${pace.toFixed(2)}% an hour ${since} it`;
+    const ends = last.at + ((100 - last.used) / pace) * HOUR;
+    if (pace <= lasting) return `  ${says} lasts until the reset on ${moment(last.resets)}`;
+    return `  ${sure ? 'ASKS: ' : ''}${says} ends on ${moment(ends)}, before the reset on ${moment(last.resets)}; ${lasting.toFixed(2)}% an hour would last`;
+  });
+}
+
 function limitLines(folder, now) {
-  return readdirSync(folder).sort().map((name) => {
+  return readdirSync(folder).sort().flatMap((name) => {
     const files = readdirSync(join(folder, name)).map((f) => join(folder, name, f)).map((f) => ({ f, at: statSync(f).mtimeMs }));
     if (!files.length) return `${name}: no figure saved`;
-    const { f, at } = files.reduce((a, b) => (b.at > a.at ? b : a));
-    return limitLine(name, JSON.parse(readFileSync(f, 'utf8')), at, now);
+    const figures = files.map(({ f, at }) => ({ at, ...JSON.parse(readFileSync(f, 'utf8')) }));
+    const last = figures.reduce((a, b) => (b.at > a.at ? b : a));
+    const pace = name === 'seven_day' ? paceLines(figures.map((f) => ({ at: f.at, used: f.used_percentage, resets: f.resets_at * 1000 })), now) : [];
+    return [limitLine(name, last, last.at, now), ...pace];
   });
 }
 
