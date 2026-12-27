@@ -36,10 +36,14 @@ const MOST_BEND = 55;
 /** A slanting name bends at least this much, or it reads as one that slipped. */
 const LEAST_BEND = 24;
 /**
- * How much larger a name must be on an arc than level to be set on one: the more, the steeper it
- * runs and the harder it bends, since each costs the reader. Sweden's earns it, Germany's does not.
+ * How much larger a name must be on an arc than level to be set on one: the more, the steeper it runs
+ * and the harder it bends, since each costs the reader. A long land asks for little, since a name along
+ * it shows how far it reaches: Tirol's and Sweden's bend, and Bavaria's, a round land's, stays level.
  */
-const worthIt = ({ slope, bend }: Way) => 1.4 + 0.9 * (Math.abs(slope) / 90) ** 2 + 0.2 * (Math.abs(bend) / 60);
+const worthIt = ({ slope, bend }: Way, long: number) =>
+  1.4 - 0.38 * long + 0.75 * (Math.abs(slope) / 90) ** 2 + 0.1 * (Math.abs(bend) / 60);
+/** How many times longer than wide a land is where it begins to count as long, and where it wholly does. */
+const [LONGISH, LONG] = [1.5, 2.1];
 /** The steepest a name runs: past it the first letters stand on their heads at the arc's end. */
 const STEEPEST = 82;
 
@@ -53,6 +57,8 @@ const radians = (degrees: number) => (degrees * Math.PI) / 180;
 
 /** What a land has room for. */
 interface Room {
+  /** How far the land is long rather than round, 0 to 1. */
+  long: number;
   /** The distance to the land's edge, positive inside it, read between the cells of a grid. */
   at: (x: number, y: number) => number;
   /** The furthest any point of it is from its edge. */
@@ -94,7 +100,18 @@ function roomOf(rings: Point[][]): Room {
   for (const { x, y } of inside) {
     if (starts.length < 40 && starts.every(([sx, sy]) => Math.hypot(sx - x, sy - y) >= apart)) starts.push([x, y]);
   }
-  return { at, most: inside[0]?.room ?? 0, starts };
+  return { at, most: inside[0]?.room ?? 0, starts, long: longOf(inside) };
+}
+
+/** How far a land is long rather than round, of the points of a grid inside it: by its spread along and across its long axis. */
+function longOf(inside: readonly { x: number; y: number }[]): number {
+  if (inside.length < 2) return 0;
+  const mean = (of: (point: { x: number; y: number }) => number) => inside.reduce((sum, point) => sum + of(point), 0) / inside.length;
+  const [mx, my] = [mean(({ x }) => x), mean(({ y }) => y)];
+  const [xx, yy, xy] = [mean(({ x }) => (x - mx) ** 2), mean(({ y }) => (y - my) ** 2), mean(({ x, y }) => (x - mx) * (y - my))];
+  const [middle, reach] = [(xx + yy) / 2, Math.hypot((xx - yy) / 2, xy)];
+  const times = Math.sqrt((middle + reach) / Math.max(middle - reach, 1e-9));
+  return Math.max(0, Math.min(1, (times - LONGISH) / (LONG - LONGISH)));
 }
 
 /** A ring without the points closer to the last one kept than a grid can tell apart. */
@@ -165,12 +182,12 @@ interface Shape { wide: number; high: number; level: boolean }
 interface Setting { way: Way; size: number }
 
 /** What a name is worth where it is set: its size, less what an arc costs the reader. */
-const worth = ({ way, size }: Setting, { level }: Shape) => (level ? size : size / worthIt(way));
+const worth = ({ way, size }: Setting, { level }: Shape, long: number) => (level ? size : size / worthIt(way, long));
 
 /** The name set on a line, if it is worth more there than `least`. */
-function settingOn({ at, most }: Room, shape: Shape, way: Way, least: number): Setting | null {
+function settingOn({ at, most, long }: Room, shape: Shape, way: Way, least: number): Setting | null {
   const top = most / (ROOM * shape.high);
-  const floor = shape.level ? least : least * worthIt(way);
+  const floor = shape.level ? least : least * worthIt(way, long);
   return floor < top && fits(at, way, shape, floor) ? { way, size: tallest(at, way, shape, floor, top) } : null;
 }
 
@@ -186,7 +203,7 @@ function seated(room: Room, shape: Shape, start: Setting): Setting {
     for (const [dx, dy, dSlope, dBend] of shape.level ? MOVES.slice(0, 4) : MOVES) {
       const { x, y, slope, bend } = held.way;
       const way = { x: x + dx * reach, y: y + dy * reach, slope: slope + dSlope * 14 * step, bend: bend + dBend * 14 * step };
-      if (shape.level || mayRun(way)) held = settingOn(room, shape, way, worth(held, shape)) ?? held;
+      if (shape.level || mayRun(way)) held = settingOn(room, shape, way, worth(held, shape, room.long)) ?? held;
     }
   }
   return held;
@@ -194,11 +211,11 @@ function seated(room: Room, shape: Shape, start: Setting): Setting {
 
 /** The best setting of a name of these proportions in the land, null where no line of it holds one. */
 function best(room: Room, shape: Shape): Setting | null {
-  const byWorth = (a: Setting, b: Setting) => worth(b, shape) - worth(a, shape);
+  const byWorth = (a: Setting, b: Setting) => worth(b, shape, room.long) - worth(a, shape, room.long);
   let found: Setting[] = [];
   for (const [x, y] of room.starts) {
     for (const [slope, bend] of shape.level ? LEVEL : ARCS) {
-      const set = settingOn(room, shape, { x, y, slope, bend }, found.length > 0 ? worth(found[0], shape) * 0.85 : 0);
+      const set = settingOn(room, shape, { x, y, slope, bend }, found.length > 0 ? worth(found[0], shape, room.long) * 0.85 : 0);
       if (set) found = [...found, set].sort(byWorth).slice(0, 4);
     }
   }
@@ -234,7 +251,7 @@ function spotIn(name: string, rings: Point[][]): NameSpot | null {
   }
   if (name.length >= SHORTEST_BENT) {
     const bent = best(room, { wide: wideOf(name.length), high: 1, level: false });
-    if (bent && bent.size > chosen.size * worthIt(bent.way)) chosen = { ...bent, rows: [name], bent: true };
+    if (bent && bent.size > chosen.size * worthIt(bent.way, room.long)) chosen = { ...bent, rows: [name], bent: true };
   }
   const { way, size, rows } = chosen;
   const letters = longest(rows);
