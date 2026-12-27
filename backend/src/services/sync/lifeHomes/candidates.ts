@@ -104,7 +104,7 @@ export function mayBeHomes(buildings: readonly PoolBuilding[], surnames: Readonl
  * the planner to a lookup an item: joined, the condition reads every claim of
  * the subset, since nothing tells how many points name no globe.
  */
-const placedSql = (item: string): string => `CROSS JOIN LATERAL (
+export const placedSql = (item: string): string => `CROSS JOIN LATERAL (
      SELECT 1 FROM wikidata_claims p
       WHERE p.subject = ${item} AND p.property = 'P625' AND p.rank >= 0 AND ${onEarthSql('p')} LIMIT 1) placed`;
 
