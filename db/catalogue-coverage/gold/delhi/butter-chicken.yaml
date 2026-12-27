@@ -38,7 +38,7 @@ sources:
 unmodelled:
   - fact: "Moti Mahal Delux claims butter chicken for the forebear of its owners, Kundan Lal Gujral, and the Daryaganj chain for Kundan Lal Jaggi; the dispute has been before the Delhi High Court since January 2024"
     class: attributed-maker
-    missing: "a maker by contested claim, and whose claim it is; a dish has no maker field"
+    missing: "two rival claims to a dish, before a court"
   - fact: "Butter chicken is told to date from 1947 or the 1950s at Moti Mahal in Delhi, or from the 1920s or 1930s in Peshawar; its English name was first printed in 1975"
     class: first-date
     missing: "when a dish was first made and first named, by whose account"

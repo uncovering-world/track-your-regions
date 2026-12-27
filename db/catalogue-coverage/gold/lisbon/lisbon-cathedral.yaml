@@ -21,7 +21,7 @@ statements:
     - {from: "1952", until: "1952", source: "https://www.sedelisboa.pt/edificio/", note: "the high choir, on beams of concrete"}
   maker:
     - {value: Mestre Roberto, role: architect, source: "https://www.sedelisboa.pt/historia/", note: "of the first church"}
-    - {value: Marcos de Magalhães, role: architect, source: "https://www.sedelisboa.pt/edificio/", note: "of the sacristy; attributed to him only, by the Portuguese article"}
+    - {value: Marcos de Magalhães, role: architect, attributed: true, source: "https://www.sedelisboa.pt/edificio/", note: "of the sacristy; attributed to him only, by the Portuguese article"}
     - {value: Reinaldo Manuel dos Santos, role: architect, source: "https://www.sedelisboa.pt/historia/", note: "of the works of 1769-1771; the page writes Reinaldo dos Santos"}
     - {value: Augusto Fuschini, role: architect, source: "https://www.sedelisboa.pt/historia/", note: "of the works from 1902 until his death in 1911, by https://pt.wikipedia.org/wiki/Sé_de_Lisboa"}
     - {value: António do Couto Abreu, role: architect, source: "https://www.sedelisboa.pt/historia/", note: "of the works after Fuschini"}

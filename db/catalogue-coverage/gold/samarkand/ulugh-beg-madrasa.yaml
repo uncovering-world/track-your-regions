@@ -35,7 +35,7 @@ sources:
 unmodelled:
   - fact: "The Ulugh Beg Madrasa in Samarkand is usually held to be by Qavam al-Din Shirazi, while the historian Vasifi names Kamal al-Din Muhandis and the English article also suggests Ismail ibn Tahir Isfahani, the architect of the madrasa in Bukhara"
     class: attributed-maker
-    missing: "a maker held by attribution, or two rival ones: maker says one known for certain"
+    missing: "rival makers, by different pages"
   - fact: "The stairs to the upper galleries of the Ulugh Beg Madrasa in Samarkand are often shut to visitors, while the courtyard is open"
     class: part-state
     missing: "a part often shut while the rest is open; access speaks of the whole"

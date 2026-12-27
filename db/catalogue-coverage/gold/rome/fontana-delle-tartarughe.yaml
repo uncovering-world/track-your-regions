@@ -10,7 +10,9 @@ statements:
   placed_in: Italy > Lazio > Rome
   within: {value: historic-centre-of-rome-centro-storico, source: judgement, note: "inside the Aurelian Walls, which bound the first component of the World Heritage property 91, the historic centre"}
   construction: {until: "1588"}
-  maker: {value: Taddeo Landini, role: artist}
+  maker:
+    - {value: Taddeo Landini, role: artist}
+    - {value: Giacomo della Porta, role: designer, attributed: true, source: "https://it.wikipedia.org/wiki/Fontana_delle_Tartarughe", note: "the design; the English page gives it to him without a doubt"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Fontana_delle_Tartarughe
   picture: "The Turtle Fountain.jpg"
@@ -22,14 +24,14 @@ sources:
   - https://en.wikipedia.org/wiki/Fontana_delle_Tartarughe
   - https://it.wikipedia.org/wiki/Fontana_delle_Tartarughe
 unmodelled:
-  - fact: "The Turtle Fountain's design is given to Giacomo della Porta, as only probable on the Italian page, and its bronze turtles, added when it was restored in 1658 or 1659, are attributed to Gian Lorenzo Bernini or Andrea Sacchi"
+  - fact: "The bronze turtles of the Turtle Fountain, added when it was restored in 1658 or 1659, are attributed to Gian Lorenzo Bernini or Andrea Sacchi"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "two rival makers of one part, neither likelier than the other"
 notes: |
   A late Renaissance fountain in the small Piazza Mattei, rione Sant'Angelo, built for Muzio Mattei on the
   Acqua Vergine; Taddeo Landini made its four bronze ephebes and dolphins. The works ended in 1588; the English
   page starts them in 1580, the Italian one in 1581, so only the end is written. The English page gives the
-  design to Giacomo della Porta outright, the Italian one as probable, so he is not written as a maker. Piazza
+  design to Giacomo della Porta outright, the Italian one as probable, so he is a maker by attribution. Piazza
   Mattei is beside the old ghetto; no page read says the square lies within it, so no within of the
   jewish-ghetto is written.
   Four bronze ephebes (Q546690) with dolphins (Q7369), and the turtles (Q223044) added "in either 1658 or 1659"

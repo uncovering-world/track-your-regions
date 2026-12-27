@@ -11,6 +11,7 @@ statements:
   part_of: {value: kolomenskoye, role: feature, source: "https://en.wikipedia.org/wiki/Kolomenskoye"}
   stood: {from: "1532-09-03", source: "https://ru.wikipedia.org/wiki/Церковь_Вознесения_Господня_в_Коломенском", note: "the day of its consecration, by the chronicles"}
   construction: {from: "1528", until: "1532", source: "https://ru.wikipedia.org/wiki/Церковь_Вознесения_Господня_в_Коломенском", note: "the tent-shaped roof in the last year. The Russian article on the estate has it laid in 1532, at the birth of the heir, which the article on the church shows to be impossible"}
+  maker: {value: Petrok Maly, role: architect, attributed: true, source: "https://ru.wikipedia.org/wiki/Церковь_Вознесения_Господня_в_Коломенском", note: "an Italian, Pietro Francesco Annibale, who came to Moscow in 1528"}
   dedicated_to: {value: Q5686605, source: "https://ru.wikipedia.org/wiki/Церковь_Вознесения_Господня_в_Коломенском"}
   use:
     - {value: church, from: "1532", until: "", source: "https://ru.wikipedia.org/wiki/Церковь_Вознесения_Господня_в_Коломенском", note: "of the grand prince's household, to pray for an heir"}
@@ -37,9 +38,6 @@ sources:
   - "https://www.mgomz.ru/ru/pages/contacts_kolomenskoe"
   - "https://travelbelka.ru/ekskursii/mesta/kolomenskoe/"
 unmodelled:
-  - fact: "The Church of the Ascension at Kolomenskoye is supposed to be by the Italian Petrok Maly, Pietro Francesco Annibale, who came to Moscow in 1528"
-    class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
   - fact: "The main room of the Church of the Ascension at Kolomenskoye is open in the warm months alone and its ground floor in winter too, and no page gives the first and the last day of the season"
     class: part-state
     missing: "the season of one part of a place that is seen all year"

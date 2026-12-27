@@ -14,10 +14,11 @@
     open, where the part has no file of its own: shut now, never shown, open in some months, for worshippers
     alone, under works, or gone so lately that guides still send people to it. A part with a file states it there.
 - class: attributed-maker
-  verdict: asked
-  issues: [3645]
+  verdict: prose
   definition: >-
-    A maker held by attribution, or two rival ones, apart from a maker known for certain.
+    A name told for a maker that is no probable maker: one of two or more rivals, a name other pages contest or
+    leave out, a legend or a story alone, a workshop, a school or a person without a name, one scholar's own view, or
+    the probable maker of a part of which the file states no phase. One person a source holds as probable is a `maker` marked `attributed`.
 - class: work-date
   verdict: prose
   definition: >-

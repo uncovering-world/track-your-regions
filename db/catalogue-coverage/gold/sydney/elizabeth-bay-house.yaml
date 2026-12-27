@@ -19,6 +19,8 @@ statements:
     - {value: James Hume, role: builder, source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House"}
     - {value: Fisher Lucas, role: architect, source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "the restoration"}
     - {value: Edward Deas Thomson, role: designer, source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "the carriage drive"}
+    - {value: John Verge, role: architect, attributed: true, source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "the house"}
+    - {value: John Bibb, role: architect, attributed: true, source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "the house; Verge's partner"}
   use:
     - {value: historic house museum, from: "1977", source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House"}
     - {value: flats, from: "1941", until: "", source: "https://en.wikipedia.org/wiki/Elizabeth_Bay_House", note: "fifteen of them"}
@@ -41,9 +43,6 @@ unmodelled:
   - fact: "Elizabeth Bay House was put on the New South Wales State Heritage Register on 2 April 1999, and is on the former Register of the National Estate"
     class: designation
     missing: "a state's listing of a house and its year"
-  - fact: "John Bibb is named beside John Verge as the architect Elizabeth Bay House is attributed to"
-    class: attributed-maker
-    missing: "a maker held as probable, apart from one known for certain"
   - fact: "Alexander Macleay, then his son William Sharp and his nephew William John Macleay lived in Elizabeth Bay House from 1839 to 1903"
     class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"

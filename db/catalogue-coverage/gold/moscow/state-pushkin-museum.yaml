@@ -18,6 +18,8 @@ statements:
     - {value: Nikolai Artemovsky, role: architect, source: "https://ru.wikipedia.org/wiki/Усадьба_Хрущёвых_—_Селезнёвых", note: "the winter garden"}
     - {value: Gavriil Zamaraev, role: artist, source: "https://ru.wikipedia.org/wiki/Усадьба_Хрущёвых_—_Селезнёвых", note: "the relief on the front to Prechistenka"}
     - {value: Yevgeny Rosenblum, role: designer, source: "https://ru.wikipedia.org/wiki/Государственный_музей_А._С._Пушкина", note: "the display of the museum"}
+    - {value: Domenico Gilardi, role: architect, attributed: true, source: "https://ru.wikipedia.org/wiki/Усадьба_Хрущёвых_—_Селезнёвых", note: "the house, with Afanasy Grigoriev; one of the two articles calls it a supposition"}
+    - {value: Afanasy Grigoriev, role: architect, attributed: true, source: "https://ru.wikipedia.org/wiki/Усадьба_Хрущёвых_—_Селезнёвых", note: "the house, with Domenico Gilardi"}
   use:
     - {value: literary museum, from: "1961", source: "https://ru.wikipedia.org/wiki/Государственный_музей_А._С._Пушкина", note: "a show for the 150th anniversary of Pushkin's birth was here in 1949"}
     - {value: ministry, from: "1945", until: "", source: "https://ru.wikipedia.org/wiki/Усадьба_Хрущёвых_—_Селезнёвых", note: "of foreign affairs, for a few years, after which the State Literary Museum had the house again"}
@@ -44,10 +46,7 @@ sources:
   - "https://www.pushkinmuseum.ru/"
   - "https://www.pushkinmuseum.ru/posetitelyam/rezhim-raboty-i-kontakty/"
   - "https://www.pushkinmuseum.ru/posetitelyam/stoimost-biletov/"
-unmodelled:
-  - fact: "One article gives the house to the architects Domenico Gilardi and Afanasy Grigoriev, the other calls that a supposition"
-    class: attributed-maker
-    missing: "a maker who is only supposed"
+unmodelled: []
 notes: |
   A museum about the poet Alexander Pushkin and his time: portraits, first editions, rooms of a nobleman's house. It is a museum about him and
   no home of his; the flat he hired on the Arbat is a branch of this museum and a place of its own.

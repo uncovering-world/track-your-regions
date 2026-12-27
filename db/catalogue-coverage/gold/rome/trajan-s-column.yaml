@@ -10,6 +10,7 @@ statements:
   placed_in: Italy > Lazio > Rome
   part_of: {value: trajan-s-forum, role: component, source: https://en.wikipedia.org/wiki/Trajan%27s_Column}
   construction: {until: "0113-05-12"}
+  maker: {value: Apollodorus of Damascus, role: architect, attributed: true, source: "https://en.wikipedia.org/wiki/Trajan%27s_Column"}
   access: open
   wikipedia_url: https://en.wikipedia.org/wiki/Trajan%27s_Column
   picture: "Trajan column (Rome) September 2015-2.jpg"
@@ -22,10 +23,7 @@ kinds:
   monuments-and-memorials: {type: column}
 sources:
   - https://en.wikipedia.org/wiki/Trajan%27s_Column
-unmodelled:
-  - fact: "The design of Trajan's Column is attributed to Apollodorus of Damascus"
-    class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+unmodelled: []
 notes: |
   Dedicated on 12 May 113 in Trajan's Forum, and seen from the street around it. Its design is
   attributed to Apollodorus of Damascus.

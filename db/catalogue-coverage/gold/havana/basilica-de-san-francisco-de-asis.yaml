@@ -12,6 +12,7 @@ statements:
   construction:
     - {from: "1575", until: "1591", source: "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)", note: "the first convent, allowed by the town council in 1575; the English article has it begun in 1548"}
     - {from: "1719", until: "1738", source: "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)", note: "rebuilt and enlarged into the present one; the English article has it begun in 1716"}
+  maker: {value: Fray Juan Romero, role: builder, attributed: true, source: "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)", note: "led the rebuilding of 1719-1738"}
   stood: {from: "1738", source: "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)", note: "the present church; one stood here from 1591"}
   use:
     - {value: church and convent of the Franciscans, from: "1591", until: "1841", source: "https://es.wikipedia.org/wiki/Convento_de_San_Francisco_de_Asís_(La_Habana)"}
@@ -41,9 +42,9 @@ sources:
   - "https://habanacultural.ohc.cu/storage/2026/12/Agenda-Cultural-Diciembre.pdf"
   - "https://habanacultural.ohc.cu/storage/2026/07/Agosto-2026.-Programa-Cultural.pdf"
 unmodelled:
-  - fact: "The rebuilding of the Basílica Menor de San Francisco de Asís in 1719-1738 is attributed to Fray Juan Romero, and the design of its tower is linked to José Arcés"
+  - fact: "The design of the tower of the Basílica Menor de San Francisco de Asís has been linked to the architect José Arcés"
     class: attributed-maker
-    missing: "a maker who is only attributed"
+    missing: "a maker only linked to a part, which no page attributes to him"
 notes: |
   The Franciscans' baroque church and convent, a concert hall for choirs and chamber music and a museum of sacred art
   today. Its bell tower, 42 metres high, was the tallest of the city in its time.

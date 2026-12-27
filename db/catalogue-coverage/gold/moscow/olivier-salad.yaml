@@ -61,7 +61,7 @@ unmodelled:
     missing: "a food sold in an open set of places, of which held_at names only those with a file"
   - fact: "The salad is ascribed to Lucien Olivier, cook of the Hermitage restaurant"
     class: attributed-maker
-    missing: "a maker held as probable: maker states him as known"
+    missing: "a story of a dish, whose maker a later study calls another man"
   - fact: "A recipe of Olivier salad was first printed on 31 March 1894, in the magazine \"Nasha pishcha\""
     class: first-date
     missing: "a dish's first recorded date; a dish has no field for when it was first made or named"

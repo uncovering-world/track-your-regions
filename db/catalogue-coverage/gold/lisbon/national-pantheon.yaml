@@ -62,7 +62,7 @@ sources:
 unmodelled:
   - fact: "The carving of the three portals is attributed to the French sculptor Claude Laprade"
     class: attributed-maker
-    missing: "a maker held by attribution only"
+    missing: "a maker held as probable of a part of which the file states no phase"
   - fact: "Amália Rodrigues, Eusébio, Almeida Garrett, Aquilino Ribeiro, Sophia de Mello Breyner Andresen, Eça de Queiroz, João de Deus, Guerra Junqueiro, Humberto Delgado and four presidents of the republic are buried here"
     class: person-tie
     missing: "a person's tie to the place of burial"

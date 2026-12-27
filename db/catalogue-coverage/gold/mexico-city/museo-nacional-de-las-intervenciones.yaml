@@ -47,7 +47,7 @@ sources:
 unmodelled:
   - fact: "The first friary of Churubusco is attributed to Juan de Zumárraga by the Spanish article"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "a bishop the article gives the building to, while it has the friars build it themselves"
   - fact: "The excavated foundations of the friary of Churubusco and of the shrine under it are not open to the public"
     class: part-state
     missing: "the access of one part of a place that has no file of its own"

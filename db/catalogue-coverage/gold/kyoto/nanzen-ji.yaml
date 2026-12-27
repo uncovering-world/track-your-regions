@@ -34,7 +34,7 @@ sources:
 unmodelled:
   - fact: "Nanzen-ji's Hōjō garden is said to be the work of Kobori Enshū"
     class: attributed-maker
-    missing: a maker held as an attribution, apart from a maker known for certain
+    missing: "a tradition alone, of a garden of which the file states no phase"
   - fact: "Nanzen-ji's great abbot's hall is a hall of the imperial palace Hideyoshi built in the Tenshō era, given in 1611, its small abbot's hall a study of Fushimi Castle, its middle gate the gate of Matsui Yasuyuki's residence in that castle, given in 1601, and its imperial messenger's gate the palace's Hi-no-gomon, given in 1641"
     class: reused-part
     missing: "a part of the place made apart from it, before it or elsewhere, and set into it later; the place holds one construction, and the part has no time or origin of its own"

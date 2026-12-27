@@ -26,7 +26,9 @@ statements:
     - {from: "1708", until: "1708", source: "https://hy.wikipedia.org/wiki/Գեղարդի_վանք", note: "the arched west gate, by the monk Daniel Proshyan"}
     - {from: "187X", until: "187X", source: "https://hy.wikipedia.org/wiki/Գեղարդի_վանք", note: "the school, by the abbot Rafayel Shirakatsi"}
     - {from: "1968", until: "1971", source: "https://en.wikipedia.org/wiki/Geghard", note: "the houses of one and two floors round the yard, built anew, as they had been in the 17th century"}
-  maker: {value: Galdzak, role: architect, source: "https://en.wikipedia.org/wiki/Geghard", note: "his name is cut in the first rock church; the later rock-cut rooms are given to him as probable"}
+  maker:
+    - {value: Galdzak, role: architect, source: "https://en.wikipedia.org/wiki/Geghard", note: "the first rock church, in which his name is cut"}
+    - {value: Galdzak, role: architect, attributed: true, source: "https://en.wikipedia.org/wiki/Geghard", note: "the second rock-cut church and the tomb halls"}
   use: {value: monastery, source: "https://armeniahiddengems.aua.am/monument/geghard-monastery/", note: "standing and working"}
   access: {value: open, source: "https://hyurservice.com/en/attractions-activities-armenia/geghard-monastery", note: "every day 08:00-19:30 and free, by Hyur Service's page read on 24 December 2026; 09:00-20:00 by Absolute Armenia in August 2025, with 200 dram (AMD) for a car"}
   visible: something
@@ -52,9 +54,6 @@ sources:
   - "https://absolutearmenia.com/geghard-monastery/"
   - "https://en.wikipedia.org/wiki/Holy_Lance"
 unmodelled:
-  - fact: "The second rock-cut church and the tomb halls of Geghard are probably the work of the same Galdzak whose name stands in the first"
-    class: attributed-maker
-    missing: "a maker held by attribution, apart from one a source gives as known"
   - fact: "The historians Mkhitar and Simeon of Ayrivank lived and wrote in Geghard Monastery, Mkhitar in the 13th century in one of its cave cells"
     class: person-tie
     missing: "a person's tie to a place they lived and worked in"

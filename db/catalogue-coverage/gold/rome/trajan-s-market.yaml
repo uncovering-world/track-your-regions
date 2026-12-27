@@ -11,6 +11,7 @@ statements:
   within: {value: monti, source: https://it.wikipedia.org/wiki/Monti_(rione_di_Roma)}
   part_of: {value: imperial-fora, role: component, source: https://www.mercatiditraiano.it/en}
   construction: {from: "0100~", until: "0110~"}
+  maker: {value: Apollodorus of Damascus, role: architect, attributed: true, source: "https://en.wikipedia.org/wiki/Trajan%27s_Market"}
   ruined: {source: https://en.wikipedia.org/wiki/Trajan%27s_Market, note: "the museum of the Imperial Fora is held in its remains; at a date no page gives"}
   access: open
   website: https://www.mercatiditraiano.it/en
@@ -27,10 +28,7 @@ sources:
   - https://www.mercatiditraiano.it/en
   - https://www.mercatiditraiano.it/en/informazioni_pratiche/biglietti_e_videoguide
   - https://en.wikipedia.org/wiki/Trajan%27s_Market
-unmodelled:
-  - fact: "The design of Trajan's Market is attributed to Apollodorus of Damascus"
-    class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+unmodelled: []
 notes: |
   Built probably between 100 and 110, inaugurated in 113. Since 2007 it holds the Museum of the Imperial
   Fora, with a ticket of its own. Its design is attributed to Apollodorus of Damascus.

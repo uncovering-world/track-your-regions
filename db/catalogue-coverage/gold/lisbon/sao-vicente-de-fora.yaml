@@ -63,7 +63,7 @@ sources:
 unmodelled:
   - fact: "The baldachin of the high altar is Machado de Castro's in one place and Ludovice's in another"
     class: attributed-maker
-    missing: "a maker held by attribution only"
+    missing: "two rival makers of one part, on the same pages"
   - fact: "Saint Anthony spent his first time as a monk here, and a chapel is where his cell is believed to have been"
     class: person-tie
     missing: "a person's tie to a place, with its years"

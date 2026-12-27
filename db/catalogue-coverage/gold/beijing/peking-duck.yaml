@@ -32,7 +32,7 @@ unmodelled:
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
   - fact: "The open oven for hanging ducks is laid to Yang Quanren, who founded Quanjude in 1864, and also to the kitchens of the Qing court, from which his cook came"
     class: attributed-maker
-    missing: "rival makers of a way of cooking, none of them certain"
+    missing: "rival stories of who made a way of cooking"
   - fact: "Roast duck is served in many restaurants of Beijing"
     class: one-of-many-places
     missing: "a dish served at an open set of places, of which held_at names only those with a file"

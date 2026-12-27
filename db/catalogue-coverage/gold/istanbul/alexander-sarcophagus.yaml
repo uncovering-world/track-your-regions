@@ -23,7 +23,7 @@ sources:
 unmodelled:
   - fact: "The makers of the Alexander Sarcophagus are not known: one scholar tells the hands of six Ionian sculptors, another ascribes it to a workshop of Rhodes"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "rival views, of six unnamed sculptors and of a workshop"
 notes: |
   Not Alexander's own coffin: it is named for the king on its long side, on horseback with a lion skin on his head,
   fighting the Persians, by most at the battle of Issus. The other long side has Macedonians and Persians hunting

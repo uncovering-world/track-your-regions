@@ -17,6 +17,7 @@ statements:
     - {from: "1803", until: "1805", source: "https://en.wikipedia.org/wiki/Vaucluse_House", note: "Hayes's cottage, whose walls are inside the house; the museum's page has it built in 1805"}
   maker:
     - {value: George Cookney, role: architect, source: "https://en.wikipedia.org/wiki/Vaucluse_House", note: "the stables of 1829"}
+    - {value: William Charles Wentworth, role: architect, attributed: true, source: "https://en.wikipedia.org/wiki/Vaucluse_House", note: "the design; the owner of the house from 1827"}
   use:
     - {value: historic house museum, from: "1915", source: "https://mhnsw.au/stories/museum-stories/not-a-lovelier-site/", note: "regular visiting hours from 1915; the ground floor was let to visitors by 1912"}
     - {value: home of the Wentworth family, from: "1828", until: "1910", source: "https://en.wikipedia.org/wiki/Vaucluse_House", note: "resumed by the state in 1910, by the museum's page in 1911; bought by William Charles Wentworth in 1827, let to John Hosking in 1854-1856, later kept by relations and servants"}
@@ -39,9 +40,6 @@ unmodelled:
   - fact: "Vaucluse House was put on the New South Wales State Heritage Register on 2 April 1999 and was declared a historic site under the National Parks and Wildlife Act in 1968"
     class: designation
     missing: "a state's listing and its declaration of a house, and their years"
-  - fact: "The design of Vaucluse House is attributed to its owner William Charles Wentworth"
-    class: attributed-maker
-    missing: "a maker held as probable, apart from one known for certain"
   - fact: "William Charles Wentworth, who bought Vaucluse House in 1827, and his family lived in it from 1828 to 1853"
     class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"

@@ -47,6 +47,7 @@ statements:
     - {value: Julian Niedzielski, role: designer, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the wall paintings of 1889-1890"}
     - {value: Antoni Mikołajski, role: artist, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the wall paintings, to Niedzielski's design"}
     - {value: Karol Knaus, role: architect, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the gate of 1894-1895"}
+    - {value: Dawid Heel, role: artist, attributed: true, source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "the bishop's statue of 1731 in the pool"}
   use:
     - {value: church, from: "10XX", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "a minor basilica since 22 February 2004"}
     - {value: monastery, from: "1472", source: "https://pl.wikipedia.org/wiki/Bazylika_św._Michała_Archanioła_i_św._Stanisława_Biskupa_w_Krakowie", note: "of the Pauline Fathers, called by Jan Długosz"}
@@ -69,9 +70,6 @@ sources:
   - "https://skalka.paulini.pl/"
   - "https://skalka.paulini.pl/zwiedzanie/"
 unmodelled:
-  - fact: "The statue of St Stanislaus in the pool at Skałka in Kraków, of 1731, is held to be probably by the Jesuit Dawid Heel"
-    class: attributed-maker
-    missing: "a maker held as probable"
   - fact: "Thirteen Poles of note lie in the Crypt of the Deserved at Skałka in Kraków, among them Jan Długosz (moved there in 1880), Józef Ignacy Kraszewski (1887), Adam Asnyk (1897), Stanisław Wyspiański (1907), Jacek Malczewski (1929), Karol Szymanowski (1937) and Czesław Miłosz (2004)"
     class: person-tie
     missing: "a person's burial in a place, with the year"

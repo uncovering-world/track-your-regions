@@ -36,7 +36,7 @@ sources:
 unmodelled:
   - fact: "Who designed the Nuruosmaniye Mosque the pages tell in two ways: Simeon Kalfa by the English article, and Mustafa Ağa with Simeon as his assistant by the Turkish one and the city's page"
     class: attributed-maker
-    missing: "two rival makers, and whose word each is"
+    missing: "two rival makers, by different pages"
   - fact: "Whether visitors can enter the cistern beneath the Nuruosmaniye Mosque today is on no page read: it was cleared in the restoration of 2010-2012 and used for an exhibition in 2018"
     class: part-state
     missing: "the access of one part of a building that has no file of its own"

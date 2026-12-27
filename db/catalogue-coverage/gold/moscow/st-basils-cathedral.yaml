@@ -49,7 +49,7 @@ sources:
 unmodelled:
   - fact: "St Basil's Cathedral is given to Barma and Postnik, whom a manuscript of the 17th century names; whether they were two men or one, Postnik Yakovlev called Barma, is not settled. By a third view, of A. L. Batalov, its maker was an unknown master from Western Europe, perhaps an Italian"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "one man or two under one tradition, and a third view against both"
   - fact: "St Basil the Blessed, and St John the Blessed, who was buried in 1589, lie in St Basil's Cathedral, each under a church of his own"
     class: person-tie
     missing: "a tie of a place to the persons buried in it"

@@ -34,7 +34,7 @@ sources:
 unmodelled:
   - fact: "The painting of Christ in the apse of Aruch Cathedral has the name Stepanos under it, which is read as the painter's"
     class: attributed-maker
-    missing: "a maker held by attribution, or two rival ones: maker says one known for certain"
+    missing: "a name under a painting of which the file states no phase, read as its painter"
 notes: |
   One of the largest churches of early Armenia, on the plain west of Mount Aragats. The walls stand to their height and the hall is open to the sky where the
   dome was.

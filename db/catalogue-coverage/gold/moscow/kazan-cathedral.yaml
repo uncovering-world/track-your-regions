@@ -48,7 +48,7 @@ sources:
 unmodelled:
   - fact: "The brick Kazan Cathedral of 1636 is given to Abrosim Maksimov, and by another account to Semyon Glebov and Naum Petrov"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "rival makers, by two accounts"
   - fact: "The archpriests Ivan Neronov and, after him, Avvakum served in the Kazan Cathedral in the middle of the 17th century, and were arrested in it for refusing the reform of Patriarch Nikon"
     class: person-tie
     missing: "a tie of a place to a person who lived or worked in it"

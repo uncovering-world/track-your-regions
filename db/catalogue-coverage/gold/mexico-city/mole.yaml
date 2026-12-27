@@ -57,7 +57,7 @@ unmodelled:
     missing: "a protected name of a food and when it was granted"
   - fact: "Both Puebla and Oaxaca claim to be where mole was first made"
     class: attributed-maker
-    missing: "two rival makers of a dish; maker holds one known for certain"
+    missing: "two rival towns, and no person"
   - fact: "Sauces called mollis were eaten in Mexico before the Conquest, as Sahagún wrote in the 16th century, and mole poblano is put in the 17th century by tradition"
     class: first-date
     missing: "a dish's first date; construction is a building's period, and a dish has no field for when it was first made"

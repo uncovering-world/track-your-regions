@@ -29,7 +29,7 @@ unmodelled:
     missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
   - fact: "The sweet and hot yangnyeom chicken is laid to Yun Jonggye of Daegu, in 1982"
     class: attributed-maker
-    missing: "the maker of a dish, by one article"
+    missing: "a maker of one form of the dish, by one article"
   - fact: "Fried chicken is eaten all over South Korea, and a traveller in Seoul expects it"
     class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in South Korea it is not listed in Seoul, and placing it in Seoul too would claim it as Seoul's"

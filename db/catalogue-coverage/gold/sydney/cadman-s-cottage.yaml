@@ -16,6 +16,7 @@ statements:
     - {from: "1815", until: "1816", source: "https://en.wikipedia.org/wiki/Cadmans_Cottage"}
   maker:
     - {value: "Philip Cox, Storey and Partners", role: architect, source: "https://en.wikipedia.org/wiki/Cadmans_Cottage", note: "the restoration of 1972"}
+    - {value: Mortimer Lewis, role: architect, attributed: true, source: "https://en.wikipedia.org/wiki/Cadmans_Cottage", note: "the room added on the south; no document shows it"}
   use:
     - {value: information centre of the national parks, until: "2013-03", source: "https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/cadmans-cottage", note: "a booking and information centre; the page says that it would not be available from March 2013"}
     - {value: "part of the Sailors' Home, its manager's house", from: "1864", until: "1970", source: "https://en.wikipedia.org/wiki/Cadmans_Cottage", note: "the managers lived here until 1926; The Rocks' page has 1865"}
@@ -43,10 +44,7 @@ unmodelled:
     missing: "a state's listing and its declaration of a house, and their years"
   - fact: "The design of Cadman's Cottage is suspected to be Francis Greenway's, with no solid evidence"
     class: attributed-maker
-    missing: "a maker held as possible, apart from one known for certain"
-  - fact: "The room added to Cadman's Cottage about 1845 is attributed to Mortimer Lewis, with no document to show it"
-    class: attributed-maker
-    missing: "a value held as attributed or probable, apart from one known for certain"
+    missing: "a suspicion the page itself calls speculative"
   - fact: "John Cadman, the government's coxswain, lived in Cadman's Cottage from 1827 to 1845"
     class: person-tie
     missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"

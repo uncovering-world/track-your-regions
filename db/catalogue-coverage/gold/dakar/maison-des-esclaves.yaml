@@ -41,7 +41,7 @@ sources:
 unmodelled:
   - fact: "The House of Slaves was built by the Dutch as the guide Au Sénégal tells it, by the French for Anna Colas Pépin as the historians Camara and de Benoist do, and by her father Nicolas Pépin as the English article does"
     class: attributed-maker
-    missing: "rival builders of one house, none of them certain"
+    missing: "rival builders, none likelier than the others"
   - fact: "Boubacar Joseph Ndiaye was the keeper of the House of Slaves and guided visitors through it until his death in February 2009"
     class: person-tie
     missing: "a person's work at a place, and its years"

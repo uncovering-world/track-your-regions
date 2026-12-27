@@ -27,7 +27,7 @@ sources:
 unmodelled:
   - fact: "The painting of Our Lady of Altagracia in Higüey is perhaps of the school of Alejo Fernández, by the French article"
     class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
+    missing: "a school, and no person of it, perhaps made it"
   - fact: "The frame of the painting of Our Lady of Altagracia, of gold, enamel and precious stones, was made by an unknown craftsman of the 18th century"
     class: many-hands
     missing: "a work made in parts at different times by different hands: made and maker stand for the whole work"

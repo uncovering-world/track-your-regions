@@ -35,6 +35,7 @@ statements:
     - {value: Ivan Michurin, role: architect, source: "https://en.wikipedia.org/wiki/Trinity_Lavra_of_St._Sergius", note: "the bell tower"}
     - {value: Alexander Latkov, role: architect, source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the houses of 1892 to 1914"}
     - {value: Andrei Rublev, role: artist, source: "https://en.wikipedia.org/wiki/Trinity_Lavra_of_St._Sergius", note: "the first paintings of the Trinity Cathedral, with Daniil Chyorny. The wall paintings were knocked off in 1635; the icon screen is kept"}
+    - {value: Dmitry Ukhtomsky, role: architect, attributed: true, source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "the Smolensk Church"}
   use:
     - {value: monastery, from: "1337", until: "1920-04-20", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "a lavra since the 1740s"}
     - {value: museum, from: "1920", until: "", source: "https://ru.wikipedia.org/wiki/Троице-Сергиева_лавра", note: "of history and architecture"}
@@ -76,9 +77,6 @@ unmodelled:
   - fact: "St Sergius of Radonezh founded the Trinity Lavra, died there in 1392 and lies in its Trinity Cathedral"
     class: person-tie
     missing: "a person's tie to a place, and its years"
-  - fact: "The Smolensk Church of the Trinity Lavra was probably built by Dmitry Ukhtomsky"
-    class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
 notes: |
   The first monastery of Russia by rank and pilgrims, about 70 km north-east of Moscow: a walled town of churches from the 15th to
   the 18th century, with over 300 monks by the English article, about 200 by the Russian, and the church's own academy. The

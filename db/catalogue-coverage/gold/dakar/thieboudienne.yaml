@@ -14,6 +14,7 @@ statements:
     - {value: Guinea-Bissau, source: "https://en.wikipedia.org/wiki/Thieboudienne"}
     - {value: Guinea, source: "https://en.wikipedia.org/wiki/Thieboudienne"}
     - {value: Mali, source: "https://en.wikipedia.org/wiki/Thieboudienne", note: "as tieb, with chicken"}
+  maker: {value: Penda Mbaye, role: creator, attributed: true, source: "https://fr.wikipedia.org/wiki/Thiéboudiène", note: "a cook of Guet-Ndar in Saint-Louis, in the 19th century"}
   wikipedia_url: "https://en.wikipedia.org/wiki/Thieboudienne"
   picture: {value: "Senegalese Thieboudienne.JPG", note: "in June 2014"}
 kinds:
@@ -27,9 +28,6 @@ sources:
   - "https://www.au-senegal.com/ceebu-jen-riz-au-poisson-le-plat-national,3443.html"
   - "https://www.au-senegal.com/le-ceebu-jen-codifie-une-consecration-pour-la-gastronomie-senegalaise,17232.html"
 unmodelled:
-  - fact: "The dish is attributed to Penda Mbaye, a cook of Guet-Ndar in Saint-Louis in the 19th century"
-    class: attributed-maker
-    missing: "a maker by tradition, with nothing to prove it: the maker statement would say it flatly"
   - fact: "Thiéboudienne is said to have come up in Saint-Louis in the 19th century"
     class: first-date
     missing: "a dish's first date; construction is a building's period, and a dish has no field for when it was first made"

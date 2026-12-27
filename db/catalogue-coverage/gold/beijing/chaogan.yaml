@@ -28,7 +28,7 @@ unmodelled:
     missing: "a dish's first recorded date, told in several ways; a dish has no field for when it was first made or named"
   - fact: "The dish is laid to Huixianju and the newspaper man Yang Manqing, who advised it, and also to the Manchu, who boiled the offal of their sacrificed pigs together"
     class: attributed-maker
-    missing: "rival makers of a dish, none of them certain"
+    missing: "rival stories of who made a dish"
   - fact: "Breakfast houses all over Beijing sell chaogan"
     class: one-of-many-places
     missing: "a dish served at an open set of places, of which held_at names only those with a file"

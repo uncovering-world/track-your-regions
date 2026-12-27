@@ -36,7 +36,7 @@ sources:
 unmodelled:
   - fact: "A figure on the library of Saghmosavank is signed Master Mkrtich, who was the architect of the library or the carver of the figure"
     class: attributed-maker
-    missing: "a maker held by attribution, or two rival ones: maker says one known for certain"
+    missing: "a signature that is of the architect or of the carver"
 notes: |
   The Monastery of Psalms, on the very edge of the gorge of the Kasagh. A large domed church, a tiny one, a gavit and a library stand wall to wall.
   The library was built for the monastery's books: a priest who searched the caves of the gorge in 1912 found a list of 115 manuscripts.

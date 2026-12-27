@@ -30,7 +30,7 @@ sources:
 unmodelled:
   - fact: "The daiquiri is attributed to Jennings Cox, an American mining engineer near Santiago de Cuba, and by El Floridita to its barman Constantino Ribalaigua"
     class: attributed-maker
-    missing: "two rival makers held by tradition: the maker statement would say one of them flatly"
+    missing: "two rival makers of a drink"
   - fact: "The daiquiri is dated to the time of the Spanish-American War of 1898"
     class: first-date
     missing: "when a drink was first made; construction is a building's period, and a drink has no field for its beginning"

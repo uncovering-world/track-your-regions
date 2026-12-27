@@ -28,6 +28,8 @@ statements:
     - {value: Antoni Frączkiewicz, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "the figures of the high altar"}
     - {value: Kazimierz Kaliski, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "his workshop; the vault of 1698"}
     - {value: Józef Brodowski, role: artist, source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "the painting of the high altar, about 1820"}
+    - {value: Giovanni de Rosis, role: architect, attributed: true, source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "the first plans"}
+    - {value: Kacper Bażanka, role: designer, attributed: true, source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "the high altar of 1735"}
   use:
     - {value: church, from: "1619", source: "https://pl.wikipedia.org/wiki/Kościół_Świętych_Apostołów_Piotra_i_Pawła_w_Krakowie", note: "of the Jesuits until 1773, of the Cistercians of Mogiła from 1786, of the Orthodox from 1809 to 1815, and since 1830 of the parish of All Saints. A minor basilica since 1960, by the English and the German article"}
   dedicated_to: [Q33923, Q9200]
@@ -46,9 +48,6 @@ sources:
   - "https://apostolowie.pl/2026/12/19/ogloszenia-parafialne-4-niedziela-adwentu-20-grudnia-2026-roku/"
   - "https://krakow.travel/en/238-krakow-church-of-sts-peter-and-paul"
 unmodelled:
-  - fact: "Giovanni de Rosis is held to have probably drawn the first plans of the church of Saints Peter and Paul in Kraków, begun in 1597, and Kacper Bażanka its high altar of 1735"
-    class: attributed-maker
-    missing: "a maker held as probable"
   - fact: "The twelve apostles on the fence of the church of Saints Peter and Paul in Kraków are copies by Kazimierz Jęczmyk of the statues of 1722, which acid rain had worn away"
     class: lost-original
     missing: "that what is seen is a copy, and who made it"

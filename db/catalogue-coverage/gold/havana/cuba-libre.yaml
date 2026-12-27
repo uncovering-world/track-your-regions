@@ -35,7 +35,7 @@ unmodelled:
     missing: "a drink sold at an open set of places, of which held_at names only those with a file"
   - fact: "The first cuba libre is given to an American captain of the Signal Corps, Louis Walls, in a bar of Old Havana, and by another story to El Floridita"
     class: attributed-maker
-    missing: "two rival makers held by tradition: the maker statement would say one of them flatly"
+    missing: "two rival stories of who made a drink"
 notes: |
   Rum and cola on ice, with lime in many recipes. "Free Cuba" was the slogan of the movement for independence. In 1898 the name stood for another drink, water with
   brown sugar; Coca-Cola first came to Cuba in 1900.

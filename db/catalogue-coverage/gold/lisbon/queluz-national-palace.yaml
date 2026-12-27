@@ -60,7 +60,7 @@ unmodelled:
     missing: "a person's tie to the place of death"
   - fact: "The fountain of tritons and dolphins in the gardens is attributed to Bernini"
     class: attributed-maker
-    missing: "a maker held by attribution only"
+    missing: "a maker held as probable of a part of which the file states no phase"
   - fact: "The pavilion of Queen Maria I, the guest house of the state, is seen only on tours booked ahead"
     class: part-state
     missing: "the state of a part with an access other than the rest"

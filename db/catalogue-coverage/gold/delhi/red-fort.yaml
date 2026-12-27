@@ -18,6 +18,7 @@ statements:
     - {from: "1658", until: "1707", source: "https://en.wikipedia.org/wiki/Lahori_Gate,_Red_Fort,_Delhi", note: "the years of Aurangzeb, who set a barbican before each of the two main gates"}
     - {from: "1842~", until: "1842~", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "Zafar Mahal, the red pavilion in the dry pool of the garden, by Bahadur Shah Zafar"}
     - {from: "1857", until: "", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "the line of British stone barracks, over the harem, the servants' quarters and the gardens pulled down after the rebellion"}
+  maker: {value: Ustad Ahmad Lahori, role: architect, attributed: true, source: "https://en.wikipedia.org/wiki/Red_Fort", note: "the architect of the Taj Mahal"}
   use:
     - {value: residence of the Mughal emperors, from: "1648", until: "1857-09-17", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "the day Bahadur Shah Zafar left it; the captured emperor was brought back and tried there in 1858"}
     - {value: army garrison, from: "1857", until: "2003-12-22", source: "https://en.wikipedia.org/wiki/Red_Fort", note: "the British army, then the Indian one, which gave it over to the Archaeological Survey"}
@@ -53,9 +54,6 @@ sources:
   - "https://en.wikipedia.org/wiki/2025_Delhi_car_explosion"
   - "https://twogoplaces.com/delhi-monument-tickets-biennale-pass/"
 unmodelled:
-  - fact: "The design of the Red Fort is attributed to Ustad Ahmad Lahori, the architect of the Taj Mahal"
-    class: attributed-maker
-    missing: "a maker held as an attribution, apart from a maker known for certain"
   - fact: "In September 2026 visitors were kept out of six buildings inside the Red Fort: the Hammam, Moti Masjid, Diwan-i-Khas, Khas Mahal, Rang Mahal and Sheesh Mahal"
     class: part-state
     missing: "the state of a part of a place: closure and access speak of the whole, and the Hammam and the Khas Mahal have no file"

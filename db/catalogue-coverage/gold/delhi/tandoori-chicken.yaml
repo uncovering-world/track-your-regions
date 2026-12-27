@@ -23,7 +23,7 @@ sources:
 unmodelled:
   - fact: "Moti Mahal's own site credits Kundan Lal Gujral with creating tandoori chicken, while the encyclopedia's article has it from the Punjab before 1947 and made popular in Delhi by him and his two partners"
     class: attributed-maker
-    missing: "a maker by the claim of his own house; a dish has no maker field"
+    missing: "a claim of the maker's own house, which the encyclopedia's article contradicts"
   - fact: "Tandoori chicken reached Delhi in the late 1940s, and chicken roasted in ovens like the tandoor is known from the Harappan civilisation, about 3000 BC"
     class: first-date
     missing: "when a dish was first made and when it came to a city"

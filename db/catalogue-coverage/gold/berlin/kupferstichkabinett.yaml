@@ -33,7 +33,7 @@ sources:
 unmodelled:
   - fact: "The architect of the Kupferstichkabinett's building is Rolf Gutbrod by one article and Hilmer & Sattler und Albrecht by another"
     class: attributed-maker
-    missing: "a disputed or attributed maker: a maker is stated as certain"
+    missing: "two rival makers, each on one page"
   - fact: "The Kupferstichkabinett was first in what is now the Altes Museum"
     class: history
     missing: "an institution's earlier house at another address"

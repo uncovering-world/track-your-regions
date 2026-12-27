@@ -47,7 +47,7 @@ sources:
 unmodelled:
   - fact: "The Cathedral of the Annunciation of 1484-1489 is the work of the Pskov masters Krivtsov and Myshkin by the Russian article, while the museums' page says only masters of Pskov"
     class: attributed-maker
-    missing: "a maker that one page names and the keeper of the building does not"
+    missing: "two makers one page names, while the keeper of the building names nobody"
 notes: |
   The private church of Moscow's rulers; its head priest was by custom the tsar's confessor.
   In 1405 the first church was painted by Theophanes the Greek, Prokhor of Gorodets and Andrei Rublev, by the chronicle. Those

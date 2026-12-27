@@ -33,7 +33,7 @@ sources:
 unmodelled:
   - fact: "The mojito is traced to the draque, a drink said to have been made by or for Francis Drake or his man Richard Drake in the 16th century"
     class: attributed-maker
-    missing: "a maker by tradition, with nothing to prove it: the maker statement would say it flatly"
+    missing: "a legend of an older drink it came from"
   - fact: "The mojito first appeared in print under its name in 1910, by the German article, and was called so from the 1860s, by the Spanish one"
     class: first-date
     missing: "when a drink was first recorded; construction is a building's period, and a drink has no field for its beginning"

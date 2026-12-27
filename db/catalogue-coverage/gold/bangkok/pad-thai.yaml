@@ -42,7 +42,7 @@ unmodelled:
     missing: "the time a dish was first made, told in several ways"
   - fact: "Pad thai is laid to Prime Minister Plaek Phibunsongkhram by the common story, and to the Chinese of Thailand by the food writer Kasma Loha-unchit"
     class: attributed-maker
-    missing: "rival makers of a dish, none of them certain"
+    missing: "rival stories of who made a dish"
   - fact: "Pad thai is eaten all over Thailand, and a traveller in Bangkok expects it"
     class: belongs-elsewhere
     missing: "a dish of a whole country that a city's travellers expect: placed in Thailand it is not listed in Bangkok"

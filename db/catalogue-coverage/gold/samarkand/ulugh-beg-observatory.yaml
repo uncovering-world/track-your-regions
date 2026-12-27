@@ -39,7 +39,7 @@ sources:
 unmodelled:
   - fact: "The architect of the Ulugh Beg Observatory in Samarkand is al-Kashi in the English and Uzbek articles, while the Russian one says that its scholars, Ulugh Beg and Qadi Zada al-Rumi, set its form"
     class: attributed-maker
-    missing: "a maker held by attribution, or two rival ones: maker says one known for certain"
+    missing: "rival makers, by different pages"
   - fact: "Al-Kashi, Qadi Zada al-Rumi (died 1436) and Ali Qushji directed the Ulugh Beg Observatory in Samarkand one after another, and Ulugh Beg worked there"
     class: person-tie
     missing: "who did what in a place and when: the gold has no field for it"

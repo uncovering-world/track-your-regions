@@ -32,7 +32,7 @@ unmodelled:
     missing: "when a dish came to a city; a dish has no field for it"
   - fact: "Peshori Lal Lamba of Kwality and Sita Ram of Paharganj are each told to have been the first to sell chole bhature in Delhi"
     class: attributed-maker
-    missing: "a maker by contested claim; a dish has no maker field"
+    missing: "two rival stories of who first sold a dish"
 notes: |
   A spiced chickpea curry with puffed bread of fermented white flour, fried in deep oil. It is a breakfast first of all, eaten
   at any hour, with onion, pickle and lassi.
