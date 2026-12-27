@@ -64,7 +64,8 @@ const NOTE = z.string().max(1000).optional();
 /**
  * A curator's answer to a kind's rule refusing a place: `confirm` keeps the
  * refusal, `override` puts the place back, and `take_back` puts back a place
- * a curator kept out, from that keep-out's row in the place's history (#3084).
+ * a curator kept out, from the row of the act that did it (#3084): any act
+ * `keepOutStandsSql` answers for (#958).
  *
  * Only a put-back must say why, from an addition's reasons: it goes against
  * the rule, and every surface that offers it asks. A confirmation agrees with

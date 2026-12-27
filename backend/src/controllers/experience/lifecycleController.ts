@@ -396,7 +396,7 @@ function curatedAfterAnswer(curatedFields: string[] | null, pin: boolean): strin
 
 /**
  * Whether a keep-out a history row offers to take back still stands (#3084):
- * the act is this place's keep-out of this membership, and no answer about its
+ * the act kept this place out of this membership's kind, and no answer about its
  * admission came after it — a put-back, a confirmation, a pin's answer, or a
  * run's refusal that asked again. Read under the place's lock, which every
  * writer of the membership and of its acts takes.

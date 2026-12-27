@@ -191,17 +191,18 @@ export async function publishUnreadWorks(
  */
 export async function markUnreadLinksRefused(
   client: PoolClient, lock: LockedExperience, treasureIds?: readonly number[], membershipId?: number,
-): Promise<number> {
+): Promise<number[]> {
   const named = namedWorks('et.treasure_id', treasureIds, membershipId);
-  const links = await client.query(
+  const links = await client.query<{ treasure_id: number }>(
     `UPDATE experience_treasures et SET refused_at = NOW(), curation_state = 'pending'
        FROM treasures t
       WHERE t.id = et.treasure_id AND et.experience_id = $1
         AND ${unreadLinkSql('et', 't')} AND ${placedLinkSql('et')}
-      ${named.sql}`,
+      ${named.sql}
+      RETURNING et.treasure_id`,
     [lock.id, ...named.params],
   );
-  return links.rowCount ?? 0;
+  return links.rows.map((row) => row.treasure_id);
 }
 
 /**

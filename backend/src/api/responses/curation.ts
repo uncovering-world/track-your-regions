@@ -516,7 +516,8 @@ export const CurationLogEntry = z.strictObject({
   ),
   reason_code: z.enum(CURATION_REASON_CODES).nullable().describe("The curator's why, from the reasons the act offers; null where it gave none."),
   takeable: z.boolean().describe(
-    'Whether the row is a keep-out its history can still take back (#3084): no answer about its membership came after it, '
+    'Whether the row kept the place out of a kind and can still be taken back (#3084, #958): a keep-out, an arrival turned away '
+    + 'or a place its source stopped listing taken out; the kind still refuses it, no answer about its membership came after it, '
     + 'asked of the whole log, a later answer outside the caller\'s scope included; false for every other act.',
   ),
   batch: z.strictObject({
