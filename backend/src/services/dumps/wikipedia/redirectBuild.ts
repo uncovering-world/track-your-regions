@@ -47,6 +47,23 @@ const ARTICLE = 0;
  */
 export const COUNTED_EDITION_VIEWS = 15_000_000;
 
+/**
+ * The editions over that line on 2026-12-27, the most read first: what the build reads while
+ * readership keeps no month, as in a new database or after a crash that emptied both copies
+ * (ADR-0334). Readership can then fold its year once, with the redirects already there. An
+ * edition that crossed the line since is read by the next build, which counts the year itself.
+ */
+export const EDITIONS_WITHOUT_A_YEAR: readonly string[] = [
+  'enwiki', 'jawiki', 'dewiki', 'ruwiki', 'frwiki', 'eswiki', 'itwiki', 'zhwiki', 'plwiki',
+  'ptwiki', 'fawiki', 'arwiki', 'trwiki', 'nlwiki', 'svwiki', 'idwiki', 'cswiki', 'kowiki',
+  'ukwiki', 'fiwiki', 'hewiki', 'viwiki', 'huwiki', 'elwiki', 'thwiki', 'rowiki', 'nowiki',
+  'srwiki', 'bgwiki', 'dawiki', 'hiwiki', 'simplewiki', 'cawiki', 'hrwiki', 'mswiki', 'skwiki',
+  'bnwiki', 'azwiki', 'etwiki', 'cebwiki', 'ltwiki', 'slwiki', 'tawiki', 'kawiki', 'hywiki',
+  'zh_yuewiki', 'arzwiki', 'uzwiki', 'lvwiki', 'shwiki', 'tewiki', 'kkwiki', 'urwiki', 'mrwiki',
+  'mlwiki', 'euwiki', 'sqwiki', 'mkwiki', 'glwiki', 'bswiki', 'eowiki', 'afwiki', 'mywiki',
+  'knwiki', 'warwiki', 'wuuwiki', 'iswiki', 'nnwiki', 'swwiki',
+];
+
 /** The columns each table is read by, which the file's `CREATE TABLE` must name there (`InsertReader`). */
 export const REDIRECT_COLUMNS = { 0: 'rd_from', 1: 'rd_namespace', 2: 'rd_title', 3: 'rd_interwiki' } as const;
 export const PAGE_COLUMNS = { 0: 'page_id', 1: 'page_namespace', 2: 'page_title', 3: 'page_is_redirect' } as const;
@@ -133,8 +150,8 @@ async function editionFiles(
  */
 export async function buildRedirects(redirect: DumpFile, options: TableBuildOptions): Promise<{ bytes: number; lines: number; checksumActual: string | null; summary?: string }> {
   if (options.trial) throw new Error('The redirects have no trial build: an edition is kept from its whole files');
-  const editions = await countedEditions();
-  if (editions.length === 0) throw new Error('Readership keeps no month yet, so no edition is counted and no redirect is needed');
+  const counted = await countedEditions();
+  const editions = counted.length > 0 ? counted : EDITIONS_WITHOUT_A_YEAR;
   options.onPhase(`Finding the redirect and page tables of ${editions.length} editions...`);
   const files = await editionFiles(redirect, editions, options.signal);
   const kept: Record<string, number> = {};

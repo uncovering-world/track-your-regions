@@ -64,7 +64,9 @@ const read: string[] = [];
 vi.mock('../read.js', () => ({
   readDump: vi.fn(async (dumpFile: DumpFile, consumer: DumpConsumer) => {
     const [wiki, , rest] = dumpFile.fileName.split('-');
-    const lines = FILES[`${wiki}-${rest.replace('.sql.gz', '')}`];
+    const table = rest.replace('.sql.gz', '');
+    // An edition with no fixture of its own has the table and no row.
+    const lines = FILES[`${wiki}-${table}`] ?? created(table, table === 'page' ? PAGE : REDIRECT);
     read.push(dumpFile.fileName);
     for (const line of lines) await consumer.line(line);
     if (dumpFile.fileName === damaged) {
@@ -82,7 +84,7 @@ vi.mock('../catalog.js', async (importOriginal) => ({
 }));
 
 const { pool } = await import('../../../db/index.js');
-const { buildRedirects } = await import('./redirectBuild.js');
+const { buildRedirects, EDITIONS_WITHOUT_A_YEAR } = await import('./redirectBuild.js');
 const { foldMonth, swapMonthIn } = await import('../readership/readershipMonth.js');
 const { dropEveryMonth } = await import('../readership/monthTables.fixtures.js');
 
@@ -141,6 +143,13 @@ describe('buildRedirects (#1650)', () => {
       { date: '2026-10-01', editions: { enwiki: 1, dewiki: 1 } },
     ]);
     expect(result.summary).toMatch(/kept 2 redirects .* in 2 editions/);
+  });
+
+  it('reads the editions counted last while readership keeps no month, so the two copies need one pass (#3493)', async () => {
+    await dropEveryMonth();
+    await build();
+    expect(read).toHaveLength(2 * EDITIONS_WITHOUT_A_YEAR.length);
+    expect(await rows('SELECT site FROM wikipedia_redirects ORDER BY site')).toEqual([{ site: 'dewiki' }, { site: 'enwiki' }]);
   });
 
   it('swaps nothing in while an edition\'s tables of the date are not finished, and names it', async () => {

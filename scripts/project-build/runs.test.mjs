@@ -439,11 +439,11 @@ describe('keepDump', () => {
 });
 
 describe('DUMP_ORDER', () => {
-  it('builds the subset first, readership around the redirects it folds with, and the layer last', () => {
+  it('builds the subset first, readership once, after the redirects it folds with, and the layer last', () => {
     const keys = DUMP_ORDER.map((item) => item.dump);
     expect(keys[0]).toBe('wikidata-entities');
-    expect(keys.indexOf('pageviews-user')).toBeLessThan(keys.indexOf('wikipedia-redirects'));
-    expect(keys.lastIndexOf('pageviews-user')).toBeGreaterThan(keys.indexOf('wikipedia-redirects'));
+    expect(keys.indexOf('pageviews-user')).toBeGreaterThan(keys.indexOf('wikipedia-redirects'));
+    expect(new Set(keys).size).toBe(keys.length);
     expect(keys.at(-1)).toBe('osm-planet');
   });
 });

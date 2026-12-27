@@ -992,7 +992,8 @@ once for a comparison, still removes its months' copies once kept. A copy of a
 month not kept yet stays too, so a cut download resumes from it. Readership's tables are unlogged, the
 record of the months kept among them: a crash that empties the months empties
 that record too, and the next build reads the year again rather than skipping
-months it no longer holds. The panel's
+months it no longer holds. A year folded with no redirects at all counts as
+missing for a run (`yearStanding`, ADR-0334). The panel's
 *Build newest* runs it, and always ends the year at the newest month the host
 has finished: there is no *Build \<date\> copy* (`Keeper.fromCopy`), since the
 local copies are the current twelve, which *Build newest* reads anyway, and a
