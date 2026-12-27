@@ -81,7 +81,7 @@ the policy page is the authority.
 | LiteLLM price list (raw.githubusercontent.com) | one file, by an admin | yes | — |
 | endoflife.date and PyPI's JSON API | live: `npm run deps:age`, by hand | yes | — |
 | GADM (geodata.ucdavis.edu) | dump: one download, kept as a local copy | download yes; serving the boundaries owed before deploy | #1175 |
-| ETOPO 2022 (www.ngdc.noaa.gov) and Natural Earth (naciscdn.org) | files: read by a GitHub build when the relief's recipe changes | yes (CC0, public domain) | — |
+| ETOPO 2022 (www.ngdc.noaa.gov) and Natural Earth (naciscdn.org) | files: read by a GitHub build when the recipe of the relief or of the names changes | yes (CC0, public domain) | — |
 | GitHub Releases (this repository's own) | two files, by a stack that does not hold them yet | yes | — |
 | limesromania.ro (Romania's table of Dacia's components) | live: one page per pass of *Find component items* | yes | — |
 | IPHAN GeoServer (geoserver.iphan.gov.br) | none yet: the adoption slice #3023 reads its listings paged, a few requests, under ADR-0101's threshold | yes, by its terms (ADR-0256) | #3023 |
@@ -636,11 +636,12 @@ a year: one request for each runtime an image is built on and one for each versi
 - *Code:* the User-Agent names the project and the command, without a contact. Installing a package
   is npm's, pip's and uv's own traffic, and no call of ours.
 
-**ETOPO 2022 and Natural Earth** (`www.ngdc.noaa.gov`, `naciscdn.org`; `martin/ground/build.sh`,
-run by `.github/workflows/ground.yml`), from which the relief under the traveller's map is drawn
-(ADR-0315).
+**ETOPO 2022 and Natural Earth** (`www.ngdc.noaa.gov`, `naciscdn.org`; `martin/ground/build.sh` and
+`martin/names/build.sh`, run by `.github/workflows/ground.yml`), from which the relief under the
+traveller's map is drawn and its seas, rivers and mountains are named (ADR-0315).
 - *Code:* five files, some 1.6 GB, fetched one after another when the recipe in `martin/ground/`
-  changes and no release holds its picture yet, and each checked against `sources.sha256`. Nothing is
+  changes and no release holds its picture yet, and each checked against `sources.sha256`. The names take
+  four files of Natural Earth, some 10 MB, at each run of the workflow. Nothing is
   asked by a server or a browser of ours: a stack fetches the finished tiles from this repository's
   releases (`fetch.sh`), once per release.
 - *Rules:* ETOPO 2022 is NOAA's, released under CC0. Natural Earth is in the public domain and asks

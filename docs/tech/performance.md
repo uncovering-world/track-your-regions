@@ -695,14 +695,16 @@ page asks of it as it opens, in a window of 1350 × 940:
 | Austria | 4 | 91 kB |
 | Wien | 1 | 33 kB |
 
-The seas' names bring the italic face, 15.8 kB. The streets come from
+The names of the water and the land bring the italic face, 49.3 kB in three files
+(Latin 15.8, Latin Extended 28.8, Vietnamese 4.7), as soon as the map opens, since
+names such as *Tihāmah* come in at the first zooms, and 20 to 30 kB of vector tiles (`/ground-names`). The streets come from
 OpenFreeMap once the map is near a city, and no lane fetches them
 (`UNSERVED_BASEMAP_HOSTS`). The relief is ours to serve, so it
 counts toward a page's `requests-except:openstreetmap.org` lines (ADR-0118).
 
 From zoom 8 the streets and rivers are named too, in letters the page cannot know
-beforehand, so the Latin Extended and Vietnamese files of both atlas faces come
-as well, 68 kB.
+beforehand, so the Latin Extended and Vietnamese files of the upright atlas face come
+as well, 33.5 kB.
 
 Without a graphics chip, as Lighthouse runs here, the map blocks the page about
 twice as long as the flat one did. MapLibre builds a dozen shader programs for a

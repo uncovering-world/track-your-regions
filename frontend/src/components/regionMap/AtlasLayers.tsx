@@ -1,20 +1,15 @@
-/** What the traveller's map gains over its ground: the seas' names, and near, the streets with theirs (ADR-0315). */
+/** What the traveller's map gains over its ground: near, the streets with their names (ADR-0315). */
 
 import { useEffect, useState } from 'react';
 import { Layer, Source, useMap } from 'react-map-gl/maplibre';
 import { useTheme } from '@mui/material/styles';
-import { NAMES_SLOT, nearNames, seaNames, STREETS, STREETS_ATTRIBUTION, STREETS_FROM, STREETS_SLOT, streetLayers } from '../../constants/atlasStyle';
+import { NAMES_SLOT, nearNames, STREETS, STREETS_ATTRIBUTION, STREETS_FROM, STREETS_SLOT, streetLayers } from '../../constants/atlasStyle';
 import { useNameFont } from './nameFont';
 
 const WATER = 'italic 400 48px "Atlas Serif"';
 const LAND = '400 48px "Atlas Serif"';
 /** One letter of each file the near names are written with, which asks for the file. */
 const NEAR_LETTERS = 'Aāế';
-
-export function SeaNames() {
-  const { mode } = useTheme().palette;
-  return useNameFont('A', WATER) ? <Layer {...seaNames(mode)} beforeId={NAMES_SLOT} /> : null;
-}
 
 /**
  * The streets, the waters and the buildings of a city. A source in the style is asked for as the map is

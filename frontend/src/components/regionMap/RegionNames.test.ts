@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Subregions } from '../../api/client.generated';
-import { regionNames, type Middle } from './RegionNames';
+import type { Middle } from './middle';
+import { regionNames } from './RegionNames';
 
 type Spot = NonNullable<Subregions[number]['nameSpot']>;
 const region = (id: number, name: string, nameSpot: Partial<Spot> | null, closed = false) => ({
