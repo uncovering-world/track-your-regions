@@ -26,7 +26,7 @@
  * below because this guard's correctness leans on it) rejects a file with a
  * repeated key — e.g. two `auto_publish:` entries — the same way Martin
  * does: Martin refuses to start on such a file with `duplicate mapping key:
- * auto_publish`, verified by running the martin:1.16.1 image docker-compose.yml
+ * auto_publish`, verified by running the martin:2.1.0 image docker-compose.yml
  * pins on a config holding one.
  */
 

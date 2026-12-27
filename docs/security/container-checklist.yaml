@@ -88,7 +88,7 @@ items:
       notes: "The image starts as root to own its volume and hands over to postgres; every process of the running server is postgres's (read 2026-12-23, on PostgreSQL 18)."
     I5_martin:
       status: pass
-      notes: "The image names no user, so the service does: `nobody` (65534). It listens on 3000 and reads one file."
+      notes: "The service names its user, `nobody` (65534), so no image decides it; the image's own is unprivileged too (65532). It listens on 3000, and reads its configuration and the three files of the ground."
     I6_test:
       status: pass
       notes: "The browser runs as the image's pwuser. The SQL gate's image is PostGIS's own, as I4."
@@ -231,7 +231,7 @@ items:
     I5_martin:
       status: partial
       issue: "#1324"
-      notes: "Pulled, as PostGIS is. Read by hand on 2026-12-22: 9 in system packages of its Ubuntu base (libc, OpenSSL, apt), none in Martin itself. A newer release carries them (#2872)."
+      notes: "Pulled, as PostGIS is. Read by hand on 2026-12-27, on 2.1.0: 4 in glibc, the one system library it holds with a fix out, and none in Martin itself. The next release's image is read when it is pinned."
     I6_test:
       status: n/a
       notes: "Linted as the others. Not scanned: no request from outside reaches either, and neither is deployed."

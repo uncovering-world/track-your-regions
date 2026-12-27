@@ -584,8 +584,14 @@ The Python service has a smaller surface than the Node backend but introduces ne
   never which world view or region a request named. A composite request (`/{a},{b}/{z}/{x}/{y}`)
   is refused past 128 source ids, which bounds the amplification GHSA-5x5g-6p4c-jqfh describes,
   but the ids are not deduplicated, so 128 repeats of one source still fan one request out over
-  the pool of 20 database connections. The web UI and the cache purge endpoint are off, both by
-  Martin's defaults.
+  the pool of 20 database connections. It serves the same sources a second
+  time under `/ogc` (OGC API - Tiles), with no setting that turns it off, so whatever guards a tile's
+  address guards that one too. The web UI is off by `web_ui: disable`, and the cache purge endpoint by
+  Martin's default. The tile cache's limit counts an entry's key as well as its tile, so requests for
+  many empty tiles stay within it (GHSA-fqq6-m93g-6cm3). One advisory is open in the pinned 2.1.0:
+  [GHSA-c8f2-cjpj-vgpv](https://github.com/advisories/GHSA-c8f2-cjpj-vgpv) (medium: a backslash in a source's
+  name turns a tile address's redirect into one to another site), fixed in 2.2.0. The app writes no such
+  address, so it takes a link somebody made up. **Pin 2.2.0 once it is out**, and drop this sentence.
 
   The `auto_publish: { tables: false }` change above is not live merely because it is committed.
   `docker-compose.yml` bind-mounts `martin/config.yaml` read-only and starts Martin with
@@ -607,7 +613,7 @@ The Python service has a smaller surface than the Node backend but introduces ne
   expiry — which is keyed on the request URL: measured on the development stack, an unscoped tile
   already served kept answering `HTTP 200` with the old bytes after the functions were replaced,
   while an unscoped tile not yet in the cache answered `HTTP 204`. Martin's periodic discovery does
-  not empty it either: measured on Martin 1.16.1, a tile already served kept its old bytes after its
+  not empty it either: measured on Martin 2.1.0, a tile already served kept its old bytes after its
   function was replaced and the discovery had run again. Restart Martin after applying, and verify
   on a tile the cache cannot already hold:
 
