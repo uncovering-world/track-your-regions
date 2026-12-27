@@ -47,6 +47,7 @@ const BORDER_LEAVES_WRITE = /^experience_border_leaves is written by placement o
 const VIEW_WRITE = /^record_geometries is written by its writer module only/;
 const ADDRESS_WRITE = /^record_addresses is written by its writer module only/;
 const PORTRAIT_WRITE = /^person_portraits is written by its writer module only/;
+const WEBSITE_WRITE = /^experience_websites is written by its writer module only/;
 const DERIVATION_CALL = /^What hangs on a row is derived at the commit/;
 const VISIT_WRITE = /^user_visits, user_visit_trips and separated_visit_questions are written by their writer module only/;
 
@@ -332,6 +333,14 @@ describe('the catalogue lint rules', () => {
     ['a read', 'export const q = `SELECT image_url FROM person_portraits WHERE item = $1`;\n', 'src/services/sync/places/personPortraits.ts', false],
   ])('keeps the portraits to their writer (ADR-0313): %s', async (_, code, file, refused) => {
     expect((await reported(code, file)).some(m => PORTRAIT_WRITE.test(m))).toBe(refused);
+  });
+
+  it.each([
+    ['a website written by a run', 'export const q = `INSERT INTO experience_websites (url) VALUES ($1)`;\n', 'src/services/sync/websiteLanguages.ts', true],
+    ['the websites\' writer', 'export const q = `DELETE FROM experience_websites`;\n', 'src/db/websiteWriter.ts', false],
+    ['a read', 'export const q = `SELECT url FROM experience_websites WHERE experience_id = $1`;\n', 'src/services/sync/websiteLanguages.ts', false],
+  ])('keeps the websites in several languages to their writer (#1799): %s', async (_, code, file, refused) => {
+    expect((await reported(code, file)).some(m => WEBSITE_WRITE.test(m))).toBe(refused);
   });
 
   it.each([

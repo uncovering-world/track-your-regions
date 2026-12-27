@@ -4528,6 +4528,20 @@ export type ExperienceDetailHoldsWithinItem = {
 };
 
 /**
+ * One address of a place's official website, with the languages it is in.
+ */
+export interface WebsiteAddress {
+  url: string;
+  /** As Wikimedia writes them: `nl`, `pt-br`, `zh-hans`; `mul` for an address that serves many. One address may be in more than one. */
+  languages: string[];
+}
+
+/**
+ * Every address the official website shown stands at, the shown one among them, where it has one for each of several languages (#1799): a client opens the first in a language of its reader, and the website shown where there is none. Left out where nothing is to be chosen.
+ */
+export type Websites = WebsiteAddress[];
+
+/**
  * Only where a curator typed what a famous person's marker says (`metadata.inscription`, ADR-0279): their text is shown as it is, where one read off OpenStreetMap has the mapper's marks for a line break and may be cut at 255 characters.
  */
 export type InscriptionTyped = boolean;
@@ -5316,6 +5330,7 @@ export interface ExperienceDetail {
   image_credit: ImageCredit | null;
   /** The source's metadata, as an open record until #574 settles its model. */
   metadata: ExperienceDetailMetadata;
+  websites?: Websites;
   inscription_typed?: InscriptionTyped;
   /** Its address, where one is known (ADR-0312): most often on a famous person's place. */
   address?: PlaceAddress;
@@ -5507,6 +5522,7 @@ export interface ExperienceLocationDetail {
      * @nullable
      */
   website: string | null;
+  websites?: Websites;
   /**
      * The leaf region the place lies in, with its ancestors, in the world view of the region asked about, such as `Europe > France > Paris`. The card shows it for a place outside that region. Null where no region was asked about, or the place lies in no region of its world view.
      * @nullable

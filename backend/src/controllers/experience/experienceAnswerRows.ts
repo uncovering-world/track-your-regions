@@ -17,6 +17,7 @@ import type {
   Experience, ExperienceDetail, JoinedList, NoLongerExperience, NoLongerMark, NotYetExperience, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure,
   LinkedPlace, PlaceFocus, SiteFind, WorkLeft, WorkVenue,
 } from '../../api/responses/experiences.js';
+import type { WebsiteAddress } from '../../api/responses/website.js';
 import type { ImageCredit, ListedImageCredit } from '../../api/responses/imageCredit.js';
 import type { CommemoratedSubject, MarkedLife } from '../../api/responses/placePeople.js';
 import type { ListedKind, PlaceKind } from '../../api/responses/placeKind.js';
@@ -345,6 +346,8 @@ export interface ExperienceDetailRow extends PlacePosition, AddressRow {
   /** Gone: standing periods, none open (`experiences.gone`). */
   gone: boolean;
   missing_since: Date | null;
+  /** The addresses its website stands at, by language (`websitesSql`). */
+  websites?: WebsiteAddress[] | null;
   shape: ExperienceDetail['shape'];
   pin: ExperienceDetail['pin'];
   extent: ExperienceDetail['extent'];
@@ -397,6 +400,7 @@ export function experienceDetailOf(
     image_url: row.image_url,
     image_credit: creditOf(row.image_credit),
     metadata: row.metadata,
+    ...(row.websites ? { websites: row.websites } : {}),
     ...(row.inscription_typed ? { inscription_typed: true } : {}),
     ...addressOf(row),
     date_inscribed: row.date_inscribed,

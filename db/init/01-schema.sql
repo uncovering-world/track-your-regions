@@ -6200,16 +6200,21 @@ CREATE TABLE IF NOT EXISTS region_changes (
 CREATE INDEX IF NOT EXISTS idx_region_changes_region ON region_changes (region_id) WHERE region_id IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_region_changes_view ON region_changes (world_view_id, decided_at DESC);
 
+-- The addresses of a place's official website in its several languages (#1799): what a reader's languages
+-- choose among. Kept only for a place whose Wikidata item states the website it shows and another equally
+-- ranked, each with its language; read only while the place still shows one of them. Replaced at the end of
+-- every real run from the local Wikidata subset (services/sync/websiteLanguages.ts, through db/websiteWriter.ts).
 CREATE TABLE IF NOT EXISTS experience_websites (
     experience_id integer NOT NULL CONSTRAINT experience_websites_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
-        -- the record whose site it is: the Mauritshuis
+        -- the place whose site it is: the Mauritshuis
     url           varchar(1000) NOT NULL,
-        -- the parsed, normalised URL the item's P856 gives: 'https://www.mauritshuis.nl/' and '…/en/'
-    language      varchar(16),
-        -- P407 on the statement, BCP 47: 'nl', 'en'; NULL when the statement names none
+        -- the address as the item's P856 gives it: 'https://www.mauritshuis.nl' and '…/en/'
     ordinal       smallint NOT NULL DEFAULT 0,
-        -- the source's order; a reader takes the first in their language, else the first
+        -- the item's order: a reader takes the first in their language
+    languages     varchar(16)[] NOT NULL,
+        -- P407 on the statement, as Wikimedia writes the languages: '{nl}', '{ja,en}' for one address in two
     CONSTRAINT experience_websites_pkey PRIMARY KEY (experience_id, url),
+    CONSTRAINT experience_websites_name_a_language CHECK (cardinality(languages) > 0),
     CONSTRAINT experience_websites_are_http CHECK (url ~ '^https?://[^ ]+$'),
     CONSTRAINT experience_websites_not_whc CHECK (url !~* '^https?://([a-z0-9-]+\.)*whc\.unesco\.org')
         -- never the Centre's page as "official"; that is unesco_url

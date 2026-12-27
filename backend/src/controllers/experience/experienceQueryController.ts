@@ -12,6 +12,7 @@ import type {
 import { pool } from '../../db/index.js';
 import { placeSubjectLines } from '../../db/subjectWriter.js';
 import { placeMakers } from '../../db/makerWriter.js';
+import { websitesSql } from '../../db/websiteWriter.js';
 import type { ExperienceKindsRow } from '../../db/schema.generated.js';
 import {
   hasPinSql,
@@ -135,6 +136,7 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       ${placeLeafRegionNamesSql('e.id')} AS leaf_region_names,
       e.image_url,
       e.metadata,
+      ${websitesSql('e')} AS websites,
       e.metadata->'imageCredit' AS image_credit,
       ${claimedSql('e', 'metadata.inscription')} AS inscription_typed,
       ${shownAddressSql('e')},

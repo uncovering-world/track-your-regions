@@ -32987,6 +32987,9 @@
             ],
             "description": "The source's metadata, as an open record until #574 settles its model."
           },
+          "websites": {
+            "$ref": "#/components/schemas/Websites"
+          },
           "inscription_typed": {
             "$ref": "#/components/schemas/InscriptionTyped"
           },
@@ -33742,6 +33745,9 @@
               "string",
               "null"
             ]
+          },
+          "websites": {
+            "$ref": "#/components/schemas/Websites"
           },
           "region_path": {
             "description": "The leaf region the place lies in, with its ancestors, in the world view of the region asked about, such as `Europe > France > Paris`. The card shows it for a place outside that region. Null where no region was asked about, or the place lies in no region of its world view.",
@@ -60136,6 +60142,27 @@
         "additionalProperties": false,
         "description": "The model a request with web search uses, chosen."
       },
+      "WebsiteAddress": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "As Wikimedia writes them: `nl`, `pt-br`, `zh-hans`; `mul` for an address that serves many. One address may be in more than one."
+          }
+        },
+        "required": [
+          "url",
+          "languages"
+        ],
+        "additionalProperties": false,
+        "description": "One address of a place's official website, with the languages it is in."
+      },
       "WebsiteCheckResult": {
         "type": "object",
         "properties": {
@@ -60217,6 +60244,13 @@
         ],
         "additionalProperties": false,
         "description": "The official websites a review card shows, each checked for whether it still answers (#2165)."
+      },
+      "Websites": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/WebsiteAddress"
+        },
+        "description": "Every address the official website shown stands at, the shown one among them, where it has one for each of several languages (#1799): a client opens the first in a language of its reader, and the website shown where there is none. Left out where nothing is to be chosen."
       },
       "WikidataCache": {
         "type": "object",

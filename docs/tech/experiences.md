@@ -5305,6 +5305,27 @@ Wikipedia row name the article by its title and its language (`wikipediaTitleWor
 part's heading) link the stored article through `safeHref`, named for its language
 (`wikipediaWords`).
 
+**An official website opens in the reader's language too** (#1799). A place shows one website
+(`metadata.website`), and its item often states the same website once a
+language: the Mauritshuis at `https://www.mauritshuis.nl` in Dutch and at `…/en/` in English. The end
+of every real run copies those addresses with their languages into `experience_websites`
+(`refreshWebsiteLanguages`, `services/sync/websiteLanguages.ts`, through `db/websiteWriter.ts`),
+replacing the table whole, as it does the Wikipedia editions. An address is kept where it is among the
+item's best-ranked ones and says its language (P407, as the language's Wikimedia code, P424), and only
+where the place shows one of them and there are two or more. So a place whose shown address says no
+language keeps none: Chepstow Castle's item states its page with no language, beside the English page
+of the museum in the town, which is another website. The item is one of the place's records', the
+one a kind knows it by or its component's, whichever states the address shown.
+
+The website shown is never changed by it, so no run proposes anything and no curator is asked, and a
+curator's screens keep the shown address. `GET /api/experiences/:id` and `GET /:id/locations` (for a
+part) send the addresses as `websites`, left out where the place shows an address that is not among
+them (`websitesSql`): a curator's, or one a run brought since the copy. The web opens the first in the
+reader's languages (`readerWebsite`, `utils/websites.ts`, for `PlaceLinks` and `PointCard`), the list
+the Wikipedia links read; the address shown wins where it is in the same language, and stands where the
+website is in none of them. A language is compared past its region and script (`pt-br` is `pt`), and one
+other than English is named in the link: *Official website (Nederlands)* (`websiteWords`).
+
 ### Art Museums (`museumSyncService.ts`, `museum/*.ts`)
 
 Works-first: the sync decides what belongs in the catalogue by which artworks the world knows,
@@ -8302,7 +8323,7 @@ so no place the layer outlines changes until a record holding one is refused.
 **A find with no place of discovery is proposed for the site its own coordinate stands on** (#2242).
 Many finds name no find spot (`found_at_item`): the Dendera zodiac, cut from a chapel ceiling of the Temple of Hathor
 and held by the Louvre, has no `P189`, but its own coordinate (`P625`) stands on the temple, 3,637 km
-from the Louvre. The end of every real run (`keepSubsetCopies` in `syncOrchestrator.ts`, the run's copies from the
+from the Louvre. The end of every real run (`keepSubsetCopies` in `subsetCopies.ts`, the run's copies from the
 subset) asks `proposeFindSites` (`services/sync/findSiteProposals.ts`): for
 each work an admitted archaeology museum holds with no find spot, its best-ranked Earth coordinate in
 the subset, the nearest admitted World Heritage or Archaeology place within `REACH_M` (500 m) of it,
