@@ -10,7 +10,7 @@ import { useSyncExternalStore } from 'react';
  *   the whole, closed by the press that takes it back, by naming a place and
  *   by the card closing, so nothing asks again on a later open;
  * - the wholes answered "I don't remember" (`declined`): never asked again in
- *   this session, and their count stays "? of N";
+ *   this session, and their count stays "Some of N places";
  * - the lists of places listening for the line's "Mark them in the list"
  *   (`revealers`), one per open card, which bring themselves into view.
  */

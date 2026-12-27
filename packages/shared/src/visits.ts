@@ -31,7 +31,7 @@ export function isListYear(year: number, now = Date.now()): boolean {
 export const VISITED_STATUSES = ['not_visited', 'visited'] as const;
 export type VisitedStatus = typeof VISITED_STATUSES[number];
 
-/** How far through a whole's offered leaves the traveller is: `visited` of `total`, `visited` null for "?". */
+/** How far through a whole's offered leaves the traveller is: `visited` of `total`, `visited` null for "Some of N places". */
 export interface WholeProgress {
   visited: number | null;
   total: number;
@@ -40,8 +40,8 @@ export interface WholeProgress {
 /**
  * A whole's count (ADR-0206): `visited` of its `total` offered leaves, a leaf
  * being a place with no parts of its own reached down the part relations at
- * any depth. `visited` is the offered leaves the traveller visited, and "?"
- * (null) when they visited none and the whole is still `touched`, ticked
+ * any depth. `visited` is the offered leaves the traveller visited, and null
+ * when they visited none and the whole is still `touched`, ticked
  * itself or visited below: a tick "not sure which part", a tick on a whole
  * nested in it, or a visit to a leaf since withdrawn, which the traveller never
  * sees as "0 of 33". A whole with no offered leaf, as Wudang's 45 parts that

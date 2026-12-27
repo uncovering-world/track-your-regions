@@ -1,7 +1,7 @@
 # ADR-0260: The World Heritage list answers a series question whose offered places are its components
 
 **Date:** 2026-12-16
-**Status:** Accepted
+**Status:** Accepted — the words "? of N" replaced by [ADR-0338](0338-a-visit-that-names-no-part-says-some-of-its-places.md)
 **Narrows:** [ADR-0218](0218-a-record-states-its-shape-and-its-pin-is-derived-from-what-it-holds.md)
 decision 14 ("becoming a record with parts is a curator's answer");
 [ADR-0255](0255-a-places-shape-follows-what-it-holds-never-the-order-it-arrived-in.md)

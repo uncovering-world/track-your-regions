@@ -13,6 +13,7 @@ import { PlacesTab } from './PlacesTab';
 import { PlaceView } from './place/PlaceView';
 import { RegionVisitButton } from './RegionVisitButton';
 import { RegionList } from './RegionList';
+import { OpenRegionAsksWhere } from './RegionNarrowLine';
 import { SiteFooter } from './shared/SiteFooter';
 import { LazyVisitDateLine } from './shared/lazyVisitTrips';
 import { regionRowKey } from './shared/visitRemovals';
@@ -103,6 +104,7 @@ function PanelTitle() {
       {selectedRegion && <SeenHere />}
       {/* When they were there, asked after the tick above (#2120). */}
       {selectedRegion && <LazyVisitDateLine at={regionRowKey(selectedRegion.id)} />}
+      {selectedRegion && <OpenRegionAsksWhere region={selectedRegion} />}
       {selectedRegion?.description && (
         // A long one scrolls, so on a phone it leaves the tabs and the list their room.
         <Typography variant="body2" color="text.secondary" sx={{ maxHeight: '6em', overflowY: 'auto' }}>{selectedRegion.description}</Typography>
