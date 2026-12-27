@@ -492,7 +492,7 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
               Curate
             </Button>
           )}
-          <PlaceLinks metadata={details?.metadata} />
+          <PlaceLinks metadata={details?.metadata} websites={details?.websites} />
           {/* A place of one point goes to a maps app from here, one of several from each row (#1194). */}
           {displayLocations.length === 1 && <OpenInMapsLink point={displayLocations[0]} label={experience.name} />}
         </Box>

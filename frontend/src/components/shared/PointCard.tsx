@@ -37,7 +37,9 @@ import { experienceDetailsQuery } from '../../api/experienceCardQueries';
 import { locationLabel, pointFullName } from '../../utils/locationLabel';
 import { pointPicture } from '../../utils/pointPicture';
 import { wikidataItemUrl, wikipediaWords } from '../../utils/wikidataLinks';
+import { useReadingLanguages } from '../../hooks/useReadingLanguages';
 import { safeHref } from '../../utils/safeHref';
+import { readerWebsite, websiteWords } from '../../utils/websites';
 import { CopyNameButton } from './CopyButton';
 import { InscribedLine } from './InscribedLine';
 import { OpenInMapsLink } from './OpenInMapsLink';
@@ -117,6 +119,7 @@ export function PointCard({
   // The same article in the reader's first language ahead of English, where its item has one (#2209);
   // asked before the card's early return, as every hook is.
   const edition = useReaderEdition(point?.wikipedia_url);
+  const { order } = useReadingLanguages();
   const unread = point?.unread === true;
   // A step stays in what the caller is showing: from Riesi in Aargau, the next
   // part is Aargau's other one, not Port on Lake Geneva while the map stays put.
@@ -168,10 +171,13 @@ export function PointCard({
   const article = safeHref(edition?.url ?? point.wikipedia_url ?? null);
   const unescoPage = safeHref(unescoUrl);
   // The part's own website, tickets and hours, before the whole site's (#3650).
-  const website = point.website ?? officialUrl;
+  const shown = point.website ?? officialUrl;
+  // At its address in the reader's language, where it has one for each (#1799).
+  const addresses = point.website ? point.websites : details?.websites;
+  const website = shown === null ? null : readerWebsite(shown, addresses, order);
   // Some items give UNESCO's page as their official website, under any scheme
   // or page of it: never a second link to it (`isWorldHeritageCentreUrl`, #1851).
-  const official = safeHref(website && !isWorldHeritageCentreUrl(website) ? website : null);
+  const official = safeHref(website && !isWorldHeritageCentreUrl(website.url) ? website.url : null);
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column' }}>
@@ -279,7 +285,7 @@ export function PointCard({
           )}
           {official && official !== unescoPage && (
             <Link href={official} target="_blank" rel="noopener noreferrer" variant="body2">
-              Official website
+              {websiteWords(website?.language ?? null)}
             </Link>
           )}
           {/* The part's own point, to the visitor's maps app (#1194): the row it was

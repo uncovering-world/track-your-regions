@@ -322,7 +322,7 @@ export function PlacePage({
 
       {/* The place's pages, in words, on a line of their own (#1190). */}
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 1, ml: -0.5, '&:empty': { display: 'none' } }}>
-        <PlaceLinks metadata={details?.metadata} />
+        <PlaceLinks metadata={details?.metadata} websites={details?.websites} />
         {/* A place of one point goes to a maps app from here; a place of several,
             from each place's row (#1194). */}
         {onlyPoint && <OpenInMapsLink point={onlyPoint} label={experience.name} />}

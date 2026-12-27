@@ -12,6 +12,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 vi.mock('../../api/experiences', () => ({ fetchExperienceLocations: vi.fn() }));
 const details = vi.hoisted(() => ({
   metadata: { unescoUrl: 'https://whc.unesco.org/en/list/1363' } as Record<string, unknown>,
+  websites: undefined as { url: string; languages: string[] }[] | undefined,
   /** The places whose own read was asked for. */
   asked: [] as number[],
 }));
@@ -20,7 +21,7 @@ vi.mock('../../api/experienceCardQueries', () => ({
     queryKey: ['experience', id],
     queryFn: async () => {
       details.asked.push(id);
-      return { id, metadata: details.metadata, date_inscribed: '2011', joined_list: null };
+      return { id, metadata: details.metadata, websites: details.websites, date_inscribed: '2011', joined_list: null };
     },
   }),
 }));
@@ -86,6 +87,7 @@ function renderCard(pointId: number, extra: Partial<Parameters<typeof PointCard>
 
 beforeEach(() => {
   details.metadata = { unescoUrl: 'https://whc.unesco.org/en/list/1363' };
+  details.websites = undefined;
   details.asked = [];
   mockedLocations.mockReset();
   mockedLocations.mockResolvedValue({
@@ -185,6 +187,20 @@ describe('PointCard', () => {
     cleanup();
     renderCard(8189);
     expect(await screen.findByRole('link', { name: 'Official website' })).toHaveAttribute('href', 'https://palafittes.example/');
+  });
+
+  it("opens the part's website in the reader's language, and the site's where the part has none (#1799)", async () => {
+    // Without a provider a reader reads English (`useReadingLanguages`).
+    details.metadata = { website: 'https://palafittes.example/' };
+    details.websites = [{ url: 'https://palafittes.example/', languages: ['fr'] }, { url: 'https://palafittes.example/en', languages: ['en'] }];
+    const websites = [{ url: 'https://www.pfahlbauten.de/', languages: ['de'] }, { url: 'https://www.pfahlbauten.de/en/', languages: ['en'] }];
+    const own = point({ id: 8197, name: 'Unteruhldingen', website: 'https://www.pfahlbauten.de/', websites });
+    mockedLocations.mockResolvedValue({ locations: [own, point({ id: 8198, name: 'Riesi' })] });
+    renderCard(8197);
+    expect(await screen.findByRole('link', { name: 'Official website' })).toHaveAttribute('href', 'https://www.pfahlbauten.de/en/');
+    cleanup();
+    renderCard(8198);
+    expect(await screen.findByRole('link', { name: 'Official website' })).toHaveAttribute('href', 'https://palafittes.example/en');
   });
 
   it('offers no official website that is a World Heritage Centre page under another scheme (#1851)', async () => {
