@@ -22,10 +22,9 @@ import { BEST, entitiesOf, termsOf, type Kept, type Terms } from './entities.js'
 import { namedTermsOf } from './names.js';
 import {
   articleUrl, bestStatements, itemOf, itemsOf, natureOf, outrankedStatements, pictureOf, picturesOf, qualifierItemsOf,
-  standingStatements, textOf, wktOf, yearOf,
+  standingStatements, websiteOf, wktOf, yearOf,
 } from './values.js';
 import type { CompactStatement } from '../../dumps/wikidata/compactEntity.js';
-import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import { creatorRoleOf, makersOfStatements, type MakerStatement } from '../places/makers.js';
 
 /**
@@ -105,7 +104,7 @@ function poolEntity(
     sitelinks: kept.sitelinks,
     ...(casts ? { casts } : {}),
     articleUrl: enwiki ? articleUrl(enwiki) : null,
-    website: bestStatements(claims.P856).map(s => textOf(s.value)).find(url => url && !isWorldHeritageCentreUrl(url)) ?? null,
+    website: websiteOf(claims.P856),
   };
 }
 
