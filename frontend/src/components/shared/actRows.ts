@@ -97,6 +97,7 @@ function editRows(d: Record<string, unknown>, part = ''): ActRow[] {
       before: factValue(key, changeOf(value)!.old, changeOf(value)!.attributed?.old),
       after: factValue(key, changeOf(value)!.new, changeOf(value)!.attributed?.new),
     }));
+  if ((d.address as { handedBack?: unknown } | undefined)?.handedBack === true) rows.push({ fact: null, note: 'Address handed back to its sources' });
   for (const settled of entriesOf(d.heldSettled)) {
     if (settled.answer === 'refused' && typeof settled.field === 'string') {
       rows.push({ fact: fieldLabel(settled.field), note: `Turned down the run's: ${factValue(settled.field, settled.proposed)}` });

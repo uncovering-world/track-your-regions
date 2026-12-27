@@ -711,6 +711,50 @@ describe('CurationDialog through the form layer', () => {
   });
 });
 
+describe("CurationDialog and a place's address (ADR-0312, #1193)", () => {
+  const FROM_MAP = { text: 'набережная реки Мойки 12', text_en: 'Moyka Embankment 12', from_map: true };
+  const detail = (over: Record<string, unknown>) => ({ ...bamiyan, ...BAMIYAN_TEXT, ...SHAPE_READ, metadata: {}, ...over });
+  const field = () => screen.getByLabelText('Address');
+  const credit = () => screen.queryByRole('link', { name: '© OpenStreetMap contributors' });
+
+  beforeEach(() => {
+    mockedEdit.mockReset();
+    mockedDetail.mockReset();
+    mockedEdit.mockResolvedValue({ success: true, experienceId: bamiyan.id, curatedFields: [] });
+  });
+
+  it('opens on the line readers are shown, with the map\'s credit until it is typed over, and sends the new one', async () => {
+    mockedDetail.mockResolvedValue(detail({ address: FROM_MAP }));
+    renderDialog();
+    expect(field()).toBeDisabled();
+    await waitFor(() => expect(field()).toHaveValue('Moyka Embankment 12'));
+    expect(credit()).toBeInTheDocument();
+
+    fireEvent.change(field(), { target: { value: 'Volkonsky House, Moyka Embankment 12' } });
+    expect(credit()).toBeNull();
+    save();
+    await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(bamiyan.id, { address: 'Volkonsky House, Moyka Embankment 12' }));
+  });
+
+  it('is not sent with another change, so the source\'s stays the source\'s', async () => {
+    mockedDetail.mockResolvedValue(detail({ address: { text: 'набережная реки Мойки 12', from_map: true } }));
+    renderDialog();
+    await waitFor(() => expect(field()).toHaveValue('Набережная реки Мойки 12'));
+    fireEvent.change(screen.getByLabelText(/^Subtitle/), { target: { value: 'A house' } });
+    save();
+    await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(bamiyan.id, { subtitle: 'A house' }));
+  });
+
+  it('is sent empty where the curator takes it away', async () => {
+    mockedDetail.mockResolvedValue(detail({ address: { text: 'Berggasse 19' } }));
+    renderDialog();
+    await waitFor(() => expect(field()).toHaveValue('Berggasse 19'));
+    fireEvent.change(field(), { target: { value: '' } });
+    save();
+    await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(bamiyan.id, { address: '' }));
+  });
+});
+
 /**
  * The dialog shows the picture it edits, and names whose it is (#801).
  *
@@ -993,7 +1037,7 @@ describe('the description while the place\'s own read fails (#657)', () => {
     mockedDetail.mockResolvedValue({ ...bamiyan, ...BAMIYAN_TEXT, ...SHAPE_READ, metadata: { website: PORTAL_PAGE } });
     renderDialog();
 
-    const note = await screen.findByText('The stored description did not load, so it cannot be edited yet.');
+    const note = await screen.findByText('The stored address and description did not load, so they cannot be edited yet.');
     expect(screen.getByLabelText(/^Description/)).toBeDisabled();
 
     fireEvent.click(within(note.closest('[role="alert"]') as HTMLElement).getByRole('button', { name: 'Try again' }));

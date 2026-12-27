@@ -103,6 +103,15 @@ describe('AddExperienceDialog create', () => {
     });
   });
 
+  it('sends the address typed (#1193)', async () => {
+    mockedCreate.mockResolvedValue({ id: 902 });
+    renderDialog();
+    fireEvent.change(screen.getByRole('textbox', { name: /^Address/ }), { target: { value: 'c/o Freud, Berggasse 19' } });
+    fillMinaret();
+    await waitFor(() => expect(mockedCreate).toHaveBeenCalledTimes(1));
+    expect(mockedCreate.mock.calls[0][0]).toMatchObject({ address: 'c/o Freud, Berggasse 19' });
+  });
+
   it('offers an addition\'s reasons, and keeps the curator\'s words under Other…', async () => {
     mockedCreate.mockResolvedValue({ id: 901 });
     renderDialog();

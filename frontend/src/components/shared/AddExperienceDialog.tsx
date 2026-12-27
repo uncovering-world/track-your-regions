@@ -90,10 +90,11 @@ type NewPlace = {
   imageUrl: string;
   wikipediaUrl: string;
   websiteUrl: string;
+  address: string;
 };
 
 /** The fields a create sends only when filled in; the rest the body requires. */
-const OPTIONAL_FIELDS = ['description', 'type', 'imageUrl', 'wikipediaUrl', 'websiteUrl'] as const;
+const OPTIONAL_FIELDS = ['description', 'type', 'imageUrl', 'wikipediaUrl', 'websiteUrl', 'address'] as const;
 const COORDS_PATHS = { latitude: 'coords', longitude: 'coords' } as const;
 const REQUIRED_FIELDS = ['name', 'kindId', 'coords'] as const;
 
@@ -311,7 +312,7 @@ function AddExperienceDialogComponent({ open, onClose, regionId, regionName, def
   const form = useEditForm<NewPlace>({
     initial: {
       name: '', description: '', type: '', kindId: draftStartKind.current, coords: null,
-      imageUrl: '', wikipediaUrl: '', websiteUrl: '',
+      imageUrl: '', wikipediaUrl: '', websiteUrl: '', address: '',
     },
     resetKey: draft,
     required: REQUIRED_FIELDS,
@@ -736,6 +737,13 @@ function AddExperienceDialogComponent({ open, onClose, regionId, regionName, def
               />
               {form.errors.coords && <FormHelperText error>{form.errors.coords}</FormHelperText>}
             </Box>
+
+            <TextField
+              label="Address (optional)"
+              {...form.field('address', { helperText: 'Street and number, without the town' })}
+              fullWidth
+              size="small"
+            />
 
             <Box>
               <Box sx={{ display: 'flex', gap: 1, alignItems: 'flex-start' }}>
