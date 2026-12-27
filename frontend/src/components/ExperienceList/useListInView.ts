@@ -6,6 +6,8 @@ import type { RegionTail } from '../../hooks/useRegionTail';
 import { tailPins } from '../../hooks/useRegionTail';
 import type { MapView } from '../../utils/viewBounds';
 import { useIdsInView, useInViewFilter } from './useInViewFilter';
+import { MARKER_FADE_START } from '../experienceMarkers/layers';
+import { pointCount } from './inView';
 import { useKeptView } from './useKeptView';
 import { useTailCountsInView } from './useTailCountsInView';
 
@@ -36,6 +38,12 @@ export function useListInView(opts: {
   const tailVisible = useMemo(() => counted.data ? new Set(counted.data.ids) : null, [counted.data]);
   const visible = useMemo(() => new Set(view.listedExperiences.map(exp => exp.id)), [view.listedExperiences]);
   const listedExperiences = useMemo(() => experiences.filter(exp => visible.has(exp.id)), [experiences, visible]);
+  // Under the heat the map marks no point for each place, whichever view the list was kept at.
+  const isUnderHeat = opts.viewBounds !== null && opts.viewBounds.zoom < MARKER_FADE_START;
+  const points = useMemo(() => {
+    if (isUnderHeat) return null;
+    return pointCount(listedExperiences, locations, view.followsMap ? viewBounds : null, grounds);
+  }, [listedExperiences, locations, viewBounds, view.followsMap, grounds, isUnderHeat]);
   const noLongerRows = useMemo(() => noLonger.filter(exp => visible.has(exp.id)), [noLonger, visible]);
   const visibleTail = useMemo(() => ({
     ...tail,
@@ -55,5 +63,5 @@ export function useListInView(opts: {
   else if (counted.failed) tailCountState = 'failed';
   const hidesFolded = view.followsMap
     && (noLongerRows.length < noLonger.length || countOf(visibleTail) < countOf(tail));
-  return { ...view, waiting, catchUp, listedExperiences, hidesFolded, tail: visibleTail, noLongerRows, tailCountState };
+  return { ...view, waiting, catchUp, listedExperiences, points, hidesFolded, tail: visibleTail, noLongerRows, tailCountState };
 }

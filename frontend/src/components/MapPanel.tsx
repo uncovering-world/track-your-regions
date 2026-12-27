@@ -5,6 +5,7 @@ import { useAppAddress } from '../hooks/useAppAddress';
 import { useAuth } from '../hooks/useAuth';
 import { useVisitedExperiences } from '../hooks/useVisitedExperiences';
 import { useExperienceContext } from '../hooks/useExperienceContext';
+import { usePlacesUnderOthers } from '../hooks/usePlacesUnderOthers';
 import { BreadcrumbNavigation } from './BreadcrumbNavigation';
 import { HierarchySwitcher } from './HierarchySwitcher';
 import { ListTabs } from './ListTabs';
@@ -115,10 +116,12 @@ function PanelTitle() {
   );
 }
 
-/** How many places the region has: a curator's answer also carries those a curator refused, which are none of them. */
+/** How many places the region has: a curator's answer also carries those a curator refused, which are none of them, and a part is counted in its whole (#3268). */
 function usePlacesHere(): number {
-  const { experiences, totalExperiences } = useExperienceContext();
-  return totalExperiences - experiences.filter(place => place.is_rejected).length;
+  const { experiences, totalExperiences, regionCut } = useExperienceContext();
+  const { under } = usePlacesUnderOthers();
+  // A region whose list is cut knows only some of its parts, so its total leaves out none.
+  return totalExperiences - (regionCut ? 0 : under.size) - experiences.filter(place => place.is_rejected).length;
 }
 
 /**
@@ -130,8 +133,9 @@ function SeenHere() {
   const { experiences, totalExperiences } = useExperienceContext();
   const { visitedStatusOf, isRead } = useVisitedExperiences();
   const placesHere = usePlacesHere();
+  const { under } = usePlacesUnderOthers();
   if (!isAuthenticated || !isRead || placesHere === 0 || experiences.length < totalExperiences) return null;
-  const seen = experiences.filter(place => !place.is_rejected && visitedStatusOf(place.id) === 'visited').length;
+  const seen = experiences.filter(place => !place.is_rejected && !under.has(place.id) && visitedStatusOf(place.id) === 'visited').length;
   return (
     <Typography color="text.secondary">
       {`You saw ${seen.toLocaleString()} of ${placesHere.toLocaleString()} ${placesHere === 1 ? 'place' : 'places'}`}

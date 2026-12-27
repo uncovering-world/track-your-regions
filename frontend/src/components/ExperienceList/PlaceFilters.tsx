@@ -5,6 +5,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import TuneIcon from '@mui/icons-material/Tune';
 import { useAuth } from '../../hooks/useAuth';
 import { useExperienceContext } from '../../hooks/useExperienceContext';
+import { usePlacesUnderOthers } from '../../hooks/usePlacesUnderOthers';
 import type { KindTypeEntry } from '../../utils/kindTypeIndex';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { ChoiceMenu } from '../shared/ChoiceMenu';
@@ -22,6 +23,7 @@ interface PlaceFiltersProps {
 export function PlaceFilters({ children, onAdd }: PlaceFiltersProps) {
   const { isAuthenticated } = useAuth();
   const { placeFilter, setPlaceFilter, kindTypeIndex, narrowKind, experiences } = useExperienceContext();
+  const { under, countIn } = usePlacesUnderOthers();
   const year = usePastYear();
   const [typing, setTyping] = useState(placeFilter.name !== '');
   const [asksYear, setAsksYear] = useState(false);
@@ -42,9 +44,9 @@ export function PlaceFilters({ children, onAdd }: PlaceFiltersProps) {
         <ChoiceMenu
           label={chosen?.[0] ?? 'All kinds'}
           options={[
-            { key: 'all', label: 'All kinds', count: experiences.filter(place => !place.is_rejected).length, on: !chosen, pick: () => setPlaceFilter({ kindId: null }) },
+            { key: 'all', label: 'All kinds', count: experiences.filter(place => !place.is_rejected).length - under.size, on: !chosen, pick: () => setPlaceFilter({ kindId: null }) },
             ...kinds.map(([name, entry]) => ({
-              key: name, label: name, count: entry.size, on: entry.kindId === placeFilter.kindId, pick: () => setPlaceFilter({ kindId: entry.kindId }),
+              key: name, label: name, count: entry.size - countIn(entry.kindId), on: entry.kindId === placeFilter.kindId, pick: () => setPlaceFilter({ kindId: entry.kindId }),
             })),
           ]}
         />
@@ -101,15 +103,17 @@ export function PlaceFilters({ children, onAdd }: PlaceFiltersProps) {
 /** One type of the chosen kind, or any: only cathedrals, only natural sites (#589). */
 function TypeChoice({ name, entry: { kindId, offer } }: { name: string; entry: KindTypeEntry }) {
   const { narrowKind } = useExperienceContext();
+  const { countIn } = usePlacesUnderOthers();
   if (offer.types.length === 0) return null;
   const { active } = offer;
   const pick = (type: string | null) => () => narrowKind(name, { ...active, type });
+  const listed = (type: string | null, count: number) => count - countIn(kindId, new Map([[name, { ...active, type }]]));
   return (
     <ChoiceMenu
       label={active.type === null ? 'Any type' : typeLabelFor(kindId, active.type)}
       options={[
-        { key: 'any', label: 'Any type', count: offer.size, on: active.type === null, pick: pick(null) },
-        ...offer.types.map(({ type, count }) => ({ key: type, label: typeLabelFor(kindId, type), count, on: active.type === type, pick: pick(type) })),
+        { key: 'any', label: 'Any type', count: listed(null, offer.size), on: active.type === null, pick: pick(null) },
+        ...offer.types.map(({ type, count }) => ({ key: type, label: typeLabelFor(kindId, type), count: listed(type, count), on: active.type === type, pick: pick(type) })),
       ]}
     />
   );

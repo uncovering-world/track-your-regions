@@ -2986,6 +2986,12 @@ export interface Experience {
   /** The N of a whole's "k of N" (ADR-0206): its offered leaves at any depth with a point a reader is shown, each counted once and each a component the World Heritage list names for a site in the whole's line; the Struve Geodetic Arc counts 34. A leaf a statement or a curator claims is not counted (ADR-0246 decision 3): Hagia Sophia leaves the Historic Areas of Istanbul at 4. Null on a place with none, a whole whose parts all wait for a curator, or one whose parts are only claimed. A work cast more than once counts its casts (`cast_group`). */
   leaf_count: number | null;
   /**
+     * The places it is a part of, whose pins include its own (#3268): the Kotelnicheskaya Embankment Building is in Seven Sisters. A list that holds both reads it under the whole. Absent on a place in none.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  part_of?: number[];
+  /**
      * Offered and published links to works.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -3179,6 +3185,12 @@ export interface NoLongerExperience {
   /** The N of a whole's "k of N" (ADR-0206): its offered leaves at any depth with a point a reader is shown, each counted once and each a component the World Heritage list names for a site in the whole's line; the Struve Geodetic Arc counts 34. A leaf a statement or a curator claims is not counted (ADR-0246 decision 3): Hagia Sophia leaves the Historic Areas of Istanbul at 4. Null on a place with none, a whole whose parts all wait for a curator, or one whose parts are only claimed. A work cast more than once counts its casts (`cast_group`). */
   leaf_count: number | null;
   /**
+     * The places it is a part of, whose pins include its own (#3268): the Kotelnicheskaya Embankment Building is in Seven Sisters. A list that holds both reads it under the whole. Absent on a place in none.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  part_of?: number[];
+  /**
      * Offered and published links to works.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -3335,6 +3347,12 @@ export interface NotYetExperience {
   has_parts: boolean;
   /** The N of a whole's "k of N" (ADR-0206): its offered leaves at any depth with a point a reader is shown, each counted once and each a component the World Heritage list names for a site in the whole's line; the Struve Geodetic Arc counts 34. A leaf a statement or a curator claims is not counted (ADR-0246 decision 3): Hagia Sophia leaves the Historic Areas of Istanbul at 4. Null on a place with none, a whole whose parts all wait for a curator, or one whose parts are only claimed. A work cast more than once counts its casts (`cast_group`). */
   leaf_count: number | null;
+  /**
+     * The places it is a part of, whose pins include its own (#3268): the Kotelnicheskaya Embankment Building is in Seven Sisters. A list that holds both reads it under the whole. Absent on a place in none.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  part_of?: number[];
   /**
      * Offered and published links to works.
      * @minimum -9007199254740991

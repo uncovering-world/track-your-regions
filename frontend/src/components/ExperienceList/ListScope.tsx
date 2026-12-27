@@ -4,6 +4,8 @@ export interface ListScopeProps {
   /** How many of the places chosen above are listed, and how many of them the region holds. */
   listed: number;
   total: number;
+  /** How many points the map marks for those listed, or null where it marks none: a place of parts stands at several. */
+  points: number | null;
   /**
    * The region has more places than one list holds, so `total` is only of those read so far and is not said:
    * the rest are read as the map comes nearer.
@@ -27,11 +29,19 @@ export interface ListScopeProps {
   } | null;
 }
 
+/** Said only where the points on the map are more than the places on the list. */
+const atPoints = (listed: number, points: number | null) => (points !== null && points > listed ? `, at ${points.toLocaleString()} points` : '');
+
 const places = (count: number) => `${count.toLocaleString()} ${count === 1 ? 'place' : 'places'}`;
 
-function scopeWords({ listed, total, isCut, followsMap, onToggle, waiting }: ListScopeProps): string {
-  if (!onToggle) return `${places(total)} found`;
+function scopeWords(props: ListScopeProps): string {
+  const { listed, total, points, onToggle, waiting } = props;
+  if (!onToggle) return `${places(total)} found${atPoints(listed, points)}`;
   if (waiting) return waiting.isAway ? 'These places are off the map' : 'The map has moved';
+  return `${listedWords(props)}${atPoints(listed, points)}`;
+}
+
+function listedWords({ listed, total, isCut, followsMap }: ListScopeProps): string {
   if (isCut) return followsMap ? `${places(listed)} on the map` : 'The best known places';
   if (!followsMap) return total === 1 ? '1 place' : `All ${places(total)}`;
   if (listed < total) return `${listed.toLocaleString()} of ${places(total)} on the map`;

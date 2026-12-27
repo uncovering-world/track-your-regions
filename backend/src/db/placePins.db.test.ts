@@ -237,6 +237,19 @@ describe('a place is one pin, and a whole its leaves\' (ADR-0232 decision 3)', (
     expect(card.focus?.bbox).toEqual([-5.9931, 37.3831, -5.991, 37.3858]);
   });
 
+  it('names the site a listed place is a part of, and none on the site or on a place in no other (#3268)', async () => {
+    const partOf = async () => {
+      const list = await getExperiencesByRegion({
+        params: { regionId: ROOT }, query: experiencesByRegionQuerySchema.parse({}), caller: undefined,
+      });
+      return Object.fromEntries(list.experiences.filter(e => PLACES.includes(e.id)).map(e => [e.id, e.part_of]));
+    };
+    expect(await partOf()).toEqual({ [SEVILLE]: undefined, [CATHEDRAL]: [SEVILLE], [MUSEUM]: undefined });
+    // A part no reader is offered in the site has no pin there, so the list reads it by itself.
+    await pool.query('UPDATE whole_leaves SET offered = false WHERE whole_id = $1 AND leaf_id = $2', [SEVILLE, CATHEDRAL]);
+    expect((await partOf())[CATHEDRAL]).toBeUndefined();
+  });
+
   it("marks which of the places lie in the region asked, on the place's read and on the region's batch, which draws all three", async () => {
     const own = await getExperienceLocations({
       params: { id: SEVILLE }, query: experienceLocationsQuerySchema.parse({ regionId: SOUTH }), caller: undefined,

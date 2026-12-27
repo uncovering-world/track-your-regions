@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Box, Button, List, Typography } from '@mui/material';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { listedPinsBy, type PersonPortrait } from '../api/experiences';
+import { listedPinsBy, type Experience, type ExperienceLocation, type PersonPortrait } from '../api/experiences';
 import { useAuth } from '../hooks/useAuth';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { useNavigation } from '../hooks/useNavigation';
@@ -13,6 +13,7 @@ import { useShownPlaces } from '../hooks/useShownPlaces';
 import type { ListedPlace } from '../utils/personRows';
 import { FoldRow } from './ExperienceList/FoldRow';
 import { OsmCreditLink } from './shared/OsmCreditLink';
+import { MoreParts, PartRow, PartsHead, partName } from './ExperienceList/PartRows';
 import { PersonHeader } from './ExperienceList/PersonHeader';
 import { ListScope } from './ExperienceList/ListScope';
 import { PlaceFilters } from './ExperienceList/PlaceFilters';
@@ -20,6 +21,8 @@ import { PlaceRow, PlaceTile, type PlaceProps } from './ExperienceList/PlaceTile
 import { useFolds } from './ExperienceList/useFolds';
 import { useListInView } from './ExperienceList/useListInView';
 import { useReading } from './ExperienceList/useReading';
+import { useUnfoldedWholes } from './ExperienceList/useUnfoldedWholes';
+import { partsUnderWholes } from '../utils/partsUnderWholes';
 import { listRows, placesOf, rowHeight, type ListRow } from './ExperienceList/wallRows';
 import { LazyAddExperienceDialog } from './shared/lazyCurationDialogs';
 import { LazyVisitDateLine, LazyVisitRemovedLine } from './shared/lazyVisitTrips';
@@ -36,12 +39,12 @@ const THREE_ABREAST = 480;
  */
 export function ExperienceList() {
   const {
-    experiences, experiencesLoading, retryExperiences, curatesRegion, noLonger, regionId, viewBounds, selectedExperienceId, setSelectedExperienceId,
-    triggerFlyTo, placeFilter, setPlaceFilter, kindNarrowings, tail, tailPoints, tailGrounds, portraits, getExperienceById, showView, regionCut,
+    experiences, experiencesLoading, retryExperiences, curatesRegion, noLonger, regionId, viewBounds, selectedExperienceId, selectedPointId, setSelectedExperienceId,
+    triggerFlyTo, placeFilter, setPlaceFilter, kindNarrowings, tail, tailPoints, tailGrounds, portraits, getExperienceById, showView, regionCut, openPoint,
   } = useExperienceContext();
   const { isAuthenticated, isCurator, user } = useAuth();
   const { selectedRegion } = useNavigation();
-  const { locationsByExperience, groundsByExperience } = useRegionLocations(regionId);
+  const { locationsByExperience, groundsByExperience, locationsSettled } = useRegionLocations(regionId);
   const { kindId } = placeFilter;
   const isNamed = placeFilter.name.trim() !== '';
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -49,11 +52,21 @@ export function ExperienceList() {
 
   const active = useMemo(() => experiences.filter(place => !place.is_rejected), [experiences]);
   const rejected = useMemo(() => experiences.filter(place => place.is_rejected), [experiences]);
-  const shown = useShownPlaces(active);
 
   const locations = useMemo(
     () => ({ ...tailPoints, ...listedPinsBy(locationsByExperience, getExperienceById) }), [tailPoints, locationsByExperience, getExperienceById],
   );
+  const chosen = useShownPlaces(active);
+  // A part is read under its whole where both were chosen (#3268), unless the points did not load: the whole then has nothing to unfold.
+  const shown = useMemo(() => {
+    const under = partsUnderWholes(chosen, kindId);
+    const isUnfoldable = (part: Experience) => !locationsSettled
+      || !!part.part_of?.some(whole => locationsByExperience[whole]?.some(pin => pin.id === part.id));
+    return under.size === 0 ? chosen : chosen.filter(place => !under.has(place.id) || !isUnfoldable(place));
+  }, [chosen, kindId, locationsByExperience, locationsSettled]);
+  // A whole folded into a tail or among the places no longer there unfolds too.
+  const listedAnywhere = useMemo(() => [...shown, ...[...tail.places.values()].flat(), ...noLonger.rows], [shown, tail.places, noLonger.rows]);
+  const { wholes, partIdsOf, unfold, showAll } = useUnfoldedWholes(listedAnywhere, locations);
   const grounds = useMemo(() => ({ ...tailGrounds, ...groundsByExperience }), [tailGrounds, groundsByExperience]);
   const hasBeenSeen = useHasBeenSeen(regionId, selectedExperienceId === null);
   const inView = useListInView({
@@ -76,8 +89,8 @@ export function ExperienceList() {
   const columns = width !== null && width >= THREE_ABREAST ? 3 : 2;
   const isDrawn = hasBeenSeen && width !== null;
   const rows = useMemo(
-    () => (isDrawn ? listRows({ places: inView.listedExperiences, kindId, columns, folds, foldedPeople }) : []),
-    [isDrawn, inView.listedExperiences, kindId, columns, folds, foldedPeople],
+    () => (isDrawn ? listRows({ places: inView.listedExperiences, kindId, columns, folds, foldedPeople, wholes }) : []),
+    [isDrawn, inView.listedExperiences, kindId, columns, folds, foldedPeople, wholes],
   );
 
   const virtualizer = useVirtualizer({
@@ -95,7 +108,8 @@ export function ExperienceList() {
   }, [stop, catchUp]);
   // Another kind is another list, read from its top.
   useEffect(() => { startOver(); }, [kindId, regionId, startOver]);
-  useFocusBack(scrollRef, selectedExperienceId);
+  const partOpener = useRef<PartOpener | null>(null);
+  useFocusBack(scrollRef, selectedExperienceId, selectedPointId, partOpener);
 
   // What the reader has had on screen, which is when a place stops being new to them.
   // The rows are asked for before the range is read: asking is what moves the range to these rows.
@@ -113,14 +127,22 @@ export function ExperienceList() {
   const [ticked, setTicked] = useState<number | null>(null);
   const [adding, setAdding] = useState(false);
   const open = useCallback((place: ListedPlace) => {
+    partOpener.current = null;
     setSelectedExperienceId(place.id);
     triggerFlyTo(place.id);
   }, [setSelectedExperienceId, triggerFlyTo]);
+  const openPart = useCallback((whole: ListedPlace, part: ExperienceLocation) => {
+    partOpener.current = { whole: whole.id, part: part.id };
+    // A part the region lists by itself has the whole page of a place, as its dot opens.
+    if (getExperienceById(part.id)) { setSelectedExperienceId(part.id); triggerFlyTo(part.id); return; }
+    openPoint(whole.id, part.id, partName(part));
+  }, [getExperienceById, openPoint, setSelectedExperienceId, triggerFlyTo]);
   const placeProps = {
     ownName: kindId === null,
     worldwideSaid: [...kindNarrowings.values()].some(by => by.worldwide),
     onOpen: open,
     onTicked: setTicked,
+    onUnfold: unfold,
   };
 
   if (experiencesLoading) return <LoadingSpinner size={24} />;
@@ -132,7 +154,7 @@ export function ExperienceList() {
     <>
       <PlaceFilters onAdd={curates ? () => setAdding(true) : undefined}>
         <ListScope
-          listed={inView.listedExperiences.length} total={shown.length} isCut={regionCut} followsMap={inView.followsMap} hidesFolded={inView.hidesFolded}
+          listed={inView.listedExperiences.length} total={shown.length} points={inView.points} isCut={regionCut} followsMap={inView.followsMap} hidesFolded={inView.hidesFolded}
           onToggle={isNamed ? undefined : inView.toggleFollowsMap}
           waiting={waiting && {
             onMap: waiting.onMap,
@@ -159,7 +181,7 @@ export function ExperienceList() {
             const row = rows[index];
             return row && (
               <VirtualRow key={key} virtualizer={virtualizer} index={index} start={start}>
-                <DrawnRow row={row} place={placeProps} portraits={portraits} foldedPeople={foldedPeople} onTogglePerson={togglePerson} />
+                <DrawnRow row={row} place={placeProps} portraits={portraits} foldedPeople={foldedPeople} onTogglePerson={togglePerson} partIdsOf={partIdsOf} unfolded={wholes.open} onOpenPart={openPart} onShowAll={showAll} />
               </VirtualRow>
             );
           })}
@@ -187,20 +209,28 @@ export function ExperienceList() {
 
 const NO_PLACES: never[] = [];
 
-function DrawnRow({ row, place, portraits, foldedPeople, onTogglePerson }: {
+function DrawnRow({ row, place, portraits, foldedPeople, onTogglePerson, partIdsOf, unfolded, onOpenPart, onShowAll }: {
   row: ListRow;
-  place: Omit<PlaceProps, 'place'>;
+  place: Omit<PlaceProps, 'place' | 'partIds' | 'isUnfolded'>;
   portraits: Readonly<Record<string, PersonPortrait>>;
   foldedPeople: ReadonlySet<string>;
   onTogglePerson: (qid: string) => void;
+  partIdsOf: (id: number) => ReadonlySet<number> | undefined;
+  unfolded: ReadonlySet<number>;
+  onOpenPart: (whole: ListedPlace, part: ExperienceLocation) => void;
+  onShowAll: (id: number) => void;
 }) {
+  const partsProps = ({ id }: ListedPlace) => ({ partIds: partIdsOf(id), isUnfolded: unfolded.has(id) });
   switch (row.kind) {
     case 'tiles': return (
       <Box sx={{ display: 'grid', gridTemplateColumns: `repeat(${row.columns}, minmax(0, 1fr))`, columnGap: 1.75, pt: 0.5, pb: 2.25 }}>
-        {row.places.map(shown => <PlaceTile key={shown.id} place={shown} large={row.columns === 2} {...place} />)}
+        {row.places.map(shown => <PlaceTile key={shown.id} place={shown} large={row.columns === 2} {...place} {...partsProps(shown)} />)}
       </Box>
     );
-    case 'place': return <PlaceRow place={row.place} {...place} />;
+    case 'place': return <PlaceRow place={row.place} {...place} {...partsProps(row.place)} />;
+    case 'parts': return <PartsHead whole={row.whole} here={row.here} />;
+    case 'part': return <PartRow whole={row.whole} part={row.part} onOpen={onOpenPart} onTicked={place.onTicked} />;
+    case 'more-parts': return <MoreParts whole={row.whole} here={row.here} all={row.all} onToggle={onShowAll} />;
     case 'heading': return <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 700, pt: 1.5, pb: 0.5 }}>{row.text}</Typography>;
     case 'person': return (
       <PersonHeader
@@ -258,17 +288,28 @@ function useWidth(ref: React.RefObject<HTMLElement | null>, waits: boolean): num
   return width;
 }
 
-/** Puts the keyboard back on the place whose page was closed. */
-function useFocusBack(scrollRef: React.RefObject<HTMLElement | null>, openId: number | null) {
+/** The row a part was opened from: two wholes can each list it. */
+interface PartOpener { whole: number; part: number }
+
+/** Puts the keyboard back on the place whose page was closed, or on the row of the part, where it is unfolded. */
+function useFocusBack(
+  scrollRef: React.RefObject<HTMLElement | null>, openId: number | null, partId: number | null, opener: React.RefObject<PartOpener | null>,
+) {
   const wasOpen = useRef(openId);
+  const wasPart = useRef(partId);
   useEffect(() => {
     if (openId === null && wasOpen.current !== null) {
       const list = scrollRef.current;
-      const back = list?.querySelector<HTMLElement>(`[data-place="${wasOpen.current}"]`);
+      const find = (of: 'place' | 'part', id: number | null) => list?.querySelector<HTMLElement>(`[data-${of}="${id}"]`);
+      const from = opener.current;
+      const isFrom = from !== null && from.part === (wasPart.current ?? wasOpen.current);
+      const back = (isFrom ? list?.querySelector<HTMLElement>(`[data-part="${from.part}"][data-whole="${from.whole}"]`) : null)
+        ?? find('part', wasPart.current) ?? find('place', wasOpen.current) ?? find('part', wasOpen.current);
       if (back) back.focus({ preventScroll: true });
       // Not taken from where the reader has put it since, as in the search that opened another region.
       else if (document.activeElement === document.body) list?.focus({ preventScroll: true });
     }
     wasOpen.current = openId;
-  }, [openId, scrollRef]);
+    wasPart.current = partId;
+  }, [openId, partId, scrollRef, opener]);
 }

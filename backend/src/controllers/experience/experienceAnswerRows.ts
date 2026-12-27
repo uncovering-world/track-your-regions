@@ -220,6 +220,8 @@ export interface ExperienceListRow extends PlacePosition, AddressRow {
   has_parts: boolean;
   /** Its offered leaves, null on a place with none (ADR-0206). */
   leaf_count: number | null;
+  /** The wholes it is a part of (`wholesOfPinSql`), null on a place in none. */
+  part_of: number[] | null;
   treasure_count: number;
   finds_count: number;
   /** Famous people's places admits it for one of the world list's people (`knownWorldwideSql`). */
@@ -273,6 +275,7 @@ export function experienceOf(row: ExperienceListRow): Experience {
     cast_group: row.cast_group,
     has_parts: row.has_parts,
     leaf_count: row.leaf_count,
+    ...(row.part_of ? { part_of: row.part_of } : {}),
     treasure_count: row.treasure_count,
     finds_count: row.finds_count,
     ...livesOf(row),

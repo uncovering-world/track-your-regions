@@ -6,7 +6,7 @@
 
 import { useMemo, useState } from 'react';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { Experience } from '../api/experiences';
 import { queryKeys } from '../api/queryKeys';
@@ -42,7 +42,7 @@ const VIENNA = [
 ];
 
 const reader = vi.hoisted(() => ({
-  signedIn: true, curates: false, ticked: new Set<number>(), opensOn: null as number | null, seen: [] as number[], retry: null as (() => void) | null, mark: vi.fn(), open: vi.fn(), showView: vi.fn(),
+  noLonger: null as object | null, signedIn: true, curates: false, ticked: new Set<number>(), opensOn: null as number | null, seen: [] as number[], retry: null as (() => void) | null, mark: vi.fn(), open: vi.fn(), pins: {} as Record<number, unknown[]>, tickPin: vi.fn(), openPoint: vi.fn(), showView: vi.fn(),
   close: (() => {}) as () => void, moveMap: (() => {}) as (view: MapView) => void,
 }));
 let context: Record<string, unknown> = {};
@@ -54,9 +54,10 @@ vi.mock('../hooks/useVisitedExperiences', () => ({
     visitedStatusOf: (id: number) => (reader.ticked.has(id) ? 'visited' : 'not_visited'), progressOf: () => undefined,
     markVisited: reader.mark, unmarkVisited: () => {},
   }),
+  usePinVisits: () => ({ isPinTicked: (id: number) => reader.ticked.has(id), tickPin: reader.tickPin, untickPin: () => {} }),
   useVisitWritePending: () => false,
 }));
-vi.mock('../hooks/useRegionLocations', () => ({ useRegionLocations: () => ({ locationsByExperience: {}, groundsByExperience: {} }) }));
+vi.mock('../hooks/useRegionLocations', () => ({ useRegionLocations: () => ({ locationsByExperience: reader.pins, groundsByExperience: {}, locationsSettled: true }) }));
 vi.mock('../hooks/useGroundsInView', () => ({ GROUNDS_SETTLE_MS: 150, useGroundShapes: () => ({}) }));
 vi.mock('../hooks/useNewBadgeImpressions', () => ({
   useNewBadgeImpressions: (places: { id: number }[]) => { reader.seen = places.map(each => each.id); },
@@ -75,11 +76,15 @@ beforeAll(() => {
 });
 afterAll(() => { if (real) Object.defineProperty(HTMLElement.prototype, 'offsetHeight', real); });
 beforeEach(() => {
+  reader.noLonger = null;
   reader.signedIn = true;
   reader.curates = false;
   reader.ticked.clear();
   reader.opensOn = null;
   reader.retry = null;
+  reader.pins = {};
+  reader.tickPin.mockClear();
+  reader.openPoint.mockClear();
   reader.mark.mockClear();
   reader.open.mockClear();
 });
@@ -95,7 +100,6 @@ const STILL = {
       image_credit: { author: 'A photographer', license: 'CC BY 4.0', licenseUrl: null, detailsUrl: 'https://commons.wikimedia.org/wiki/File:Schubert.jpg', attributionRequired: true },
     },
   },
-  getExperienceById: (id: number) => VIENNA.find(each => each.id === id),
 };
 
 /** What the list reads of Map mode's context, with the reader's choices in a state. */
@@ -109,7 +113,7 @@ function Vienna({ experiences, viewBounds }: { experiences: Experience[]; viewBo
   reader.close = () => setSelected(null);
   reader.moveMap = setView;
   context = {
-    ...STILL, retryExperiences: reader.retry, experiences, viewBounds: view, showView: reader.showView, selectedExperienceId: selected, kindTypeIndex: index, kindNarrowings: narrowings, placeFilter: filter,
+    ...STILL, noLonger: reader.noLonger ?? STILL.noLonger, retryExperiences: reader.retry, experiences, getExperienceById: (id: number) => experiences.find(each => each.id === id), viewBounds: view, showView: reader.showView, openPoint: reader.openPoint, selectedExperienceId: selected, kindTypeIndex: index, kindNarrowings: narrowings, placeFilter: filter,
     setSelectedExperienceId: (id: number) => { reader.open(id); setSelected(id); },
     setPlaceFilter: (to: Partial<PlaceFilter>) => setFilter(held => ({ ...held, ...to })),
     narrowKind: (name: string, to: Narrowing) => setChosen(held => new Map(held).set(name, to)),
@@ -183,6 +187,118 @@ describe('the places of a region', () => {
     expect(document.querySelector('img[src*="8.jpg"]')).toBeNull();
     expect(screen.queryByRole('button', { name: /^Picture credit/ })).toBeNull();
     expect(listed()).toEqual([8]);
+  });
+});
+
+describe('a place made of parts (#3268)', () => {
+  // The towers of a group, one of which is a skyscraper of the list by itself.
+  const towers = { kind_id: 14, kind_name: 'Skyscrapers', kind_priority: 14 };
+  const MOSCOW = [
+    place(20, 'Seven Sisters', towers, { has_parts: true, leaf_count: 3 }), place(21, 'Kotelnicheskaya', towers, { part_of: [20] }), place(22, 'Mercury City Tower', towers),
+  ];
+  const pin = (id: number, name: string) => ({ id, name, external_ref: null, longitude: 37.6, latitude: 55.7 + id / 1000, in_region: true });
+  beforeEach(() => {
+    reader.pins = { 20: [pin(21, 'Kotelnicheskaya'), pin(31, 'Kudrinskaya Square Building'), pin(32, 'Hilton')], 21: [pin(21, 'Kotelnicheskaya')], 22: [pin(22, 'Mercury City Tower')] };
+  });
+
+  it('is one place on the list with its parts under it, and the line over it counts both', () => {
+    show(MOSCOW);
+    expect(listed()).toEqual([22, 20]);
+    expect(screen.getByRole('status')).toHaveTextContent('All 2 places on the map, at 4 points');
+    const parts = screen.getByRole('button', { name: /places?: Seven Sisters|of 3: Seven Sisters/ });
+    expect(parts).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(parts);
+    expect(parts).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('heading', { name: 'The 3 places of Seven Sisters' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Hilton' })).toBeInTheDocument();
+  });
+
+  it('opens and ticks a part from its row: one the list holds by itself as itself', () => {
+    show(MOSCOW);
+    fireEvent.click(screen.getByRole('button', { name: /: Seven Sisters/, expanded: false }));
+    fireEvent.click(screen.getByRole('button', { name: 'I was here: Hilton' }));
+    expect(reader.tickPin).toHaveBeenCalledWith(32);
+    fireEvent.click(screen.getByRole('button', { name: 'Hilton' }));
+    expect(reader.openPoint).toHaveBeenCalledWith(20, 32, 'Hilton');
+    fireEvent.click(screen.getByRole('button', { name: 'Kotelnicheskaya' }));
+    expect(reader.open).toHaveBeenCalledWith(21);
+  });
+
+  it('counts a part in its whole over the kinds too', () => {
+    show(MOSCOW);
+    fireEvent.click(screen.getByRole('button', { name: /All kinds/ }));
+    expect(within(screen.getByRole('menu')).getByRole('menuitemcheckbox', { name: 'Skyscrapers 2' })).toBeInTheDocument();
+  });
+
+  it('counts a part in its whole over the types too, and by itself under a type its whole is not of', () => {
+    const typed = (id: number, name: string, type: string, more: object = {}) => place(id, name, towers, { type, ...more });
+    show([typed(20, 'Seven Sisters', 'skyscraper', { has_parts: true, leaf_count: 3 }), typed(21, 'Kotelnicheskaya', 'skyscraper', { part_of: [20] }), typed(22, 'Mercury City Tower', 'office')]);
+    choose(/All kinds/, /Skyscrapers/);
+    fireEvent.click(screen.getByRole('button', { name: /Any type/ }));
+    const counts = () => within(screen.getByRole('menu')).getAllByRole('menuitemcheckbox').map(each => Number(each.textContent?.at(-1)));
+    expect(counts()).toEqual([2, 1, 1]);
+    cleanup();
+    show([typed(20, 'Seven Sisters', 'ensemble', { has_parts: true, leaf_count: 3 }), typed(21, 'Kotelnicheskaya', 'skyscraper', { part_of: [20] })]);
+    choose(/All kinds/, /Skyscrapers/);
+    fireEvent.click(screen.getByRole('button', { name: /Any type/ }));
+    expect(counts()).toEqual([1, 1, 1]);
+  });
+
+  it('puts the keyboard back on the row of the part that was closed', () => {
+    show(MOSCOW);
+    fireEvent.click(screen.getByRole('button', { name: /: Seven Sisters/, expanded: false }));
+    fireEvent.click(screen.getByRole('button', { name: 'Kotelnicheskaya' }));
+    act(() => reader.close());
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Kotelnicheskaya' }));
+  });
+
+  it('puts it on the place itself where that was pressed, though a part\'s row opened it before', () => {
+    // Over every kind the cathedral stands by itself too: its whole is no place of worship.
+    const worship = { kind_id: 4, kind_name: 'Places of worship', kind_priority: 4 };
+    reader.pins = { 40: [pin(41, 'Seville Cathedral'), pin(42, 'Alcázar')], 41: [pin(41, 'Seville Cathedral')] };
+    show([place(40, 'Cathedral, Alcázar and Archivo de Indias', towers, { has_parts: true, leaf_count: 2 }), place(41, 'Seville Cathedral', worship, { part_of: [40] })]);
+    fireEvent.click(screen.getByRole('button', { name: /: Cathedral, Alcázar/, expanded: false }));
+    const row = document.querySelector<HTMLElement>('[data-part="41"]')!;
+    fireEvent.click(row);
+    act(() => reader.close());
+    expect(document.activeElement).toBe(row);
+    const tile = document.querySelector<HTMLElement>('[data-place="41"]')!;
+    fireEvent.click(tile);
+    act(() => reader.close());
+    expect(document.activeElement).toBe(tile);
+  });
+
+  it('puts it back on the row that was pressed where two groups list the part', () => {
+    reader.pins = { ...reader.pins, 23: [pin(21, 'Kotelnicheskaya'), pin(33, 'Triumph Palace')] };
+    show([...MOSCOW, place(23, 'Towers of Moscow', towers, { has_parts: true, leaf_count: 2 })]);
+    for (const row of screen.getAllByRole('button', { name: /: (Seven Sisters|Towers of Moscow)/, expanded: false })) fireEvent.click(row);
+    for (const whole of ['20', '23']) {
+      const pressed = screen.getAllByRole('button', { name: 'Kotelnicheskaya' }).find(row => row.dataset.whole === whole)!;
+      fireEvent.click(pressed);
+      act(() => reader.close());
+      expect(document.activeElement).toBe(pressed);
+    }
+  });
+
+  it('unfolds among the places no longer there too', () => {
+    const gone = place(20, 'Seven Sisters', towers, { has_parts: true, leaf_count: 3, gone: true,
+      no_longer: { cause: 'place', ending: 'destroyed', until: null, tickable: true, kept_outside: false },
+    });
+    reader.noLonger = { ...STILL.noLonger, rows: [gone], open: new Set(['14:no-longer']) };
+    show(MOSCOW.slice(2));
+    fireEvent.click(screen.getByRole('button', { name: /: Seven Sisters/, expanded: false }));
+    expect(screen.getByRole('button', { name: 'Hilton' })).toBeInTheDocument();
+  });
+
+  it('leaves the part on the list where the points did not load, and the whole has none to unfold', () => {
+    reader.pins = {};
+    show(MOSCOW);
+    expect(listed()).toContain(21);
+  });
+
+  it('leaves the part on the list where its whole is not', () => {
+    show(MOSCOW.slice(1));
+    expect(listed()).toEqual([21, 22]);
   });
 });
 

@@ -31,7 +31,7 @@ import { dangerSelectSql } from './experienceDanger.js';
 import { findsOnViewCountSql } from './siteFinds.js';
 import { shownAddressSql } from './shownAddress.js';
 import { bboxIntersectsSql, type Bbox } from '../../db/bboxEnvelopes.js';
-import { pinsShownSql, readerPositionSql } from '../../db/placePins.js';
+import { pinsShownSql, readerPositionSql, wholesOfPinSql } from '../../db/placePins.js';
 import { castGroupSql, leafCountSql, showsPartsSql } from '../../db/visits.js';
 import { namingLivesSql } from '../../db/lifePlaceNames.js';
 import { namesALifeSql } from '../../db/lifeSubjects.js';
@@ -124,6 +124,8 @@ export function rowColumnsSql(
         ${showsPartsSql('e.id')} AS has_parts,
         -- The N of its "k of N": its offered leaves, null on a place with none (ADR-0206).
         ${leafCountSql('e.id')} AS leaf_count,
+        -- The wholes that draw its pin among their places, so a list that holds both reads it under one (#3268).
+        ${wholesOfPinSql('e')} AS part_of,
         e.image_url,
         -- Beside the picture, always: these are hosted by UNESCO and Wikimedia
         -- Commons, and the licences most of them carry ask one thing of a page

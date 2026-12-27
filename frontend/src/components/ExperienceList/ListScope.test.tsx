@@ -5,12 +5,22 @@ import { describe, expect, it, vi } from 'vitest';
 import { ListScope } from './ListScope';
 
 const at = (over: Partial<Parameters<typeof ListScope>[0]>) =>
-  render(<ListScope listed={12} total={12} followsMap hidesFolded={false} isCut={false} waiting={null} onToggle={vi.fn()} {...over} />);
+  render(<ListScope listed={12} total={12} points={12} followsMap hidesFolded={false} isCut={false} waiting={null} onToggle={vi.fn()} {...over} />);
 
 describe('ListScope', () => {
   it('offers a single place on the moved map in words', () => {
     at({ waiting: { onMap: 1, isAway: false, onCatchUp: vi.fn() } });
     expect(screen.getByRole('button', { name: 'List the one on it' })).toBeInTheDocument();
+  });
+
+  it.each([
+    [{ listed: 3, total: 3, points: 9 }, 'All 3 places on the map, at 9 points'],
+    [{ listed: 2, total: 3, points: 8 }, '2 of 3 places on the map, at 8 points'],
+    [{ listed: 3, total: 3, points: 3 }, 'All 3 places on the map'],
+    [{ listed: 3, total: 3, points: null }, 'All 3 places on the map'],
+  ])('says how many points the map marks where they are more than the places: %o', (over, words) => {
+    at(over);
+    expect(screen.getByRole('status')).toHaveProperty('textContent', words);
   });
 
   it('offers nothing while the map shows all of it', () => {
@@ -39,7 +49,7 @@ describe('ListScope', () => {
 describe('ListScope, of a region with more places than one list holds', () => {
   it('counts what is on the map, and never names the places read so far as the whole', () => {
     const onToggle = vi.fn();
-    const props = { listed: 48, total: 4681, isCut: true, hidesFolded: false, onToggle, waiting: null };
+    const props = { listed: 48, total: 4681, points: null, isCut: true, hidesFolded: false, onToggle, waiting: null };
     const { rerender } = render(<ListScope {...props} followsMap />);
     expect(screen.getByRole('status')).toHaveTextContent(/^48 places on the map$/);
     fireEvent.click(screen.getByRole('button', { name: 'List the best known' }));
