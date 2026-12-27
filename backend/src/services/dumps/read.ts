@@ -28,13 +28,13 @@ import { createReadStream } from 'node:fs';
 import { rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
-import { PassThrough, Transform, type Readable } from 'node:stream';
+import { PassThrough, Readable, Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { createGunzip } from 'node:zlib';
 import { dumpNamed, safeFileName, type DumpFile } from './catalog.js';
-import { downloadTo, downloadWhole, networkFailure, openStream, type NetworkFailure } from './fetch.js';
+import { bodyFailure, downloadTo, downloadWhole, networkFailure, openStream, type NetworkFailure } from './fetch.js';
 import { freeBytes, olderCopies, removeCopies } from './localCopies.js';
-import { bytesHeld } from './rangedDownload.js';
+import { bytesHeld, RangeEndedEarly } from './rangedDownload.js';
 import type { RunsWait } from './swapGuard.js';
 
 /** What a build does with the lines: kept only after `commit`, dropped by `abort`. */
@@ -514,6 +514,52 @@ async function feedChunks(
     text.on('error', () => undefined);
   }
   return consumer.lineCount();
+}
+
+/** The bytes `from` to `to` inclusive of a file on its host, all of them or a failure of the network's. */
+async function rangeOf(url: string, from: number, to: number, signal: AbortSignal): Promise<Buffer[]> {
+  const source = await openStream(url, signal, from, to);
+  const chunks: Buffer[] = [];
+  let bytes = 0;
+  try {
+    for await (const chunk of source as AsyncIterable<Buffer>) {
+      chunks.push(chunk);
+      bytes += chunk.length;
+    }
+  } catch (error) {
+    throw bodyFailure(url, error, signal);
+  } finally {
+    source.destroy();
+  }
+  if (bytes !== to - from + 1) throw new RangeEndedEarly(`${url}: ${bytes} bytes came of the ${to - from + 1} from byte ${from}`);
+  return chunks;
+}
+
+/**
+ * The text of the whole bzip2 streams that stand from byte `from` to byte `to`
+ * inclusive of a file on its host (ADR-0336), held in memory. The file's
+ * checksum says nothing of a part of it: the text is whole as far as every byte
+ * asked for came and the decoder reached a clean end. Whether it holds what the
+ * caller looked for is the caller's to check.
+ */
+export async function readStreams(file: DumpFile, from: number, to: number, signal: AbortSignal): Promise<string> {
+  const compressed = await rangeOf(file.url, from, to, signal);
+  const decoder = decompressor('bzip2');
+  const fed = pipeline(Readable.from(compressed), decoder.input as NodeJS.WritableStream, { signal });
+  // Awaited below, after the text: until then neither may go unhandled.
+  for (const stage of [fed, decoder.done]) stage.catch(() => undefined);
+  const text: Buffer[] = [];
+  try {
+    for await (const chunk of decoder.output as AsyncIterable<Buffer>) text.push(chunk);
+    // The decoder's own verdict first, as in `decode`.
+    await decoder.done;
+    await fed;
+  } catch (error) {
+    decoder.stop();
+    signal.throwIfAborted();
+    throw error instanceof DamagedFile ? new DamagedFile(`${file.fileName} from byte ${from}: ${error.message}`) : error;
+  }
+  return Buffer.concat(text).toString('utf8');
 }
 
 /** The verify build's consumer: counts the lines and keeps nothing. */

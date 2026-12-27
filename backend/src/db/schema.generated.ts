@@ -1421,6 +1421,48 @@ export interface PasswordResetLinksRow {
   created_at: Date;
 }
 
+/** The table `person_article_builds`. */
+export interface PersonArticleBuildsRow {
+  build_id: number;
+  dump_date: Date;
+  people: number;
+  articles: number;
+  kept_at: Date;
+}
+
+/** The table `person_article_parts`. */
+export interface PersonArticlePartsRow {
+  file_name: string;
+  looked_for: unknown;
+  redirects: number;
+  read_at: Date;
+}
+
+/** The table `person_article_staging`. */
+export interface PersonArticleStagingRow {
+  file_name: string;
+  person: string;
+  wiki: string;
+  title: string;
+  page_id: number;
+  revision: string;
+  revised_at: Date;
+  letters: number;
+  wikitext: string;
+}
+
+/** The table `person_articles`. */
+export interface PersonArticlesRow {
+  person: string;
+  wiki: string;
+  title: string;
+  page_id: number;
+  revision: string;
+  revised_at: Date;
+  letters: number;
+  wikitext: string;
+}
+
 /** The table `person_portraits`. */
 export interface PersonPortraitsRow {
   item: string;
@@ -2460,6 +2502,10 @@ export const RELATION_SCHEMAS = {
   osm_objects: "workbench",
   part_year_readings: "workbench",
   password_reset_links: "public",
+  person_article_builds: "workbench",
+  person_article_parts: "workbench",
+  person_article_staging: "workbench",
+  person_articles: "workbench",
   person_portraits: "public",
   place_ground_marks: "public",
   place_identifier_verdicts: "public",

@@ -39,7 +39,7 @@ export const UNESCO_DATA = 'https://data.unesco.org';
 export const DUMP_KEYS = [
   'wikidata-entities', 'enwiki-page', 'enwiki-page-props', 'enwiki-linktarget', 'enwiki-categorylinks',
   'pageviews-user', 'wikipedia-redirects', 'wikidata-redirects', 'wikivoyage-usage', 'wikivoyage-pages',
-  'wikipedia-articles', 'commons-files', 'osm-planet', 'gadm', 'unesco-whc001',
+  'wikipedia-articles', 'person-articles', 'commons-files', 'osm-planet', 'gadm', 'unesco-whc001',
 ] as const;
 export type DumpKey = typeof DUMP_KEYS[number];
 
@@ -268,6 +268,22 @@ export async function wikiRunWriting(read: TextReader, wiki: string, job: string
   return UNFINISHED_JOB.has(status.jobs?.[job]?.status ?? '') ? isoDate(dir) : null;
 }
 
+/** How the newest file one job of a wiki's runs writes is found: in the newest run that has finished the job. */
+function newestOfRuns(wiki: string, key: DumpKey, job: string, suffix: string, compression: DumpFile['compression']): Pick<DumpSource, 'resolve' | 'writing'> {
+  const base = `${WIKIMEDIA_DUMPS}/${wiki}`;
+  return {
+    async resolve(read, _size, only) {
+      for (const dir of datedDirectories(await read(`${base}/`)).slice(0, DIRECTORIES_TRIED)) {
+        if (only && !only(`${wiki}-${dir}-${suffix}`)) continue;
+        const file = await wikiRunFile(read, key, wiki, dir, job, suffix, compression);
+        if (file) return file;
+      }
+      return null;
+    },
+    writing: read => wikiRunWriting(read, wiki, job),
+  };
+}
+
 /** The file of one table in a Wikipedia edition's dump directory, as `wikiRunFile` finds it. */
 export async function wikipediaTableFile(
   read: TextReader, key: DumpKey, wiki: string, dir: string, job: string, table: string,
@@ -291,16 +307,7 @@ const wikivoyageUsage: DumpSource = {
   datedBy: 'day',
   isFileName: datedName('enwikivoyage-', 8, `-${USAGE_SUFFIX}`),
   readsAlso: name => /^[a-z_]+wikivoyage-\d{8}-(wbc_entity_usage|page)\.sql\.gz$/.test(name),
-  async resolve(read, _size, only) {
-    const base = `${WIKIMEDIA_DUMPS}/enwikivoyage`;
-    for (const dir of datedDirectories(await read(`${base}/`)).slice(0, DIRECTORIES_TRIED)) {
-      if (only && !only(`enwikivoyage-${dir}-${USAGE_SUFFIX}`)) continue;
-      const file = await wikiRunFile(read, 'wikivoyage-usage', 'enwikivoyage', dir, USAGE_JOB, USAGE_SUFFIX, 'gzip');
-      if (file) return file;
-    }
-    return null;
-  },
-  writing: read => wikiRunWriting(read, 'enwikivoyage', USAGE_JOB),
+  ...newestOfRuns('enwikivoyage', 'wikivoyage-usage', USAGE_JOB, USAGE_SUFFIX, 'gzip'),
 };
 
 /** The job that writes a wiki's page properties, among them each page's Wikidata item. */
@@ -373,20 +380,11 @@ function wikiTable(
   wiki: string, key: DumpKey, job: string, table: string, title: string, source: string,
   readsAlso?: (name: string) => boolean,
 ): DumpSource {
-  const base = `${WIKIMEDIA_DUMPS}/${wiki}`;
   return {
     key, source, title, datedBy: 'day',
     isFileName: datedName(`${wiki}-`, 8, `-${table}.sql.gz`),
     ...(readsAlso ? { readsAlso } : {}),
-    async resolve(read, _size, only) {
-      for (const dir of datedDirectories(await read(`${base}/`)).slice(0, DIRECTORIES_TRIED)) {
-        if (only && !only(`${wiki}-${dir}-${table}.sql.gz`)) continue;
-        const file = await wikipediaTableFile(read, key, wiki, dir, job, table);
-        if (file) return file;
-      }
-      return null;
-    },
-    writing: read => wikiRunWriting(read, wiki, job),
+    ...newestOfRuns(wiki, key, job, `${table}.sql.gz`, 'gzip'),
   };
 }
 
@@ -528,6 +526,42 @@ const wikipediaArticles: DumpSource = {
   isFileName: datedName('enwiki_content-', 8, '-00000.json.bz2'),
   readsAlso: name => searchIndexPartOf(name)?.index === 'content',
   resolve: firstIndexPart('enwiki', 'content'),
+};
+
+/**
+ * The job that joins the parts of a wiki's multistream dump into one file of
+ * all its articles and one index of them. The job before it,
+ * `articlesmultistreamdump`, writes the parts alone, each named by its page ids.
+ */
+export const MULTISTREAM_JOB = 'articlesmultistreamdumprecombine';
+const MULTISTREAM_ARTICLES = 'pages-articles-multistream.xml.bz2';
+const MULTISTREAM_INDEX = 'pages-articles-multistream-index.txt.bz2';
+
+/**
+ * A Wikipedia's articles in the run of `dir`, as one bzip2 file of streams of a
+ * hundred pages each, with the index of where each page's stream starts
+ * (ADR-0336), or null where the run has not finished them.
+ */
+export async function multistreamFiles(read: TextReader, wiki: string, dir: string): Promise<{ index: DumpFile; articles: DumpFile } | null> {
+  const file = (suffix: string) => wikiRunFile(read, 'person-articles', wiki, dir, MULTISTREAM_JOB, suffix, 'bzip2');
+  const [index, articles] = [await file(MULTISTREAM_INDEX), await file(MULTISTREAM_ARTICLES)];
+  return index && articles ? { index, articles } : null;
+}
+
+/**
+ * Where each article of a Wikipedia stands in the file of them all (ADR-0336).
+ * The build's own file is English Wikipedia's index; it reads the index of the
+ * other editions of the same run, and of each edition's articles only the
+ * streams that hold the people's.
+ */
+const personArticles: DumpSource = {
+  key: 'person-articles',
+  source: 'Wikipedia editions',
+  title: 'Index of the articles',
+  datedBy: 'day',
+  isFileName: datedName('enwiki-', 8, `-${MULTISTREAM_INDEX}`),
+  readsAlso: name => /^[a-z_]+wiki-\d{8}-pages-articles-multistream-index\.txt\.bz2$/.test(name),
+  ...newestOfRuns('enwiki', 'person-articles', MULTISTREAM_JOB, MULTISTREAM_INDEX, 'bzip2'),
 };
 
 /** The wiki whose files the catalogue's pictures are. */
@@ -731,6 +765,10 @@ const DUMP_WORDS: Record<DumpKey, Pick<DumpDescriptor, 'about' | 'how' | 'inputO
     about: 'The text of every Wikipedia article. Of the houses that may have been a famous person\'s, the first of each article is kept, with the people it links.',
     how: 'The weekly search index of 30 Wikipedias, about 170 GB, three files at a time. Each file is deleted once it is read. No checksum is published: the host\'s size and a clean end of the bzip2 stream verify each one.',
   },
+  'person-articles': {
+    about: 'Where each article stands in the file of all articles, for ten Wikipedias. The copy keeps the two longest articles about each of the world\'s most read people.',
+    how: 'Each of the ten indexes is verified by its published sha1. Of the articles, about 3 GB is fetched: only the parts that hold these people. A part counts once its bzip2 stream ends cleanly and it holds every article looked for.',
+  },
   'commons-files': {
     about: 'Every file of Wikimedia Commons, with what it is filed under. Of the pictures that may show a place of the catalogue or a plaque, the copy keeps what Commons says of them.',
     how: 'The weekly search index of the files, about 150 GB, three files at a time. Each file is deleted once it is read. No checksum is published: the host\'s size and a clean end of the bzip2 stream verify each one.',
@@ -763,6 +801,7 @@ const DESCRIPTORS: readonly DumpSource[] = [
   wikivoyageUsage,
   wikivoyagePages,
   wikipediaArticles,
+  personArticles,
   commonsFiles,
   planet,
   gadm,
