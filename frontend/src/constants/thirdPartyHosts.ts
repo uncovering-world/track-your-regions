@@ -23,8 +23,14 @@ export const THIRD_PARTIES: readonly ThirdParty[] = [
   {
     name: 'OpenStreetMap',
     hosts: ['tile.openstreetmap.org'],
-    what: 'The map itself, for the part you are looking at',
-    when: 'Whenever a map is on screen',
+    what: 'The map in the tools a curator or an administrator works with',
+    when: 'When one of those maps is on screen',
+  },
+  {
+    name: 'OpenFreeMap',
+    hosts: ['tiles.openfreemap.org'],
+    what: 'The streets, water and buildings of the part of the map you are looking at',
+    when: 'When you bring the map near enough to see them',
   },
   {
     name: 'OpenMapTiles',

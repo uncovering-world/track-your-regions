@@ -13,6 +13,7 @@ import { ExperienceProvider, useExperienceContext } from '../hooks/useExperience
 import { RegionsFailedNote } from './shared/RegionsFailedNote';
 import { ChunkBoundary } from './shared/ChunkBoundary';
 import { lazyChunk } from '../utils/lazyChunk';
+import { MAP } from '../theme/tokens';
 
 // The map is of this screen alone: Discover and the pages of text load without it.
 const loadRegionMap = () => import('./RegionMapVT').then(m => ({ default: m.RegionMapVT }));
@@ -66,6 +67,8 @@ function MapFrame({ panel, map }: { panel: ReactNode; map: (covered: number) => 
         inert={isPhone && stop === 'full'}
         style={{ '--map-covered': `${covered}px` } as CSSProperties}
         sx={{ position: { xs: 'absolute', sm: 'relative' }, inset: { xs: 0, sm: 'auto' }, flex: { sm: '1 1 0' }, minWidth: 0,
+          // What lies round the globe, there before the map is.
+          bgcolor: t => MAP[t.palette.mode].space,
           '& .maplibregl-ctrl-bottom-right, & .maplibregl-ctrl-bottom-left': { bottom: 'var(--map-covered)' } }}
       >
         {(!isPhone || height > 0) && map(covered)}

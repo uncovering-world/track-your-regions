@@ -42,6 +42,7 @@ import {
   worldHoverGlowLayer, worldHoverRingLayer,
 } from './experienceMarkers/worldPointLayers';
 import { EMPTY_FC, onGround, placesInHeat } from './experienceMarkers/layers';
+import { HEAT_SLOT, PLACES_SLOT } from '../constants/atlasStyle';
 import {
   queryForView, sameQuestion, type ViewportBounds,
 } from './experienceMarkers/worldPointsView';
@@ -244,7 +245,7 @@ export function WorldExperiencePoints({ kindId, kindNameOf }: WorldExperiencePoi
   return (
     <>
       <Source id={SOURCE_WORLD_POINTS} type="geojson" data={collection}>
-        {worldLayersFor(answer).map(layer => <Layer key={layer.id} {...onGround(layer, mode, places)} />)}
+        {worldLayersFor(answer).map(layer => <Layer key={layer.id} {...onGround(layer, mode, places)} beforeId={layer.type === 'heatmap' ? HEAT_SLOT : PLACES_SLOT} />)}
       </Source>
 
       <Source id={SOURCE_WORLD_HOVER} type="geojson" data={hoverDataRef.current}>

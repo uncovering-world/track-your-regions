@@ -118,31 +118,53 @@ export const DARK: Tokens = {
 };
 
 export interface MapTokens {
-  /** What shows through the faded street tiles, and tints them. */
+  /** The land under the streets, and what a contrast on the map is measured against. */
   land: string;
-  /** A region the traveller has been to: its fill and its edge. */
+  sea: string;
+  river: string;
+  wood: string;
+  /** The built-up land of a town, its buildings and their edge, and the streets between them. */
+  town: string;
+  building: string;
+  buildingEdge: string;
+  road: string;
+  /** A region the traveller has been to: its fill and edge, and its name on that fill. */
   been: string;
+  beenName: string;
+  beenHalo: string;
   /** The region on screen, and what the pointer is on. */
   ink: string;
   /** Every other region's edge and faint fill. */
   border: string;
+  /** A land's name, a water's, and the thin glow that parts either from the relief. */
+  name: string;
+  water: string;
+  halo: string;
   /** Where places are dense, from few to many: madder, which neither a visit nor the sea is drawn in. */
   heat: readonly [string, string, string, string, string, string];
+  /** What is round the globe. */
+  space: string;
 }
 
-/** The colours of the region layers, over the street tiles as `CALM_MAP_STYLES` draws them in each theme. */
+/** The colours of the traveller's map, over the ground `ATLAS_MAP_STYLES` draws in each theme. */
 export const MAP: Record<'light' | 'dark', MapTokens> = {
-  light: { land: '#f2f0e9', been: '#2b8550', ink: '#20241f', border: '#8a887c',
-    heat: ['#eadbb9', '#e5c8a3', '#dbaf8b', '#cb9274', '#b6715c', '#964c44'] },
-  dark: { land: '#16242e', been: '#7cc48a', ink: '#f0ede2', border: '#7b8890',
-    heat: ['#3f4239', '#544a3b', '#6f563f', '#8f6846', '#b48152', '#dba567'] },
+  light: {
+    land: '#eeead4', sea: '#c3dce0', river: '#7fb0c0', wood: '#cddbb0', town: '#e6d8bd', building: '#cfb691', buildingEdge: '#a98b66', road: '#fbf7ea',
+    been: '#1f6b41', beenName: '#0d3a20', beenHalo: '#a9c79f', ink: '#2a2620', border: '#9a634b', name: '#6b3f2a', water: '#1f6480', halo: '#f1ead4', space: '#e9eeeb',
+    heat: ['#eadbb9', '#e5c8a3', '#dbaf8b', '#cb9274', '#b6715c', '#964c44'],
+  },
+  dark: {
+    land: '#2d3a35', sea: '#1b3b47', river: '#3d7385', wood: '#2f4a3c', town: '#46473f', building: '#6a6557', buildingEdge: '#8a8371', road: '#5d5b50',
+    been: '#8fd19b', beenName: '#eefbea', beenHalo: '#2c4a38', ink: '#f0ede2', border: '#b39a80', name: '#ecdcc0', water: '#93bfca', halo: '#26332f', space: '#141d22',
+    heat: ['#3f4239', '#544a3b', '#6f563f', '#8f6846', '#b48152', '#dba567'],
+  },
 };
 
 /**
  * The line round the one place that is open. On the map only, one at a time,
  * and one value for both themes, which reads on either ground.
  */
-export const OPEN_PLACE = '#c0563f';
+export const OPEN_PLACE = '#cb6147';
 
 /**
  * A place on the map: ink, and green once the traveller has been. One value for both themes, since
@@ -160,9 +182,9 @@ export const SPECK = '#7d8079';
  * who sees no green still tells them; a street, drawn half through, is told by its width as well.
  */
 export const GROUND: Record<'light' | 'dark', { place: string; been: string }> = {
-  light: { place: '#20241f', been: '#2e9b57' },
+  light: { place: '#20241f', been: '#2d9855' },
   dark: { place: '#f0ede2', been: '#2e9b57' },
 };
 
 /** The ring round the place under the pointer, read on either ground. */
-export const HOVERED_PLACE = '#4f7f99';
+export const HOVERED_PLACE = '#5787a2';

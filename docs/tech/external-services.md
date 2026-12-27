@@ -64,7 +64,8 @@ the policy page is the authority.
 | Nominatim | live, interactive; the API contract lane reads two routes once a run | yes | — |
 | Overpass API and its mirrors | live, fallback | yes | — |
 | QLever (OSM planet) | live, small batches | yes | — |
-| tile.openstreetmap.org | browser | **no** (the app depends on it) | #651 |
+| tiles.openfreemap.org | browser, near only | yes | — |
+| tile.openstreetmap.org | browser, curators' and administrators' maps | **no** (those maps depend on it) | #651 |
 | CARTO basemap style | browser | **no** (no key) | #651 |
 | fonts.openmaptiles.org | browser | no terms published | — |
 | tiles.maps.eox.at (EOxCloudless) | browser, on a curator's switch | yes (non-commercial, credited) | — |
@@ -358,8 +359,22 @@ reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
   cached, since each becomes its record's view at once.
 - *Complies.*
 
+**OpenFreeMap** (`tiles.openfreemap.org/planet`, `AtlasStreets` in
+`frontend/src/components/regionMap/AtlasLayers.tsx`). It gives the traveller's map its streets, waters, woods,
+buildings and local names from zoom 8; the ground before that is ours (ADR-0315). Only the tiles are
+asked for: the style, the letters and the colours are our own.
+- *Rules* ([OpenFreeMap](https://openfreemap.org/), [terms](https://openfreemap.org/tos/)): no key, no
+  registration and no limit on requests, commercial use included; provided as it is, with no promise
+  of uptime. The credit is "OpenFreeMap © OpenMapTiles Data from OpenStreetMap", and MapLibre may add
+  it by itself.
+- *Credit:* `STREETS_ATTRIBUTION`, linked to all three and in the corner from the map's creation.
+- *Caching:* a tile's address carries the date of its build and is kept by the browser for years.
+- *When it does not answer:* the map keeps its relief, its regions and its places, without streets.
+- *Headless runs:* none asks it, as with OpenStreetMap's own tiles below.
+- *Complies.*
+
 **tile.openstreetmap.org** (the raster source in `frontend/src/constants/mapStyles.ts`, and
-`LocationPicker`'s own style).
+`LocationPicker`'s own style). The traveller's map does not ask it for anything (ADR-0315).
 - *Rules* ([tile usage policy](https://operations.osmfoundation.org/policies/tiles/)):
   - HTTPS and a valid Referer;
   - honour the cache headers;
@@ -394,7 +409,7 @@ admin and editor maps that name it: `CoverageMapPreview`, `GapAnalysis`'s `COVER
 - ***Does not comply***: no key is sent. The style credits OpenStreetMap and CARTO itself. Recorded
   on #651, which chooses the basemap.
 
-**fonts.openmaptiles.org** (the glyphs of `MAP_STYLE` and `CvMatchMap.tsx`). The host publishes no
+**fonts.openmaptiles.org** (the glyphs of `MAP_STYLE` and `CvMatchMap.tsx`; the traveller's map asks it for none, `ATLAS_MAP_STYLES`). The host publishes no
 terms and no limits, and describes itself as the glyph backend for open map styles.
 
 **tiles.maps.eox.at** (`SATELLITE_MAP_STYLE` in `frontend/src/constants/mapStyles.ts`, the point

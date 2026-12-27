@@ -1,0 +1,41 @@
+import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec';
+import { describe, expect, it } from 'vitest';
+import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, HEAT_SLOT, nearNames, PLACES_SLOT, seaNames, STREETS, STREETS_ATTRIBUTION, STREETS_FROM, STREETS_SLOT, streetLayers } from './atlasStyle';
+import { MAPLIBRE_ATTRIBUTION, OSM_ATTRIBUTION } from './mapStyles';
+
+describe.each(['light', 'dark'] as const)("the traveller's map in the %s theme (ADR-0315)", (mode) => {
+  const style = ATLAS_MAP_STYLES[mode];
+
+  it('is a style MapLibre can read, with the streets and the names on it', () => {
+    const layers = [...style.layers, ...streetLayers(mode), seaNames(mode), ...nearNames(mode)];
+    const sources = { ...style.sources, [STREETS]: { type: 'vector', url: 'https://example.com/planet' } };
+    expect(validateStyleMin({ ...style, sources, glyphs: 'https://example.com/{fontstack}/{range}.pbf', layers } as never).map(({ message }) => message)).toEqual([]);
+  });
+
+  it('asks nobody outside for anything until the map comes near', () => {
+    expect(JSON.stringify(style.sources)).not.toContain('openfreemap');
+    expect(style.sources.relief.tiles[0]).toContain(`/ground-${mode}/`);
+    for (const layer of [...streetLayers(mode), ...nearNames(mode)]) expect([layer.id, layer.minzoom! >= STREETS_FROM]).toEqual([layer.id, true]);
+  });
+
+  it('keeps the relief until the streets have come in, so no zoom shows neither', () => {
+    const relief = style.layers.find(({ id }) => id === 'relief')!;
+    expect(relief.maxzoom).toBeGreaterThan(STREETS_FROM + 1);
+  });
+
+  it('keeps the heat on the relief, the streets over it, and the regions under the names', () => {
+    expect(style.layers.slice(-4).map(({ id }) => id)).toEqual(['relief', HEAT_SLOT, STREETS_SLOT, PLACES_SLOT]);
+  });
+});
+
+describe('the credits of the traveller\'s map', () => {
+  it('name OpenStreetMap, whose data the streets are, and who draws and serves them', () => {
+    expect(STREETS_ATTRIBUTION).toContain(OSM_ATTRIBUTION);
+    expect(STREETS_ATTRIBUTION).toContain('OpenMapTiles');
+    expect(STREETS_ATTRIBUTION).toContain('OpenFreeMap');
+  });
+
+  it("are in the corner from the map's creation (#2364)", () => {
+    expect(ATLAS_ATTRIBUTION_CONTROL).toEqual({ compact: false, customAttribution: [MAPLIBRE_ATTRIBUTION, STREETS_ATTRIBUTION] });
+  });
+});

@@ -17,16 +17,15 @@ import type { AnchorPoint, FocusBbox } from '../../api/regions';
 /** The least zoom the whole world is shown at. */
 export const WORLD_ZOOM = 1;
 
-/** The side of the whole world at zoom 0, in CSS pixels: MapLibre's tile size. */
-const WORLD_SIZE_AT_ZOOM_0 = 512;
+/** Where the globe is turned to when it shows the whole world: Europe and Africa, with the Arctic out of the way. */
+export const WORLD_MIDDLE = { longitude: 15, latitude: 28 };
+/** The globe's width at zoom 0, in CSS pixels, and how much of the map's shorter side it fills. */
+const GLOBE_AT_ZOOM_0 = 157;
+const GLOBE_FILLS = 0.92;
 
-/**
- * The zoom at which the map shows the whole world once: `WORLD_ZOOM`, or more on
- * a container wider or taller than the world drawn at that zoom (1 024 px at zoom
- * 1, doubling per level), so a wide screen shows no continent twice.
- */
+/** The zoom at which the whole globe stands in the map with a little air round it. */
 export function wholeWorldZoom({ clientWidth, clientHeight }: Pick<HTMLElement, 'clientWidth' | 'clientHeight'>): number {
-  return Math.max(WORLD_ZOOM, Math.log2(Math.max(clientWidth, clientHeight) / WORLD_SIZE_AT_ZOOM_0));
+  return Math.max(WORLD_ZOOM, Math.log2((Math.min(clientWidth, clientHeight) * GLOBE_FILLS) / GLOBE_AT_ZOOM_0));
 }
 
 /** The room left round a framed selection: the usual 60 or 100 px, and less on a phone's low map, where it would take most of it. */
@@ -64,7 +63,7 @@ export function selectionDuration(map: Pick<MapRef, 'getZoom' | 'getContainer'>,
  */
 export function openingView(area: HTMLElement | null, box: FocusBbox | null | undefined, covered = 0) {
   const padding = { top: 0, right: 0, left: 0, bottom: covered };
-  if (!area || !box) return { longitude: 0, latitude: 15, zoom: area ? wholeWorldZoom(area) : WORLD_ZOOM, padding };
+  if (!area || !box) return { ...WORLD_MIDDLE, zoom: area ? wholeWorldZoom(area) : WORLD_ZOOM, padding };
   const { bounds, maxZoom } = boxToFrame(box);
   const room = framePadding({ getContainer: () => area }, 60);
   const high = room + covered / 2;
@@ -296,7 +295,7 @@ export function useMapInteractions({
 
     if (isCustomWorldView && prevRegionIdRef.current !== undefined && currentRegionId === null) {
       mapRef.current.flyTo({
-        center: [0, 15],
+        center: [WORLD_MIDDLE.longitude, WORLD_MIDDLE.latitude],
         zoom: wholeWorldZoom(mapRef.current.getContainer()),
         duration: 500,
       });

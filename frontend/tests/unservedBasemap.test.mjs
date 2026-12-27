@@ -5,6 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { OSM_RASTER_SOURCE } from '../src/constants/mapStyles';
+import atlasLayers from '../src/components/regionMap/AtlasLayers.tsx?raw';
 import playwrightConfig from '../playwright.config';
 import lighthouseRunner from '../perf/lighthouse.mjs?raw';
 import {
@@ -12,13 +13,14 @@ import {
 } from './unservedBasemap.mjs';
 
 describe('the basemap no headless run asks', () => {
-  it('covers every host the maps draw OpenStreetMap\'s tiles from', () => {
-    const hosts = OSM_RASTER_SOURCE.tiles.map((url) => new URL(url.replace(/\{[a-z]\}/g, '0')).hostname);
+  it('covers every host outside the maps draw their tiles from', () => {
+    const tiles = [...OSM_RASTER_SOURCE.tiles, /url="(https:[^"]+)"/.exec(atlasLayers)[1]];
+    const hosts = tiles.map((url) => new URL(url.replace(/\{[a-z]\}/g, '0')).hostname);
     for (const host of hosts) expect(UNSERVED_BASEMAP_HOSTS).toContain(host);
   });
 
   it('tells Chrome each of those hosts does not resolve', () => {
-    expect(NO_UNSERVED_BASEMAP_FLAG).toBe('--host-resolver-rules=MAP tile.openstreetmap.org ~NOTFOUND');
+    expect(NO_UNSERVED_BASEMAP_FLAG).toBe('--host-resolver-rules=MAP tile.openstreetmap.org ~NOTFOUND, MAP tiles.openfreemap.org ~NOTFOUND');
   });
 
   it('adds the switch to a run\'s flags, and refuses resolver rules it would replace', () => {

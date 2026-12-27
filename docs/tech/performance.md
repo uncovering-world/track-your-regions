@@ -682,6 +682,24 @@ timings are not comparable; their bytes are.
 Across the three runs TBT was 848–957 ms on the first page and 665–817 ms on
 the last. Every budget was met, the `warn` lines included.
 
+### The drawn ground — 2026-12-24
+
+The traveller's map draws relief of our own (ADR-0315), which Martin serves from
+the files the recipe in `martin/ground/` draws, where it drew OpenStreetMap's raster tiles. What a
+page asks of it as it opens, in a window of 1350 × 940:
+
+| Page | tiles | bytes |
+|------|-------|-------|
+| the world | 11 | 150 kB |
+| Europe | 10 | 139 kB |
+| Austria | 4 | 91 kB |
+| Wien | 1 | 33 kB |
+
+The seas' names bring the italic face, 15.8 kB. The streets come from
+OpenFreeMap once the map is near a city, and no lane fetches them
+(`UNSERVED_BASEMAP_HOSTS`). The relief is ours to serve, so it
+counts toward a page's `requests-except:openstreetmap.org` lines (ADR-0118).
+
 ### A region's header paints before its map starts — 2026-12-14
 
 `perf:local` measured Europe (`/wv/5/r/6737`) in two modes over the same
@@ -1208,7 +1226,7 @@ unmeasured rather than measured — the number is left standing, named as stale,
 because re-running a pair whose spread is over a second would buy a different
 number rather than a better one. This file's own rule is that a figure from
 another day is not comparable; the same holds for a figure from another build,
-and #915 is where the question continues, so its entry below says so too.
+and #3692 is where the question continues, so its entry below says so too.
 
 **Read the TBT figures with their spread.** `main`'s three runs were 1 907,
 2 188 and 3 017 ms — a range of 1 110 ms, comparable to the 487 ms difference
@@ -1239,7 +1257,7 @@ hypotheses were measured and two of them died:
   viewport-sized heat framebuffer each frame while the page loads, on a 2016
   laptop's integrated GPU. Reducing it means drawing something other than a
   heatmap at world zoom, which is a change to the feature rather than a tuning
-  of it. #915 carries that question, now with these three results in it.
+  of it. #3692 carries that question, now with these three results in it.
 
 **Two things were fixed rather than recorded**, and both came out of this pair:
 
@@ -1301,7 +1319,7 @@ answered, and this is the honest thing to write after.
 the first screen — nothing can be under the pointer before the reader moves it —
 but mounting them on first hover costs a re-render exactly where the hover path
 exists to avoid one, and a ring that misses the first pin. It is a candidate on
-#915 rather than a change made blind.
+#3692 rather than a change made blind.
 
 The three probe rows the lane now carries for this endpoint were not captured on
 this pair: the Lighthouse step's first pass failed the byte budget and stopped
@@ -1724,27 +1742,19 @@ long tasks behind the TBT and the request behind a byte budget.
 
 Filed, and linked here so the baseline is read with them in mind:
 
-- #651 — the basemap is OpenStreetMap's public tile server, and on a page
-  whose map sits inside a region it is the largest thing on the wire.
-  Measured on the fixture's region and card pages (in the lane since
-  #669): 392 kB to 1.64 MB over 26–52 tile requests across the runs of #669,
-  #1641, #1644 and #1646, against 4.0 kB of this repository's own vector
-  tiles and 13.7 kB from the backend. That spread is why those pages gate on
-  everything but the basemap and only read their totals at `warn`
-  (ADR-0118). The map view and Discover sit at world zoom and pay a fraction
-  of it, 51 kB and 122 kB, but those tiles also move by up to 1.7 kB between
-  runs, more than a byte line's headroom was over the page, so they gate the
-  same way since #2290 (§ Budgets and the ratchet rule).
+- #651 — Discover's, the curators' and the admins' maps still draw OpenStreetMap's public
+  raster tiles. The traveller's map does not (§ The drawn ground).
 - #551 — the region tile LOD ladder: a z3 tile costs hundreds of
   milliseconds of Postgres time for a few kilobytes. The first known breach
   on the backend side; the probe's row for `tile_world_view_root_regions/3/4/2`
   is its number.
 - #560 — island specks survive simplification and bloat cold tiles.
-- #915 — the map root's first screen blocks longer for the world layer (#910).
+- #3692 — the map's first screen blocks longer than before its redesign, and
+  the world layer (#910) is a part of that.
   The controlled pair above measured 2 188 → 2 675 ms, **on a build that
   predates the mounting gate** that the fixture lane then forced and the runner
   priced at 158 ms; what the layer costs this page now is therefore unmeasured,
-  and the first thing #915 needs is a fresh pair rather than that number. Three
+  and the first thing #3692 needs is a fresh pair rather than that number. Three
   hypotheses were tested on the old build and hold regardless of it. It is not the bytes, not the transport, and not the number of
   points. What is left is the heatmap's viewport-sized framebuffer, which the
   same layer cost over a vector tile source too, so it is a question about
