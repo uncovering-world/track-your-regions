@@ -45,6 +45,28 @@ describe('the line a person says of a stated address (ADR-0312 decision 1)', () 
     expect(lineOf(value, place(['Fremantle', 'Budapest', 'Washington, D.C.', 'NW']))).toEqual({ line });
   });
 
+  it.each([
+    'Rua das Janelas Verdes 1249 - 017', 'Rua das Janelas Verdes 1249-017 Lisboa', 'Rua das Janelas Verdes, 1249 – 017, Lisboa', '1249 - 017 Lisboa, Rua das Janelas Verdes',
+  ])('takes no Portuguese postcode for a house number, however its hyphen is typed: %s', (value) => {
+    expect(lineOf(value, place(['Lisboa']), 'pt')).toEqual({ line: 'Rua das Janelas Verdes' });
+  });
+
+  it('keeps a number that only looks like half of one', () => {
+    expect(lineOf('San Polo, 2794 - 30125 Venezia (VE)')).toEqual({ line: 'San Polo, 2794' });
+    expect(lineOf('Rua Augusta 12 - 14, 1100-053 Lisboa', place(['Lisboa']), 'pt')).toEqual({ line: 'Rua Augusta 12, 14' });
+  });
+
+  it("drops the place's own name before its street, and only where a street's word follows it", () => {
+    const czartoryski = place(['Kraków'], ['Czartoryski Museum', 'Museo Czartoryski']);
+    expect(lineOf('Museo Czartoryski ul. Św. Jana 19, 31-017', czartoryski, 'pl')).toEqual({ line: 'ul. Św. Jana 19' });
+    expect(lineOf('Museo Czartoryski ul.Pijarska 15', czartoryski, 'pl')).toEqual({ line: 'ul.Pijarska 15' });
+    // The street is called by the place's name, or by more than it.
+    expect(lineOf('Hampton Court Road 5', place([], ['Hampton Court']))).toEqual({ line: 'Hampton Court Road 5' });
+    expect(lineOf('Londres 247', place([], ['Londres']))).toEqual({ line: 'Londres 247' });
+    // Another's name before the street is not the place's own.
+    expect(lineOf('Muzeum Narodowe ul. Pijarska 15', czartoryski, 'pl')).toEqual({ line: 'Muzeum Narodowe ul. Pijarska 15' });
+  });
+
   it('cuts the province, the city and the district off an address written with no spaces', () => {
     expect(lineOf('東京都台東区池之端1-4-24')).toEqual({ line: '池之端1-4-24' });
     expect(lineOf('〒921-8023　石川県金沢市千日町3-22')).toEqual({ line: '千日町3-22' });

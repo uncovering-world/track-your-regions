@@ -7351,6 +7351,8 @@ or by a house's number, with that number and the house's own name before it.
 | 624600, Свердловская обл, Алапаевск г, ул. Ленина, д. 30 | ул. Ленина, д. 30 |
 | Obere Hauptstraße, Rohrau 25 | Obere Hauptstraße 25, as the house lies in Rohrau |
 | Hauptstraße, Kierling 187 | none: the number may be the street's or the village's |
+| Rua das Janelas Verdes 1249 - 017 | Rua das Janelas Verdes, as the number is a postcode |
+| Museo Czartoryski ul. Św. Jana 19, 31-017 | ul. Św. Jana 19: the place's own name goes where a street's word follows it |
 | 3400 Hillerød; Isola Caprera, La Maddalena | none: no street |
 | Żelazowa Wola 15, 96-503 Sochaczew | none: the village with a number |
 | Hampton Court Palace, East Molesey KT8 9AU | none: the place's own name |
