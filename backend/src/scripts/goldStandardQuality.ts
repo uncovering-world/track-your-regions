@@ -69,7 +69,7 @@ async function draw(city: string, argv: string[]): Promise<void> {
   const get = reader(api);
   const cards = await readCards(get, viewWants(read.city, read.subjects, read.alignment).places, log);
   const lists = await readOwnLists(get, cards);
-  const view = viewCity(read.city, read.subjects, read.registry, read.alignment,
+  const view = viewCity(read,
     { cards, lists: new Map([...lists].map(([id, list]) => [id, listIds(list)])), works: new Map() });
   const compare = reportOf(read);
 

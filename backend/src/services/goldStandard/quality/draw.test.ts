@@ -9,14 +9,15 @@ import type { CityReport, FieldReport } from '../compare/report.js';
 import type { CatalogueSubject } from '../compare/types.js';
 import type { ListRow, RegionList } from '../publicReads.js';
 import type { GoldSubject } from '../validate.js';
-import { VIEW_CHECKS, type ViewCheck } from '../view/view.js';
+import type { ViewCheck } from '../view/check.js';
+import { VIEW_CHECKS } from '../view/view.js';
 import { drawIds, drawStrata, goldJudgements, listedPlaces, sampleSize, Z_95, type GoldOutcomes } from './draw.js';
 
 /** Rome's survey circle (db/catalogue-coverage/regions.jsonl). */
 const ROME = { lat: 41.9, lon: 12.49, radius_km: 35 };
 
 function row(id: number, kind: string, at: { lat: number; lon: number } | null = { lat: 41.9, lon: 12.49 }, extra: Partial<ListRow> = {}): ListRow {
-  return { id, name: `Place ${id}`, kind_name: kind, latitude: at?.lat ?? null, longitude: at?.lon ?? null, image_url: null, gone: false, ...extra };
+  return { id, name: `Place ${id}`, kind_id: 5, kind_name: kind, latitude: at?.lat ?? null, longitude: at?.lon ?? null, image_url: null, gone: false, in_danger: false, danger_since: null, ...extra };
 }
 
 function list(id: number, parts: Partial<Omit<RegionList, 'id' | 'name'>>): RegionList {
@@ -125,7 +126,7 @@ describe('goldJudgements', () => {
     sort: 'place', id, name: `Place ${id}`, names: [], ids: { wikidata: [], whc: [], osm: [] }, point: null, statements: {}, kinds: {},
   });
   const field = (name: string, cases: FieldReport['cases']): FieldReport => ({ name, goldClass: 'strict', counts: {} as FieldReport['counts'], cases });
-  const check = (name: string, cases: ViewCheck['cases']): ViewCheck => ({ name, field: '', goldClass: 'strict', counts: { agree: 0, differ: 0, missing: 0 }, cases, notes: [] });
+  const check = (name: string, cases: ViewCheck['cases']): ViewCheck => ({ name, field: '', goldClass: 'strict', counts: { agree: 0, differ: 0, missing: 0 }, cases, declared: true, apart: [], notes: [] });
   const said = { goldSays: 'g', catalogueSays: 'c' };
   const shown = { goldSays: 'g', viewShows: 'v' };
 

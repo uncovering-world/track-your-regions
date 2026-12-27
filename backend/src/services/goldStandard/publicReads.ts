@@ -4,6 +4,7 @@
  * default. The reads are paced under the public read limit, sixty a minute from one address.
  */
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
+import type { EndMark } from './view/cardFacts.js';
 import type { CardRead } from './view/view.js';
 
 const DEFAULT_API = 'http://localhost:3001/api';
@@ -38,6 +39,7 @@ export function reader(api: string): PublicGet {
 export interface ListRow {
   id: number;
   name: string;
+  kind_id: number;
   kind_name: string;
   latitude: number | null;
   longitude: number | null;
@@ -45,6 +47,10 @@ export interface ListRow {
   focus?: { anchorPoint: [number, number] };
   image_url: string | null;
   gone: boolean;
+  in_danger: boolean;
+  danger_since: number | null;
+  /** only in the section of what ended */
+  no_longer?: EndMark;
 }
 
 /** A region's list as a traveller meets it: the first screen, the tail behind it, the section of what no longer stands. */

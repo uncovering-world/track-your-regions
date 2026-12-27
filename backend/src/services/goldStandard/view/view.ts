@@ -7,15 +7,17 @@
  * of each region a card names as its own, and the works on a venue's card. This module only judges them.
  */
 import { isOpenEnd } from '../edtf.js';
-import { statementsOf, statementValue } from '../fileSchema.js';
+import { statementValue } from '../fileSchema.js';
 import type { GoldRegistry } from '../registry.js';
 import type { GoldSubject } from '../validate.js';
 import { foldName, goldNames, wholesOf, type Alignment } from '../compare/align.js';
 import { commonsFile } from '../compare/catalogue.js';
 import { table, wholesAbove } from '../compare/report.js';
+import { factChecks, type CardFacts, type FactsAsked, type RowFacts, type SeenPlace } from './cardFacts.js';
+import { Check, statements, type ViewCase, type ViewCheck } from './check.js';
 
 /** What a place's card shows, of what this check reads (GET /api/experiences/:id). */
-export interface CardRead {
+export interface CardRead extends CardFacts {
   id: number;
   name: string;
   image_url: string | null;
@@ -28,7 +30,11 @@ export interface CardRead {
 }
 
 /** Where a region's list shows its places: the first screen, the tail behind it, the section of what no longer stands. */
-export interface ListRead { name: string; head: Set<number>; tail: Set<number>; noLonger: Set<number> }
+export interface ListRead {
+  name: string; head: Set<number>; tail: Set<number>; noLonger: Set<number>;
+  /** what each place's rows say beside where they stand */
+  facts: Map<number, RowFacts>;
+}
 
 /** A work on a venue's card (GET /api/experiences/:id/treasures). */
 export interface WorkRead { id: number; is_iconic: boolean }
@@ -38,22 +44,6 @@ export interface ViewReads {
   cards: Map<number, CardRead>;
   lists: Map<number, ListRead>;
   works: Map<number, WorkRead[]>;
-}
-
-export type ViewOutcome = 'agree' | 'differ' | 'missing';
-
-export interface ViewCase { gold: string; outcome: ViewOutcome; goldSays: string; viewShows: string }
-
-/** One check: the gold field it reads its expectation from, and that field's class. */
-export interface ViewCheck {
-  name: string;
-  field: string;
-  goldClass: string;
-  counts: Record<ViewOutcome, number>;
-  /** every subject's outcome, an agreement too: the report prints the others, the quality sheet reads them all */
-  cases: ViewCase[];
-  /** what the check saw beside its outcomes */
-  notes: string[];
 }
 
 /** The ids a found subject has in the catalogue, by gold key: a place's and a work's. */
@@ -72,11 +62,6 @@ function keyOf(reference: string, city: string): string {
   return reference.includes('/') ? reference : `${city}/${reference}`;
 }
 
-function statements(subject: GoldSubject, field: string): unknown[] {
-  return statementsOf((subject.data.statements as Record<string, unknown>)[field])
-    .filter((statement) => !(statement as { withdrawn?: true }).withdrawn);
-}
-
 /** Whether the gold says the place no longer stands: it has periods of standing, and none of them is open. */
 export function noLongerStands(subject: GoldSubject): boolean {
   const stood = statements(subject, 'stood');
@@ -89,22 +74,6 @@ export function venuesToday(work: GoldSubject): string[] {
     .filter((statement) => isOpenEnd((statement as { until?: string }).until))
     .map(statementValue).filter((value): value is string => typeof value === 'string')
     .map((reference) => keyOf(reference, work.city));
-}
-
-class Check {
-  readonly counts: Record<ViewOutcome, number> = { agree: 0, differ: 0, missing: 0 };
-  readonly cases: ViewCase[] = [];
-  readonly notes: string[] = [];
-  constructor(readonly name: string, readonly field: string, readonly goldClass: string) {}
-
-  add(gold: string, outcome: ViewOutcome, goldSays: string, viewShows: string): void {
-    this.counts[outcome] += 1;
-    this.cases.push({ gold, outcome, goldSays, viewShows });
-  }
-
-  result(): ViewCheck {
-    return { name: this.name, field: this.field, goldClass: this.goldClass, counts: this.counts, cases: this.cases, notes: this.notes };
-  }
 }
 
 /** The regions whose own lists hold the card's place: the leaves it is placed in. */
@@ -124,6 +93,18 @@ function listedAs(card: CardRead, reads: ViewReads, gone: boolean): { where: 'he
     if (list) return { where, region: list.name };
   }
   return { where: 'absent', region: own.map((region) => region.name).join(', ') || 'no region' };
+}
+
+/** What the rows of a place on its own regions' lists say of it, taken together; null where no list shows it. */
+function rowFacts(card: CardRead, reads: ViewReads): RowFacts | null {
+  return ownRegions(card).map((region) => reads.lists.get(region.id)?.facts.get(card.id))
+    .reduce<RowFacts | null>((held, row) => (row ? joinRows(held, row) : held), null);
+}
+
+/** Two rows of one place as one: a place has a row in each kind, and its mark of delisting only in the one that lost it. */
+export function joinRows(one: RowFacts | null, other: RowFacts): RowFacts {
+  if (!one) return other;
+  return { inDanger: one.inDanger || other.inDanger, dangerSince: one.dangerSince ?? other.dangerSince, delisted: one.delisted ?? other.delisted };
 }
 
 const WHERE = { head: 'on the list', tail: 'in the list\'s tail', noLonger: 'under "no longer there"', absent: 'on no list' };
@@ -203,10 +184,12 @@ function classOf(registry: GoldRegistry, field: string): string {
   return registry.fields[field]?.goldClass ?? 'strict';
 }
 
+/** What the view asks of a city's reading (`readCity`). */
+export interface ViewedCity extends FactsAsked { city: string; subjects: Map<string, GoldSubject>; alignment: Alignment }
+
 /** Judge the reads against the gold, check by check. */
-export function viewCity(
-  city: string, subjects: Map<string, GoldSubject>, registry: GoldRegistry, alignment: Alignment, reads: ViewReads,
-): ViewCheck[] {
+export function viewCity(read: ViewedCity, reads: ViewReads): ViewCheck[] {
+  const { city, subjects, registry, alignment } = read;
   const listed = new Check(VIEW_CHECKS.listed, 'stood', classOf(registry, 'stood'));
   const name = new Check(VIEW_CHECKS.name, 'name', classOf(registry, 'name'));
   const picture = new Check(VIEW_CHECKS.picture, 'picture', classOf(registry, 'picture'));
@@ -216,6 +199,7 @@ export function viewCity(
   const iconic = new Check(VIEW_CHECKS.iconic, 'iconic', classOf(registry, 'iconic'));
   const { places, works: workIds } = foundIds(alignment);
   const tally = new Map<string, number>();
+  const seen: SeenPlace[] = [];
   for (const [key, id] of places) {
     const subject = subjects.get(key)!;
     if (subject.city !== city) continue;
@@ -226,6 +210,7 @@ export function viewCity(
     checkName(name, label, subject, card);
     checkPicture(picture, credit, label, subject, card);
     checkWhole(whole, label, subject, card, places);
+    seen.push({ label, subject, card, row: rowFacts(card, reads) });
   }
   // which part of the list is not this check's to judge: the coverage report asks it of each survey entry
   listed.notes.push(`On the first screen ${tally.get('head') ?? 0}, in the tail ${tally.get('tail') ?? 0}, under "no longer there" ${tally.get('noLonger') ?? 0}.`
@@ -234,7 +219,7 @@ export function viewCity(
     const work = subjects.get(key)!;
     if (work.city === city) checkWork(works, iconic, key.replace(`${city}/`, ''), work, id, subjects, places, reads);
   }
-  return [listed, name, picture, credit, whole, works, iconic].map((check) => check.result());
+  return [listed, name, picture, credit, whole, works, iconic, ...factChecks(seen, read)];
 }
 
 /** The cards, regions and venues the check reads, so the caller fetches each once. */
@@ -255,15 +240,33 @@ export function viewWants(city: string, subjects: Map<string, GoldSubject>, alig
   return { places: own, venues: [...venues] };
 }
 
-/** The report in Markdown: one row a check, then the cases that did not agree; an agreement is counted, not listed. */
-export function renderView(checks: ViewCheck[], header: string): string {
-  const rows = checks.map((check) => [check.name, check.field, check.goldClass, ...(['agree', 'differ', 'missing'] as const).map((outcome) => String(check.counts[outcome]))]);
-  const shown = (check: ViewCheck): ViewCase[] => check.cases.filter((entry) => entry.outcome !== 'agree');
-  const sections = checks.filter((check) => shown(check).length > 0 || check.notes.length > 0).map((check) => [
+/** A check's counts as its row prints them. One with no case says so: zeros would read as agreement. */
+function countsSaid({ declared, counts, cases, apart }: ViewCheck): string[] {
+  if (!declared) return ['not annotated in this city', '', ''];
+  if (cases.length === 0) return [apart.length === 0 ? 'no case in this city' : 'none counted', '', ''];
+  return [counts.agree, counts.differ, counts.missing].map(String);
+}
+
+/** What a check found: its notes, the cases that did not agree, and those counted neither way. */
+function sectionOf(check: ViewCheck, shown: ViewCase[]): string {
+  const header = ['the gold says', 'the traveller sees'];
+  return [
     `## ${check.name}`,
     '',
     ...check.notes.flatMap((note) => [note, '']),
-    shown(check).length === 0 ? '' : table(['gold', 'outcome', 'the gold says', 'the traveller sees'], shown(check).map((entry) => [entry.gold, entry.outcome, entry.goldSays, entry.viewShows])),
-  ].join('\n'));
-  return [header, '', table(['check', 'gold field', 'class', 'agree', 'differ', 'missing'], rows), '', ...sections.flatMap((section) => [section, ''])].join('\n');
+    ...(shown.length === 0 ? [] : [table(['gold', 'outcome', ...header], shown.map((entry) => [entry.gold, entry.outcome, entry.goldSays, entry.viewShows])), '']),
+    ...(check.apart.length === 0 ? [] : [
+      `Counted neither as right nor as wrong: ${check.apart.length}.`, '',
+      table(['gold', 'why', ...header], check.apart.map((entry) => [entry.gold, entry.why, entry.goldSays, entry.viewShows])), '',
+    ]),
+  ].join('\n');
+}
+
+/** The report in Markdown: one row a check, then the cases that did not agree; an agreement is counted, not listed. */
+export function renderView(checks: ViewCheck[], header: string): string {
+  const rows = checks.map((check) => [check.name, check.field, check.goldClass, ...countsSaid(check)]);
+  const shown = (check: ViewCheck): ViewCase[] => check.cases.filter((entry) => entry.outcome !== 'agree');
+  const sections = checks.filter((check) => shown(check).length > 0 || check.apart.length > 0 || (check.cases.length > 0 && check.notes.length > 0))
+    .map((check) => sectionOf(check, shown(check)));
+  return [header, '', table(['check', 'gold field', 'class', 'agree', 'differ', 'missing'], rows), '', ...sections].join('\n');
 }

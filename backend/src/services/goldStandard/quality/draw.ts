@@ -12,7 +12,8 @@ import type { Outcome } from '../compare/fields.js';
 import type { CityReport } from '../compare/report.js';
 import type { Point } from '../compare/types.js';
 import type { ListRow, RegionList } from '../publicReads.js';
-import { VIEW_CHECKS, type CardRead, type ViewCheck, type ViewOutcome } from '../view/view.js';
+import type { ViewCheck, ViewOutcome } from '../view/check.js';
+import { VIEW_CHECKS, type CardRead } from '../view/view.js';
 import { CHECKS, HEAD, type CheckName, type Judgement, type SheetPlace, type SheetStratum, type Verdict } from './sheet.js';
 
 /** The normal quantile of a 95% interval. */
