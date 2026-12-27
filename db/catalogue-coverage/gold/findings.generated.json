@@ -349,9 +349,22 @@
         "yerevan": 9
       }
     },
+    "maker-by-tradition": {
+      "facts": 25,
+      "subjects": 25,
+      "cities": {
+        "beijing": 1,
+        "cairo": 2,
+        "istanbul": 3,
+        "kyoto": 2,
+        "mexico-city": 1,
+        "rome": 14,
+        "yerevan": 2
+      }
+    },
     "facts-only-the-article-states": {
-      "facts": 2118,
-      "subjects": 893,
+      "facts": 2121,
+      "subjects": 894,
       "cities": {
         "addis-ababa": 20,
         "auckland": 14,
@@ -365,7 +378,7 @@
         "cusco-region": 47,
         "dakar": 12,
         "delhi": 82,
-        "havana": 29,
+        "havana": 30,
         "higuey": 3,
         "ilha-de-mocambique": 2,
         "istanbul": 181,
@@ -375,9 +388,9 @@
         "margarita-island": 5,
         "mexico-city": 94,
         "mopti": 2,
-        "moscow": 166,
+        "moscow": 167,
         "pontianak": 6,
-        "rome": 236,
+        "rome": 237,
         "samarkand": 34,
         "santa-cruz-de-la-sierra": 7,
         "seoul": 39,
@@ -577,20 +590,6 @@
         "seoul": 7,
         "sydney": 4,
         "yerevan": 7
-      }
-    },
-    "maker-by-tradition": {
-      "facts": 25,
-      "subjects": 25,
-      "cities": {
-        "beijing": 1,
-        "berlin": 1,
-        "cairo": 2,
-        "istanbul": 3,
-        "kyoto": 2,
-        "mexico-city": 1,
-        "rome": 13,
-        "yerevan": 2
       }
     },
     "website-taken-over": {
