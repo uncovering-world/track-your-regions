@@ -2,9 +2,8 @@
  * The address each source gives of a place, on that source's record
  * (`record_addresses`, ADR-0312): the table's one writer (ADR-0069). Its
  * callers: the run of Famous people's markers, for the address the map gives a
- * marker (`services/sync/lifeMarkers/service.ts`), and the run of their houses,
- * for what Wikidata gives a house and the map the marker at it
- * (`services/sync/lifeHomes/houseAddresses.ts`).
+ * marker (`services/sync/lifeMarkers/service.ts`), and what every run says of
+ * the addresses of its places goes through (`services/sync/recordAddresses.ts`).
  *
  * A writer states what its source says now, an address or none, and speaks for
  * its own origin alone. Which address the place shows follows by trigger
