@@ -9,7 +9,7 @@ import { pool } from '../../../db/index.js';
 import { countriesOfPoints } from '../../../db/countriesOfPoints.js';
 import type { CompactEntity } from '../../dumps/wikidata/compactEntity.js';
 import { foldName, plainName } from '../streetAddress/statedLine.js';
-import { wikidataAddress, type ReadAddress, type StreetFacts } from '../streetAddress/wikidataAddress.js';
+import { namesToday, wikidataAddress, type ReadAddress, type StreetFacts } from '../streetAddress/wikidataAddress.js';
 import { chunk } from '../wikidataQueries.js';
 import { entitiesOf } from './entities.js';
 import { NOT_WIKIPEDIA } from './kit.js';
@@ -47,6 +47,9 @@ function placeNames(entity: CompactEntity): Set<string> {
   const shown = foldName(en ?? mul ?? Object.values(others)[0] ?? '');
   return new Set([...namesOf(entity)].filter(name => !/\d/.test(name) || shown.startsWith(name)));
 }
+
+/** A building called by its address, folded, in which a museum lies: "Berggasse 19". It is no town that the address would name again. */
+const NAMED_BY_ITS_DOOR = /\p{L}{3} \d{1,4}\p{L}?$/u;
 
 /** The class of streets: a place states the one it is on as where it is, too. */
 const STREET = 'Q79007';
@@ -88,11 +91,11 @@ async function addressesOfBatch(placed: readonly PlacedItem[], countries: Readon
       return street ? [[id, { labels: street.labels ?? {}, articles: articlesOf(street), ownNames: ownNamesOf(street) }]] : [];
     }));
     // The nearest of them that says what it is called there: the town, before its region.
-    const ownTown = lies.map(id => others.get(id)?.entity).map(place => (place ? ownNamesOf(place) : []).flatMap(({ value }) => textOf(value) ?? []))
+    const ownTown = lies.map(id => others.get(id)?.entity).map(place => OWN_NAMES.flatMap(property => namesToday(place?.claims?.[property] ?? [])).flatMap(({ value }) => textOf(value) ?? []))
       .find(names => names.length > 0) ?? [];
     return [item, wikidataAddress({
       names: placeNames(entity),
-      towns: new Set(lies.flatMap(id => [...named.get(id) ?? []])),
+      towns: new Set(lies.flatMap(id => [...named.get(id) ?? []]).filter(name => !NAMED_BY_ITS_DOOR.test(name))),
       postcodes: new Set((entity.claims?.P281 ?? []).flatMap(({ value }) => (typeof value === 'string' ? [value] : []))),
       stated: entity.claims?.P6375 ?? [],
       onStreet: entity.claims?.P669 ?? [],

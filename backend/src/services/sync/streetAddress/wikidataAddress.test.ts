@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CompactStatement } from '../../dumps/wikidata/compactEntity.js';
 import { foldName } from './statedLine.js';
-import { localName, wikidataAddress, type AddressFacts, type StreetFacts } from './wikidataAddress.js';
+import { localName, namesToday, wikidataAddress, type AddressFacts, type StreetFacts } from './wikidataAddress.js';
 
 const stated = (id: string, text: string, language: string, rank?: CompactStatement['rank']): CompactStatement =>
   ({ id, value: { text, language }, ...(rank ? { rank } : {}) });
@@ -32,6 +32,16 @@ describe('which of the stated addresses is the place\'s (#1193)', () => {
     expect(inBaghdati('ул. Багдатская, 51', 'ru')).toMatchObject({ line: null, refused: ['foreign-letters'] });
     expect(inBaghdati('ул. Багдатская, 51', 'ru', []).line?.text).toBe('ул. Багдатская, 51');
     expect(inBaghdati('51 Baghdati Street', 'en').line?.text).toBe('51 Baghdati Street');
+  });
+
+  it('knows the town by the names it goes by today, so an Italian address in Kyiv is none', () => {
+    const lost = { ...stated('Q1899$2', 'Киев', 'ru'), qualifiers: { P582: [{}] } } as unknown as CompactStatement;
+    const latin = stated('Q1899$3', 'Kyiv', 'uk');
+    const names = (of: CompactStatement[]) => namesToday(of).map(({ value }) => (value as { text: string }).text);
+    expect(names([lost, latin, stated('Q1899$1', 'Київ', 'uk', 'preferred')])).toEqual(['Київ']);
+    expect(names([lost, latin, stated('Q1899$4', 'Кіёў', 'be', 'deprecated')])).toEqual(['Kyiv']);
+    expect(wikidataAddress(facts({ stated: [stated('Q1$1', "Discesa di Sant'Andrea 13", 'it')], townNames: ['Київ'] })))
+      .toMatchObject({ line: null, refused: ['foreign-letters'] });
   });
 
   it('says in English only what Wikidata says in English, of the same door', () => {

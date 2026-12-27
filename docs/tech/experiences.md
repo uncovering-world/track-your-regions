@@ -6942,7 +6942,8 @@ once the place is written (`writeRecordAddress`). An address alone is no change 
 marker with no row there, which no build has looked at, keeps the address it holds; a row of NULLs takes it away. A dry
 run writes none. The line is made by `addressLine`:
 
-- **The house's name, then the street and the number**: "Royal Crescent Mansions, 100 Marine Parade". A name that
+- **The house's name, then the street and the number**: "Royal Crescent Mansions, 100 Marine Parade". The name alone,
+  as *Stalin's birthplace* in Gori, makes no line. A name that
   only repeats the street or the number is left out, as *корпус №7* of the house 4 к7 in Moscow is.
 - **The number comes first where the country writes it so** (`NUMBER_FIRST`): "122 Regent's Park Road"
   in London, "Kettenbrückengasse 6" in Vienna. The country is that of the base-layer leaf the marker stands in
@@ -7332,7 +7333,7 @@ lose one, in a dry run too, which writes none. A curator has no field for an add
   in a language the place's own town is named in (`P1705`, `P1448` of the nearest place it lies in) comes first, then
   one in any language but English, then the lowest statement id. The next is asked where one names no street,
   or is in letters the town does not write its own name in: a Russian name of a street in Baghdati is none, and an English
-  one is.
+  one is. The town's names are those of today (`namesToday`): Kyiv's *Київ*, and neither *Киев* until 1991 nor *Kyiv*.
 - **The map's** (origin `osm`), of the marker at the house: one within 150 m that marks the life of the house's own
   people alone by the kept answers, so the run asks Jev nothing. A marker is at one house, the one that holds its
   address or else the nearest, and never at one a curator set it apart from. The address the house holds stands where
@@ -7354,7 +7355,8 @@ or by a house's number, with that number and the house's own name before it.
 | Żelazowa Wola 15, 96-503 Sochaczew | none: the village with a number |
 | Hampton Court Palace, East Molesey KT8 9AU | none: the place's own name |
 
-The towns are known by the names of the places up to three steps above the item (`P131`, `P276`). `text_en` is an English
+The towns are known by the names of the places up to three steps above the item (`P131`, `P276`), save a building named by its own
+door: the Sigmund Freud Museum lies in "Berggasse 19". `text_en` is an English
 value with the same numbers, or the street's English label with the same number, and never a transcript. A street's name
 is taken from its label only where it is no translation (`localName`): of "Moyka embankment" and "quai de la Moïka"
 neither is what the street is called, so it gives no address and the map's is shown.

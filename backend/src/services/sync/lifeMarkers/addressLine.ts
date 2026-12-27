@@ -66,12 +66,13 @@ function streetLine(street: string, number: string | null, numberFirst: boolean)
   return numberFirst ? `${number} ${street}` : `${street} ${number}`;
 }
 
-const joined = (house: string | null, street: string | null): string | null =>
-  [house, street].filter(part => part !== null).join(', ') || null;
+const joined = (house: string | null, street: string): string => (house === null ? street : `${house}, ${street}`);
 
 /**
  * The line of `address`, in the order of the country with the ISO code
- * `country`; null where the map gives no address.
+ * `country`; null where the map gives no street. A house's name alone says no
+ * address (ADR-0309): "Stalin's birthplace" is what the museum in Gori is, and
+ * not where it stands.
  *
  * The English line is made of English names alone, and of a local one that is
  * in Latin letters: a house in Tbilisi with no English name is left out of
@@ -86,8 +87,8 @@ export function addressLine(address: MarkerAddress, country: string | null): Add
   const house = named ? address.houseName : null;
   const numberFirst = country !== null && NUMBER_FIRST.has(country);
 
-  const text = joined(house, street === null ? null : streetLine(street, number, numberFirst));
-  if (text === null) return null;
+  if (street === null) return null;
+  const text = joined(house, streetLine(street, number, numberFirst));
 
   const readable = (english: string | null, local: string | null): string | null =>
     english ?? (local !== null && isLatin(local) ? local : null);
@@ -95,6 +96,6 @@ export function addressLine(address: MarkerAddress, country: string | null): Add
   const roadEn = readable(streetEn, street);
   const saysEnglish = streetEn !== null || (named && address.houseNameEn !== null);
   if (!saysEnglish || (roadEn === null && number !== null)) return { text, textEn: null };
-  const textEn = joined(houseEn, roadEn === null ? null : streetLine(roadEn, number, numberFirst));
+  const textEn = roadEn === null ? houseEn : joined(houseEn, streetLine(roadEn, number, numberFirst));
   return { text, textEn: textEn === text ? null : textEn };
 }

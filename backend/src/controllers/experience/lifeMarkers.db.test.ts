@@ -325,9 +325,9 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     expect((await run()).line).toMatch(/0 created, 0 updated, 2 unchanged/);
     expect(await shown()).toEqual({ [kafka]: 'Bílkova 10 (2026-12-14)', [suttner]: null });
 
-    await addressed({ [KAFKA_HOME]: { ...street, houseNumber: '22' }, [SUTTNER_HOME]: { houseName: 'Schloss Harmannsdorf', readFrom: 'way/990018842' } });
+    await addressed({ [KAFKA_HOME]: { ...street, houseNumber: '22' }, [SUTTNER_HOME]: { street: 'Harmannsdorf', houseName: 'Schloss Harmannsdorf', readFrom: 'way/990018842' } });
     expect((await run()).line).toMatch(/0 created, 0 updated, 2 unchanged/);
-    const both = { [kafka]: 'Bílkova 22 (2026-12-14)', [suttner]: 'Schloss Harmannsdorf (2026-12-14)' };
+    const both = { [kafka]: 'Bílkova 22 (2026-12-14)', [suttner]: 'Schloss Harmannsdorf, Harmannsdorf (2026-12-14)' };
     expect(await shown()).toEqual(both);
 
     // A marker the build did not look at keeps what it holds, and one it found no address of loses it.
