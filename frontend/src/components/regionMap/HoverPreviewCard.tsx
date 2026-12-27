@@ -9,14 +9,16 @@
  * lag between the pointer and the ring. Here, the only thing a hover re-renders
  * on the map side is this card.
  *
- * It still needs the map: the card sits in the corner away from the point it
- * describes, and only the map can say where on screen that point currently is.
+ * It keeps one corner, so the eye knows where to look, and leaves the dot its
+ * ring alone: a card or a name at the dot covers the places round it (#3722).
+ * It still needs the map, which says whether the place lies in that corner.
  */
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import type * as maplibregl from 'maplibre-gl';
 import { Box, Typography, alpha, keyframes } from '@mui/material';
 import type { MapRef } from 'react-map-gl/maplibre';
-import { useHoverSelector, type HoverPreview } from '../../hooks/useHoverContext';
+import { useHoverActions, useHoverSelector, type HoverPreview } from '../../hooks/useHoverContext';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
@@ -40,6 +42,42 @@ const cardIn = keyframes`
   to { opacity: 1; transform: translateY(0) scale(1); }
 `;
 
+const WIDTH = 260;
+const EDGE = 16;
+/** The tallest the card gets, with its picture, and the ring round a dot. */
+const TALLEST = 340;
+const RING = 24;
+
+/** The card's own corner, beside the list and clear of the map's buttons, and above its credits. */
+const CORNER = { left: EDGE, bottom: 'calc(32px + var(--map-covered, 0px))' } as const;
+/** Where it stands aside to. The world layer's controls say how far down they reach. */
+const ABOVE = { left: EDGE, top: 'calc(var(--tyr-map-chrome-bottom, 8px) + 8px)' } as const;
+
+/** Whether the card in its corner would lie over this point of the map. */
+function underTheCorner(map: maplibregl.Map, { x, y }: { x: number; y: number }): boolean {
+  const foot = map.getCanvas().clientHeight - (map.getPadding().bottom ?? 0);
+  return x < EDGE + WIDTH + RING && y > foot - EDGE * 2 - TALLEST - RING;
+}
+
+/**
+ * Whether the card has to stand aside: the place it describes lies in its corner, or the pointer has
+ * moved there along an outline.
+ */
+function useInTheWay(preview: HoverPreview | null, map: maplibregl.Map | undefined): boolean {
+  const [pointed, setPointed] = useState(false);
+  const shown = preview !== null;
+  useEffect(() => {
+    if (!map || !shown) return undefined;
+    const follow = (event: maplibregl.MapMouseEvent) => setPointed(underTheCorner(map, event.point));
+    map.on('mousemove', follow);
+    return () => {
+      map.off('mousemove', follow);
+      setPointed(false);
+    };
+  }, [map, shown]);
+  return pointed || (preview !== null && map !== undefined && underTheCorner(map, map.project([preview.longitude, preview.latitude])));
+}
+
 interface HoverPreviewCardProps {
   mapRef: React.RefObject<MapRef | null>;
   mapLoaded: boolean;
@@ -62,32 +100,26 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
     return url && url !== failedUrl ? url : null;
   }, [hoverPreview, failedUrl]);
 
-  const placement = useMemo(() => {
-    const fallback = { left: 16, bottom: 16 } as const;
-    if (!hoverPreview || !mapRef.current || !mapLoaded) return fallback;
-    const map = mapRef.current.getMap();
-    const canvas = map.getCanvas();
-    const point = map.project([hoverPreview.longitude, hoverPreview.latitude]);
-    const placeLeft = point.x >= canvas.clientWidth / 2;
-    const placeBottom = point.y < canvas.clientHeight / 2;
-    return {
-      ...(placeLeft ? { left: 16 } : { right: 16 }),
-      // The map's top-left chrome publishes how far down it reaches
-      // (`--tyr-map-chrome-bottom`, set by the world layer's control band), so
-      // the card clears whatever is there, and takes the corner when nothing is.
-      ...(placeBottom ? { bottom: 16 } : { top: 'calc(var(--tyr-map-chrome-bottom, 8px) + 8px)' }),
-    };
-  }, [hoverPreview, mapLoaded, mapRef]);
+  const inTheWay = useInTheWay(hoverPreview, mapLoaded ? mapRef.current?.getMap() : undefined);
+  const { setHoverPreview } = useHoverActions();
+  const shown = hoverPreview !== null;
+  useEffect(() => {
+    if (!shown) return undefined;
+    const away = (event: KeyboardEvent) => { if (event.key === 'Escape') setHoverPreview(null); };
+    window.addEventListener('keydown', away);
+    return () => window.removeEventListener('keydown', away);
+  }, [shown, setHoverPreview]);
 
   if (!hoverPreview) return null;
 
   return (
     <Box
+      data-hover-card=""
       sx={{
         position: 'absolute',
-        ...placement,
+        ...(inTheWay ? ABOVE : CORNER),
         zIndex: 3,
-        width: 260,
+        width: WIDTH,
         maxWidth: 'calc(100% - 32px)',
         // The theme's surface, so the card's text is read on it in either theme.
         bgcolor: theme => alpha(theme.palette.background.paper, 0.97),
@@ -98,7 +130,9 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
         overflow: 'hidden',
         boxShadow: '0 10px 30px rgba(0,0,0,0.20)',
         pointerEvents: 'none',
-        animation: `${cardIn} 170ms cubic-bezier(0.2, 0.8, 0.2, 1)`,
+        // Late, so that a pointer crossing a crowd of dots flashes no cards; from one dot straight to
+        // the next the card stays mounted and only its words change.
+        animation: `${cardIn} 170ms cubic-bezier(0.2, 0.8, 0.2, 1) 100ms backwards`,
       }}
     >
       {image && (
@@ -115,12 +149,17 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
             maxHeight: 180,
             objectFit: 'contain',
             display: 'block',
-            backgroundColor: 'grey.100',
+            backgroundColor: 'action.hover',
           }}
           onError={() => setFailedUrl(image)}
         />
       )}
       <Box sx={{ p: 1, display: 'flex', flexDirection: 'column', gap: 0.25 }}>
+        {/* Outlines overlap under the pointer: every place there, under the
+            first one's picture, and a click asks which (#2776). */}
+        {hoverPreview.placesHere && hoverPreview.placesHere.length > 1
+          ? <GroundPlacesList places={hoverPreview.placesHere} />
+          : <OnePlace preview={hoverPreview} />}
         {/* The largest picture the map ever shows, so the licence condition
             applies here as much as on the detail panel: the author is named
             wherever the work appears. */}
@@ -133,11 +172,6 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
           </Typography>
         )}
         {image && <ImageCreditLine credit={hoverPreview.imageCredit} surface="line" />}
-        {/* Outlines overlap under the pointer: every place there, under the
-            first one's picture, and a click asks which (#2776). */}
-        {hoverPreview.placesHere && hoverPreview.placesHere.length > 1
-          ? <GroundPlacesList places={hoverPreview.placesHere} />
-          : <OnePlace preview={hoverPreview} />}
       </Box>
     </Box>
   );

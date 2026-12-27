@@ -6,7 +6,8 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import type { MapRef } from 'react-map-gl/maplibre';
 import { HoverProvider, useHoverActions } from '../../hooks/useHoverContext';
 import { HoverPreviewCard } from './HoverPreviewCard';
 
@@ -21,11 +22,11 @@ function GrabActions() {
   return null;
 }
 
-function renderCard() {
+function renderCard(mapRef: { current: MapRef | null } = { current: null }) {
   return render(
     <HoverProvider>
       <GrabActions />
-      <HoverPreviewCard mapRef={{ current: null }} mapLoaded={false} />
+      <HoverPreviewCard mapRef={mapRef} mapLoaded={mapRef.current !== null} />
     </HoverProvider>,
   );
 }
@@ -119,5 +120,53 @@ describe("the marks of the place's list row (#3309, ADR-0274 decision 5)", () =>
       ],
     }));
     expect(screen.queryByText('In ruins since 1943')).not.toBeInTheDocument();
+  });
+});
+
+describe('where the card stands (#3722)', () => {
+  /** A map 800 by 700 on which the place described stands at `at`. */
+  function mapWith(at: { x: number; y: number }) {
+    const listeners = new Set<(event: unknown) => void>();
+    const map = {
+      project: () => at, getCanvas: () => ({ clientHeight: 700 }), getPadding: () => ({ bottom: 0 }),
+      on: (_: string, listener: (event: unknown) => void) => { listeners.add(listener); },
+      off: (_: string, listener: (event: unknown) => void) => { listeners.delete(listener); },
+    };
+    const point = (x: number, y: number) => act(() => { for (const listener of listeners) listener({ point: { x, y } }); });
+    return { ref: { current: { getMap: () => map } as unknown as MapRef }, point };
+  }
+  const card = () => getComputedStyle(screen.getByText(preview.experienceName).closest('[data-hover-card]')!);
+
+  it('keeps one corner, wherever the place is', () => {
+    for (const at of [{ x: 700, y: 50 }, { x: 700, y: 650 }, { x: 100, y: 50 }]) {
+      const { unmount } = renderCard(mapWith(at).ref);
+      act(() => actions.setHoverPreview(preview));
+      expect(card().left).toBe('16px');
+      expect(card().bottom).not.toBe('');
+      expect(card().top).toBe('');
+      unmount();
+    }
+  });
+
+  it('stands aside for a place in that corner, and for a pointer that goes there along an outline', () => {
+    const { unmount } = renderCard(mapWith({ x: 100, y: 600 }).ref);
+    act(() => actions.setHoverPreview(preview));
+    expect(card().bottom).toBe('');
+    unmount();
+
+    const map = mapWith({ x: 600, y: 300 });
+    renderCard(map.ref);
+    act(() => actions.setHoverPreview(preview));
+    map.point(150, 600);
+    expect(card().bottom).toBe('');
+    map.point(600, 300);
+    expect(card().top).toBe('');
+  });
+
+  it('is put away with Escape', () => {
+    renderCard();
+    act(() => actions.setHoverPreview(preview));
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByText(preview.experienceName)).not.toBeInTheDocument();
   });
 });

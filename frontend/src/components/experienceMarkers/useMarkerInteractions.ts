@@ -1,6 +1,6 @@
 /**
- * Everything a pointer on the map does to the markers: the popup, the hover
- * ring, the click that selects; and the hover of a place's outline or line,
+ * Everything a pointer on the map does to the markers: the hover ring,
+ * the click that selects; and the hover of a place's outline or line,
  * which answers as its pin does (#2776, `groundPointer.ts`).
  *
  * Split out of `ExperienceMarkers`, which had grown past the size rule in
@@ -18,7 +18,7 @@
 
 import { useEffect, useRef } from 'react';
 import type { MapRef } from 'react-map-gl/maplibre';
-import * as maplibregl from 'maplibre-gl';
+import type * as maplibregl from 'maplibre-gl';
 import {
   LAYER_HIGHLIGHT_POINT, MARKER_LAYERS,
   EMPTY_FC, buildPointHoverData,
@@ -28,7 +28,7 @@ import {
   groundHoverKey, groundsUnderPointer, markHoveredGround, placeIds, wireGroundHover, type GroundUnder,
 } from './groundPointer';
 import type { MarkerData } from './buildMarkers';
-import { dotLabel, dotWords } from './dotWords';
+import { dotWords } from './dotWords';
 import type { HoverPreview } from '../../hooks/useHoverContext';
 import type { Experience, ExperienceLocation } from '../../api/experiences';
 import { placeKindNames } from '../../utils/placeKinds';
@@ -79,12 +79,6 @@ function previewOfPlace(exp: Experience, at: [number, number]): HoverPreview {
   };
 }
 
-/** What the popup at the pointer says over several outlines: the smallest, and how many more. */
-function groundPopupName(places: ReadonlyArray<GroundUnder>): string {
-  const [first] = places;
-  return places.length > 1 ? `${first.name} and ${(places.length - 1).toLocaleString()} more` : first.name;
-}
-
 export interface MarkerInteractionsParams {
   mapRef: MapRef | undefined;
   /** The markers as drawn, read at call time — see the note on refs above. */
@@ -131,7 +125,7 @@ export function useMarkerInteractions({
   // A ref for the same reason as the three above, and one worth naming: this one
   // is `useCallback(…, [experiences])`, so it changes whenever the region's
   // experiences do — a curation edit, a section opened. As a dependency it
-  // tore the listeners down and rebuilt them, which takes the popup and the
+  // tore the listeners down and rebuilt them, which takes the ring and the
   // preview card off a marker the pointer is resting on while the row stays
   // highlighted, until the next `mousemove` puts them back.
   const getExperienceByIdRef = useRef(getExperienceById);
@@ -142,21 +136,13 @@ export function useMarkerInteractions({
     const map = mapRef.getMap();
     if (!map) return;
 
-    const popup = new maplibregl.Popup({
-      closeButton: false,
-      closeOnClick: false,
-      offset: 12,
-      className: 'exp-marker-popup',
-    });
-
     // Keyed by the place, not the object: an object is many pins now, and
-    // deduping on the object alone left the ring and the popup on the first part
+    // deduping on the object alone left the ring and the card on the first part
     // the pointer touched while it moved across the other thirty-nine.
     let mapCurrentHoveredKey: string | null = null;
 
     const clearHoverState = () => {
       map.getCanvas().style.cursor = '';
-      popup.remove();
       mapCurrentHoveredKey = null;
       setHoverData(EMPTY_FC);
       markHoveredGround(map, []);
@@ -186,7 +172,7 @@ export function useMarkerInteractions({
       toggleSelectedRef.current(under.experienceId);
     };
 
-    /** The popup, the ring and the store for a pin the pointer has arrived on. */
+    /** The ring and the store for a pin the pointer has arrived on. */
     const hoverPin = (pin: Extract<MarkerUnderPointer, { kind: 'pin' }>) => {
       const { experienceId, locationId, coordinates } = pin;
 
@@ -198,11 +184,6 @@ export function useMarkerInteractions({
 
       const marker = markersRef.current.find(
         m => m.experienceId === experienceId && (locationId == null || m.locationId === locationId));
-      popup
-        .setLngLat(coordinates)
-        .setDOMContent(dotLabel(marker?.words ?? { title: pin.name, under: null }))
-        .addTo(map);
-
       // Tell the hover store, which is what draws the row and the card.
       setHoveredRef.current(experienceId, locationId);
       if (marker) setHoverPreview(previewOfMarker(marker, [marker.longitude, marker.latitude]));
@@ -232,20 +213,17 @@ export function useMarkerInteractions({
     /**
      * The pointer on the outlines or the line of these places, smallest first
      * (#2776): the card the pin's hover shows, described at the pointer, with
-     * every place listed where outlines overlap; the popup follows the pointer.
+     * every place listed where outlines overlap.
      * No ring: from its zoom the place has no pin, and its ground is drawn
      * stronger instead (#2772).
      */
     const hoverGround = (places: GroundUnder[], at: [number, number]) => {
-      popup.setLngLat(at);
       const key = groundHoverKey(places);
       if (key === mapCurrentHoveredKey) return;
       mapCurrentHoveredKey = key;
       setHoverData(EMPTY_FC);
       markHoveredGround(map, placeIds(places));
       const preview = groundPreview(places, at);
-      const words = places.length === 1 ? preview?.words : undefined;
-      popup.setDOMContent(dotLabel(words ?? { title: groundPopupName(places), under: null })).addTo(map);
 
       const [first] = places;
       setHoveredRef.current(first.experienceId, first.locationId ?? null);
@@ -261,8 +239,8 @@ export function useMarkerInteractions({
     const hoverHighlight = (dot: Extract<MarkerUnderPointer, { kind: 'highlight' }>) => {
       const { locationId, coordinates } = dot;
       // The highlight layer draws the selected experience; a dot named for
-      // nothing of its own is the object's one point (#1917), so the popup
-      // reads the object and the card names no part.
+      // nothing of its own is the object's one point (#1917), so the
+      // card names no part.
       const selExpId = selectedExpIdRef.current;
       const exp = selExpId == null ? undefined : getExperienceByIdRef.current(selExpId);
 
@@ -276,11 +254,6 @@ export function useMarkerInteractions({
       const words = exp && (point && dot.name
         ? dotWords(exp, point, 2)
         : { title: exp.name, under: dot.name && dot.name !== exp.name ? dot.name : null, isPart: false });
-
-      popup
-        .setLngLat(coordinates)
-        .setDOMContent(dotLabel(words ?? { title: dot.name, under: null }))
-        .addTo(map);
 
       if (selExpId == null) return;
       setHoveredRef.current(selExpId, locationId);
@@ -330,7 +303,7 @@ export function useMarkerInteractions({
     // leave from any of them can be a move onto another. A pin and its split
     // disc are two layers over one place, and the highlight dots of the selected
     // object sit among the pins of the others, a dozen pixels away. Clearing on
-    // such a leave takes the popup and the ring off something the pointer is
+    // such a leave takes the card and the ring off something the pointer is
     // still on, or off the thing it has just arrived at: within one DOM
     // `mousemove` the marker handlers run before the highlight ones, so crossing
     // from a dot onto a pin would set the hover and then clear it. So a leave
@@ -345,7 +318,7 @@ export function useMarkerInteractions({
     // pointer leaves the canvas — and the second carries the point it left
     // *from*, which is still over the pin when the thing it left onto is an
     // overlay drawn above the map (the region box, the zoom
-    // buttons). Trusting the point there would keep the ring and the popup lit
+    // buttons). Trusting the point there would keep the ring and the card lit
     // for good: `mousein` is already false, so no further leave arrives until a
     // feature is entered again.
     const onHoverLayerLeave = (e: maplibregl.MapLayerMouseEvent) => {
@@ -393,7 +366,6 @@ export function useMarkerInteractions({
     return () => {
       if (retryInterval) clearInterval(retryInterval);
       stopGroundHover?.();
-      popup.remove();
       setHoverPreview(null);
       map.off('click', onMarkerClick);
       for (const id of [...MARKER_LAYERS, LAYER_HIGHLIGHT_POINT]) {

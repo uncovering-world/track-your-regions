@@ -164,7 +164,7 @@ interface UseMapInteractionsOptions {
  * The same preference the context layers get, for the same reason and applied
  * in both handlers (`docs/tech/development-guide.md` § MapLibre Gotchas): a pin
  * answers for its own click — it opens the object — and for its own hover, with
- * a popup and a preview card, so a region selection or the region tooltip on
+ * a preview card, so a region selection or the region tooltip on
  * top of that would be the map answering one gesture twice.
  *
  * Asked of the map rather than read off `event.features`, and the reason is the

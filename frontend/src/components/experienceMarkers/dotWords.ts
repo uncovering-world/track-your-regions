@@ -39,17 +39,3 @@ export function dotWords(
   const whole = { name: object.name, isCastGroup: object.cast_group === true };
   return point ? wordsOfPart(whole, point.name, pinLabel(point, objectPoints), componentRef(point)) : wordsOfPart(whole, null, null);
 }
-
-/** The label at a dot, as text and never as markup: sources ship tags in names, and curators edit them. */
-export function dotLabel({ title, under }: Pick<DotWords, 'title' | 'under'>): HTMLElement {
-  const label = document.createElement('div');
-  const strong = document.createElement('strong');
-  strong.textContent = title;
-  label.append(strong);
-  if (under) {
-    const line = document.createElement('div');
-    line.textContent = under;
-    label.append(line);
-  }
-  return label;
-}

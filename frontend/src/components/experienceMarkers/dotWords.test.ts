@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dotLabel, dotWords, wordsOfPart } from './dotWords';
+import { dotWords, wordsOfPart } from './dotWords';
 
 const point = (name: string | null, external_ref: string | null = null) => ({
   id: 22878, experience_id: 22069, name, external_ref, latitude: 55.75889, longitude: 37.58056,
@@ -30,11 +30,5 @@ describe('what a dot is called', () => {
   it('is the object alone for its own pin', () => {
     expect(dotWords({ name: 'Louvre' }, null, 1)).toEqual({ title: 'Louvre', under: null, isPart: false });
     expect(wordsOfPart({ name: 'Louvre', isCastGroup: false }, 'Louvre', null).under).toBeNull();
-  });
-
-  it('is written as text, never as markup', () => {
-    const label = dotLabel({ title: '<em>Stato da Terra</em>', under: 'Part of <img src=x>' });
-    expect(label.textContent).toBe('<em>Stato da Terra</em>Part of <img src=x>');
-    expect(label.querySelector('em, img')).toBeNull();
   });
 });

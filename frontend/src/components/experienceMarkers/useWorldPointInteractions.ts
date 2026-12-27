@@ -1,5 +1,5 @@
 /**
- * What a pointer on the world layer does: the popup, the hover ring and the
+ * What a pointer on the world layer does: the hover ring and the
  * preview card, and the click that takes the reader to the place (#910).
  *
  * The imperative half of `WorldExperiencePoints`, split out for the reason
@@ -42,9 +42,9 @@
 import { useEffect, useRef } from 'react';
 import type { QueryClient } from '@tanstack/react-query';
 import type { MapRef } from 'react-map-gl/maplibre';
-import * as maplibregl from 'maplibre-gl';
+import type * as maplibregl from 'maplibre-gl';
 import { buildPointHoverData, EMPTY_FC } from './layers';
-import { dotLabel, wordsOfPart } from './dotWords';
+import { wordsOfPart } from './dotWords';
 import { WORLD_MARKER_LAYERS } from './worldPointLayers';
 import { isAnswerablePin } from '../../api/worldPoints';
 import { fetchExperiencePicture, type ExperiencePicture } from '../../api/experiences';
@@ -94,7 +94,7 @@ export interface WorldPoint {
  * What the hover is deduped by: the place, never the object.
  *
  * An object is many pins here as it is on a region's map, and keyed by the
- * object the ring and the popup stay on the first part the pointer touched
+ * object the ring and the card stay on the first part the pointer touched
  * while it crosses the other thirty-nine — the failure `useMarkerInteractions`
  * records. A string of both, so the two id spaces cannot collide.
  */
@@ -157,14 +157,7 @@ export function useWorldPointInteractions({
     const map = mapRef?.getMap();
     if (!map) return undefined;
 
-    const popup = new maplibregl.Popup({
-      closeButton: false,
-      closeOnClick: false,
-      offset: 12,
-      className: 'exp-marker-popup',
-    });
-
-    /** The place the popup and the ring are currently on; see `hoverKey`. */
+    /** The place the card and the ring are currently on; see `hoverKey`. */
     let hovered: string | null = null;
     /** The picture read waiting for the pointer to rest; cancelled when it moves on. */
     let resting: ReturnType<typeof setTimeout> | undefined;
@@ -220,7 +213,7 @@ export function useWorldPointInteractions({
     };
 
     /**
-     * Takes the popup, the ring and the card down — and deliberately leaves the
+     * Takes the ring and the card down — and deliberately leaves the
      * cursor alone.
      *
      * The map's own move handler runs on the same event and sets the cursor for
@@ -232,7 +225,6 @@ export function useWorldPointInteractions({
     const clear = () => {
       clearTimeout(resting);
       if (hovered === null) return;
-      popup.remove();
       hovered = null;
       setHoverData(EMPTY_FC);
       setHoverPreview(null);
@@ -253,7 +245,6 @@ export function useWorldPointInteractions({
       const words = wordsOfPart({ name: point.experienceName, isCastGroup: point.isCast }, point.locationName,
         point.locationId === point.experienceId ? null : point.locationName);
       setHoverData(buildPointHoverData(point.coordinates));
-      popup.setLngLat(point.coordinates).setDOMContent(dotLabel(words)).addTo(map);
       const preview: HoverPreview = {
         experienceId: point.experienceId,
         experienceName: point.experienceName,
@@ -291,7 +282,6 @@ export function useWorldPointInteractions({
       clearTimeout(resting);
       // An answer still in flight finds no place hovered, so it draws nothing on a map that is gone.
       hovered = null;
-      popup.remove();
       setHoverPreview(null);
       setHoverData(EMPTY_FC);
       map.off('mousemove', onMouseMove);
