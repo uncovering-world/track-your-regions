@@ -62,11 +62,12 @@ import { readThroughOneDoor } from './osm/oneDoorPerRun.js';
 // for Overpass's (`archaeology/runDoors.ts`).
 import { subsetRunDoor, unreadOnSubset } from './subset/runDoor.js';
 import {
-  ARCHAEOLOGY_FINDS_DOOR, ARCHAEOLOGY_SOURCE_ID, doorsForAPass, LOG_PREFIX,
+  ARCHAEOLOGY_FINDS_DOOR, doorsForAPass, LOG_PREFIX,
 } from './archaeology/runDoors.js';
+import { ARCHAEOLOGY_SOURCE_ID } from './passes.js';
 // One item at a time, once the run has decided: the writers and what they were
 // told about this pass (`archaeology/writer.ts`).
-import { processItem, rememberRun, writeAfterItems } from './archaeology/writer.js';
+import { addresses, processItem, rememberRun, writeAfterItems } from './archaeology/writer.js';
 // The museum run's reader, taking the source as an argument since the day the
 // floor was written: "where the catalogue offers each work" is the same
 // question for any kind that hangs treasures off a venue, and asking it twice
@@ -279,6 +280,9 @@ async function fetchArchaeologyItems(
     ...museums.flatMap((m) => m.treasures.map((t) => t.imageUrl)),
     ...unwrittenVenues.flatMap((venue) => venue.artworks.map((t) => t.imageUrl)),
   ], progress);
+
+  // The museums' alone: a site is found by the map (#1193).
+  await addresses.read(museums.map(({ qid, lon, lat }) => ({ item: qid, lon, lat })), subset !== null, progress);
 
   // What the writers are told about this pass, once, before the first row is
   // written (`archaeology/writer.ts`).

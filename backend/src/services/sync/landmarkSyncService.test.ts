@@ -66,6 +66,8 @@ const readCommemorates = vi.hoisted(() => vi.fn(async () => readingsOf()));
 // The two models' reader: none, as where a deployment has no keys.
 const leadDedicationReader = vi.hoisted(() => vi.fn(async (): Promise<unknown> => null));
 vi.mock('./places/leadDedication.js', async (importOriginal) => ({ ...(await importOriginal<object>()), leadDedicationReader, settleUnavailableMark: vi.fn(async () => {}) }));
+// What Wikidata says of the places' addresses is its own module's, against a real copy (`wikidataAddresses.db.test.ts`, #1193).
+vi.mock('./wikidataAddresses.js', () => ({ wikidataAddressStep: vi.fn(() => ({ read: vi.fn(async () => {}), write: vi.fn(async () => {}) })) }));
 vi.mock('./curatorLines.js', () => ({ settledLines: vi.fn(async () => new Set(['Q82425'])) }));
 vi.mock('./places/commemorates.js', () => ({ readCommemorates, commemorationWiki: vi.fn(async () => ({})) }));
 // The museum tree joins the pool's classes (ADR-0171); the spec asks Wikidata nothing.
@@ -92,7 +94,6 @@ vi.mock('./archaeologySyncService.js', () => ({ archaeologySource: vi.fn(() => (
 // The pass's last member, whose run is `museum/pipeline.test.ts`'s and `museumSyncService.*.test.ts`'.
 vi.mock('./museumSyncService.js', () => ({ museumSource: vi.fn(() => ({ sourceId: 2 })) }));
 vi.mock('./archaeology/sites.js', () => ({ ARCHAEOLOGY_SITE_KIND: { name: 'archaeological sites' } }));
-vi.mock('./archaeology/runDoors.js', () => ({ ARCHAEOLOGY_SOURCE_ID: 5 }));
 // The pass's fifth to seventh members, whose rules and lines are
 // towers/*.test.ts', bridges/*.test.ts' and squares/*.test.ts'.
 vi.mock('./towers/kind.js', () => ({

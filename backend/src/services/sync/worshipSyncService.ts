@@ -66,6 +66,7 @@ import type { WorshipTrees } from './worship/classes.js';
 import { typeValues } from '@tyr/shared/placeTypes';
 import type { TypeVocabulary } from './changeSet.js';
 import { worshipUses } from './worship/uses.js';
+import { wikidataAddressStep } from './wikidataAddresses.js';
 
 export const WORSHIP_SOURCE_ID = 4;
 
@@ -203,6 +204,9 @@ function placedElsewhereFor(placeQid: string): string[] {
   return elsewhere;
 }
 
+/** What Wikidata says of the places' addresses (`wikidataAddresses.ts`). */
+const addresses = wikidataAddressStep(WORSHIP_SOURCE_ID);
+
 /** This run's credit, or the one already stored. The rule lives in `imageCredit.ts`. */
 function creditPatch(externalId: string, imageUrl: string | null): { imageCredit?: ImageCredit | null } {
   return creditToWrite(
@@ -339,6 +343,7 @@ async function fetchWorshipItems(
   // Its places were read through the pass's door and its works through its
   // own: either one on the subset leaves what the subset does not hold unread.
   const { sparql: placesDoor } = await gather(progress);
+  await addresses.read(items.map(({ qid, lon, lat }) => ({ item: qid, lon, lat })), readsSubset(sparql), progress);
   const unread = readsSubset(sparql) || readsSubset(placesDoor) ? await unreadOnSubset(WORSHIP_SOURCE_ID) : undefined;
   return { items, fetchedCount: fetched, filtered, typeVocabulary: WORDS, refusedContents, withdrawalSkippedReason, unread, ...(spareTier ? { spareTier } : {}) };
 }
@@ -424,6 +429,7 @@ async function processPlace(
     // this and can throw, and a returned field would be lost with it while the
     // place had already moved on disk.
     if (groundMoved) context.onLocationsChanged(experienceId);
+    await addresses.write(place.qid);
 
     // The floor's verdict goes with the run's id: the writer marks a link only
     // where the collector, up in `fetchWorshipItems`, saw enough of the

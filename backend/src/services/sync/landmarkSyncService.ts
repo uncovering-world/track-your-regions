@@ -68,6 +68,7 @@ import {
   type StoredCredit,
 } from './imageCredit.js';
 import { creditsForRun } from './commonsCredits.js';
+import { wikidataAddressStep, type AddressStep } from './wikidataAddresses.js';
 
 const LANDMARK_SOURCE_ID = 3;
 const LOG_PREFIX = '[Landmark Sync]';
@@ -252,6 +253,12 @@ interface RunCredits {
   stored: Map<string, StoredCredit>;
 }
 
+/** What one source of the pass keeps for its run: its credits, and what Wikidata says of its places' addresses. */
+interface RunFacts {
+  credits: RunCredits;
+  addresses: AddressStep;
+}
+
 /** This run's credit, or the one already stored. The rule lives in `imageCredit.ts`. */
 function creditPatch(
   credits: RunCredits, externalId: string, imageUrl: string | null,
@@ -330,7 +337,7 @@ function subjectsOf(sourceId: number, landmark: WikidataLandmark): SubjectReadin
 async function upsertLandmarkExperience(
   sourceId: number,
   classifier: PlaceClassifier,
-  credits: RunCredits,
+  { credits, addresses }: RunFacts,
   landmark: WikidataLandmark,
   context: SyncRunContext,
 ): Promise<ProcessItemResult> {
@@ -403,6 +410,7 @@ async function upsertLandmarkExperience(
     const run = { syncLogId: context.syncLogId, sourceId };
     if (casts) castsCreated = await writeWorkOfCasts(experienceId, casts, run, context.onLocationsChanged);
     else await writeWorkInOnePlace(experienceId, groundMoved, run, context.onLocationsChanged);
+    await addresses.write(landmark.qid);
     // What a street-art place holds (#2055); the floor's verdict goes with the
     // run's id, as a museum's does.
     const treasures = await classifier.contents?.write(experienceId, landmark.qid, context, credits.fetched);
@@ -506,7 +514,7 @@ const unavailableModelOf = (model: string, unread: number): SyncProgress['unavai
 async function fetchLandmarkItems(
   sourceId: number,
   classifier: PlaceClassifier,
-  credits: RunCredits,
+  { credits, addresses }: RunFacts,
   gather: (progress: SyncProgress) => Promise<PlaceGather>,
   progress: SyncProgress,
 ): Promise<FetchResult<WikidataLandmark>> {
@@ -557,6 +565,8 @@ async function fetchLandmarkItems(
   // collection's is spent by the time this runs.
   credits.fetched = await creditsForRun([...items.map((l) => l.imageUrl), ...(held?.imageUrls ?? [])], progress);
 
+  await addresses.read(items.map(({ qid, lon, lat, casts }) => ({ item: qid, lon, lat, inSeveralPlaces: Boolean(casts?.length) })), readsSubset(sparql), progress);
+
   // What the subset cannot read is left as it is, not read as gone.
   const unread = readsSubset(sparql) ? await unreadOnSubset(sourceId) : undefined;
   return {
@@ -580,7 +590,7 @@ export function placeSource(
   gather: (progress: SyncProgress) => Promise<PlaceGather>,
   classifier: PlaceClassifier,
 ): SyncServiceConfig<WikidataLandmark> {
-  const credits: RunCredits = { fetched: new Map(), stored: new Map() };
+  const facts: RunFacts = { credits: { fetched: new Map(), stored: new Map() }, addresses: wikidataAddressStep(sourceId) };
   return {
     sourceId,
     logPrefix: LOG_PREFIX,
@@ -593,8 +603,8 @@ export function placeSource(
     recomputesMembership: true,
     // Nothing appends to the orchestrator's error list any more: a collection
     // that fails throws, and fails the run.
-    fetchItems: (progress) => fetchLandmarkItems(sourceId, classifier, credits, gather, progress),
-    processItem: (landmark, _progress, context) => upsertLandmarkExperience(sourceId, classifier, credits, landmark, context),
+    fetchItems: (progress) => fetchLandmarkItems(sourceId, classifier, facts, gather, progress),
+    processItem: (landmark, _progress, context) => upsertLandmarkExperience(sourceId, classifier, facts, landmark, context),
     // Each place's lifetime, from its own item, with the end the kind's rule reads (#1719, #2649).
     lifetimeItem: (lm) => lm.qid,
     lifetimeType: (lm) => lm.type,

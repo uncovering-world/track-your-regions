@@ -22,7 +22,7 @@ import { pool } from '../../db/index.js';
 import { notFound } from '../../middleware/errorHandler.js';
 import { BRIDGES_DECLARATION } from '../../services/sync/bridges/classes.js';
 import { BRIDGES_SOURCE_ID } from '../../services/sync/bridges/source.js';
-import { ARCHAEOLOGY_SOURCE_ID } from '../../services/sync/archaeology/runDoors.js';
+import { ARCHAEOLOGY_SOURCE_ID } from '../../services/sync/passes.js';
 import {
   ARCHAEOLOGY_SURROUNDINGS_REGISTER, ARCHAEOLOGY_WORLD_REGISTER, SURROUNDINGS_REGISTER, WORLD_FRAME,
 } from '../../services/sync/places/admissionRegister.js';

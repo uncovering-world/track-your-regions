@@ -279,3 +279,9 @@ Atlas Obscura place ID, and a held place stays at 0.8 of any. On the review's ex
 to 16 editions, 49,634 readers and 10,577 with a mark. Door two, a work a place holds, keeps the line
 the source row states. The levels live in `backend/src/services/sync/places/admissionRegister.ts`
 ([filling-a-kind.md § 11](../../tech/filling-a-kind.md#11-the-place-kinds-admission-frame-and-how-a-number-of-it-moves)).
+
+## The street address (#1193)
+
+An item gives its street address (`P6375`, else `P669` with `P670`), CC0, so it owes no credit. On the subset of
+2026-12-21, 2,604 of the 8,513 admitted places state one and 2,223 give a line, 15 of them World Heritage sites, which show none. The rule
+is `docs/tech/experiences.md` § The address of a place by its kind's run.
