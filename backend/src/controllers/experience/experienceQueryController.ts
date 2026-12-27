@@ -159,19 +159,19 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       -- what OpenStreetMap drew, and what a browser is asked to draw is what a
       -- browser can draw. 0.0002° is about 20 m at the equator: invisible at
       -- any zoom that shows a whole site, and PreserveTopology so the result is
-      -- still a valid polygon rather than a self-crossing one.
+      -- still a valid polygon rather than a self-crossing one. An outline of one
+      -- piece comes out of it a Polygon, and the answer declares a MultiPolygon,
+      -- as the column is: ST_Multi keeps it one (#3708).
       --
       -- The threshold is a count rather than a byte size because vertices are
       -- what cost the renderer, and it is asked of the stored geometry so a
       -- small extent is handed over untouched.
       --
-      -- 5,000 is headroom rather than a measured ceiling. The largest outline
-      -- the site door draws in the whole world-tier pool is the Nasca and Palpa
-      -- protected zone, relation/2729059, at 1,764 vertices (counted on the dev
-      -- database on 2026-09-14), so nothing the catalogue holds today reaches
-      -- this arm at all. It is here for the relation somebody traces next year.
+      -- 5,000 is headroom rather than a measured ceiling: a town's square or a
+      -- temple stays far below it, and a lake or a national park, Baikal or the
+      -- Serengeti, is over it.
       ST_AsGeoJSON(CASE WHEN ST_NPoints(e.boundary) > 5000
-                        THEN ST_SimplifyPreserveTopology(e.boundary, 0.0002)
+                        THEN ST_Multi(ST_SimplifyPreserveTopology(e.boundary, 0.0002))
                         ELSE e.boundary END)::json as boundary_geojson,
       e.area_km2,
       COALESCE(m.kind_id, wm.kind_id) AS kind_id,
