@@ -35,15 +35,9 @@ export interface Act {
   kind_name: string | null;
   /** The region the act was about, where no other column names it: the trail's (#958). A History names it beside the curator. */
   region_name?: string | null;
-  /** The curator's why, where the reader carries it: a place's History does (#3084). */
+  /** The curator's why, from the reasons the act offers (#863); null where they picked none. */
   reason_code?: CurationReasonCode | null;
 }
-
-/** A curator's own no, whose why is the reason they picked rather than a rule's (#863, #3084). */
-const CURATOR_REFUSALS = new Set<CurationLogAction>(['kept_out', 'arrival_refused']);
-
-/** A curator's word on a place's dates whose reason the history reads beside it (#2893, #3135, #3254). */
-const CURATOR_DATED_WORDS = new Set<CurationLogAction>(['past_position_changed', 'ruin_changed', 'worship_changed']);
 
 /** One row of an act: the fact and its two values, or a sentence where it lays out none. */
 export interface ActRow {
@@ -225,9 +219,9 @@ function portraitChanged(_act: Act, d: Record<string, unknown>): ActRow[] | null
   return change && [change];
 }
 
-/** An act on the place's row in one region: the region, and the reason where one was given. */
-function inRegion(act: Act, d: Record<string, unknown>): ActRow[] | null {
-  return act.region_name ? [{ fact: act.region_name, note: sentenceOf(act.action, d) ?? '' }] : null;
+/** An act on the place's row in one region: the region. */
+function inRegion(act: Act): ActRow[] | null {
+  return act.region_name ? [{ fact: act.region_name, note: sentenceOf(act) ?? '' }] : null;
 }
 
 /** Each action that lays a fact out, and how; every other keeps its History sentence. */
@@ -258,19 +252,18 @@ const ROWS: Partial<Record<CurationLogAction, RowsOf>> = {
   removed_from_region: inRegion,
 };
 
-/** An act's sentence in the History's words, from the details given. */
-const sentenceOf = (action: CurationLogAction, details: Record<string, unknown> | null) =>
-  formatLogDetails({ action, details } as unknown as Parameters<typeof formatLogDetails>[0]);
+/** An act's sentence in the History's words, without the curator's own, which `curatorWords` says once. */
+function sentenceOf({ action, details }: Act): string | null {
+  const facts = details && Object.fromEntries(Object.entries(details).filter(([key]) => key !== 'note'));
+  return formatLogDetails({ action, details: facts } as unknown as Parameters<typeof formatLogDetails>[0]);
+}
 
 /** The act's rows: the facts it changed, or its sentence where it changed none it can lay out. */
 export function actRows(act: Act): ActRow[] {
   const d = act.details ?? {};
   const rows = ROWS[act.action]?.(act, d) ?? null;
   if (rows && rows.length) return rows;
-  // Without the note: `actNote` shows it once, beside the row.
-  const details = act.details ? Object.fromEntries(Object.entries(act.details).filter(([key]) => key !== 'note')) : null;
-  const sentence = sentenceOf(act.action, details);
-  return [{ fact: null, note: sentence ?? '' }];
+  return [{ fact: null, note: sentenceOf(act) ?? '' }];
 }
 
 const systemNoteOf = (d: Record<string, unknown>) =>
@@ -280,7 +273,7 @@ const systemNoteOf = (d: Record<string, unknown>) =>
 const publishedWith = (d: Record<string, unknown>) => (d.published ? ['Published', ...releasedContents(d)] : []);
 
 /**
- * What an act recorded beyond its rows, *Why* and its note, per action that
+ * What an act recorded beyond its rows, *Why* and the curator's words, per action that
  * has rows: a script's own note on how an answer came about, what a verdict
  * published with it, the kind an arrival came from before it was added to
  * another. Each is said here and nowhere else, so nothing is said twice.
@@ -298,7 +291,7 @@ const BEYOND_ROWS: Partial<Record<CurationLogAction, (d: Record<string, unknown>
 };
 
 /**
- * What the act recorded beyond what its rows, *Why* and the note show, in the
+ * What the act recorded beyond what its rows, *Why* and the curator's words show, in the
  * History's words. Shown under the row on demand, so no field the log holds
  * goes unshown now the raw record is gone; null where the rows say it all.
  */
@@ -307,23 +300,28 @@ export function actRecord(act: Act): string | null {
   return lines.length ? lines.join('\n') : null;
 }
 
-/** The curator's own words on the act, where they wrote some. */
-export function actNote(act: Act): string | null {
-  return text(act.details?.note)?.trim() || null;
+/** What a curator said of an act: the reason picked from the ones it offers, and what they wrote. */
+export interface CuratorWords { picked: string | null; written: string | null }
+
+/**
+ * The curator's own words on the act (#959): the reason they picked and the text
+ * they wrote, a rejection's kept in `reason`; null where they gave neither.
+ * "Other" beside a text says nothing the text does not, so it is left out.
+ */
+export function curatorWords(act: Act): CuratorWords | null {
+  const written = (text(act.details?.note) ?? (act.action === 'rejected' ? text(act.details?.reason) : null))?.trim() || null;
+  const code = act.reason_code === 'other' && written ? null : act.reason_code;
+  const picked = code ? CURATION_REASON_WORDS[code] : null;
+  return picked || written ? { picked, written } : null;
 }
 
 /**
  * Why the rule decided as it did, for a verdict on it: the rule's code in
  * words (`admissionLine`). An act logged before the codes holds the rule's
- * sentence of the time, shown as it was recorded. A curator's own no — a
- * place kept out of a kind, an arrival turned away — reads the reason the
- * curator picked, where the reader carries it (#3084), and so does a curator's
- * word on an earlier site or a ruin; any other act no rule decided has none.
+ * sentence of the time, shown as it was recorded. An act no rule decided has
+ * none: a curator's own reason is `curatorWords`.
  */
 export function actWhy(act: Act): string | null {
-  if (CURATOR_REFUSALS.has(act.action) || CURATOR_DATED_WORDS.has(act.action)) {
-    return act.reason_code ? CURATION_REASON_WORDS[act.reason_code] : null;
-  }
   if (!['admission_overridden', 'admission_confirmed', 'admission_pin_released'].includes(act.action)) return null;
   const why = recordedWhy(act.details?.why);
   if (why) return why.code === 'curator' ? null : admissionLine(why).text;

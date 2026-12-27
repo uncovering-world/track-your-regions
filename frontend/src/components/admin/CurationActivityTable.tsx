@@ -24,6 +24,9 @@ import { useTrailTakeBack } from './useTrailTakeBack';
 /** How many of a batch's own acts open under it; the rest are counted. */
 const BATCH_PAGE = 200;
 
+/** The filter that keeps the acts a curator gave a reason for, by the same words on both trails (#959). */
+export const WITH_WORDS = 'Only with the curator’s reason';
+
 /** Who acted, as a reader can name them: a run's own merge has no curator, and says so. */
 export function actorName(entry: Pick<CuratorActivityEntry, 'curator_id' | 'curator_name'>): string {
   const name = leadingNameOf(entry.curator_name);
@@ -40,6 +43,7 @@ function actEntryOf(entry: CuratorActivityEntry): ActEntry {
     region_name: entry.region_name,
     kind_id: entry.kind_id,
     kind_name: entry.kind_name,
+    reason_code: entry.reason_code,
     created_at: entry.created_at,
     who: actorName(entry),
     batch: entry.batch,
@@ -54,10 +58,10 @@ function actEntryOf(entry: CuratorActivityEntry): ActEntry {
 
 /**
  * What the trail around a batch's row is narrowed by: its curator, region,
- * period and search. The row counts the batch's places under those, so its
+ * period, search and whether the curator said why. The row counts the batch's places under those, so its
  * places are read under them too, and "on 3 places at once" opens to three.
  */
-export type TrailNarrowing = Pick<CurationActivityFilters, 'curatorId' | 'regionId' | 'since' | 'before' | 'q'>;
+export type TrailNarrowing = Pick<CurationActivityFilters, 'curatorId' | 'regionId' | 'since' | 'before' | 'q' | 'withWords'>;
 
 /** A batch's own acts, one place a row, read when its row opens (#957): the row's action, under the trail's narrowing. */
 function BatchActs({ batchId, action, narrowedBy }: {

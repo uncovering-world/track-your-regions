@@ -15,9 +15,10 @@
  *
  * An act against what the rule decided — a place put back, an arrival turned
  * away, a place taken out of a kind — is marked on its row, since that is what
- * an auditor checks first. Why the rule decided, the curator's own words and the
- * whole of what the act recorded open under the row (*Why*, or *More*), so no
- * field the log holds goes unshown. No raw record is shown: the table is the
+ * an auditor checks first. The curator's own words stand under the facts they
+ * explain (#959), and an act with none says nothing in their place. Why the rule
+ * decided and the whole of what the act recorded open under the row (*Why*, or
+ * *More*), so no field the log holds goes unshown. No raw record is shown: the table is the
  * record, read.
  */
 
@@ -29,7 +30,7 @@ import { formatLongDay } from '../../utils/dateFormat';
 import { DenseThumbnail } from './DenseThumbnail';
 import { PlaceTitle } from './PlaceTitle';
 import { actionLabel } from './curationLog';
-import { actNote, actRecord, actRows, actWhy, againstTheRule, type Act, type ActRow } from './actRows';
+import { actRecord, actRows, actWhy, againstTheRule, curatorWords, type Act, type ActRow, type CuratorWords } from './actRows';
 
 /** One act as the table needs it. */
 export interface ActEntry extends Act {
@@ -174,6 +175,18 @@ export function CurationActTable({ entries, variant, showCurator = false, rowAct
   );
 }
 
+/** What the curator said of the act, told apart from what the rule said (#959). */
+function SaidByTheCurator({ picked, written }: CuratorWords) {
+  return (
+    <Typography variant="body2" sx={{ overflowWrap: 'anywhere' }}>
+      <Box component="span" sx={{ color: 'text.secondary' }}>The curator said: </Box>
+      {picked}
+      {picked && written && ' — '}
+      {written && <Box component="span" sx={{ fontStyle: 'italic' }}>“{written}”</Box>}
+    </Typography>
+  );
+}
+
 /**
  * A batch's rows: a publish took its places from waiting to shown, in its kind
  * where all of them were in one; any other act reads as its newest place's did.
@@ -203,19 +216,23 @@ function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions, 
   const named = actionLabel(entry.action);
   const against = againstTheRule(entry);
   const why = batch ? null : actWhy(entry);
-  const note = actNote(entry);
+  const words = curatorWords(entry);
   const record = batch ? batchNames(batch) : actRecord(entry);
   const many = batch?.count ?? entry.batchOf;
-  const more = Boolean(why || note || record || lastLine);
+  const more = Boolean(why || record || lastLine);
   let opens = 'More';
   if (batch) opens = 'Show places';
   else if (why) opens = 'Why';
-  const span = rows.length;
+  const span = rows.length + (words ? 1 : 0);
   const mark = against ? { borderLeft: '3px solid', borderLeftColor: 'warning.main' } : {};
   return (
     <>
       {rows.map((row, i) => (
-        <TableRow key={i} sx={{ verticalAlign: 'top' }}>
+        <TableRow
+          key={i}
+          // The curator's words belong to the facts above them: no line between the two.
+          sx={{ verticalAlign: 'top', ...(words && i === rows.length - 1 ? { '& > td:not([rowspan])': { borderBottom: 0, pb: 0 } } : {}) }}
+        >
           {i === 0 && (
             <>
               <TableCell rowSpan={span} sx={{ whiteSpace: 'nowrap', color: 'text.secondary', ...mark }}>
@@ -282,6 +299,11 @@ function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions, 
           )}
         </TableRow>
       ))}
+      {words && (
+        <TableRow>
+          <TableCell colSpan={3} sx={{ pt: 0.25 }}><SaidByTheCurator {...words} /></TableCell>
+        </TableRow>
+      )}
       {under && (
         <TableRow>
           <TableCell colSpan={columns}>{under}</TableCell>
@@ -290,8 +312,7 @@ function ActRows({ entry, trail, showCurator, columns, open, onToggle, actions, 
       {open && more && (
         <TableRow>
           <TableCell colSpan={columns} sx={{ bgcolor: 'action.hover' }}>
-            {why && <Typography variant="body2">{why}</Typography>}
-            {note && <Typography variant="body2" color="text.secondary" sx={{ fontStyle: 'italic' }}>“{note}”</Typography>}
+            {why && <Typography variant="body2"><Box component="span" sx={{ color: 'text.secondary' }}>The rule said: </Box>{why}</Typography>}
             {batch && batchActs ? batchActs(batch, entry) : record && (
               <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: 'pre-line', mt: 0.5 }}>{record}</Typography>
             )}

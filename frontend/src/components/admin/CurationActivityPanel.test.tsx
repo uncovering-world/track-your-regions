@@ -108,6 +108,15 @@ describe('the curation activity feed (#611)', () => {
     await waitFor(() => expect(lastAsked()).toMatchObject({ action: 'published', curatorId: 1, offset: 0 }));
   });
 
+  it('keeps only the acts with a reason, from the first page, when asked to (#959)', async () => {
+    renderPanel();
+    await screen.findByText('Villa Farnesina');
+    fireEvent.click(screen.getByRole('button', { name: /next page/i }));
+    await waitFor(() => expect(lastAsked()).toMatchObject({ offset: 50 }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Only with the curator’s reason' }));
+    await waitFor(() => expect(lastAsked()).toMatchObject({ withWords: 'true', offset: 0 }));
+  });
+
   it('reads the days picked as whole local days', async () => {
     renderPanel();
     await screen.findByText('Villa Farnesina');

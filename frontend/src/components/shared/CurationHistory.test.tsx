@@ -307,8 +307,7 @@ describe("a place a curator took out of a kind, in its history (#3084)", () => {
     mockedTakeBackKept.mockResolvedValue({ admission: 'admitted', published: false });
     openHistory(1011);
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Why' }));
-    expect(screen.getByText('Nothing to see')).toBeTruthy();
+    expect((await screen.findByText('The curator said:')).parentElement).toHaveTextContent('The curator said: Nothing to see');
     fireEvent.click(screen.getByRole('button', { name: 'Put it back' }));
     await waitFor(() => expect(mockedTakeBackKept).toHaveBeenCalledWith(1011, 7101, 40));
   });
