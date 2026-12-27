@@ -232,6 +232,10 @@ these statements of the item, read best rank, from the subset or the live servic
 | `P856` | official website | a visit statement |
 | `P1101` | floors above ground | a visit statement |
 
+Beside the rule, the item's street address (`P6375`, else `P669` with `P670`) is what the card shows: on the subset of
+2026-12-21, 142 of the 514 admitted towers state one and 108 give a line (`docs/tech/experiences.md` § The address of a
+place by its kind's run).
+
 The visit statements are read only in the second step below. Missing visit statements alone would
 misfile visited towers: Turkmenistan, Montjuïc and Baku carry none of them.
 

@@ -29,8 +29,8 @@ import type { CollectedArchaeologySite } from './proposal.js';
 import type { OsmReaderName } from '../osm/readOsmObjects.js';
 import { pool } from '../../../db/index.js';
 import { writeRefusedOutlines, type RefusedOutline } from './refusedOutlines.js';
-
-const ARCHAEOLOGY_SOURCE_ID = 5;
+import { ARCHAEOLOGY_SOURCE_ID } from '../passes.js';
+import { wikidataAddressStep } from '../wikidataAddresses.js';
 
 const LOG_PREFIX = '[Archaeology Sync]';
 
@@ -136,6 +136,9 @@ function theOsmDoor(): OsmReaderName {
   }
   return osmDoor;
 }
+
+/** What Wikidata says of the museums' addresses (`wikidataAddresses.ts`), read by the collection and written with each museum. */
+export const addresses = wikidataAddressStep(ARCHAEOLOGY_SOURCE_ID);
 
 /** This run's credit, or the one already stored. The rule lives in `imageCredit.ts`. */
 function creditPatch(externalId: string, imageUrl: string | null): { imageCredit?: ImageCredit | null } {
@@ -284,6 +287,8 @@ async function processMuseum(
     // this and can throw, and a returned field would be lost with it while the
     // place had already moved on disk.
     if (groundMoved) context.onLocationsChanged(experienceId);
+
+    await addresses.write(item.qid);
 
     // The floor's verdict goes with the run's id: the writer marks a link only
     // where the collector, up in `fetchArchaeologyItems`, saw enough of the

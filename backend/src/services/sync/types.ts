@@ -96,7 +96,7 @@ export interface SyncProgress {
    * object of the layer carries any.
    */
   timeProposals?: TimeProposalTally;
-  /** What an Art Museums run changes of its museums' addresses (#1193), once it has read them. */
+  /** What a run of a source of `ADDRESSED_SOURCES` changes of its places' addresses (#1193), once it has read them. */
   addresses?: AddressTally;
   /** What Famous people's markers could not read of the layer's markers (ADR-0277), once it has asked. */
   lifeMarkers?: LifeMarkersTally;

@@ -528,19 +528,22 @@ describe('the address of a house (#1193, ADR-0312)', () => {
     expect(await sources('wikidata')).toEqual([]);
   });
 
-  it('is renewed, and taken away, on the monument that was a house', async () => {
+  it("is the monuments' run's to renew on the monument that was a house, and is taken away on the bridge that was one", async () => {
     const { experienceId } = await upsertExperienceRecord(monument());
     await wikidataSays(CASA_AZUL, 'Londres 247');
     await runHomes();
     const shown = async () => (await pool.query<{ address: string | null }>('SELECT address FROM experiences WHERE id = $1', [experienceId])).rows[0].address;
     await articlesOf(opening(({ item }) => (item === CASA_AZUL ? 'A blue building in Mexico City.' : undefined)));
     await wikidataSays(CASA_AZUL, 'Londres 249');
-    await runHomes({ dryRun: true });
-    expect(await shown()).toBe('Londres 247');
     await runHomes();
     expect((await kindHolds())[CASA_AZUL]?.admission).not.toBe('admitted');
-    expect(await shown()).toBe('Londres 249');
-    await wikidataSays(CASA_AZUL);
+    expect(await shown()).toBe('Londres 247');
+
+    await pool.query(
+      `UPDATE source_records r SET source_id = s.id, kind_id = s.kind_id FROM experience_sources s
+        WHERE s.id = 8 AND r.experience_id = $1 AND r.source_id = $2`, [experienceId, MONUMENTS_SOURCE_ID]);
+    await runHomes({ dryRun: true });
+    expect(await shown()).toBe('Londres 247');
     await runHomes();
     expect(await shown()).toBeNull();
   });

@@ -11,6 +11,7 @@
  * same functions either way (`ArchaeologyPipelineDeps`).
  */
 
+import { ARCHAEOLOGY_SOURCE_ID } from '../passes.js';
 import type { SyncProgress } from '../types.js';
 import { forgetCached, withCache, type CacheDescriptor } from '../wikidataCache.js';
 import type { ArchaeologyPipelineDeps } from './pipeline.js';
@@ -36,8 +37,6 @@ import {
   wikidataDoor,
   type SparqlBinding,
 } from '../wikidataUtils.js';
-
-export const ARCHAEOLOGY_SOURCE_ID = 5;
 
 export const LOG_PREFIX = '[Archaeology Sync]';
 

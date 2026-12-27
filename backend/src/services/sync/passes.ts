@@ -24,6 +24,17 @@ export const PLACE_KIND_SOURCES: readonly number[] = [...PUBLIC_ART_SOURCES, 4, 
 /** Art Museums: a works kind with no place of its own to gather, its museums the venues its works lie in. */
 export const ART_MUSEUMS_SOURCE_ID = 2;
 
+/** Archaeology, whose museums get an address and whose sites do not. */
+export const ARCHAEOLOGY_SOURCE_ID = 5;
+
+/**
+ * The sources of the pass whose places get the street address Wikidata states
+ * (#1193, `wikidataAddresses.ts`): Art Museums, Public art, Places of worship,
+ * Archaeology's museums, Monuments & memorials, Towers and Skyscrapers. A
+ * bridge, a square and a ruin are found by the map and get none.
+ */
+export const ADDRESSED_SOURCES: readonly number[] = [ART_MUSEUMS_SOURCE_ID, ...PUBLIC_ART_SOURCES, 4, ARCHAEOLOGY_SOURCE_ID, 7, 13];
+
 /**
  * The place pass: the place kinds, then Art Museums, which joins them for the
  * one gather of works it shares with Places of worship and Archaeology

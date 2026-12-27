@@ -26,11 +26,9 @@ import type { House, LifePlace } from '../lifeMarkers/houses.js';
 import { pairKey } from '../lifeMarkers/pairs.js';
 import { admits, type PairReading } from '../lifeMarkers/reading.js';
 import { databaseReadings } from '../lifeMarkers/readingStore.js';
-import { ART_MUSEUMS_SOURCE_ID } from '../passes.js';
-import {
-  addressTally, fromWikidata, heldAddresses, noneAtSites, placesHeld, renewWikidataAddresses, writeSaidAddress,
-  type Held, type HeldPlace, type RecordToRenew, type Said,
-} from '../recordAddresses.js';
+import { ADDRESSED_SOURCES } from '../passes.js';
+import { addressTally, heldAddresses, writeSaidAddress, type Held, type Said } from '../recordAddresses.js';
+import { fromWikidata, noneAtSites, placesHeld, renewWikidataAddresses, type HeldPlace, type RecordToRenew } from '../wikidataAddresses.js';
 import type { AddressTally } from '../types.js';
 
 const ORIGINS = ['wikidata', 'osm'] as const satisfies readonly AddressOrigin[];
@@ -121,7 +119,7 @@ export async function addressesOfHouses(
   const held = await heldAddresses(LIFE_HOMES_SOURCE_ID);
   const places = await placesHeld(LIFE_HOMES_SOURCE_ID, houses.map(({ externalId }) => externalId));
   const said = {
-    wikidata: noneAtSites(await fromWikidata(houses.map(({ externalId, lon, lat }) => ({ item: externalId, lon, lat })), readAt), places),
+    wikidata: noneAtSites(await fromWikidata(LIFE_HOMES_SOURCE_ID, houses.map(({ externalId, lon, lat }) => ({ item: externalId, lon, lat })), places, readAt), places),
     osm: noneAtSites(await fromTheMap(houses, listed, held, markerPlaces, places), places),
   };
   const tallyOf = (origin: AddressOrigin) => addressTally(said[origin], item => held.get(item)?.[origin]);
@@ -135,16 +133,15 @@ export async function writeHouseAddresses(item: string, said: HouseAddresses): P
 
 /**
  * Writes what Wikidata says now on every record that holds an address of its,
- * is no house of this run, and is not the museums' run's to renew: that of a
- * house that left the kind, and the monument a curator set apart from one. One
- * whose item the copy does not hold keeps what it has.
+ * is no house of this run, and is no other run's to renew: that of a house that
+ * left the kind, and the bridge that was one, which gets none. One whose item
+ * the copy does not hold keeps what it has.
  *
- * An item whose Art Museums record at the place holds the address is left to
- * the museums' run, whether the museum is in its kind or has left it: that run
- * alone renews a museum that left (`renewLeftMuseums`,
- * `museum/museumAddresses.ts`). Only one that is a house of this run too is
- * also written by it, as a house, with the same words from the same copy
- * (#1193).
+ * An item whose record of a source of `ADDRESSED_SOURCES` at the place holds the
+ * address is left to that source's run, whether its kind admits the place or
+ * not: that run alone renews a place that left it (`wikidataAddresses.ts`). Only
+ * one that is a house of this run too is also written by it, as a house, with
+ * the same words from the same copy (#1193).
  */
 export async function renewOtherAddresses(ofThisRun: readonly string[], readAt: string): Promise<void> {
   const { rows } = await pool.query<RecordToRenew>(
@@ -152,11 +149,11 @@ export async function renewOtherAddresses(ofThisRun: readonly string[], readAt: 
        FROM record_addresses a JOIN source_records r ON r.id = a.record_id
       WHERE a.origin = 'wikidata' AND r.kind_id IS NOT NULL AND r.reported_location IS NOT NULL
         AND NOT (r.source_id = $1 AND r.external_id = ANY ($2))
-        AND NOT EXISTS (SELECT 1 FROM record_addresses its JOIN source_records museum ON museum.id = its.record_id
-                         WHERE its.origin = 'wikidata' AND museum.source_id = $3 AND museum.kind_id IS NOT NULL AND museum.reported_location IS NOT NULL
-                           AND museum.experience_id = r.experience_id AND museum.external_id = r.external_id)
+        AND NOT EXISTS (SELECT 1 FROM record_addresses its JOIN source_records other ON other.id = its.record_id
+                         WHERE its.origin = 'wikidata' AND other.source_id = ANY ($3) AND other.kind_id IS NOT NULL AND other.reported_location IS NOT NULL
+                           AND other.experience_id = r.experience_id AND other.external_id = r.external_id)
       ORDER BY r.id`,
-    [LIFE_HOMES_SOURCE_ID, ofThisRun, ART_MUSEUMS_SOURCE_ID],
+    [LIFE_HOMES_SOURCE_ID, ofThisRun, ADDRESSED_SOURCES],
   );
-  await renewWikidataAddresses(LIFE_HOMES_SOURCE_ID, rows, readAt);
+  await renewWikidataAddresses(rows, readAt);
 }

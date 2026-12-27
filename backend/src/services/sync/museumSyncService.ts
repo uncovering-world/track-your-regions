@@ -59,9 +59,8 @@ import { articleHoldingsReader } from './museum/articleHoldings.js';
 import { readershipDoorFor } from './readershipDoor.js';
 import { ART_MUSEUM_DOOR, ICONIC_SITELINKS } from './museum/tier1.js';
 import { readsSubset } from './subset/reader.js';
-import { unreadOnSubset, wikidataReadDay, wikidataRunDoor } from './subset/runDoor.js';
-import { addressesOfMuseums, renewLeftMuseums } from './museum/museumAddresses.js';
-import { writeSaidAddress, type Said } from './recordAddresses.js';
+import { unreadOnSubset, wikidataRunDoor } from './subset/runDoor.js';
+import { wikidataAddressStep } from './wikidataAddresses.js';
 // Museums use remote Wikimedia URLs, no local image storage
 
 const MUSEUM_SOURCE_ID = 2;
@@ -210,23 +209,8 @@ let placedThisRun: WorksRun['placedThisRun'] = new Map();
 /** The venues this run does not write, for the same reason as `placedThisRun`; written in `afterItems`. */
 let unwrittenThisRun: UnwrittenRun = { venues: [], skippedReason: null };
 
-/** What Wikidata says of the address of each museum this run writes, by item (`museum/museumAddresses.ts`). */
-let addressesThisRun: Said = new Map();
-
-/**
- * Reads the museums' addresses out of the local subset, counts what they change
- * and renews those of the museums that left the kind. A run that asks the live
- * service has no copy to read them from, so every address held stands.
- */
-async function readAddresses(items: readonly CollectedMuseum[], onSubset: boolean, progress: SyncProgress): Promise<void> {
-  addressesThisRun = new Map();
-  if (!onSubset) return;
-  const readAt = await wikidataReadDay(MUSEUM_SOURCE_ID);
-  const { said, tally } = await addressesOfMuseums(items.map(({ qid, details }) => ({ item: qid, lon: details!.lon!, lat: details!.lat! })), readAt);
-  addressesThisRun = said;
-  progress.addresses = tally;
-  if (!progress.dryRun) await renewLeftMuseums(items.map(({ qid }) => qid), readAt);
-}
+/** What Wikidata says of the museums' addresses (`wikidataAddresses.ts`). */
+const addresses = wikidataAddressStep(MUSEUM_SOURCE_ID);
 
 /** What this run tells the works writer, at every venue it writes works at. */
 const worksRun = (): WorksRun => ({
@@ -352,7 +336,7 @@ async function fetchMuseumItems(
     ...items.map((m) => m.details?.imageUrl),
     ...[...items, ...unwrittenVenues].flatMap((m) => m.artworks.map((a) => a.imageUrl)),
   ], progress);
-  await readAddresses(items, readsSubset(sparql), progress);
+  await addresses.read(items.map(({ qid, details }) => ({ item: qid, lon: details!.lon!, lat: details!.lat! })), readsSubset(sparql), progress);
 
   return {
     items, fetchedCount: fetched, filtered, refusedContents, withdrawalSkippedReason, unread,
@@ -449,7 +433,7 @@ async function processMuseum(
 ): Promise<ProcessItemResult> {
   const { experienceId, changeSet, nameSnapshot, returnedFromMissing } =
     await upsertMuseumExperience(museum, context);
-  if (!context.dryRun) await writeSaidAddress(MUSEUM_SOURCE_ID, museum.qid, 'wikidata', addressesThisRun);
+  if (!context.dryRun) await addresses.write(museum.qid);
 
   // Treasures hang off a row a preview never wrote.
   const treasures = context.dryRun

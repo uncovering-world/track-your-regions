@@ -224,3 +224,9 @@ in, since the casino refusal comes first. The five after it are Wikidata's typin
 complexes would bring in every office block and hotel of the pool. Each reaches the catalogue by a
 curator's add or by a correction of the item's class on Wikidata. The survey entry not admitted is
 King Power Mahanakhon in Bangkok, which carries no class of the kind either.
+
+## The street address (#1193)
+
+An item gives its street address (`P6375`, else `P669` with `P670`), CC0, so it owes no credit. On the subset of
+2026-12-21, 267 of the 588 admitted buildings state one and 206 give a line. The rule
+is `docs/tech/experiences.md` § The address of a place by its kind's run.

@@ -544,3 +544,9 @@ people in, reached from Fuerte Ballenar's node through `es:Antuco#Historia`, a t
 section of the town's article; a section tag names no candidate since that run (`articleOf`,
 ADR-0060 decision 1: the object is a part of what the article is about, and 229 of the run's
 2,027 article-only objects carry one).
+
+## The street address (#1193)
+
+An item gives its street address (`P6375`, else `P669` with `P670`), CC0, so it owes no credit. On the subset of
+2026-12-21, 97 of the 127 admitted museums state one and 79 give a line, one of them a World Heritage site, which shows none. A site gets none. The rule
+is `docs/tech/experiences.md` § The address of a place by its kind's run.
