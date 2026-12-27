@@ -6,6 +6,7 @@ statements:
   name: Khao Yai National Park
   alias: [Khao Yai, Nationalpark Khao Yai, อุทยานแห่งชาติเขาใหญ่]
   shape: area
+  outline: {osm: relation/2971358}
   location: {lat: 14.35, lon: 101.44}
   placed_in: [Thailand > Nakhon Ratchasima, Thailand > Prachin Buri, Thailand > Nakhon Nayok, Thailand > Saraburi]
   part_of: {value: dong-phayayen-khao-yai, role: component, source: "https://www.khaoyainationalpark.com/en/about/heritage-site", note: "the first of the five protected areas of the World Heritage property"}
