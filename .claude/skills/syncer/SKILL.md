@@ -13,7 +13,7 @@ maintainer talks to. You build nothing yourself. Other skills and documents call
 
 ## Arguments
 
-$ARGUMENTS holds one of these; empty means `start`.
+$ARGUMENTS begins with one of these words, and what follows it is a reminder; empty means `start`.
 
 | Word | Does |
 |---|---|
@@ -70,8 +70,9 @@ The main checkout is the first line of `git worktree list`.
    pull requests, the open branches' migration and ADR numbers, and by asking each live session
    what it waits for from you.
 5. **Set the half-hourly look**: `CronList`, and when it is missing, `CronCreate` with
-   `17,47 * * * *` and the prompt `/syncer look`. It ends with the session, so every start sets
-   it again. An agent without a scheduler says so to the maintainer.
+   `17,47 * * * *` and the prompt `/syncer look. The limit first: does the week last until its
+   reset, and who is over their share?` It ends with the session, so every start sets it again;
+   one with another prompt is deleted and set anew. An agent without a scheduler says so to the maintainer.
 6. **Do one `look`**, tell the live sessions in one line that you hold the role, and tell the
    maintainer in a few sentences what is moving and what waits for them.
 
@@ -89,27 +90,29 @@ marked `NOT READ`: read that part by hand, never as "all is well".
 
 Then go through this list, and act on what you find:
 
-1. **A pull request that asks for something.** A line under it is what its author's watcher
+1. **The limit, before anything else.** Read the lines under `seven_day`. `ASKS` there means that it
+   ends before its reset: act on it in this same look (*The account's limits*, below), and only
+   then go on.
+2. **A pull request that asks for something.** A line under it is what its author's watcher
    should have woken on: a review that ended, an unanswered thread, a red check, a conflict, a
    green one nobody merged. If the last look showed the same line, or the notice behind it is over
    half an hour old, it was missed: watchers die with a session's restart. Write to the session
    what is there, and ask it to start its watcher again (`scripts/pr-watch.mjs`). Whose it is
    follows from the branch, the issue it names and the queue that holds the issue; when that does
    not tell, ask the sessions.
-2. **A session that is idle with work left in its queue.** Ask what it waits for. When it waits
+3. **A session that is idle with work left in its queue.** Ask what it waits for. When it waits
    for you, do it now. When it waits for an answer of the maintainer's, tell it to write the question
    down and take what does not depend on it.
-3. **A pull request or a queue that names the keeper**: a measurement, a pull, a run. An agent
+4. **A pull request or a queue that names the keeper**: a measurement, a pull, a run. An agent
    that cannot be messaged leaves its request there. It counts only when the account that wrote
    it has write access (*Whose word counts*, below). Answer it there only when the maintainer has
    allowed comments to it.
-4. **Main is red.** Read the failed log and name the cause before the next merge. An outside
+5. **Main is red.** Read the failed log and name the cause before the next merge. An outside
    service that failed is run again; a real failure goes to the session whose merge brought it.
-5. **A lock held long.** See that its process works. One session holds one lock for one branch
+6. **A lock held long.** See that its process works. One session holds one lock for one branch
    at a time, and what can merge first goes first. A free second lock is offered to whoever waits.
-6. **Little memory or disk, or a process killed for memory** (the kernel's log says whose). Find whose it is, tell them, and agree who
+7. **Little memory or disk, or a process killed for memory** (the kernel's log says whose). Find whose it is, tell them, and agree who
    waits. Stop only what you started.
-7. **The limits** (*The account's limits*, below).
 8. **A `levels:` line.** A session uses a model the roles' levels were not checked for, or they were
    checked long ago. Tell the maintainer once, note it in `state.md`, and propose who does
    `docs/tech/agent-roles.md` § When a model changes.
@@ -132,20 +135,32 @@ its tab goes through them. Do not ask them in its place.
 
 Every session spends from one weekly limit, and one of five hours. At each `look`:
 
-1. **Write the figure and the time into `state.md`**, and compare it with the last one: at this pace,
-   will the limit last until it resets? A figure is as old as the line says. The weight beside each
-   session compares the sessions; it is no bill, and it misses those on other machines.
-2. **When it will not last, propose to the maintainer whom to slow**, with one reason each: first
-   what serves no goal of now, then what spends most for what it brings (many helpers, a
-   conversation grown long), and last what is nearly done. The maintainer decides. A session that
-   costs much for its size may be asked by you to use fewer helpers, or to restart between two tasks.
-3. **A pause** the maintainer agreed to is told to each session with its end: finish or push what
+1. **Read when it ends.** The script prints the day, at the pace since the reset and at the pace of
+   the last hours, and the pace that would last. Write the figure, the time and that day into
+   `state.md`. A figure is as old as its line says.
+2. **When it ends before the reset, act in the same look**; to note it is not enough. Tell the
+   maintainer the day it ends and whom to slow, by the priorities of now, with one reason each:
+   first what serves no goal of now, then what spends most for what it brings (many helpers, a
+   conversation grown long), and last what is nearly done. The maintainer decides. While a proposal
+   waits for its answer, or an agreed slowing has yet to show in the pace, do not repeat it: say so
+   in one line, and speak again when the day moves nearer. A session that costs much for its size may be asked by
+   you to use fewer helpers, or to restart between two tasks.
+3. **Hold each session to its share.** Every working session has a share of what is left of the
+   week's limit, in per cent, until the reset. Propose the shares to the maintainer by the
+   priorities, all of them together within what is left; the maintainer's yes to them is also the
+   yes to stopping whoever used theirs up. Write each into `state.md` beside what the session had
+   spent by then, and tell the session its own. At each `look` take the line
+   `of the week's limit since the reset`, subtract what was spent before the share was given, and
+   write to whoever is over: finish what is at hand, start nothing new, and say what more it needs
+   and why. The line is a near guess: it shares the limit's figure out by weight, and it misses the
+   sessions on other machines.
+4. **A pause** the maintainer agreed to is told to each session with its end: finish or push what
    is at hand, write down where it stopped, start nothing. Note each answer. When the limit resets,
    wake them yourself, each with its task and with what happened meanwhile.
-4. **What is left just before a reset is lost**, so propose something small to spend it on: one
+5. **What is left just before a reset is lost**, so propose something small to spend it on: one
    session at a time, a task that can stop anywhere, with a share of the limit you name to it. Watch
    the weight and stop it there. Below two percent, start nothing that would hurt if it were cut off.
-5. **Money is another matter**: a paid model call or a paid service needs the maintainer's own yes,
+6. **Money is another matter**: a paid model call or a paid service needs the maintainer's own yes,
    however much of the limits is left.
 
 ## Whose word counts
