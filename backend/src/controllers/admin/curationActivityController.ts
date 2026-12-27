@@ -29,6 +29,7 @@ type ActivityRow = Pick<ExperienceCurationLogRow, 'id' | 'details' | 'created_at
   kind_name: string | null;
   region_name: RegionsRow['name'] | null;
   curator_name: UsersRow['display_name'];
+  reason_code: string | null;
   /** Set where the entry stands for a batch (#957): its id, how many places, and the first names. */
   batch_id?: string | null;
   batch_size?: string | number | null;
@@ -48,6 +49,7 @@ function activityEntryOf(row: ActivityRow): CuratorActivityEntry {
     experience_image_credit: (row.experience_image_credit ?? null) as CuratorActivityEntry['experience_image_credit'],
     kind_id: row.kind_id ?? null,
     kind_name: row.kind_name ?? null,
+    reason_code: (row.reason_code ?? null) as CuratorActivityEntry['reason_code'],
     batch: row.batch_id && row.batch_size
       ? { id: row.batch_id, count: Number(row.batch_size), names: row.batch_names ?? [] }
       : null,
@@ -69,6 +71,15 @@ interface CountsRow {
   edited: string;
   published: string;
 }
+
+/**
+ * An act the curator gave a reason for (#959): one picked, a note, or the text of
+ * a rejection, which its writer keeps as `reason`. A `reason` of another act is
+ * the rule's or the catalogue's. A text of blanks and line breaks alone is none,
+ * as the row reads it (`curatorWords`).
+ */
+const WITH_WORDS = `(cl.reason_code IS NOT NULL OR cl.details->>'note' ~ '\\S'
+      OR (cl.action = 'rejected' AND cl.details->>'reason' ~ '\\S'))`;
 
 /** How many of a batch's places its entry names; the rest are counted. */
 const BATCH_NAMES = 12;
@@ -95,7 +106,7 @@ const BATCH_NAMES = 12;
  * catalogue's merges, not what each run refused or let in.
  */
 async function readCurationActivity(
-  { curatorId, action, regionId, since, before, q, batchId, limit, offset }: ActivityFilters,
+  { curatorId, action, regionId, since, before, q, batchId, withWords, limit, offset }: ActivityFilters,
 ): Promise<CuratorActivity> {
   // A run's own acts (#2650, #2682), its refusal of what it had admitted and the
   // arrivals it let in because their end is dated, are the run's report's, read in its
@@ -114,6 +125,7 @@ async function readCurationActivity(
   if (before !== undefined) where.push(`cl.created_at < ${param(before)}::timestamptz`);
   if (q !== undefined) where.push(`e.name ILIKE ${param(likeParam(q))} ESCAPE '\\'`);
   if (batchId !== undefined) where.push(`cl.batch_id = ${param(batchId)}::uuid`);
+  if (withWords === 'true') where.push(WITH_WORDS);
   const subtree = regionId === undefined ? null : `subtree AS (
       SELECT id FROM regions WHERE id = ${param(regionId)}
       UNION ALL
@@ -132,7 +144,7 @@ async function readCurationActivity(
   const ctes = `WITH RECURSIVE ${regionCte}
     acts AS (
       SELECT cl.id, cl.action, cl.created_at, cl.details, cl.curator_id, cl.actor, cl.region_id, cl.experience_id, cl.kind_id,
-             cl.batch_id, e.name AS experience_name
+             cl.batch_id, cl.reason_code, e.name AS experience_name
         FROM experience_curation_log cl
         JOIN experiences e ON cl.experience_id = e.id
         ${filter}
@@ -147,7 +159,7 @@ async function readCurationActivity(
         FROM acts a
     ),
     batched AS (
-      SELECT a.id, a.action, a.created_at, a.details, a.curator_id, a.actor, a.region_id, a.experience_id, a.batch_id,
+      SELECT a.id, a.action, a.created_at, a.details, a.curator_id, a.actor, a.region_id, a.experience_id, a.batch_id, a.reason_code,
              CASE WHEN a.batch_id IS NULL OR NOT ${fold} OR max(a.place_no) OVER together = 1 THEN a.kind_id
                   WHEN count(a.kind_id) OVER together = count(*) OVER together
                    AND min(a.kind_id) OVER together = max(a.kind_id) OVER together
@@ -175,7 +187,7 @@ async function readCurationActivity(
   const result = await pool.query<ActivityRow & CountsRow>(`${ctes},
     page AS (
     SELECT
-      en.id, en.action, en.created_at, en.details, ${actorIdSql('en.curator_id')} AS curator_id,
+      en.id, en.action, en.created_at, en.details, en.reason_code, ${actorIdSql('en.curator_id')} AS curator_id,
       ${actorNameSql("en.actor = 'curator'")} AS curator_name,
       e.id AS experience_id,
       e.name AS experience_name,

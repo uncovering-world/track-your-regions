@@ -1305,6 +1305,8 @@ export const curatorActivityQuerySchema = z.object({
   q: searchText(2, 100).transform(v => v.trim()).pipe(z.string().min(2)).optional(),
   /** One batch's own acts, each an entry: what a batch's entry opens to (#957). */
   batchId: z.uuid().optional(),
+  /** Only the acts a curator gave a reason for, picked or written (#959). */
+  withWords: booleanStringSchema.optional(),
 });
 
 /** The feed across every curator: the same filters, and one author to narrow to. */
