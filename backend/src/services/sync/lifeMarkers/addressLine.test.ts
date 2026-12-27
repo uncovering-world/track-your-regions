@@ -18,11 +18,14 @@ describe('the address of a marker as one line (ADR-0312)', () => {
     ['the house before a number that comes first', { street: 'Marine Parade', houseNumber: '100', houseName: 'Royal Crescent Mansions' }, 'GB', 'Royal Crescent Mansions, 100 Marine Parade'],
     ['the house and the street, with no number', { street: 'Kohlmarkt', houseName: 'Großes Michaelerhaus' }, 'AT', 'Großes Michaelerhaus, Kohlmarkt'],
     ['the street alone', { street: 'Piccadilly' }, 'GB', 'Piccadilly'],
-    ['the house alone', { houseName: 'Grand Logis' }, 'FR', 'Grand Logis'],
     ['two numbers the map lists', { street: 'Ninoofsesteenweg', houseNumber: '231;233' }, 'BE', 'Ninoofsesteenweg 231, 233'],
     ['a number the map leaves a comma after', { street: 'Place Gay-Lussac', houseNumber: '8 bis,' }, 'FR', '8 bis Place Gay-Lussac'],
   ])('writes %s', (_, parts, country, text) => {
     expect(addressLine(at(parts), country)).toEqual({ text, textEn: null });
+  });
+
+  it('makes no line of a house\'s name alone, which says no address', () => {
+    expect(addressLine(at({ houseName: 'სტალინის სახლი', houseNameEn: 'Stalin\'s birthplace' }), 'GE')).toBeNull();
   });
 
   it.each([

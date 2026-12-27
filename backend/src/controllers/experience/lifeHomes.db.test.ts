@@ -545,19 +545,23 @@ describe('the address of a house (#1193, ADR-0312)', () => {
     expect(await shown()).toBeNull();
   });
 
-  it('is told from its town by the places the house lies in, and not from its street, which it may lie in too', async () => {
+  it('is told from its town by the places the house lies in, and not from its street or its building, which it may lie in too', async () => {
     const lies: Array<[item: string, property: string, label: string, is: string]> = [
       ['Q990033492', 'P131', 'Kluschino', 'Q532'], ['Q990033493', 'P276', 'Obere Hauptstraße', 'Q79007'],
+      ['Q990033494', 'P276', 'Berggasse 19', BUILDING],
     ];
     for (const [item, property, label, is] of lies) {
       await pool.query('INSERT INTO wikidata_entities (id, sitelink_count, entity) VALUES ($1, 0, $2)',
         [item, JSON.stringify({ id: item, labels: { de: label }, claims: { P31: [{ id: `${item}$1`, value: is }] }, sitelinks: {} })]);
       await pool.query('INSERT INTO wikidata_claims (subject, property, statement_id, rank, value_item) VALUES ($1, $2, $3, 0, $4)',
-        [KLUSHINO, property, `${KLUSHINO}$${property}`, item]);
+        [KLUSHINO, property, `${KLUSHINO}$${item}`, item]);
     }
     await wikidataSays(KLUSHINO, 'Obere Hauptstraße, Kluschino 25');
     await runHomes();
     expect(await held(KLUSHINO)).toEqual([wikidatas('Obere Hauptstraße 25')]);
+    await wikidataSays(KLUSHINO, 'Berggasse 19');
+    await runHomes();
+    expect(await held(KLUSHINO)).toEqual([wikidatas('Berggasse 19')]);
   });
 
   it("stays at a house the copy of Wikidata does not hold", async () => {

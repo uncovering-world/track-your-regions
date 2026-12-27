@@ -33,7 +33,7 @@ export interface AddressFacts extends AddressedPlace {
   /** The streets it is on (P669). */
   onStreet: readonly CompactStatement[];
   streets: ReadonlyMap<string, StreetFacts>;
-  /** The languages its town's own name is stated in, by their first part: `de` for `de-ch`. */
+  /** The languages its town's own name of today is stated in, by their first part: `de` for `de-ch`. */
   spokenAs: ReadonlySet<string>;
   /** That name in every form stated, whose letters say how the town writes; empty where none is stated. */
   townNames: readonly string[];
@@ -60,6 +60,17 @@ const isMonolingual = (value: CompactValue): value is { text: string; language: 
 const byRankThen = <T extends CompactStatement>(statements: readonly T[], weight: (statement: T) => number): T[] =>
   statements.filter(({ rank }) => rank !== 'deprecated').sort((a, b) =>
     Number(b.rank === 'preferred') - Number(a.rank === 'preferred') || weight(a) - weight(b) || (a.id < b.id ? -1 : 1));
+
+/**
+ * Of the names stated of a place by one property, those it goes by today: the preferred ones where
+ * it has any, and none it has lost. Kyiv states "Киев" until 1991 and "Kyiv" for its name in Latin
+ * letters beside the preferred "Київ", and an Italian address there is in neither's.
+ */
+export function namesToday(stated: readonly CompactStatement[]): CompactStatement[] {
+  const kept = stated.filter(({ rank, qualifiers }) => rank !== 'deprecated' && !qualifiers?.P582);
+  const preferred = kept.filter(({ rank }) => rank === 'preferred');
+  return preferred.length > 0 ? preferred : kept;
+}
 
 interface Stated {
   line: string;
