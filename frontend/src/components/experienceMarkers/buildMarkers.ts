@@ -13,6 +13,7 @@
 import type { Experience, ExperienceLocation, HeldGround } from '../../api/experiences';
 import type { GroundedPlace } from './groundLayers';
 import { locationLabel, pinLabel } from '../../utils/locationLabel';
+import { dotWords, partOf, type DotWords } from './dotWords';
 import { ownPoint } from '../../utils/placePosition';
 import { nameInKind, placeKindNames } from '../../utils/placeKinds';
 import { keeps, type Narrowing } from '../../utils/typeChoices';
@@ -59,6 +60,8 @@ export interface MarkerData {
   longitude: number;
   latitude: number;
   locationName: string | null;
+  /** What the label at the pin and its card call it (`dotWords`). */
+  words: DotWords;
   /** The batch's row a pin draws, for its own picture (#1270); null for a stand-in at the object's coordinate. */
   location?: ExperienceLocation | null;
   /**
@@ -107,6 +110,7 @@ function standInMarkers(exp: Experience): MarkerData[] {
     longitude: own[0],
     latitude: own[1],
     locationName: null,
+    words: dotWords(exp, null, 1),
   }];
 }
 
@@ -136,6 +140,7 @@ function placeMarkers(
       latitude: ground ? ground.pin[1] : loc.latitude,
       // The one rule a pin and a highlight dot share (#1268).
       locationName: pinLabel(loc, objectPoints),
+      words: dotWords(exp, loc, objectPoints),
       location: loc,
       ...(ground ? { ground } : {}),
     };
@@ -160,6 +165,7 @@ function groundPin(exp: Experience, ground: HeldGround, locations: ExperienceLoc
     longitude: ground.pin[0],
     latitude: ground.pin[1],
     locationName: null,
+    words: dotWords(exp, null, 1),
     location: own ? { ...own, approximate: null } : null,
     ground,
   };
@@ -183,9 +189,19 @@ function drawOnce(byPlace: Map<number | string, MarkerData>, pin: MarkerData): v
     return;
   }
   const ownFirst = pin.location?.own_pin === true && earlier.location?.own_pin !== true;
-  byPlace.set(key, ownFirst
-    ? { ...pin, experienceIds: [pin.experienceId, ...earlier.experienceIds] }
-    : { ...earlier, experienceIds: [...earlier.experienceIds, pin.experienceId] });
+  const [kept, other] = ownFirst ? [pin, earlier] : [earlier, pin];
+  byPlace.set(key, {
+    ...kept,
+    experienceIds: ownFirst ? [pin.experienceId, ...earlier.experienceIds] : [...earlier.experienceIds, pin.experienceId],
+    words: withWhole(kept, other),
+  });
+}
+
+/** A place that is listed by itself says the whole that lists it too, as its other parts do. */
+function withWhole(kept: MarkerData, other: MarkerData): DotWords {
+  const isOwnPin = kept.location?.own_pin === true || kept.locationId === kept.experienceId;
+  if (!isOwnPin || kept.words.under !== null || !other.words.isPart) return kept.words;
+  return { ...kept.words, under: partOf(other.experience.name) };
 }
 
 export function buildExperienceMarkers(

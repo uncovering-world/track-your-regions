@@ -408,6 +408,12 @@ describe('getWorldPoints', () => {
       expect(body.experienceName).toEqual(['Victory Arch']);
     });
 
+    it('names the pins that are casts of one work, and carries no such list without them (#3684)', async () => {
+      const row = { lng: -2.93, lat: 43.27, place_id: 9, experience_id: 6977, place_name: 'Bilbao', experience_name: 'Maman', kind_id: 3, type: 'sculpture' };
+      expect((await answer([{ ...row, is_cast: true }, { ...row, place_id: 4, is_cast: false }], { detail: 'markers' })).casts).toEqual([9]);
+      expect(await answer([{ ...row, is_cast: false }], { detail: 'markers' })).not.toHaveProperty('casts');
+    });
+
     it('names every kind of a place in several, and null for a place in one (#1262)', async () => {
       // The Capitoline Museums, once merged, in Art Museums and Archaeology;
       // the Victory Arch in Public Art & Monuments alone.

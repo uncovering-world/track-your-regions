@@ -4008,6 +4008,12 @@ export interface WorldPointsResponse {
   type?: (string | null)[];
   /** Markers only: every kind a place in more than one is offered in, in the kinds' display order; null for a place in one kind, which `kindId` names. */
   kinds?: WorldPointsResponseKindsItem[];
+  /**
+     * Markers only: the places among `placeId` that are casts of one work, each called by the work and not by where it stands (ADR-0232 decision 4). Absent where there are none.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  casts?: number[];
   /** Markers only: whether the source placed the place only roughly (#1912), which the pin draws as a ring. */
   approximate?: boolean[];
 }

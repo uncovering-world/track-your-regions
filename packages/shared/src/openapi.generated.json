@@ -60544,6 +60544,15 @@
               ]
             }
           },
+          "casts": {
+            "description": "Markers only: the places among `placeId` that are casts of one work, each called by the work and not by where it stands (ADR-0232 decision 4). Absent where there are none.",
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
           "approximate": {
             "description": "Markers only: whether the source placed the place only roughly (#1912), which the pin draws as a ring.",
             "type": "array",
