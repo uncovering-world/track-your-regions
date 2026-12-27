@@ -56,9 +56,9 @@ const REFUSED_BY_THEIR_READERS: ReadonlySet<DumpKey> = new Set(['wikipedia-artic
  * build them (#3459). A crash of the database empties an unlogged copy, and some steps read a missing
  * one as an answer: with no readership an art museum in for what the world reads is turned away. The
  * articles about houses are left out: their one reader refuses to run without them
- * (`lifeHomes/service.ts`). So are the pictures of Commons, which Famous people's markers ask
- * for themselves (`needCommonsCopy`, `lifeMarkers/photoStore.ts`). `unread` leaves out what the run
- * asked for does not read.
+ * (`lifeHomes/service.ts`). So are the pictures of Commons, which Famous people's markers and houses
+ * ask for themselves (`needCommonsCopy`, `lifeMarkers/photoStore.ts`). `unread` leaves out what the
+ * run asked for does not read.
  */
 export async function copiesMissing(unread: readonly DumpKey[] = []): Promise<string[]> {
   const missing: string[] = [];

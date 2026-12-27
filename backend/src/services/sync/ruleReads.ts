@@ -3,7 +3,8 @@
  * kept on the membership's record (`record_rule_reads`, db/init/03-admission.sql,
  * #2650): the classes the rule matched, the Wikipedia categories it read as a
  * second vote, Archaeology's nature of a museum, the counts a run makes of a
- * venue's works, whether an artwork class answered, and the one item the rule
+ * venue's works, whether an artwork class answered, the photo of Commons it
+ * showed a famous person's place by, and the one item the rule
  * admitted the membership for where the place's own fame did not carry it
  * (ADR-0023, ADR-0225 decision 13): the Charioteer of Delphi for Delphi's
  * Archaeology museum.
@@ -35,6 +36,8 @@ export interface RuleReads {
   totalArtworkSitelinks?: number;
   /** Whether an artwork class answered Public art's and Monuments & memorials' rule. */
   answeredArtwork?: boolean;
+  /** The photo of the kept copy of Commons the run gave the place as its picture, by its title (`lifeMarkers/placePhotos.ts`). */
+  photo?: string;
 }
 
 /** The item the rule admitted a membership for, and its label as read. */
@@ -61,14 +64,14 @@ export async function writeRuleReads(
   await client.query(
     `INSERT INTO record_rule_reads (record_id, wikidata_classes, wikipedia_categories, archaeology_nature,
                                     artwork_count, total_artwork_sitelinks, answered_artwork,
-                                    admitted_for_item, admitted_for_label, read_at)
-     VALUES ($1, $2::text[], $3::text[], $4, $5, $6, $7, $8, $9, now())
+                                    admitted_for_item, admitted_for_label, photo, read_at)
+     VALUES ($1, $2::text[], $3::text[], $4, $5, $6, $7, $8, $9, $10, now())
      ON CONFLICT (record_id) DO UPDATE SET
        wikidata_classes = EXCLUDED.wikidata_classes, wikipedia_categories = EXCLUDED.wikipedia_categories,
        archaeology_nature = EXCLUDED.archaeology_nature, artwork_count = EXCLUDED.artwork_count,
        total_artwork_sitelinks = EXCLUDED.total_artwork_sitelinks, answered_artwork = EXCLUDED.answered_artwork,
        admitted_for_item = EXCLUDED.admitted_for_item, admitted_for_label = EXCLUDED.admitted_for_label,
-       read_at = EXCLUDED.read_at`,
+       photo = EXCLUDED.photo, read_at = EXCLUDED.read_at`,
     [
       recordId,
       [...(reads?.wikidataClasses ?? [])],
@@ -79,6 +82,7 @@ export async function writeRuleReads(
       reads?.answeredArtwork ?? null,
       admittedFor?.qid ?? null,
       admittedFor?.label ?? null,
+      reads?.photo ?? null,
     ],
   );
 }

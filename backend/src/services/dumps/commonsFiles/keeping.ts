@@ -4,8 +4,8 @@
  *
  * - **category**: it is filed in the Commons category of a place held;
  * - **depicts**: it says it depicts a place held;
- * - **near**: it was taken within 60 m of a place without a picture, or of a
- *   famous person's marker the map gives no words of;
+ * - **near**: it was taken within 60 m of a place without a picture or with
+ *   one from this copy, or of a famous person's marker the map gives no words of;
  * - **plaque**: it is filed or titled as a plaque, and says where it was taken.
  *
  * Kept is not chosen. Beside the Station of Ibrahim in Mecca the camera sees the

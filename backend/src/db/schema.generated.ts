@@ -1713,6 +1713,7 @@ export interface RecordRuleReadsRow {
   admitted_for_item: string | null;
   admitted_for_label: string | null;
   read_at: Date;
+  photo: string | null;
 }
 
 /** The table `refresh_tokens`. */

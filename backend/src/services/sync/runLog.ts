@@ -13,7 +13,7 @@ import { sentenceFor } from '../../api/readerFacingError.js';
 import { recordSyncChanges, type ChangeRecord } from './changeRecorder.js';
 import { CHANGESET_LOST_MARKER } from './syncLogMarkers.js';
 import type { SyncServiceConfig } from './syncContract.js';
-import type { SyncProgress, RunVerdict, ErrorDetail, PinTally, VisitQuestionTally, KeptGatherNote, LifeHomesTally, PartYearsTally, LifeMarkersTally, AddressTally, LineCheckTally, TimeProposalTally } from './types.js';
+import type { SyncProgress, RunVerdict, ErrorDetail, PinTally, VisitQuestionTally, KeptGatherNote, LifeHomesTally, PartYearsTally, LifeMarkersTally, AddressTally, LineCheckTally, PlacePhotosTally, TimeProposalTally } from './types.js';
 
 /**
  * Persist the per-object changeset, or leave a marker saying it was lost.
@@ -300,7 +300,13 @@ export function lifeMarkersSentence(tally: LifeMarkersTally | undefined): string
     + `${tally.standing} on places left as they are, ${tally.waiting} on new markers the next run reads`;
   const acts = tally.actsWhy === null ? '' : `. What the people did at the markers left unread, as ${UNREAD_AS[tally.actsWhy]}: `
     + `${tally.actsUnread}, which the next run reads`;
-  return `${silent}${photos}${studied}${unread}${acts}`;
+  return `${silent}${photos}${studied}${unread}${acts}${placePhotosSentence(tally.photos)}`;
+}
+
+/** How many places a photo of Commons shows, and how many the kept copy was not looked through for. */
+function placePhotosSentence({ given, unread }: PlacePhotosTally): string {
+  const shown = `. Places shown by a photo of Commons, as their source names no picture: ${given}`;
+  return unread === 0 ? shown : `${shown}. Places without a picture that copy was not looked through for: ${unread}, which the next build of it does`;
 }
 
 /** What the run asked Jev and paid, said where it asked nothing too: "Jev was asked 5300 times for $0.22, of the $0.50 a run may spend". */
@@ -336,7 +342,7 @@ export function lifeHomesSentence(tally: LifeHomesTally | undefined): string {
   const undrawn = tally.undrawn === 0 ? '' : `. Houses left out, as nobody there is on a list or draws a traveller by what they did: ${tally.undrawn}`;
   const unknown = tally.unknown === 0 ? '' : `. Linked articles not asked about, as the Wikidata copy does not hold them: ${tally.unknown}`;
   const addresses = addressSentence('Wikidata', tally.addresses.wikidata) + addressSentence('the map', tally.addresses.osm);
-  return `${read}${unknown}${namesakes}${posts}${undrawn}${studiedSentence(tally.studied)}${standing}${alone}${waiting}${noArticle}${acts}${addresses}${jevCostSentence(tally)}`;
+  return `${read}${unknown}${namesakes}${posts}${undrawn}${studiedSentence(tally.studied)}${standing}${alone}${waiting}${noArticle}${acts}${addresses}${jevCostSentence(tally)}${placePhotosSentence(tally.photos)}`;
 }
 
 /** Why the parts of some extended sites were left unread. */

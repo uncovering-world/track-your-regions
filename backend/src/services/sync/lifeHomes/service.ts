@@ -15,7 +15,8 @@
  * stands (`FetchResult.unread`).
  *
  * The articles come from the copy cut from Wikimedia's weekly search indexes
- * (ADR-0300), and without a whole one the run does not start. Every answer is
+ * (ADR-0300), and without a whole one the run does not start, nor without the copy
+ * of what Commons says of its pictures (`needCommonsCopy`). Every answer is
  * kept as it comes, so a run cancelled, cut off or stopped by its own limit
  * (`RUN_LIMIT_USD`) goes on from there the next time.
  *
@@ -58,6 +59,8 @@ import {
 import { typeValues } from '@tyr/shared/placeTypes';
 import { placesOfSource, type House, type JoinMarkers, type LifePlace } from '../lifeMarkers/houses.js';
 import { heldLifePlace, livesAfter, madeOf } from '../lifeMarkers/lifePlace.js';
+import { creditedPicture, NO_PLACE_PHOTOS, photosOfPlaces, placePhotosTally, type PlacePhotos } from '../lifeMarkers/placePhotos.js';
+import { needCommonsCopy } from '../lifeMarkers/photoStore.js';
 import { studiedOnly } from '../lifeMarkers/studies.js';
 import { articleOf, databaseArticles, type ArticleStore } from './articleStore.js';
 import { isTheirMuseum, type ChosenHome, type HeldHomes, type HomeLife, type HomePlace } from './choice.js';
@@ -116,6 +119,8 @@ export async function readAndChoose(
 
 /** What a run holds between its fetch and its writes. */
 interface RunState {
+  /** The photos of Commons given the houses Wikidata names no picture of. */
+  photos: PlacePhotos;
   credits: Map<string, ImageCredit>;
   stored: Map<string, StoredCredit>;
   acts: ReadonlyMap<string, ActsReading>;
@@ -191,6 +196,7 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
   if (!(await latestArticles())?.readable) {
     throw new Error('The copy of the articles about houses is missing or not whole: start its build under Public Dumps, then start this sync again');
   }
+  await needCommonsCopy();
   const run = runOf(progress);
   const listed = readFamousPeople();
   const [held, gone] = [await heldHomes(), await unreadOnSubset(LIFE_HOMES_SOURCE_ID)];
@@ -205,7 +211,9 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
   const items = await withoutStudies(homes, acts);
   state.markers = await placesOfSource(LIFE_MARKERS_SOURCE_ID);
   state.stored = await readStoredCredits(LIFE_HOMES_SOURCE_ID);
-  state.credits = await creditsForRun(items.map(({ facts }) => facts.imageUrl), progress);
+  state.photos = await photosOfPlaces(LIFE_HOMES_SOURCE_ID, items.filter(({ facts }) => facts.imageUrl === null)
+    .map(({ place, facts, lives }) => ({ ref: place.item, lon: facts.lon, lat: facts.lat, people: lives.map(({ person }) => person) })));
+  state.credits = await creditsForRun([...items.map(({ facts }) => facts.imageUrl), ...[...state.photos.byRef.values()].map(({ imageUrl }) => imageUrl)], progress);
   const readAt = await wikidataReadDay(LIFE_HOMES_SOURCE_ID);
   const { said, tally } = await addressesOfHouses(items.map(houseOf), listed, state.markers, readAt);
   state.addresses = said;
@@ -214,6 +222,7 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
     articles, standing: standing.length, waiting, noArticle, unknown: unknown.size, why: unreadWhy, actsUnread, namesakes, posts, undrawn,
     studied: homes.length - items.length,
     addresses: tally,
+    photos: placePhotosTally(state.photos, state.credits, state.stored),
     calls: run.spend.calls, usd: usdOfTokens(run.spend.inputTokens), limitUsd: run.spend.mostUsd,
   };
   return {
@@ -270,6 +279,19 @@ async function joinWith(state: RunState, house: House, syncLogId: number | null)
   return waiting.length > 0;
 }
 
+/** The house's picture with its credit: the one Wikidata names, else a photo of Commons whose credit names somebody. */
+function pictureOfHome(
+  { facts, place: { item } }: WrittenHome, { photos, credits, stored }: Pick<RunState, 'photos' | 'credits' | 'stored'>,
+): ReturnType<typeof creditedPicture> & { photo: string | null } {
+  const given = facts.imageUrl === null ? photos.byRef.get(item) : undefined;
+  if (given) {
+    const credited = creditedPicture(given, credits, stored.get(item));
+    return { ...credited, photo: credited.imageUrl === null ? null : given.file };
+  }
+  const { imageUrl } = facts;
+  return { imageUrl, credit: creditToWrite(imageUrl === null ? undefined : credits.get(imageUrl), stored.get(item), imageUrl), photo: null };
+}
+
 async function writeHome(state: RunState, home: WrittenHome, context: SyncRunContext): Promise<ProcessItemResult> {
   const { facts, place: { item } } = home;
   const commemorates: Commemorates = { via: LIFE_HOUSE, subjects: subjectsOfHome(home, state) };
@@ -277,7 +299,7 @@ async function writeHome(state: RunState, home: WrittenHome, context: SyncRunCon
   const waits = !context.dryRun && await joinWith(state, house, context.syncLogId);
   const held = await heldLifePlace(pool, { sourceId: LIFE_HOMES_SOURCE_ID, ref: item });
   const { type, types } = madeOf(held, livesAfter(held, commemorates))!;
-  const { imageUrl } = facts;
+  const { imageUrl, credit, photo } = pictureOfHome(home, state);
   const { experienceId, changeSet, nameSnapshot, returnedFromMissing, groundMoved } = await upsertExperienceRecord({
     sourceId: LIFE_HOMES_SOURCE_ID,
     externalId: item,
@@ -299,9 +321,10 @@ async function writeHome(state: RunState, home: WrittenHome, context: SyncRunCon
       sitelinksCount: facts.sitelinks,
       wikipediaUrl: facts.articleUrl,
       website: facts.website,
-      ...creditToWrite(imageUrl === null ? undefined : state.credits.get(imageUrl), state.stored.get(item), imageUrl),
+      ...credit,
     },
     subjects: { commemorates, depicts: null },
+    ruleReads: photo === null ? null : { photo },
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
   if (waits) await joinWith(state, house, context.syncLogId);
   if (!context.dryRun) {
@@ -313,7 +336,7 @@ async function writeHome(state: RunState, home: WrittenHome, context: SyncRunCon
 
 /** The source's run, as the orchestrator takes it. */
 export function lifeHomesSource(joinMarkers: JoinMarkers): SyncServiceConfig<WrittenHome> {
-  const state: RunState = { credits: new Map(), stored: new Map(), acts: new Map(), who: new Map(), markers: [], joinMarkers, addresses: NO_ADDRESSES };
+  const state: RunState = { photos: NO_PLACE_PHOTOS, credits: new Map(), stored: new Map(), acts: new Map(), who: new Map(), markers: [], joinMarkers, addresses: NO_ADDRESSES };
   return {
     sourceId: LIFE_HOMES_SOURCE_ID,
     logPrefix: LOG_PREFIX,

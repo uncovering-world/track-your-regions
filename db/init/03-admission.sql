@@ -135,6 +135,14 @@ CREATE TABLE IF NOT EXISTS record_rule_reads (
     read_at timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT record_rule_reads_admitted_for_pair CHECK ((admitted_for_item IS NULL) = (admitted_for_label IS NULL))
 );
+-- The photo of the kept copy of Wikimedia Commons a run gave a famous person's place as its picture, by its
+-- title, where the place's own source names none (#3463, ADR-0332): 'Kohlmarkt 11.jpg' shows where Haydn lived
+-- in Vienna. NULL where the picture is the source's own. Writer: services/sync/ruleReads.ts. Readers:
+-- services/dumps/commonsFiles/sought.ts, so a build looks around the place again, and
+-- services/sync/lifeMarkers/placePhotos.ts, so a run the copy says nothing to leaves the photo.
+ALTER TABLE record_rule_reads ADD COLUMN IF NOT EXISTS photo text;
+ALTER TABLE record_rule_reads DROP CONSTRAINT IF EXISTS record_rule_reads_photo_check;
+ALTER TABLE record_rule_reads ADD CONSTRAINT record_rule_reads_photo_check CHECK (photo <> '');
 
 -- The pool a place kind's run measured its bars on (ADR-0175 decisions 1 and 5): how many
 -- candidates the kind's admission pool held, and the readership year the readers' bars were read

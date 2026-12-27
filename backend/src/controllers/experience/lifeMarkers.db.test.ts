@@ -14,6 +14,7 @@ import { replaceMarkerAddresses } from '../../services/sync/lifeMarkers/addressS
 import type { SyncRunOptions } from '../../services/sync/types.js';
 import { clearCommonsCopy, commonsCopyOf, type CopiedPhoto } from '../../testSupport/commonsCopy.js';
 import { repoFile } from '../../testSupport/repoFile.js';
+import { creditsForRun } from '../../services/sync/commonsCredits.js';
 import { joinMarkers } from './lifeHouseJoin.js';
 import { acceptSourceUnderLock } from './acceptSourceController.js';
 
@@ -623,6 +624,72 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     await expect(run()).rejects.toThrow(refused);
     await expect(run({ dryRun: true })).rejects.toThrow(refused);
     expect(await held()).toEqual({});
+  });
+
+  describe('the photo of Commons that names the person (#3463)', () => {
+    const SUTTNER = [15.76, 48.63] as [number, number];
+    const urlOf = (file: string) => `http://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}`;
+    const shown = async (id = SUTTNER_HOME) => (await pool.query<{ id: number; url: string | null; photo: string | null; author: string | null }>(
+      `SELECT e.id, e.image_url AS url, r.photo, e.metadata->'imageCredit'->>'author' AS author
+         FROM source_records m JOIN experiences e ON e.id = m.experience_id LEFT JOIN record_rule_reads r ON r.record_id = m.id
+        WHERE m.source_id = $1 AND m.external_id = $2 AND m.admission = 'admitted'`, [LIFE_MARKERS, refOf(id)],
+    )).rows[0];
+    const plaques = (...files: string[]) => files.map((file, i): CopiedPhoto => ({ file, lon: SUTTNER[0], lat: SUTTNER[1], metres: 5 + i }));
+    /** The copy looked through around the place of SUTTNER_HOME, as a build after its first run does. */
+    const copyAround = async (...files: string[]) => commonsCopyOf({ [`place/${(await shown()).id}`]: SUTTNER }, plaques(...files));
+
+    it('shows a place whose marker names no picture, says nothing of what they did, and stands where the copy did not look', async () => {
+      expect((await run()).line).toContain('that copy was not looked through for: 1, which the next build of it does');
+      expect(await shown()).toMatchObject({ url: null, photo: null });
+
+      await copyAround('Harmannsdorf.jpg', 'Bertha von Suttner died here.jpg');
+      expect((await run()).line).toContain('Places shown by a photo of Commons, as their source names no picture: 1');
+      const given = { url: urlOf('Bertha von Suttner died here.jpg'), photo: 'Bertha von Suttner died here.jpg', author: 'A photographer' };
+      expect(await shown()).toMatchObject(given);
+      expect((await acts())[refOf(SUTTNER_HOME)]).toEqual([['lived'], true]);
+      expect((await run()).line).toMatch(/0 created, 0 updated, 2 unchanged/);
+
+      // A build that looked for other places alone, then one that looked where it no longer stands.
+      await commonsCopyOf({ 'place/1': SUTTNER }, []);
+      await run();
+      expect(await shown()).toMatchObject(given);
+      await commonsCopyOf({ [`place/${(await shown()).id}`]: [15.8, 48.63] }, []);
+      await run();
+      expect(await shown()).toMatchObject(given);
+
+      // A copy that looked around the place and holds no such photo is an answer.
+      await copyAround();
+      await run();
+      expect(await shown()).toMatchObject({ url: null, photo: null });
+    }, 30_000);
+
+    it("leaves the picture the map names, a curator's own and a refusal as they are", async () => {
+      await run();
+      const { id } = await shown();
+      await commonsCopyOf({ [`place/${id}`]: SUTTNER, [`place/${(await shown(KAFKA_HOME)).id}`]: [14.42, 50.087] },
+        [...plaques('Bertha von Suttner.jpg', 'Bertha von Suttner 2.jpg'), { file: 'Franz Kafka 1.jpg', lon: 14.42, lat: 50.087, metres: 1 }]);
+      await pool.query(
+        "INSERT INTO experience_held_decisions (experience_id, field, answer, value, decided_by) VALUES ($1, 'imageUrl', 'refused', to_jsonb($2::text), $3)",
+        [id, urlOf('Bertha von Suttner.jpg'), adminId],
+      );
+      await run();
+      expect(await shown(KAFKA_HOME)).toMatchObject({ url: urlOf('Kafka.jpg'), photo: null });
+      expect(await shown()).toMatchObject({ url: urlOf('Bertha von Suttner 2.jpg') });
+
+      await edit(id, { imageUrl: urlOf('Harmannsdorf.jpg') });
+      const own = (await shown()).url;
+      expect(own).toContain('Harmannsdorf.jpg');
+      await run();
+      expect(await shown()).toMatchObject({ url: own, photo: null });
+    }, 30_000);
+
+    it('writes no photo whose credit names nobody', async () => {
+      await run();
+      await copyAround('Bertha von Suttner.jpg');
+      vi.mocked(creditsForRun).mockResolvedValueOnce(new Map());
+      expect((await run()).line).toContain('as their source names no picture: 0');
+      expect(await shown()).toMatchObject({ url: null, photo: null });
+    });
   });
 
   it('leaves out a place where the person only studied, but not the house beside it, nor one where a curator knows more (ADR-0294)', async () => {

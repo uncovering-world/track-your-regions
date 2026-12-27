@@ -8,7 +8,7 @@
 
 // ADR-0064: raw parameterized SQL on the pool, typed by the generated rows.
 import { pool } from '../../../db/index.js';
-import { placeAdmittedSql } from '../../../db/membership.js';
+import { MEMBERSHIPS, placeAdmittedSql } from '../../../db/membership.js';
 import { hasPinSql } from '../../../db/readerPredicates.js';
 import type { PlaceIdentifiersRow, WikidataSitelinksRow } from '../../../db/schema.generated.js';
 import { readFamousPeople } from '../../famousPeople/people.js';
@@ -35,11 +35,17 @@ async function categoriesOf(items: readonly string[]): Promise<string[]> {
   return rows.map(({ title }) => title.slice(CATEGORY.length).replaceAll('_', ' '));
 }
 
-/** The pins of the places held that have no picture. */
+/**
+ * The pins of the places held that have no picture, and of those whose picture is this copy's
+ * (`record_rule_reads.photo`): left out, such a place would lose it at the run after the build.
+ */
 async function placesWithoutPicture(): Promise<SoughtPoint[]> {
   const { rows } = await pool.query<SoughtPoint>(
     `SELECT 'place/' || e.id AS ref, ST_X(e.pin) AS lon, ST_Y(e.pin) AS lat FROM experiences e
-      WHERE e.image_url IS NULL AND ${hasPinSql('e')} AND ${placeAdmittedSql('e')}`,
+      WHERE (e.image_url IS NULL OR EXISTS (
+              SELECT 1 FROM ${MEMBERSHIPS} m JOIN record_rule_reads r ON r.record_id = m.id
+               WHERE m.experience_id = e.id AND r.photo IS NOT NULL))
+        AND ${hasPinSql('e')} AND ${placeAdmittedSql('e')}`,
   );
   return rows;
 }

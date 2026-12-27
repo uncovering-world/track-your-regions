@@ -62,7 +62,8 @@ describe('fieldEvidence (#2650)', () => {
   it("vouches for no tag where a photo says whose life a marker without words marks (ADR-0294)", () => {
     const board = {
       sourceId: 14, externalId: 'node/671785382',
-      metadata: { markerObject: { object: 'node/671785382', readAt: '2026-12-14T00:00:00.000Z', photo: 'Schild Einstein.JPG', picturedBy: 'photo' } },
+      metadata: { markerObject: { object: 'node/671785382', readAt: '2026-12-14T00:00:00.000Z', photo: 'Schild Einstein.JPG' } },
+      ruleReads: { photo: 'Schild Einstein.JPG' },
     };
     for (const field of ['name', 'type', 'imageUrl', 'metadata.imageCredit']) expect(fieldEvidence(field, board, READ_AT)).toBeNull();
     expect(fieldEvidence('location', board, READ_AT)?.statement).toBe('geometry');
@@ -75,6 +76,15 @@ describe('fieldEvidence (#2650)', () => {
     };
     for (const field of ['imageUrl', 'metadata.imageCredit']) expect(fieldEvidence(field, board, READ_AT)?.statement).toBe('wikimedia_commons or image');
     expect(fieldEvidence('name', board, READ_AT)).toBeNull();
+  });
+
+  it('says of no source that it named the photo of Commons a run gave a house (#3463)', () => {
+    const house = { sourceId: 15, externalId: 'Q990033491', metadata: { wikidataQid: 'Q990033491' } };
+    for (const field of ['imageUrl', 'metadata.imageCredit']) {
+      expect(fieldEvidence(field, house, READ_AT)?.statement).toBe('P18');
+      expect(fieldEvidence(field, { ...house, ruleReads: { photo: 'Bruton Street.jpg' } }, READ_AT)).toBeNull();
+    }
+    expect(fieldEvidence('name', { ...house, ruleReads: { photo: 'Bruton Street.jpg' } }, READ_AT)?.statement).toBe('label');
   });
 
   it('says nothing where no statement or item is known', () => {

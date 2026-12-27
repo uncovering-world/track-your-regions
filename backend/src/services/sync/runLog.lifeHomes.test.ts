@@ -5,8 +5,10 @@ import type { LifeHomesTally } from './types.js';
 const READ: LifeHomesTally = {
   articles: 11000, standing: 0, waiting: 0, namesakes: 0, posts: 0, undrawn: 0, studied: 0, noArticle: 0, unknown: 0, why: null, actsUnread: 0,
   addresses: { wikidata: { gained: 0, changed: 0, lost: 0 }, osm: { gained: 0, changed: 0, lost: 0 } }, calls: 0, usd: 0, limitUsd: 0.5,
+  photos: { given: 18, unread: 0 },
 };
-const NOTHING_ASKED = '. Jev was asked nothing';
+const PHOTOS_GIVEN = '. Places shown by a photo of Commons, as their source names no picture: 18';
+const NOTHING_ASKED = `. Jev was asked nothing${PHOTOS_GIVEN}`;
 
 describe('the closing line on the houses of famous people (ADR-0293)', () => {
   it('says how many articles were read, and that Jev was asked nothing', () => {
@@ -46,7 +48,7 @@ describe('the closing line on the houses of famous people (ADR-0293)', () => {
   });
 
   it('says how many calls the run made, what they cost, and that it stopped at its own limit', () => {
-    expect(lifeHomesSentence({ ...READ, calls: 5300, usd: 0.4049 })).toMatch(/\. Jev was asked 5300 times for \$0\.40, of the \$0\.50 a run may spend$/);
+    expect(lifeHomesSentence({ ...READ, calls: 5300, usd: 0.4049 })).toMatch(/\. Jev was asked 5300 times for \$0\.40, of the \$0\.50 a run may spend\. Places shown/);
     expect(lifeHomesSentence({ ...READ, calls: 1, usd: 0.00004 })).toContain('. Jev was asked 1 time for less than $0.01, of');
     // Twelve calls that failed.
     expect(lifeHomesSentence({ ...READ, calls: 12, usd: 0 })).toContain('12 times for $0.00');

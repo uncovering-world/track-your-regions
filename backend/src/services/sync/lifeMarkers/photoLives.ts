@@ -116,7 +116,7 @@ export function actsSaidOf(category: string, names: readonly string[]): LifeAct[
 }
 
 /** The picture's address, where the file is one a page may show. */
-function pictureOfFile(file: string): string | null {
+export function pictureOfFile(file: string): string | null {
   const url = commonsPictureUrl(file);
   return isCommonsPictureUrl(url) ? url : null;
 }

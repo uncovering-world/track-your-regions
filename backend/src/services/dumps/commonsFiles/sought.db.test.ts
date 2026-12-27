@@ -69,6 +69,14 @@ describe('whatIsSought', () => {
     });
   });
 
+  it('looks again around a place whose picture came from this copy, and around none with a picture of its own (#3463)', async () => {
+    const { rows: [record] } = await pool.query<{ id: number }>('SELECT id FROM source_records WHERE experience_id = $1', [COLOGNE]);
+    await pool.query("INSERT INTO record_rule_reads (record_id, photo) VALUES ($1, 'Cologne.jpg')", [record.id]);
+    expect((await ownSought()).points).toContainEqual({ ref: `place/${COLOGNE}`, lon: 76.7, lat: 20.55 });
+    await pool.query('UPDATE record_rule_reads SET photo = NULL WHERE record_id = $1', [record.id]);
+    expect((await ownSought()).points.map(({ ref }) => ref)).not.toContain(`place/${COLOGNE}`);
+  });
+
   it('stops where a copy it reads is not there, rather than look for nothing', async () => {
     markers = [];
     await expect(whatIsSought()).rejects.toThrow('The OpenStreetMap layer holds no marker of a famous person');
