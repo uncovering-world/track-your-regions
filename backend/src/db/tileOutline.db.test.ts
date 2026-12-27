@@ -225,27 +225,35 @@ describe('the 250 m outline', () => {
     expect(await read()).toEqual({ hull: true, coasts: true });
   });
 
-  it('keeps a border two siblings share the same on both sides', async () => {
+  it('keeps a border siblings share the same on both sides, where each simplified alone leaves gaps', async () => {
     const worldView = await insertId('INSERT INTO world_views (name) VALUES ($1)', ['Outlines']);
     const parent = await insertId('INSERT INTO regions (name, world_view_id) VALUES ($1, $2)', ['Parent', worldView]);
-    // One zigzag border, its teeth up to 400 m deep, met from both sides.
-    const border = Array.from({ length: 60 }, (_, i) => [((i * 7) % 5) * 100, i * 300]);
+    // One zigzag border, its teeth up to 80 m deep. The two in the east meet halfway along it: a point each of them
+    // keeps, being its corner, and the west alone does not.
+    const border = Array.from({ length: 60 }, (_, i) => [((i * 7) % 5) * 20, i * 300]);
     const ring = (x: number, side: number[][]) => {
-      const text = [...side, [x, 59 * 300], [x, 0], side[0]].map(point => point.join(' ')).join(', ');
+      const text = [...side, [x, side[side.length - 1][1]], [x, side[0][1]], side[0]].map(point => point.join(' ')).join(', ');
       return `ST_Multi(ST_Transform(ST_GeomFromText('POLYGON((${text}))', 3857), 4326))`;
     };
-    for (const [name, x] of [['West', -30000], ['East', 30000]] as const) {
+    for (const [name, x, side] of [
+      ['West', -30000, border], ['South-east', 30000, border.slice(0, 31)], ['North-east', 30000, border.slice(30)],
+    ] as const) {
       await insertId(
-        `INSERT INTO regions (name, world_view_id, parent_region_id, geom) VALUES ($1, $2, $3, ${ring(x, border)})`, [name, worldView, parent]);
+        `INSERT INTO regions (name, world_view_id, parent_region_id, geom) VALUES ($1, $2, $3, ${ring(x, side)})`, [name, worldView, parent]);
     }
-    await client.query('SELECT simplify_coverage_regions($1)', [parent]);
-    const { rows } = await client.query<{ apart: number; twice: number; fewer: boolean }>(
+    /** The ground no region covers and the ground two do, in square metres, and whether the outlines are simplified. */
+    const drawn = async () => (await client.query<{ apart: number; twice: number; fewer: boolean }>(
       `SELECT ST_Area(ST_SymDifference(ST_Union(geom_simplified_fine), ST_Envelope(ST_Union(geom_simplified_fine)))) AS apart,
               sum(ST_Area(geom_simplified_fine)) - ST_Area(ST_Union(geom_simplified_fine)) AS twice,
               sum(ST_NPoints(geom_simplified_fine)) < sum(ST_NPoints(geom_3857)) AS fewer
-         FROM regions WHERE parent_region_id = $1`, [parent]);
-    expect(rows[0].fewer).toBe(true);
-    expect(rows[0].apart).toBeLessThan(1);
-    expect(rows[0].twice).toBeLessThan(1);
+         FROM regions WHERE parent_region_id = $1`, [parent])).rows[0];
+    const alone = await drawn();
+    expect(alone.apart).toBeGreaterThan(100_000);
+    expect(alone.twice).toBeGreaterThan(100_000);
+    await client.query('SELECT simplify_coverage_regions($1)', [parent]);
+    const together = await drawn();
+    expect(together.fewer).toBe(true);
+    expect(together.apart).toBeLessThan(1);
+    expect(together.twice).toBeLessThan(1);
   });
 });
