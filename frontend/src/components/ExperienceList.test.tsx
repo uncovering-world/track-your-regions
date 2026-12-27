@@ -42,7 +42,7 @@ const VIENNA = [
 ];
 
 const reader = vi.hoisted(() => ({
-  signedIn: true, curates: false, ticked: new Set<number>(), opensOn: null as number | null, seen: [] as number[], retry: null as (() => void) | null, mark: vi.fn(), open: vi.fn(), showView: vi.fn(),
+  signedIn: true, curates: false, ticked: new Set<number>(), opensOn: null as number | null, seen: [] as number[], retry: null as (() => void) | null, mark: vi.fn(), open: vi.fn(), pins: {} as Record<number, unknown[]>, tickPin: vi.fn(), openPoint: vi.fn(), showView: vi.fn(),
   close: (() => {}) as () => void, moveMap: (() => {}) as (view: MapView) => void,
 }));
 let context: Record<string, unknown> = {};
@@ -54,9 +54,10 @@ vi.mock('../hooks/useVisitedExperiences', () => ({
     visitedStatusOf: (id: number) => (reader.ticked.has(id) ? 'visited' : 'not_visited'), progressOf: () => undefined,
     markVisited: reader.mark, unmarkVisited: () => {},
   }),
+  usePinVisits: () => ({ isPinTicked: (id: number) => reader.ticked.has(id), tickPin: reader.tickPin, untickPin: () => {} }),
   useVisitWritePending: () => false,
 }));
-vi.mock('../hooks/useRegionLocations', () => ({ useRegionLocations: () => ({ locationsByExperience: {}, groundsByExperience: {} }) }));
+vi.mock('../hooks/useRegionLocations', () => ({ useRegionLocations: () => ({ locationsByExperience: reader.pins, groundsByExperience: {} }) }));
 vi.mock('../hooks/useGroundsInView', () => ({ GROUNDS_SETTLE_MS: 150, useGroundShapes: () => ({}) }));
 vi.mock('../hooks/useNewBadgeImpressions', () => ({
   useNewBadgeImpressions: (places: { id: number }[]) => { reader.seen = places.map(each => each.id); },
@@ -80,6 +81,9 @@ beforeEach(() => {
   reader.ticked.clear();
   reader.opensOn = null;
   reader.retry = null;
+  reader.pins = {};
+  reader.tickPin.mockClear();
+  reader.openPoint.mockClear();
   reader.mark.mockClear();
   reader.open.mockClear();
 });
@@ -95,7 +99,6 @@ const STILL = {
       image_credit: { author: 'A photographer', license: 'CC BY 4.0', licenseUrl: null, detailsUrl: 'https://commons.wikimedia.org/wiki/File:Schubert.jpg', attributionRequired: true },
     },
   },
-  getExperienceById: (id: number) => VIENNA.find(each => each.id === id),
 };
 
 /** What the list reads of Map mode's context, with the reader's choices in a state. */
@@ -109,7 +112,7 @@ function Vienna({ experiences, viewBounds }: { experiences: Experience[]; viewBo
   reader.close = () => setSelected(null);
   reader.moveMap = setView;
   context = {
-    ...STILL, retryExperiences: reader.retry, experiences, viewBounds: view, showView: reader.showView, selectedExperienceId: selected, kindTypeIndex: index, kindNarrowings: narrowings, placeFilter: filter,
+    ...STILL, retryExperiences: reader.retry, experiences, getExperienceById: (id: number) => experiences.find(each => each.id === id), viewBounds: view, showView: reader.showView, openPoint: reader.openPoint, selectedExperienceId: selected, kindTypeIndex: index, kindNarrowings: narrowings, placeFilter: filter,
     setSelectedExperienceId: (id: number) => { reader.open(id); setSelected(id); },
     setPlaceFilter: (to: Partial<PlaceFilter>) => setFilter(held => ({ ...held, ...to })),
     narrowKind: (name: string, to: Narrowing) => setChosen(held => new Map(held).set(name, to)),
@@ -183,6 +186,52 @@ describe('the places of a region', () => {
     expect(document.querySelector('img[src*="8.jpg"]')).toBeNull();
     expect(screen.queryByRole('button', { name: /^Picture credit/ })).toBeNull();
     expect(listed()).toEqual([8]);
+  });
+});
+
+describe('a place made of parts (#3268)', () => {
+  // The towers of a group, one of which is a skyscraper of the list by itself.
+  const towers = { kind_id: 14, kind_name: 'Skyscrapers', kind_priority: 14 };
+  const MOSCOW = [
+    place(20, 'Seven Sisters', towers, { has_parts: true, leaf_count: 3 }), place(21, 'Kotelnicheskaya', towers), place(22, 'Mercury City Tower', towers),
+  ];
+  const pin = (id: number, name: string) => ({ id, name, external_ref: null, longitude: 37.6, latitude: 55.7 + id / 1000, in_region: true });
+  beforeEach(() => {
+    reader.pins = { 20: [pin(21, 'Kotelnicheskaya'), pin(31, 'Kudrinskaya Square Building'), pin(32, 'Hilton')], 21: [pin(21, 'Kotelnicheskaya')], 22: [pin(22, 'Mercury City Tower')] };
+  });
+
+  it('is one place on the list with its parts under it, and the line over it counts both', () => {
+    show(MOSCOW);
+    expect(listed()).toEqual([22, 20]);
+    expect(screen.getByRole('status')).toHaveTextContent('All 2 places on the map, at 4 points');
+    const parts = screen.getByRole('button', { name: /places?: Seven Sisters|of 3: Seven Sisters/ });
+    expect(parts).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(parts);
+    expect(parts).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('heading', { name: 'The 3 places of Seven Sisters' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Hilton' })).toBeInTheDocument();
+  });
+
+  it('opens and ticks a part from its row: one the list holds by itself as itself', () => {
+    show(MOSCOW);
+    fireEvent.click(screen.getByRole('button', { name: /: Seven Sisters/, expanded: false }));
+    fireEvent.click(screen.getByRole('button', { name: 'I was here: Hilton' }));
+    expect(reader.tickPin).toHaveBeenCalledWith(32);
+    fireEvent.click(screen.getByRole('button', { name: 'Hilton' }));
+    expect(reader.openPoint).toHaveBeenCalledWith(20, 32, 'Hilton');
+    fireEvent.click(screen.getByRole('button', { name: 'Kotelnicheskaya' }));
+    expect(reader.open).toHaveBeenCalledWith(21);
+  });
+
+  it('counts a part in its whole over the kinds too', () => {
+    show(MOSCOW);
+    fireEvent.click(screen.getByRole('button', { name: /All kinds/ }));
+    expect(within(screen.getByRole('menu')).getByRole('menuitemcheckbox', { name: 'Skyscrapers 2' })).toBeInTheDocument();
+  });
+
+  it('leaves the part on the list where its whole is not', () => {
+    show(MOSCOW.slice(1));
+    expect(listed()).toEqual([21, 22]);
   });
 });
 

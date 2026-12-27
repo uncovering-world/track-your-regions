@@ -38,13 +38,20 @@ export function PlaceTick({ place, name, onTicked, onPhoto = false }: PlaceTickP
     onTicked(place.id);
     markVisited(place.id);
   };
+  return <TickButton name={name} visited={visited} disabled={pending} onClick={toggle} onPhoto={onPhoto} />;
+}
+
+/** The ring or the green circle, as a button. */
+export function TickButton({ name, visited, disabled, onClick, onPhoto = false }: {
+  name: string; visited: boolean; disabled: boolean; onClick: () => void; onPhoto?: boolean;
+}) {
   return (
     <Tooltip title={visited ? 'Been here' : 'I was here'}>
       <ButtonBase
         aria-label={`I was here: ${name}`}
         aria-pressed={visited}
-        disabled={pending}
-        onClick={toggle}
+        disabled={disabled}
+        onClick={onClick}
         sx={{ width: 44, height: 44, borderRadius: '50%', '&:hover > span': { transform: 'scale(1.08)' } }}
       >
         <TickCircle visited={visited} onPhoto={onPhoto} />

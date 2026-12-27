@@ -1,4 +1,6 @@
-import { Box } from '@mui/material';
+import { Box, ButtonBase } from '@mui/material';
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import type { ListedPlace } from '../../utils/personRows';
 import { inDangerLabel } from '../../utils/dangerLabel';
 import { plural } from '../../utils/plural';
@@ -19,18 +21,21 @@ interface PlaceMarksProps {
   place: ListedPlace;
   /** Every place on the list is of somebody known worldwide, or their name above says it. */
   worldwideSaid: boolean;
+  /** Its parts are on the map and unfold under it (#3268). */
+  parts?: { open: boolean; onToggle: () => void };
 }
 
 /** What a reader should know of a place before opening it: what is new, closed or gone, and how much there is to see. */
-export function PlaceMarks({ place, worldwideSaid }: PlaceMarksProps) {
+export function PlaceMarks({ place, worldwideSaid, parts }: PlaceMarksProps) {
   const { isAuthenticated } = useAuth();
   const { progressOf } = useVisitedExperiences();
   const ending = endingOf(place);
+  const partsSaid = partsWords(place, isAuthenticated, progressOf);
   const holds = [
     place.in_danger ? inDangerLabel(place.danger_since) : null,
     place.treasure_count ? plural(place.treasure_count, 'work') : null,
     place.finds_count ? `${plural(place.finds_count, 'find')} in museums` : null,
-    partsWords(place, isAuthenticated, progressOf),
+    parts ? null : partsSaid,
   ].filter(Boolean);
   return (
     <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 0.75, rowGap: 0.25, mt: 0.25, '&:empty': { display: 'none' } }}>
@@ -39,6 +44,16 @@ export function PlaceMarks({ place, worldwideSaid }: PlaceMarksProps) {
       <OpeningMarks closure={place.closure} season={place.season} ruin={place.ruin} secular={place.secular} />
       {!worldwideSaid && <KnownWorldwideChip place={place} on="row" />}
       {holds.length > 0 && <Box component="span" sx={{ typography: 'caption', color: 'text.secondary' }}>{holds.join(', ')}</Box>}
+      {parts && (
+        <ButtonBase
+          aria-expanded={parts.open}
+          aria-label={`${partsSaid ?? 'Its places'}: ${place.name}`}
+          onClick={parts.onToggle}
+          sx={{ typography: 'caption', fontWeight: 600, minHeight: 28, borderRadius: 1, '&:hover': { textDecoration: 'underline' } }}
+        >
+          {partsSaid ?? 'Its places'}{parts.open ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
+        </ButtonBase>
+      )}
     </Box>
   );
 }

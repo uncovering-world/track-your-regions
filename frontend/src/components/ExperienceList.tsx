@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Box, Button, List, Typography } from '@mui/material';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { listedPinsBy, type PersonPortrait } from '../api/experiences';
+import { listedPinsBy, type ExperienceLocation, type PersonPortrait } from '../api/experiences';
 import { useAuth } from '../hooks/useAuth';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { useNavigation } from '../hooks/useNavigation';
@@ -13,6 +13,7 @@ import { useShownPlaces } from '../hooks/useShownPlaces';
 import type { ListedPlace } from '../utils/personRows';
 import { FoldRow } from './ExperienceList/FoldRow';
 import { OsmCreditLink } from './shared/OsmCreditLink';
+import { MoreParts, PartRow, PartsHead, partName } from './ExperienceList/PartRows';
 import { PersonHeader } from './ExperienceList/PersonHeader';
 import { ListScope } from './ExperienceList/ListScope';
 import { PlaceFilters } from './ExperienceList/PlaceFilters';
@@ -20,6 +21,8 @@ import { PlaceRow, PlaceTile, type PlaceProps } from './ExperienceList/PlaceTile
 import { useFolds } from './ExperienceList/useFolds';
 import { useListInView } from './ExperienceList/useListInView';
 import { useReading } from './ExperienceList/useReading';
+import { useUnfoldedWholes } from './ExperienceList/useUnfoldedWholes';
+import { partsUnderWholes } from '../utils/partsUnderWholes';
 import { listRows, placesOf, rowHeight, type ListRow } from './ExperienceList/wallRows';
 import { LazyAddExperienceDialog } from './shared/lazyCurationDialogs';
 import { LazyVisitDateLine, LazyVisitRemovedLine } from './shared/lazyVisitTrips';
@@ -37,7 +40,7 @@ const THREE_ABREAST = 480;
 export function ExperienceList() {
   const {
     experiences, experiencesLoading, retryExperiences, curatesRegion, noLonger, regionId, viewBounds, selectedExperienceId, setSelectedExperienceId,
-    triggerFlyTo, placeFilter, setPlaceFilter, kindNarrowings, tail, tailPoints, tailGrounds, portraits, getExperienceById, showView, regionCut,
+    triggerFlyTo, placeFilter, setPlaceFilter, kindNarrowings, tail, tailPoints, tailGrounds, portraits, getExperienceById, showView, regionCut, openPoint,
   } = useExperienceContext();
   const { isAuthenticated, isCurator, user } = useAuth();
   const { selectedRegion } = useNavigation();
@@ -49,11 +52,17 @@ export function ExperienceList() {
 
   const active = useMemo(() => experiences.filter(place => !place.is_rejected), [experiences]);
   const rejected = useMemo(() => experiences.filter(place => place.is_rejected), [experiences]);
-  const shown = useShownPlaces(active);
 
   const locations = useMemo(
     () => ({ ...tailPoints, ...listedPinsBy(locationsByExperience, getExperienceById) }), [tailPoints, locationsByExperience, getExperienceById],
   );
+  const chosen = useShownPlaces(active);
+  // A part is read under its whole where both were chosen (#3268).
+  const shown = useMemo(() => {
+    const under = partsUnderWholes(chosen, locations, kindId);
+    return under.size === 0 ? chosen : chosen.filter(place => !under.has(place.id));
+  }, [chosen, locations, kindId]);
+  const { wholes, partIdsOf, unfold, showAll } = useUnfoldedWholes(shown, locations);
   const grounds = useMemo(() => ({ ...tailGrounds, ...groundsByExperience }), [tailGrounds, groundsByExperience]);
   const hasBeenSeen = useHasBeenSeen(regionId, selectedExperienceId === null);
   const inView = useListInView({
@@ -76,8 +85,8 @@ export function ExperienceList() {
   const columns = width !== null && width >= THREE_ABREAST ? 3 : 2;
   const isDrawn = hasBeenSeen && width !== null;
   const rows = useMemo(
-    () => (isDrawn ? listRows({ places: inView.listedExperiences, kindId, columns, folds, foldedPeople }) : []),
-    [isDrawn, inView.listedExperiences, kindId, columns, folds, foldedPeople],
+    () => (isDrawn ? listRows({ places: inView.listedExperiences, kindId, columns, folds, foldedPeople, wholes }) : []),
+    [isDrawn, inView.listedExperiences, kindId, columns, folds, foldedPeople, wholes],
   );
 
   const virtualizer = useVirtualizer({
@@ -116,11 +125,17 @@ export function ExperienceList() {
     setSelectedExperienceId(place.id);
     triggerFlyTo(place.id);
   }, [setSelectedExperienceId, triggerFlyTo]);
+  const openPart = useCallback((whole: ListedPlace, part: ExperienceLocation) => {
+    // A part the region lists by itself has the whole page of a place, as its dot opens.
+    if (getExperienceById(part.id)) { setSelectedExperienceId(part.id); triggerFlyTo(part.id); return; }
+    openPoint(whole.id, part.id, partName(part));
+  }, [getExperienceById, openPoint, setSelectedExperienceId, triggerFlyTo]);
   const placeProps = {
     ownName: kindId === null,
     worldwideSaid: [...kindNarrowings.values()].some(by => by.worldwide),
     onOpen: open,
     onTicked: setTicked,
+    onUnfold: unfold,
   };
 
   if (experiencesLoading) return <LoadingSpinner size={24} />;
@@ -132,7 +147,7 @@ export function ExperienceList() {
     <>
       <PlaceFilters onAdd={curates ? () => setAdding(true) : undefined}>
         <ListScope
-          listed={inView.listedExperiences.length} total={shown.length} isCut={regionCut} followsMap={inView.followsMap} hidesFolded={inView.hidesFolded}
+          listed={inView.listedExperiences.length} total={shown.length} points={inView.points} isCut={regionCut} followsMap={inView.followsMap} hidesFolded={inView.hidesFolded}
           onToggle={isNamed ? undefined : inView.toggleFollowsMap}
           waiting={waiting && {
             onMap: waiting.onMap,
@@ -159,7 +174,7 @@ export function ExperienceList() {
             const row = rows[index];
             return row && (
               <VirtualRow key={key} virtualizer={virtualizer} index={index} start={start}>
-                <DrawnRow row={row} place={placeProps} portraits={portraits} foldedPeople={foldedPeople} onTogglePerson={togglePerson} />
+                <DrawnRow row={row} place={placeProps} portraits={portraits} foldedPeople={foldedPeople} onTogglePerson={togglePerson} partIdsOf={partIdsOf} unfolded={wholes.open} onOpenPart={openPart} onShowAll={showAll} />
               </VirtualRow>
             );
           })}
@@ -187,20 +202,28 @@ export function ExperienceList() {
 
 const NO_PLACES: never[] = [];
 
-function DrawnRow({ row, place, portraits, foldedPeople, onTogglePerson }: {
+function DrawnRow({ row, place, portraits, foldedPeople, onTogglePerson, partIdsOf, unfolded, onOpenPart, onShowAll }: {
   row: ListRow;
-  place: Omit<PlaceProps, 'place'>;
+  place: Omit<PlaceProps, 'place' | 'partIds' | 'isUnfolded'>;
   portraits: Readonly<Record<string, PersonPortrait>>;
   foldedPeople: ReadonlySet<string>;
   onTogglePerson: (qid: string) => void;
+  partIdsOf: (id: number) => ReadonlySet<number> | undefined;
+  unfolded: ReadonlySet<number>;
+  onOpenPart: (whole: ListedPlace, part: ExperienceLocation) => void;
+  onShowAll: (id: number) => void;
 }) {
+  const partsProps = ({ id }: ListedPlace) => ({ partIds: partIdsOf(id), isUnfolded: unfolded.has(id) });
   switch (row.kind) {
     case 'tiles': return (
       <Box sx={{ display: 'grid', gridTemplateColumns: `repeat(${row.columns}, minmax(0, 1fr))`, columnGap: 1.75, pt: 0.5, pb: 2.25 }}>
-        {row.places.map(shown => <PlaceTile key={shown.id} place={shown} large={row.columns === 2} {...place} />)}
+        {row.places.map(shown => <PlaceTile key={shown.id} place={shown} large={row.columns === 2} {...place} {...partsProps(shown)} />)}
       </Box>
     );
-    case 'place': return <PlaceRow place={row.place} {...place} />;
+    case 'place': return <PlaceRow place={row.place} {...place} {...partsProps(row.place)} />;
+    case 'parts': return <PartsHead whole={row.whole} here={row.here} />;
+    case 'part': return <PartRow whole={row.whole} part={row.part} onOpen={onOpenPart} onTicked={place.onTicked} />;
+    case 'more-parts': return <MoreParts whole={row.whole} here={row.here} all={row.all} onToggle={onShowAll} />;
     case 'heading': return <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 700, pt: 1.5, pb: 0.5 }}>{row.text}</Typography>;
     case 'person': return (
       <PersonHeader

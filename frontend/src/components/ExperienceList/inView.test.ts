@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { experienceIdsInView, shapeMeetsView } from './inView';
+import { experienceIdsInView, pointCount, shapeMeetsView } from './inView';
 import type { ViewBounds } from '../../utils/viewBounds';
 import type { Experience, ExperienceLocation, GroundShape, HeldGround } from '../../api/experiences';
 
@@ -10,6 +10,21 @@ const place = (id: number, longitude: number, latitude: number, in_region = true
 
 /** Prague at street zoom, the view #553 was reported from. */
 const PRAGUE: ViewBounds = { west: 14.35, south: 50.05, east: 14.50, north: 50.11 };
+
+describe('pointCount', () => {
+  // Three towers of a group of Prague and Brno, the first of them on the list by itself.
+  const group = { ...exp(1, 0, 0), has_parts: true } as Experience;
+  const pins = { 1: [place(2, 14.42, 50.08), place(3, 14.44, 50.09), place(4, 16.6, 49.2)], 2: [place(2, 14.42, 50.08)] };
+
+  it('counts a place of parts at each of them, and a pin of two places once', () => {
+    expect(pointCount([group, exp(2, 14.42, 50.08), exp(5, 14.4, 50.07)], pins, null)).toBe(4);
+  });
+
+  it('counts only what the view shows, where the pin of an outline stands', () => {
+    expect(pointCount([group], pins, PRAGUE)).toBe(2);
+    expect(pointCount([group], pins, PRAGUE, { 3: { pin: [16, 49] } })).toBe(1);
+  });
+});
 
 describe('experienceIdsInView', () => {
   it('holds an object when any one of its places is in view', () => {

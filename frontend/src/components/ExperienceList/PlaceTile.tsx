@@ -19,6 +19,11 @@ export interface PlaceProps {
   worldwideSaid: boolean;
   onOpen: (place: ListedPlace) => void;
   onTicked: (experienceId: number) => void;
+  /** Of a place made of parts, the ids of those here, which its row answers for on the map; absent for any other. */
+  partIds?: ReadonlySet<number>;
+  /** Its parts are unfolded under it. */
+  isUnfolded?: boolean;
+  onUnfold: (experienceId: number) => void;
 }
 
 /** How long the pointer rests on a place before its page's picture is fetched: a sweep over the list fetches nothing (#557). */
@@ -28,13 +33,13 @@ const HOVER_INTENT_MS = 140;
  * A place in the list and its pin on the map answer the pointer together. The list's own hover is
  * told to the store, and the mark of a hovered pin is written on the element, so neither renders.
  */
-function usePlaceHover(place: ListedPlace): { ref: RefObject<HTMLDivElement | null>; onMouseEnter: () => void; onMouseLeave: () => void } {
+function usePlaceHover(place: ListedPlace, partIds?: ReadonlySet<number>): { ref: RefObject<HTMLDivElement | null>; onMouseEnter: () => void; onMouseLeave: () => void } {
   const { store, setHoveredFromList } = useHoverActions();
   const ref = useRef<HTMLDivElement>(null);
   const resting = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => subscribeToHoverTarget(store, ({ hoveredExperienceId }) => {
-    ref.current?.toggleAttribute('data-hovered', hoveredExperienceId === place.id);
-  }), [store, place.id]);
+  useEffect(() => subscribeToHoverTarget(store, ({ hoveredExperienceId, hoveredLocationId }) => {
+    ref.current?.toggleAttribute('data-hovered', hoveredExperienceId === place.id || (hoveredLocationId !== null && (partIds?.has(hoveredLocationId) ?? false)));
+  }), [store, place.id, partIds]);
   useEffect(() => () => clearTimeout(resting.current), []);
   return {
     ref,
@@ -89,9 +94,9 @@ function photoSources(place: ListedPlace, large: boolean): { src: string; srcSet
 }
 
 /** A place by its photograph (ADR-0314). */
-export const PlaceTile = memo(function PlaceTile({ place, ownName, worldwideSaid, onOpen, onTicked, large }: PlaceProps & { large: boolean }) {
+export const PlaceTile = memo(function PlaceTile({ place, ownName, worldwideSaid, onOpen, onTicked, partIds, isUnfolded = false, onUnfold, large }: PlaceProps & { large: boolean }) {
   const { spoken, title, line } = wordsOf(place, ownName);
-  const hover = usePlaceHover(place);
+  const hover = usePlaceHover(place, partIds);
   const sources = photoSources(place, large);
   // A photograph that did not load leaves its frame empty, with nobody credited for it.
   const [failed, setFailed] = useState<string | null>(null);
@@ -105,7 +110,7 @@ export const PlaceTile = memo(function PlaceTile({ place, ownName, worldwideSaid
         <Box sx={{ mt: 0.75, fontWeight: 600, lineHeight: 1.25, ...TWO_LINES }}><PlaceTitle name={title} /></Box>
         {line && <Box sx={{ typography: 'caption', color: 'text.secondary', lineHeight: 1.35, ...ONE_LINE }} title={line}>{line}</Box>}
       </Open>
-      <PlaceMarks place={place} worldwideSaid={worldwideSaid} />
+      <PlaceMarks place={place} worldwideSaid={worldwideSaid} parts={partIds && { open: isUnfolded, onToggle: () => onUnfold(place.id) }} />
       <Box sx={{ position: 'absolute', top: 0, left: 0 }}><PlaceTick place={place} name={spoken} onTicked={onTicked} onPhoto={!missing} /></Box>
       {/* The badge stands in the corner of a frame of the photograph's own shape. */}
       {!missing && (
@@ -127,9 +132,9 @@ const Row = styled(Box)(({ theme }) => ({
 const UNDER_PERSON = { pl: PAST_PORTRAIT, borderBottom: 0, minHeight: 48, '& [data-title]': { fontWeight: 400 } } as const;
 
 /** A place by its name, where it has no photograph, or under the person whose place it was. */
-export const PlaceRow = memo(function PlaceRow({ place, ownName, worldwideSaid, onOpen, onTicked }: PlaceProps) {
+export const PlaceRow = memo(function PlaceRow({ place, ownName, worldwideSaid, onOpen, onTicked, partIds, isUnfolded = false, onUnfold }: PlaceProps) {
   const { spoken, title, line } = wordsOf(place, ownName);
-  const hover = usePlaceHover(place);
+  const hover = usePlaceHover(place, partIds);
   return (
     <Row {...hover} sx={place.under_person === undefined ? undefined : UNDER_PERSON}>
       <Box sx={{ flex: 1, minWidth: 0 }}>
@@ -137,7 +142,7 @@ export const PlaceRow = memo(function PlaceRow({ place, ownName, worldwideSaid, 
           <Box data-title="" sx={{ fontWeight: 600, lineHeight: 1.3, ...TWO_LINES }}><PlaceTitle name={title} /></Box>
           {line && <Box sx={{ typography: 'caption', color: 'text.secondary', ...TWO_LINES }}>{line}</Box>}
         </Open>
-        <PlaceMarks place={place} worldwideSaid={worldwideSaid || place.under_person !== undefined} />
+        <PlaceMarks place={place} worldwideSaid={worldwideSaid || place.under_person !== undefined} parts={partIds && { open: isUnfolded, onToggle: () => onUnfold(place.id) }} />
       </Box>
       <PlaceTick place={place} name={spoken} onTicked={onTicked} />
     </Row>

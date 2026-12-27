@@ -65,6 +65,26 @@ export function experienceIdsInView(
 }
 
 /**
+ * How many points the map marks for `places` in the view, or in the whole region without one: a pin shared by
+ * two of them is one. A place of parts stands at each of its parts, so *Seven Sisters* is seven.
+ */
+export function pointCount(
+  places: readonly Experience[], locationsByExperience: Readonly<Record<number, ExperienceLocation[]>>, bounds: ViewBounds | null,
+  grounds: Readonly<Record<number, Pick<HeldGround, 'pin'>>> = NO_GROUNDS,
+): number {
+  const points = new Set<number>();
+  const mark = (id: number, at: readonly [number, number] | null) => {
+    if (bounds === null || at === null || pointInView(at[0], at[1], bounds)) points.add(id);
+  };
+  for (const place of places) {
+    const parts = representablePlaces(locationsByExperience[place.id]);
+    if (parts.length === 0) mark(place.id, grounds[place.id]?.pin ?? ownPoint(place));
+    for (const part of parts) mark(part.id, grounds[part.id]?.pin ?? [part.longitude, part.latitude]);
+  }
+  return points.size;
+}
+
+/**
  * Whether a place standing on its own ground is in view, as the map draws it:
  * its outline or line from the zoom it is drawn at, once the view's read has
  * brought it, and its pin otherwise. The map's filters read the tile's whole

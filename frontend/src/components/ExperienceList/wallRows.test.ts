@@ -2,9 +2,9 @@
 
 import { describe, expect, it } from 'vitest';
 import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
-import type { Experience } from '../../api/experiences';
+import type { Experience, ExperienceLocation } from '../../api/experiences';
 import { PORTRAIT_SIZE } from '../shared/PersonPortrait';
-import { bestFirst, listRows, placesOf, rowHeight, type Fold, type ListRow } from './wallRows';
+import { bestFirst, listRows, PARTS_INITIAL, placesOf, rowHeight, type Fold, type ListRow } from './wallRows';
 
 const HERITAGE = 1;
 const MUSEUMS = 2;
@@ -34,7 +34,7 @@ const FREUD = place('Sigmund Freud: lived here', FAMOUS_PEOPLES_PLACES_KIND_ID);
 
 const names = (places: readonly { name: string }[]) => places.map(each => each.name);
 const rowsOf = (over: Partial<Parameters<typeof listRows>[0]>) =>
-  listRows({ places: [], kindId: null, columns: 3, folds: [], foldedPeople: new Set(), ...over });
+  listRows({ places: [], kindId: null, columns: 3, folds: [], foldedPeople: new Set(), wholes: { partsOf: () => [], open: new Set(), all: new Set() }, ...over });
 const shape = (rows: ListRow[]) => rows.map((row) => {
   if (row.kind === 'heading') return `# ${row.text}`;
   if (row.kind === 'person') return `P ${row.person.name}`;
@@ -83,6 +83,19 @@ describe('bestFirst', () => {
 });
 
 describe('listRows', () => {
+  it('puts the parts of an unfolded whole after the row it stands in, the first of them until all are asked for (#3268)', () => {
+    const parts = Array.from({ length: PARTS_INITIAL + 5 }, (_, i) => ({ id: 900 + i, name: `Fort ${i}` }) as unknown as ExperienceLocation);
+    const wholes = { partsOf: (whole: { id: number }) => (whole.id === LIMES.id ? parts : []), open: new Set([LIMES.id, SCHONBRUNN.id]), all: new Set<number>() };
+    const kinds = (over: Partial<typeof wholes>) =>
+      rowsOf({ places: [SCHONBRUNN, LIMES, BELVEDERE, STEPHEN], kindId: null, wholes: { ...wholes, ...over } }).map(row => row.kind);
+    const some = kinds({});
+    expect(some.filter(kind => kind === 'part')).toHaveLength(PARTS_INITIAL);
+    expect(some.slice(0, 3)).toEqual(['tiles', 'tiles', 'parts']);
+    expect(some.at(-1)).toBe('more-parts');
+    expect(kinds({ all: new Set([LIMES.id]) }).filter(kind => kind === 'part')).toHaveLength(PARTS_INITIAL + 5);
+    expect(kinds({ open: new Set() })).toEqual(['tiles', 'tiles']);
+  });
+
   it('opens on two large photographs, then three abreast, and lists what has none by name', () => {
     expect(shape(rowsOf({ places: [SCHONBRUNN, KUNSTHISTORISCHES, STEPHEN, LIMES, BELVEDERE, JUDENPLATZ] }))).toEqual([
       `2 ${SCHONBRUNN.name} | ${KUNSTHISTORISCHES.name}`,
