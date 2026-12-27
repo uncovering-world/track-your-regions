@@ -51,6 +51,15 @@ describe('HoverPreviewCard over a part of a serial site', () => {
     expect(screen.getByText(NOTE)).toBeInTheDocument();
   });
 
+  it("describes the picture as what it shows: the site's own, or the part's", () => {
+    renderCard();
+    const words = { title: 'See', under: `Part of ${preview.experienceName}`, isPart: true };
+    act(() => actions.setHoverPreview({ ...preview, words, pictureOfObject: true }));
+    expect(screen.getByRole('img', { name: preview.experienceName })).toBeInTheDocument();
+    act(() => actions.setHoverPreview({ ...preview, words, pictureOfObject: false }));
+    expect(screen.getByRole('img', { name: 'See' })).toBeInTheDocument();
+  });
+
   it('says nothing over a part showing its own picture', () => {
     renderCard();
     act(() => actions.setHoverPreview({ ...preview, pictureOfObject: false }));

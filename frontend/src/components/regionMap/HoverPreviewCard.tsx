@@ -109,7 +109,7 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
           // the last object's photograph meanwhile (#844).
           key={image}
           src={image}
-          alt={hoverPreview.experienceName}
+          alt={(hoverPreview.pictureOfObject ? null : hoverPreview.words?.title) ?? hoverPreview.experienceName}
           sx={{
             width: '100%',
             maxHeight: 180,
@@ -145,13 +145,15 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
 
 /** The card's body for one place: what a pin's hover names. */
 function OnePlace({ preview: hoverPreview }: { preview: HoverPreview }) {
+  const { title, under } = hoverPreview.words ?? { title: hoverPreview.experienceName, under: hoverPreview.locationName };
   return (
     <>
-      <PlaceTitleLine name={hoverPreview.experienceName} variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2 }} />
+      <PlaceTitleLine name={title} variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2 }} />
       <PlaceSubtitle subtitle={hoverPreview.subtitle} saysWho={hoverPreview.saysWho} />
-      {hoverPreview.locationName && (
-        <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1.2 }} noWrap>
-          {hoverPreview.locationName}
+      {under && (
+        // Two lines, since a World Heritage site's name is long and this is where a part says it.
+        <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1.3, display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2, overflow: 'hidden', overflowWrap: 'anywhere' }}>
+          {under}
         </Typography>
       )}
       <HoverMarks marks={hoverPreview.marks} />

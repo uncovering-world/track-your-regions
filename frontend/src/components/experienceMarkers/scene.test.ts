@@ -147,6 +147,7 @@ describe('buildMarkerFeatures', () => {
   const pin: MarkerData = {
     id: '12-34', experienceId: 12, experienceIds: [12], locationId: 34, experience: louvre,
     longitude: LOUVRE[0], latitude: LOUVRE[1], locationName: 'Cour Napoléon',
+    words: { title: 'Cour Napoléon', under: 'Part of Louvre', isPart: true },
   };
 
   it('keys each pin by its place and carries what the handlers and layers read', () => {
@@ -209,6 +210,7 @@ describe('buildMarkerFeatures', () => {
 describe("a pin's colour", () => {
   const at = (experienceId: number, locationId: number | null) => ({
     id: `${experienceId}-${locationId}`, experienceId, experienceIds: [experienceId], locationId, locationName: null,
+    words: { title: 'Struve Geodetic Arc', under: null, isPart: false },
     experience: { id: experienceId, name: 'Struve Geodetic Arc' } as Experience, longitude: 26.7, latitude: 58.4,
   }) as MarkerData;
 
