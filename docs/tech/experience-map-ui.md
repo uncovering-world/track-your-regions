@@ -1022,13 +1022,15 @@ When a region is clicked (selected but not yet explored), it visually "pops" fro
 
 | State | Fill opacity | Outline width | Outline opacity |
 |-------|-------------|---------------|-----------------|
-| **Selected** | 0.22 (ink) | 2px | 0.7 |
-| **Counted** | 0.48 (green) | 1.2px (green) | 0.6 |
-| **Hovered sibling** | 0.16 | 1.5px | 0.6 |
-| **Somewhere in it** | 0.14 (green) | 1.2px (green) | 0.6 |
-| **Default sibling** | 0 | 0.9px (0.6px over the whole world) | 0.75 (over the whole world 0 up to zoom 3, then 0.35) |
+| **Selected** | 0 | 2px | 0.75 |
+| **Counted** | 0.34 (green) | 1.2px (green) | 0.5 |
+| **Hovered sibling** | 0.16 | 1.5px | 0.8 |
+| **Somewhere in it** | 0.11 (green) | 1.2px (green) | 0.5 |
+| **Default sibling** | 0 | 1.5px (0.6px over the whole world) | 0.36 (over the whole world 0 up to zoom 3, then 0.35) |
 
 A visit is filled alike at every zoom and with any region open, since the name written on it has to read. An unvisited region and the open one have no fill, so the relief under them is seen as it is. The regions round the open one (`contextFillPaint`) are paled instead, a visited one too: they say where the open region lies, and not where the traveller has been.
+
+**Borders and fills are an atlas's** (#3702). A border is a soft line, blurred by half a pixel. Two neighbours each draw the one between them, so a land border reads stronger than a coast, which the relief draws already. A visited region has a band of deeper green along the inner side of its border (`visitedBandPaint`, layer `region-band`), so its fill stays light and the relief shows through. What the open region lies in has a wider, faint line under its regions' own, so Germany's border stands out from Bavaria's. No other region has a band: on a fjord coast or an archipelago the bands run together into blots.
 
 The `case` expression in paint functions checks selected FIRST, so even if a selected region also has `hovered` feature-state, it keeps its selected styling. A counted region's fill is checked before the hover, so hovering it does not lighten it; the hover shows in its outline.
 
@@ -1064,7 +1066,7 @@ Discover's region list reads the same state: each row says "Visited" or "Somewhe
 
 **Important**: Paint expressions use `['id']` (MapLibre feature ID expression), NOT `['get', 'id']` (property lookup). PostGIS `ST_AsMVT(..., 'id')` strips the `id` column from MVT properties when it's used as the feature ID — so `['get', 'id']` returns nothing. The `['id']` expression reads the MVT feature ID directly.
 
-Hull fill/outline follow proportional values (hull selected fill 0.18, hover 0.12).
+A hull is filled lighter than a region (counted 0.27, hovered 0.12, somewhere 0.09), and has the same outline and no band.
 
 ### Ancestor context layers
 
@@ -1086,9 +1088,9 @@ Each layer highlights its corresponding ancestor with `highlightId`, producing v
 
 | State | Fill opacity | Outline width | Outline opacity |
 |-------|-------------|---------------|-----------------|
-| **Highlighted ancestor** | 0.10 (ink wash) | 1.5px | 0.5 |
-| **Hovered sibling** | 0.08 | 1.5px | 0.5 |
-| **Default sibling** | 0.03 | 0.5px | 0.2 |
+| **Highlighted ancestor** | 0 | 2.2px, under its regions' own borders | 0.28 |
+| **Hovered sibling** | 0.2 (land) | 1.5px | 0.5 |
+| **Default sibling** | 0.5 (land) | 0.8px | 0.3 |
 
 Context sources are rendered **before** the main `regions-vt` source (below in z-order). Each has fill and outline layers (`context-N-fill`, `context-N-outline`). Fill layers are interactive (clickable and hoverable).
 
@@ -1112,9 +1114,9 @@ A native `mouseleave` listener is attached to the map container in `useMapIntera
 
 ### Region outline during exploration
 
-When exploring a region (viewing experience markers), fill layers, island layers, and context layers are hidden, but the `region-outline` and `hull-outline` layers remain visible in a neutral slate color (`#475569`) for geographic context:
+When exploring a region (viewing experience markers), fill layers, island layers, and context layers are hidden, but the `region-outline` and `hull-outline` layers remain visible in the map's ink for geographic context:
 
-- **Leaf region** (no subregions): only the selected region's outline is visible (2.5px, 0.85 opacity); sibling outlines are hidden (width 0)
+- **Leaf region** (no subregions): only the selected region's outline is visible (1.8px, 0.75 opacity); sibling outlines are hidden (width 0)
 - **Non-leaf region** (has subregions): all children outlines are shown (1.5px, 0.6 opacity), collectively tracing the parent boundary
 
 Style configuration lives in `layerStyles.ts` — `regionOutlinePaint()` and `hullOutlinePaint()` both delegate to a shared `outlinePaint()` function that accepts an optional `ExploringParams` object. Visibility toggling lives in `useMapFeatureState.ts`.

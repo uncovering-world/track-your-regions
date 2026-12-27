@@ -345,7 +345,7 @@ export function useMapFeatureState({
     if (!mapLoaded || !mapRef.current) return;
     const map = mapRef.current.getMap();
     const layerIds = [
-      'region-hull', 'region-fill', 'island-fill', 'island-outline', 'root-region-border',
+      'region-hull', 'region-fill', 'region-band', 'island-fill', 'island-outline', 'root-region-border',
       ...Array.from({ length: contextLayerCount }, (_, i) => [`context-${i}-fill`, `context-${i}-outline`]).flat(),
     ];
     const visibility = isExploring ? 'none' : 'visible';
