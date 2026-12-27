@@ -97,14 +97,19 @@ function closes(words: readonly string[]): boolean {
   });
 }
 
+/** "ul.Kopernika", "вул.Музейна": the abbreviation run into the name. */
+const RUN_IN = /^(?:ул|вул|ul|jl|бул|пл)\.\p{Lu}/u;
+
+/** Whether the words begin with a street's word, with a name after it: "ul. Św. Jana 19". */
+export const opensAsStreet = (part: string): boolean => opens(wordsOf(part)) || RUN_IN.test(part);
+
 /** Whether a part of an address names a street by a street's own word; `german` where the address is written in German. */
 export function namesStreet(part: string, german = false): boolean {
   const words = wordsOf(part);
   if (words.length === 0) return false;
   if (opens(words) || closes(words)) return true;
   if (words.some(word => streetByEnding(word, true) || (/\d/.test(part) && streetByEnding(word, false)))) return true;
-  // "ul.Kopernika", "вул.Музейна": the abbreviation run into the name.
-  if (/^(?:ул|вул|ul|jl|бул|пл)\.\p{Lu}/u.test(part)) return true;
+  if (RUN_IN.test(part)) return true;
   return german && GERMAN_OPENING.test(part);
 }
 

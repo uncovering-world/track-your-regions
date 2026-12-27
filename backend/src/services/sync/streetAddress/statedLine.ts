@@ -12,7 +12,7 @@
  * value of which no part is one says no address.
  */
 
-import { namesHouse, namesStreet, streetBeginsInside } from './streetWords.js';
+import { namesHouse, namesStreet, opensAsStreet, streetBeginsInside } from './streetWords.js';
 
 /** Why a stated value gives no line. */
 export type RefusedAs =
@@ -51,8 +51,10 @@ export const plainName = (name: string): string =>
 const LONGEST = 160;
 
 const UK_POSTCODE = /(?:^|\s)[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}(?=\s|$)/g;
+/** A Portuguese postcode typed with spaces around its hyphen, which would divide it in two: "1249 - 017". */
+const SPACED_POSTCODE = /(?<=^|[\s,])(\d{4}) [-–] (\d{3})(?=[\s,]|$)/gu;
 /** A postcode inside a part, with the town after it or the end: "rue Vauquelin 14000", "Montmorency" after 95160, "L-1728 Luxembourg". */
-const INNER_POSTCODES = [/ (?:[A-Z]{1,2}-\d{4,6}|\d{5}|\d{2}-\d{3})(?: \p{L}.*)?$/u, / \d{4} \p{Lu}.*$/u];
+const INNER_POSTCODES = [/ (?:[A-Z]{1,2}-\d{4,6}|\d{5}|\d{2}-\d{3})(?: \p{L}.*)?$/u, / \d{4}-\d{3}(?: \p{L}.*)?$/u, / \d{4} \p{Lu}.*$/u];
 /** What stands before a house's number as its sign: "д. 100", "No: 24", "бр. 5". */
 const NUMBER_SIGN = /^(?:д|дом|буд|будинок|б|no|nr|n|№|бр|nº|n\.º)[.:]?\s?(?=\d)/iu;
 /** What a house's number is written with, one word at a time: "20 bis et 22", "39/12", "95-б", "10 տուն". */
@@ -88,13 +90,14 @@ function partsOf(value: string): string[] {
   return value
     .replace(/[[\]]/g, '').replace(/^(?:osoite|adresse|address|indirizzo)\s*:\s*/iu, '').replace(/^c\/o\s+/i, '')
     .replace(/(?:^|[\s,])(?:s\/n|s\.?n\.?c\.?|n\.n\.)(?=$|[\s,.])/giu, ' ')
+    .replace(SPACED_POSTCODE, '$1-$2')
     .split(/[,;،]|\s[-–‒—](?=\s|$)/u)
     .map(part => part.replace(/\s+/g, ' ').trim().replace(UK_POSTCODE, '').trim())
     .map(part => INNER_POSTCODES.reduce((left, postcode) => left.replace(postcode, ''), part))
     // A full stop ends a number or a long word, and shortens a short one: "Main St.".
     .map(part => part.replace(/(?<=\d|(?:\p{L}{5}))\.$/u, ''))
-    // The rest of a postcode a country's letters open: "SE-170 79".
-    .filter(part => part !== '' && !/^[A-Z]{1,2}-\d[\d ]+$/.test(part));
+    // The rest of a postcode a country's letters open, "SE-170 79", and a Portuguese one by itself, "1249-017".
+    .filter(part => part !== '' && !/^(?:[A-Z]{1,2}-\d[\d ]+|\d{4}-\d{3})$/.test(part));
 }
 
 /** The words by which a town, a village, a district or a region is called one: "г. Таганрог", "municipiul Iași", "Kec. Depok". */
@@ -125,6 +128,13 @@ function withoutTownAfter(part: string, place: AddressedPlace): string {
       && street.slice(0, -1).some(word => /^\p{L}{2}/u.test(word))) return street.join(' ');
   }
   return part;
+}
+
+/** The part without the place's own name before its street: "Museo Czartoryski ul. Św. Jana 19". The name stays where no street's word follows it. */
+function withoutOwnNameBefore(part: string, { names }: AddressedPlace): string {
+  const words = part.split(' ');
+  const from = words.findIndex((_, n) => n > 0 && names.has(foldName(words.slice(0, n).join(' '))) && opensAsStreet(words.slice(n).join(' ')));
+  return from > 0 ? words.slice(from).join(' ') : part;
 }
 
 /** Which part the street is: one with a street's word, else one with a house's number. */
@@ -200,7 +210,7 @@ export function statedLine(value: string, language: string, place: AddressedPlac
   if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(value)) return eastAsianLine(value);
   if (value.length > LONGEST) return { refused: 'several-addresses' };
   const german = /^de\b/.test(language);
-  const parts = partsOf(value).map(part => withoutTownAfter(part, place)).map((part) => {
+  const parts = partsOf(value).map(part => withoutOwnNameBefore(withoutTownAfter(part, place), place)).map((part) => {
     const from = streetBeginsInside(part);
     return from > 0 ? part.slice(from) : part;
   });
