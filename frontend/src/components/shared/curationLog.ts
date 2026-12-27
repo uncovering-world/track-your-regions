@@ -742,7 +742,6 @@ export function formatLogDetails(entry: CurationLogEntry): string | null {
   if (!entry.details) return null;
   const d = entry.details as Record<string, unknown>;
 
-  if (entry.action === 'rejected' && d.reason) return `Reason: ${d.reason}`;
   if (entry.action === 'edited') return formatEditedChanges(d);
   if (entry.action === 'created' && d.name) return `Name: ${d.name}`;
   if (POINT_VERDICTS.has(entry.action) || OBJECT_VERDICT_ACTIONS.has(entry.action)) {

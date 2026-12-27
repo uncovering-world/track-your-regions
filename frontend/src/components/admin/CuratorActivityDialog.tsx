@@ -9,7 +9,7 @@
 
 import { useMemo, useState } from 'react';
 import {
-  Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, TablePagination, TextField,
+  Box, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, TablePagination, TextField,
   ToggleButton, ToggleButtonGroup, Typography,
 } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
@@ -17,7 +17,7 @@ import { getCuratorActivity, type CuratorActivity } from '../../api/admin';
 import { queryKeys } from '../../api/queryKeys';
 import { LoadingSpinner } from '../shared/LoadingSpinner';
 import { ActivityCounts } from './ActivityCounts';
-import { CurationActivityTable } from './CurationActivityTable';
+import { CurationActivityTable, WITH_WORDS } from './CurationActivityTable';
 
 /** The periods an admin reads a trail over: the last week, the last 30 days, or everything. */
 const PERIODS = { week: 7, month: 30, all: null } as const;
@@ -43,20 +43,22 @@ export function CuratorActivityDialog({ userId, name, onClose }: {
 }) {
   const [period, setPeriod] = useState<Period>('month');
   const [search, setSearch] = useState('');
+  const [withWords, setWithWords] = useState(false);
   const [page, setPage] = useState(0);
   const q = search.trim().length >= 2 ? search.trim() : undefined;
+  const spoken = withWords ? 'true' as const : undefined;
   // Fixed per period, so a batch opened under the trail is read under the same start.
   const since = useMemo(() => sinceOf(period), [period]);
   const { data, isLoading, isError, isPlaceholderData } = useQuery({
-    queryKey: queryKeys.admin.curatorActivity(userId, { period, q, page }),
-    queryFn: () => getCuratorActivity(userId!, { since, q, limit: PAGE_SIZE, offset: page * PAGE_SIZE }),
+    queryKey: queryKeys.admin.curatorActivity(userId, { period, q, withWords, page }),
+    queryFn: () => getCuratorActivity(userId!, { since, q, withWords: spoken, limit: PAGE_SIZE, offset: page * PAGE_SIZE }),
     enabled: !!userId,
     // The last answer stays while the next page or period loads, but never another
     // curator's: opening B right after A must not show A's trail under B.
     placeholderData: (previous: CuratorActivity | undefined, previousQuery) =>
       (previousQuery?.queryKey[2] === userId ? previous : undefined),
   });
-  /** A period or a search is a different list, so it starts at its first page. */
+  /** A period, a search or the words is a different list, so it starts at its first page. */
   const narrow = <T,>(set: (value: T) => void) => (value: T) => { set(value); setPage(0); };
 
   return (
@@ -81,6 +83,10 @@ export function CuratorActivityDialog({ userId, name, onClose }: {
             value={search}
             onChange={(e) => narrow(setSearch)(e.target.value)}
           />
+          <FormControlLabel
+            control={<Checkbox size="small" checked={withWords} onChange={(e) => narrow(setWithWords)(e.target.checked)} />}
+            label={WITH_WORDS}
+          />
         </Box>
         {data && <ActivityCounts counts={data.counts} />}
         {/* The last answer held while the next loads is not the answer to the new filters. */}
@@ -88,10 +94,10 @@ export function CuratorActivityDialog({ userId, name, onClose }: {
         {isError && <Typography color="error" sx={{ py: 2 }}>The activity could not be read. Close and open it again.</Typography>}
         {data && !isPlaceholderData && data.total === 0 && (
           <Typography color="text.secondary" sx={{ py: 2 }}>
-            {q ? 'No act on a place of that name in this period.' : 'No curation activity in this period.'}
+            {q || withWords ? 'No curation activity matches these filters.' : 'No curation activity in this period.'}
           </Typography>
         )}
-        {data?.activity.length ? <CurationActivityTable activity={data.activity} narrowedBy={{ curatorId: userId ?? undefined, since, q }} /> : null}
+        {data?.activity.length ? <CurationActivityTable activity={data.activity} narrowedBy={{ curatorId: userId ?? undefined, since, q, withWords: spoken }} /> : null}
         {/* Drawn whenever the period holds entries, so a page left past the end has its way back. */}
         {data && data.total > 0 && (
           <TablePagination

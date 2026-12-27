@@ -64,6 +64,17 @@ describe("a curator's trail as an audit table (#956)", () => {
     expect(document.body.textContent).not.toContain('{');
   });
 
+  it("shows the curator's words under the act they explain, apart from the rule's, and nothing where there are none (#959)", () => {
+    renderTable([{ ...RYBINSK, reason_code: 'missing-from-rule', details: { ...RYBINSK.details, note: 'Mass every Sunday' } }, NEUE_WACHE]);
+    const said = screen.getAllByText('The curator said:');
+    expect(said).toHaveLength(1);
+    expect(said[0].parentElement).toHaveTextContent('The curator said: The rule missed it — “Mass every Sunday”');
+    expect(rowOf('Neue Wache').nextElementSibling).toBeNull();
+    expect(screen.queryByText('The rule said:')).toBeNull();
+    fireEvent.click(within(rowOf('Roman Catholic church in Rybinsk, Russia')).getByRole('button', { name: 'Why' }));
+    expect(screen.getByText('The rule said:').parentElement).toHaveTextContent('The rule said: no place-of-worship class');
+  });
+
   it("names the year of a day that is not this year's, and keeps two years' same day apart", () => {
     const lastYear = new Date().getFullYear() - 1;
     renderTable([

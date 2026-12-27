@@ -142,8 +142,7 @@ describe('a point verdict in the object’s history', () => {
     }))).toBe('Use: "A church from 1920" → "A church from June 1920"');
   });
 
-  it('leaves the other kinds of entry as they were', () => {
-    expect(formatLogDetails(entry('rejected', { reason: 'duplicate' }))).toBe('Reason: duplicate');
+  it('says nothing for an act that records no fact', () => {
     expect(formatLogDetails(entry('added_to_region', { regionId: 4 }))).toBeNull();
   });
 });

@@ -10,7 +10,7 @@
 
 import { useMemo, useState } from 'react';
 import {
-  Box, FormControl, InputLabel, MenuItem, Paper, Select, TablePagination, TextField, Typography,
+  Box, Checkbox, FormControl, FormControlLabel, InputLabel, MenuItem, Paper, Select, TablePagination, TextField, Typography,
 } from '@mui/material';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import type { CurationLogAction } from '@tyr/shared/curationLog';
@@ -21,7 +21,7 @@ import { displayNameOf } from '../../utils/displayName';
 import { LoadingSpinner } from '../shared/LoadingSpinner';
 import { ACTION_LABELS } from '../shared/curationLog';
 import { ActivityCounts } from './ActivityCounts';
-import { CurationActivityTable } from './CurationActivityTable';
+import { CurationActivityTable, WITH_WORDS } from './CurationActivityTable';
 import { RegionSearchPicker } from './RegionSearchPicker';
 
 const PAGE_SIZES = [25, 50, 100, 200];
@@ -53,6 +53,7 @@ export function CurationActivityPanel() {
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [search, setSearch] = useState('');
+  const [withWords, setWithWords] = useState(false);
   const [page, setPage] = useState(0);
   const [pageSize, setPageSize] = useState(50);
 
@@ -67,7 +68,8 @@ export function CurationActivityPanel() {
     before: midnightOf(to, 1),
     // What happened to one place (#956): two letters at least, as every search here.
     q: search.trim().length >= 2 ? search.trim() : undefined,
-  }), [action, curatorId, region, from, to, search, page, pageSize]);
+    withWords: withWords ? 'true' : undefined,
+  }), [action, curatorId, region, from, to, search, withWords, page, pageSize]);
 
   const { data, isLoading, isError } = useQuery({
     queryKey: queryKeys.admin.curationActivity(filters),
@@ -127,6 +129,10 @@ export function CurationActivityPanel() {
         <TextField
           label="Find a place" size="small" value={search}
           onChange={(e) => narrow(setSearch)(e.target.value)}
+        />
+        <FormControlLabel
+          control={<Checkbox size="small" checked={withWords} onChange={(e) => narrow(setWithWords)(e.target.checked)} />}
+          label={WITH_WORDS}
         />
         <Box sx={{
           display: 'flex', gap: 1, flex: '1 1 100%',
