@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { NAMES_SLOT, nearNames, seaNames, STREETS, STREETS_FROM, STREETS_SLOT, streetLayers } from '../../constants/atlasStyle';
-import { AtlasStreets, SeaNames } from './AtlasLayers';
+import { NAMES_SLOT, nearNames, STREETS, STREETS_FROM, STREETS_SLOT, streetLayers } from '../../constants/atlasStyle';
+import { AtlasStreets } from './AtlasLayers';
 
 const under = new Map<string, string | undefined>();
 const camera = vi.hoisted(() => ({ zoom: 12 }));
@@ -30,10 +30,5 @@ describe('the names of the ground', () => {
     render(<AtlasStreets />);
     for (const { id } of streetLayers('light')) expect(under.get(id)).toBe(STREETS_SLOT);
     for (const { id } of nearNames('light')) expect(under.get(id)).toBe(NAMES_SLOT);
-  });
-
-  it('puts the seas\' names there too, under the regions\' own', () => {
-    render(<SeaNames />);
-    expect(under.get(seaNames('light').id)).toBe(NAMES_SLOT);
   });
 });

@@ -18,7 +18,9 @@ while read -r _ file; do
     ETOPO*) from=$heights ;;
     *) from=$shapes ;;
   esac
-  [ -f "$file" ] || curl -fsSL --retry 5 --retry-delay 10 -A TrackYourRegions-ground/1.0 -o "$file" "$from/$file"
+  [ -f "$file" ] && continue
+  curl -fsSL --retry 5 --retry-delay 10 -A TrackYourRegions-ground/1.0 -o "$file.part" "$from/$file"
+  mv "$file.part" "$file"
 done <"$here/sources.sha256"
 sha256sum -c "$here/sources.sha256"
 for file in ne_10m_*.zip; do unzip -qo "$file"; done
