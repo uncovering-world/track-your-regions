@@ -59,7 +59,7 @@ export function hullFillPaint(selectedId: number | undefined, c: MapTokens = MAP
     'fill-opacity': [
       'case',
       COUNTED,
-      0.36,
+      0.27,
       // The ground under the open region reads as it is; its outline says it is open
       ['==', ['id'], selectedId ?? -1],
       UNTINTED,
@@ -67,7 +67,7 @@ export function hullFillPaint(selectedId: number | undefined, c: MapTokens = MAP
       ['boolean', ['feature-state', 'hovered'], false],
       0.12,
       SOMEWHERE,
-      0.1,
+      0.09,
       UNTINTED,
     ],
   };
@@ -91,7 +91,7 @@ export function regionFillPaint(selectedId: number | undefined, c: MapTokens = M
       'case',
       // Counted reads strong, open or not: told apart from somewhere at a glance
       COUNTED,
-      0.48,
+      0.34,
       // The ground under the open region reads as it is; its outline says it is open
       ['==', ['id'], selectedId ?? -1],
       UNTINTED,
@@ -100,16 +100,37 @@ export function regionFillPaint(selectedId: number | undefined, c: MapTokens = M
       0.16,
       // Somewhere in it: light, its green outline saying "been here"
       SOMEWHERE,
-      0.14,
+      0.11,
       UNTINTED,
     ],
   };
 }
 
+/**
+ * A deeper band of the visit's green along the inner side of its border, as an atlas tints a
+ * country's edge: the fill inside can then stay light enough for the relief. A visited region only,
+ * since round every country the bands of a fjord coast or an archipelago run together into blots.
+ */
+export const visitedBandPaint = (c: MapTokens = MAP.light): LinePaint => ({
+  'line-color': c.been,
+  'line-width': ['interpolate', ['linear'], ['zoom'], 3, 2, 7, 4],
+  // Half the width: the band's outer edge runs on the border
+  'line-offset': ['interpolate', ['linear'], ['zoom'], 3, 1, 7, 2],
+  'line-blur': 0.8,
+  'line-opacity': ['case', COUNTED, 0.32, SOMEWHERE, 0.18, 0],
+});
+
 /** How strong a border is, `rest` being one nothing is said about. */
-const lineOpacity = (rest: number): ExpressionSpecification => [
-  'case', ['boolean', ['feature-state', 'hovered'], false], 0.8, VISITED, 0.6, rest,
+const lineOpacity = (rest: number, selectedId = -1): ExpressionSpecification => [
+  'case', ['==', ['id'], selectedId], 0.75, ['boolean', ['feature-state', 'hovered'], false], 0.8, VISITED, 0.5, rest,
 ];
+
+/**
+ * One value for every region, still asked of each. The paint it takes turns with asks what is hovered and
+ * visited, and MapLibre throws in the middle of a frame where such a state changes before the tiles are
+ * rebuilt for a plain value (`updatePaintArray` evaluates what is no expression).
+ */
+const alike = (value: string | number): ExpressionSpecification => ['case', ['boolean', ['feature-state', 'hovered'], false], value, value];
 
 /**
  * Shared outline paint logic for both region and hull outlines.
@@ -125,14 +146,14 @@ function outlinePaint(
     if (exploring.hasSubregions) {
       // Non-leaf: children collectively form parent border — show all
       return {
-        'line-color': c.ink,
-        'line-width': 1.5,
-        'line-opacity': 0.6,
+        'line-color': alike(c.ink),
+        'line-width': alike(1.5),
+        'line-opacity': alike(0.6),
       };
     }
     // Leaf: only the selected region outline is visible
     return {
-      'line-color': c.ink,
+      'line-color': alike(c.ink),
       'line-width': ['case', isSelected, 1.8, 0] as ExpressionSpecification,
       'line-opacity': ['case', isSelected, 0.75, 0] as ExpressionSpecification,
     };
@@ -140,7 +161,8 @@ function outlinePaint(
 
   // With a region open the lines part the regions its list names, Toscana from Lazio, so they are
   // drawn to be read. Over the whole world they are the map's own grain, and stay under everything.
-  const parts = selectedId !== undefined;
+  // Two neighbours each draw the border between them, so it reads twice as strong as a coast,
+  // which the ground draws already.
   return {
     'line-color': [
       'case',
@@ -162,9 +184,10 @@ function outlinePaint(
       1.5,
       VISITED,
       1.2,
-      parts ? 0.9 : 0.6,
+      selectedId !== undefined ? 1.5 : 0.6,
     ],
-    'line-opacity': parts ? lineOpacity(0.75) : ['interpolate', ['linear'], ['zoom'], 3, lineOpacity(0), 5, lineOpacity(0.35)],
+    'line-blur': 0.5,
+    'line-opacity': selectedId !== undefined ? lineOpacity(0.36, selectedId) : ['interpolate', ['linear'], ['zoom'], 3, lineOpacity(0), 5, lineOpacity(0.35)],
   };
 }
 
@@ -218,9 +241,10 @@ export function contextOutlinePaint(selectedId: number | undefined, c: MapTokens
   const isSelected: ExpressionSpecification = ['==', ['id'], selectedId ?? -1];
   const isHovered: ExpressionSpecification = ['boolean', ['feature-state', 'hovered'], false];
   return {
-    'line-color': ['case', isSelected, c.border, isHovered, c.ink, c.border],
-    'line-width': ['case', isSelected, 1.4, isHovered, 1.5, 0.5],
-    'line-opacity': ['case', isSelected, 0.6, isHovered, 0.5, 0.25],
+    'line-color': ['case', isHovered, c.ink, c.border],
+    'line-width': ['case', isSelected, 2.2, isHovered, 1.5, 0.8],
+    // Wider than a province's border and faint, so a country's stands out on land and its coast stays one line
+    'line-opacity': ['case', isSelected, 0.28, isHovered, 0.5, 0.3],
   };
 }
 
