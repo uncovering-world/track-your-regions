@@ -55,7 +55,8 @@ export interface Kept {
   /** What it needs to match the code's rules (#1583): nothing, a re-derive, or a build from the dump. */
   needs: CopyNeeds;
   /**
-   * For a copy kept part by part (`keepsAsItGoes`): whether every part is held,
+   * Whether a run can read it: of the pictures of Commons, whether their rows stand,
+   * and of a copy kept part by part (`keepsAsItGoes`), whether every part is held,
    * though one may be folded with an input since moved. Readership's twelve
    * months held is readable; a month missing is not.
    */
@@ -160,8 +161,7 @@ export interface Keeper {
   followsInputs?: true;
   /**
    * False for a copy no sync run reads: English Wikivoyage's articles, which
-   * the world-view extraction reads, and the pictures of Commons, which nothing
-   * does yet. A run's row does not name it (#2415).
+   * the world-view extraction reads. A run's row does not name it (#2415).
    */
   readByRuns?: false;
 }
@@ -227,8 +227,8 @@ const KEEPERS: Partial<Record<DumpKey, Keeper>> = {
     schedule: scheduled('wikipedia-articles', BY_HAND),
   },
   'commons-files': {
-    title: 'Pictures on Wikimedia Commons', feeds: 'No sync reads it yet. It holds what Commons says of pictures for places that have none, and of plaques.',
-    build: buildFiles, latest: latestFiles, samples: false, fromCopy: false, readByRuns: false,
+    title: 'Pictures on Wikimedia Commons', feeds: 'Famous people\'s markers read in it what a plaque says where the map does not.',
+    build: buildFiles, latest: latestFiles, samples: false, fromCopy: false,
     schedule: scheduled('commons-files', BY_HAND),
   },
   // A build from the newest brings the kept current planet forward; a build

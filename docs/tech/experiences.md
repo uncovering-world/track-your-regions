@@ -2842,7 +2842,7 @@ Generic `getSyncStatus(sourceId)` and `cancelSync(sourceId)` replace per-service
 
 **A run starts only while no heavy job works** (#3285, [ADR-0276](../decisions/0276-a-heavy-job-and-a-sync-run-never-run-together-and-a-heavy-job-waits-for-memory.md)). A dump build or a world view's geometry computation in the dump worker, beside a pass, can run the host out of memory. The log row is written only while none works (`openRunLog` refuses with `HostBusy`), and until then the run waits before its log row (`openWhenHostIsFree`, `runStartWait.ts`). It asks again every 15 seconds, and its card names what it waits for: *Waiting to start until the dump worker finishes: OpenStreetMap layer (a build)*. Each kind of a pass starts that way. A Cancel ends the wait within a second, and the run leaves no log row. The other side, a build or a computation that waits for the runs, is `docs/tech/dumps.md` § A heavy job never runs beside a sync run.
 
-**A run starts only with every copy it reads in place** (#3493, [ADR-0334](../decisions/0334-a-run-does-not-start-without-the-copies-it-reads.md)). A crash of the database empties the copies built from dumps, and a step reads an empty one as an answer. Without readership, the Art Museums run would turn away the Kelvingrove, which stands on the readers of one painting. So `sourceToRun` refuses the start (409) and names what is missing, in the order to build it (`copiesMissing`). A copy the source does not read stops nothing (`copiesUnread`, `sourceRun.ts`): the Wikivoyage usage is the place pass's alone, for one.
+**A run starts only with every copy it reads in place** (#3493, [ADR-0334](../decisions/0334-a-run-does-not-start-without-the-copies-it-reads.md)). A crash of the database empties the copies built from dumps, and a step reads an empty one as an answer. Without readership, the Art Museums run would turn away the Kelvingrove, which stands on the readers of one painting. So `sourceToRun` refuses the start (409) and names what is missing, in the order to build it (`copiesMissing`). A copy the source does not read stops nothing (`copiesUnread`, `sourceRun.ts`): the Wikivoyage usage is the place pass's alone, for one. Two copies are asked for by their own readers, whose run fails by the copy's name: the articles about houses, and the pictures of Wikimedia Commons, which the run of Famous people's markers needs alone (`needCommonsCopy`, `lifeMarkers/photoStore.ts`).
 
 **A run asks Wikipedia and Commons at most fifty times** ([ADR-0303](../decisions/0303-a-run-asks-an-outside-service-only-what-was-not-read-before.md), `services/liveRequests.ts`). `orchestrateSync` counts what one run sends to each outside service, and the door to the Action API refuses the request after the run's last. A reader that can do without stops before that (`mayAskLive()`): the credits left unread are absent, and the leads left unread are named among the failed, so their places keep the line they have. The run then finishes, and its closing line says how often it asked. Every run logs its count by host as it ends, Jev's among them. Archaeology states a larger number (`liveRequestsPerRun`) until the articles its sites are found through are read from the copy (#3439), and so does World Heritage, since on a new database one run asks who took every picture and reads the articles that date the parts of extended sites (ADR-0322).
 
@@ -6866,15 +6866,17 @@ speaks of a listed person where it names them in full and a category says what t
 - The distance decides nothing. The photo of Rudolf Breitscheid's plaque was taken 9.5 m from Einstein's marker.
 - The full names (`personNames.ts`) are the list's, the labels and Wikipedia titles of the kept copy of Wikidata, and
   the title of the English article, compared as whole words with case and accents aside. A name of one word
-  counts only where a category is that word, or begins with it and says the act.
+  counts only where a category is that word, or begins with it and says the act. A street named after somebody names
+  the street: the plaque to an ornithologist at Kossuth Lajos utca 7 in Szombathely says nothing of Lajos Kossuth.
 - The acts of several photos are joined. The picture is the map's, and where it names none, the nearest photo
   that names the most of the people. `metadata.markerObject.photo` keeps the file that said it,
   `picturedBy` says the picture is that photo too, and `metadata.inscription` stays absent. Jev is asked nothing of such a marker.
 
-No run asks Commons for these photos ([ADR-0300](../decisions/0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md) decision 6). It reads those kept in
-`workbench.life_marker_photos`, one row per marker with every photo and category in it, as long as the marker stands
-where it stood. A marker with no such row is unread, never "no photo": a held place stands, and a new one is left out.
-Neither is it "no" where the kept copies hold no name of the person.
+The photos come from the kept copy of what Commons says of its pictures (`commons_files`, `docs/tech/dumps.md` § The pictures of Wikimedia Commons), and a
+run asks Commons for none ([ADR-0300](../decisions/0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md) decision 6). The copy keeps the points
+it was looked through for (`commons_files_sought`). A marker not among them, or one that stood elsewhere then, is
+unread, never "no photo": a held place stands, and a new one is left out. Without a whole copy the run does not
+start, a preview neither, and says which build to start (`needCommonsCopy`). Neither is it "no" where the kept copies hold no name of the person.
 
 **The address of a marker** (`address.ts`, `addressStore.ts`, [ADR-0309](../decisions/0309-a-markers-address-is-read-by-the-layers-build-from-the-house-it-hangs-on.md)).
 Every build of the OpenStreetMap layer reads where each marker of a listed person hangs into

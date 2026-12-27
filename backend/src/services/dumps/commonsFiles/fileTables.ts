@@ -99,11 +99,19 @@ export async function keepFiles({ dumpDate, buildId }: { dumpDate: string; build
   });
 }
 
-/** The copy in place, the run it was cut from and the last run it serves for; null where none was kept. */
-export async function latestFiles(): Promise<{ dumpDate: string; servesUntil: string; swappedAt: Date; needs: CopyNeeds } | null> {
-  const { rows: [kept] } = await pool.query<{ dump_date: string; kept_at: Date }>(
-    "SELECT to_char(dump_date, 'YYYY-MM-DD') AS dump_date, kept_at FROM commons_files_builds ORDER BY kept_at DESC, build_id DESC LIMIT 1",
+/**
+ * The copy in place, the run it was cut from, the last run it serves for, and whether its
+ * rows stand: the record of a build may outlive what it kept. Null where none was kept.
+ */
+export async function latestFiles(): Promise<{ dumpDate: string; servesUntil: string; swappedAt: Date; needs: CopyNeeds; readable: boolean } | null> {
+  const { rows: [kept] } = await pool.query<{ dump_date: string; kept_at: Date; readable: boolean }>(
+    `SELECT to_char(dump_date, 'YYYY-MM-DD') AS dump_date, kept_at,
+            EXISTS (SELECT 1 FROM commons_files_sought) AND (files = 0 OR EXISTS (SELECT 1 FROM commons_files)) AS readable
+       FROM commons_files_builds ORDER BY kept_at DESC, build_id DESC LIMIT 1`,
   );
   if (!kept) return null;
-  return { dumpDate: kept.dump_date, servesUntil: lastRunServed(kept.dump_date, COPY_SERVES_DAYS), swappedAt: kept.kept_at, needs: 'nothing' };
+  return {
+    dumpDate: kept.dump_date, servesUntil: lastRunServed(kept.dump_date, COPY_SERVES_DAYS), swappedAt: kept.kept_at,
+    needs: kept.readable ? 'nothing' : 'rebuild', readable: kept.readable,
+  };
 }

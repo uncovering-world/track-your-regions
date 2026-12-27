@@ -68,7 +68,8 @@ the item. On 2026-12-22, 457 of the 459 people held had a description, and all 4
 
 **Scorecard notes.**
 - **Completeness: 1.** 641 of the 1,763 markers have no inscription, and a photo on Commons speaks for 34 of them
-  (ADR-0294, [`wikimedia-commons-geosearch.md`](wikimedia-commons-geosearch.md)). The one at Einstein's
+  (ADR-0294, [`wikimedia-commons-geosearch.md`](wikimedia-commons-geosearch.md)). A run reads those photos, and
+  the photo of a place whose object names none, from the kept copy of Commons' search index (ADR-0332). The one at Einstein's
   home on Haberlandstraße in Berlin is among these (`node/671785382`): a transparent board of 2013, tagged
   `plaque`, with an older stone beside it. The genre is European: 124 of the study's 127 places of the world
   list are in or around Europe.

@@ -137,7 +137,7 @@ describe('buildFiles (ADR-0332)', () => {
     ]);
     expect(summary).toContain('kept 4 pictures of the run of 2026-12-20');
     expect(await staged()).toEqual([0, 0, 0]);
-    expect(await latestFiles()).toMatchObject({ dumpDate: '2026-12-20', servesUntil: '2027-03-20', needs: 'nothing' });
+    expect(await latestFiles()).toMatchObject({ dumpDate: '2026-12-20', servesUntil: '2027-03-20', needs: 'nothing', readable: true });
   });
 
   it('says which file of the index it is at, as one step', async () => {

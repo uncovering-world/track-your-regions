@@ -579,8 +579,7 @@ main against a branch would not stand on the same inputs.
   Wikivoyage uses and the OpenStreetMap layer's build and update. Readership
   keeps each month in its own step, so each month waits in the same way. English
   Wikivoyage's articles are read by the world-view extraction, not by a run, and
-  their swap waits for nothing. The pictures of Wikimedia Commons wait, though no
-  run reads them yet.
+  their swap waits for nothing.
 - **One lock, `SWAP_LOCK`**, a session advisory lock that four parties take:
   - **A swap** takes it alone (`pg_try_advisory_lock`) and swaps only where no run is
     alive besides. Otherwise it lets the lock go and asks again every 30 seconds.
@@ -604,8 +603,8 @@ main against a branch would not stand on the same inputs.
   ends the wait with its own reason.
 - **Each run's log row names the copies it read** (`copies_read`, migration 226): the dump
   date of every copy in place when it started, written under the same lock
-  (`copiesInPlace`). English Wikivoyage's articles and the pictures of Wikimedia Commons are
-  left out, since no run reads them (`readByRuns: false` on their keepers). Readership's dump date stays the same through a refold,
+  (`copiesInPlace`). English Wikivoyage's articles are
+  left out, since no run reads them (`readByRuns: false` on their keeper). Readership's dump date stays the same through a refold,
   so its entry also carries which redirects builds folded its twelve months, after a `#`
   (`Kept.revision`, `59@2026-10-01×8,64@2026-11-01×4` halfway through a refold), answered as
   `revision`. The run history shows them on each row, readership with the dates of the redirects
@@ -1449,8 +1448,11 @@ Code: `backend/src/services/dumps/commonsFiles/`, over `searchIndex/`. A keeping
 [ADR-0332](../decisions/0332-wikimedia-commons-is-read-whole-from-its-weekly-search-index.md))
 keeps what Commons says of the pictures that may show a place of the catalogue or a plaque, from the
 weekly search index of its files. No picture is copied. The index names a file's author
-only in the free text of its page, so the credit of a picture is asked of Commons live. Nothing
-reads the copy yet.
+only in the free text of its page, so the credit of a picture is asked of Commons live.
+
+The run of Famous people's markers reads it (`photosBeside`, `lifeMarkers/photoStore.ts`): what the photos
+beside a marker without words say (`docs/tech/experiences.md` § Famous people's places). It reads the pictures kept as `near`,
+by a point, through an index over those alone (`idx_commons_files_near`). The run does not start without a whole copy (`needCommonsCopy`, ADR-0334).
 
 - **What it looks for** (`whatIsSought`, `sought.ts`): the Wikidata items of the places some kind
   admits, the Commons categories the local Wikidata copy links to those items, and points: the pin of

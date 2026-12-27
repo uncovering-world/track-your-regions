@@ -59,25 +59,6 @@ CREATE TABLE IF NOT EXISTS workbench.life_marker_readings (
 );
 CREATE INDEX IF NOT EXISTS life_marker_readings_person ON workbench.life_marker_readings (person, asked_at DESC);
 
--- The photos of Wikimedia Commons taken within 60 m of a listed person's marker whose words the map
--- does not hold, each with every category it shows (ADR-0294): beside node/671785382 in Berlin stands
--- 'Gedenktafel Haberlandstr 8 (Schöb) Albert Einstein.JPG', filed under 'Here-lived plaques in Berlin'.
--- One row per marker, which counts only while the marker stands where it stood. A marker with no row is
--- unread, never without a photo. Writer: nothing, since no run asks Commons for them (ADR-0300 decision 6).
--- Reader: services/sync/lifeMarkers/photoStore.ts, for the run of source 14.
-CREATE TABLE IF NOT EXISTS workbench.life_marker_photos (
-    -- the marker's OpenStreetMap object: 'node/671785382'
-    marker   varchar(40) NOT NULL CONSTRAINT life_marker_photos_pkey PRIMARY KEY
-        CONSTRAINT life_marker_photos_marker_check CHECK (source_id_fits_scheme('osm-object', marker)),
-    -- where the marker stood when Commons was asked
-    lon      double precision NOT NULL,
-    lat      double precision NOT NULL,
-    -- the photos, the nearest first; empty where there is none:
-    -- [{"file": "Schild Einstein.JPG", "distanceM": 0.4, "categories": ["Here-lived plaques in Berlin"]}]
-    photos   jsonb NOT NULL CONSTRAINT life_marker_photos_photos_check CHECK (jsonb_typeof(photos) = 'array'),
-    asked_at timestamptz NOT NULL DEFAULT now()
-);
-
 -- The address each listed person's marker hangs at (#3462, ADR-0309): node/6035389440, the plaque that says
 -- Pushkin lived there in 1831, hangs at 53 Галерная улица. One row per marker of the layer a build replaced,
 -- and a marker the map gives no address of has a row of NULLs: one with no row was not looked at. Filled whole by

@@ -12,7 +12,7 @@ describe('the closing line on markers of famous people that could not be read (A
 
   it('says how many a photo speaks for, and beside how many the photos were not read (ADR-0294)', () => {
     expect(lifeMarkersSentence({ silent: 609, standing: 0, waiting: 0, why: null, ...ACTS_READ, fromPhotos: 24, photosStanding: 2, photosWaiting: 5 }))
-      .toBe('. Markers without an inscription on OpenStreetMap: 24 told by a photo on Commons, 609 by nothing, and 7 whose photos a run does not ask Commons for: '
+      .toBe('. Markers without an inscription on OpenStreetMap: 24 told by a photo on Commons, 609 by nothing, and 7 whose photos the copy of Commons was not looked through for: '
         + '2 on places left as they are, 5 left out');
   });
 

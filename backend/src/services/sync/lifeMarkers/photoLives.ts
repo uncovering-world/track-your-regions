@@ -22,7 +22,7 @@ import { LIFE_ACTS, type LifeAct } from '@tyr/shared/commemorates';
 import { commonsPictureUrl } from '@tyr/shared/pictures';
 import { isCommonsPictureUrl } from '../../../types/urlSafety.js';
 import type { ListedPerson } from '../../famousPeople/people.js';
-import type { MarkerPhoto } from './photoStore.js';
+import type { NearPhoto } from './photoStore.js';
 
 /** A person whose life the photos say the place was part of, and what they did there. */
 export interface PhotoLife {
@@ -56,17 +56,35 @@ export function actsFiledAs(category: string): LifeAct[] {
   return LIFE_ACTS.filter(act => said.has(act));
 }
 
+/** What makes a name beside it a street's: "Irakli Abashidze Street", "Rue Jean Calvin". */
+const STREET_AFTER = ['street', 'road', 'avenue', 'square', 'strasse', 'straße', 'str', 'gasse', 'platz', 'allee', 'weg', 'ring', 'utca', 'ter', 'sokak', 'caddesi'];
+const STREET_BEFORE = ['rue', 'avenue', 'place', 'boulevard', 'quai', 'via', 'piazza', 'calle', 'plaza', 'ulice', 'ulica', 'namesti', 'улица', 'площадь', 'вулиця', 'площа'];
+
+/** A text reduced to words, with a space at either end, without the streets named after somebody of these names. */
+function withoutTheirStreets(text: string, names: readonly string[]): string {
+  return names.reduce((left, name) => {
+    if (!left.includes(` ${name} `)) return left;
+    const streets = [...STREET_AFTER.map(word => ` ${name} ${word} `), ...STREET_BEFORE.map(word => ` ${word} ${name} `)];
+    return streets.reduce((rest, street) => rest.replaceAll(street, ' '), left);
+  }, ` ${text} `);
+}
+
 /**
  * Whether a photo names somebody in full. A name of two words or more is looked
  * for as whole words of the title or of a category. A name of one word,
  * "Barbara", is anybody's first name or surname in a longer title, so it counts
- * only where a category is that word alone.
+ * only where a category is that word alone. A street named after somebody names
+ * the street: the plaque to an ornithologist at Kossuth Lajos utca 7 in
+ * Szombathely is not Lajos Kossuth's.
  */
-export function namesInFull({ file, categories }: Pick<MarkerPhoto, 'file' | 'categories'>, names: readonly string[]): boolean {
-  const texts = [file.replace(/\.\w+$/, ''), ...categories].map(text => ` ${wordsOf(text)} `);
+export function namesInFull({ file, categories }: Pick<NearPhoto, 'file' | 'categories'>, names: readonly string[]): boolean {
+  const called = names.map(name => wordsOf(withoutNote(name))).filter(name => name !== '');
+  if (called.length === 0) return false;
+  // The longest first: "Rue Antoine de Saint-Exupéry" is his whole, before "Saint-Exupéry" is looked for in it.
+  const longestFirst = [...called].sort((a, b) => b.length - a.length);
+  const texts = [file.replace(/\.\w+$/, ''), ...categories].map(text => withoutTheirStreets(wordsOf(text), longestFirst));
   const about = new Set(categories.map(category => wordsOf(withoutNote(category))));
-  return names.map(name => wordsOf(withoutNote(name))).some(name =>
-    (name.includes(' ') ? texts.some(text => text.includes(` ${name} `)) : name !== '' && about.has(name)));
+  return called.some(name => (name.includes(' ') ? texts.some(text => text.includes(` ${name} `)) : about.has(name)));
 }
 
 /** The acts once each, in the order of a life. */
@@ -105,7 +123,7 @@ function pictureOfFile(file: string): string | null {
 
 /** What the photos beside a marker say of the listed people it names, or null where they say nothing of any. */
 export function photoWord(
-  people: readonly ListedPerson[], photos: readonly MarkerPhoto[], names: ReadonlyMap<string, readonly string[]>,
+  people: readonly ListedPerson[], photos: readonly NearPhoto[], names: ReadonlyMap<string, readonly string[]>,
 ): PhotoWord | null {
   const speaking = photos.flatMap((photo) => {
     const ofAll = photo.categories.flatMap(actsFiledAs);

@@ -1316,12 +1316,6 @@
    "when": "a run of Famous people's markers, a dry run included: one row per call to Jev about one inscription and one person it names"
   },
   {
-   "table": "life_marker_photos",
-   "writer": "nothing",
-   "reader": "services/sync/lifeMarkers/photoStore.ts",
-   "when": "never: no run asks Commons for the photos beside a marker (ADR-0300 decision 6), and the rows kept from before are read"
-  },
-  {
    "table": "life_marker_addresses",
    "writer": "services/sync/lifeMarkers/addressStore.ts",
    "reader": "services/sync/lifeMarkers/addressStore.ts",
@@ -1420,11 +1414,13 @@
   {
    "table": "commons_files",
    "writer": "services/dumps/commonsFiles/fileTables.ts",
+   "reader": "services/sync/lifeMarkers/photoStore.ts",
    "when": "a build of the commons-files copy, once every file of the index is read: one row per picture that may show a place held or a plaque, all replaced together"
   },
   {
    "table": "commons_files_sought",
    "writer": "services/dumps/commonsFiles/fileTables.ts",
+   "reader": "services/sync/lifeMarkers/photoStore.ts",
    "when": "with commons_files: one row per category, item and point the copy was looked through for"
   },
   {
