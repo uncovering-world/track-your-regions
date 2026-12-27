@@ -33,6 +33,8 @@ export interface Act {
   details: Record<string, unknown> | null;
   kind_id: number | null;
   kind_name: string | null;
+  /** The region the act was about, where no other column names it: the trail's (#958). A History names it beside the curator. */
+  region_name?: string | null;
   /** The curator's why, where the reader carries it: a place's History does (#3084). */
   reason_code?: CurationReasonCode | null;
 }
@@ -223,6 +225,11 @@ function portraitChanged(_act: Act, d: Record<string, unknown>): ActRow[] | null
   return change && [change];
 }
 
+/** An act on the place's row in one region: the region, and the reason where one was given. */
+function inRegion(act: Act, d: Record<string, unknown>): ActRow[] | null {
+  return act.region_name ? [{ fact: act.region_name, note: sentenceOf(act.action, d) ?? '' }] : null;
+}
+
 /** Each action that lays a fact out, and how; every other keeps its History sentence. */
 const ROWS: Partial<Record<CurationLogAction, RowsOf>> = {
   edited: (_act, d) => editRows(d),
@@ -245,6 +252,10 @@ const ROWS: Partial<Record<CurationLogAction, RowsOf>> = {
   part_taken_out: partWord,
   part_replaced: lineMoved,
   portrait_changed: portraitChanged,
+  rejected: inRegion,
+  unrejected: inRegion,
+  added_to_region: inRegion,
+  removed_from_region: inRegion,
 };
 
 /** An act's sentence in the History's words, from the details given. */

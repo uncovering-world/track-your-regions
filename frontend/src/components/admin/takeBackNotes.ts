@@ -29,13 +29,22 @@ const BY_ITS_MERGE = 'Undo the merge it made, in the history of the place that s
 const VISIT: Record<string, string> = { refused: KEPT_OUT, gone: DATES };
 
 const NOTES: Record<CurationLogAction, string | null | ((d: Details) => string)> = {
-  // The six families whose row has a button; these are the rows of theirs that have none.
+  // The families whose row has a button; these are the rows of theirs that have none.
   merged: 'Undo this merge in the history of the place that stayed.',
   separated: 'Undo this separation in the history of the place it was separated from.',
   component_items_answered: NONE,
   merge_proposal_answered: (d) => (d.answer === 'one' || d.answer === 'one_with_part' ? BY_ITS_MERGE : NONE),
   series_question_answered: (d) => (d.answer === 'same_place' ? BY_ITS_MERGE : NONE),
   kept_out: null,
+  arrival_refused: null,
+  // Its put-back goes against the rule, and says why there.
+  admission_confirmed: KEPT_OUT,
+  // Its region is deleted, and the rejection with it.
+  rejected: NONE,
+  // Works turned down before the log named them.
+  contents_refused: 'Take it back on the review page, under “the points and works you have turned down”.',
+  // One kind's listing ended: the place stays listed by its others, and the card then offers nothing.
+  marked_former: "Take it back on the place's card: Curate, “It is still listed”. The card offers it only where no source lists the place.",
 
   // Take-backs themselves, and the questions they opened again.
   merge_undone: NONE,
@@ -46,7 +55,6 @@ const NOTES: Record<CurationLogAction, string | null | ((d: Details) => string)>
   contents_unrefused: ASKED_AGAIN,
 
   // The place in a region: its list offers these, not the dialog the trail opens, which has no region.
-  rejected: "Take it back in the region's list: open the place there and press Unreject.",
   unrejected: "Reject it again in the region's list: open the place there.",
   added_to_region: "Take it back in the region's list: reject the place there, then remove it from the region.",
   removed_from_region: "Add it again from the region's list.",
@@ -62,11 +70,6 @@ const NOTES: Record<CurationLogAction, string | null | ((d: Details) => string)>
   work_edited: "Change it back in the museum's list of works, on the work's own picture.",
 
   // Whether it is listed, and whether it stands.
-  marked_former: (d) => {
-    if (d.takenOutOfKind === true) return KINDS;
-    // One kind's listing ended leaves the place listed by its others, and the card then offers nothing.
-    return "Take it back on the place's card: Curate, “It is still listed”. The card offers it only where no source lists the place.";
-  },
   marked_lost: DATES,
   // The listing's take-back names the listing it moved; the standing's is in Dates.
   state_restored: (d) => (d.membership === undefined ? DATES : NONE),
@@ -87,8 +90,6 @@ const NOTES: Record<CurationLogAction, string | null | ((d: Details) => string)>
   // The place in its kinds.
   kind_added: KINDS,
   admission_overridden: KINDS,
-  admission_confirmed: KEPT_OUT,
-  arrival_refused: KEPT_OUT,
   visit_question_answered: (d) => VISIT[String(d.answer)] ?? NONE,
   admission_pin_kept: onCard('Pinned against a kind’s rule'),
   admission_pin_released: NONE,
@@ -107,14 +108,15 @@ const NOTES: Record<CurationLogAction, string | null | ((d: Details) => string)>
   published: NONE,
   declined_source: NONE,
   declined_held: NONE,
-  contents_refused: 'Take it back on the review page, under “the points and works you have turned down”.',
   views_chosen: NONE,
   border_answered: (d) => (d.answer === 'moved' ? "Move it back on the place's card: Curate, under Location." : NONE),
 };
 
 /** The line for one place's act on the trail; null where its row has a button. */
-export function takeBackNote({ id, action, details, placeId }: Pick<ActEntry, 'id' | 'action' | 'details'> & { placeId: number }): string | null {
-  if (offeredLabels({ id, action, details }, placeId).length > 0) return null;
+export function takeBackNote(
+  { id, action, details, region_id = null, placeId }: Pick<ActEntry, 'id' | 'action' | 'details' | 'region_id'> & { placeId: number },
+): string | null {
+  if (offeredLabels({ id, action, details, region_id }, placeId).length > 0) return null;
   // An act newer than this build names none.
   const note = NOTES[action] ?? null;
   return typeof note === 'function' ? note(details ?? {}) : note;

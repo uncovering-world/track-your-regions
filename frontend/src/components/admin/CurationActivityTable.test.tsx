@@ -14,15 +14,21 @@ import { queryKeys } from '../../api/queryKeys';
 vi.mock('../../api/curation', () => ({
   fetchCurationLog: vi.fn(), undoPlaceMerge: vi.fn(), undoSeparation: vi.fn(), takeBackPointItem: vi.fn(), takeBackMergeProposal: vi.fn(),
   takeBackSeriesAnswer: vi.fn(), takeBackKeepOut: vi.fn(), takeBackCatalogueRefusal: vi.fn(),
+  unrejectExperience: vi.fn(), unrefuseContents: vi.fn(), setExperienceState: vi.fn(),
 }));
 
-import { fetchCurationLog, takeBackKeepOut, takeBackMergeProposal, takeBackPointItem } from '../../api/curation';
+import {
+  fetchCurationLog, setExperienceState, takeBackKeepOut, takeBackMergeProposal, takeBackPointItem, unrefuseContents, unrejectExperience,
+} from '../../api/curation';
 import { CurationActivityTable } from './CurationActivityTable';
 
 const mockedLog = vi.mocked(fetchCurationLog);
 const mockedPair = vi.mocked(takeBackMergeProposal);
 const mockedItem = vi.mocked(takeBackPointItem);
 const mockedKeepOut = vi.mocked(takeBackKeepOut);
+const mockedUnreject = vi.mocked(unrejectExperience);
+const mockedUnrefuse = vi.mocked(unrefuseContents);
+const mockedState = vi.mocked(setExperienceState);
 
 const YEAR = new Date().getFullYear();
 const at = (day: number) => new Date(YEAR, 10, day, 10).toISOString();
@@ -61,7 +67,7 @@ function renderTrail(...activity: CuratorActivityEntry[]) {
 }
 
 beforeEach(() => {
-  for (const mock of [mockedLog, mockedPair, mockedItem, mockedKeepOut]) mock.mockReset();
+  for (const mock of [mockedLog, mockedPair, mockedItem, mockedKeepOut, mockedUnreject, mockedUnrefuse, mockedState]) mock.mockReset();
 });
 
 describe('an act taken back from the trail', () => {
@@ -91,8 +97,33 @@ describe('an act taken back from the trail', () => {
     mockedLog.mockResolvedValue([logged(keptOut, { membership_id: 7101, takeable: true })]);
     mockedKeepOut.mockResolvedValue({ admission: 'admitted', published: false } as never);
     renderTrail(keptOut);
-    fireEvent.click(screen.getByRole('button', { name: /^Take back this answer: / }));
+    fireEvent.click(screen.getByRole('button', { name: /^Put it back: / }));
     await waitFor(() => expect(mockedKeepOut).toHaveBeenCalledWith(202, 7101, 40));
+  });
+
+  it('unrejects a place in the region its row names', async () => {
+    const rejected = act(41, 'rejected', { before: null }, { region_id: 310 });
+    mockedLog.mockResolvedValue([logged(rejected)]);
+    renderTrail(rejected);
+    fireEvent.click(screen.getByRole('button', { name: /^Unreject: / }));
+    await waitFor(() => expect(mockedUnreject).toHaveBeenCalledWith(202, 310));
+  });
+
+  it('asks again about the works an act turned down, and says nothing of points it had none of', async () => {
+    const refused = act(42, 'contents_refused', { locations: 0, treasureLinks: 2, refusedRecordIds: [], refusedTreasureIds: [88, 89] });
+    mockedLog.mockResolvedValue([logged(refused, { membership_id: 7101 })]);
+    renderTrail(refused);
+    fireEvent.click(screen.getByRole('button', { name: /^Ask again: / }));
+    await waitFor(() => expect(mockedUnrefuse).toHaveBeenCalledWith(202, { treasureIds: [88, 89], membershipId: 7101 }));
+  });
+
+  it('takes back that the sources dropped a place, against the place as the verdict left it', async () => {
+    const dropped = act(43, 'marked_former', { membership: { old: 'present', new: 'former' } });
+    mockedLog.mockResolvedValue([logged(dropped)]);
+    renderTrail(dropped);
+    fireEvent.click(screen.getByRole('button', { name: /^Take the verdict back: / }));
+    await waitFor(() => expect(mockedState).toHaveBeenCalledWith(
+      202, { membership: 'present', expected: { membership: 'former', flagged: false } }));
   });
 
   it('sends nothing where a later act has moved on, and names it under the row', async () => {
@@ -154,7 +185,7 @@ describe('an act taken back from the trail', () => {
     const batch = { id: '0f9b6a52-9711-4d2e-8a3c-000000000002', count: 2, names: ['Matera', 'Kinkaku-ji'] };
     renderTrail(act(5, 'kept_out', { kind: 'Public art' }, { batch }));
     expect(screen.getByText(/on 2 places at once/)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /take back/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /take back|put it back/i })).toBeNull();
     expect(screen.queryByText(/takes this back/)).toBeNull();
   });
 });

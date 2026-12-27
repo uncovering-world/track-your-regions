@@ -309,7 +309,7 @@ describe("a place a curator took out of a kind, in its history (#3084)", () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Why' }));
     expect(screen.getByText('Nothing to see')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Take back this answer' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Put it back' }));
     await waitFor(() => expect(mockedTakeBackKept).toHaveBeenCalledWith(1011, 7101, 40));
   });
 
@@ -317,7 +317,7 @@ describe("a place a curator took out of a kind, in its history (#3084)", () => {
     mockedLog.mockResolvedValue([PUT_BACK, { ...KEPT_OUT, takeable: false }]);
     openHistory(1011);
     await screen.findAllByText(/Squares & streets/);
-    expect(screen.queryByRole('button', { name: 'Take back this answer' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Put it back' })).toBeNull();
   });
 
   it('offers nothing where the server says it was answered since, though the answer lies outside what this log reads', async () => {
@@ -325,6 +325,6 @@ describe("a place a curator took out of a kind, in its history (#3084)", () => {
     mockedLog.mockResolvedValue([{ ...KEPT_OUT, takeable: false }]);
     openHistory(1011);
     await screen.findAllByText(/Squares & streets/);
-    expect(screen.queryByRole('button', { name: 'Take back this answer' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Put it back' })).toBeNull();
   });
 });

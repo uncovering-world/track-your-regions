@@ -14,7 +14,7 @@ import { formatLongDay } from '../../utils/dateFormat';
 import { displayNameOf } from '../../utils/displayName';
 import {
   actionLabel, catalogueActor, takeableItems, takeableKeepOut, takeablePair, takeableSeriesAnswer, undoableMerge,
-  undoableSeparation, type TakeableItem,
+  turnedDownContents, undoableSeparation, type TakeableItem,
 } from './curationLog';
 
 /** One thing a history row can take back, with what its endpoint is sent. */
@@ -24,10 +24,13 @@ export type TakeBack =
   | { of: 'item'; item: TakeableItem }
   | { of: 'pair'; proposalId: number }
   | { of: 'series'; answerLogId: number }
-  | { of: 'keep-out'; membershipId: number; keptOutLogId: number };
+  | { of: 'keep-out'; membershipId: number; keptOutLogId: number; arrival: boolean }
+  | { of: 'rejection'; regionId: number }
+  | { of: 'contents'; membershipId: number | null; recordIds: number[]; treasureIds: number[] }
+  | { of: 'listing' };
 
 /** What the rules read of a row of the place's log. */
-type LogRow = Pick<CurationLogEntry, 'id' | 'action' | 'details' | 'folded_id' | 'takeable' | 'membership_id'>;
+type LogRow = Pick<CurationLogEntry, 'id' | 'action' | 'details' | 'folded_id' | 'takeable' | 'membership_id' | 'region_id'>;
 
 /**
  * Everything `entry` can still take back, read against the place's whole log:
@@ -45,14 +48,54 @@ export function takeBacksOf(entry: LogRow, log: readonly LogRow[], placeId: numb
   if (proposalId !== null) return [{ of: 'pair', proposalId }];
   if (takeableSeriesAnswer(entry, log)) return [{ of: 'series', answerLogId: entry.id }];
   const membershipId = takeableKeepOut(entry);
-  if (membershipId !== null) return [{ of: 'keep-out', membershipId, keptOutLogId: entry.id }];
+  if (membershipId !== null) {
+    return [{ of: 'keep-out', membershipId, keptOutLogId: entry.id, arrival: entry.action === 'arrival_refused' }];
+  }
+  const answer = plainAnswer(entry, log, placeId);
+  if (answer) return [answer];
   return takeableItems(entry, log).map(item => ({ of: 'item', item }));
+}
+
+/**
+ * The three families whose act stands until a later one on the same thing: a
+ * place rejected from a region, points and works turned down, and a place
+ * recorded as dropped by its source. Of the points and works, those a later act
+ * has not asked about again are left.
+ */
+function plainAnswer(entry: LogRow, log: readonly LogRow[], placeId: number): TakeBack | null {
+  if (entry.action === 'contents_refused') {
+    const left = contentsLeft(entry, log);
+    return left && { of: 'contents', membershipId: entry.membership_id, ...left };
+  }
+  if (log.some(row => row.id > entry.id && settles(entry, row, placeId))) return null;
+  // A region deleted since took the rejection with it.
+  if (entry.action === 'rejected' && entry.region_id !== null) return { of: 'rejection', regionId: entry.region_id };
+  return placeListingEnded(entry) ? { of: 'listing' } : null;
+}
+
+/** Whether the act recorded the whole place as dropped by its sources; one kind's listing ended names the kind instead. */
+const placeListingEnded = (entry: Pick<LogRow, 'action' | 'details'>): boolean =>
+  entry.action === 'marked_former' && detail(entry, 'membership') !== undefined;
+
+/** The points and works a refusal turned down that no later act has answered; null for none, or where the log kept no ids. */
+function contentsLeft(entry: LogRow, log: readonly LogRow[]): { recordIds: number[]; treasureIds: number[] } | null {
+  const refused = turnedDownContents(entry);
+  if (!refused) return null;
+  const since = log.filter(row => row.id > entry.id && row.folded_id === null).map(turnedDownContents).filter(row => row !== null);
+  const recordIds = refused.recordIds.filter(id => !since.some(row => row.recordIds.includes(id)));
+  const treasureIds = refused.treasureIds.filter(id => !since.some(row => row.treasureIds.includes(id)));
+  return recordIds.length + treasureIds.length > 0 ? { recordIds, treasureIds } : null;
 }
 
 /** The words of its button: the component and the item it was confirmed as, or the catalogue said it is not. */
 export function takeBackLabel(act: TakeBack): string {
   if (act.of === 'merge') return 'Undo this merge';
   if (act.of === 'separation') return 'Undo this separation';
+  // An arrival nobody had passed is shown to readers by the same press.
+  if (act.of === 'keep-out') return act.arrival ? 'Put it back and publish' : 'Put it back';
+  if (act.of === 'rejection') return 'Unreject';
+  if (act.of === 'contents') return 'Ask again';
+  if (act.of === 'listing') return 'Take the verdict back';
   if (act.of !== 'item') return 'Take back this answer';
   const point = act.item.point ?? `component #${act.item.recordId}`;
   const label = act.item.label ?? act.item.item;
@@ -70,12 +113,19 @@ export function takeBackKey(act: TakeBack): string {
  * came after it, a merge read on the place folded away or a pair answered *one
  * place*, offers none. Whether one still may is asked when it is pressed.
  */
-export function offeredLabels(entry: Pick<LogRow, 'id' | 'action' | 'details'>, placeId: number): string[] {
-  // Whether a keep-out still stands is said by the log's read alone, so here each one may.
-  if (entry.action === 'kept_out') return ['Take back this answer'];
-  const alone = { ...entry, folded_id: null, takeable: false, membership_id: null };
+export function offeredLabels(entry: Pick<LogRow, 'id' | 'action' | 'details' | 'region_id'>, placeId: number): string[] {
+  // Whether a keep-out still stands, and of which membership, is said by the log's read alone: here each one may, of none named.
+  const alone = { ...entry, folded_id: null, takeable: keptOutOfKind(entry), membership_id: NOT_NAMED };
   return takeBacksOf(alone, [alone], placeId).map(takeBackLabel);
 }
+
+/** The membership of an act read without its history, whose button's words name none. */
+const NOT_NAMED = 0;
+
+/** The acts that keep a place out of a kind, which the server's `takeable` is asked of (`keepOutStandsSql`). */
+const keptOutOfKind = (entry: Pick<LogRow, 'action' | 'details'>): boolean =>
+  entry.action === 'kept_out' || entry.action === 'arrival_refused'
+  || (entry.action === 'marked_former' && detail(entry, 'takenOutOfKind') === true);
 
 /** What the later act did, where that says more than the act's own name. A separation is undone by a merge (ADR-0144 decision 5). */
 const SETTLED: Partial<Record<CurationLogAction, string>> = {
@@ -87,12 +137,16 @@ const SETTLED: Partial<Record<CurationLogAction, string>> = {
   merge_proposal_answered: 'Answered again',
   series_question_answered: 'Answered again',
   admission_changed: 'Turned down again',
+  rejected: 'Rejected again',
+  contents_refused: 'Turned down again',
+  marked_former: 'Recorded again',
 };
 
 const detail = (row: Pick<LogRow, 'details'>, key: string): unknown => (row.details as Record<string, unknown> | null)?.[key];
 
 /** Whether the later row `other` settles what `entry` answered about the place `placeId`. */
 function settles(entry: LogRow, other: LogRow, placeId: number): boolean {
+  if (keptOutOfKind(entry)) return answersKeepOut(entry, other, placeId);
   const same = (key: string) => detail(entry, key) !== undefined && detail(entry, key) === detail(other, key);
   switch (entry.action) {
     case 'merged': return other.action === 'merge_undone' && same('mergeId');
@@ -106,14 +160,29 @@ function settles(entry: LogRow, other: LogRow, placeId: number): boolean {
       return other.action === 'component_item_taken_back'
         && answered.some(({ recordId, item }) => recordId === detail(other, 'recordId') && item === detail(other, 'item'));
     }
-    case 'kept_out':
-      // A merge took the kind along to the place that stayed, where it is put back from.
-      if (other.action === 'merged') return detail(other, 'foldedId') === placeId;
-      return entry.membership_id !== null && other.membership_id === entry.membership_id
-        && (other.action === 'admission_changed' || other.action === 'separated'
-          || (ADMISSION_ANSWER_ACTIONS as readonly string[]).includes(other.action));
+    case 'rejected':
+      return other.folded_id === null && other.region_id === entry.region_id
+        && (['rejected', 'unrejected', 'added_to_region', 'removed_from_region'] as CurationLogAction[]).includes(other.action);
+    case 'contents_refused': {
+      const mine = turnedDownContents(entry);
+      const answered = other.folded_id === null ? turnedDownContents(other) : null;
+      return mine !== null && answered !== null
+        && (mine.recordIds.some(id => answered.recordIds.includes(id)) || mine.treasureIds.some(id => answered.treasureIds.includes(id)));
+    }
+    case 'marked_former':
+      return other.folded_id === null && detail(other, 'membership') !== undefined
+        && (other.action === 'state_restored' || other.action === 'marked_former');
     default: return false;
   }
+}
+
+/** Whether the later row `other` answers for the kind the act `entry` kept the place out of. */
+function answersKeepOut(entry: LogRow, other: LogRow, placeId: number): boolean {
+  // A merge took the kind along to the place that stayed, where it is put back from.
+  if (other.action === 'merged') return detail(other, 'foldedId') === placeId;
+  return entry.membership_id !== null && other.membership_id === entry.membership_id
+    && (other.action === 'admission_changed' || other.action === 'separated'
+      || (ADMISSION_ANSWER_ACTIONS as readonly string[]).includes(other.action));
 }
 
 /** Who took the later act, inside its sentence. */

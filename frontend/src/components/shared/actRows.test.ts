@@ -284,4 +284,11 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     const [row] = actRows(act('edited', { description: { old: before, new: after } }));
     expect([row.before, row.after]).toEqual([before, after]);
   });
+
+  it('names the region a rejection was about, with its reason, where the trail carries it (#958)', () => {
+    const rejected = act('rejected', { reason: 'It stands in Vienna' });
+    expect(actRows({ ...rejected, region_name: 'Lower Austria' })).toEqual([{ fact: 'Lower Austria', note: 'Reason: It stands in Vienna' }]);
+    expect(actRows({ ...act('unrejected', null), region_name: 'Lower Austria' })).toEqual([{ fact: 'Lower Austria', note: '' }]);
+    expect(actRows(rejected)).toEqual([{ fact: null, note: 'Reason: It stands in Vienna' }]);
+  });
 });
