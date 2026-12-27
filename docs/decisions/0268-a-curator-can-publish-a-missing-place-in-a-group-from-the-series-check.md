@@ -25,6 +25,13 @@ buildings but could neither see the other three by name nor add them in that ste
    its shape pin (ADR-0250). The places, identifiers and visits survive. A later
    import can find the same place. Neither the selection nor the number of items
    certifies completeness (ADR-0246, ADR-0259).
+4. The new place shows what its Wikidata item states: the picture with its credit,
+   the description, the article, the website and the date it was built. The runs of
+   the place kinds read it from the local copy of Wikidata and follow its changes,
+   as a World Heritage part follows its item. A curator's own values stay. An
+   end the item states is shown as the end of the place's use, and only a curator
+   marks the place gone. The
+   place takes no kind by this, and a source that later records it decides instead.
 
 ## Alternatives Considered
 

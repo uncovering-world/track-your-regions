@@ -105,6 +105,10 @@ interface ContentRow {
   new_website: string | null;
 }
 
+/** What `decide` weighs of a part: what it shows, what its item gives, its claims and the gate. */
+export type ContentDecision = Pick<ContentRow, 'claims' | 'would' | 'gated_visible' | 'old_image' | 'old_credit' | 'old_subtitle' | 'old_article'
+  | 'old_website' | 'new_image' | 'new_credit' | 'new_subtitle' | 'new_article' | 'new_website'>;
+
 /** The claim a field answers to: the credit is the picture's, as `accept-source` releases them together. */
 const CLAIM: Record<PartField, string> = {
   image_url: 'image_url',
@@ -120,9 +124,10 @@ const CLAIM: Record<PartField, string> = {
  * never both — and the values it writes, none on a part that holds a kind of its
  * own. A field a reader sees is held under a gate; the credit goes with the
  * picture where the picture changes, and on its own where only the credit does,
- * where a file so far credited by its page has nobody's name to lose.
+ * where a file so far credited by its page has nobody's name to lose. A place a
+ * curator added with a group is decided by it too (`addedPartContents.ts`).
  */
-function decide(row: ContentRow): { changes: FieldChange[]; write: PartPlaceWrite['fields'] } {
+export function decide(row: ContentDecision): { changes: FieldChange[]; write: PartPlaceWrite['fields'] } {
   const claims = new Set(row.claims ?? []);
   const changes: FieldChange[] = [];
   const write: PartPlaceWrite['fields'] = {};
@@ -149,7 +154,7 @@ function decide(row: ContentRow): { changes: FieldChange[]; write: PartPlaceWrit
 }
 
 /** What the part's item gives it. */
-const givenBy = (row: ContentRow): Record<PartField, unknown> => ({
+const givenBy = (row: ContentDecision): Record<PartField, unknown> => ({
   image_url: row.new_image, 'metadata.imageCredit': row.new_credit, subtitle: row.new_subtitle, 'metadata.wikipediaUrl': row.new_article,
   'metadata.website': row.new_website,
 });

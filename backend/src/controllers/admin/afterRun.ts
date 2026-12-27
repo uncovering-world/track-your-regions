@@ -52,7 +52,11 @@
  *    `refreshCrowding`): every place's fame from the run's signals, then the
  *    places ten better-known neighbours of their type crowd out, beside the
  *    ones a curator keeps in the list or the shadow (ADR-0180).
- * 8. For a pass of the Wikidata place kinds, the series check asks which
+ * 8. For a pass of the Wikidata place kinds, the places a curator added with a
+ *    group are given what their Wikidata items state (#3737, `fillAddedParts`):
+ *    no source reads them. After the joins, which may bring one a source's
+ *    record. It reads the local Wikidata subset, and none held, it waits.
+ * 9. For the same pass, the series check asks which
  *    places may be a group of places (#2126, `askSeriesQuestions`), after the
  *    joins and the pairing, which fold places it would otherwise ask about. It
  *    reads the local Wikidata subset, so it waits for it as the search does.
@@ -88,6 +92,7 @@ import { FINDER_STEPS } from '../../services/sync/componentItemFinder.js';
 import { heldSubset } from '../../services/dumps/wikidata/subsetTables.js';
 import { HELD_ITEMS_STEP, heldSentence, runComponentItemSearch, type AcceptExact, type ReadOpen } from '../../services/sync/componentItemJob.js';
 import { jevComponentRunsOn } from '../../services/ai/aiSettingsService.js';
+import { addedPartsSentence, fillAddedParts } from '../../services/sync/addedPartContents.js';
 import { crowdingSentence, refreshCrowding } from '../../services/sync/crowding.js';
 import { liveDoor } from '../../services/sync/osm/liveOutlines.js';
 import { placesOutlinesSentence, readPlacesOutlines } from '../../services/sync/osm/placesOutlines.js';
@@ -330,6 +335,22 @@ async function recountCrowding(shown: SyncProgress, operation: Operation, index:
   return sentence;
 }
 
+/** The places a curator added with a group, given what their Wikidata items state (#3737). */
+async function fillAdded(shown: SyncProgress, operation: Operation, index: number, failures: string[]): Promise<string | null> {
+  operation.step(index, 'Reading the places added with a group from Wikidata', 1);
+  if (shown.cancel) return 'the places added with a group wait for the next run';
+  shown.statusMessage = 'Reading the places added with a group from Wikidata...';
+  const filled = await fillAddedParts(shown);
+  operation.advance();
+  if (filled === null) {
+    operation.note('The local Wikidata subset is not built: the places added with a group wait for it');
+    return null;
+  }
+  operation.note(`${filled.places} places added with a group, ${filled.changed} changed, ${filled.failed} failed`);
+  if (filled.failed > 0) failures.push('the places added with a group');
+  return addedPartsSentence(filled);
+}
+
 /**
  * The series check over every place, after a pass of the place kinds: the
  * places it asks about anew, and the open questions it no longer asks.
@@ -418,7 +439,7 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
   // The two steps after the pairing, where the caller hands them over: Jev's reading of the near pairs, and the catalogue's answers on it.
   const paired = before + 2;
   const answered = jev ? paired + 2 : paired;
-  const steps = answered + 1 + (asksSeries ? 1 : 0);
+  const steps = answered + 1 + (asksSeries ? 2 : 0);
   const moved = runs.flatMap(run => run.progress.moved ?? []);
   // The parts the search's answers gave an item, whose fourth tier reads it.
   const confirmed: number[] = [];
@@ -471,7 +492,10 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
       await run('the answering of near pairs on Jev\'s reading', () => answerNearPairs(shown, operation, answered, jev.answerPairs));
     }
     await run('the display of crowded cities', () => recountCrowding(shown, operation, answered + 1));
-    if (asksSeries) await run('the series check', () => askSeries(shown, operation, answered + 2, failures));
+    if (asksSeries) {
+      await run('the places added with a group', () => fillAdded(shown, operation, answered + 2, failures));
+      await run('the series check', () => askSeries(shown, operation, answered + 3, failures));
+    }
     operation.finish(said.join('; '));
     return failures;
   } finally {

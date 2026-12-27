@@ -253,7 +253,7 @@ export interface SettleInput {
   placeAfter: readonly SourcedPeriod[];
   memberships: readonly MembershipStanding[];
   /** The membership whose standing the write decided, its standing, and whose that is. */
-  own: { kindId: number; standing: readonly SourcedPeriod[]; by: PeriodsBy };
+  own: { kindId: number | null; standing: readonly SourcedPeriod[]; by: PeriodsBy };
 }
 
 /**
