@@ -259,7 +259,8 @@ reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
   - the legacy XML dumps the sunset names stop after January 2027: current pages, full history and
     the stub files. The catalogue reads none of them;
   - `pages-articles` XML is not among them, and the sunset page says any change to it will be
-    announced separately. The catalogue does not read it: English Wikivoyage's articles come from
+    announced separately. The catalogue reads its multistream form, for the articles about famous
+    people (`person-articles`, ADR-0336). English Wikivoyage's articles come from
     the monthly content export (`wikivoyage-pages`);
   - the search indexes (`other/cirrus_search_index`, one run a week, four kept) are not named there.
     Their text is Wikipedia's, CC BY-SA 4.0; the catalogue shows none of it (ADR-0300). The index of
@@ -268,11 +269,17 @@ reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
     sunset page says SQL, RDF and JSON dumps do not change.
 - *Code:* `services/dumps/fetch.ts` (`downloadTo` with ranged parts, bot UA with the purpose
   *public dump builds*, `HOST_CONNECTIONS = 3`, no request retried), the descriptors in `dumps/catalog.ts`,
-  and `dumps/newestOnHost.ts` (once a day per dump). The worker also starts a build by itself
+  and `dumps/newestOnHost.ts` (once a day per dump).
+  A build of the articles about famous people also asks for byte ranges of the ten Wikipedias'
+  `pages-articles-multistream.xml.bz2` (`readStreams` in `dumps/read.ts`): about five thousand requests, one after
+  another on one connection, about 3 GB where the ten files whole are many times that. Their text is Wikipedia's, CC BY-SA 4.0, and the
+  catalogue shows none of it. The host's page and
+  [Download tools](https://meta.wikimedia.org/wiki/Data_dumps/Download_tools) (read 2026-12-27) say nothing of
+  ranges but that a download may be resumed. The worker also starts a build by itself
   (`dumps/scheduledCopies.ts`, `copySchedule.ts`, ADR-0195): a keeping build of a copy an admin
   built before, once the host has a newer dump than the copy and the copy is older than its
   interval (7 days by default, 30 for the Wikidata subset, never for the articles about houses, some
-  170 GB, and the pictures of Wikimedia Commons, some 150 GB, which only an admin's press downloads). That is about one download of each
+  170 GB, the pictures of Wikimedia Commons, some 150 GB, and the articles about famous people, some 3 GB, which only an admin's press downloads). That is about one download of each
   copy's files a month, as each dump is published. Readership is also refolded whenever the
   redirects copy moves (`followsInputs`). Where the server keeps local copies (`DUMPS_DIR`), the
   refold reads the twelve monthly files it keeps on disk (`retiredCopies`) and downloads nothing
@@ -283,7 +290,10 @@ reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
   502–504) is started again three times, about 1, 5 and 15 minutes after the attempt before
   (`RETRY_PAUSES_MS` in `dumps/buildRun.ts`, #2419), and each attempt asks only for the bytes its
   local copies lack. A 4xx, a 429 among them, is never retried, so a limit the host sets is never
-  pushed against.
+  pushed against. The one exception is a part of the articles about famous people: on a 429, or a 503
+  that names a wait, the build waits as long as `Retry-After` says (a minute where a 429 names no time) and asks for
+  that part again, for an hour in all (`askedToWait`, `personArticles/personBuild.ts`). The [robot
+  policy](https://wikitech.wikimedia.org/wiki/Robot_policy) asks a client to respect that delay.
 - *Where the cap is kept:* in the dump worker, the one process that asks the host anything. Its
   builds and its daily check of the newest dumps share the one count `fetch.ts` keeps, and the
   backend reads what the worker learnt (`workbench.dump_newest_on_host`) and opens no connection
