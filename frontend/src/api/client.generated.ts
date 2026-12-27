@@ -6392,7 +6392,7 @@ export interface CurationLogEntry {
   membership_id: number | null;
   /** The curator's why, from the reasons the act offers; null where it gave none. */
   reason_code: CurationLogEntryReasonCode;
-  /** Whether the row is a keep-out its history can still take back (#3084): no answer about its membership came after it, asked of the whole log, a later answer outside the caller's scope included; false for every other act. */
+  /** Whether the row kept the place out of a kind and can still be taken back (#3084, #958): a keep-out, an arrival turned away or a place its source stopped listing taken out; the kind still refuses it, no answer about its membership came after it, asked of the whole log, a later answer outside the caller's scope included; false for every other act. */
   takeable: boolean;
   /** The batch the act was one of (#957): one click over many places; null for an act on this place alone. */
   batch: CurationLogEntryBatch;

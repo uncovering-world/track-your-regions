@@ -659,19 +659,26 @@ export function admissionAnswerLoggedSql(alias = 'm'): string {
 }
 
 /**
- * Whether the curation-log act `act` is a keep-out that still stands (#3084):
- * a curator's keep-out of a membership with no answer about that membership's
+ * Whether the curation-log act `act` keeps a place out of a kind and still
+ * stands (#3084, #958): a curator's keep-out of a published place, of an
+ * arrival or of a place its source stopped listing, on a membership refused to
+ * this day with no answer about its
  * admission after it — a put-back, a confirmation, a pin's answer, or a run's
  * refusal that asked again. Asked of the whole log, whoever may read the acts
  * after it: the history offers its take-back by this, and the take-back asks
  * it again under the place's lock. The membership must still be the act's
  * place's: a kind separated from the place onto a place of its own took its
  * membership along, and is put back from that place, not from this one.
+ * A confirmation of the rule's refusal is none of these: putting its place back
+ * goes against the rule, which asks for a reason (ADR-0067).
  */
 export function keepOutStandsSql(act: string): string {
-  return `(${act}.action = 'kept_out' AND ${act}.record_id IS NOT NULL
+  return `((${act}.action IN ('kept_out', 'arrival_refused')
+            OR (${act}.action = 'marked_former' AND ${act}.details->>'takenOutOfKind' = 'true'))
+           AND ${act}.record_id IS NOT NULL
            AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} kept
-                        WHERE kept.id = ${act}.record_id AND kept.experience_id = ${act}.experience_id)
+                        WHERE kept.id = ${act}.record_id AND kept.experience_id = ${act}.experience_id
+                          AND kept.admission = 'refused')
            AND NOT EXISTS (SELECT 1 FROM experience_curation_log later
                             WHERE later.record_id = ${act}.record_id AND later.id > ${act}.id
                               AND later.action IN (${ANSWER_OR_CHANGE})))`;

@@ -287,6 +287,7 @@ export async function refuseContentsUnderLock(
     // place stay asked about.
     const answering = before.membership_id as number;
     let refusedRecordIds: number[] = [];
+    let refusedTreasureIds: number[] = [];
     if (recordIds !== undefined || !anyNamed) {
       refusedRecordIds = await answerPartRecords(client, locked.lock, 'refuse', {
         sql: `SELECT id FROM (${partRecordsReachedSql('$1::int', '$2::int', 'unread')}) r
@@ -297,7 +298,8 @@ export async function refuseContentsUnderLock(
     }
     const locationsRefused = partsRefused;
     if (treasureIds !== undefined || !anyNamed) {
-      treasureLinksRefused = await markUnreadLinksRefused(client, locked.lock, treasureIds, answering);
+      refusedTreasureIds = await markUnreadLinksRefused(client, locked.lock, treasureIds, answering);
+      treasureLinksRefused = refusedTreasureIds.length;
     }
 
     if (locationsRefused + treasureLinksRefused === 0) {
@@ -322,6 +324,8 @@ export async function refuseContentsUnderLock(
         // named them: a refused record carries no mark of its own, and the
         // turned-down list finds who and when by this (`reviewQueueRefusedParts.ts`).
         refusedRecordIds,
+        // And the works', which the act's own take-back asks about again (#958).
+        refusedTreasureIds,
         note: note ?? null,
       },
     });

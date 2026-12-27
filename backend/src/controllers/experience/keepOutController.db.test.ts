@@ -1,8 +1,10 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { reviewQueueQuerySchema } from '../../types/index.js';
+import { getCurationLog } from './curationLogController.js';
+import { refuseArrivalUnderLock } from './curatorRefusalController.js';
 import { keepOutUnderLock, listPlaceKinds } from './keepOutController.js';
-import { answerAdmissionUnderLock } from './lifecycleController.js';
+import { answerAdmissionUnderLock, setExperienceAdmission } from './lifecycleController.js';
 import { getReviewQueue } from './reviewQueueController.js';
 
 /**
@@ -161,5 +163,59 @@ describe('taking a published place out of one kind', () => {
   it("refuses another place's membership", async () => {
     expect((await keepOutUnderLock(CONCORD + 1, adminId, null, { membershipId: archaeology, reasonCode: 'not-worth-a-visit' })).refusal)
       .toMatchObject({ status: 404 });
+  });
+});
+
+describe('an act that kept the place out of a kind, taken back from its row (#958)', () => {
+  const newest = async (action: string) =>
+    (await getCurationLog({ params: { id: CONCORD }, caller: caller() })).find(entry => entry.action === action)!;
+  const takeBack = (membershipId: number, takesBack: number) => setExperienceAdmission({
+    params: { id: CONCORD }, body: { decision: 'take_back', membershipId, takesBack }, caller: caller(),
+  });
+  /** Archaeology's rule refuses the temple, with nobody's answer yet. */
+  const refusedByRule = () => pool.query(
+    "UPDATE source_records SET admission = 'refused', admission_code = 'below-line' WHERE id = $1", [archaeology]);
+
+  it('puts back an arrival a curator turned away, and publishes it', async () => {
+    await arriving();
+    await refuseArrivalUnderLock(CONCORD, adminId, null, { membershipId: worship, reasonCode: 'duplicate' });
+    const refused = await newest('arrival_refused');
+    expect(refused).toMatchObject({ membership_id: worship, takeable: true });
+
+    await expect(takeBack(worship, refused.id)).resolves.toMatchObject({ admission: 'admitted', published: true });
+    expect((await kinds()).find(k => k.membershipId === worship)).toMatchObject({ state: 'offered' });
+    expect(await newest('arrival_refused')).toMatchObject({ takeable: false });
+    await expect(takeBack(worship, refused.id)).rejects.toMatchObject({ statusCode: 409 });
+  });
+
+  it("refuses to take back a confirmation of the rule's refusal, whose put-back asks why", async () => {
+    await refusedByRule();
+    await answerAdmissionUnderLock(CONCORD, adminId, null, { decision: 'confirm', membershipId: archaeology });
+    const confirmed = await newest('admission_confirmed');
+    expect(confirmed).toMatchObject({ takeable: false });
+    await expect(takeBack(archaeology, confirmed.id)).rejects.toMatchObject({ statusCode: 409 });
+  });
+
+  it('offers nothing on an arrival a run has since let in', async () => {
+    await arriving();
+    await refuseArrivalUnderLock(CONCORD, adminId, null, { membershipId: worship, reasonCode: 'duplicate' });
+    await pool.query("UPDATE source_records SET admission = 'admitted', admission_code = NULL WHERE id = $1", [worship]);
+    const refused = await newest('arrival_refused');
+    expect(refused).toMatchObject({ takeable: false });
+    await expect(takeBack(worship, refused.id)).rejects.toMatchObject({ statusCode: 409 });
+  });
+
+  it('puts back a place its source stopped listing that a curator took out of the kind, and not one left in it', async () => {
+    const drop = (takenOutOfKind: boolean) => pool.query(
+      `INSERT INTO experience_curation_log (experience_id, curator_id, action, record_id, kind_id, details)
+       SELECT $1, $2, 'marked_former', id, kind_id, jsonb_build_object('takenOutOfKind', $4::boolean) FROM source_records WHERE id = $3`,
+      [CONCORD, adminId, archaeology, takenOutOfKind]);
+    await refusedByRule();
+    await drop(false);
+    expect(await newest('marked_former')).toMatchObject({ takeable: false });
+    await drop(true);
+    const out = await newest('marked_former');
+    expect(out).toMatchObject({ takeable: true });
+    await expect(takeBack(archaeology, out.id)).resolves.toMatchObject({ admission: 'admitted' });
   });
 });

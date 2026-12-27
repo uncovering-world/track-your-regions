@@ -70,9 +70,12 @@ function makeClient(
           && missingSince === null;
         return { rows: [{ ...(membership ?? {}), answerable }], rowCount: 1 };
       }
-      // The parts' records answer with their ids (`answerPartRecords`), the links with a count.
+      // The parts' records answer with their ids (`answerPartRecords`), and the links with their works'.
       if (sql.includes(PART_RECORDS_UPDATE)) {
         return { rows: Array.from({ length: rowCount }, (_, i) => ({ id: 31 + i })), rowCount };
+      }
+      if (sql.includes('UPDATE experience_treasures')) {
+        return { rows: Array.from({ length: rowCount }, (_, i) => ({ treasure_id: 88 + i })), rowCount };
       }
       if (sql.trimStart().startsWith('UPDATE')) return { rows: [], rowCount };
       return { rows: [], rowCount: 0 };
@@ -200,7 +203,7 @@ describe('refuseContents', () => {
     expect(log?.params[2]).toBe('contents_refused');
     expect(log?.params.slice(6, 8)).toEqual([40, 4]);
     expect(JSON.parse(log?.params?.[4] as string)).toEqual({
-      locations: 1, treasureLinks: 1, refusedRecordIds: [31], note: null,
+      locations: 1, treasureLinks: 1, refusedRecordIds: [31], refusedTreasureIds: [88], note: null,
     });
     expect(res.json).toHaveBeenCalledWith({
       experienceId: 5, locationsRefused: 1, treasureLinksRefused: 1,
