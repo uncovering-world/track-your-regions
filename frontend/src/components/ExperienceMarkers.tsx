@@ -25,7 +25,7 @@
  *   exp-hover      — hover ring/glow (orange)
  *
  * Interaction model (imperative via useMap(), in `useMarkerInteractions`):
- *   - Hover marker on map  → popup + orange ring + highlight list item
+ *   - Hover marker on map  → card + ring + highlight list item
  *   - Hover an outline or a line → the same, with its ground drawn stronger
  *                            in place of the ring, and every place listed
  *                            where outlines overlap
@@ -345,13 +345,13 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
       const own = exp ? ownPoint(exp) : null;
       if (!own) return EMPTY_FC;
       // The place's own point stands for no one place and carries no name of
-      // its own; the popup reads the place (#1917).
+      // its own; the card reads the place (#1917).
       return buildHighlightData([{ coordinates: own, locationId: null, name: null }]);
     }
 
     // Named as the pin is: the one point of a museum is the museum and carries
     // no name of its own, so its hover card names no part (#1268, #1917); the
-    // popup falls back to the object's name in `useMarkerInteractions`. A place
+    // card falls back to the object's name in `useMarkerInteractions`. A place
     // of the object standing on its own outline is marked at its pin until
     // that outline's zoom, as its own pin is (ADR-0242).
     const objectPoints = locationsByExperience[selectedExperienceId]?.length ?? shown.length;
@@ -640,17 +640,6 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
         <Layer {...hoverRingLayer} />
       </Source>
 
-      {/* Popup styles: MapLibre draws the popup white in either theme, so its text is dark in either. */}
-      <style>{`
-        .exp-marker-popup .maplibregl-popup-content {
-          color: rgba(0,0,0,0.87);
-          padding: 6px 10px;
-          font-size: 12px;
-          font-family: "Alegreya Sans", sans-serif;
-          border-radius: 6px;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-        }
-      `}</style>
     </>
   );
 }

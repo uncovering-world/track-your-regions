@@ -428,8 +428,8 @@ components/
 │   ├── useExtentLayer.ts     ← the outline of the place being looked at (ADR-0059)
 │   ├── worldPointLayers.ts   ← the world layer's own: the region layer's paint over its read
 │   ├── worldPointsView.ts    ← which tier and how much world the viewport asks for
-│   ├── useWorldPointInteractions.ts ← a world pin's popup, ring and way in
-│   └── useMarkerInteractions.ts ← the map's own listeners: popup, ring, click
+│   ├── useWorldPointInteractions.ts ← a world pin's card, ring and way in
+│   └── useMarkerInteractions.ts ← the map's own listeners: card, ring, click
 ├── regionMap/                ← what came out of RegionMapVT: its hooks, and what it draws over the map
 │   ├── ArtworkPreviewOverlay.tsx ← the work under the pointer, at a size worth looking at
 │   ├── HoverPreviewCard.tsx  ← names what the pointer is over, over the map

@@ -316,7 +316,7 @@ export function buildMarkerFeatures(
       properties: {
         // No `id` here: the feature-level one above is what identifies a
         // marker, and nothing reads a property by that name — the handlers ask
-        // for `experienceId`/`locationId`, the popup for the names.
+        // for `experienceId`/`locationId`, the hover card for the names.
         experienceId: m.experienceId,
         // The other objects that list the point, comma-joined, since a feature's
         // property comes back from `queryRenderedFeatures` as a scalar

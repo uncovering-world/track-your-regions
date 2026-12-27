@@ -13,7 +13,7 @@ import type { WorldLayerState } from './useWorldLayer';
 
 /**
  * How far down the map's own chrome reaches, as a CSS variable on the map pane. The hover preview
- * card takes this corner when the pointer is in the opposite one, and stands below what is here.
+ * card takes this corner when the place pointed at lies in the bottom left one, and stands below what is here.
  */
 const CHROME_BOTTOM_VAR = '--tyr-map-chrome-bottom';
 
