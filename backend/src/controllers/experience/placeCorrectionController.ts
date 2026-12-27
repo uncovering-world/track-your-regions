@@ -24,12 +24,18 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { badRequest, createError, notFound } from '../../middleware/errorHandler.js';
 import type { correctPlaceBodySchema, idParamSchema } from '../../types/index.js';
 import { resolveExperienceScope } from './experienceScope.js';
-import { correctPlace as writeCorrection, lockPlaces, type PlaceCorrection } from '../../db/experienceWriter.js';
+import { correctPlace as writeCorrection, lockPlaces, type LockedExperience, type PlaceCorrection } from '../../db/experienceWriter.js';
+import { followTheirRecords } from '../../db/partFieldsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { userAgent } from '../../config/userAgent.js';
 import { creditForOneImage, type ImageCredit } from '../../services/sync/imageCredit.js';
 import { readOutlinesAfterCommit } from '../../services/sync/osm/outlinesAfterCommit.js';
 import { answeringPlaceOfSql } from '../../db/placeWholes.js';
+import { releaseConflictRefusals } from './conflictDecisions.js';
+import {
+  changeNamesOf, releasedBy, requireAsLeft, restoresDetail, standingOtherwise, valuesOf, withPins, type Restoration,
+  type StandsNow,
+} from './editRestoration.js';
 import { pinOfPartSql } from '../../db/placePins.js';
 import { shownByPartsSql } from '../../db/readerPredicates.js';
 
@@ -42,6 +48,7 @@ interface Before {
   subtitle: string | null;
   is_part: boolean;
   shown_by_parts: boolean;
+  curated_fields: string[];
 }
 
 /** Refuse what the place cannot take: a picture or a line on a place that is no part, a coordinate on one shown by its parts. */
@@ -60,7 +67,7 @@ function refuseWhatItHoldsNot(place: Pick<Before, 'is_part' | 'shown_by_parts'>,
  * `details ? '<column>'` to find who claimed a field, so a key present and
  * null would make a rename answer for the coordinate.
  */
-function correctionDetails(before: Before, edit: PlaceCorrection): Record<string, unknown> {
+function correctionDetails(before: Before, edit: PlaceCorrection): Record<string, { old: unknown; new: unknown }> {
   return {
     ...(edit.name === undefined ? {} : { name: { old: before.name, new: edit.name } }),
     ...(edit.move ? { location: { old: { lon: before.lon, lat: before.lat }, new: edit.move } } : {}),
@@ -69,7 +76,10 @@ function correctionDetails(before: Before, edit: PlaceCorrection): Record<string
   };
 }
 
-const BEFORE_SQL = `SELECT e.name, ST_X(e.location) AS lon, ST_Y(e.location) AS lat, e.image_url, e.subtitle,
+/** The fields a correction writes, as its history row holds them. */
+const valuesOfPlace = (row: Before) => valuesOf({ ...row, location: { lon: row.lon, lat: row.lat } });
+
+const BEFORE_SQL = `SELECT e.name, ST_X(e.location) AS lon, ST_Y(e.location) AS lat, e.image_url, e.subtitle, e.curated_fields,
                            ${pinOfPartSql('e')} AS is_part, ${shownByPartsSql('e')} AS shown_by_parts
                       FROM experiences e WHERE e.id = $1`;
 
@@ -106,10 +116,12 @@ export async function correctionScope(
  */
 export async function correctUnderLock(
   client: PoolClient,
-  { placeId, answeringId, edit, curatorId, logRegionId }: {
+  { placeId, answeringId, edit, curatorId, logRegionId, undoing }: {
     placeId: number; answeringId: number; edit: PlaceCorrection; curatorId: number; logRegionId: number | null;
+    /** The correction whose old values this one puts back, and who takes it back (#958). */
+    undoing?: Undoing;
   },
-): Promise<void> {
+): Promise<StandsNow[]> {
   // The whole before its part (`placeLockOrderSql`), as the whole's run
   // takes them: a part is written under its own lock, taken after its
   // whole's.
@@ -119,11 +131,40 @@ export async function correctUnderLock(
   const before = (await client.query<Before>(BEFORE_SQL, [placeId])).rows[0];
   // Asked again under the lock: a part can stop being one in between.
   refuseWhatItHoldsNot(before, edit);
-  await writeCorrection(client, locked.lock, edit);
+  const claims = before.curated_fields;
+  const release = releasedBy(undoing?.restoring);
+  if (undoing) {
+    await requireAsLeft(client, undoing.restoring, { rowPlaceId: undoing.rowPlaceId, placeId }, { values: valuesOfPlace(before), claims }, undoing.caller);
+  }
+  await writeCorrection(client, locked.lock, { ...edit, release });
+  const changes = correctionDetails(before, edit);
+  const stands = undoing ? await handBack(client, locked.lock, undoing.restoring, changes) : [];
+  const claimed = [...claims, ...Object.keys(changes)].filter(field => !release.includes(field));
   await logCurationAct(client, {
     experienceId: answeringId, curatorId, action: 'location_edited', regionId: logRegionId,
-    details: { placeId, ...correctionDetails(before, edit) },
+    details: { placeId, ...withPins(changes, claims, claimed), ...restoresDetail(undoing?.restoring, stands) },
   });
+  return stands;
+}
+
+/** The correction being taken back, the place whose history holds its row, and who takes it back. */
+interface Undoing { restoring: Restoration; rowPlaceId: number; caller: Express.User }
+
+/**
+ * The fields nobody held before the correction are their sources' again: a
+ * place in no kind follows its line of the list (`followTheirRecords`), any
+ * other its sources as the claim goes (ADR-0287). `changes` then says what
+ * stands in each, and the answer names those that hold another value than the
+ * old one.
+ */
+async function handBack(
+  client: PoolClient, lock: LockedExperience, restoring: Restoration, changes: Record<string, { old: unknown; new: unknown }>,
+): Promise<StandsNow[]> {
+  await releaseConflictRefusals(client, lock, changeNamesOf(releasedBy(restoring)));
+  await followTheirRecords(client, lock, null);
+  const after = valuesOfPlace((await client.query<Before>(BEFORE_SQL, [lock.id])).rows[0]);
+  for (const field of releasedBy(restoring)) if (changes[field]) changes[field].new = after(field);
+  return standingOtherwise(restoring, after);
 }
 
 /**
@@ -131,10 +172,25 @@ export async function correctUnderLock(
  * PATCH /api/experiences/:id/place
  */
 export async function correctPlace(
-  { params: { id: placeId }, body: { name, latitude, longitude, imageUrl, description }, caller }: {
+  { params: { id: placeId }, body, caller }: {
     params: z.output<typeof idParamSchema>; body: z.output<typeof correctPlaceBodySchema>; caller: Express.User;
   },
 ): Promise<PlaceCorrected> {
+  const { credit } = await writePlaceCorrection(placeId, body, caller);
+  return {
+    success: true,
+    placeId,
+    // Who is named under the new picture, answered rather than promised: a
+    // Commons file whose credit request timed out is stored with none.
+    ...(body.imageUrl === undefined ? {} : { imageCredit: credit }),
+  };
+}
+
+/** Write a correction with its scope check, its locks and its history row: a curator's, or one that puts back the old values of another. */
+export async function writePlaceCorrection(
+  placeId: number, { name, latitude, longitude, imageUrl, description }: z.output<typeof correctPlaceBodySchema>, caller: Express.User,
+  undoing?: Undoing,
+): Promise<{ credit: ImageCredit | null; stands: StandsNow[] }> {
   const moves = latitude !== undefined && longitude !== undefined;
   // `''` is how a form says "none", as on a work. `undefined` leaves the field alone.
   const edit: PlaceCorrection = {
@@ -153,9 +209,10 @@ export async function correctPlace(
 
   const client = await pool.connect();
   let unusable: Error | undefined;
+  let stands: StandsNow[];
   try {
     await client.query('BEGIN');
-    await correctUnderLock(client, { placeId, answeringId, edit: { ...edit, credit }, curatorId: caller.id, logRegionId });
+    stands = await correctUnderLock(client, { placeId, answeringId, edit: { ...edit, credit }, curatorId: caller.id, logRegionId, undoing });
     await client.query('COMMIT');
   } catch (error) {
     unusable = await rollbackQuietly(client);
@@ -167,11 +224,5 @@ export async function correctPlace(
   // The outline the layer in place gives the point where it now stands, read after the response (#3293).
   if (moves) readOutlinesAfterCommit([placeId]);
 
-  return {
-    success: true,
-    placeId,
-    // Who is named under the new picture, answered rather than promised: a
-    // Commons file whose credit request timed out is stored with none.
-    ...(edit.picture === undefined ? {} : { imageCredit: credit }),
-  };
+  return { credit, stands };
 }

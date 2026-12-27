@@ -27,13 +27,17 @@ import { setTypeOnSourceMembership, typeClaimedBy } from './membershipWriter.js'
 import { followLives } from './lifeFollow.js';
 import { refusalFor } from './curatedUrlRefusal.js';
 import { heldSettledDetails, settleHeldByEdit } from './heldSettledByEdit.js';
-import { recordConflictRefusals } from './conflictDecisions.js';
+import { recordConflictRefusals, releaseConflictRefusals } from './conflictDecisions.js';
 import { CURATED_KEY_BY_FIELD } from '../../services/sync/changeSet.js';
 import { ADDRESS_LINE } from './shownAddress.js';
 import { HELD_CREDIT_FIELD } from '@tyr/shared/pictures';
 import {
   CURATOR_COMMEMORATION, lifeOf, SUBJECT_LINE_FIELDS, SUBJECT_LINES, type CommemoratedSubject, type Commemorates, type SubjectLine,
 } from '@tyr/shared/commemorates';
+import {
+  changeNamesOf, releasedBy, requireAsLeft, restoresDetail, standingOtherwise, valuesOf, withPins, type FieldValues, type Restoration,
+  type StandsNow,
+} from './editRestoration.js';
 import { isSubjectOnBothLines, placeSubjectLines, writeSubjectLines, type HeldLines } from '../../db/subjectWriter.js';
 import { MAKERS_FIELD, type Maker } from '@tyr/shared/makers';
 import { placeMakers, withHeldArticles, writeMakers } from '../../db/makerWriter.js';
@@ -75,6 +79,8 @@ interface EditPayload {
    * a false claim about a real person.
    */
   imageCredit?: ImageCredit | null;
+  /** The edit whose old values this one puts back, on a take-back from its row (#958). */
+  restoring?: Restoration;
 }
 
 const EDIT_FIELD_MAP: Record<string, string> = {
@@ -254,8 +260,9 @@ function buildUpdateQuery(
     ...(payload.makers !== undefined ? [MAKERS_FIELD] : []),
   ];
   // The database shows the records' address again as the claim goes (`address_follows_claim()`).
-  const released = handsAddressBack(payload) ? 'address' : null;
-  const newCurated = [...new Set([...existingCurated, ...curatedFieldNames])].filter(field => field !== released);
+  // So does a field an undone edit was the first to claim, whose old value is written for one no source derives (#958).
+  const released = [...releasedBy(payload.restoring), ...(handsAddressBack(payload) ? ['address'] : [])];
+  const newCurated = [...new Set([...existingCurated, ...curatedFieldNames])].filter(field => !released.includes(field));
   setClauses.push(`curated_fields = $${paramIdx}::varchar[]`);
   values.push(newCurated);
 
@@ -305,6 +312,7 @@ function buildEditAuditDetails(
   existing: Record<string, unknown>,
   lines: HeldLines,
   makers: readonly Maker[],
+  after?: FieldValues,
 ): Record<string, { old: unknown; new: unknown }> {
   const details: Record<string, { old: unknown; new: unknown }> = {};
   for (const upd of payload.updates) {
@@ -322,7 +330,19 @@ function buildEditAuditDetails(
   }
   if (payload.makers !== undefined) details[MAKERS_FIELD] = { old: listOrNull(makers), new: listOrNull(payload.makers) };
   if (payload.shape !== undefined) details.shape = { old: existing.shape ?? null, new: payload.shape };
+  // What a source gives now stands over the old value written for a field handed back to it.
+  if (after) for (const field of releasedBy(payload.restoring)) if (details[field]) details[field].new = after(field);
   return details;
+}
+
+/** The place's fields once a take-back let its claims go, whose standing refusals go with them; of any other edit, nothing. */
+async function handedBack(
+  client: PoolClient, lock: LockedExperience, restoring: Restoration | undefined,
+): Promise<{ after?: FieldValues; stands: StandsNow[] }> {
+  if (!restoring) return { stands: [] };
+  await releaseConflictRefusals(client, lock, changeNamesOf(releasedBy(restoring)));
+  const after = valuesOf((await client.query(`SELECT ${EDITED_COLUMNS} FROM experiences WHERE id = $1`, [lock.id])).rows[0]);
+  return { after, stands: standingOtherwise(restoring, after) };
 }
 
 /**
@@ -371,6 +391,8 @@ function editedFields(payload: EditPayload): Map<string, unknown> {
     edited.set(SUBJECT_LINE_FIELDS[line], value);
   }
   if (payload.makers !== undefined) edited.set(MAKERS_FIELD, listOrNull(payload.makers));
+  // A field handed back to its source answers no proposal of that source.
+  for (const field of changeNamesOf(releasedBy(payload.restoring))) edited.delete(field);
   return edited;
 }
 
@@ -483,10 +505,27 @@ export async function editExperience(
     params: IdParams; body: z.output<typeof editExperienceBodySchema>; caller: Express.User;
   },
 ): Promise<ExperienceEditResult> {
+  const { curatedFields } = await writeEdit(experienceId, body, caller);
+  return { success: true, experienceId, curatedFields };
+}
+
+/** The columns an edit reads under its lock: what its trail reports as `old`, and the claims it adds to. */
+const EDITED_COLUMNS = `curated_fields, name, description, subtitle, image_url, tags, metadata, shape, ${ADDRESS_LINE} AS address`;
+
+/**
+ * Write an edit with its scope check, its lock and its history row: a curator's
+ * from the place's dialog, or one that puts back the old values of the edit
+ * `restoring` names (`editTakeBackController.ts`). Answers the fields the
+ * curator holds after it, and of a take-back the ones whose sources give
+ * another value now.
+ */
+export async function writeEdit(
+  experienceId: number, body: z.output<typeof editExperienceBodySchema>, caller: Express.User, restoring?: Restoration,
+): Promise<{ curatedFields: string[]; stands: StandsNow[] }> {
   const userId = caller.id;
   const userRole = caller.role;
 
-  const payload = parseEditPayload(body);
+  const payload: EditPayload = { ...parseEditPayload(body), restoring };
   const validationError = validateEditPayload(payload);
   if (validationError) {
     throw badRequest(validationError);
@@ -535,6 +574,7 @@ export async function editExperience(
   const client = await pool.connect();
   let unusable: Error | undefined;
   let newCurated: string[];
+  let stands: StandsNow[] = [];
   try {
     await client.query('BEGIN');
 
@@ -545,7 +585,7 @@ export async function editExperience(
     // removed; and the `old` values in the audit row would name a version that
     // was already gone when the edit was written.
     const locked = await lockExperience<typeof existing>(
-      client, experienceId, `curated_fields, name, description, subtitle, image_url, tags, metadata, shape, ${ADDRESS_LINE} AS address`,
+      client, experienceId, EDITED_COLUMNS,
     );
     // A row deleted since the read above has nothing to lock and nothing to
     // edit: 404, as the read would have answered a moment later. The catch
@@ -554,7 +594,9 @@ export async function editExperience(
     const linesBefore = await placeSubjectLines(client, locked.lock.id);
     const makersBefore = await placeMakers(client, locked.lock.id);
     const before: Record<string, unknown> = { ...locked.row };
-    requireOwnAddress(payload, (before.curated_fields as string[]) || []);
+    const claimsBefore = (before.curated_fields as string[]) || [];
+    await requireAsLeft(client, restoring, { rowPlaceId: experienceId, placeId: experienceId }, { values: valuesOf(before), claims: claimsBefore }, caller);
+    requireOwnAddress(payload, claimsBefore);
     // The type within the kind is the membership's (ADR-0084), claimed there:
     // for a type edit the shown membership read above, whose source's scope the
     // edit passed; otherwise the shown one, for whether its type is claimed.
@@ -570,7 +612,7 @@ export async function editExperience(
       before.type = typeWrite?.old ?? null;
       typeMembership = typeWrite?.membership;
     }
-    const built = buildUpdateQuery(placePayload, (before.curated_fields as string[]) || []);
+    const built = buildUpdateQuery(placePayload, claimsBefore);
     newCurated = built.newCurated;
     await writeEditedLines(client, locked.lock, payload);
     await writeEditedMakers(client, locked.lock, payload.makers);
@@ -596,9 +638,14 @@ export async function editExperience(
       client, locked.lock, userId, editedFields(payload), typeEdit ? shownSource : undefined,
     );
     await refuseReplacedInscription(client, locked.lock, userId, payload.inscription, before);
+    const { after, ...handed } = await handedBack(client, locked.lock, restoring);
+    stands = handed.stands;
+    const written = {
+      ...buildEditAuditDetails(payload, before, linesBefore, makersBefore, after), ...await addressHandedBack(client, locked.lock, payload, before),
+    };
     const details = {
-      ...buildEditAuditDetails(payload, before, linesBefore, makersBefore), ...await addressHandedBack(client, locked.lock, payload, before),
-      ...followed, ...heldSettledDetails(heldSettled),
+      ...withPins(written, claimsBefore, newCurated), ...followed, ...heldSettledDetails(heldSettled),
+      ...restoresDetail(restoring, stands),
     };
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'edited', regionId: logRegionId, membership: typeMembership, details,
@@ -613,5 +660,5 @@ export async function editExperience(
     client.release(unusable);
   }
 
-  return { success: true, experienceId, curatedFields: newCurated };
+  return { curatedFields: newCurated, stands };
 }

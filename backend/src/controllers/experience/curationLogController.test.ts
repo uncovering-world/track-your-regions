@@ -6,10 +6,10 @@ vi.mock('../../db/index.js', () => ({
 
 import { pool } from '../../db/index.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
-import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
+import { experienceHistoryRoutes } from '../../routes/experienceHistoryRoutes.js';
 
 /** The declared routes these specs answer through (ADR-0071). */
-const getCurationLog2 = routeAt(experienceCurationRoutes, '/:id/curation-log', 'get');
+const getCurationLog2 = routeAt(experienceHistoryRoutes, '/:id/curation-log', 'get');
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 

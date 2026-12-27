@@ -27,9 +27,15 @@ import {
   PLACE_ENDINGS, PLACE_USED, type PlaceEnding,
 } from '@tyr/shared/lifetime';
 import { TYPE_VOCABULARIES } from '@tyr/shared/placeTypes';
-import { bodyRowIdSchema } from './rowId.js';
+import { bodyRowIdSchema, rowIdSchema } from './rowId.js';
 import { NULL_ISLAND_REFUSAL, offNullIsland } from './nullIsland.js';
 import { instantSchema } from './instants.js';
+
+/** `/api/experiences/:id/curation-log/:logId…` — one act of a place's history (#958). */
+export const curationLogRowParamsSchema = z.object({
+  id: rowIdSchema,
+  logId: rowIdSchema,
+});
 
 const REASON_CODE = 'Why the curator acted, kept in the log entry the act writes.';
 const ALWAYS = `${REASON_CODE} Every screen that takes this act asks why.`;

@@ -59,7 +59,7 @@ function makeClient(before: Record<string, unknown> = {}) {
         if (sql.includes('SELECT DISTINCT unnest')) return { rows: [{ id: THEBES }, { id: LUXOR }] };
         if (sql.includes('AS shown_by_parts')) {
           return { rows: [{ name: 'Luxor Temple', lon: 32.639, lat: 25.6995, image_url: null, subtitle: null,
-            is_part: true, shown_by_parts: false, ...before }] };
+            is_part: true, shown_by_parts: false, curated_fields: [], ...before }] };
         }
         if (sql.includes('UPDATE experiences')) return { rows: [{ id: LUXOR }] };
         return { rows: [] };
@@ -111,7 +111,7 @@ describe('correctPlace', () => {
     expect(logged.params).toContain(THEBES);
     const details = logged.params.find(p => JSON.stringify(p ?? null).includes('placeId'));
     expect(typeof details === 'string' ? JSON.parse(details) : details).toEqual({
-      placeId: LUXOR, location: { old: { lon: 32.639, lat: 25.6995 }, new: { lon: 32.6391, lat: 25.6996 } },
+      placeId: LUXOR, location: { old: { lon: 32.639, lat: 25.6995 }, new: { lon: 32.6391, lat: 25.6996 }, pinned: { before: false, after: true } },
     });
     // The moved part's outline is asked for once the correction has committed (#3293).
     expect(outlinesRead).toHaveBeenCalledWith([LUXOR]);

@@ -6349,171 +6349,6 @@ export interface PictureClasses {
   classes: PictureClassResult[];
 }
 
-export type CurationLogEntryAction = typeof CurationLogEntryAction[keyof typeof CurationLogEntryAction];
-
-
-export const CurationLogEntryAction = {
-  created: 'created',
-  rejected: 'rejected',
-  unrejected: 'unrejected',
-  edited: 'edited',
-  added_to_region: 'added_to_region',
-  removed_from_region: 'removed_from_region',
-  marked_former: 'marked_former',
-  marked_lost: 'marked_lost',
-  state_restored: 'state_restored',
-  accepted_source: 'accepted_source',
-  declined_source: 'declined_source',
-  declined_held: 'declined_held',
-  missing_dismissed: 'missing_dismissed',
-  admission_confirmed: 'admission_confirmed',
-  admission_overridden: 'admission_overridden',
-  published: 'published',
-  location_marked_former: 'location_marked_former',
-  location_marked_lost: 'location_marked_lost',
-  location_state_restored: 'location_state_restored',
-  location_missing_dismissed: 'location_missing_dismissed',
-  location_edited: 'location_edited',
-  work_edited: 'work_edited',
-  arrival_refused: 'arrival_refused',
-  contents_refused: 'contents_refused',
-  contents_unrefused: 'contents_unrefused',
-  merged: 'merged',
-  merge_undone: 'merge_undone',
-  views_chosen: 'views_chosen',
-  component_items_answered: 'component_items_answered',
-  component_item_taken_back: 'component_item_taken_back',
-  admission_pin_released: 'admission_pin_released',
-  admission_pin_kept: 'admission_pin_kept',
-  admission_pin_handed_back: 'admission_pin_handed_back',
-  merge_proposal_answered: 'merge_proposal_answered',
-  visit_question_answered: 'visit_question_answered',
-  identifier_settled: 'identifier_settled',
-  separated: 'separated',
-  kept_out: 'kept_out',
-  merge_proposal_taken_back: 'merge_proposal_taken_back',
-  kind_added: 'kind_added',
-  find_site_answered: 'find_site_answered',
-  crowding_answered: 'crowding_answered',
-  part_added: 'part_added',
-  part_taken_out: 'part_taken_out',
-  part_put_back: 'part_put_back',
-  part_replaced: 'part_replaced',
-  held_period_answered: 'held_period_answered',
-  time_proposal_answered: 'time_proposal_answered',
-  closure_changed: 'closure_changed',
-  season_changed: 'season_changed',
-  admission_changed: 'admission_changed',
-  series_question_answered: 'series_question_answered',
-  series_question_taken_back: 'series_question_taken_back',
-  border_answered: 'border_answered',
-  past_position_changed: 'past_position_changed',
-  ruin_changed: 'ruin_changed',
-  worship_changed: 'worship_changed',
-  portrait_changed: 'portrait_changed',
-} as const;
-
-/**
- * The curator's why, from the reasons the act offers; null where it gave none.
- */
-export type CurationLogEntryReasonCode = typeof CurationLogEntryReasonCode[keyof typeof CurationLogEntryReasonCode] | null;
-
-
-export const CurationLogEntryReasonCode = {
-  'not-this-kind': 'not-this-kind',
-  'not-worth-a-visit': 'not-worth-a-visit',
-  'not-one-place': 'not-one-place',
-  'wrong-place': 'wrong-place',
-  duplicate: 'duplicate',
-  gone: 'gone',
-  'source-text': 'source-text',
-  'missing-from-rule': 'missing-from-rule',
-  'never-gone': 'never-gone',
-  rebuilt: 'rebuilt',
-  'source-page': 'source-page',
-  'place-history': 'place-history',
-  'own-website': 'own-website',
-  'official-notice': 'official-notice',
-  reopened: 'reopened',
-  'never-closed': 'never-closed',
-  'no-longer-seasonal': 'no-longer-seasonal',
-  'never-seasonal': 'never-seasonal',
-  'same-spot': 'same-spot',
-  'never-there': 'never-there',
-  'never-ruined': 'never-ruined',
-  'services-held': 'services-held',
-  other: 'other',
-} as const;
-
-/**
- * What the act changed, in the shape its action writes.
- */
-export type CurationLogEntryDetails = {[key: string]: unknown} | null;
-
-/**
- * The batch the act was one of (#957): one click over many places; null for an act on this place alone.
- */
-export type CurationLogEntryBatch = {
-  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
-  id: string;
-  /**
-     * How many places the one click took this act on, this one included.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  count: number;
-} | null;
-
-/**
- * One act of the object's curation log.
- */
-export interface CurationLogEntry {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  id: number;
-  action: CurationLogEntryAction;
-  region_id: number | null;
-  /** @nullable */
-  region_name: string | null;
-  /** What the act changed, in the shape its action writes. */
-  details: CurationLogEntryDetails;
-  created_at: string | null;
-  /**
-     * The curator as they chose to be named, or that their account is deleted; null where they chose nothing — or where no curator acted: the catalogue's own merge of two places sharing a Wikidata item (ADR-0086).
-     * @nullable
-     */
-  curator_name: string | null;
-  /** The entry a standing merge folded into this place, when the act was about that entry rather than about the place itself; null on the place's own acts (#1366). */
-  folded_id: number | null;
-  /**
-     * The folded entry's name, beside `folded_id`.
-     * @nullable
-     */
-  folded_name: string | null;
-  /** The kind the act was about; null where it names none. */
-  kind_id: number | null;
-  /**
-     * The kind the act was about, by name; null where it names none.
-     * @nullable
-     */
-  kind_name: string | null;
-  /** The membership the act was about while it lives — what a keep-out taken back from its row puts back (#3084); null where it names none. */
-  membership_id: number | null;
-  /** The curator's why, from the reasons the act offers; null where it gave none. */
-  reason_code: CurationLogEntryReasonCode;
-  /** Whether the row kept the place out of a kind and can still be taken back (#3084, #958): a keep-out, an arrival turned away or a place its source stopped listing taken out; the kind still refuses it, no answer about its membership came after it, asked of the whole log, a later answer outside the caller's scope included; false for every other act. */
-  takeable: boolean;
-  /** The batch the act was one of (#957): one click over many places; null for an act on this place alone. */
-  batch: CurationLogEntryBatch;
-}
-
-/**
- * The newest fifty acts on the object, and on the entries merged into it, that the curator may see, newest first.
- */
-export type CurationLog = CurationLogEntry[];
-
 export interface NewBadgesSeenBody {
   /**
      * @minItems 1
@@ -13857,6 +13692,192 @@ export interface KindRule {
   surroundings: KindRuleSurroundings;
 }
 
+export type CurationLogEntryAction = typeof CurationLogEntryAction[keyof typeof CurationLogEntryAction];
+
+
+export const CurationLogEntryAction = {
+  created: 'created',
+  rejected: 'rejected',
+  unrejected: 'unrejected',
+  edited: 'edited',
+  added_to_region: 'added_to_region',
+  removed_from_region: 'removed_from_region',
+  marked_former: 'marked_former',
+  marked_lost: 'marked_lost',
+  state_restored: 'state_restored',
+  accepted_source: 'accepted_source',
+  declined_source: 'declined_source',
+  declined_held: 'declined_held',
+  missing_dismissed: 'missing_dismissed',
+  admission_confirmed: 'admission_confirmed',
+  admission_overridden: 'admission_overridden',
+  published: 'published',
+  location_marked_former: 'location_marked_former',
+  location_marked_lost: 'location_marked_lost',
+  location_state_restored: 'location_state_restored',
+  location_missing_dismissed: 'location_missing_dismissed',
+  location_edited: 'location_edited',
+  work_edited: 'work_edited',
+  arrival_refused: 'arrival_refused',
+  contents_refused: 'contents_refused',
+  contents_unrefused: 'contents_unrefused',
+  merged: 'merged',
+  merge_undone: 'merge_undone',
+  views_chosen: 'views_chosen',
+  component_items_answered: 'component_items_answered',
+  component_item_taken_back: 'component_item_taken_back',
+  admission_pin_released: 'admission_pin_released',
+  admission_pin_kept: 'admission_pin_kept',
+  admission_pin_handed_back: 'admission_pin_handed_back',
+  merge_proposal_answered: 'merge_proposal_answered',
+  visit_question_answered: 'visit_question_answered',
+  identifier_settled: 'identifier_settled',
+  separated: 'separated',
+  kept_out: 'kept_out',
+  merge_proposal_taken_back: 'merge_proposal_taken_back',
+  kind_added: 'kind_added',
+  find_site_answered: 'find_site_answered',
+  crowding_answered: 'crowding_answered',
+  part_added: 'part_added',
+  part_taken_out: 'part_taken_out',
+  part_put_back: 'part_put_back',
+  part_replaced: 'part_replaced',
+  held_period_answered: 'held_period_answered',
+  time_proposal_answered: 'time_proposal_answered',
+  closure_changed: 'closure_changed',
+  season_changed: 'season_changed',
+  admission_changed: 'admission_changed',
+  series_question_answered: 'series_question_answered',
+  series_question_taken_back: 'series_question_taken_back',
+  border_answered: 'border_answered',
+  past_position_changed: 'past_position_changed',
+  ruin_changed: 'ruin_changed',
+  worship_changed: 'worship_changed',
+  portrait_changed: 'portrait_changed',
+} as const;
+
+/**
+ * The curator's why, from the reasons the act offers; null where it gave none.
+ */
+export type CurationLogEntryReasonCode = typeof CurationLogEntryReasonCode[keyof typeof CurationLogEntryReasonCode] | null;
+
+
+export const CurationLogEntryReasonCode = {
+  'not-this-kind': 'not-this-kind',
+  'not-worth-a-visit': 'not-worth-a-visit',
+  'not-one-place': 'not-one-place',
+  'wrong-place': 'wrong-place',
+  duplicate: 'duplicate',
+  gone: 'gone',
+  'source-text': 'source-text',
+  'missing-from-rule': 'missing-from-rule',
+  'never-gone': 'never-gone',
+  rebuilt: 'rebuilt',
+  'source-page': 'source-page',
+  'place-history': 'place-history',
+  'own-website': 'own-website',
+  'official-notice': 'official-notice',
+  reopened: 'reopened',
+  'never-closed': 'never-closed',
+  'no-longer-seasonal': 'no-longer-seasonal',
+  'never-seasonal': 'never-seasonal',
+  'same-spot': 'same-spot',
+  'never-there': 'never-there',
+  'never-ruined': 'never-ruined',
+  'services-held': 'services-held',
+  other: 'other',
+} as const;
+
+/**
+ * What the act changed, in the shape its action writes.
+ */
+export type CurationLogEntryDetails = {[key: string]: unknown} | null;
+
+/**
+ * The batch the act was one of (#957): one click over many places; null for an act on this place alone.
+ */
+export type CurationLogEntryBatch = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /**
+     * How many places the one click took this act on, this one included.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  count: number;
+} | null;
+
+/**
+ * One act of the object's curation log.
+ */
+export interface CurationLogEntry {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  action: CurationLogEntryAction;
+  region_id: number | null;
+  /** @nullable */
+  region_name: string | null;
+  /** What the act changed, in the shape its action writes. */
+  details: CurationLogEntryDetails;
+  created_at: string | null;
+  /**
+     * The curator as they chose to be named, or that their account is deleted; null where they chose nothing — or where no curator acted: the catalogue's own merge of two places sharing a Wikidata item (ADR-0086).
+     * @nullable
+     */
+  curator_name: string | null;
+  /** The entry a standing merge folded into this place, when the act was about that entry rather than about the place itself; null on the place's own acts (#1366). */
+  folded_id: number | null;
+  /**
+     * The folded entry's name, beside `folded_id`.
+     * @nullable
+     */
+  folded_name: string | null;
+  /** The kind the act was about; null where it names none. */
+  kind_id: number | null;
+  /**
+     * The kind the act was about, by name; null where it names none.
+     * @nullable
+     */
+  kind_name: string | null;
+  /** The membership the act was about while it lives — what a keep-out taken back from its row puts back (#3084); null where it names none. */
+  membership_id: number | null;
+  /** The curator's why, from the reasons the act offers; null where it gave none. */
+  reason_code: CurationLogEntryReasonCode;
+  /** Whether the row kept the place out of a kind and can still be taken back (#3084, #958): a keep-out, an arrival turned away or a place its source stopped listing taken out; the kind still refuses it, no answer about its membership came after it, asked of the whole log, a later answer outside the caller's scope included; false for every other act. */
+  takeable: boolean;
+  /** The batch the act was one of (#957): one click over many places; null for an act on this place alone. */
+  batch: CurationLogEntryBatch;
+}
+
+/**
+ * The newest fifty acts on the object, and on the entries merged into it, that the curator may see, newest first.
+ */
+export type CurationLog = CurationLogEntry[];
+
+export type EditTakenBackStandsItem = {
+  /** The field by its name in the act's details. */
+  field: string;
+  /** What the place holds now, in the shape the log writes it. */
+  value: unknown;
+};
+
+/**
+ * A curator's edit taken back (#958): every field it changed holds its old value, and the pin it had before the edit.
+ */
+export interface EditTakenBack {
+  success: true;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  /** The restored fields that show another value than the old one: they went back to their sources, which give this now. */
+  stands: EditTakenBackStandsItem[];
+}
+
 export type HeritageRecordClaimedItem = typeof HeritageRecordClaimedItem[keyof typeof HeritageRecordClaimedItem];
 
 
@@ -20264,31 +20285,6 @@ export const getExperiencesByIdPictureClasses = async (id: number, options?: Par
 
 
 
-export const getGetExperiencesByIdCurationLogUrl = (id: number,) => {
-
-
-
-
-  return `/api/experiences/${encodeURIComponent(String(id))}/curation-log`
-}
-
-/**
- * Requires a curator or an admin.
- * @summary Get who curated an experience and how, limited to the regions the caller covers
- */
-export const getExperiencesByIdCurationLog = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<CurationLog> => {
-
-  return apiFetch<CurationLog>(getGetExperiencesByIdCurationLogUrl(id),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
 export const getPostExperiencesNewBadgesSeenUrl = () => {
 
 
@@ -22912,6 +22908,58 @@ export const getExperiencesReviewKindRuleByKindId = async (kindId: number, optio
   {
     ...options,
     method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getGetExperiencesByIdCurationLogUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/curation-log`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Get who curated an experience and how, limited to the regions the caller covers
+ */
+export const getExperiencesByIdCurationLog = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<CurationLog> => {
+
+  return apiFetch<CurationLog>(getGetExperiencesByIdCurationLogUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getPostExperiencesByIdCurationLogByLogIdTakeBackUrl = (id: number,
+    logId: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/curation-log/${encodeURIComponent(String(logId))}/take-back`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Put back the old values of one edit in an experience's history, refused where one has changed since
+ */
+export const postExperiencesByIdCurationLogByLogIdTakeBack = async (id: number,
+    logId: number, options?: Parameters<typeof apiFetch>[1]): Promise<EditTakenBack> => {
+
+  return apiFetch<EditTakenBack>(getPostExperiencesByIdCurationLogByLogIdTakeBackUrl(id,logId),
+  {
+    ...options,
+    method: 'POST'
 
 
   }

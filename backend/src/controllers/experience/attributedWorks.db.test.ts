@@ -112,7 +112,7 @@ describe("a work's makers held by attribution (ADR-0320)", () => {
     });
     expect(await stored()).toMatchObject({ artists: [HUBERT, JAN], attributed_artists: [JAN], curated_fields: ['artists'] });
     const { rows: [{ details }] } = await pool.query("SELECT details FROM experience_curation_log WHERE experience_id = $1 AND action = 'work_edited'", [MUSEUM]);
-    expect(details.artists).toEqual({ old: [JAN, HUBERT], new: [HUBERT, JAN], attributed: { old: [], new: [JAN] } });
+    expect(details.artists).toEqual({ old: [JAN, HUBERT], new: [HUBERT, JAN], attributed: { old: [], new: [JAN] }, pinned: { before: false, after: true } });
 
     expect((await run({ ...WORK, attributedArtists: [HUBERT] })).changed).toEqual([]);
     expect(await makers()).toEqual([[HUBERT, JAN], [JAN]]);

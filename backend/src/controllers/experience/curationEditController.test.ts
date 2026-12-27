@@ -457,7 +457,7 @@ describe('editExperience and an emptied field', () => {
     expect(res.status).not.toHaveBeenCalledWith(400);
     expect(stored('image_url')).toBeNull();
     expect(updatedClaims()).toContain('image_url');
-    expect(audited().image_url).toEqual({ old: OLD_PICTURE, new: null });
+    expect(audited().image_url).toEqual({ old: OLD_PICTURE, new: null, pinned: { before: false, after: true } });
   });
 
   it('takes the credit away with the picture', async () => {
@@ -687,7 +687,7 @@ describe('editExperience and whom a place commemorates (#2144)', () => {
       queueQueries({ lockedCurated: [], lockedRow: { metadata: { inscription: 'In diesem Hause wohnte Hans Christian Anders' } } });
       await editWith({ inscription: typed }).done;
       expect(updatedClaims()).toEqual(['metadata.inscription']);
-      expect(audited()['metadata.inscription']).toEqual({ old: 'In diesem Hause wohnte Hans Christian Anders', new: stored });
+      expect(audited()['metadata.inscription']).toEqual({ old: 'In diesem Hause wohnte Hans Christian Anders', new: stored, pinned: { before: false, after: true } });
     }
   });
 

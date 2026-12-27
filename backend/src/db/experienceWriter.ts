@@ -332,6 +332,8 @@ export interface PlaceCorrection {
   credit?: unknown;
   /** The line under the name (`subtitle`), null to take it off. */
   subtitle?: string | null;
+  /** The claims the correction lets go rather than makes: a take-back's, of the fields no curator held before (#958). */
+  release?: readonly string[];
 }
 
 /**
@@ -374,7 +376,8 @@ export async function correctPlace(
   }
   if (assignments.length === 0) return true;
   assignments.push(`curated_fields = (SELECT COALESCE(array_agg(DISTINCT claim), '{}')::varchar[]
-                       FROM unnest(curated_fields || ${bind(claims)}::varchar[]) AS claim)`);
+                       FROM unnest(curated_fields || ${bind(claims)}::varchar[]) AS claim
+                      WHERE claim <> ALL(${bind(edit.release ?? [])}::varchar[]))`);
   const written = await client.query(
     `UPDATE experiences
         SET ${[...assignments, 'updated_at = NOW()'].join(',\n            ')}

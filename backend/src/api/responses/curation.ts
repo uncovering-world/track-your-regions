@@ -531,6 +531,16 @@ export const CurationLog = z.array(CurationLogEntry)
   .describe('The newest fifty acts on the object, and on the entries merged into it, that the curator may see, newest first.');
 export type CurationLog = z.infer<typeof CurationLog>;
 
+export const EditTakenBack = z.strictObject({
+  success: z.literal(true),
+  experienceId: z.number().int(),
+  stands: z.array(z.strictObject({
+    field: z.string().describe("The field by its name in the act's details."),
+    value: z.unknown().describe('What the place holds now, in the shape the log writes it.'),
+  })).describe('The restored fields that show another value than the old one: they went back to their sources, which give this now.'),
+}).describe("A curator's edit taken back (#958): every field it changed holds its old value, and the pin it had before the edit.");
+export type EditTakenBack = z.infer<typeof EditTakenBack>;
+
 export const MergeUndone = z.strictObject({
   mergeId: z.number().int(),
   survivorId: z.number().int().describe('The place that stayed, which keeps what was written to it after the merge.'),

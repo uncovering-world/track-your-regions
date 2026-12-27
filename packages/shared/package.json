@@ -16,6 +16,7 @@
     "./dateWords": "./src/dateWords.ts",
     "./datedFacts": "./src/datedFacts.ts",
     "./durations": "./src/durations.ts",
+    "./editTakeBack": "./src/editTakeBack.ts",
     "./equality": "./src/equality.ts",
     "./geometry": "./src/geometry.ts",
     "./heritage": "./src/heritage.ts",
