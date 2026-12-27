@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { renderHook } from '@testing-library/react';
 import type { MapRef } from 'react-map-gl/maplibre';
-import { openingView, selectionDuration, useMapInteractions, wholeWorldZoom, WORLD_ZOOM } from './useMapInteractions';
+import { openingView, selectionDuration, useMapInteractions, wholeWorldZoom, WORLD_MIDDLE, WORLD_ZOOM } from './useMapInteractions';
 
 const mockNavigation = {
   selectedDivision: null,
@@ -58,21 +58,22 @@ describe('the flight to a selection (#1842)', () => {
     expect(selectionDuration(at(0.4), 500)).toBe(0);
   });
 
-  it('frames it at once from the whole world of a container taller than the world at zoom 1', () => {
-    // 1 440 px tall: MapLibre opens on log2(1440 / 512) ≈ 1.49, the world filling the height.
-    expect(selectionDuration(at(Math.log2(1440 / 512), 1440), 400)).toBe(0);
-    expect(selectionDuration(at(2, 1440), 400)).toBe(400);
+  it('frames it at once from the whole globe, whatever the size of the map it fills', () => {
+    const whole = wholeWorldZoom({ clientWidth: 1600, clientHeight: 1440 });
+    expect(selectionDuration(at(whole, 1440, 1600), 400)).toBe(0);
+    expect(selectionDuration(at(whole + 0.2, 1440, 1600), 400)).toBe(400);
   });
 
-  it('opens a map wider than the world at zoom 1 where the world is shown once', () => {
-    expect(wholeWorldZoom({ clientWidth: 390, clientHeight: 300 })).toBe(WORLD_ZOOM);
-    expect(wholeWorldZoom({ clientWidth: 2048, clientHeight: 900 })).toBe(2);
-    expect(selectionDuration(at(2, 900, 2048), 400)).toBe(0);
+  it('opens the globe as large as the shorter side of the map lets it be', () => {
+    expect(wholeWorldZoom({ clientWidth: 390, clientHeight: 150 })).toBe(WORLD_ZOOM);
+    const wide = wholeWorldZoom({ clientWidth: 2048, clientHeight: 900 });
+    expect(wholeWorldZoom({ clientWidth: 900, clientHeight: 2048 })).toBe(wide);
+    expect(wholeWorldZoom({ clientWidth: 2048, clientHeight: 1800 })).toBeCloseTo(wide + 1, 5);
   });
 
   it('flies from a region, so the movement says where the next one lies', () => {
     expect(selectionDuration(at(4.2), 400)).toBe(400);
-    expect(selectionDuration(at(WORLD_ZOOM + 0.1), 500)).toBe(500);
+    expect(selectionDuration(at(3), 500)).toBe(500);
   });
 
   it('is the duration the region selection is framed with', () => {
@@ -122,8 +123,8 @@ describe('the region a page is opened on', () => {
   });
 
   it('leaves the whole world where the address names no region, or its box is not known', () => {
-    expect(openingView(area, null)).toMatchObject({ longitude: 0, latitude: 15, zoom: wholeWorldZoom(area) });
-    expect(openingView(null, [10, 40, 20, 50])).toMatchObject({ longitude: 0, latitude: 15, zoom: WORLD_ZOOM });
+    expect(openingView(area, null)).toMatchObject({ ...WORLD_MIDDLE, zoom: wholeWorldZoom(area) });
+    expect(openingView(null, [10, 40, 20, 50])).toMatchObject({ ...WORLD_MIDDLE, zoom: WORLD_ZOOM });
   });
 
   it('is settled at the load without a flight, and the next region is flown to', () => {

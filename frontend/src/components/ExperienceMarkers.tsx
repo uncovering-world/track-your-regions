@@ -58,6 +58,7 @@ import {
 } from './experienceMarkers/layers';
 import { usePastYear } from './shared/pastYear';
 import { heatFeatures } from './experienceMarkers/heatFeatures';
+import { HEAT_SLOT } from '../constants/atlasStyle';
 import { buildHighlightData, buildMarkerFeatures, groundPinPlace } from './experienceMarkers/scene';
 import { bestFirst } from './ExperienceList/wallRows';
 import { sceneMarkerLayer } from './experienceMarkers/scene';
@@ -577,7 +578,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
       {/* The heat from afar, under the pins. Points of its own: it counts a
           place once and also those the list has no row for. */}
       <Source id={SOURCE_HEAT} type="geojson" data={heatGeoJson}>
-        <Layer {...onGround(heatmapLayer, mode, heatPlaces)} />
+        <Layer {...onGround(heatmapLayer, mode, heatPlaces)} beforeId={HEAT_SLOT} />
       </Source>
 
       <Source

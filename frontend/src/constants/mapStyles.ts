@@ -1,12 +1,11 @@
 /**
  * Shared map styles for MapLibre GL components. `MAP_STYLE` is the style of
- * every map that imports it — Map mode through react-map-gl, and Discover's
- * own `maplibregl.Map` — so a glyph URL or a basemap changed here reaches all
- * of them. A map that declares a style of its own is not reached.
+ * every map that imports it: Discover's own `maplibregl.Map`, the curators' and the
+ * admins' — so a glyph URL or a basemap changed here reaches all of them. The
+ * traveller's map (`atlasStyle.ts`) declares a style of its own and is not reached.
  */
 
-import type { RasterLayerSpecification, RasterSourceSpecification, StyleSpecification } from 'maplibre-gl';
-import { MAP } from '../theme/tokens';
+import type { RasterSourceSpecification, StyleSpecification } from 'maplibre-gl';
 
 /**
  * The credit OpenStreetMap's tiles carry on every map that draws them (#2350):
@@ -63,28 +62,6 @@ export const MUTED_MAP_STYLE = {
     paint: { 'raster-saturation': -0.7, 'raster-contrast': -0.15, 'raster-brightness-min': 0.12 },
   }],
 } satisfies StyleSpecification;
-
-/** The street tiles laid thin over a ground of the theme's own, which tints them. */
-const calm = (ground: string, paint: RasterLayerSpecification['paint']) => ({
-  ...MAP_STYLE,
-  layers: [
-    { id: 'ground', type: 'background' as const, paint: { 'background-color': ground } },
-    { id: 'osm-tiles', type: 'raster' as const, source: 'osm', paint },
-  ],
-}) satisfies StyleSpecification;
-
-/**
- * `MAP_STYLE` for the traveller's map, where the visited regions are the
- * strongest colour (ADR-0314): the same tiles, faded and greyed. The dark
- * theme's brightness runs from light to dark, which turns the tiles over, so
- * their streets and names stand light on a dark ground.
- */
-export const CALM_MAP_STYLES = {
-  light: calm(MAP.light.land, { 'raster-saturation': -0.65, 'raster-opacity': 0.72 }),
-  dark: calm(MAP.dark.land, {
-    'raster-saturation': -1, 'raster-opacity': 0.5, 'raster-brightness-min': 1, 'raster-brightness-max': 0,
-  }),
-};
 
 /**
  * EOX's Sentinel-2 cloudless mosaic of 2025, with the credit its licence asks

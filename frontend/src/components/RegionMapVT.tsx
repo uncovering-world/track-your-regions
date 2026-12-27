@@ -27,6 +27,8 @@ import { useAfterPaint } from '../hooks/useAfterPaint';
 import { useVisitedRegions } from '../hooks/useVisitedRegions';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { HoverPreviewCard } from './regionMap/HoverPreviewCard';
+import { AtlasStreets, SeaNames } from './regionMap/AtlasLayers';
+import { RegionNames } from './regionMap/RegionNames';
 import { HoveredRegionTooltip } from './regionMap/HoveredRegionTooltip';
 import { ExperienceMarkers } from './ExperienceMarkers';
 import { WorldExperiencePoints } from './WorldExperiencePoints';
@@ -34,7 +36,7 @@ import { WorldLayerControls } from './regionMap/WorldLayerControls';
 import { MapUnavailable } from './shared/MapUnavailable';
 import { ArtworkPreviewOverlay } from './regionMap/ArtworkPreviewOverlay';
 import { isWebGLAvailable } from '../utils/webgl';
-import { CALM_MAP_STYLES, OSM_ATTRIBUTION_CONTROL } from '../constants/mapStyles';
+import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, PLACES_SLOT } from '../constants/atlasStyle';
 import { useRegionMetadata } from './regionMap/useRegionMetadata';
 import { useTileUrls } from './regionMap/useTileUrls';
 import { useMapFeatureState } from './regionMap/useMapFeatureState';
@@ -354,9 +356,9 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
       {mapMayStart && <Map
         ref={mapRef}
         initialViewState={openingView(areaRef.current, selectedRegion?.focusBbox, covered)}
-        style={{ width: '100%', height: '100%' }}
-        mapStyle={CALM_MAP_STYLES[mode]}
-        attributionControl={OSM_ATTRIBUTION_CONTROL}
+        style={{ width: '100%', height: '100%', background: colours.space }}
+        mapStyle={ATLAS_MAP_STYLES[mode]}
+        attributionControl={ATLAS_ATTRIBUTION_CONTROL}
         onClick={handleMapClick}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -376,12 +378,14 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
             promoteId="region_id"
           >
             <Layer
+              beforeId={PLACES_SLOT}
               id={`context-${i}-fill`}
               type="fill"
               source-layer={REGIONS_SOURCE_LAYER}
               paint={contextFillPaint(layer.highlightId, colours)}
             />
             <Layer
+              beforeId={PLACES_SLOT}
               id={`context-${i}-outline`}
               type="line"
               source-layer={REGIONS_SOURCE_LAYER}
@@ -400,6 +404,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
             promoteId={isCustomWorldView ? 'region_id' : 'division_id'}
           >
             <Layer
+              beforeId={PLACES_SLOT}
               id="region-hull"
               type="fill"
               source-layer={sourceLayerName}
@@ -407,6 +412,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
               paint={hullFillPaint(selectedRegion?.id, colours)}
             />
             <Layer
+              beforeId={PLACES_SLOT}
               id="region-fill"
               type="fill"
               source-layer={sourceLayerName}
@@ -414,6 +420,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
               paint={regionFillPaint(selectedRegion?.id, colours)}
             />
             <Layer
+              beforeId={PLACES_SLOT}
               id="region-outline"
               type="line"
               source-layer={sourceLayerName}
@@ -421,6 +428,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
               paint={regionOutlinePaint(selectedRegion?.id, exploringParams, colours)}
             />
             <Layer
+              beforeId={PLACES_SLOT}
               id="hull-outline"
               type="line"
               source-layer={sourceLayerName}
@@ -440,12 +448,14 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
             promoteId="region_id"
           >
             <Layer
+              beforeId={PLACES_SLOT}
               id="island-fill"
               type="fill"
               source-layer={ISLANDS_SOURCE_LAYER}
               paint={islandFillPaint(colours)}
             />
             <Layer
+              beforeId={PLACES_SLOT}
               id="island-outline"
               type="line"
               source-layer={ISLANDS_SOURCE_LAYER}
@@ -464,12 +474,21 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
             promoteId="region_id"
           >
             <Layer
+              beforeId={PLACES_SLOT}
               id="root-region-border"
               type="line"
               source-layer={REGIONS_SOURCE_LAYER}
               paint={rootRegionBorderPaint(colours)}
             />
           </Source>
+        )}
+
+        <AtlasStreets />
+        <SeaNames />
+
+        {/* What the list beside the map lists, by name; with places drawn, the names on the map are theirs. */}
+        {isCustomWorldView && !isExploring && (
+          <RegionNames parentId={viewingRegionId === 'all-leaf' ? null : viewingRegionId} visits={visitStates} />
         )}
 
         {/* Experience markers - only shown in explore mode */}
