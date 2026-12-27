@@ -66,8 +66,8 @@ function rebuildNotice(built: boolean, kind: CopyKind, meanwhile: string) {
     return { says: 'The redirects were updated, so the copy is counted again with them.', action: 'Update', costs: `${starts} The runs read the copy as it stood meanwhile.` };
   }
   if (kind.partMissing && kind.followsInputs) {
-    // A month a stopped build never kept: the runs read none of the year until it is built.
-    return { says: 'Part of the copy is missing, so the runs cannot read it.', action: 'Update', costs: `${starts} The next build reads what is missing, and counts again any month the redirects moved under.` };
+    // A month a stopped build never kept, or a year counted before there were any redirects: the runs read none of it until it is built.
+    return { says: 'The copy is not whole, so the runs cannot read it.', action: 'Update', costs: `${starts} The next build reads what is missing, and counts again the months whose redirects changed.` };
   }
   if (kind.partMissing) return { says: 'Part of the copy is missing: a build stopped before the end.', action: 'Update', costs: `The next build reads only what is missing. ${meanwhile}` };
   return { says: 'The app was updated, and the copy needs a full update.', action: 'Update', costs: meanwhile };

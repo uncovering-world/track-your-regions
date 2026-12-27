@@ -180,10 +180,10 @@ describe('the card of a copy built from a dump', () => {
     expect(screen.getByText('Its schedule is off, so this waits for Update. The runs read the copy as it stood meanwhile.')).toBeTruthy();
   });
 
-  it('says a part is missing, not that the redirects moved, when a month of the year was never kept', () => {
+  it('says the copy is not whole, not that the redirects moved, when the runs cannot read the year', () => {
     show(dump({ needs: 'rebuild', followsInputs: true, partMissing: true, title: 'Readership' }));
-    expect(screen.getByText('Part of the copy is missing, so the runs cannot read it.')).toBeTruthy();
-    expect(screen.getByText('Its schedule starts this by itself. The next build reads what is missing, and counts again any month the redirects moved under.')).toBeTruthy();
+    expect(screen.getByText('The copy is not whole, so the runs cannot read it.')).toBeTruthy();
+    expect(screen.getByText('Its schedule starts this by itself. The next build reads what is missing, and counts again the months whose redirects changed.')).toBeTruthy();
     expect(screen.queryByText(/The redirects were updated/)).toBeNull();
     expect(screen.queryByText(/as it stood meanwhile/)).toBeNull();
   });

@@ -124,6 +124,12 @@ describe('the copies a run would miss (#3459)', () => {
     expect((await copiesMissing()).sort()).toEqual(['pageviews-user', 'wikivoyage-usage']);
   });
 
+  it('names them in the order each is built with the one before, and leaves out what the run asked for does not read (#3493)', async () => {
+    holding({ 'pageviews-user': null, 'wikipedia-redirects': null, 'enwiki-page': null, 'wikivoyage-usage': null, 'wikidata-entities': null });
+    expect(await copiesMissing()).toEqual(['wikidata-entities', 'wikipedia-redirects', 'pageviews-user', 'enwiki-page', 'wikivoyage-usage']);
+    expect(await copiesMissing(['wikidata-entities', 'enwiki-page', 'wikivoyage-usage'])).toEqual(['wikipedia-redirects', 'pageviews-user']);
+  });
+
   it('leaves out what no run reads, and the articles whose reader refuses by itself', async () => {
     holding({ 'wikivoyage-pages': null, 'wikipedia-articles': null });
     expect(await copiesMissing()).toEqual([]);

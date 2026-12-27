@@ -81,7 +81,7 @@ describe('readership’s twelve months (#1436)', () => {
   });
 
   it('stays readable while its months wait to be folded with the redirects that moved, and whole only once they are (#2415)', () => {
-    const year = (redirectsOf: (month: string) => number) => new Map(readershipWindow('2026-10-01').map(month =>
+    const year = (redirectsOf: (month: string) => number | null) => new Map(readershipWindow('2026-10-01').map(month =>
       [month, { fileName: `pageviews-${month.slice(0, 4)}${month.slice(5, 7)}-user.bz2`, builtAt: new Date(0), lines: 1, redirects: redirectsOf(month),
         redirectsDate: redirectsOf(month) === 59 ? '2026-10-01' : '2026-11-01', windowEnd: null }]));
     // Folded with redirects build 59; the redirects copy has since swapped in build 64.
@@ -90,6 +90,10 @@ describe('readership’s twelve months (#1436)', () => {
     expect(yearStanding(year(month => (month >= '2026-05-01' ? 64 : 59)), 64))
       .toMatchObject({ readable: true, whole: false, revision: '59@2026-10-01×6,64@2026-11-01×6' });
     expect(yearStanding(year(() => 64), 64)).toMatchObject({ readable: true, whole: true, revision: '64@2026-11-01×12' });
+    // Folded with no redirects at all, as after a crash that emptied them: whole months, and no year to read (#3493).
+    expect(yearStanding(year(() => null), null)).toMatchObject({ readable: false, whole: true });
+    expect(yearStanding(year(() => null), 64)).toMatchObject({ readable: false, whole: false });
+    expect(yearStanding(year(month => (month === '2026-10-01' ? 64 : null)), 64)).toMatchObject({ readable: true, whole: false });
     // A month missing is no year to read.
     const missing = year(() => 64);
     missing.delete('2026-03-01');

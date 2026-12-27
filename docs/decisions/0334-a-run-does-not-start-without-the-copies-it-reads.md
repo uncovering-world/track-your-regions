@@ -32,10 +32,12 @@ The product review decided on 2026-12-24 that such a run does not start (#3493).
 before anything is written, a dry run's as well. The refusal names the missing copies in the order to
 build them, and the button that builds them.
 
-**2. A copy the pass does not read stops nothing.** Wikidata's copy is not asked for where the sources
-read the live service, the Wikivoyage usage outside the place pass, or English Wikipedia's structure
-in the World Heritage run. The articles about houses are asked for by their one reader itself. The
-count of crowded cities after a run keeps what a missing copy last measured, and says so.
+**2. A copy the pass does not read stops nothing.** The Wikivoyage usage is not asked for outside the
+place pass, nor English Wikipedia's structure in the World Heritage run. Wikidata's copy is asked for
+always, with the sources set to the live service too: the marker run reads who its people were from
+it, and the World Heritage run the articles that date a site's parts. The articles about houses are
+asked for by their one reader itself. The count of crowded cities after a run keeps what a missing
+copy last measured, and says so.
 
 **3. A year of readership folded with no redirects at all is a missing copy.** One folded with an older
 build of them is not: a few renamed articles are the whole difference.

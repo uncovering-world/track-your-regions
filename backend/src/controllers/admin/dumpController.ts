@@ -42,7 +42,11 @@ export function inputsMoved(keeper: Pick<Keeper, 'followsInputs'>, needs: Return
   return Boolean(keeper.followsInputs) && needs === 'rebuild' && built?.readable === true;
 }
 
-/** Whether a copy kept part by part needs its rebuild because a part was never kept, as after a build that was stopped. */
+/**
+ * Whether a copy kept part by part needs its rebuild because the runs cannot
+ * read it: a part was never kept, as after a build that was stopped, or a year
+ * of readership was folded with no redirects at all (ADR-0334).
+ */
 export function partMissing(keeper: Pick<Keeper, 'keepsAsItGoes'>, needs: ReturnType<typeof whatTheKeptNeeds>, built: Pick<Kept, 'readable'> | null): boolean {
   return Boolean(keeper.keepsAsItGoes) && needs === 'rebuild' && built?.readable === false;
 }
