@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: columna-de-matasiete
+statements:
+  name: Columna de Matasiete
+  alias: [Columna Ática de Matasiete, Monumento a la Batalla de Matasiete]
+  shape: point
+  location: {value: {lat: 11.036876, lon: -63.851702}, source: "https://en.wikipedia.org/wiki/Battle_of_Matasiete", note: "the article's point for the field of the battle, where it says that the column stands"}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > La Asunción
+  within: {value: cerros-guayamuri-y-matasiete, source: "https://elsoldemargarita.com.ve/posts/post/id:184159"}
+  stood: {from: "1917-07", source: "https://elsoldemargarita.com.ve/posts/post/id:184159", note: "finished for the hundredth anniversary of the battle"}
+  construction: {from: "1917-05", until: "1917-07", source: "https://elsoldemargarita.com.ve/posts/post/id:184159", note: "two months and 23 days from the governor's decree of 8 May, whose year the page misprints as 1817"}
+  maker:
+    - {value: Domingo Torcat, role: artist, source: "https://elsoldemargarita.com.ve/posts/post/id:184159", note: "the sculptor, of La Asunción"}
+    - {value: Hermenegildo Espinoza, role: builder, source: "https://elsoldemargarita.com.ve/posts/post/id:184159", note: "the mason, of Atamo"}
+  commemorates: [Q8244305]
+  visible: something
+  picture: {value: "Cerro Matasiete.jpg", note: "in December 2007"}
+kinds:
+  monuments-and-memorials: {type: column}
+sources:
+  - "https://elsoldemargarita.com.ve/posts/post/id:184159"
+  - "https://elsoldemargarita.com.ve/posts/post/id:136420"
+  - "https://elsoldemargarita.com.ve/posts/post/id:154244/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:192387/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:193756"
+  - "https://elsoldemargarita.com.ve/posts/post/id:210549"
+  - "https://elsoldemargarita.com.ve/posts/post/id:231638"
+  - "https://en.wikipedia.org/wiki/Battle_of_Matasiete"
+  - "https://commons.wikimedia.org/wiki/File:Cerro_Matasiete.jpg"
+unmodelled: []
+notes: |
+  A white column with a star on top, on the slope of the hill where the islanders beat the Spanish army on 31 July 1817. It was put up by order of Governor Juan Alberto Ramírez, who wanted it eight metres high, with the names of the leaders on its foot. A museum and a park opened beside it in 1917 are gone.
+  In 2017 a great flagstaff for the two hundredth anniversary was put up near it, and El Sol de Margarita feared that the earthworks would bring the column down.
+  Whether one can go up to it in December 2026 is not known. In July 2014 the place was deserted and without services, and the paper advised to go by car, in company and with provisions. For 31 July 2020 the state announced that flowers would be laid at the column at 7:00.

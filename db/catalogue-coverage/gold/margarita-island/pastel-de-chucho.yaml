@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pastel-de-chucho
+ids: {wikidata: Q85792372}
+statements:
+  name: Pastel de chucho
+  alias: [Stingray pie]
+  shape: none
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island, source: "https://elsoldemargarita.com.ve/posts/post/id:161960"}
+  maker: {value: Rubén Santiago, role: creator, source: "https://elsoldemargarita.com.ve/posts/post/id:161960", note: "the chef to whom, by El Sol, the dish owes its existence; the English article calls him only famous for making it"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pastel_de_chucho"
+  picture: {value: "Pastel de Chucho (cropped).jpg", note: "in April 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pastel_de_chucho"
+  - "https://es.wikipedia.org/wiki/Estado_Nueva_Esparta"
+  - "https://elsoldemargarita.com.ve/posts/post/id:161960"
+  - "https://commons.wikimedia.org/wiki/File:Pastel_de_Chucho_(cropped).jpg"
+unmodelled:
+  - fact: "The dish has existed only since the 1980s"
+    class: first-date
+    missing: "when a dish was first made; construction is a building's period, and a dish has no field for its beginning"
+  - fact: "It is cooked all over Margarita and Coche, and in the coastal towns of eastern Venezuela"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, none of which has a file"
+notes: |
+  A baked dish in layers like a lasagne: fried slices of ripe plantain, the shredded meat of the chucho, a kind of ray, stewed with sweet pepper and annatto, cheese, potato and a white sauce. Sweet and salt come together in it. Other ray or cazón, a small shark, may take the place of the chucho.
+  It is young for a traditional dish. It was served in January 2016 at La Casa de Rubén, the restaurant of the chef who made it first; no page read says whether the house is open in December 2026.
+  It is eaten all year, above all in Lent and at Easter. A short animated film of 2011, "Hoy no se hace pastel de chucho", asked the islanders to stop catching rays for food. In 2013 the gastronomy festival of the island tried to bake the largest pie ever, and environmental groups protested (English article).
+  Its near relative, the torta de cazón, is made with shark and plantain.

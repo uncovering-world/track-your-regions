@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-santiago-marino
+ids: {wikidata: Q43017476}
+statements:
+  name: Museo Santiago Mariño
+  alias: [Museo Casa Natal General Santiago Mariño, Casa Museo General en Jefe Santiago Mariño]
+  shape: point
+  location: {lat: 10.9841, lon: -63.88485}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > El Valle del Espíritu Santo
+  stood: {from: "1994~", source: "https://elsoldemargarita.com.ve/posts/post/id:139283", note: "the rebuilt house, made anew 20 years before September 2014"}
+  use: {value: museum, source: "https://elsoldemargarita.com.ve/posts/post/id:139283"}
+  visible: something
+  picture: {value: "Casa de Mariño, 2.jpg", note: "in January 2014"}
+kinds:
+  famous-peoples-places: {type: birthplace}
+  history-museums: {}
+  historic-houses: {}
+sources:
+  - "https://elsoldemargarita.com.ve/posts/post/id:139283"
+  - "https://elsoldemargarita.com.ve/posts/post/id:258447/a"
+  - "https://www.venezuelatuya.com/margarita/elvalle.htm"
+  - "https://es.wikipedia.org/wiki/Municipio_García_(Nueva_Esparta)"
+  - "https://es.wikipedia.org/wiki/Santiago_Mariño"
+unmodelled:
+  - fact: "General Santiago Mariño was born here, at El Valle del Espíritu Santo, on 25 July 1788"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The house is a copy of the general's home, rebuilt about 1994 with rooms laid out to look like the colonial age"
+    class: lost-original
+    missing: "that what stands is a copy whose first is gone"
+notes: |
+  The house by the square of the basilica where Santiago Mariño, one of the generals of the war of independence, was born; he was president of Venezuela in 1835. It is laid out as a colonial home round an inner court, with furniture of the age and pictures by painters of the region.
+  What one sees is a reconstruction: El Sol de Margarita wrote in September 2014 that the birthplace had been rebuilt 20 years before and was in truth a copy of his home; the Spanish article on the municipality calls it the very place where he was born.
+  Whether it is open in December 2026 is not known. In September 2014 visitors came every day, and school classes often. A wreath was laid for the general's 238th birthday in the square of the town in July 2026, and the report does not speak of the museum.

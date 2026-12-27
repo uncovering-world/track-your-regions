@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fortin-de-la-galera
+ids: {wikidata: Q43020668}
+statements:
+  name: Fortín de La Galera
+  alias: [Fortín de La Libertad, Fortín Libertad, Fortín de Juangriego]
+  shape: point
+  location: {lat: 11.08814, lon: -63.975}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > Juan Griego
+  within: {value: juan-griego, source: "https://es.wikipedia.org/wiki/Fortín_de_La_Galera"}
+  stood:
+    - {from: "1954", source: "https://elsoldemargarita.com.ve/posts/post/id:143170", note: "the upper fort, built again; the lower one, where the battle of 1817 was fought, is still a ruin"}
+    - {from: "1811", until: "1817-08-08", reason: destroyed, source: "https://es.wikipedia.org/wiki/Fortín_de_La_Galera", note: "blown up in the battle of Juan Griego (El Sol de Margarita)"}
+  construction:
+    - {from: "1954", until: "1954", source: "https://elsoldemargarita.com.ve/posts/post/id:143170", note: "the upper fort built again"}
+    - {from: "1811", until: "1811", source: "https://es.wikipedia.org/wiki/Fortín_de_La_Galera", note: "by order of the junta that had ruled the island since 4 May 1810"}
+  use: {value: fortress, from: "1811", until: "", source: "https://es.wikipedia.org/wiki/Fortín_de_La_Galera", note: "it was still fired from in September 1848, and fought for on 17 March 1902 (El Sol de Margarita)"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:259360/a", note: "a singing contest of schools was held in it in November 2026. In 2014 its hours were Tuesday to Sunday, 8:00-12:00 and 14:00-19:30, changing with the season"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Fortín_de_La_Galera"
+  picture: {value: "Fortín La Galera en Juan Griego.jpg", note: "in February 2013"}
+kinds:
+  castles-and-fortresses: {}
+  viewpoints: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Fortín_de_La_Galera"
+  - "https://es.wikipedia.org/wiki/Batalla_de_Juan_Griego"
+  - "https://es.wikipedia.org/wiki/Juan_Griego"
+  - "https://elsoldemargarita.com.ve/posts/post/id:143170"
+  - "https://elsoldemargarita.com.ve/posts/post/id:154718"
+  - "https://elsoldemargarita.com.ve/posts/post/id:186486/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:258156/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:259360/a"
+  - "https://ultimasnoticias.com.ve/nueva-esparta/margarita-atesora-edificaciones-historicas/"
+  - "https://www.venezuelatuya.com/margarita/juangriego.htm"
+unmodelled: []
+notes: |
+  A small stone fort on the hill between the bays of Juan Griego and La Galera, known for its sunsets: every evening people climb the stone stair to watch the sun go down over the bay (venezuelatuya.com). Children tell the story of the place in a manner of their own for a tip. On its platform stand four cannon. Army engineers repaired it some years before 2014, when a park was made at the foot of the hill (El Sol de Margarita).
+  On 8 August 1817 some 500 islanders defended it against 2,000 men of General Morillo. A store of powder blew up, and those who fled into the lagoon at the foot of the hill were killed there; it is called Laguna de los Mártires since then. The patriots had taken the fort by surprise on 16 November 1815, 30 men with three muskets.

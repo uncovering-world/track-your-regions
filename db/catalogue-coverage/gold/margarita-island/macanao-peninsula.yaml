@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: macanao-peninsula
+ids: {wikidata: Q10804642}
+statements:
+  name: Península de Macanao
+  alias: [Macanao, Macanao Peninsula]
+  shape: area
+  location: {lat: 11.0, lon: -64.25}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Península de Macanao, source: "https://en.wikipedia.org/wiki/Macanao_Peninsula_Municipality"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Macanao_Peninsula_Municipality"
+  picture: {value: "Extremo nororiental de la Peninsula de Macanao e Istmo de La Restinga. Isla de Margarita, estado Nueva Esparta. Venezuela..JPG", note: "its north-eastern end and the bar of La Restinga, in March 2006"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Macanao_Peninsula_Municipality"
+  - "https://www.venezuelatuya.com/margarita/macanao.htm"
+  - "https://ultimasnoticias.com.ve/especial/nueva-esparta-desata-su-potencial-ecoturistico/"
+  - "https://ultimasnoticias.com.ve/nueva-esparta/descubra-la-fachada-extrema-de-margarita/"
+  - "https://elsoldemargarita.com.ve/posts/post/id:101068/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:244074"
+unmodelled: []
+notes: |
+  The dry, mountainous western part of Margarita, 330 square kilometres of cactus scrub and steep valleys with few people. A narrow ridge runs through it from east to west, up to 745 metres at Cerro Macanao. It was once an island by itself, and only the sand bar of La Restinga joins it to the rest; since 1963 a bridge over the lagoon does so too.
+  It is a little more than half an hour by car from Porlamar. People come for quiet beaches with fishing boats, Punta Arenas and La Pared among them, for the marine museum at Boca de Río, and for rides on horseback. Its inland is good for walking and mountain biking for those who bear the sun, and the further beaches are reached only by dirt roads.
+  The yellow-shouldered amazon, a parrot in danger of dying out, lives nowhere else on the island and nests along the peninsula's dry stream beds. Sand and gravel are dug from these beds for building, and in some places the bird is hunted (English article).
+  The town hall, volunteers and firms took some 48 tonnes of rubbish off its beaches before Holy Week 2022.

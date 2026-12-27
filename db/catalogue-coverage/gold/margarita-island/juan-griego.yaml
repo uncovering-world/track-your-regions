@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: juan-griego
+ids: {wikidata: Q3131511}
+statements:
+  name: Juan Griego
+  alias: [Juangriego]
+  shape: area
+  outline: {osm: relation/14427787}
+  location: {lat: 11.08333, lon: -63.96667}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > Juan Griego
+  founded: {from: "1545~", source: "https://es.wikipedia.org/wiki/Juan_Griego", note: "no record of a founding is known; the man it is called after was on the island that year"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:257901/a", note: "the 210 years since Bolívar landed were kept on its waterfront in May 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Juan_Griego"
+  picture: {value: "Panoramic of Juan Griego 45.jpg", note: "the town and its bay from the fort, in April 2014"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Juan_Griego"
+  - "https://es.wikipedia.org/wiki/Juan_Griego"
+  - "https://fr.wikipedia.org/wiki/Juan_Griego"
+  - "https://elsoldemargarita.com.ve/posts/post/id:151393/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:186486/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257901/a"
+  - "https://ultimasnoticias.com.ve/nueva-esparta/feria-de-la-empanada-en-juan-griego-deleito-al-publico-con-diversos-sabores/"
+  - "https://www.venezuelatuya.com/margarita/juangriego.htm"
+  - "https://es.wikipedia.org/wiki/Batalla_de_Juan_Griego"
+unmodelled:
+  - fact: "The composer Modesta Bor was born in Juan Griego in 1926"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Pierre Bougrat (1889 to 1962), a French convict who escaped from Guiana and was a doctor on the island for 32 years, is buried at Juan Griego"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A town of fishermen and traders on a calm bay in the north-west of the island, visited for the sunset, best seen from the fort of La Galera above it. Shops sell goods of the free port at lower prices, and restaurants stand near the waterfront.
+  It is called after Juan el Griego of Seville, a ship's captain who grew rich by carrying captured native people from the peninsula of Macanao to Santo Domingo. In 1593 it was the island's chief northern port.
+  Bolívar landed here from Haiti in May 1816. General Morillo's troops killed the defenders of the fort on 8 August 1817 and burned the houses. The church of San Juan Evangelista, in the Gothic style, was built in 1850.
+  On Holy Saturday the town has a fair of the empanada in the Plaza Juan Bautista Arismendi, held for the 21st time in April 2025 with fifteen cooks. No page read tells of one in 2026.
+  The Spanish article counted 20,421 people in 2011. In 1973 the free port brought new trade, much of it by investors of Arab origin.

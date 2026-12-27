@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cerro-el-copey-national-park
+ids: {wikidata: Q4845607}
+statements:
+  name: Cerro El Copey National Park
+  alias: [Cerro El Copey-Jóvito Villalba National Park, Parque Nacional Cerro El Copey - Jóvito Villalba, Cerro Copey, La Sierra]
+  shape: area
+  outline: {osm: relation/13498156}
+  location: {lat: 11.00884, lon: -63.88642}
+  placed_in:
+    - {value: Venezuela > Nueva Esparta > Margarita Island > La Asunción, source: "https://elsoldemargarita.com.ve/posts/post/id:128144", note: "one road goes up from the town"}
+    - {value: Venezuela > Nueva Esparta > Margarita Island > El Valle del Espíritu Santo, source: "https://elsoldemargarita.com.ve/posts/post/id:128144", note: "the other road"}
+  founded: {from: "1974-02-27", source: "https://elsoldemargarita.com.ve/posts/post/id:221312"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:257635/a", note: "a great number of the faithful walked its paths with the park service in March 2026. Every day 8:00-16:00, by the minister in August 2023; no animals and no alcohol, and a picnic needs a permit of the park service (2014). The British foreign office advises against all but essential travel to Margarita, as to every part of Venezuela it does not warn against altogether; nearly all states outside Caracas, it says, have \"issues, including criminality, prolonged power cuts, water and fuel shortages and a general lack of essential services\" (page updated on 18 November 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cerro_El_Copey_National_Park"
+  picture: {value: "Cerro Copey (Nueva Esparta).jpg", note: "the range from the south, in 2008"}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cerro_El_Copey_National_Park"
+  - "https://es.wikipedia.org/wiki/Parque_nacional_Cerro_El_Copey-Jóvito_Villalba"
+  - "https://elsoldemargarita.com.ve/posts/post/id:128144"
+  - "https://elsoldemargarita.com.ve/posts/post/id:211326"
+  - "https://elsoldemargarita.com.ve/posts/post/id:221312"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257635/a"
+  - "https://ultimasnoticias.com.ve/nueva-esparta/rehabilitan-area-del-parque-nacional-cerro-el-copey-en-margarita/"
+  - "https://ultimasnoticias.com.ve/mas-vida/en-margarita-tambien-se-hace-turismo-de-montana/"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela/regional-risks"
+unmodelled: []
+notes: |
+  The green mountain in the middle of a dry island, often in cloud, with the only lasting springs on it. Dry woods at the foot give way to wet forest from about 350 m, and near the top to a dwarf forest of trees one to two metres high. Its height is given as 960 m by the articles, 950 m and 880 m by the press; its area is 7,130 ha.
+  Cars are left at the park office on the road; from there walkers go up and back, 8.4 kilometres in all as far as is allowed (El Sol de Margarita, 2014). The road from the village of La Sierra climbs five kilometres to the summit with its aerials, and only cars with a permit may use it. From the high points one sees the whole island.
+  The path of the Palmeros Asuntinos, a brotherhood of La Asunción that walks the Way of the Cross on the mountain before Holy Week, is five kilometres long, mostly in shade, and takes about six hours with a guide. Another path from El Valle climbs along a river to bathing pools at 300 m (Últimas Noticias, April 2024). The area Félix Gómez has a camp site; at weekends the farmers of La Sierra were to sell sweets, cocoa and fruit there.
+  A monkey, a squirrel, a deer and other animals have forms of their own that live only on the island.
+  Hunting, fires, houses built inside its bounds and a lack of rangers trouble the park (Spanish article).

@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: castillo-de-san-carlos-borromeo
+ids: {wikidata: Q6406733}
+statements:
+  name: Castillo de San Carlos Borromeo
+  alias: [Castillo San Carlos de Borromeo, San Carlos de Borromeo Fortress, La Real Fortaleza de San Carlos de Borromeo, Castillo de Pampatar]
+  shape: point
+  location: {lat: 10.99751, lon: -63.79848}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > Pampatar
+  within: {value: pampatar, source: "https://es.wikipedia.org/wiki/Castillo_San_Carlos_de_Borromeo"}
+  address: {value: "Calle Joaquín Maneiro, Pampatar", source: "https://elsoldemargarita.com.ve/posts/post/id:143170"}
+  stood:
+    - {from: "1684", source: "https://en.wikipedia.org/wiki/San_Carlos_de_Borromeo_Fortress", note: "the present castle, finished"}
+    - {from: "164X", until: "1662", reason: destroyed, source: "https://en.wikipedia.org/wiki/San_Carlos_de_Borromeo_Fortress", note: "the first castle, built over about 20 years from 1622; Dutch pirates burned it with the town"}
+  construction:
+    - {from: "1664", until: "1684", source: "https://en.wikipedia.org/wiki/San_Carlos_de_Borromeo_Fortress", note: "by a royal order of 1663; a French raid broke part of it in 1677. The Spanish article on the town has it begun in 1669"}
+    - {from: "1622", until: "164X", source: "https://en.wikipedia.org/wiki/San_Carlos_de_Borromeo_Fortress", note: "the first castle; the Spanish article on the town has a castle built here by 1612"}
+  maker:
+    - {value: Juan Betín, role: designer, source: "https://es.wikipedia.org/wiki/Castillo_San_Carlos_de_Borromeo", note: "the military engineer who designed the present castle"}
+  use:
+    - {value: fortress, from: "1684", until: "", source: "https://en.wikipedia.org/wiki/San_Carlos_de_Borromeo_Fortress"}
+    - {value: barracks, from: "1945", until: "", source: "https://es.wikipedia.org/wiki/Castillo_San_Carlos_de_Borromeo", note: "of the marines, and from 1950 of the National Guard"}
+    - {value: museum, from: "1968~", source: "https://en.wikipedia.org/wiki/San_Carlos_de_Borromeo_Fortress", note: "the year the restoration was finished; no page gives the museum's own opening"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/San_Carlos_de_Borromeo_Fortress"
+  picture: {value: "Castillo San Carlos de Borromeo (2).jpg", note: "in 2007"}
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/San_Carlos_de_Borromeo_Fortress"
+  - "https://es.wikipedia.org/wiki/Castillo_San_Carlos_de_Borromeo"
+  - "https://es.wikipedia.org/wiki/Pampatar"
+  - "https://elsoldemargarita.com.ve/posts/post/id:143170"
+  - "https://elsoldemargarita.com.ve/posts/post/id:98548"
+  - "https://elsoldemargarita.com.ve/posts/post/id:184913"
+  - "https://elsoldemargarita.com.ve/posts/post/id:254071/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:259522/Inauguran-el-Muelle"
+  - "https://ultimasnoticias.com.ve/nueva-esparta/margarita-atesora-edificaciones-historicas/"
+  - "https://www.venezuelatuya.com/margarita/pampatar.htm"
+  - "https://www.venezuelatuya.com/margarita/castillopampatar.htm"
+unmodelled:
+  - fact: "By a guide of the castle, Manuel Plácido Maneiro, Petronila Mata and Francisco Esteban Gómez, leaders of the war of independence, were prisoners in its cell Santa Bárbara"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Luisa Cáceres de Arismendi, the heroine of the island's war of independence, was held prisoner here for a few days in 1816 before she was sent to La Guaira"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The fort of coral stone on the bay of Pampatar, built to keep pirates from the island's port. It has the shape of a star with four bastions, a watch tower at each corner, and is entered by a drawbridge. Its moat was dug too high above the sea and could never be filled.
+  Whether it is open in December 2026 is not known. In April 2024 it was open from Tuesday to Sunday, free, with guides who show it round, and more than 75,300 people had come in 2023 (Últimas Noticias). A concert of jazz was held in it in the autumn of 2024, by a page of 2 October. A repair of it was declared done on 19 December 2026. In 2014 its hours were 9:00-12:30 and 14:00-17:30 every day.
+  Inside are paintings of the war of independence, old weapons and a model of Columbus's Santa María. From the walls one looks over the bay.
+  On 3 November 1816 the Spanish troops left it with a fuse burning towards the powder, which a patriot soldier saw and put out. General Morillo had his headquarters here the year after. It has been a national monument since 1965.
+  After 1684 it was broken and mended many times, by the Spanish article. Some say that it is called after King Charles II, others after the saint. Captain Carlos Navarro was in charge of the building.

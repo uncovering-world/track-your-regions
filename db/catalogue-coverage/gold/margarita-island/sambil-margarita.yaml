@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sambil-margarita
+ids: {wikidata: Q142314377}
+statements:
+  name: Sambil Margarita
+  alias: [Centro Sambil Margarita, Centro Comercial Sambil Margarita, Sambil Mall]
+  shape: point
+  location: {lat: 10.99593, lon: -63.81014}
+  address: {value: "Avenida Jóvito Villalba, Pampatar", source: "https://elsoldemargarita.com.ve/posts/post/id:135724"}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > Pampatar
+  within: {value: pampatar, source: "https://elsoldemargarita.com.ve/posts/post/id:135724"}
+  stood: {from: "2001~", source: "https://elsoldemargarita.com.ve/posts/post/id:257989/a", note: "its 25 years were kept in May 2026; no page read gives the day it opened"}
+  use: {value: shopping centre, from: "2001~", source: "https://elsoldemargarita.com.ve/posts/post/id:257989/a"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:259547/a", note: "a show of nativity scenes was opened in it in December 2026, to run to 6 January. Its shops' hours are on no page read; malls of the island close at 23:00 in the high season, by an undated page of venezuelatuya.com"}
+  visible: something
+  picture: {value: "Sambil Margarita.jpg", note: "the entrance, in March 2014"}
+kinds:
+  shopping-centres: {}
+sources:
+  - "https://elsoldemargarita.com.ve/posts/post/id:257989/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:258598/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:259547/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:135724"
+  - "https://www.venezuelatuya.com/margarita/porlamar.htm"
+  - "https://en.wikipedia.org/wiki/Centro_Sambil"
+  - "https://es.wikipedia.org/wiki/Pampatar"
+  - "https://en.wikivoyage.org/wiki/Margarita_Island"
+unmodelled: []
+notes: |
+  A shopping centre between Porlamar and Pampatar, one of a chain with malls in several towns of Venezuela and abroad. It is laid out like a daisy, "margarita" in Spanish: curved passages that meet in the middle. In 2014 it had 243 shops and some 2,000 parking places.
+  By venezuelatuya.com it is the largest mall of the island and the place where holidaymakers and young people meet in the evening, with fast food and cinemas; the Spanish article on Pampatar calls the Parque Costazul of 2012 the largest of the east.
+  In May 2026 its manager said that nearly all the shops were let, that the fronts would be renewed and that a play park, the Ninja Park, would come. In the power shortage of August 2026 part of the air conditioning was turned off between noon and 16:00, and the hours stayed as they were.

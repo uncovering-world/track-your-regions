@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-guardia
+ids: {wikidata: Q6462978}
+statements:
+  name: La Guardia
+  alias:
+    - Zabala
+    - {value: Bufadero, until: "", source: "https://en.wikipedia.org/wiki/La_Guardia,_Nueva_Esparta", note: "the name on papers from 1754 to 1876"}
+    - {value: Caranta-maura, until: "", source: "https://en.wikipedia.org/wiki/La_Guardia,_Nueva_Esparta", note: "the first name, \"great bay\" in Guaiquerí"}
+  shape: area
+  location: {lat: 10.992, lon: -64.021}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Díaz, source: "https://es.wikipedia.org/wiki/La_Guardia_(Nueva_Esparta)", note: "the municipality"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/La_Guardia,_Nueva_Esparta"
+  picture: {value: "Coastal shrub framing the sea at La Guardia Beach, Margarita Island, Venezuela.jpg", note: "the bay from its beach, in October 2004"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/La_Guardia,_Nueva_Esparta"
+  - "https://es.wikipedia.org/wiki/La_Guardia_(Nueva_Esparta)"
+  - "https://fr.wikipedia.org/wiki/La_Guardia_(Venezuela)"
+  - "https://www.venezuelatuya.com/margarita/el_pueblo_de_la_guardia.htm"
+  - "https://elsoldemargarita.com.ve/posts/post/id:255517/a"
+unmodelled: []
+notes: |
+  A fishing village at the eastern end of the long bar of stones and shells that joins the island to Macanao, with the lagoon of La Restinga on one side and a wide bay on the other. The sun goes down behind the hills of Macanao. Mussels are farmed here on ropes, and mussels, octopus and kingfish are eaten.
+  It is called after the two guards whom the governor had posted here by July 1765 against smugglers. The village of today may go back to three houses built by 1872 (English article). It was named Zabala in 1915, but that name is little used.
+  María Auxiliadora is kept on 24 May with a procession; on 16 July the fishermen carry the Virgin of Carmen along the bay in their boats. A fair of chipi chipi, a small clam, is usually held in July (Spanish article).
+  There are guest houses and rides on horseback along the bay (Spanish article). The beach has coarse sand and cloudy water.

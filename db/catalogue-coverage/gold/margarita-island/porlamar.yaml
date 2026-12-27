@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: porlamar
+ids: {wikidata: Q953449}
+statements:
+  name: Porlamar
+  alias:
+    - {value: San Pedro Mártir, until: "", source: "https://es.wikipedia.org/wiki/Porlamar", note: "an older name"}
+    - {value: Villa del Espíritu Santo, until: "", source: "https://es.wikipedia.org/wiki/Porlamar", note: "an older name"}
+    - {value: Pueblo de La Mar, until: "", source: "https://es.wikipedia.org/wiki/Porlamar", note: "the name before the middle of the 19th century"}
+  shape: area
+  outline: {osm: relation/14426881}
+  location: {lat: 10.95556, lon: -63.84778}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > Porlamar
+  founded: {from: "1536-03-26", source: "https://en.wikipedia.org/wiki/Porlamar", note: "by the priest Francisco de Villacorta; the box of the German article has 26 March 1553. Its people moved to La Asunción about 1567, and fishermen settled the site again in 1757, by the Spanish article"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:259416/a", note: "its Plaza Bolívar was given back to the public in December 2026. The British foreign office advises against all but essential travel to Margarita, as to every part of Venezuela it does not warn against altogether; nearly all states outside Caracas, it says, have \"issues, including criminality, prolonged power cuts, water and fuel shortages and a general lack of essential services\" (page updated on 18 November 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Porlamar"
+  picture: "Porlamar.JPG"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Estado_Nueva_Esparta"
+  - "https://en.wikipedia.org/wiki/Porlamar"
+  - "https://es.wikipedia.org/wiki/Porlamar"
+  - "https://de.wikipedia.org/wiki/Porlamar"
+  - "https://fr.wikipedia.org/wiki/Porlamar"
+  - "https://es.wikipedia.org/wiki/Municipio_Mariño_(Nueva_Esparta)"
+  - "https://es.wikipedia.org/wiki/Francisco_Narváez"
+  - "https://www.venezuelatuya.com/margarita/porlamar.htm"
+  - "https://elsoldemargarita.com.ve/posts/post/id:135724"
+  - "https://elsoldemargarita.com.ve/posts/post/id:217777"
+  - "https://elsoldemargarita.com.ve/posts/post/id:253344/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257134/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:259416/a"
+  - "https://ultimasnoticias.com.ve/nueva-esparta/margarita-proyecta-cierre-de-2026-con-mas-de-187-000-visitantes-por-aire-y-mar/"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela/regional-risks"
+unmodelled:
+  - fact: "The painter and sculptor Francisco Narváez was born in Porlamar on 4 October 1905"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The largest town of the island and its centre of trade, on the bay of Guaraguao in the south-east. Since the free zone and the free port of the mid-1960s people have come here to shop without tax, and the town turned its back on the sea, in the words of its chronicler; the article on the state dates the decree of the free port to 1971.
+  The old centre has narrow streets and small shops round the Bulevar Guevara and the Bulevar Gómez. The avenues Santiago Mariño and 4 de Mayo have the smarter shops. In June 2024 El Sol de Margarita described streets of shut and ruined shops; in the Avenida Santiago Mariño some have opened again since December 2025.
+  To see are the church of San Nicolás de Bari, begun in 1853 and worked on until 1955, the lighthouse of La Puntilla, lit on 1 January 1896, the Siren of 1905, a copy of a figure at the Tuileries in Paris, and the museum of Francisco Narváez. The Plaza Bolívar was reopened in December 2026 with new plants, a playground, free wireless internet and a show of photographs.
+  The French pirate Jacques de Sores destroyed the town in 1555 and Lope de Aguirre in 1561, and General Morillo's royal troops razed it in 1817. Governor Juan Sarmiento de Villandrando fell in its defence against the English in 1593.
+  The airport had ten international flights a week in December 2026. The ferries from Puerto La Cruz and Cumaná land at Punta de Piedras.

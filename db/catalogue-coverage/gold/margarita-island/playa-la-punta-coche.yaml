@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: playa-la-punta-coche
+statements:
+  name: Playa La Punta
+  alias: [La Punta]
+  shape: area
+  location: {value: {lat: 10.80294, lon: -63.98758}, source: "https://www.openstreetmap.org/relation/3134555"}
+  outline: {osm: relation/3134555}
+  placed_in: {value: Venezuela > Nueva Esparta > Coche, source: "https://elsoldemargarita.com.ve/posts/post/id:136749"}
+  within: {value: isla-de-coche, source: "https://elsoldemargarita.com.ve/posts/post/id:143785"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:257682", note: "on the ministry's list of bathing beaches for Holy Week 2026"}
+  visible: something
+  picture: {value: "Isla de Coche - Playa La Punta.jpg", note: "a kitesurfer, in May 2014"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://elsoldemargarita.com.ve/posts/post/id:143785"
+  - "https://elsoldemargarita.com.ve/posts/post/id:140665"
+  - "https://elsoldemargarita.com.ve/posts/post/id:136749"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257682"
+  - "https://www.venezuelatuya.com/margarita/coche.htm"
+  - "https://en.wikivoyage.org/wiki/Isla_de_Margarita"
+  - "https://commons.wikimedia.org/wiki/File:Isla_de_Coche_-_Playa_La_Punta.jpg"
+  - "https://www.openstreetmap.org/relation/3134555"
+unmodelled: []
+notes: |
+  One of the busiest beaches of the island of Coche, where most of its hotels and outings are. The water is calm and the wind steady, for kitesurfing, windsurfing and jet skis.
+  One comes over from El Yaque or La Isleta in a small boat, or by catamaran on a day trip with others. Coche has hardly any rain and a strong sun.

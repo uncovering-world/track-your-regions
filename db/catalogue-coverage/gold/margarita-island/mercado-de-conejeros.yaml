@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mercado-de-conejeros
+ids: {wikidata: Q43017819}
+statements:
+  name: Mercado de Conejeros
+  alias: [Mercado Municipal de Conejeros, Mercado Los Conejeros, Conejeros]
+  shape: point
+  location: {lat: 10.96275, lon: -63.86708}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > García, source: "https://elsoldemargarita.com.ve/posts/post/id:237589", note: "the municipality; the market lies on the way out of Porlamar to the airport"}
+  stood: {from: "1983~", source: "https://elsoldemargarita.com.ve/posts/post/id:237589", note: "built 38 years before April 2021 to house the traders of Porlamar's old market"}
+  use: {value: market, from: "1983~", source: "https://elsoldemargarita.com.ve/posts/post/id:237589"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:257726/a", note: "full of buyers in Holy Week 2026, by its traders; no page read gives its hours"}
+  visible: something
+  picture: {value: "Mercado de Conejero.jpg", note: "fruit and spice stalls, in April 2014"}
+kinds:
+  markets: {}
+sources:
+  - "https://elsoldemargarita.com.ve/posts/post/id:237589"
+  - "https://elsoldemargarita.com.ve/posts/post/id:256928/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257368/Conejeros"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257726/a"
+  - "https://www.venezuelatuya.com/margarita/porlamar.htm"
+  - "https://en.wikipedia.org/wiki/Nueva_Esparta"
+unmodelled: []
+notes: |
+  The covered market between Porlamar and the airport: clothes, sheets and towels, many of them imitations of known brands, fruit and vegetables at low prices.
+  Many come for breakfast. One can sit down in one of the eating houses, but the stalls of empanadas draw most, first of all the one with cazón, small shark (venezuelatuya.com). In April 2021 there were empanadas with cazón, shredded beef, sausage, seafood and cheese.
+  In the crisis and the pandemic many stalls closed: El Sol de Margarita found empty passages in April 2021. The lavatories, the building and the asphalt round it were being repaired in December 2025, and in Holy Week 2026 the traders sold more than in earlier years.

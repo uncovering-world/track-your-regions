@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: surfing
+statements:
+  name: Surfing on Margarita
+  alias: [Surf]
+  shape: none
+  is_class: true
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island, source: "https://elsoldemargarita.com.ve/posts/post/id:244522"}
+  held_at:
+    - {value: playa-parguito, source: "https://elsoldemargarita.com.ve/posts/post/id:254871", note: "a surf school was based there in February 2025"}
+    - {value: playa-el-agua, source: "https://elsoldemargarita.com.ve/posts/post/id:254871"}
+    - {value: playa-guacuco, source: "https://elsoldemargarita.com.ve/posts/post/id:244522"}
+  picture: {value: "Manteniendo el control.JPG", note: "a surfer on Margarita, in September 2012"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://elsoldemargarita.com.ve/posts/post/id:254871"
+  - "https://elsoldemargarita.com.ve/posts/post/id:244522"
+  - "https://elsoldemargarita.com.ve/posts/post/id:226486"
+  - "https://elsoldemargarita.com.ve/posts/post/id:227480"
+  - "https://elsoldemargarita.com.ve/posts/post/id:140665"
+  - "https://elsoldemargarita.com.ve/posts/post/id:48989"
+  - "https://en.wikipedia.org/wiki/Playa_Parguito"
+  - "https://www.venezuelatuya.com/margarita/playas.htm"
+  - "https://www.venezuelatuya.com/margarita/guacuco.htm"
+  - "https://www.venezuelatuya.com/excursiones/surf.htm"
+  - "https://commons.wikimedia.org/wiki/File:Manteniendo_el_control.JPG"
+unmodelled:
+  - fact: "Surfing is also done at Playa Las Salinas in Pampatar, where the state's championship of May 2022 was held"
+    class: one-of-many-places
+    missing: "a place where an activity is offered that has no file of its own"
+notes: |
+  Riding the waves of the open east and north coast, with a surfboard or lying on a bodyboard. Parguito is the surfers' favourite. El Agua has waves with a strong undertow; those of Guacuco are milder.
+  A national contest drew more than 300 athletes to Parguito over three days in early 2020, the first on the island in more than five years. On 29 February and 1 March of that year some 60 surfers of the local clubs met there, in waves of one to three feet. The state's championship at Las Salinas had more than 80 in May 2022.
+  No page read gives the best months.
+  Whether schools teach in December 2026 is not known. The last dated word is of 26 February 2025, when a surfing show was planned at Parguito for Carnival with the school Margarita Cultura Extrema.

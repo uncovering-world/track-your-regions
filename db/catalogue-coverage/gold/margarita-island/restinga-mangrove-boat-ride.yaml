@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: restinga-mangrove-boat-ride
+statements:
+  name: Boat ride through the mangroves of La Restinga
+  shape: none
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Tubores, source: "https://elsoldemargarita.com.ve/posts/post/id:250716"}
+  held_at: {value: laguna-de-la-restinga-national-park, source: "https://www.venezuelatuya.com/margarita/larestinga.htm", note: "from the pier just before the bridge to Macanao, which El Sol de Margarita calls El Indio"}
+  access: {value: open, source: "https://ultimasnoticias.com.ve/especial/nueva-esparta-desata-su-potencial-ecoturistico/", note: "told of in July 2025. One pays the entry to the park first and then the boat, by an undated page of venezuelatuya.com; no page read gives a price"}
+  picture: {value: "Lancha con pasajeros entre los manglares de La Restinga.jpg", note: "in January 2013"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Laguna_de_la_Restinga"
+  - "https://es.wikipedia.org/wiki/Parque_nacional_Laguna_de_La_Restinga"
+  - "https://ultimasnoticias.com.ve/especial/nueva-esparta-desata-su-potencial-ecoturistico/"
+  - "https://www.venezuelatuya.com/margarita/larestinga.htm"
+  - "https://www.venezuelatuya.com/margarita/playas.htm"
+  - "https://elsoldemargarita.com.ve/posts/post/id:164631"
+  - "https://elsoldemargarita.com.ve/posts/post/id:194706"
+  - "https://elsoldemargarita.com.ve/posts/post/id:250716"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela/regional-risks"
+unmodelled: []
+notes: |
+  A motorboat, for five by the English article, threads the channels and tunnels under the mangroves and comes out at the long beach of La Restinga, where fried fish is served. The channels have names such as Mi Dulce Amor, my sweet love, and Túnel de los Enamorados, the lovers' tunnel. Herons, frigatebirds and other sea birds feed in the lagoon, and oysters grow on the roots.
+  Many boats wait at the pier. You tell the boatman when to fetch you from the beach.
+  The lagoon can also be seen by kayak; the firm Kayak Margarita went out by day and, when the moon was full, at dusk to see the flamingos and the moon rise (venezuelatuya.com, undated).
+  The British foreign office advised in November 2026 against all but essential travel to Margarita, as to every part of Venezuela it did not warn against altogether.

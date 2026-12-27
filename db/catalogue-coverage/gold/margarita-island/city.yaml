@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../schema.generated.json
+notes: |
+  Every line of the survey has a file, and none is skipped.
+  The outlines and lines are read from OpenStreetMap's planet data of December 2026. The Museo Nueva Cádiz has no point:
+  no page read gives one, and the map does not name it.
+  Whether a place is open rests on a page of 2025 or 2026. Many guides are older than the country's crisis, so
+  the forts, the cathedral outside its services, Diverland, two museums and some of what is done at sea state no access or a closure without an end, and
+  their notes say what was last known.
+  Beaches state neither a founding nor a year. Coche and Cubagua are placed in Nueva Esparta beside the island, and Los
+  Frailes in the Federal Dependencies.
+  The pages differ by some years on the towns, the churches and the forts. Each file states one year and its note names
+  the others.
+complete: true
+# The fields Margarita Island's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
+# every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
+# description, subtitle, stops, arrival points, buffer outline and classifications.
+fields:
+  name: 1
+  stood: 1
+  founded: 1
+  alias: 1
+  picture: 1
+  wikipedia_url: 1
+  website: 1
+  address: 1
+  shape: 1
+  location: 1
+  outline: 1
+  line: 1
+  length_km: 1
+  placed_in: 1
+  hidden_in: 1
+  held_in: 1
+  claimed_by: 1
+  closure: 1
+  season: 1
+  season_rule: 1
+  occurrence: 1
+  construction: 1
+  use: 1
+  access: 1
+  visible: 1
+  replaced_by: 1
+  replica_of: 1
+  is_class: 1
+  part_of: 1
+  within: 1
+  commemorates: 1
+  depicts: 1
+  dedicated_to: 1
+  listed: 1
+  danger: 1
+  criterion: 1
+  area_ha: 1
+  buffer_ha: 1
+  type: 1
+  held_at: 1
+  maker: 1
+  made: 1
+  work_type: 1
+  copy_of: 1
+  iconic: 1
+  found_at: 1
+  found_at_item: 1
+  ruined: 1
+  not_in_worship: 1

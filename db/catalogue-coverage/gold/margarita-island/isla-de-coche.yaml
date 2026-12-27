@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: isla-de-coche
+ids: {wikidata: Q1105109}
+statements:
+  name: Isla de Coche
+  alias: [Coche, Coche Island]
+  shape: area
+  outline: {osm: relation/2526704}
+  location: {lat: 10.77722, lon: -63.93111}
+  placed_in: {value: Venezuela > Nueva Esparta > Coche, source: "https://en.wikipedia.org/wiki/Coche_Island"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:255261", note: "2,339 visitors in Holy Week 2025; two of its beaches, El Amor and La Punta, were on the ministry's list for Holy Week 2026. By a small boat from El Yaque or La Isleta, by catamaran on a day trip, or by ferry from Punta de Piedras, which runs with breaks: no page of 2026 tells its days. The British foreign office advises against all but essential travel to the island, as to every part of Venezuela it does not warn against altogether; nearly all states outside Caracas, it says, have \"issues, including criminality, prolonged power cuts, water and fuel shortages and a general lack of essential services\" (page updated on 18 November 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Coche_Island"
+  picture: {value: "El Coco, Coche Island (4).JPG", note: "a dry valley with cacti at El Coco, and the sea, in 2007"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Coche_Island"
+  - "https://es.wikipedia.org/wiki/Isla_de_Coche"
+  - "https://de.wikipedia.org/wiki/Isla_de_Coche"
+  - "https://fr.wikipedia.org/wiki/Coche_(île)"
+  - "https://www.venezuelatuya.com/margarita/coche.htm"
+  - "https://ultimasnoticias.com.ve/especial/nueva-esparta-desata-su-potencial-ecoturistico/"
+  - "https://elsoldemargarita.com.ve/posts/post/id:143785"
+  - "https://elsoldemargarita.com.ve/posts/post/id:227422"
+  - "https://elsoldemargarita.com.ve/posts/post/id:250805"
+  - "https://elsoldemargarita.com.ve/posts/post/id:255261"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257682"
+  - "https://elsoldemargarita.com.ve/posts/post/id:259408"
+  - "https://commons.wikimedia.org/wiki/File:El_Coco,_Coche_Island_(4).JPG"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela/regional-risks"
+unmodelled: []
+notes: |
+  A low, dry island between Margarita and the mainland, 11 kilometres by six and 60 metres high, with white beaches and, on the north coast, cliffs of coloured rock. It is a municipality of its own, Villalba, whose seat is San Pedro de Coche. The Spanish article counts 8,242 people in 2001; El Sol de Margarita spoke of more than 10,000 residents in 2020.
+  La Punta, where most of the hotels are, is one of the busiest beaches. El Amor lies below a cliff and has calm water. At El Coco the ground is a small canyon of terracotta, violet and silver hills. Buses called chivas, quad bikes and bicycles go round the island, and boats go out to corals for snorkelling. The wind draws kitesurfers and windsurfers.
+  It hardly ever rains, less than 300 mm a year, and drinking water comes by a pipe under the sea. People live by fishing and tourism; salt pans lie in the west.
+  Columbus came by in 1498. Spaniards settled in the early 16th century for the pearls. The wave that destroyed Nueva Cádiz in 1541 struck Coche too, but did less harm (Spanish article). Refugees from Nueva Cádiz lived here; all left in 1574, and the island was settled again in the 19th century. The warship San Pedro de Alcántara, which had brought General Morillo's army against the rising in Venezuela, sank off the island on 25 April 1815.
+  The name is a native word for the deer, once common here. El Sol de Margarita told of a ferry starting again in March 2020, after more than three years without one, and once more on 15 September 2023, then on Tuesdays, Fridays and Sundays.

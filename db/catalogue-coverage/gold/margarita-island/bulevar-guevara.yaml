@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bulevar-guevara
+ids: {wikidata: Q43019744}
+statements:
+  name: Bulevar Guevara
+  alias: [Boulevard Guevara]
+  shape: line
+  line: {osm: way/24418947}
+  location: {lat: 10.95426, lon: -63.8504}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > Porlamar
+  within: {value: porlamar, source: "https://www.venezuelatuya.com/margarita/porlamar.htm"}
+  stood: true
+  access: open
+  visible: something
+  picture: {value: "Isla de Margarita Boulevard Guevara.JPG", note: "in 2007"}
+kinds:
+  squares-and-streets: {type: street}
+  markets: {}
+sources:
+  - "https://www.venezuelatuya.com/margarita/porlamar.htm"
+  - "https://elsoldemargarita.com.ve/posts/post/id:135724"
+  - "https://elsoldemargarita.com.ve/posts/post/id:253344/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:258596/a"
+  - "https://es.wikipedia.org/wiki/Porlamar"
+  - "https://es.wikipedia.org/wiki/Municipio_Mariño_(Nueva_Esparta)"
+unmodelled: []
+notes: |
+  A shopping street in the old centre of Porlamar, where the best prices of the free port are to be had by venezuelatuya.com. In 2014 one bought household appliances, shoes, clothes and perfume here and in the Bulevar Gómez.
+  Its last stretch was desolate in June 2024, with shops shut (El Sol de Margarita). In August 2026 the town laid new asphalt in the Calle San Nicolás up to the boulevard. No page read says how many shops are open in December 2026, or when the boulevard was laid out.

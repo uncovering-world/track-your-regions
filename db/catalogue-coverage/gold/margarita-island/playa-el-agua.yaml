@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: playa-el-agua
+ids: {wikidata: Q5813571}
+statements:
+  name: Playa El Agua
+  shape: area
+  outline: {osm: way/603780464}
+  location: {lat: 11.1455, lon: -63.863}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Antolín del Campo, source: "https://ultimasnoticias.com.ve/noticias/pulso/el-agua-sera-la-playa-modelo-de-venezuela.html"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:257682", note: "on the ministry's list of bathing beaches for Holy Week 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Playa_El_Agua"
+  picture: {value: "Playa El Agua.JPG", note: "sunshades between the palms and the sea, in 2008"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Playa_El_Agua"
+  - "https://es.wikipedia.org/wiki/Playa_El_Agua"
+  - "https://ultimasnoticias.com.ve/noticias/pulso/el-agua-sera-la-playa-modelo-de-venezuela.html"
+  - "https://www.venezuelatuya.com/margarita/playa_el_agua.htm"
+  - "https://www.venezuelatuya.com/margarita/playas.htm"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257682"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257705"
+  - "https://elsoldemargarita.com.ve/posts/post/id:136749"
+  - "https://elsoldemargarita.com.ve/posts/post/id:48989"
+  - "https://eldiario.com/2026/03/02/nueva-esparta-protocolo-proteger-desove-tortugas-cardon/"
+unmodelled: []
+notes: |
+  A long beach of fine golden sand on the north-east coast, four kilometres by 30 metres, lined with tall palms. It is one of the most visited of the island, with a boulevard of about three kilometres, restaurants, hotels and guesthouses behind it, sunshades and chairs for hire, and many vendors walking the sand.
+  The sea has waves that people ride with or without a board. It can be dangerous away from the shore: the undertow is strong and the bottom drops suddenly (venezuelatuya.com, undated). Lifeguards were posted here in August 2014. In a groundswell the waves here have been higher than usual.
+  By road one takes the avenue 31 de Julio through the municipality; the beach comes after Puerto Fermín and before Manzanillo.
+  Food stalls once stood on the sand itself. In a project begun in 2013-2014 the shore was cleared, more than 60 septic pits were taken out, buildings that were not allowed were pulled down, and the businesses moved to the other side of the street. Rules for the use of the beach followed in May 2014. Últimas Noticias told in January 2022 of a cycle path of 700 metres and of a walk still being built.
+  Leatherback turtles come ashore here to lay their eggs. The nests are watched, and in March 2026 the authorities were to set hours and limits for the use of the beaches at laying time. Whoever sees a turtle laying should leave it alone and tell the authorities.

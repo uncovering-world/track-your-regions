@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nueva-cadiz
+ids: {wikidata: Q985518}
+statements:
+  name: Nueva Cádiz
+  alias: [Nueva Cádiz de Cubagua, Ruins of Nueva Cádiz, Ruinas de Nueva Cádiz]
+  shape: area
+  location: {lat: 10.82224, lon: -64.14212}
+  placed_in: {value: Venezuela > Nueva Esparta > Cubagua, source: "https://en.wikipedia.org/wiki/Nueva_Cádiz"}
+  within: {value: isla-de-cubagua, source: "https://en.wikipedia.org/wiki/Nueva_Cádiz"}
+  stood: {from: "1500", source: "https://en.wikipedia.org/wiki/Nueva_Cádiz", note: "as a camp for the season; a town all year round by 1515, by the same article, or from 1517, by the chronicler Oviedo in the Spanish one"}
+  founded: {from: "1528-09-12", source: "https://en.wikipedia.org/wiki/Nueva_Cádiz", note: "made a city under this name by a decree of Charles V; on 13 September by the Spanish and French articles. A camp of pearl fishers since 1500, it had been made a town (villa) in 1526 as Santiago de Cubagua, by the Spanish article"}
+  use: {value: town, from: "1515~", until: "1543~", source: "https://en.wikipedia.org/wiki/Nueva_Cádiz", note: "the year of the end is the Spanish article's: French pirates burned it in 1543, when some ten people were left, though a group of its citizens is on record in 1545"}
+  ruined: {from: "1541", source: "https://en.wikipedia.org/wiki/Nueva_Cádiz", note: "by a hurricane; the German article names an earthquake and the wave after it, and the Spanish one gives both accounts. On 25 December by the French article on Cubagua, an earthquake and a wave, and by the historian Verni Salazar in 2021, a hurricane"}
+  access: {value: open, source: "https://ultimasnoticias.com.ve/especial/nueva-esparta-desata-su-potencial-ecoturistico/", note: "the ruins lie in the open on an island without roads, and were told of in July 2025. Day trips from Punta de Piedras went on to them by boat with a guide in July 2024; whether they run in December 2026 is not known"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nueva_Cádiz"
+  picture: {value: "Ruinas, Cubagua Island (7).jpg", note: "what is left of a rubble wall, in 2008"}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://en.wikipedia.org/wiki/Nueva_Cádiz"
+  - "https://es.wikipedia.org/wiki/Nueva_Cádiz"
+  - "https://de.wikipedia.org/wiki/Nueva_Cádiz"
+  - "https://fr.wikipedia.org/wiki/Nueva_Cádiz_(Cubagua)"
+  - "https://en.wikipedia.org/wiki/Cubagua_Island"
+  - "https://es.wikipedia.org/wiki/Isla_de_Cubagua"
+  - "https://fr.wikipedia.org/wiki/Cubagua"
+  - "https://ultimasnoticias.com.ve/turismo/cubagua-es-historia-y-diversion-bajo-el-sol/"
+  - "https://ultimasnoticias.com.ve/especial/nueva-esparta-desata-su-potencial-ecoturistico/"
+  - "https://ultimasnoticias.com.ve/opinion/por-un-punado-de-perlas/"
+  - "https://elsoldemargarita.com.ve/posts/post/id:235055"
+  - "https://elsoldemargarita.com.ve/posts/post/id:236698"
+  - "https://elsoldemargarita.com.ve/posts/post/id:240128"
+  - "https://commons.wikimedia.org/wiki/File:Ruinas,_Cubagua_Island_(7).jpg"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela"
+  - "https://www.gov.uk/foreign-travel-advice/venezuela/regional-risks"
+unmodelled: []
+notes: |
+  Remains of rubble walls on a bare, rocky shore in the north-east of Cubagua, all that is left of a Spanish town that lived by pearls. It was the first in South America to be made a city.
+  Two men are named as its founder: Giacomo Castiglione (Santiago Castellón), an Italian seaman in Spain's service, about 1500 by the Spanish and French articles, and Cristóbal Guerra, in 1526-1528 by the German one.
+  Fifty adventurers were camped here for the pearls in 1500, by the chronicler Las Casas. A rising of the native people in 1520 drove the settlers out for a time. Once the town was a city, houses of stone from Araya took the place of huts. Water came by boat from the river at Cumaná, and firewood from Margarita. The English article counts 223 Europeans and 700 natives in 1530, and more than 1,500 people around 1535.
+  The pearls were brought up by slaves. Native people were forced to dive, and many died of the inhuman work; Lucayans from the Bahamas and Africans, some of them from Cape Verde and the rivers of Guinea, were enslaved for it after them. The name of the town came to stand for the oppression by the Spanish conquerors (German article).
+  From 1531 the oyster beds gave out, and new ones on the Guajira peninsula drew people away. Fewer than fifty were left in 1539.
+  How it ended is told in different ways: a hurricane, an earthquake with a wave, or both, in 1541 or 1543. The only day given is 25 December 1541. Whether part of the town lies under the sea is disputed too. The English article says so, while guides on the island say that the town never sank.
+  José María Cruxent explored the site in the 1950s and 1960s, and the ruins became a national monument in 1979. The town's coat of arms, stone gargoyles and other finds are in the Museo Nueva Cádiz in La Asunción. The guides also show the hermitage where the image of the Virgin of the Valley is said to have stood before it came to Margarita.
+  The British foreign office advised in November 2026 against all but essential travel to the island, as to every part of Venezuela it did not warn against altogether. For the ruins a hat and comfortable shoes are advised.
+  The town was an area of many buildings, so no single phase of building is stated. The English and German articles' point, 10.8239, -64.1667, lies further west than the one given.

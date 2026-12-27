@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: empanada-de-cazon
+ids: {wikidata: Q142432296}
+statements:
+  name: Empanada de cazón
+  shape: none
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island, source: "https://es.wikivoyage.org/wiki/Isla_de_Margarita"}
+  held_at: {value: mercado-de-conejeros, source: "https://www.venezuelatuya.com/margarita/porlamar.htm", note: "eaten there for breakfast"}
+  picture: {value: "Empanadera de Conejero.jpg", note: "a cook with her empanadas at the market of Conejeros, in April 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://es.wikivoyage.org/wiki/Isla_de_Margarita"
+  - "https://es.wikipedia.org/wiki/Empanada"
+  - "https://es.wikipedia.org/wiki/Estado_Nueva_Esparta"
+  - "https://es.wikipedia.org/wiki/Gastronomía_de_Venezuela"
+  - "https://www.venezuelatuya.com/margarita/porlamar.htm"
+  - "https://ultimasnoticias.com.ve/cocina/empanadas-de-cazon/"
+  - "https://ultimasnoticias.com.ve/nueva-esparta/feria-de-la-empanada-en-juan-griego-deleito-al-publico-con-diversos-sabores/"
+  - "https://elsoldemargarita.com.ve/posts/post/id:137983"
+  - "https://elsoldemargarita.com.ve/posts/post/id:259522/Inauguran-el-Muelle"
+  - "https://commons.wikimedia.org/wiki/File:Empanadera_de_Conejero.jpg"
+unmodelled:
+  - fact: "Stalls in many streets and squares of the island sell it, those of El Valle del Espíritu Santo and La Asunción among the best known"
+    class: one-of-many-places
+    missing: "a dish sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  A half-moon of maize dough filled with stewed cazón, a small shark, and fried until crisp. The fish is shredded and cooked with onion, garlic, sweet pepper and annatto, which colours it.
+  Empanadas are a breakfast in all Venezuela, and the filling of cazón is the one of Margarita. The same stalls fill empanadas with cheese, with meat, or with beans, plantain, meat and cheese together.
+  By Spanish Wikivoyage too much fishing has made the cazón hard to find, and other fish, ray among them, is often used in its place.
+  In Juan Griego the 21st fair of the empanada was held on Holy Saturday of 2025. There was a boulevard of empanada stalls at La Caracola in August 2014, and the one of Pampatar was done up with the seafront by December 2026.

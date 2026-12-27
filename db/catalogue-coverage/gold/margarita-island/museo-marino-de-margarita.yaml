@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-marino-de-margarita
+ids: {wikidata: Q142314374}
+statements:
+  name: Museo Marino de Margarita
+  alias: [Museo Marino, "Museo Marino de la isla de Margarita \"Fernando Cervigón\""]
+  shape: point
+  address: {value: "Bulevar El Paseo, Boca de Río", source: "https://elsoldemargarita.com.ve/posts/post/id:224237"}
+  location: {lat: 10.96617, lon: -64.1782}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Península de Macanao, source: "https://elsoldemargarita.com.ve/posts/post/id:224237"}
+  within: {value: boca-del-rio, source: "https://elsoldemargarita.com.ve/posts/post/id:224237"}
+  stood: {from: "1994", source: "https://elsoldemargarita.com.ve/posts/post/id:224237", note: "the oil company Lagoven had the building made for the museum and gave it, by a decision of 1990"}
+  construction: {from: "1990~", until: "1994", source: "https://elsoldemargarita.com.ve/posts/post/id:224237", note: "between Lagoven's decision and the opening; no page gives the months of the work"}
+  founded: {from: "1994-11-19", source: "https://elsoldemargarita.com.ve/posts/post/id:139283", note: "opened that day by the biologist Fernando Cervigón"}
+  use: {value: museum, from: "1994-11-19", source: "https://elsoldemargarita.com.ve/posts/post/id:139283"}
+  closure:
+    - {from: "2016-11~", until: "2017-08-05", source: "https://elsoldemargarita.com.ve/posts/post/id:193660", note: "for want of money; El Sol de Margarita told of the closing on 23 November 2016 and counted ten months without visitors"}
+    - {from: "2020", source: "https://elsoldemargarita.com.ve/posts/post/id:234682", note: "for the pandemic, after visitors had been counted from January to March; it was still shut on 17 November 2020, when a reopening by the end of the year was only hoped for, and no page read tells of its opening again"}
+  visible: something
+  picture: {value: "Museo Marino de Margarita (Nueva Esparta).jpg", note: "the skeleton of a whale, in January 2007"}
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://elsoldemargarita.com.ve/posts/post/id:139283"
+  - "https://elsoldemargarita.com.ve/posts/post/id:136879"
+  - "https://elsoldemargarita.com.ve/posts/post/id:142688"
+  - "https://elsoldemargarita.com.ve/posts/post/id:179861"
+  - "https://elsoldemargarita.com.ve/posts/post/id:193660"
+  - "https://elsoldemargarita.com.ve/posts/post/id:224237"
+  - "https://elsoldemargarita.com.ve/posts/post/id:234682"
+  - "https://elsoldemargarita.com.ve/posts/post/id:259185"
+  - "https://www.venezuelatuya.com/margarita/museomarino.htm"
+  - "https://www.venezuelatuya.com/margarita/macanao.htm"
+unmodelled: []
+notes: |
+  A museum of the sea and of the island's fishermen. The skeleton of a whale more than 14 metres long stands at the entrance. The rooms show corals, shellfish, stuffed fish and turtles, boats and nets, the diving gear of the pearl fishers, the mangroves of La Restinga, and a model of the lost town of Nueva Cádiz. There are cat sharks, a pool of sea turtles, tanks of live fish and a basin where starfish and sea urchins may be touched.
+  From a window on the upper floor one sees the hills Las Tetas de María Guevara. Nine tenths of the specimens were given by fishermen of Macanao, Punta de Piedras and El Guamache.
+  Fernando Cervigón, a Spanish-born student of fishes, thought of the museum in 1960. The state's development fund gave the first money in 1989. In 2017 the museum took his name. It is held to be cultural heritage of the nation by the Instituto del Patrimonio Cultural (El Sol de Margarita, November 2019).
+  In November 2019 it was open from Wednesday to Sunday, 9:00-16:00. Whether it is open in December 2026 is not known: in November 2026 it helped to arrange a show of model boats in Pampatar, and no page of that year tells of visitors in the museum itself.

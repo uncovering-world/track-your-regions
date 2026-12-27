@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-asuncion
+ids: {wikidata: Q860689}
+statements:
+  name: La Asunción
+  alias:
+    - {value: Villa del Espíritu Santo, until: "", source: "https://es.wikipedia.org/wiki/La_Asunción", note: "an older name"}
+    - {value: Valle de Santa Lucía, until: "", source: "https://es.wikipedia.org/wiki/La_Asunción", note: "an older name"}
+    - {value: La Margarita, until: "", source: "https://es.wikipedia.org/wiki/La_Asunción", note: "an older name"}
+  shape: area
+  outline: {osm: relation/14427471}
+  location: {lat: 11.03333, lon: -63.86278}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > La Asunción
+  founded: {from: "1562", source: "https://es.wikipedia.org/wiki/La_Asunción", note: "by Pedro González Cervantes de Albornoz, when the people of Villa del Espíritu Santo on the coast moved inland; the German article has the year too. Only the box of the Spanish article adds a day, 26 March, which is the day other pages give for Porlamar; the English one has 1565, and the Spanish article on Porlamar has the town moved here about 1567"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/La_Asunción"
+  picture: {value: "Panorámica de la población de La Asunción.jpg", note: "the town with Cerro El Copey behind it, in May 2014"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/La_Asunción"
+  - "https://es.wikipedia.org/wiki/La_Asunción"
+  - "https://de.wikipedia.org/wiki/La_Asunción"
+  - "https://fr.wikipedia.org/wiki/La_Asunción"
+  - "https://es.wikipedia.org/wiki/Porlamar"
+  - "https://www.venezuelatuya.com/margarita/laasuncion.htm"
+  - "https://elsoldemargarita.com.ve/posts/post/id:221312"
+  - "https://elsoldemargarita.com.ve/posts/post/id:139283"
+  - "https://es.wikipedia.org/wiki/Castillo_de_Santa_Rosa_(Venezuela)"
+  - "https://elsoldemargarita.com.ve/posts/post/id:128144"
+unmodelled:
+  - fact: "Juan Bautista Arismendi, a leader of the island's war of independence, was born in La Asunción; the house has been restored"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The politician Luis Beltrán Prieto Figueroa was born in La Asunción in March 1902"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "General Francisco Esteban Gómez, who led the islanders in the battle of Matasiete, died in La Asunción in 1853"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The capital of the state of Nueva Esparta, a quiet town in the green valley of Santa Lucía, with streets kept for people on foot. The cathedral, the old town hall with the museum of Nueva Cádiz and the Plaza Bolívar stand close together, and the castle of Santa Rosa looks down on them. The Galería Artesanal has shops and places to drink a fruit juice (venezuelatuya.com).
+  It was laid out inland for safety from pirates, and all the same French pirates razed it in 1566 and French buccaneers sacked it in January 1677. On 4 May 1810 the province of Margarita joined the movement for independence by an act signed here.
+  It had 33,309 people in 2023 (Spanish article). The Cerro Matasiete, where the islanders beat General Morillo on 31 July 1817, rises beside it, and the road into the national park of Cerro El Copey starts here. Its one beach is Playa Guacuco.

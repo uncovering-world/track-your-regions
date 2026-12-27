@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: diverland
+ids: {wikidata: Q142314362}
+statements:
+  name: Diverland
+  shape: area
+  outline: {osm: way/154771618}
+  location: {lat: 10.9911, lon: -63.81266}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > Pampatar
+  within: {value: pampatar, source: "https://elsoldemargarita.com.ve/posts/post/id:164833"}
+  stood: true
+  use: {value: theme park, source: "https://elsoldemargarita.com.ve/posts/post/id:137652"}
+  visible: something
+  picture: {value: "Rueda Diverland 2.jpg", note: "the big wheel, in February 2014"}
+kinds:
+  theme-parks: {}
+sources:
+  - "https://elsoldemargarita.com.ve/posts/post/id:137652"
+  - "https://elsoldemargarita.com.ve/posts/post/id:164833"
+  - "https://elsoldemargarita.com.ve/posts/post/id:240979/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:246977/a"
+  - "https://en.wikipedia.org/wiki/Nueva_Esparta"
+  - "https://es.wikivoyage.org/wiki/Isla_de_Margarita"
+unmodelled: []
+notes: |
+  A park of mechanical rides at Pampatar, called the most traditional of the island in 2014; no page read gives the year it opened. It then had a roller coaster, a big wheel, a carousel, bumper cars, kart tracks, a house of horrors, mini golf and a maze. The Spanish Wikivoyage puts it in the south of the island, near the airport, with pools and slides, against every other page.
+  Whether it is open in December 2026 is not known. It was running in October 2021, when a social programme of the politician Dante Rivas had brought more than 34,000 children to it in nine months, and El Sol de Margarita recommended it for a weekend on 10 November 2022. No page of 2025 or 2026 speaks of it.

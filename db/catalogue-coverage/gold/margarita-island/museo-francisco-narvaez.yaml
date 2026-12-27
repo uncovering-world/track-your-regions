@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-francisco-narvaez
+ids: {wikidata: Q43018773}
+statements:
+  name: Museo de Arte Contemporáneo Francisco Narváez
+  alias:
+    - Museo Francisco Narváez
+    - Museo de Arte Francisco Narváez
+    - {value: Museo de Arte Contemporáneo de Margarita, until: "", source: "https://elsoldemargarita.com.ve/posts/post/id:139283", note: "the name it was founded under"}
+  shape: point
+  location: {lat: 10.95721, lon: -63.84747}
+  address: {value: "Calle Igualdad, Porlamar", source: "https://elsoldemargarita.com.ve/posts/post/id:139283"}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > Porlamar
+  within: {value: porlamar, source: "https://elsoldemargarita.com.ve/posts/post/id:139283"}
+  stood: {from: "1979~", source: "https://elsoldemargarita.com.ve/posts/post/id:139283", note: "the year the museum was created; the page has the building put up for it"}
+  founded: {from: "1979", source: "https://elsoldemargarita.com.ve/posts/post/id:139283"}
+  use: {value: museum, from: "1979", source: "https://es.wikipedia.org/wiki/Francisco_Narváez", note: "opened"}
+  maker: {value: José Fonturvel, role: architect, source: "https://elsoldemargarita.com.ve/posts/post/id:248209/a"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:258596/a", note: "a group of older people was shown round it in August 2026; no page read gives its hours or a price"}
+  visible: something
+  picture: {value: "Entrada principal del museo.jpg", note: "the entrance, in January 2015"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://elsoldemargarita.com.ve/posts/post/id:139283"
+  - "https://elsoldemargarita.com.ve/posts/post/id:248209/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:238516/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257581/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:258187/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:258596/a"
+  - "https://es.wikipedia.org/wiki/Francisco_Narváez"
+  - "https://en.wikipedia.org/wiki/Francisco_Narváez"
+unmodelled: []
+notes: |
+  The museum of the sculptor Francisco Narváez in the town where he was born. He gave it about 60 of his sculptures and paintings (Spanish article). It shows his sculptures, paintings and prints, and other artists of the island and of Venezuela. It was made for artists of the island who had won the national prize, among them Carlos González Bogen, Ramón Vásquez Brito and Omar Carreño beside himself.
+  It was long neglected and was being brought back from 2021 on. A show of Narváez and his contemporaries, with works by Armando Reverón, Alejandro Otero and Jesús Rafael Soto from its own collection, was opened on 18 February 2023 (El Sol de Margarita). The prizes "Yo Soy Identidad" were to be given in it on 22 March 2026.
+  Another museum of the sculptor is in Caracas, in his last workshop.

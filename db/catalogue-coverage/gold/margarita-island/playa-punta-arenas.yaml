@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: playa-punta-arenas
+ids: {wikidata: Q7203155}
+statements:
+  name: Playa Punta Arenas
+  alias: [Punta Arenas, Punta Arena]
+  shape: area
+  outline: {osm: way/321583236}
+  location: {lat: 10.9753, lon: -64.4054}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Península de Macanao, source: "https://elsoldemargarita.com.ve/posts/post/id:244074"}
+  within: {value: macanao-peninsula, source: "https://es.wikipedia.org/wiki/Playa_Punta_Arenas"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:257682", note: "on the ministry's list of bathing beaches for Holy Week 2026"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Playa_Punta_Arenas"
+  picture: {value: "Punta Arenas.jpg", note: "the sand of the point, in 2008"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Playa_Punta_Arenas"
+  - "https://en.wikipedia.org/wiki/Macanao_Peninsula_Municipality"
+  - "https://www.venezuelatuya.com/margarita/puntaarenas.htm"
+  - "https://www.venezuelatuya.com/margarita/playas.htm"
+  - "https://elsoldemargarita.com.ve/posts/post/id:124887"
+  - "https://elsoldemargarita.com.ve/posts/post/id:136749"
+  - "https://elsoldemargarita.com.ve/posts/post/id:244074"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257682"
+unmodelled: []
+notes: |
+  The westernmost point of the island, about an hour by car from Porlamar, with fine white sand for 1,500 metres and clear, calm water. The point, which gives the place its name, parts two beaches. The southern one has the fishermen's village, sunshades and food; the western one is more apart and has two restaurants, which are good and dearer (venezuelatuya.com, undated).
+  People walk from one to the other, ride the banana boat, and stay for the sunset. Starfish can be seen near the shore; leave them there, as the ministry asks.
+  In April 2022 the beach was cleaned of rubbish, and the road to it was lit again for the first time in ten years.

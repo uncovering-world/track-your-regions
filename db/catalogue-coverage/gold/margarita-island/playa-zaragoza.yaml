@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: playa-zaragoza
+ids: {wikidata: Q142314693}
+statements:
+  name: Playa Zaragoza
+  alias: [Playa Pedro González]
+  shape: area
+  outline: {osm: way/88734951}
+  location: {lat: 11.1188, lon: -63.9348}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Gómez, source: "https://ultimasnoticias.com.ve/nueva-esparta/asfaltan-calles-principales-del-municipio-gomez-en-nueva-esparta/"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:257682", note: "on the ministry's list of bathing beaches for Holy Week 2026"}
+  visible: something
+  picture: {value: "PLAYA ZARAGOZA 04.jpg", note: "a fishing boat on the sand, by March 2006"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.venezuelatuya.com/margarita/playa_zaragoza.htm"
+  - "https://www.venezuelatuya.com/margarita/norte.htm"
+  - "https://ultimasnoticias.com.ve/nueva-esparta/asfaltan-calles-principales-del-municipio-gomez-en-nueva-esparta/"
+  - "https://ultimasnoticias.com.ve/nueva-esparta/consultas-populares-fortalecen-la-faena-pesquera-en-el-estado-nueva-esparta/"
+  - "https://elsoldemargarita.com.ve/posts/post/id:136749"
+  - "https://elsoldemargarita.com.ve/posts/post/id:151090"
+  - "https://elsoldemargarita.com.ve/posts/post/id:190302"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257380"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257682"
+unmodelled: []
+notes: |
+  The beach of the village of Pedro González, 30 minutes from Porlamar and ten from Juan Griego. The water is calm, and there are jet skis, kayaks and flyboards to ride. Behind the sand a shaded promenade is lined with restaurants and guesthouses, where a table can be set out for a meal, and there are small shops and room to park (venezuelatuya.com, undated).
+  One can walk up a small hill to a lighthouse, with a view over this bay and over Puerto Cruz next to it.
+  Fishermen work from the beach, for sardines above all: in 2017 they took more than 15 tonnes in two days nearby. In March 2025 new asphalt was laid on the road to the beach, and in March 2026 160 fishermen were given gear on its promenade.

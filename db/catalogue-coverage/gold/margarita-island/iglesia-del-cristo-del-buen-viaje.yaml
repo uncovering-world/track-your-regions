@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: iglesia-del-cristo-del-buen-viaje
+ids: {wikidata: Q43020252}
+statements:
+  name: Iglesia del Cristo del Buen Viaje
+  alias: [Basílica del Santísimo Cristo del Buen Viaje, Santuario del Santísimo Cristo del Buen Viaje, Iglesia Santísimo Cristo]
+  shape: point
+  location: {lat: 10.99788, lon: -63.79915}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > Pampatar
+  within: {value: pampatar, source: "https://es.wikipedia.org/wiki/Pampatar"}
+  stood: {from: "1748", source: "https://es.wikipedia.org/wiki/Isla_de_Margarita", note: "finished; so too the article on the municipality. The Spanish article on the town has a chapel built in 1773 and a larger church still being built in 1784"}
+  use: {value: church, from: "1748", source: "https://es.wikipedia.org/wiki/Isla_de_Margarita"}
+  access: {value: open, source: "https://ultimasnoticias.com.ve/nueva-esparta/el-cristo-del-buen-viaje-en-camino-a-su-festividad/", note: "hundreds of the faithful were in it on 19 April 2026, when the image was taken down for its feast; a mass was announced in it for 8:00 on 18 March 2026. No page read gives hours for visitors or says how to dress"}
+  visible: something
+  picture: {value: "Fachada principal de la basílica.jpg", note: "the main front, in May 2014"}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://es.wikipedia.org/wiki/Isla_de_Margarita"
+  - "https://es.wikipedia.org/wiki/Municipio_Maneiro"
+  - "https://es.wikipedia.org/wiki/Pampatar"
+  - "https://en.wikipedia.org/wiki/Pampatar"
+  - "https://ultimasnoticias.com.ve/nueva-esparta/el-cristo-del-buen-viaje-en-camino-a-su-festividad/"
+  - "https://ultimasnoticias.com.ve/general/pampatar-celebra-a-su-patrono-el-cristo-del-buen-viaje/"
+  - "https://elsoldemargarita.com.ve/posts/post/id:98548"
+  - "https://elsoldemargarita.com.ve/posts/post/id:218745"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257581/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257890/a"
+unmodelled: []
+notes: |
+  The white church of Pampatar, opposite the castle, and the home of the Cristo del Buen Viaje, the Christ of the Good Voyage. Fishermen commend themselves to him before they put to sea and call him "El Viejo", the Old Man. The bell tower has its stair on the outside, as several churches of the island have.
+  By the legend a ship bound from Spain for Hispaniola was driven here by a storm. Three times it tried to leave and three times the sea rose against it, until the crew found the great image in the hold and left it to the town. The figure is of cedar of Lebanon and the cross of rosewood.
+  The image is taken down from the altar in April. On 3 May the bishop says mass at 10:00 in the Plaza de Armas beside the church, and in the evening the image goes in procession through the streets; in 2026 the feast was to close with another on 10 May.
+  The army officer Antonio de la Espada oversaw the building, by the Spanish article on the island, which also names a fresco of the souls in purgatory by Pedro López, a grandfather of the scholar Andrés Bello. The article on the municipality has it a picture, the gift of the artillery captain Andrés de Berde, which the critic Alfredo Boulton gives to Juan Pedro López (1724 to 1787). The church was first under San Carlos Borromeo.

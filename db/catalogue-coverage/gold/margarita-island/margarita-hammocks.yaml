@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: margarita-hammocks
+statements:
+  name: Hammocks made on the island
+  alias: [Hamacas margariteñas, Chinchorros]
+  shape: none
+  is_class: true
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Gómez, source: "https://elsoldemargarita.com.ve/posts/post/id:180491/a", note: "the municipality of La Vecindad, Tacarigua and Santa Ana, where they are woven; one page puts La Vecindad in the municipality of Marcano"}
+  picture: {rule: "A photograph of a hammock or chinchorro woven on Margarita, best with its weaver at the loom in La Vecindad or Tacarigua", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  regional-crafts: {}
+sources:
+  - "https://elsoldemargarita.com.ve/posts/post/id:139999"
+  - "https://elsoldemargarita.com.ve/posts/post/id:160800"
+  - "https://elsoldemargarita.com.ve/posts/post/id:180491/a"
+  - "https://elsoldemargarita.com.ve/posts/post/id:198627"
+  - "https://elsoldemargarita.com.ve/posts/post/id:241436"
+  - "https://www.venezuelatuya.com/tradiciones/las_hamacas_de_la_vecindad.htm"
+unmodelled:
+  - fact: "They are sold in the shops along the road at Tacarigua and in the weavers' own houses at La Vecindad"
+    class: one-of-many-places
+    missing: "goods sold at an open set of places, none of which has a file"
+notes: |
+  Hammocks woven by the women of a few villages between La Asunción and Juan Griego, a craft that goes from mother to daughter. A hamaca is woven close, a chinchorro is an open net. Fringes and borders carry flowers, names or the words "Recuerdo de Margarita".
+  Tacarigua, on the road from La Asunción to Santa Ana, has a row of shops where one can see the weavers at work; those of La Vecindad are the most famous, and nearly every house there has a loom, a simple frame of four poles.
+  The thread was once spun from the island's own cotton, white, brown and light brown, and Teodora Villarroel still spun hers in December 2015. Now cotton string comes from Valencia on the mainland, and nylon is used too. A piece takes between two and a half and five kilos of thread; one page gives five days of work for it, another 30 to 40.
+  Teodora Villarroel of Santa Ana, a weaver who won the national prize for culture in 2015, died in November 2017. The latest page that shows a weaver at work is of December 2016, and one of October 2017 tells of an association that helped the weavers of Tacarigua, Santa Ana and La Vecindad to organise; how many still weave in December 2026 is not known.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-nueva-cadiz
+ids: {wikidata: Q43016720}
+statements:
+  name: Museo Nueva Cádiz
+  shape: point
+  address: {value: "Plaza Bolívar, La Asunción", source: "https://elsoldemargarita.com.ve/posts/post/id:139283", note: "beside the square"}
+  placed_in: Venezuela > Nueva Esparta > Margarita Island > La Asunción
+  within: {value: la-asuncion, source: "https://elsoldemargarita.com.ve/posts/post/id:139283"}
+  stood: true
+  use:
+    - {value: town hall, until: "", source: "https://elsoldemargarita.com.ve/posts/post/id:139283", note: "the Casa Capitular, seat of the town council under Spain"}
+    - {value: museum, source: "https://elsoldemargarita.com.ve/posts/post/id:139283"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:257276", note: "it had a show of drawings in February 2026; no page read gives its hours or a price"}
+  visible: something
+  picture: {value: "Museo Nva Cádiz 1.jpg", note: "in December 2015"}
+kinds:
+  history-museums: {}
+sources:
+  - "https://elsoldemargarita.com.ve/posts/post/id:139283"
+  - "https://elsoldemargarita.com.ve/posts/post/id:163335/a"
+  - "https://en.wikipedia.org/wiki/La_Asunción"
+  - "https://elsoldemargarita.com.ve/posts/post/id:204468"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257276"
+  - "https://commons.wikimedia.org/wiki/File:Museo_Nva_Cádiz_1.jpg"
+unmodelled: []
+notes: |
+  The museum in the colonial town hall of La Asunción, called after Nueva Cádiz, the Spanish pearl town on the island of Cubagua. No page read gives the year of the house or of the museum.
+  It tells of the pearl fishery of Cubagua with finds and old diving gear, and has colonial armour, religious images and photographs, from 1950 on, of military expeditions to Cubagua. Guides tell the story (El Sol de Margarita, 5 February 2016).
+  The offices were upstairs and a prison on the ground floor, and a figure of Lope de Aguirre, who terrorised the island in 1561, is shown (English article on La Asunción). A room for shows bears the name of Carlos Stohr, a draughtsman of Czech birth who drew the island.
+  In this house the act was signed on 4 May 1810 by which the province of Margarita joined the movement for independence that had begun in Caracas on 19 April.

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: playa-la-pared
+ids: {wikidata: Q31996731}
+statements:
+  name: Playa La Pared
+  alias: [La Pared]
+  shape: area
+  outline: {osm: way/1160554857}
+  location: {value: {lat: 11.05715, lon: -64.32077}, source: "https://www.openstreetmap.org/way/1160554857", note: "a point on the sand; Wikidata's lies some 400 m off the beach"}
+  placed_in: {value: Venezuela > Nueva Esparta > Margarita Island > Península de Macanao, source: "https://elsoldemargarita.com.ve/posts/post/id:136749"}
+  within: {value: macanao-peninsula, source: "https://www.venezuelatuya.com/margarita/macanao.htm"}
+  access: {value: open, source: "https://elsoldemargarita.com.ve/posts/post/id:257682", note: "on the ministry's list of bathing beaches for Holy Week 2026"}
+  visible: something
+  picture: {value: "Playa La Pared. Isla de Margarita, Nueva Esparta, Venezuela..JPG", note: "in October 2010"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.venezuelatuya.com/margarita/macanao.htm"
+  - "https://www.venezuelatuya.com/margarita/playas.htm"
+  - "https://en.wikipedia.org/wiki/Macanao_Peninsula_Municipality"
+  - "https://elsoldemargarita.com.ve/posts/post/id:136749"
+  - "https://elsoldemargarita.com.ve/posts/post/id:257682"
+  - "https://commons.wikimedia.org/wiki/File:Playa_La_Pared._Isla_de_Margarita,_Nueva_Esparta,_Venezuela..JPG"
+  - "https://www.openstreetmap.org/way/1160554857"
+unmodelled: []
+notes: |
+  A quiet beach on the north side of Macanao that few people know, with a small hamlet of fishermen at one end. There are neither sunshades nor vendors, so bring shade and water; there is a restaurant near by (venezuelatuya.com, undated).
