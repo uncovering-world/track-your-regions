@@ -13,7 +13,12 @@ import { experienceColors } from '../../utils/kindColors';
  * A chip per kind: a chosen one says how many works it holds, another how many
  * it would add — "Archaeology +7" on the Louvre opened from Art Museums.
  */
-export function WorkKindChips({ chips, onToggle }: { chips: KindChip[]; onToggle: (kindId: number) => void }) {
+export function WorkKindChips({ chips, onToggle, keyToDots = false }: {
+  chips: KindChip[];
+  onToggle: (kindId: number) => void;
+  /** In its kind's colour, where the works carry `WorkKindDots`: the chip says what a dot means. */
+  keyToDots?: boolean;
+}) {
   return (
     <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', mb: 1 }}>
       {chips.map(chip => {
@@ -28,12 +33,7 @@ export function WorkKindChips({ chips, onToggle }: { chips: KindChip[]; onToggle
             aria-pressed={chip.selected}
             onClick={(e) => { e.stopPropagation(); onToggle(chip.kind.kind_id); }}
             variant={chip.selected ? 'filled' : 'outlined'}
-            sx={{
-              fontWeight: 500,
-              color: colors.text,
-              borderColor: colors.primary,
-              bgcolor: chip.selected ? colors.bg : 'transparent',
-            }}
+            sx={keyToDots ? { color: colors.text, borderColor: colors.primary, bgcolor: chip.selected ? colors.bg : 'transparent' } : undefined}
           />
         );
       })}

@@ -118,7 +118,7 @@ export function ContentsSection({
   if (contents.length === 0) {
     return (
       <Box sx={{ mb: 2 }}>
-        {severalKinds && <WorkKindChips chips={chips} onToggle={toggle} />}
+        {severalKinds && <WorkKindChips chips={chips} onToggle={toggle} keyToDots />}
         {leftFold}
       </Box>
     );
@@ -159,7 +159,7 @@ export function ContentsSection({
       </ButtonBase>
 
       <Collapse in={expanded} timeout="auto">
-        {severalKinds && <WorkKindChips chips={chips} onToggle={toggle} />}
+        {severalKinds && <WorkKindChips chips={chips} onToggle={toggle} keyToDots />}
         {/* Search for large lists */}
         {totalCount > CONTENTS_COLLAPSE_THRESHOLD && (
           <TextField

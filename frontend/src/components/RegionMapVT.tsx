@@ -34,7 +34,6 @@ import { ExperienceMarkers } from './ExperienceMarkers';
 import { WorldExperiencePoints } from './WorldExperiencePoints';
 import { WorldLayerControls } from './regionMap/WorldLayerControls';
 import { MapUnavailable } from './shared/MapUnavailable';
-import { ArtworkPreviewOverlay } from './regionMap/ArtworkPreviewOverlay';
 import { isWebGLAvailable } from '../utils/webgl';
 import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, PLACES_SLOT } from '../constants/atlasStyle';
 import { useRegionMetadata } from './regionMap/useRegionMetadata';
@@ -117,7 +116,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
   );
 
   // Check if in exploration mode (right panel open with experiences)
-  const { artworkPreview, isExploring, setViewBounds, viewToShow, showView } = useExperienceContext();
+  const { isExploring, setViewBounds, viewToShow, showView } = useExperienceContext();
 
   const viewingParentId = divisionLevel(selectedDivision);
   const viewingRegionId = regionLevel(selectedRegion);
@@ -530,9 +529,6 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
           contextLayerCount={contextLayers.length}
         />
       )}
-
-      {/* The work under the pointer, at a size worth looking at, credited. */}
-      <ArtworkPreviewOverlay preview={artworkPreview} />
 
       {/* Which kind the world layer draws (#910) */}
       {world.active && <WorldLayerControls world={world} />}

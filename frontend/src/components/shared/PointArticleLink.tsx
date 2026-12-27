@@ -2,8 +2,8 @@
  * A part's own Wikipedia article, as a word on its row (#1963).
  *
  * A part of a serial site resolved to its own Wikidata item carries that item's
- * article, which a run stores on the part (`wikipedia_url`); a work's row links
- * its article the same way (`ArtworksList.tsx`). An article that is not in
+ * article, which a run stores on the part (`wikipedia_url`); an open work links
+ * its article the same way (`WorkDialog.tsx`). An article that is not in
  * English says its language, "Wikipedia (Türkçe)" (#1964). Nothing is drawn
  * where the part has none, so no row offers a link that leads nowhere. The word
  * stays on screen and the link is named for the part (WCAG 2.5.3): a site's

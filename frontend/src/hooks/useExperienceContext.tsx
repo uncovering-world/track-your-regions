@@ -18,7 +18,7 @@
 
 import { createContext, useContext, useState, useMemo, useCallback, useEffect, useRef, type ReactNode } from 'react';
 import {
-  type Experience, type DrawnGround, type ImageCredit, type ExperienceLocation, type PersonPortrait,
+  type Experience, type DrawnGround, type ExperienceLocation, type PersonPortrait,
 } from '../api/experiences';
 import { sectionRows } from '../components/shared/sectionMarks';
 import { usePastYear } from '../components/shared/pastYear';
@@ -139,23 +139,6 @@ interface ExperienceContextType {
 
   /** The portraits of the people the list names, by their Wikidata item (ADR-0313): a person without one has no key. */
   portraits: Readonly<Record<string, PersonPortrait>>;
-
-  /**
-   * The artwork the pointer is over, shown as an overlay on the map.
-   *
-   * The credit rides with the URL rather than being looked up where the overlay
-   * is drawn, for the same reason the hover store carries one: the map has no
-   * work in scope, and a 500 px photograph with nobody named under it is exactly
-   * what the licence forbids.
-   */
-  artworkPreview: ArtworkPreview | null;
-  setArtworkPreview: (preview: ArtworkPreview | null) => void;
-}
-
-/** A work's picture as the map's overlay needs it: the image, and whose it is. */
-export interface ArtworkPreview {
-  url: string;
-  credit?: ImageCredit | null;
 }
 
 /** Which of a region's places are shown: one kind or every one, and what is left out of them. */
@@ -219,7 +202,6 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
       setNarrowedFor(prev => prev && { ...prev, kinds: new Map([...prev.kinds].map(([name, by]) => [name, { ...by, type: null }])) });
     }
   }, [regionId, placeFilter.kindId]);
-  const [artworkPreview, setArtworkPreview] = useState<ArtworkPreview | null>(null);
   // Held for the region it was measured in: a view belongs to the map that was
   // showing that region, and carrying it into the next one would filter the new
   // list by the old camera for the render before the map moves.
@@ -448,9 +430,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     tailGrounds,
     isCardSettled,
     portraits,
-    artworkPreview,
-    setArtworkPreview,
-  }), [data, isLoading, retryExperiences, experiences, noLonger, regionId, isLeavingRegion, isExploring, viewBounds, setViewBounds, viewToShow, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flight, triggerFlyTo, clearFlyTo, getExperienceById, placeFilter, setPlaceFilter, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, isCardSettled, portraits, listCut, regionCut, artworkPreview]);
+  }), [data, isLoading, retryExperiences, experiences, noLonger, regionId, isLeavingRegion, isExploring, viewBounds, setViewBounds, viewToShow, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flight, triggerFlyTo, clearFlyTo, getExperienceById, placeFilter, setPlaceFilter, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, isCardSettled, portraits, listCut, regionCut]);
 
   return (
     <ExperienceContext.Provider value={value}>

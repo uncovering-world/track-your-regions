@@ -7,7 +7,6 @@
  */
 export const SCREEN_TEXT_ALLOWANCE = {
   // #2443: the visitor's screens
-  'src/components/ExperienceList/ArtworksList.tsx': { breaches: 2, slice: '#2443' },
   'src/components/RegionMapVT.tsx': { breaches: 1, slice: '#2443' },
   'src/components/auth/MapsAppSetting.tsx': { breaches: 2, slice: '#2443' },
   'src/components/discover/ContentTile.tsx': { breaches: 2, slice: '#2443' },
@@ -19,7 +18,6 @@ export const SCREEN_TEXT_ALLOWANCE = {
   'src/components/shared/DenseThumbnail.tsx': { breaches: 1, slice: '#2443' },
   'src/components/shared/MakerList.tsx': { breaches: 1, slice: '#2443' },
   'src/components/shared/PointCard.tsx': { breaches: 1, slice: '#2443' },
-  'src/components/shared/WorkThumbnail.tsx': { breaches: 1, slice: '#2443' },
   'src/utils/approximateLocation.ts': { breaches: 1, slice: '#2443' },
   // #2444: the curator's screens
   'src/components/curation/ApproximatePointsCard.tsx': { breaches: 3, slice: '#2444' },

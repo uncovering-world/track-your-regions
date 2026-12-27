@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { Experience, ExperienceLocation } from '../../api/experiences';
 import { PORTRAIT_SIZE } from '../shared/PersonPortrait';
-import { bestFirst, drawnShape, listRows, PARTS_INITIAL, PHOTO_GAP, placesOf, rowHeight, type Fold, type ListRow } from './wallRows';
+import { drawnShape, PHOTO_GAP } from '../shared/photoRows';
+import { bestFirst, listRows, PARTS_INITIAL, placesOf, rowHeight, type Fold, type ListRow } from './wallRows';
 
 const HERITAGE = 1;
 const MUSEUMS = 2;

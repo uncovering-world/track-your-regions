@@ -7,12 +7,12 @@ import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { preloadCardImage } from '../../utils/imagePreload';
 import { nameInKind } from '../../utils/placeKinds';
 import { ImageCreditLine } from '../shared/ImageCreditLine';
+import { drawnShape, inRow, keptWidth } from '../shared/photoRows';
 import { PlaceTitle } from '../shared/PlaceTitle';
 import { subtitleOf, wordsUnderPerson } from '../shared/lifeWords';
 import { PlaceMarks } from './PlaceMarks';
 import { PAST_PORTRAIT } from './PersonHeader';
 import { PlaceTick } from './PlaceTick';
-import { drawnShape } from './wallRows';
 
 export interface PlaceProps {
   place: ListedPlace;
@@ -61,7 +61,6 @@ const RING = { outline: '3px solid', outlineOffset: 2 } as const;
 
 const Tile = styled(Box)(({ theme }) => ({
   position: 'relative',
-  minWidth: 0,
   '& [data-photo]': { borderRadius: theme.shape.borderRadius },
   '&:hover [data-photo], &[data-hovered] [data-photo]': { ...RING, outlineColor: theme.palette.text.primary },
 }));
@@ -74,9 +73,6 @@ const Photo = styled('img')(({ theme }) => ({
   display: 'block', width: '100%', objectFit: 'cover', objectPosition: '50% 20%',
   backgroundColor: theme.palette.background.shade100,
 }));
-
-/** What a row may grow by to fill the list's width, which it is laid out a little under. A height, so a short row stays level. */
-const HEIGHT_TO_SPARE = 8;
 
 const TWO_LINES = { display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2, overflow: 'hidden', overflowWrap: 'anywhere' } as const;
 const ONE_LINE = { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } as const;
@@ -91,10 +87,6 @@ function wordsOf(place: ListedPlace, ownName: boolean): { spoken: string; title:
   return { spoken: name, title: name, line: subtitleOf(place).subtitle };
 }
 
-/** The widths Commons keeps a photograph at, those a list draws. */
-const KEPT_WIDTHS = [120, 250, 330, 500, 960];
-const keptWidth = (drawn: number): number => KEPT_WIDTHS.find(kept => kept >= drawn) ?? 960;
-
 /** The photograph at the width it is drawn at, and at twice it for a dense screen. */
 function photoSources(place: ListedPlace, width: number): { src: string; srcSet: string } {
   const url = extractImageUrl(place.image_url ?? null) ?? '';
@@ -108,14 +100,12 @@ export const PlaceTile = memo(function PlaceTile({ place: listed, ownName, world
   const { spoken, title, line } = wordsOf(place, ownName);
   const hover = usePlaceHover(place, partIds);
   const shape = drawnShape(place);
-  const width = shape * height;
-  const sources = photoSources(place, width);
+  const sources = photoSources(place, shape * height);
   // A photograph that did not load leaves its frame empty, with nobody credited for it.
   const [failed, setFailed] = useState<string | null>(null);
   const missing = sources.src === '' || failed === sources.src;
   return (
-    // It grows and gives way by its shape, so a row stays level while the list is dragged wider.
-    <Tile {...hover} sx={{ flex: `${shape} ${shape} ${width}px`, maxWidth: shape * (height + HEIGHT_TO_SPARE) }}>
+    <Tile {...hover} sx={inRow(shape, height)}>
       <Open data-place={place.id} onClick={() => onOpen(listed)}>
         {missing
           ? <Photo as="div" data-photo="" sx={{ aspectRatio: shape }} />

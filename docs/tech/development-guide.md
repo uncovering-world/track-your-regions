@@ -410,7 +410,9 @@ components/
 │   ├── inView.ts
 │   ├── CardLocationList.tsx  ← the open card's lists of places, and their caps
 │   ├── LocationRow.tsx       ← one place inside an open card
-│   ├── ArtworksList.tsx
+│   ├── ArtworksList.tsx      ← what a museum holds, as a wall of pictures
+│   ├── WorkTile.tsx
+│   ├── WorkDialog.tsx        ← one work, large, and the way to the next
 │   ├── VisitedStatusButton.tsx
 │   ├── TailRow.tsx           ← Discover's row for a crowded city's tail
 │   └── utils.ts
@@ -431,7 +433,6 @@ components/
 │   ├── useWorldPointInteractions.ts ← a world pin's card, ring and way in
 │   └── useMarkerInteractions.ts ← the map's own listeners: card, ring, click
 ├── regionMap/                ← what came out of RegionMapVT: its hooks, and what it draws over the map
-│   ├── ArtworkPreviewOverlay.tsx ← the work under the pointer, at a size worth looking at
 │   ├── HoverPreviewCard.tsx  ← names what the pointer is over, over the map
 │   ├── HoveredRegionTooltip.tsx ← names the region under the pointer; its own store subscriber
 │   ├── WorldLayerControls.tsx ← which kind the world map draws
