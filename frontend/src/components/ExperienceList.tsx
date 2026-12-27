@@ -24,15 +24,15 @@ import { useListInView } from './ExperienceList/useListInView';
 import { useReading } from './ExperienceList/useReading';
 import { useUnfoldedWholes } from './ExperienceList/useUnfoldedWholes';
 import { partsUnderWholes } from '../utils/partsUnderWholes';
-import { listRows, placesOf, rowHeight, type ListRow } from './ExperienceList/wallRows';
+import { listRows, PHOTO_GAP, placesOf, rowHeight, type ListRow } from './ExperienceList/wallRows';
 import { LazyAddExperienceDialog } from './shared/lazyCurationDialogs';
 import { LazyVisitDateLine, LazyVisitRemovedLine } from './shared/lazyVisitTrips';
 import { ReadFailedNote } from './shared/ReadFailedNote';
 import { LoadingSpinner } from './shared/LoadingSpinner';
 import { VirtualRow } from './shared/VirtualRow';
 
-/** A panel this wide or wider holds three photographs side by side. */
-const THREE_ABREAST = 480;
+/** The list is laid out anew when its width moves by this much, not at every pixel of a drag: a row fills what is left. */
+const WIDTH_STEP = 8;
 
 /**
  * The region's places (ADR-0314): what to list, and one list of it, the best known first and
@@ -87,17 +87,16 @@ export function ExperienceList() {
     if (!next.delete(qid)) next.add(qid);
     return next;
   }), []);
-  const columns = width !== null && width >= THREE_ABREAST ? 3 : 2;
-  const isDrawn = hasBeenSeen && width !== null;
+  const laidOut = width === null ? null : Math.floor(width / WIDTH_STEP) * WIDTH_STEP;
   const rows = useMemo(
-    () => (isDrawn ? listRows({ places: inView.listedExperiences, kindId, columns, folds, foldedPeople, wholes }) : []),
-    [isDrawn, inView.listedExperiences, kindId, columns, folds, foldedPeople, wholes],
+    () => (hasBeenSeen && laidOut !== null ? listRows({ places: inView.listedExperiences, kindId, width: laidOut, folds, foldedPeople, wholes }) : []),
+    [hasBeenSeen, laidOut, inView.listedExperiences, kindId, folds, foldedPeople, wholes],
   );
 
   const virtualizer = useVirtualizer({
     count: rows.length,
     getScrollElement: () => scrollRef.current,
-    estimateSize: index => rowHeight(rows[index], width ?? 0),
+    estimateSize: index => rowHeight(rows[index]),
     getItemKey: index => rows[index]?.key ?? index,
     overscan: 3,
   });
@@ -226,8 +225,8 @@ function DrawnRow({ row, place, portraits, foldedPeople, onTogglePerson, partIds
   const partsProps = ({ id }: ListedPlace) => ({ partIds: partIdsOf(id), isUnfolded: unfolded.has(id) });
   switch (row.kind) {
     case 'tiles': return (
-      <Box sx={{ display: 'grid', gridTemplateColumns: `repeat(${row.columns}, minmax(0, 1fr))`, columnGap: 1.75, pt: 0.5, pb: 2.25 }}>
-        {row.places.map(shown => <PlaceTile key={shown.id} place={shown} large={row.columns === 2} {...place} {...partsProps(shown)} />)}
+      <Box sx={{ display: 'flex', columnGap: `${PHOTO_GAP}px`, pt: 0.5, pb: 2.25 }}>
+        {row.places.map(shown => <PlaceTile key={shown.id} place={shown} height={row.height} {...place} {...partsProps(shown)} />)}
       </Box>
     );
     case 'place': return <PlaceRow place={row.place} {...place} {...partsProps(row.place)} />;
