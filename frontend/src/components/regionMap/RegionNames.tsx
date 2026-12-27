@@ -154,7 +154,7 @@ function nameLayer(mode: keyof typeof MAP): SymbolLayerSpecification {
     paint: {
       'text-opacity': dawning,
       'text-color': ['case', ['get', 'been'], c.beenName, c.name],
-      'text-halo-color': ['case', ['get', 'been'], c.beenHalo, c.halo], 'text-halo-width': 1, 'text-halo-blur': 0.8,
+      'text-halo-color': ['case', ['get', 'been'], c.beenHalo, c.halo], 'text-halo-width': 1.6, 'text-halo-blur': 1.2,
     },
   };
 }
