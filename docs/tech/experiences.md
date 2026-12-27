@@ -7431,6 +7431,41 @@ code `famous-life` with the people and their list, `none` where nobody is on one
 badge. A held house whose article went unread is left as it is, and a new one waits for the next run, as a
 marker does; the closing line counts both and says why.
 
+**What people's biographies tell** (`biographies.ts`,
+[ADR-0336](../decisions/0336-where-a-famous-person-lived-and-worked-is-read-in-their-biographies.md)). Picasso's studio in the
+Bateau-Lavoir has no marker and is no house museum, and the article about the Ritz says little of Coco Chanel. The article about
+the person names both. A run reads the two longest Wikipedia articles of each person of the world list from the copy a build keeps
+([dumps.md](dumps.md#the-articles-about-famous-people)).
+
+- **The places** (`linkedPlaces`, `biographyPlaces.ts`) are what the articles link, redirects followed, where the local Wikidata
+  copy says it is a building or a site with a point on earth. A country, a town, an island, a street, a square, a monument, a
+  cemetery and a tomb are none (`sitesAmong`, and the tomb by `homePlaces`).
+- **The passages** (`BiographyText` in `biographyText.ts`): up to five that name the place, with the heading above them and, after
+  the first, the next paragraph. Up to three are where it is linked. The rest are where it is named later without a link, by a
+  title or by the words of a link, in any ending: the Tower of London, where Anne Boleyn's article comes back to it at her death.
+  Words that many places' titles in that edition have (`sharedWords`, `SHARED_AT`), such as palace, Schloss or собор, name no
+  place by themselves, so no language has a list of its own. Where both articles name a place, the passages of the longer come
+  first and those of the other fill the five.
+- **The question** (`services/jev/biographyQuestion.ts`), one call a person and place. Does the text mean this very place, told
+  to Jev with its kind, town and country? Vlad the Impaler's article means Visegrád and links Vyšehrad. What ties the person to
+  it: a part of their life, a visit, something after their death, or another thing? And does it tell of each of the five acts?
+  A place is taken where the first two are at 0.5 or more (`SAME_AT`, `LIFE_AT`) and an act other than studying is at 0.6 or more
+  (`TOLD_AT`). The bars are laid over the kept answers, rows of `workbench.life_biography_readings`. A pair is asked again only
+  when the description, the passages, the question or the model changes.
+- **What it does to a place.** The person joins whoever the house's article and the statements name there, before
+  `chooseHomes` chooses, and what each source says they did is united. The first question on a namesake is not asked of them, since
+  the article is about them; where the house's own article means a namesake, the biography still counts.
+- **Of two places told of one person, one inside the other, the nearer to the life stays** (`withoutParts`): Michelangelo is at
+  the Sistine Chapel and not at its ceiling (`P361`, `P276`), and Benedict XVI at the monastery and not in the gardens around it,
+  since a park or a garden gives way to the building in it. A person whom the house's article or a statement names there stays at both.
+- **What could not be read stands.** Without the copy the run goes on, says so in its closing line, and leaves every place held by
+  a biography. So does a place whose question went unanswered, or whose person's article the copy no longer holds. A new place waits.
+- A place that only biographies tell of is not among those a build of the houses' articles looks for (`candidateHomes`).
+
+The question was measured on 300 places that the Russian articles of 90 people link. It took 51: 43 right, 7 on the
+line and 1 wrong. The closing line says how many places the biographies name, how many are part of a life, what the asking cost
+and how many are left for the next run.
+
 **Whether the article means them** (`chooseCheckedHomes` in `namesakes.ts`,
 [ADR-0317](../decisions/0317-a-house-is-given-to-a-person-only-where-its-article-means-them-and-no-namesake.md)). A listed person is found by
 their name, and the first question gives the name alone, so it lets the musician Prince into the palaces of princes and the
@@ -7475,15 +7510,16 @@ too. The answers are rows of `workbench.life_home_act_readings`. A house where t
 out as a marker is (`withoutStudies`, ADR-0294 decision 6), unless it is the museum of one of them
 (`isTheirMuseum`): a museum by its class with a word of their name in an article's title. The closing line counts those left out.
 
-**What a run spends.** It stops asking Jev at 0.50 US dollars, at the full price, over both calls (`RUN_LIMIT_USD` in `service.ts`,
+**What a run spends.** It stops asking Jev at 0.50 US dollars, at the full price, over all its calls (`RUN_LIMIT_USD` in `service.ts`,
 `RunSpend` in `services/jev/jevSpend.ts`), beside the AI spending limit. `askPairs` counts each call and, once the sum is spent,
 asks nothing more: what was answered is kept, new houses left unread wait, held ones stand, and the next run goes on from there.
 The dozen calls under way at that moment are still paid for. The closing line says how many calls the run made and what they
 cost, or that Jev was asked nothing. The first preview, over the whole copy, made 17,682 calls for 0.98 US dollars, so a first
-reading takes two runs or three.
+reading takes two runs or three. The biographies are asked about after the houses' articles. Two articles of each of 500 people name
+9,281 places (2027-01-02), about 0.80 US dollars by what such a call cost when the question was measured, so they take another run or two.
 
 **What is written** (`service.ts`). *Commemorates* names the people, `via` `life-house`, each `read_from`
-`article` or `statement`. The id of an early Wikidata statement begins with a small `q`; every source's is
+`article`, `statement` or, where neither names them, `biography`. The id of an early Wikidata statement begins with a small `q`; every source's is
 written with the capital the table holds (`withStatementIds` in `upsertParamsTidy.ts`), and one of no such shape fails the
 place in a preview as in the run. The name, the point, the picture and the article come from the subset, as any
 Wikidata place's do; a house with no English label is called by its article's title. A house Wikidata names no picture of
@@ -10300,7 +10336,7 @@ keys of its metadata, which a `CHECK` refuses them as. `experience_subject_lines
 the item, the label, the article (the English one, or a famous person's in another language where there is no English one), who they were
 (`description`, read by Famous people's markers' run and a curator's search alone), the role (below), the source whose run read it (or the
 curator's, 11), and where it was read (`read_from`, `SUBJECT_READ_FROM`). A subject read from a marker's
-map tag or from a photo beside it, a house's article or the person's own statement also holds what they did there: `acts`, a list of `LIFE_ACTS`, and `near`, both null until a run
+map tag or from a photo beside it, a house's article, the person's own statement or their biography also holds what they did there: `acts`, a list of `LIFE_ACTS`, and `near`, both null until a run
 reads them, and `from_year` and `until_year`, each null where nothing read says it. A curator's *Commemorates* list holds them where the curator says them, and every other
 subject holds null:
 
@@ -10312,6 +10348,7 @@ subject holds null:
 | `map-tag` | the `subject:wikidata` tag of the marker's OpenStreetMap object | Ada Lovelace's plaque in London |
 | `photo` | the same tag, and how a photo of Commons beside a marker without words is filed (ADR-0294) | Albert Einstein's board in Berlin |
 | `article` | the Wikipedia article of a famous person's house, in any edition | the Casa Azul: Frida Kahlo |
+| `biography` | a Wikipedia article about the person that names the place (ADR-0336) | the Bateau-Lavoir: Pablo Picasso |
 | `curator` | a curator's list | Big Vishnu's *Depicts: Vishnu, Garuda* |
 
 Where a subject was read is decided once the reading is done (`provenanceOf` in
@@ -11534,7 +11571,7 @@ by what it read:
   of its questions named and puts it to the rule's own tests: the National Palace Museum in Taipei is
   `not-archaeology-museum` with no find held.
 - **Famous people's places** say `only-studied`, `no-part-of-life`, or `beside-their-place` with the
-  other place and how far it is (`whyMarkersOut`, `lifeMarkers/whyOut.ts`; `whyHomesOut`,
+  other place and, for a marker, how far it is (`whyMarkersOut`, `lifeMarkers/whyOut.ts`; `whyHomesOut`,
   `lifeHomes/service.ts`). A marker the layer no longer names is looked up on the map: the object
   gone, mapped as something else, or naming nobody listed (`gone-from-source`). A marker whose words
   went unread keeps the reason it had. A marker the house join stands down gets `beside-their-place`

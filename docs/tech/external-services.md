@@ -245,7 +245,8 @@ and is switched off in June 2027, and its hostname does not move over.
   `ai-input=no` signal would stop it, and enwiki states none; the robots check is asked of each
   edition's host it reads. Up to 1,500 characters of a house's opening, or 4,000 of its whole article,
   in the edition it is read in, are sent to Jev by a run of Famous people's houses (ADR-0293), read
-  from the search indexes on dumps.wikimedia.org and not from an edition's host (ADR-0300). The World
+  from the search indexes on dumps.wikimedia.org and not from an edition's host (ADR-0300). So are up to
+  five passages of a famous person's biography that name a place, read from the monthly dumps on the same host (ADR-0336). The World
   Heritage run reads up to five articles of an extended site, whatever their editions, and one of each part of a short list, whole
   as wikitext (`fetchWholeArticles`, 20 pages an ask, kept in `workbench.article_texts` and renewed as
   the leads are), and sends the passages that tell when a part joined to Jev, at most 45,000 bytes a
@@ -523,7 +524,9 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
   calls of some 950 tokens (2026-12-23, scaled from 162 places), and one more call for each person admitted; the
   first preview made 17,682 calls in all, for 0.98 US dollars at the full price (2026-12-24). A
   later run asks only of a text that changed. The second call asks too whether the article means that person or a
-  namesake (ADR-0317), and a run stops asking at 0.50 US dollars (`RUN_LIMIT_USD`). A World Heritage run writes the year each part of an extended
+  namesake (ADR-0317), and a run stops asking at 0.50 US dollars (`RUN_LIMIT_USD`). The same run asks one call of
+  each place a famous person's biography links (ADR-0336), 9,281 calls over two articles of each of 500 people (2027-01-02),
+  about 0.80 US dollars by what such a call cost when the question was measured, spread over two or three runs by that limit, and admits a place on the answer: of 300 read by hand it took 51, 43 right, 7 on the line and 1 wrong. A World Heritage run writes the year each part of an extended
   site joined on its reading (ADR-0322), some 770,000 tokens in 74 calls on its first run and only what
   changed after it. Its output was evaluated independently before that use, on 2026-12-24 against a
   reference of 996 parts: 858 years right, 1 wrong, 75 left not known and 1 the reference is silent on, of the 935 asked about. A

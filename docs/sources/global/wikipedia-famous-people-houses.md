@@ -25,7 +25,7 @@ terms:
   agent_rests_on: "site-access.md has the wikis' pages; the articles come from the published dumps"
   program: allowed
   program_rests_on: "dumps.wikimedia.org is published for download, three connections a client (external-services.md)"
-  model: "up to 4,000 characters of an article are sent to Jev"
+  model: "up to 4,000 characters of an article about a house, or five passages of the articles about a person, are sent to Jev"
 access:
   mode: dump
   format: "Wikimedia's weekly search indexes, `<wiki>_content`: JSON lines in bzip2 files"
@@ -67,6 +67,11 @@ what the reading was measured on.
   one whose article does not say that the person lived there, as Jan Matejko's manor in Kraków.
 - **Access: 1.** The articles come in about 170 GB of files, so the copy cut from them is renewed rarely
   ([ADR-0300](../../decisions/0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md)).
+
+**The articles about the people** are read too, for the places they link
+([ADR-0336](../../decisions/0336-where-a-famous-person-lived-and-worked-is-read-in-their-biographies.md)): the two longest of each
+person of the world list, from Wikimedia's monthly dumps, under the same terms. Of 43 right places among 300 read by hand, 28 were
+news to the catalogue. A place a biography names and never links is not found.
 
 ## What the reading settles
 
