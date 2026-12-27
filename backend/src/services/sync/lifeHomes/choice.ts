@@ -1,22 +1,37 @@
 /**
  * Which houses become places, and whose they are (ADR-0293 decisions 2 and 3).
  *
- * - **A listed person is enough**, named by their own statement or by the
- *   house's article.
+ * - **A listed person is enough**, named by their own statement, by the
+ *   house's article or by their biography (ADR-0336).
  * - **Anybody else needs a house known of its own**, with an article in
  *   `KNOWN_HOUSE_WIKIS` Wikipedias or more.
  * - **Where a listed person is among them, the house is theirs alone.** Sabarmati
  *   Ashram is Gandhi's, though his family lived there too.
  * - **A tomb is no such place**, whatever names it.
  * - **A house whose article could not be read stands where the source holds it,**
- *   and so does one held for somebody the Wikidata copy no longer knows. A new one
- *   enters by a person's statement alone, and waits where it has none.
+ *   and so does one held for somebody the Wikidata copy no longer knows, or whose
+ *   biography went unread. A new one enters by a person's statement or biography
+ *   alone, and waits where it has neither.
  */
 
+import type { LifeAct } from '@tyr/shared/commemorates';
 import type { ListedPerson } from '../../famousPeople/people.js';
 import type { ReadArticle } from '../../jev/homeQuestion.js';
 import { KNOWN_HOUSE_WIKIS, namedAfter } from './candidates.js';
 import type { LifeStatement } from './statements.js';
+
+/** What a person's biographies tell of a place: that their life went on there, and what they did. */
+export interface BiographyLife {
+  person: string;
+  acts: readonly LifeAct[];
+}
+
+/** What the biographies that name a place tell of it. */
+export interface ToldOfPlace {
+  lives: readonly BiographyLife[];
+  /** Whether any of them went unread. */
+  unread: boolean;
+}
 
 /** A place that may be a home, as the subset and the people's statements know it. */
 export interface HomePlace {
@@ -27,6 +42,8 @@ export interface HomePlace {
   /** A museum, of any class of one. */
   museum: boolean;
   statements: readonly LifeStatement[];
+  /** Absent where no biography names it. */
+  biographies?: ToldOfPlace;
 }
 
 /** Somebody whose life the place was part of. */
@@ -35,8 +52,10 @@ export interface HomeLife {
   name: string;
   list: ListedPerson['list'] | null;
   statements: readonly LifeStatement[];
-  /** The text that says so; null where only their statement does. */
+  /** The text about the house that says so; null where only their statement or their biography does. */
   article: ReadArticle | null;
+  /** What their biography tells of it; absent where it tells nothing. */
+  biography?: BiographyLife;
 }
 
 /**
@@ -56,7 +75,7 @@ export interface ChosenHome {
 
 export interface HomeChoice {
   chosen: ChosenHome[];
-  /** Held houses that could not be read, or whose person the Wikidata copy no longer holds: they stand. */
+  /** Held houses that could not be read, or a biography that names them, or whose person the Wikidata copy no longer holds: they stand. */
   standing: HomePlace[];
   /** New houses Jev did not answer of: the next run asks again. */
   waiting: number;
@@ -84,6 +103,10 @@ function livesOf(place: HomePlace, read: Exclude<ArticleLives, string>, listed: 
       statements: [...(known?.statements ?? []), statement],
     });
   }
+  for (const biography of place.biographies?.lives ?? []) {
+    const { person } = biography;
+    said.set(person, { person, name: person, article: null, list: null, statements: [], ...said.get(person), biography });
+  }
   const everyone = [...said.values()].map(life => {
     const person = listed.get(life.person);
     return person ? { ...life, name: person.name, list: person.list } : life;
@@ -108,15 +131,16 @@ export function chooseHomes(
     if (place.tomb) continue;
     const said = read.get(place.item) ?? [];
     const unread = typeof said === 'string';
+    const unheard = place.biographies?.unread ?? false;
     const heldFor = held.get(place.item);
     // Whoever else the article names: a house held for somebody the copy no longer knows is not read whole.
-    if (heldFor && (unread || heldFor.some(person => unknown.has(person)))) {
+    if (heldFor && (unread || unheard || heldFor.some(person => unknown.has(person)))) {
       choice.standing.push(place);
       continue;
     }
     const lives = livesOf(place, unread ? [] : said, listed);
     if (lives.length > 0) choice.chosen.push({ place, lives });
-    else if (said === 'unread') choice.waiting += 1;
+    else if (said === 'unread' || unheard) choice.waiting += 1;
     else if (said === 'no-article') choice.noArticle += 1;
   }
   return choice;

@@ -319,11 +319,12 @@ function placePhotosSentence({ given, unread }: PlacePhotosTally): string {
   return unread === 0 ? shown : `${shown}. Places without a picture that copy was not looked through for: ${unread}, which the next build of it does`;
 }
 
+const costOf = (usd: number): string => (usd > 0 && usd < 0.01 ? 'less than $0.01' : `$${usd.toFixed(2)}`);
+
 /** What the run asked Jev and paid, said where it asked nothing too: "Jev was asked 5300 times for $0.22, of the $0.50 a run may spend". */
 function jevCostSentence({ calls, usd, limitUsd }: Pick<LifeHomesTally, 'calls' | 'usd' | 'limitUsd'>): string {
   if (calls === 0) return '. Jev was asked nothing';
-  const cost = usd > 0 && usd < 0.01 ? 'less than $0.01' : `$${usd.toFixed(2)}`;
-  return `. Jev was asked ${calls} ${calls === 1 ? 'time' : 'times'} for ${cost}, of the $${limitUsd.toFixed(2)} a run may spend`;
+  return `. Jev was asked ${calls} ${calls === 1 ? 'time' : 'times'} for ${costOf(usd)}, of the $${limitUsd.toFixed(2)} a run may spend`;
 }
 
 /** What a run changes of the addresses one source gives, for its closing line; nothing where that is nothing. */
@@ -333,6 +334,15 @@ function addressSentence(from: string, { gained, changed, lost }: AddressTally):
 
 const addressesSentence = (tally: SyncProgress['addresses']): string =>
   (tally ? addressSentence('Wikidata', tally.wikidata) + addressSentence('the map', tally.osm) : '');
+
+/** What the run read in people's biographies, and what is left of them for the next: "Places the biographies of famous people name: 2600, 390 of them part of the life, for $0.26". */
+function biographiesSentence(tally: LifeHomesTally['biographies'], why: string): string {
+  if (tally === null) return '. The biographies of famous people were not read, as their copy is not built under Public Dumps';
+  const { pairs, taken, unread, usd } = tally;
+  const paid = usd === 0 ? '' : `, for ${costOf(usd)}`;
+  const left = unread === 0 ? '' : `. Of them ${unread} left for the next run${why}`;
+  return `. Places the biographies of famous people name: ${pairs}, ${taken} of them part of the life${paid}${left}`;
+}
 
 /**
  * What Famous people's houses read of the articles, for the run's closing line,
@@ -345,7 +355,7 @@ export function lifeHomesSentence(tally: LifeHomesTally | undefined): string {
   const standing = tally.standing === 0 ? '' : `. Houses left as they are, as this run could not tell whose they were: ${tally.standing}`;
   const why = tally.why === null ? '' : `, as ${UNREAD_AS[tally.why]}`;
   // The reason stands with what it left for the next run, and by itself where that is nothing.
-  const alone = why === '' || tally.waiting + tally.actsUnread > 0 ? '' : `. Articles left unread${why}`;
+  const alone = why === '' || tally.waiting + tally.actsUnread + (tally.biographies?.unread ?? 0) > 0 ? '' : `. Articles left unread${why}`;
   const waiting = tally.waiting === 0 ? '' : `. New places left unread${why}: ${tally.waiting}, which the next run reads`;
   const noArticle = tally.noArticle === 0 ? '' : `. New places whose article the copy does not hold: ${tally.noArticle}. `
     + 'They wait for a newer copy';
@@ -355,7 +365,7 @@ export function lifeHomesSentence(tally: LifeHomesTally | undefined): string {
   const undrawn = tally.undrawn === 0 ? '' : `. Houses left out, as nobody there is on a list or draws a traveller by what they did: ${tally.undrawn}`;
   const unknown = tally.unknown === 0 ? '' : `. Linked articles not asked about, as the Wikidata copy does not hold them: ${tally.unknown}`;
   const addresses = addressesSentence(tally.addresses);
-  return `${read}${unknown}${namesakes}${posts}${undrawn}${studiedSentence(tally.studied)}${standing}${alone}${waiting}${noArticle}${acts}${addresses}${jevCostSentence(tally)}${placePhotosSentence(tally.photos)}`;
+  return `${read}${biographiesSentence(tally.biographies, why)}${unknown}${namesakes}${posts}${undrawn}${studiedSentence(tally.studied)}${standing}${alone}${waiting}${noArticle}${acts}${addresses}${jevCostSentence(tally)}${placePhotosSentence(tally.photos)}`;
 }
 
 /** Why the parts of some extended sites were left unread. */

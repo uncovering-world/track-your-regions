@@ -58,7 +58,7 @@ export function noticeOf(
  * a part missing; or an update of the app.
  */
 function rebuildNotice(built: boolean, kind: CopyKind, meanwhile: string) {
-  if (!built) return { says: 'There is no copy yet. Nothing that reads it can run.', action: 'Build', costs: meanwhile };
+  if (!built) return { says: 'There is no copy yet. An update that needs it cannot run.', action: 'Build', costs: meanwhile };
   // A copy that follows another is rebuilt by its own schedule, where that is on (`followerStale`).
   const starts = kind.schedule.everyDays === null ? 'Its schedule is off, so this waits for Update.' : 'Its schedule starts this by itself.';
   if (kind.inputsMoved) {

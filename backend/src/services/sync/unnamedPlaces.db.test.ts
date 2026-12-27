@@ -61,7 +61,7 @@ describe('why a place a Wikidata kind holds is out', () => {
   it('says nothing of an item to a record that is none: a cast stood by a statement, or one a curator wrote', async () => {
     const [cast, written] = [`${BRIDGE}$7aa67150-4bde-58b7-c2eb-17ae6f3926e0`, 'curator-9-1790000000000'];
     expect(await whyPlacesOut([row(cast, under), row(written)], true, kind)).toEqual(new Map([[cast, under]]));
-    expect(await whyHomesOut([row(written)], { places: [], studied: new Map() })).toEqual(new Map());
+    expect(await whyHomesOut([row(written)], { places: [], studied: new Map(), gaveWay: new Map() })).toEqual(new Map());
   });
 
   it('keeps a reason of the rule, never one that said nothing or was a change since undone', async () => {
@@ -79,14 +79,15 @@ describe('why a place a Wikidata kind holds is out', () => {
 });
 
 describe('why a house of a famous person is out', () => {
-  it('is its lost item, its tomb, its school years, or that nothing says a life was lived there', async () => {
+  it('is its lost item, its tomb, its school years, the whole it is a part of, or that nothing says a life was lived there', async () => {
     const place = (item: string, tomb: boolean) => ({ item, tomb }) as HomePlace;
     const [tomb, school, other] = [place(BRIDGE, true), place(BRIDGE, false), place(BRIDGE, false)];
-    const reason = async (item: string, places: HomePlace[], studied: [string, string[]][] = []) =>
-      (await whyHomesOut([row(item)], { places, studied: new Map(studied) })).get(item);
+    const reason = async (item: string, places: HomePlace[], studied: [string, string[]][] = [], gaveWay: [string, string][] = []) =>
+      (await whyHomesOut([row(item)], { places, studied: new Map(studied), gaveWay: new Map(gaveWay) })).get(item);
     expect((await reason(GONE, []))?.code).toBe('gone-from-source');
     expect(await reason(BRIDGE, [tomb])).toEqual(why('not-this-kind', { label: 'tomb' }));
     expect(await reason(BRIDGE, [school], [[BRIDGE, ['Stefan Zweig']]])).toEqual(why('only-studied', { people: ['Stefan Zweig'] }));
+    expect(await reason(BRIDGE, [other], [], [[BRIDGE, 'Q2943']])).toEqual(why('beside-their-place', { into: 'Q2943', intoLabel: null, offered: true }));
     expect(await reason(BRIDGE, [other])).toEqual(why('no-part-of-life', { readFrom: 'article' }));
   });
 });

@@ -31,7 +31,7 @@ export function besideTheirPlace(at: Pick<Placed, 'lon' | 'lat'>, place: Placed,
 }
 
 /** What each of the records is called and whether it is offered, once the run has written them. */
-async function knownPlaces(refs: readonly string[]): Promise<Map<string, { name: string; offered: boolean }>> {
+export async function knownPlaces(refs: readonly string[]): Promise<Map<string, { name: string; offered: boolean }>> {
   if (refs.length === 0) return new Map();
   const { rows } = await pool.query<{ ref: string; name: string; offered: boolean }>(
     `SELECT m.external_id AS ref, e.name, ${membershipAdmittedSql('m')} AS offered

@@ -54,6 +54,7 @@ const store: HomeReadingStore = {
   kept: async () => [], keep: async () => undefined,
   keptActs: async () => kept.flatMap(({ person, key, reading }) => (reading ? [{ person, key, reading }] : [])),
   keepActs: async (row) => { kept.push(row); },
+  keptBiographies: async () => [], keepBiography: async () => undefined,
 };
 const describedBy = (words: Record<string, string>) => vi.fn(async (people: readonly string[]) =>
   new Map(people.map((person): [string, WhoTheyWere] => [person, { articleUrl: null, description: words[person] ?? null }])));
@@ -121,6 +122,18 @@ describe('a namesake at a house (ADR-0317)', () => {
   it('lets a held house go whose only person was a namesake', async () => {
     expect(await choose([place('Kensington')], [says('Kensington', [PRINCE, 'Prince'])], { held: ['Kensington'] }))
       .toMatchObject({ whose: {}, standing: [], waiting: 0, namesakes: 1 });
+  });
+
+  it('keeps whoever their own biography brings there, though the house\'s article means another or was not read (ADR-0336)', async () => {
+    const told = { biographies: { lives: [{ person: WILLIAM_IV, acts: ['lived' as const] }], unread: false } };
+    const read = [says('Sanssouci', [WILLIAM_IV, 'William IV'])];
+    expect(await choose([place('Sanssouci', told)], read)).toMatchObject({ whose: { Sanssouci: ['William IV'] }, namesakes: 1 });
+    kept.length = 0;
+    vi.mocked(askJevChoices).mockRejectedValue(new Error('Jev is down'));
+    expect(await choose([place('Sanssouci', told)], read)).toMatchObject({ whose: { Sanssouci: ['William IV'] }, actsUnread: 1 });
+    expect(await choose([place('Sanssouci')], read)).toMatchObject({ whose: {}, waiting: 1 });
+    // What the article said they did there before is on the card: it stands until the article is read again.
+    expect(await choose([place('Sanssouci', told)], read, { held: ['Sanssouci'] })).toMatchObject({ whose: {}, standing: ['Sanssouci'] });
   });
 
   it('keeps Gagarin at the museum whose article does not link him', async () => {
