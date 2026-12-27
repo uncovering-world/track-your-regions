@@ -457,7 +457,7 @@ describe("a whole's count after a statement makes it a part (ADR-0246 decision 3
   it('counts only the stretches the list names, never a claimed part, and a group of stretches by its listed ones', async () => {
     // The wall is a leaf of the site now, and the group's stretches are the site's own.
     expect(await leafCount(P.site)).toBe(4);
-    // The group of two stretches, now below the site whose list names them: "? of 2", as Hadrian's Wall reads "? of 182".
+    // The group of two stretches, now below the site whose list names them: "At least 1 of 2 places", as Hadrian's Wall reads "Some of 182 places".
     expect(await leafCount(P.groupWall)).toBe(2);
     // The wall that is only a statement's part counts nothing of its own.
     expect(await leafCount(P.wall)).toBeNull();

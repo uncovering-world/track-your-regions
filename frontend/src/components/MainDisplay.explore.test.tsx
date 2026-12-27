@@ -37,6 +37,7 @@ vi.mock('../hooks/useVisitedExperiences', async (importOriginal) => ({
 vi.mock('./RegionVisitButton', () => ({ RegionVisitButton: () => null }));
 // The leaves happy-dom cannot run, and what the panel holds, which has its own tests.
 vi.mock('./RegionMapVT', () => ({ RegionMapVT: () => <div data-testid="map" /> }));
+vi.mock('./RegionNarrowLine', () => ({ OpenRegionAsksWhere: ({ region }: { region: Region }) => <div data-testid="where">{region.name}</div> }));
 vi.mock('./RegionList', () => ({ RegionList: () => <div data-testid="regions" /> }));
 vi.mock('./PlacesTab', () => ({ PlacesTab: () => <div data-testid="places" /> }));
 vi.mock('./PanelBar', () => ({ PanelBar: () => null }));
@@ -177,6 +178,7 @@ describe("the panel's two lists", () => {
     navState.selectedRegion = TESTLAND;
     openAt('/wv/5/r/9001-testland');
     expect(screen.getByTestId('when')).toHaveTextContent('region:9001');
+    expect(screen.getByTestId('where')).toHaveTextContent('Testland');
   });
 
   it("ends the panel with the site's own pages, which every page shows (#1177)", () => {

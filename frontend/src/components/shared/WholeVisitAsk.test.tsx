@@ -1,7 +1,7 @@
 /**
  * The question after "Visited, not sure which part" (#2121, ADR-0206): one
  * line under the tick asks which places, the card's own list of places is the
- * picker, and "I don't remember" leaves the whole at "? of N" for the session.
+ * picker, and "I don't remember" leaves the whole at "Some of N places" for the session.
  * Drawn here as a card holds them: the button, the line and the list, over
  * one store. The Struve Geodetic Arc in Moldova's list, its station Rudi in
  * the region and Fuglenes in Norway outside it.
@@ -47,7 +47,7 @@ const place = (id: number, name: string, regionPath: string | null, isVisited = 
 /**
  * The Arc's open card: the whole's own tick where `offersWholeTick` offers it,
  * the line under it and the list of places, Map mode's or Discover's. A tick
- * on the whole reads "? of 34", a tick on Rudi "1 of 34".
+ * on the whole reads "Some of 34 places", a tick on Rudi "1 of 34".
  */
 function Card({ list, startTicked = false }: { list: 'map' | 'discover'; startTicked?: boolean }) {
   const [ticked, setTicked] = useState(startTicked);
@@ -138,7 +138,7 @@ describe('the question after a whole is ticked as a whole', () => {
     expect(scrolled).toHaveBeenCalledTimes(1);
   });
 
-  it("goes once a place is named, turning \"? of 34\" into \"1 of 34\", and the whole's own tick stays to be taken back", () => {
+  it("goes once a place is named, turning \"Some of 34 places\" into \"1 of 34\", and the whole's own tick stays to be taken back", () => {
     render(<Card list="map" />);
     pressWholeTick();
 
@@ -147,7 +147,7 @@ describe('the question after a whole is ticked as a whole', () => {
     expect(asked()).toBe(false);
     expect(screen.getByRole('button', { name: WHOLE_TICK }).getAttribute('aria-pressed')).toBe('true');
 
-    // Taking Rudi back leaves the whole at "? of 34" and does not ask again: the question had its answer.
+    // Taking Rudi back leaves the whole at "Some of 34 places" and does not ask again: the question had its answer.
     fireEvent.click(screen.getByRole('checkbox'));
     expect(asked()).toBe(false);
   });
@@ -178,10 +178,21 @@ describe('the question after a whole is ticked as a whole', () => {
     expect(held).toEqual({ ticked: true, progress: { visited: null, total: 34 } });
     expect(asked()).toBe(false);
   });
+
+  it('still offers a way to name them on a later open, until one is named', () => {
+    render(<Card list="map" startTicked />);
+    expect(screen.queryByText('Which places were you at?')).toBeNull();
+    expect(screen.queryByRole('button', { name: "I don't remember" })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Mark the places you saw' }));
+    expect(scrolled).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole('checkbox'));
+    expect(screen.queryByRole('button', { name: 'Mark the places you saw' })).toBeNull();
+  });
 });
 
 describe('"I don\'t remember"', () => {
-  it('closes the line and leaves the whole ticked, at "? of 34"', () => {
+  it('closes the line and leaves the whole ticked, at "Some of 34 places"', () => {
     render(<Card list="map" />);
     pressWholeTick();
 

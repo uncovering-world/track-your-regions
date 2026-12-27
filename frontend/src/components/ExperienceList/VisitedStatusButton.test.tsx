@@ -25,8 +25,8 @@ describe('the visit badge of a whole', () => {
     expect(screen.getByLabelText('1 of 34 places visited')).toBeInTheDocument();
   });
 
-  it('reads "?" for a whole ticked without naming a place', () => {
+  it('says some of its places for a whole ticked without naming a place', () => {
     render(<VisitedStatusButton visitedStatus="visited" count={wholeCountLabel(34, { visited: null, total: 34 }, true)} label="Visited" />);
-    expect(screen.getByText('? of 34 visited')).toBeInTheDocument();
+    expect(screen.getByText('Some of 34 places visited')).toBeInTheDocument();
   });
 });

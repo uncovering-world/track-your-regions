@@ -20,6 +20,9 @@ import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { useQuery } from '@tanstack/react-query';
 import { fetchSubregions } from '../api';
 import { queryKeys } from '../api/queryKeys';
+import { useNavigation } from '../hooks/useNavigation';
+import { useVisitWritePending } from '../hooks/useVisitedExperiences';
+import { useVisitedRegions } from '../hooks/useVisitedRegions';
 import type { Region } from '../types';
 
 export function RegionNarrowLine({ region, readsVisited, disabled, onPick }: {
@@ -43,7 +46,7 @@ export function RegionNarrowLine({ region, readsVisited, disabled, onPick }: {
   const question = `Where in ${region.name} were you?`;
 
   return (
-    <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, py: 0.5, pl: 2 }}>
+    <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, py: 0.5 }}>
       <Typography variant="body2">{question}</Typography>
       <Button
         size="small"
@@ -69,5 +72,24 @@ export function RegionNarrowLine({ region, readsVisited, disabled, onPick }: {
         ))}
       </Menu>
     </Box>
+  );
+}
+
+/**
+ * The same question under the name of the region that is open: Europe ticked by its own button asks
+ * where in Europe there and then, and not only from its row a level up (ADR-0338).
+ */
+export function OpenRegionAsksWhere({ region }: { region: Region }) {
+  const { selectedWorldView, isCustomWorldView } = useNavigation();
+  const { waits, howOf, narrowTo } = useVisitedRegions(isCustomWorldView ? selectedWorldView?.id : undefined);
+  const pending = useVisitWritePending();
+  if (!waits(region.id)) return null;
+  return (
+    <RegionNarrowLine
+      region={region}
+      readsVisited={id => howOf(id) !== null}
+      disabled={pending}
+      onPick={regionId => narrowTo(region.id, regionId)}
+    />
   );
 }

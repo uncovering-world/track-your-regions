@@ -73,6 +73,7 @@ vi.mock('./shared/lazyVisitTrips', () => ({ LazyVisitDateLine: () => null, LazyT
 vi.mock('./MovedVisitCards', () => ({ MovedVisitCards: () => null }));
 
 import { RegionList } from './RegionList';
+import { OpenRegionAsksWhere } from './RegionNarrowLine';
 import { RegionHoverProvider } from '../hooks/useRegionHover';
 
 // The list is virtualised and happy-dom has no layout: a height mounts its rows.
@@ -139,6 +140,17 @@ describe('the region list reads the visit state (#2653)', () => {
     await waitFor(() => expect(screen.getByText('France')).toBeInTheDocument());
     expect(screen.queryByText('Where in France were you?')).not.toBeInTheDocument();
     expect(screen.getByText('Visited 2 of 3')).toBeInTheDocument();
+  });
+
+  it('asks the same under the name of the region that is open, and only while its tick waits', async () => {
+    const { rerender } = render(<OpenRegionAsksWhere region={FRANCE} />, { wrapper });
+    await waitFor(() => expect(screen.getByText('Where in France were you?')).toBeInTheDocument());
+    fireEvent.click(screen.getByRole('button', { name: 'Choose a region' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Corse' }));
+    expect(narrowTo).toHaveBeenCalledWith(FRANCE.id, CORSE.id);
+
+    rerender(<OpenRegionAsksWhere region={ITALY} />);
+    expect(screen.queryByText(/Where in/)).not.toBeInTheDocument();
   });
 
   it('asks on Denmark\'s row which side of the Great Belt Bridge, and ticks the side picked (#2892)', async () => {

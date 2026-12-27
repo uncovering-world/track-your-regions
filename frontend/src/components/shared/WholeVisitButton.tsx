@@ -22,7 +22,7 @@ interface WholeVisitButtonProps {
 /**
  * "I was there, I don't remember which part" (#2120): a whole's own tick, on
  * its card and never on its row, and only on a whole that shows no point of
- * its own (`offersWholeTick`). It makes the whole visited, its count "? of N"
+ * its own (`offersWholeTick`). It makes the whole visited, its count "Some of N places"
  * until the places are named (ADR-0206), and the card then asks which places
  * (`WholeVisitAsk`, #2121). Pressed again, it takes back that one tick and
  * leaves every part the traveller ticked. The question lasts no longer than

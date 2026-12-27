@@ -12,7 +12,7 @@ export const VISIT_BUTTON_LABEL: Record<VisitedStatus, string> = {
 
 /**
  * Whether the traveller named a place of the whole (ADR-0206): "1 of 34", not
- * "? of 34" or a whole they have not been to.
+ * "Some of 34 places" or a whole they have not been to.
  */
 export function placesNamed(progress: WholeProgress | undefined): boolean {
   return (progress?.visited ?? 0) > 0;
@@ -40,7 +40,7 @@ export function offersWholeTick(
 
 /** A count as a row, a card or a list header shows it, and the name it is read out by. */
 export interface VisitCount {
-  /** What the screen shows: "1 of 34", "? of 34", "0 of 34" or "34 places". */
+  /** What the screen shows: "1 of 34", "Some of 34 places", "0 of 34" or "34 places". */
   text: string;
   /** What a screen reader says for it. */
   name: string;
@@ -59,10 +59,10 @@ export function placesCount(total: number): VisitCount {
  * the open card's visit chip and its list of places: `leafCount` is the row's
  * `leaf_count`, `progress` the traveller's entry in the visit read, absent for a
  * whole they have not been to. The Struve Geodetic Arc reads "1 of 34" after
- * one station, in Moldova's list as in Finland's, "? of 34" ticked without
- * naming a station, "0 of 34" before any visit, and "34 places" to a visitor
+ * one station, in Moldova's list as in Finland's, "Some of 34 places" ticked
+ * without naming a station (ADR-0338), "0 of 34" before any visit, and "34 places" to a visitor
  * who is not signed in. A whole of one offered leaf, or none, shows no count:
- * "? of 1" says nothing a traveller needs.
+ * "Some of 1 place" says nothing a traveller needs.
  */
 export function wholeCountLabel(
   leafCount: number | null, progress: WholeProgress | undefined, signedIn: boolean,
@@ -72,7 +72,10 @@ export function wholeCountLabel(
   if (!signedIn) return placesCount(total);
   const of = total.toLocaleString();
   const visited = progress ? progress.visited : 0;
-  if (visited == null) return { text: `? of ${of}`, name: `Visited, places not named, of ${of} places`, share: 0 };
+  if (visited == null) {
+    // "Some of 2 places" reads as neither one nor both.
+    return { text: `${total === 2 ? 'At least 1' : 'Some'} of ${of} places`, name: `Visited, not said which of ${of} places`, share: 0 };
+  }
   const text = `${visited.toLocaleString()} of ${of}`;
   return { text, name: `${text} places visited`, share: visited / total };
 }
