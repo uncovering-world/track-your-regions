@@ -142,6 +142,11 @@ correctly because the shape is correct. Each control-flow exit
 must satisfy the required contract (commit/rollback, release,
 close, unlock, cleanup). Verify, don't pattern-match.
 
+Do the same for each new or changed test: take the values it
+really reads, break the behaviour it guards, and see whether it
+still passes. One that does is a finding, Major when no other
+test guards that behaviour.
+
 **Phase 4 — Ripple.** The diff is not the blast radius. For
 each claim from Phase 2, `Grep` the repo for OTHER places that
 state the same claim, and check they still agree. A PR that
