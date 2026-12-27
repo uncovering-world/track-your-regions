@@ -57,11 +57,12 @@ fi
 commands=()
 for tool in "${missing[@]}"; do
   case "$tool" in
-    # The loaders under db/ are read by the same three tools, each with db/'s own
-    # configuration (db/pyproject.toml; ruff's extends cv-python's), #1736.
-    ruff)      commands+=("ruff check --no-cache . ../db" "ruff format --no-cache --check . ../db") ;;
-    mypy)      commands+=("mypy app" "(cd ../db && mypy)") ;;
-    bandit)    commands+=("bandit -r app -c pyproject.toml" "(cd ../db && bandit -r . -c pyproject.toml)") ;;
+    # The loaders under db/ and the scripts under martin/ are read by the same three
+    # tools, each with that folder's own configuration (its pyproject.toml; ruff's
+    # extends cv-python's), #1736.
+    ruff)      commands+=("ruff check --no-cache . ../db ../martin" "ruff format --no-cache --check . ../db ../martin") ;;
+    mypy)      commands+=("mypy app" "(cd ../db && mypy)" "(cd ../martin && mypy)") ;;
+    bandit)    commands+=("bandit -r app -c pyproject.toml" "(cd ../db && bandit -r . -c pyproject.toml)" "(cd ../martin && bandit -r . -c pyproject.toml)") ;;
     # One gate needs both, so it is printed once, whole, whichever is missing.
     pip-audit|uv)
       audit="PY_TOOLS_BIN=/usr/local/bin ../scripts/audit-python.sh"
