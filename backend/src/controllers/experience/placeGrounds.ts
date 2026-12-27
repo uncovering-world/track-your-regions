@@ -20,6 +20,7 @@ import { pool } from '../../db/index.js';
 import { bboxIntersectsSql, type Bbox } from '../../db/bboxEnvelopes.js';
 import { overPlacePins } from '../../db/placePins.js';
 import { standsOnGroundSql } from '../../db/readerPredicates.js';
+import { notRejectedInSql } from './experienceRegionQuery.js';
 import { regionPinDrawnSql, regionPlacesWith } from './regionPlaces.js';
 import { toSixDecimals } from './experienceAnswerRows.js';
 
@@ -182,6 +183,8 @@ export interface GroundsInView {
   includeChildren: boolean;
   box: Bbox;
   zoom: number;
+  /** Whether what a curator rejected from the region is there too, as the points read decides it (`seesRejectedIn`). */
+  withRejected: boolean;
 }
 
 /**
@@ -198,8 +201,10 @@ export interface GroundsInView {
  * across the antimeridian (`bboxIntersectsSql`).
  */
 export async function groundShapesInView(
-  { regionId, includeChildren, box, zoom }: GroundsInView,
+  { regionId, includeChildren, box, zoom, withRejected }: GroundsInView,
 ): Promise<Record<string, GroundShape>> {
+  const regionsRead = includeChildren ? 'SELECT id FROM descendant_regions' : '$1';
+  const rejected = withRejected ? '' : `AND ${notRejectedInSql(regionsRead)}`;
   const { rows } = await pool.query<{ id: number; geometry: GroundShape }>(
     `${regionPlacesWith(includeChildren)},
       -- The places drawn as their ground at this zoom, asked as the pins the
@@ -208,7 +213,8 @@ export async function groundShapesInView(
         ${overPlacePins(arm => `
         SELECT ${arm.pin}.id AS place_id FROM ${arm.from}
          WHERE ${standsOnGroundSql(arm.pin)} AND ${arm.pin}.shape_min_zoom <= $2
-           AND ${regionPinDrawnSql(arm)}`)}
+           AND ${regionPinDrawnSql(arm)}
+           ${rejected}`)}
       )
       SELECT e.id, ${groundShapeSql(3, 4, 5)} AS geometry
         FROM experiences e

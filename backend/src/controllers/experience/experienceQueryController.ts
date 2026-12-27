@@ -38,14 +38,13 @@ import { marksOf, marksOfPlace, partTimesOfPlace, withMarks } from './closureMar
 import { placeTimeSql } from './placeTime.js';
 import { shownAddressSql } from './shownAddress.js';
 import { regionTailCountsQuery } from './experienceTailQuery.js';
-import { maySeeUnreadExperience } from './experienceScope.js';
+import { maySeeUnreadExperience, seesRejectedIn } from './experienceScope.js';
 import { readerRegionsJsonSql } from './readerRegions.js';
 import { withDangerFields } from './experienceDanger.js';
 import {
   experienceDetailOf, experienceOf, noLongerOf, notYetOf, searchResultOf,
   type ExperienceDetailRow, type ExperienceListRow, type NoLongerRow, type NotYetRow, type SearchRow,
 } from './experienceAnswerRows.js';
-import { checkCuratorScope } from '../../middleware/auth.js';
 import { notFound } from '../../middleware/errorHandler.js';
 import type {
   experienceRegionCountsQuerySchema, experienceSearchQuerySchema, experiencesByRegionQuerySchema,
@@ -338,12 +337,9 @@ export async function readRegionList({ regionId, includeChildren, limit, offset,
   kindId?: number;
 }): Promise<{ list: ExperiencesByRegionResponse; notYet: NotYetExperience[] }> {
 
-  // Determine if the user is a curator with scope for this region
   const userRole = caller?.role;
   const userId = caller?.id;
-  const showRejected = userId && userRole && (userRole === 'curator' || userRole === 'admin')
-    ? await checkCuratorScope(userId, userRole, regionId)
-    : false;
+  const showRejected = await seesRejectedIn(caller, regionId);
 
   const curateAs = userRole === 'admin' || userRole === 'curator' ? userRole : undefined;
   const { query, countQuery, params, countParams } = buildRegionQueries({

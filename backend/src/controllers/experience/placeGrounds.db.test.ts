@@ -274,7 +274,7 @@ describe('no ground of a place a visitor cannot see (ADR-0235 decisions 3 and 5)
     // And the map reads the Forth Bridge's deck for its view, over both bridges' waters, and not the Great Belt's.
     const box = { west: -4, south: 55, east: 12, north: 57 };
     for (const includeChildren of [true, false]) {
-      expect(await groundShapesInView({ regionId: REGION, includeChildren, box, zoom: 18 })).toEqual({
+      expect(await groundShapesInView({ regionId: REGION, includeChildren, box, withRejected: false, zoom: 18 })).toEqual({
         [FORTH]: { type: 'MultiLineString', coordinates: [[[-3.3884, 55.9896], [-3.3864, 56.0127]]] },
       });
     }
@@ -306,32 +306,42 @@ describe('the grounds a map reads for its view (ADR-0241)', () => {
 
   it('sends the square from the zoom it is drawn at, and nothing at the zoom it is still a pin', async () => {
     const { [SQUARE]: square } = await groundsOf([SQUARE]);
-    const at = (zoom: number) => groundShapesInView({ regionId: VIEWED, includeChildren: true, box: ISFAHAN, zoom });
+    const at = (zoom: number) => groundShapesInView({ regionId: VIEWED, includeChildren: true, box: ISFAHAN, withRejected: false, zoom });
     expect(Object.keys(await at(square.shape_min_zoom))).toEqual([String(SQUARE)]);
     expect(await at(square.shape_min_zoom - 1)).toEqual({});
   });
 
   it('sends what meets the box and nothing elsewhere in the region', async () => {
-    const over = (box: typeof ISFAHAN) => groundShapesInView({ regionId: VIEWED, includeChildren: true, box, zoom: 18 });
+    const over = (box: typeof ISFAHAN) => groundShapesInView({ regionId: VIEWED, includeChildren: true, box, withRejected: false, zoom: 18 });
     expect(Object.keys(await over(ISFAHAN))).toEqual([String(SQUARE)]);
     expect(Object.keys(await over(MITTE))).toEqual([String(ISLAND)]);
     expect(await over({ west: -10, south: 40, east: -5, north: 45 })).toEqual({});
   });
 
   it('sends a region below only when its places are asked with it, as the points read does', async () => {
-    expect(Object.keys(await groundShapesInView({ regionId: VIEWED, includeChildren: true, box: MITTE, zoom: 18 }))).toEqual([String(ISLAND)]);
-    expect(await groundShapesInView({ regionId: VIEWED, includeChildren: false, box: MITTE, zoom: 18 })).toEqual({});
+    expect(Object.keys(await groundShapesInView({ regionId: VIEWED, includeChildren: true, box: MITTE, withRejected: false, zoom: 18 }))).toEqual([String(ISLAND)]);
+    expect(await groundShapesInView({ regionId: VIEWED, includeChildren: false, box: MITTE, withRejected: false, zoom: 18 })).toEqual({});
   });
 
   it("sends no ground of a place the region's points read does not answer for", async () => {
     // The channels' delta stands in no region the map is looking into, over the same ground as the Okavango.
-    const shapes = await groundShapesInView({ regionId: VIEWED, includeChildren: true, box: BOTSWANA, zoom: 18 });
+    const shapes = await groundShapesInView({ regionId: VIEWED, includeChildren: true, box: BOTSWANA, withRejected: false, zoom: 18 });
     expect(Object.keys(shapes)).toEqual([String(OKAVANGO)]);
+  });
+
+  it('sends no ground of a place a curator rejected from the region, but to one its list marks it for (#3658)', async () => {
+    const at = (includeChildren: boolean, withRejected: boolean) =>
+      groundShapesInView({ regionId: VIEWED, includeChildren, box: ISFAHAN, withRejected, zoom: 18 });
+    await pool.query('INSERT INTO experience_rejections (experience_id, region_id) VALUES ($1, $2)', [SQUARE, VIEWED]);
+    for (const includeChildren of [true, false]) {
+      expect(await at(includeChildren, false)).toEqual({});
+      expect(Object.keys(await at(includeChildren, true))).toEqual([String(SQUARE)]);
+    }
   });
 
   it('cuts a ground by half a pixel at the next zoom, so the Okavango seen whole is sent without its edge\'s detail', async () => {
     const at = async (zoom: number) =>
-      (await groundShapesInView({ regionId: VIEWED, includeChildren: true, box: BOTSWANA, zoom }))[OKAVANGO];
+      (await groundShapesInView({ regionId: VIEWED, includeChildren: true, box: BOTSWANA, withRejected: false, zoom }))[OKAVANGO];
     const whole = vertices((await at(6)).coordinates);
     const close = vertices((await at(17)).coordinates);
     expect(whole).toBeLessThan(close / 3);
