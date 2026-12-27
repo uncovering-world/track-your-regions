@@ -51,10 +51,27 @@ function placeNames(entity: CompactEntity): Set<string> {
 /** A building called by its address, folded, in which a museum lies: "Berggasse 19". It is no town that the address would name again. */
 const NAMED_BY_ITS_DOOR = /\p{L}{3} \d{1,4}\p{L}?$/u;
 
-/** The class of streets: a place states the one it is on as where it is, too. */
-const STREET = 'Q79007';
+/**
+ * The classes of streets and squares: a place states the one it is on as where
+ * it is, too. Those the places of the kinds with an address are in, by the
+ * subset of 2026-12-21.
+ */
+const STREETS: ReadonlySet<unknown> = new Set([
+  'Q79007', // street
+  'Q34442', // road
+  'Q83620', // thoroughfare
+  'Q7543083', // avenue
+  'Q54114', // boulevard
+  'Q1251403', // alley
+  'Q787113', // promenade
+  'Q88372', // esplanade
+  'Q174782', // square
+  'Q13033698', // market square
+  'Q131542697', // Cathedral Square
+  'Q2026833', // garden square
+]);
 
-const isStreet = ({ claims }: CompactEntity): boolean => (claims?.P31 ?? []).some(({ value }) => value === STREET);
+const isStreet = ({ claims }: CompactEntity): boolean => (claims?.P31 ?? []).some(({ value }) => STREETS.has(value));
 
 /** The places each item lies in, nearest first. */
 async function placesAbove(items: readonly string[]): Promise<Map<string, string[]>> {
@@ -74,10 +91,12 @@ async function placesAbove(items: readonly string[]): Promise<Map<string, string
   return new Map(rows.map(({ item, above }) => [item, above]));
 }
 
+const partition = <T>(all: readonly T[], first: (one: T) => boolean): [T[], T[]] => [all.filter(first), all.filter(one => !first(one))];
+
 const streetsNamed = ({ claims }: CompactEntity): string[] =>
   (claims?.P669 ?? []).flatMap(({ value }) => (typeof value === 'string' ? [value] : []));
 
-async function addressesOfBatch(placed: readonly PlacedItem[], countries: ReadonlyMap<string, string | null>): Promise<Array<[string, ReadAddress]>> {
+async function addressesOfBatch(placed: readonly PlacedItem[], countries: ReadonlyMap<string, string | null>, streetAlone: ReadonlySet<string>): Promise<Array<[string, ReadAddress]>> {
   const items = await entitiesOf(placed.map(({ item }) => item));
   const stating = [...items].filter(([, { entity }]) => entity.claims?.P6375 || entity.claims?.P669);
   const above = await placesAbove(stating.map(([item]) => item));
@@ -85,8 +104,8 @@ async function addressesOfBatch(placed: readonly PlacedItem[], countries: Readon
   const named = new Map([...others].map(([id, { entity }]) => [id, namesOf(entity)]));
   return [...items].map(([item, { entity }]) => {
     const onStreets = streetsNamed(entity);
-    const lies = (above.get(item) ?? []).filter(id => !onStreets.includes(id) && !(others.has(id) && isStreet(others.get(id)!.entity)));
-    const streets = new Map(onStreets.flatMap((id): Array<[string, StreetFacts]> => {
+    const [streetsAbove, lies] = partition((above.get(item) ?? []).filter(id => !onStreets.includes(id)), id => others.has(id) && isStreet(others.get(id)!.entity));
+    const streets = new Map([...onStreets, ...streetsAbove].flatMap((id): Array<[string, StreetFacts]> => {
       const street = others.get(id)?.entity;
       return street ? [[id, { labels: street.labels ?? {}, articles: articlesOf(street), ownNames: ownNamesOf(street) }]] : [];
     }));
@@ -96,6 +115,7 @@ async function addressesOfBatch(placed: readonly PlacedItem[], countries: Readon
     return [item, wikidataAddress({
       names: placeNames(entity),
       towns: new Set(lies.flatMap(id => [...named.get(id) ?? []]).filter(name => !NAMED_BY_ITS_DOOR.test(name))),
+      streetNames: new Set([...onStreets, ...streetsAbove].flatMap(id => [...named.get(id) ?? []])),
       postcodes: new Set((entity.claims?.P281 ?? []).flatMap(({ value }) => (typeof value === 'string' ? [value] : []))),
       stated: entity.claims?.P6375 ?? [],
       onStreet: entity.claims?.P669 ?? [],
@@ -103,17 +123,22 @@ async function addressesOfBatch(placed: readonly PlacedItem[], countries: Readon
       spokenAs: new Set(ownTown.map(({ language }) => language.split('-')[0])),
       townNames: ownTown.map(({ text }) => text),
       country: countries.get(item) ?? null,
+      streetAlone: streetAlone.has(item),
     })];
   });
 }
 
-/** What Wikidata says of the address of each of `placed`; an empty line where it states none, and no entry for an item the subset does not hold. */
-export async function subsetAddresses(placed: readonly PlacedItem[]): Promise<Map<string, ReadAddress>> {
+/**
+ * What Wikidata says of the address of each of `placed`; an empty line where it
+ * states none, and no entry for an item the subset does not hold. Of those in
+ * `streetAlone` a street with no number is an answer too.
+ */
+export async function subsetAddresses(placed: readonly PlacedItem[], streetAlone: ReadonlySet<string>): Promise<Map<string, ReadAddress>> {
   const codes = await countriesOfPoints(placed);
   const countries = new Map(placed.map(({ item }, n) => [item, codes[n]]));
   const read = new Map<string, ReadAddress>();
   for (const batch of chunk([...placed], ITEMS_AN_ASK)) {
-    for (const [item, address] of await addressesOfBatch(batch, countries)) read.set(item, address);
+    for (const [item, address] of await addressesOfBatch(batch, countries, streetAlone)) read.set(item, address);
   }
   return read;
 }

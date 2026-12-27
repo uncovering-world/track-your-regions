@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { foldName, statedLine, type AddressedPlace } from './statedLine.js';
 
-const place = (towns: string[] = [], names: string[] = [], postcodes: string[] = []): AddressedPlace =>
-  ({ towns: new Set(towns.map(foldName)), names: new Set(names.map(foldName)), postcodes: new Set(postcodes) });
+const place = (towns: string[] = [], names: string[] = [], postcodes: string[] = [], streets: string[] = []): AddressedPlace =>
+  ({ towns: new Set(towns.map(foldName)), names: new Set(names.map(foldName)), postcodes: new Set(postcodes), streetNames: new Set(streets.map(foldName)) });
 const lineOf = (value: string, at: AddressedPlace = place(), language = 'en') => statedLine(value, language, at);
 
 describe('the line a person says of a stated address (ADR-0312 decision 1)', () => {
@@ -83,6 +83,41 @@ describe('the line a person says of a stated address (ADR-0312 decision 1)', () 
     expect(lineOf('104 台北市中山北路181號')).toEqual({ line: '中山北路181號' });
   });
 
+  it('cuts a county, a prefecture and a district too, and the words after the number', () => {
+    expect(lineOf('奈良県高市郡高取町壺阪3')).toEqual({ line: '壺阪3' });
+    expect(lineOf('宜蘭縣宜蘭市新民里中山路3段106號')).toEqual({ line: '中山路3段106號' });
+    expect(lineOf('屏東縣車城鄉福安村福安路51號')).toEqual({ line: '福安路51號' });
+    expect(lineOf('中国新疆维吾尔自治区伊犁哈萨克自治州伊宁市解放南路45号')).toEqual({ line: '解放南路45号' });
+    expect(lineOf('〒545-8545　大阪市阿倍野区阿倍野筋１丁目１－４３')).toEqual({ line: '阿倍野筋1丁目1-43' });
+    expect(lineOf('福井県吉田郡永平寺町志比5-15 大本山永平寺')).toEqual({ line: '志比5-15' });
+    expect(lineOf('香港新界荃灣楊屋道8號', place(['荃灣區']))).toEqual({ line: '楊屋道8號' });
+    // A street called by the town's name keeps it.
+    expect(lineOf('南京路8号', place(['南京']))).toEqual({ line: '南京路8号' });
+  });
+
+  it('finds the street of a Thai address by its word', () => {
+    expect(lineOf('พระบรมมหาราชวัง ถนนหน้าพระลาน กรุงเทพมหานคร 10200')).toEqual({ line: 'ถนนหน้าพระลาน' });
+    expect(lineOf('วัดโพธิ์ 2 ถนนสนามไชย แขวงพระบรมมหาราชวัง')).toEqual({ line: '2 ถนนสนามไชย' });
+  });
+
+  it.each([
+    ['100 North Jefferson Street Lexington VA 24450', '100 North Jefferson Street'],
+    ['39 Walbrook London', '39 Walbrook'],
+    ['Keizerstraat 82 Paramaribo', 'Keizerstraat 82'],
+    ['29 rue Descartes', '29 rue Descartes'],
+    ['Malostranské náměstí110 00 Praha, Malá Strana', 'Malostranské náměstí'],
+    ['Jakubské nám. 101/2, 602 00 Brno', 'Jakubské nám. 101/2'],
+    ['Stiftsplatz 1 u. a.', 'Stiftsplatz 1'],
+    ['Str. Radu Vodă 24A sector 4, municipiul București', 'Str. Radu Vodă 24A'],
+    ['Nydegghof 2 / Nydeggasse 6', 'Nydegghof 2'],
+    ['Nähe Schyrenplatz,Pfarrgereut,Schyrenplatz 1', 'Schyrenplatz 1'],
+    ['Bei der St. Nikolaikirche 4', 'Bei der St. Nikolaikirche 4'],
+    ['Triq tad-Dahra', 'Triq tad-Dahra'],
+    ['Krakowskie Przedmieście', 'Krakowskie Przedmieście'],
+  ])('says the street and its door alone: %s', (value, line) => {
+    expect(lineOf(value, place(['Lexington', 'London', 'Paramaribo', 'Descartes', 'Praha', 'Brno'], [], [], ['Krakowskie Przedmieście']), 'de')).toEqual({ line });
+  });
+
   it('takes the number behind a village for the street before it only where the place lies in that village', () => {
     expect(lineOf('Obere Hauptstraße, Rohrau 25', place(['Rohrau']), 'de')).toEqual({ line: 'Obere Hauptstraße 25' });
     expect(lineOf('Hauptstraße, Kierling 187', place(['Klosterneuburg']), 'de')).toEqual({ refused: 'number-unsure' });
@@ -101,7 +136,11 @@ describe('the line a person says of a stated address (ADR-0312 decision 1)', () 
     ['Ant. Carr. México-Pachuca s/n, Km. 23.5, Col. San Juan Alcahuacan, 55000', 'no-street'],
     ['11 bis', 'no-street'],
     ['dans ton cul', 'no-street'],
-    ['พระบรมมหาราชวัง ถนนหน้าพระลาน กรุงเทพมหานคร 10200', 'no-street'],
+    ['พระบรมมหาราชวัง กรุงเทพมหานคร 10200', 'no-street'],
+    ['RT.5/RW.2, Gambir, Kota Jakarta Pusat', 'no-street'],
+    ['Sangkat Chey Chumneas 3', 'no-street'],
+    ['Scavi archeologici di Pompei - Regio VII - Insula 7 - 32', 'no-street'],
+    ['6373 Ennetbürgen / Bürgenberg 1', 'no-street'],
   ])('says no address rather than a wrong one: %s', (value, refused) => {
     const at = place(['Caprera', 'La Maddalena', 'Hillerød', 'Venezia', 'Żelazowa Wola'], ['Hampton Court Palace', 'Buckingham Palace']);
     expect(lineOf(value, at)).toEqual({ refused });

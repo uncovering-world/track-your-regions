@@ -4,9 +4,9 @@
  * there (P670), as one line, and the same address in English where Wikidata
  * has that.
  *
- * Never a deprecated statement, and preferred ones first. Of several addresses
- * alike in rank, one in a language the place's own town is named in there comes
- * first, then one in any language but English, then the lowest statement id, so
+ * Never a deprecated statement or one that ended, and preferred ones first. Of
+ * several addresses alike in rank, one in a language the place's own town is
+ * named in there comes first, then one in any language but English, then the lowest statement id, so
  * that a run answers what the last one did. That is the town's own name as
  * Wikidata states it (P1705, P1448), never the languages of a country (#1905).
  * The next is asked where one names no street, or is in letters the town does
@@ -32,6 +32,7 @@ export interface AddressFacts extends AddressedPlace {
   stated: readonly CompactStatement[];
   /** The streets it is on (P669). */
   onStreet: readonly CompactStatement[];
+  /** Those streets, and the streets and squares it is said to lie in, by item. */
   streets: ReadonlyMap<string, StreetFacts>;
   /** The languages its town's own name of today is stated in, by their first part: `de` for `de-ch`. */
   spokenAs: ReadonlySet<string>;
@@ -39,10 +40,12 @@ export interface AddressFacts extends AddressedPlace {
   townNames: readonly string[];
   /** The ISO code of the country it stands in, for the order of street and number; null where none is known. */
   country: string | null;
+  /** Whether a street with no number is an answer too, as a monument's or a sculpture's square is. */
+  streetAlone: boolean;
 }
 
 /** Why an item with a statement of its address gives none. */
-export type NoAddress = RefusedAs | 'not-text' | 'foreign-letters' | 'deprecated' | 'no-number' | 'street-name-unsure';
+export type NoAddress = RefusedAs | 'not-text' | 'foreign-letters' | 'deprecated' | 'ended' | 'no-number' | 'street-name-unsure';
 
 /** What was read of one item: its line, or why each of its statements gave none. */
 export interface ReadAddress {
@@ -56,6 +59,9 @@ const languageOf = (language: string): string => language.split('-')[0];
 
 const isMonolingual = (value: CompactValue): value is { text: string; language: string } =>
   typeof value === 'object' && value !== null && !Array.isArray(value) && typeof value.text === 'string' && typeof value.language === 'string';
+
+/** Whether the statement says the address was the place's until a day: Stalinplatz in Vienna, until 1956. */
+const hasEnded = ({ qualifiers }: CompactStatement): boolean => Boolean(qualifiers?.P582);
 
 const byRankThen = <T extends CompactStatement>(statements: readonly T[], weight: (statement: T) => number): T[] =>
   statements.filter(({ rank }) => rank !== 'deprecated').sort((a, b) =>
@@ -106,7 +112,7 @@ function statedLines(facts: AddressFacts, refused: NoAddress[]): Stated[] {
     if (facts.spokenAs.has(language)) return 0;
     return language === 'en' ? 2 : 1;
   };
-  return byRankThen(facts.stated, weight).flatMap(({ value }) => {
+  return byRankThen(facts.stated.filter(statement => !hasEnded(statement)), weight).flatMap(({ value }) => {
     if (!isMonolingual(value)) {
       refused.push('not-text');
       return [];
@@ -154,7 +160,10 @@ export function localName({ labels, articles, ownNames }: StreetFacts): string |
 /** What a street is called by in English, after its name. */
 const ENGLISH_TYPE = /\s(?:street|road|square|lane|avenue|boulevard|embankment|alley)$/i;
 
-const numbersOf = ({ qualifiers }: CompactStatement): string[] => (qualifiers?.P670 ?? []).filter(number => typeof number === 'string');
+const numbersOf = ({ qualifiers }: CompactStatement): string[] => (qualifiers?.P670 ?? []).filter((number): number is string => typeof number === 'string' && /\d/.test(number));
+
+/** A numbered street with no side of the town, whose doors are twice: 20 East and 20 West 34th Street in New York. */
+const NO_SIDE = /^\d+(?:st|nd|rd|th) Street$/;
 
 /** Whether the name is a translation or a transcript, by what the town is called there: "Pamėnkalnio Street" in Vilnius, "Doroga k Shalashu" in Russia. */
 function isTranslated(name: string, facts: AddressFacts): boolean {
@@ -162,42 +171,77 @@ function isTranslated(name: string, facts: AddressFacts): boolean {
   return inForeignLetters(name, facts) || spokenAs.size > 0 && !spokenAs.has('en') && ENGLISH_TYPE.test(name);
 }
 
-/** The line of one street and the number there, or why it makes none. */
-function lineOn(on: CompactStatement, facts: AddressFacts): AddressLine | NoAddress {
-  const houseNumber = numbersOf(on).join(', ');
-  if (houseNumber === '') return 'no-number';
+/** The street's English label with nothing that tells it from another: "Koszykowa Street in Warsaw". */
+const englishName = ({ labels }: StreetFacts): string | null => (labels.en ? plainName(labels.en).replace(/ in \p{Lu}.*$/u, '') : null);
+
+/** Whether one name holds the other, so that beside it it tells a reader nothing: "Rue au Beurre - Boterstraat" beside "Boterstraat". */
+const holdsTheOther = (a: string, b: string): boolean => foldName(a).includes(foldName(b)) || foldName(b).includes(foldName(a));
+
+/** The line of one street and the number there, or why it makes none; `alone` takes a street with no number. */
+function lineOn(on: CompactStatement, facts: AddressFacts, alone: boolean): AddressLine | NoAddress {
+  const houseNumber = numbersOf(on).join(', ') || null;
+  if (houseNumber === null && !alone) return 'no-number';
   const street = typeof on.value === 'string' ? facts.streets.get(on.value) : undefined;
   const name = street ? localName(street) : null;
-  if (!street || !name || isTranslated(name, facts)) return 'street-name-unsure';
-  const english = street.labels.en ? plainName(street.labels.en).replace(/ in \p{Lu}.*$/u, '') : null;
-  const streetEn = english && !sameName(english, name) ? english : null;
+  if (!street || !name || isTranslated(name, facts) || NO_SIDE.test(name)) return 'street-name-unsure';
+  const english = englishName(street);
+  const isSame = houseNumber === null ? holdsTheOther : sameName;
+  const streetEn = english && !isSame(english, name) ? english : null;
   const line = addressLine({ street: name, streetEn, houseNumber, houseName: null, houseNameEn: null, readFrom: null }, facts.country);
   return line && !facts.names.has(foldName(line.text)) ? line : 'own-name';
 }
 
-/** The street the place is on, with its number there, in the order of its country. */
+/** The street the place is on, with its number there, in the order of its country; one with no number only where that is an answer and none has one. */
 function streetLine(facts: AddressFacts, refused: NoAddress[]): AddressLine | null {
-  for (const on of byRankThen(facts.onStreet, statement => Number(numbersOf(statement).length === 0))) {
-    const line = lineOn(on, facts);
-    if (typeof line !== 'string') return line;
-    refused.push(line);
+  for (const alone of facts.streetAlone ? [false, true] : [false]) {
+    for (const on of byRankThen(facts.onStreet.filter(statement => !hasEnded(statement)), statement => Number(numbersOf(statement).length === 0))) {
+      const line = lineOn(on, facts, alone);
+      if (typeof line !== 'string') return line;
+      refused.push(line);
+    }
   }
   return null;
+}
+
+/** Every name the street has, folded. */
+const namesOfStreet = ({ labels, articles, ownNames }: StreetFacts): string[] =>
+  [...Object.values(labels), ...Object.values(articles), ...ownNames.flatMap(({ value }) => (isMonolingual(value) ? [value.text] : []))]
+    .map(name => foldName(plainName(name))).filter(name => name !== '');
+
+/** Whether the line names the street the place has a number on. */
+const onOneStreet = (line: string, { onStreet, streets }: AddressFacts): boolean => onStreet.some((on) => {
+  const street = numbersOf(on).length > 0 && typeof on.value === 'string' ? streets.get(on.value) : undefined;
+  return street !== undefined && namesOfStreet(street).some(name => ` ${foldName(line)} `.includes(` ${name} `));
+});
+
+/** What a line that is only a street's name is in English, by the street's own label: ميدان التحرير is Tahrir Square. */
+function streetInEnglish(line: string, { streets }: AddressFacts): string | null {
+  const its = [...streets.values()].find(street => street.labels.en && namesOfStreet(street).includes(foldName(line)));
+  const english = its ? englishName(its) : null;
+  return english && !holdsTheOther(english, line) ? english : null;
+}
+
+/** The stated line's address in English: the same door by an English value or by the street's label, or a street alone by its own. */
+function inEnglish(first: Stated, others: readonly Stated[], street: AddressLine | null, facts: AddressFacts): string | null {
+  if (first.language === 'en') return null;
+  const door = doorOf(first.line);
+  const english = door === '' ? streetInEnglish(first.line, facts)
+    : [...others.filter(({ language }) => language === 'en').map(({ line }) => line), street?.textEn].find(line => line && doorOf(line) === door);
+  return english && !sameName(english, first.line) ? english : null;
 }
 
 /** The address Wikidata gives the place, or why it gives none. */
 export function wikidataAddress(facts: AddressFacts): ReadAddress {
   const refused: NoAddress[] = [];
   if ([...facts.stated, ...facts.onStreet].some(({ rank }) => rank === 'deprecated')) refused.push('deprecated');
+  if ([...facts.stated, ...facts.onStreet].some(hasEnded)) refused.push('ended');
   const [first, ...others] = statedLines(facts, refused);
   if (!first) {
     const line = streetLine(facts, refused);
     return { line, from: line ? 'P669' : null, refused };
   }
-  // The same door in English, said by a value or by the street's own label.
-  const door = doorOf(first.line);
-  const street = streetLine(facts, []);
-  const english = first.language === 'en' ? undefined
-    : [...others.filter(({ language }) => language === 'en').map(({ line }) => line), street?.textEn].find(line => line && door !== '' && doorOf(line) === door);
-  return { line: { text: first.line, textEn: english && !sameName(english, first.line) ? english : null }, from: 'P6375', refused };
+  const street = streetLine({ ...facts, streetAlone: false }, []);
+  // The street alone is said, and its number is known by the other statement: "Široká ulice" is Široká 3.
+  if (street && doorOf(first.line) === '' && onOneStreet(first.line, facts)) return { line: street, from: 'P669', refused };
+  return { line: { text: first.line, textEn: inEnglish(first, others, street, facts) }, from: 'P6375', refused };
 }

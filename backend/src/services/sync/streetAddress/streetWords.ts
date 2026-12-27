@@ -10,18 +10,20 @@ const OPENING = new Set([
   // Italian
   'via', 'viale', 'piazza', 'piazzetta', 'piazzale', 'corso', 'largo', 'vicolo', 'vico', 'strada', 'lungarno', 'borgo', 'salita', 'corte',
   'campo', 'campiello', 'calle', 'fondamenta', 'discesa',
+  // Maltese and Albanian
+  'triq', 'misraħ', 'misrah', 'pjazza', 'rruga', 'sheshi',
   // French
   'rue', 'avenue', 'av', 'boulevard', 'bd', 'place', 'quai', 'chemin', 'impasse', 'route', 'allée', 'cours', 'mail', 'passage', 'square', 'grande-rue',
   // Spanish, Catalan, Galician, Portuguese
-  'avenida', 'avda', 'plaza', 'plazuela', 'paseo', 'carretera', 'carr', 'callejón', 'c', 'c/', 'carrer', 'plaça', 'passeig', 'rambla', 'rúa',
+  'avenida', 'avda', 'plaza', 'plazuela', 'paseo', 'carretera', 'carr', 'carrera', 'cra', 'callejón', 'c', 'c/', 'carrer', 'plaça', 'passeig', 'rambla', 'rúa',
   'praza', 'rua', 'praça', 'travessa', 'ladeira', 'alameda', 'estrada',
   // Polish, Czech, Croatian, Romanian
   'ulica', 'ul', 'aleja', 'al', 'plac', 'pl', 'rynek', 'náměstí', 'nábřeží', 'třída', 'trg', 'šetalište', 'str', 'piața', 'calea', 'bulevardul',
   // Russian, Ukrainian, Bulgarian, Serbian
-  'улица', 'вулиця', 'вул', 'проспект', 'просп', 'пр', 'пр-т', 'бульвар', 'бул', 'переулок', 'пер', 'провулок', 'пров', 'площадь', 'площа', 'пл',
+  'улица', 'вулиця', 'вул', 'проспект', 'просп', 'пр', 'пр-т', 'бульвар', 'бул', 'переулок', 'пер', 'провулок', 'пров', 'площадь', 'площа', 'площад', 'пл',
   'набережная', 'наб', 'набережна', 'шоссе', 'ул', 'булевар', 'трг',
-  // Greek, Indonesian
-  'οδός', 'πλατεία', 'λεωφόρος', 'jalan', 'jl',
+  // Greek, Indonesian, Vietnamese, Hebrew
+  'οδός', 'πλατεία', 'λεωφόρος', 'jalan', 'jl', 'đường', 'phố', 'רחוב', 'רח', 'דרך', 'שדרות', 'כיכר',
 ]);
 
 /** Words that close a street's name as a word of their own: "Brook Street", "Andrássy út", "Садовая улица". */
@@ -30,11 +32,11 @@ const CLOSING = new Set([
   'terrace', 'crescent', 'gardens', 'grove', 'hill', 'walk', 'way', 'court', 'close', 'mews', 'parade', 'esplanade', 'embankment', 'yard', 'approach',
   'highway', 'pike', 'turnpike', 'parkway', 'park', 'gate', 'loop', 'broadway', 'concourse', 'circus', 'quay', 'alley', 'sarani',
   // Dutch, German, Scandinavian and Finnish names written in two words
-  'straße', 'strasse', 'str', 'platz', 'weg', 'allee', 'allé', 'vej', 'gata', 'plads', 'tie', 'katu', 'markt',
+  'straße', 'strasse', 'str', 'platz', 'weg', 'allee', 'allé', 'vej', 'gata', 'veg', 'plads', 'tie', 'katu', 'markt',
   // Hungarian
   'utca', 'u', 'út', 'útja', 'tér', 'tere', 'körút', 'rakpart',
   // Latvian, Czech, Croatian
-  'iela', 'dambis', 'ulica', 'nábřeží', 'náměstí',
+  'iela', 'dambis', 'ulica', 'ulice', 'nábřeží', 'náměstí',
   // Turkish and Azerbaijani
   'caddesi', 'cad', 'sokak', 'sokağı', 'yolu', 'bulvarı', 'küçəsi', 'küç', 'prospekti',
   // Russian, Ukrainian, Bulgarian, Serbian, Armenian
@@ -45,8 +47,8 @@ const CLOSING = new Set([
 /** What closes a street's name within one word: "Berggasse", "Museumstraat", "Riihitie". */
 const ENDINGS = [
   'straße', 'strasse', 'str', 'gasse', 'gässli', 'gässlein', 'platz', 'weg', 'allee', 'ufer', 'damm', 'markt', 'graben', 'berg', 'steig',
-  'straat', 'gracht', 'laan', 'kade', 'plein', 'steeg', 'singel', 'dijk', 'gade', 'stræde', 'vej', 'vägen', 'gatan', 'gränd', 'allén',
-  'gata', 'veien', 'stræti', 'katu', 'kuja', 'tie', 'väylä', 'ring', 'lände',
+  'straat', 'gracht', 'laan', 'kade', 'kaai', 'plein', 'plaats', 'kerkhof', 'kirchhof', 'steeg', 'singel', 'dijk', 'gade', 'stræde', 'vej', 'vägen', 'gatan', 'gränd', 'allén',
+  'gata', 'torget', 'veien', 'stræti', 'katu', 'kuja', 'tie', 'väylä', 'ring', 'lände',
 ];
 /** The endings that close other words too, "Heidelberg", "Neumarkt": a street's only beside a number. */
 const TOWN_ENDINGS = new Set(['berg', 'ring', 'tie', 'str', 'weg', 'markt']);
