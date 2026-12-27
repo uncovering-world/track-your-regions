@@ -1490,6 +1490,12 @@
    "when": "a build of the commons-files copy, as each file is read: the pictures it keeps; emptied as the copy is kept"
   },
   {
+   "table": "life_biography_readings",
+   "writer": "services/sync/lifeHomes/readingStore.ts",
+   "reader": "services/sync/lifeHomes/readingStore.ts",
+   "when": "a run of Famous people's houses, a dry run included: one row per call to Jev about one person and one place their biographies name"
+  },
+  {
    "table": "person_articles",
    "writer": "services/dumps/personArticles/personTables.ts",
    "when": "a build of the person-articles copy, once every edition is read: the two longest articles about each famous person of the world list, all replaced together"
