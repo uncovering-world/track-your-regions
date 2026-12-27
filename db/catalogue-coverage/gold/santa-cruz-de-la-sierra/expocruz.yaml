@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: expocruz
+ids: {wikidata: Q135643011}
+statements:
+  name: Expocruz
+  alias: [Feria Exposición Internacional de Santa Cruz, Feria Exposición de Santa Cruz]
+  shape: none
+  address: "Avenida Roca y Coronado, between the third and the fourth ring road, Santa Cruz de la Sierra"
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  season: {value: "held:09/09", source: "https://eldeber.com.bo/economia/expocruz-abre-hoy-50-edicion-internacional-oportunidades-todos_1789727152"}
+  season_rule: {value: "Ten days in the second half of September, round the city's feast on the 24th, in some years into October", source: "https://eldeber.com.bo/santa-cruz/diez-cosas-tenes-saber-expocruz-2026_1789731817"}
+  occurrence: {from: "2026-09-18", until: "2026-09-27", source: "https://eldeber.com.bo/dinero/10-dias-expocruz-puso-prueba-capacidad-hacer-negocios_1790700960", note: "the 50th as an international fair"}
+  access: {value: open, source: "https://eldeber.com.bo/santa-cruz/diez-cosas-tenes-saber-expocruz-2026_1789731817", note: "in 2026 every day 17:00-00:00; 60 bolivianos (BOB), from six to twelve years of age 30, under six free; 50 at the gate before 18:00"}
+  website: "https://www.fexpocruz.com.bo/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Expocruz"
+  picture: {rule: "The fairground at night with its crowds", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Expocruz"
+  - "https://www.fexpocruz.com.bo/"
+  - "https://eldeber.com.bo/santa-cruz/diez-cosas-tenes-saber-expocruz-2026_1789731817"
+  - "https://eldeber.com.bo/economia/expocruz-abre-hoy-50-edicion-internacional-oportunidades-todos_1789727152"
+  - "https://eldeber.com.bo/economia/expocruz-2026-reporta-records-visitantes-expositores-negocios_1790563150"
+  - "https://eldeber.com.bo/dinero/10-dias-expocruz-puso-prueba-capacidad-hacer-negocios_1790700960"
+  - "https://www.wikidata.org/wiki/Q135643011"
+unmodelled:
+  - fact: "The first Expocruz was held in 1962, as a cattle fair on the ground of the Universidad Autónoma Gabriel René Moreno"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "Expocruz is held on the fairground of Fexpocruz in Avenida Roca y Coronado"
+    class: one-of-many-places
+    missing: "the place of a festival, for which the gold has no file that held_at could name"
+notes: |
+  Bolivia's big trade fair is also the city's September outing. Families come in the evening for prize cattle, new cars, food and a concert each night, while firms do business in the halls.
+  In 2026 it had 536,000 visits, more than 2,500 brands and some 1,200 animals. The ground covers about 16.5 hectares, so wear good shoes; the traffic is worst from 19:30.
+  The next is set for 17 to 26 September 2027.
+  It grew out of a cattle fair, and has had its own ground since 1968. The chambers of industry and of farming founded the body that runs it in 1962.

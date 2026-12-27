@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: locro-de-gallina
+statements:
+  name: Locro de gallina
+  alias: [Locro de gallina criolla]
+  shape: none
+  placed_in: {value: Bolivia > Santa Cruz Department, source: "https://es.wikipedia.org/wiki/Locro"}
+  held_at: {value: cabanas-del-rio-pirai, source: "https://eldeber.com.bo/edicion-impresa/las-cabanas-del-pirai-medio-siglo-conservando-el-sabor-tipico-cruceno_339445/", note: "every day from 8:00 to the end of the afternoon, in September 2023"}
+  season_rule: {value: "all year", source: "https://eldeber.com.bo/edicion-impresa/las-cabanas-del-pirai-medio-siglo-conservando-el-sabor-tipico-cruceno_339445/"}
+  access: {value: open, source: "https://eju.tv/2026/09/sabores-de-septiembre-la-gastronomia-crucena-se-convierte-en-el-gran-iman-para-locales-y-visitantes/", note: "in the eating halls of the city's markets, in September 2026"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Locro"
+  picture: {value: "Locro camba, Bolivia.jpg", note: "a locro of Santa Cruz; the caption does not say that it is the one with hen"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Locro"
+  - "https://eldeber.com.bo/edicion-impresa/las-cabanas-del-pirai-medio-siglo-conservando-el-sabor-tipico-cruceno_339445/"
+  - "https://eldeber.com.bo/santa-cruz/a-lena-y-fuego-lento-asi-se-prepara-un-buen-locro-carretero-y-este-domingo-estas-invitado-a-probar-e_340103/"
+  - "https://eldeber.com.bo/edicion-impresa/siguen-cocinandose-igual-que-hace-50-anos-los-platos-tipicos-de-santa-cruz_246836/"
+  - "https://eju.tv/2021/09/cual-es-el-plato-tipico-mas-consumido-en-santa-cruz/"
+  - "https://eju.tv/2026/09/sabores-de-septiembre-la-gastronomia-crucena-se-convierte-en-el-gran-iman-para-locales-y-visitantes/"
+unmodelled:
+  - fact: "Locro de gallina is served in markets and restaurants all over the city"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Locro with hen was first cooked some 60 years after the founding of Santa Cruz in 1561, when the Spaniards brought hens, by a report in El Deber"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  A soup of hen, rice and green plantain. The hen is a farmyard one, gallina criolla, whose meat is firmer and tastes stronger than that of a factory bird.
+  In the highlands and in other countries of the Andes locro is another dish, a thick stew of maize, squash and potato; the article linked is on all of them and has a section on Bolivia.
+  Its sister here is the locro carretero, with dried beef in place of the hen, which the people of the ox-cart caravans cooked on their way across the plains. A survey of 2021 found locro the second most eaten of the department's own dishes, after majadito.

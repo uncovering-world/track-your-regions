@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cotoca
+ids: {wikidata: Q1641337}
+statements:
+  name: Cotoca
+  shape: area
+  location: {lat: -17.75389, lon: -62.99694}
+  placed_in: Bolivia > Santa Cruz Department > Cotoca
+  founded: {from: "1799-12-15", source: "https://es.wikipedia.org/wiki/Cotoca", note: "the town grew round the chapel blessed on that day; the article on the Virgin has farmers live here before"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cotoca"
+  picture: {value: "Iglesia de Cotoca Santa Cruz Bolivia.jpg", note: "the square and the church, in January 2007"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cotoca"
+  - "https://es.wikipedia.org/wiki/Cotoca"
+  - "https://de.wikipedia.org/wiki/Cotoca"
+  - "https://fr.wikipedia.org/wiki/Cotoca"
+  - "https://en.wikipedia.org/wiki/Virgen_de_Cotoca"
+  - "https://es.wikipedia.org/wiki/Virgen_de_Cotoca"
+  - "https://en.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://eldeber.com.bo/santa-cruz/porongo-cotoca-le-dieron-toque-dulce-fin-semana_1764536928"
+  - "https://eldeber.com.bo/santa-cruz/fe-agradecimiento-movilizan-miles-peregrinos-ver-virgen-cotoca_1796727577"
+unmodelled: []
+notes: |
+  A town on the plain 17 to 20 km east of Santa Cruz, about 40 minutes away, known for its Virgin, its pottery and its food. There is a market on Sundays, and sloths live in the trees of the square (Wikivoyage).
+  Jalea, a sweet made from sugar cane, was among the things most sought at the Day of Tradition on 30 November 2025. On the feast of the Virgin in December majadito, locro, patasca, sonso and other baked things are sold.
+  Well into the 19th century most of the people were Black and of mixed descent, enslaved on the sugar estates round about.
+  The town was declared a cultural and religious heritage of Bolivia in 2003. The municipality dates from 1993 and had 106,603 people in 2024.

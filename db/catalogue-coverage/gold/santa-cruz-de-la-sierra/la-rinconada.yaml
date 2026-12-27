@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-rinconada
+statements:
+  name: La Rinconada
+  alias: [Ecoparque La Rinconada, Ecoparque y Restaurante La Rinconada]
+  shape: area
+  location: {value: {lat: -17.783, lon: -63.2458}, source: "https://www.openstreetmap.org/way/661617734"}
+  outline: {osm: way/661617734}
+  address: "Km 7 of the road to Porongo, Buen Retiro"
+  placed_in: {value: Bolivia > Santa Cruz Department > Porongo, source: "https://www.larinconada.com.bo/"}
+  construction: {from: "2000", until: "2000", source: "https://www.larinconada.com.bo/worlds-largest-leaf/", note: "the lagoon and the gardens round it"}
+  stood: {from: "2000", source: "https://www.larinconada.com.bo/worlds-largest-leaf/", note: "no page read gives the year it was opened to visitors"}
+  access: {value: open, source: "https://www.larinconada.com.bo/", note: "Tuesday to Sunday and on holidays 9:30-18:00; the restaurant serves at midday from Tuesday to Sunday, dishes from 50 to 200 bolivianos (BOB) (page of December 2026, which gives no price for the park); what one pays hangs on whether one walks, swims or eats (Opinión, September 2018)"}
+  visible: something
+  website: "https://www.larinconada.com.bo/"
+  picture: {value: "La planta Victoria boliviana en La Rinconada - Porongo, Bolivia.png", note: "the lagoon with the giant leaves, in December 2023"}
+kinds:
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://www.larinconada.com.bo/"
+  - "https://www.larinconada.com.bo/worlds-largest-leaf/"
+  - "https://eju.tv/2023/01/guinness-world-records-entrega-dos-reconocimientos-a-la-rinconada/"
+  - "https://eju.tv/2023/01/la-rinconada-festeja-el-reconocimiento-de-guinnes-world-records-por-poseer-la-flor-nenufar-victoria-mas-grande-del-mundo/"
+  - "https://www.opinion.com.bo/articulo/tendencias/tierra-oriental-porongo-puerta-iacute-so-terrenal/20180923175900678400.html"
+  - "https://eju.tv/2025/12/estos-son-algunos-destinos-turisticos-que-puedes-visitar-en-santa-cruz-durante-el-feriado-largo/"
+  - "https://www.openstreetmap.org/way/661617734"
+unmodelled: []
+notes: |
+  A private garden with a restaurant across the Piraí, on the road to Porongo. People come for the lagoon of giant water lilies, whose floating leaves grow up to 3 m across. One reached 3.20 m in February 2012, and Guinness World Records counts it as the largest leaf of a water lily.
+  The plants come from the department of Beni. Of 26 brought when the lagoon was made in 2000 only one lived, and it multiplied. In 2022 the scientists of Kew Gardens described them as a new species, Victoria boliviana.
+  Come in summer: the plants begin to grow in October, the leaves are at their largest from December to February, and they die in May or June.
+  A cast of the great leaf, made by a team under the sculptor Juan Bustillos, is shown in a small museum of its own. There are paths, an aquarium, pools and slides.
+  Gastón Ribero, called Tonchi, who had seen the plant while at work in Beni, made the garden and owns it.

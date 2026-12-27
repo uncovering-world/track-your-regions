@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: carnaval-cruceno
+ids: {wikidata: Q135415469}
+statements:
+  name: Carnaval de Santa Cruz de la Sierra
+  alias: [Carnaval cruceño, Fiesta Grande de los Cruceños, Carnival of Santa Cruz de la Sierra]
+  shape: none
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  season: {value: "held:02/03~", source: "https://eldeber.com.bo/sociales/esta-agenda-oficial-carnaval-santa-cruz-2026_1765290379", note: "with the dates of Easter; parties and small parades every Saturday of January before it"}
+  season_rule: {value: "The great parade on the Saturday before Ash Wednesday, then three days of play with water until the Tuesday", source: "https://es.wikipedia.org/wiki/Carnaval_de_Santa_Cruz_de_la_Sierra"}
+  occurrence: {from: "2026-02-14", until: "2026-02-17", source: "https://eldeber.com.bo/sociales/esta-agenda-oficial-carnaval-santa-cruz-2026_1765290379", note: "from the parade to the last day of play, by the programme; that the parade was held is told by https://eju.tv/2026/02/juntos-hacemos-latir-mas-fuerte-el-corazon-de-este-pueblo-hermoso-expresa-camila-i-en-el-corso-cruceno/"}
+  access: {value: open, source: "https://eldeber.com.bo/sociales/santa-cruz-vive-fiesta-grande-esta-agenda-corsos-carnaval-2026_1770905172", note: "in 2026 the great parade was to begin at 17:30 and to go from the seventh to the fourth ring road; no page read gives the price of a seat"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Carnaval_de_Santa_Cruz_de_la_Sierra"
+  picture: {value: "Carnaval de Scz.jpg", note: "a float at night, in 2025"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Carnaval_de_Santa_Cruz_de_la_Sierra"
+  - "https://en.wikipedia.org/wiki/Carnival_of_Santa_Cruz_de_la_Sierra"
+  - "https://eldeber.com.bo/sociales/esta-agenda-oficial-carnaval-santa-cruz-2026_1765290379"
+  - "https://eldeber.com.bo/sociales/santa-cruz-vive-fiesta-grande-esta-agenda-corsos-carnaval-2026_1770905172"
+  - "https://eju.tv/2026/02/juntos-hacemos-latir-mas-fuerte-el-corazon-de-este-pueblo-hermoso-expresa-camila-i-en-el-corso-cruceno/"
+  - "https://www.wikidata.org/wiki/Q135415469"
+unmodelled:
+  - fact: "The great parade of the carnival of Santa Cruz goes along the Cambódromo, from the seventh to the fourth ring road"
+    class: one-of-many-places
+    missing: "the place of a festival, for which the gold has no file that held_at could name"
+  - fact: "The two articles have the carnival held officially since 1561, and the feasts brought by the Spaniards date from the 19th century"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The city's greatest feast. On the Saturday evening the Corso goes by, troupes in costume, dancers, and floats decorated with the animals and plants of the lowlands; in 2026 the queen passed near midnight. The next three days are for the street. Bands of friends drink and dance, and people throw water, foam and paint at each other, most of all in the centre.
+  The three days are called the mojazón, the soaking. The friends' bands are the comparsas; each year one of them crowns the queen, in 2026 the Testarudos and Camila I.
+  In 2026 the children's parade was set for 8 February, and a last feast, the Carnavalito, for 22 February in Porongo.
+  The carnival has been part of the cultural heritage of Bolivia by law since 2013.

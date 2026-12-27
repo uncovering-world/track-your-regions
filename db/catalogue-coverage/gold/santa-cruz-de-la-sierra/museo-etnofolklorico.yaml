@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-etnofolklorico
+statements:
+  name: Museo Etnofolklórico
+  alias: [Museo Etnofolklórico Departamental, Museo Etnográfico]
+  shape: point
+  address: "Parque El Arenal, Santa Cruz de la Sierra"
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  within: {value: parque-el-arenal, source: "https://eju.tv/2014/09/el-arenal-historico-primer-parque-urbano-de-la-ciudad-2/", note: "on the island in the lagoon"}
+  construction: {from: "197X", until: "", source: "https://eju.tv/2014/09/el-arenal-historico-primer-parque-urbano-de-la-ciudad-2/", note: "early in the decade"}
+  stood: {from: "197X", source: "https://eju.tv/2014/09/el-arenal-historico-primer-parque-urbano-de-la-ciudad-2/"}
+  maker: {value: Sergio Antelo, role: architect, source: "https://eju.tv/2014/09/el-arenal-historico-primer-parque-urbano-de-la-ciudad-2/"}
+  use: {value: museum, from: "197X", source: "https://es.wikipedia.org/wiki/Parque_El_Arenal"}
+  picture: {rule: "the museum's house on the island of Parque El Arenal, or its collection", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  history-museums: {}
+sources:
+  - "https://eju.tv/2014/09/el-arenal-historico-primer-parque-urbano-de-la-ciudad-2/"
+  - "https://es.wikipedia.org/wiki/Parque_El_Arenal"
+  - "https://es.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://eldeber.com.bo/santa-cruz/ponen-punto-el-parque-el-arenal-para-la-serenata-santa-cruz_529904/"
+unmodelled: []
+notes: |
+  A small museum on the island in the lagoon of El Arenal, the Isla de los Murales, with household things and ornaments made by indigenous peoples, by the Spanish Wikivoyage, which calls it Museo Etnográfico.
+  Whether it is open in December 2026 is not known. No page read later than Wikivoyage's undated line tells of its collection. In September 2025 the city said that it had been repairing everything built on the island; the pages on the park's reopening in September 2026 do not name a museum.

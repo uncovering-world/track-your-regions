@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sonso
+ids: {wikidata: Q119983869}
+statements:
+  name: Sonso
+  alias: [Sonso de yuca, Zonzo]
+  shape: none
+  placed_in:
+    - {value: Bolivia > Santa Cruz Department, source: "https://es.wikipedia.org/wiki/Sonso_de_yuca"}
+    - {value: Bolivia > Beni Department, source: "https://es.wikipedia.org/wiki/Sonso_de_yuca"}
+    - {value: Bolivia > Pando Department, source: "https://es.wikipedia.org/wiki/Sonso_de_yuca"}
+  held_at: {value: cabanas-del-rio-pirai, source: "https://eldeber.com.bo/edicion-impresa/las-cabanas-del-pirai-medio-siglo-conservando-el-sabor-tipico-cruceno_339445/", note: "every day from 8:00 to the end of the afternoon, in September 2023"}
+  season_rule: {value: "all year, with coffee or chocolate near the hour of the siesta", source: "https://es.wikipedia.org/wiki/Sonso_de_yuca"}
+  access: {value: open, source: "https://eldeber.com.bo/pais/sonso-11-metros-cierra-mes-festivo-cruceno-cabanas-pirai_1791146264", note: "at the Cabañas del Río Piraí, on 4 October 2026"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Sonso_de_yuca"
+  picture: "Sonso de yuca boliviano.webp"
+kinds:
+  regional-food: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Sonso_de_yuca"
+  - "https://eldeber.com.bo/edicion-impresa/las-cabanas-del-pirai-medio-siglo-conservando-el-sabor-tipico-cruceno_339445/"
+  - "https://eldeber.com.bo/pais/sonso-11-metros-cierra-mes-festivo-cruceno-cabanas-pirai_1791146264"
+  - "https://eju.tv/2021/09/cual-es-el-plato-tipico-mas-consumido-en-santa-cruz/"
+unmodelled:
+  - fact: "Sonso is sold in the street and in markets all over the city"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Mashed cassava mixed with grated cheese, milk and oil, cooked in a pan, in the oven or over embers until it is crisp outside and soft within. There is no meat in it.
+  Every year since 2002 the festival of the sonso closes the city's month of feasts, at the Cabañas del Río Piraí. On 4 October 2026 the great one was 11 m long, of about 15 arrobas of cassava and 40 kg of cheese, and more than 3,000 small ones were given away.

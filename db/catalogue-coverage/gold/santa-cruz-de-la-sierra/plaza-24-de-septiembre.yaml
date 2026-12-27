@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-24-de-septiembre
+ids: {wikidata: Q16024636}
+statements:
+  name: Plaza 24 de Septiembre
+  alias:
+    - Plaza Principal
+    - Plaza Principal 24 de Septiembre
+    - {value: Plaza de Armas, until: "1898~", source: "https://eju.tv/2014/09/la-plaza-24-de-septiembre-es-la-cuna-de-la-historia-crucena/"}
+    - {value: Plaza de la Concordia, from: "1898~", until: "1920-12", source: "https://eju.tv/2025/05/caminar-santa-cruz-de-la-sierra-recorriendo-su-antiguo-patrimonio-cultural/", note: "the name given after the fighting of 1898 (https://es.wikipedia.org/wiki/Plaza_24_de_Septiembre)"}
+  shape: area
+  outline: {osm: way/440254832}
+  location: {lat: -17.78332, lon: -63.18213}
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  construction:
+    - {from: "1595", until: "1595", source: "https://eldeber.com.bo/santa-cruz/santa-cruz-cumple-465-anos-dos-sitios-sostienen-identidad-convivencia_1772102162", note: "the ground marked out by the governor Lorenzo Suárez de Figueroa when the city moved here"}
+    - {from: "1845", until: "", source: "https://eju.tv/2025/05/caminar-santa-cruz-de-la-sierra-recorriendo-su-antiguo-patrimonio-cultural/", note: "pavements round it and walks from corner to corner; until then it was close to waste ground, with a well"}
+    - {until: "1920-12-04", source: "https://eju.tv/2022/10/la-cabeza-de-ignacio-warnes/", note: "the statue of Ignacio Warnes in the middle, cast in Belgium (eju.tv, 2014)"}
+    - {from: "1960", until: "", source: "https://eju.tv/2025/05/caminar-santa-cruz-de-la-sierra-recorriendo-su-antiguo-patrimonio-cultural/", note: "the square built in place of the brick pavements"}
+    - {from: "2004", until: "2005-09-24", source: "https://eju.tv/2012/10/los-edificios-de-la-manzana-uno/", note: "remodelled together with the Manzana Uno; the pavements were widened on the north and the south side (https://eju.tv/2025/05/caminar-santa-cruz-de-la-sierra-recorriendo-su-antiguo-patrimonio-cultural/)"}
+  stood: {from: "1595", source: "https://eldeber.com.bo/santa-cruz/santa-cruz-cumple-465-anos-dos-sitios-sostienen-identidad-convivencia_1772102162"}
+  maker:
+    - {value: Felipe Bertrés, role: architect, source: "https://eju.tv/2025/05/caminar-santa-cruz-de-la-sierra-recorriendo-su-antiguo-patrimonio-cultural/", note: "the pavements and walks of 1845; the page writes Phillip Bertres"}
+    - {value: Knez, role: architect, source: "https://eju.tv/2022/10/la-cabeza-de-ignacio-warnes/", note: "the statue's first pedestal, destroyed in the works of 2004 and 2005; the page gives no first name"}
+    - {value: S&L Ingenieros, role: builder, source: "https://eju.tv/2012/10/los-edificios-de-la-manzana-uno/", note: "the works of 2004 and 2005"}
+  access: {value: open, source: "https://www.jornadanet.com/santa-cruz-de-la-sierra-que-ver/", note: "a public square, free at any hour (page of 13 December 2026)"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Plaza_24_de_Septiembre"
+  picture: "Plaza 24 de Septiembre, Santa Cruz de la Sierra.jpg"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://es.wikipedia.org/wiki/Plaza_24_de_Septiembre"
+  - "https://fr.wikipedia.org/wiki/Plaza_24_de_septiembre"
+  - "https://distritomunicipal11.gmsantacruz.gob.bo/plaza-24-de-septiembre/"
+  - "https://eldeber.com.bo/santa-cruz/santa-cruz-cumple-465-anos-dos-sitios-sostienen-identidad-convivencia_1772102162"
+  - "https://eldeber.com.bo/edicion-impresa/el-pintarrajeo-y-el-descuido-opacan-a-los-monumentos-y-simbolos-de-la-ciudad_326694/"
+  - "https://eldeber.com.bo/santa-cruz/arenal-hoy-recibe-hidra-sirenas-restauradas_1789643084"
+  - "https://eju.tv/2012/10/los-edificios-de-la-manzana-uno/"
+  - "https://eju.tv/2014/09/la-plaza-24-de-septiembre-es-la-cuna-de-la-historia-crucena/"
+  - "https://eju.tv/2022/10/la-cabeza-de-ignacio-warnes/"
+  - "https://eju.tv/2025/05/caminar-santa-cruz-de-la-sierra-recorriendo-su-antiguo-patrimonio-cultural/"
+  - "https://eju.tv/2026/09/la-brigada-crucena-reabre-su-casa-patrimonial-tras-anos-de-deterioro/"
+  - "https://www.jornadanet.com/santa-cruz-de-la-sierra-que-ver/"
+  - "https://en.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://www.gov.uk/foreign-travel-advice/bolivia"
+  - "https://www.wikidata.org/wiki/Q16024636"
+unmodelled: []
+notes: |
+  The middle of the city, planted with palms and other trees, where people sit on the benches, feed the pigeons and play chess at small tables. The cathedral stands on it, with the town hall, the seat of the department's government, the Casa de la Cultura and houses with arcades over the pavement. Calle Ayacucho and Calle Junín have been closed to cars since 2004.
+  On the south side the house of the department's members of parliament, called the House of Independence for the rising of 24 September 1810 that gave the square its name, was opened again after repairs on 21 September 2026.
+  The colonel Ignacio Warnes, whose statue stands in the middle, was killed in the battle of El Pari on 21 November 1816, and his head was shown here on a pike. In 1942 bones of men who fell there were laid at its foot; they were stolen in the 1980s.
+  The square is also where the city gathers to protest. The British advice, read in December 2026, tells of a state of emergency in Bolivia and says to stay away from protests and roadblocks.
+  In September 2026 the benches and the gardens were being repaired.

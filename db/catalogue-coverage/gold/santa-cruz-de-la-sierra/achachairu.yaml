@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: achachairu
+ids: {wikidata: Q3005791}
+statements:
+  name: Achachairú
+  alias: [Achacha]
+  shape: none
+  placed_in:
+    - {value: Bolivia, source: "https://es.wikipedia.org/wiki/Garcinia_humilis", note: "wild on the river plains"}
+    - {value: Bolivia > Santa Cruz Department > Porongo, source: "https://es.wikipedia.org/wiki/Garcinia_humilis", note: "called the capital of the achachairú"}
+  held_at: {value: porongo, source: "https://eldeber.com.bo/santa-cruz/feria-achachairu-porongo-endulzara-feria-llena-sabor-cultura_1768415938", note: "at the growers' market in the quarter of San Juan, with a fair announced for 18 January 2026"}
+  season: {value: "open:11/03", source: "https://eldeber.com.bo/santa-cruz/feria-achachairu-porongo-endulzara-feria-llena-sabor-cultura_1768415938"}
+  season_rule: {value: "November to February or March", source: "https://eldeber.com.bo/santa-cruz/feria-achachairu-porongo-endulzara-feria-llena-sabor-cultura_1768415938", note: "the Spanish article has December to the middle of March, the English one November to January"}
+  access: {value: open, source: "https://eldeber.com.bo/santa-cruz/achachairu-reina-feria-productiva-porongo_1766934135", note: "in its season"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Garcinia_humilis"
+  picture: {value: "Árbol de Achachairu (Garcinia humilis).jpg", note: "the tree in Sud Yungas, in 2024"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Garcinia_humilis"
+  - "https://en.wikipedia.org/wiki/Garcinia_humilis"
+  - "https://fr.wikipedia.org/wiki/Garcinia_humilis"
+  - "https://eldeber.com.bo/santa-cruz/porongo-cotoca-le-dieron-toque-dulce-fin-semana_1764536928"
+  - "https://eldeber.com.bo/santa-cruz/achachairu-reina-feria-productiva-porongo_1766934135"
+  - "https://eju.tv/2026/01/gobierno-municipal-fortalece-la-produccion-de-achachairu-con-entrega-de-maquinaria/"
+  - "https://eldeber.com.bo/santa-cruz/feria-achachairu-porongo-endulzara-feria-llena-sabor-cultura_1768415938"
+unmodelled:
+  - fact: "In its season the fruit is sold at markets and fairs in the city and round it, Terebinto among them"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  An orange fruit in the shape of an egg, up to 6 by 4 cm, a cousin of the mangosteen: the tough bitter rind is split with a knife or the teeth, and the white flesh round a large brown seed is sweet and tart. It is made into jam, liqueur, drinks and desserts too. At a fair at Terebinto a hundred of them went for 100 bolivianos (BOB), by El Deber of January 2026.
+  The name is Guaraní and is read as honey kiss.
+  Which tree it is, is not settled. The Spanish and French articles have Garcinia humilis, the species of the item given here, and the Spanish one has it grow wild in Bolivia alone. The English article gives that species a home from the Caribbean islands to Guyana, and holds the Bolivian tree called achachairú to be more likely Garcinia gardneriana.

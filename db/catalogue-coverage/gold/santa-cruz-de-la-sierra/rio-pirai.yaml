@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: rio-pirai
+ids: {wikidata: Q2038584}
+statements:
+  name: Río Piraí
+  alias: [Piraí River, Río Piray]
+  shape: line
+  line: {osm: relation/240814}
+  length_km: {value: 457, source: "https://es.wikipedia.org/wiki/Río_Piraí_(Bolivia)"}
+  location: {value: {lat: -18.18722, lon: -63.55944}, source: "https://es.wikipedia.org/wiki/Río_Piraí_(Bolivia)", note: "where the Bermejo and the Piojeras meet and the river begins, far upstream of the city"}
+  placed_in:
+    - {value: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra, source: "https://es.wikipedia.org/wiki/Río_Piraí_(Bolivia)", note: "it is the border with Porongo"}
+    - {value: Bolivia > Santa Cruz Department > Porongo, source: "https://es.wikipedia.org/wiki/Río_Piraí_(Bolivia)"}
+    - {value: Bolivia > Santa Cruz Department > La Guardia, source: "https://es.wikipedia.org/wiki/Río_Piraí_(Bolivia)"}
+    - {value: Bolivia > Santa Cruz Department > El Torno, source: "https://es.wikipedia.org/wiki/Río_Piraí_(Bolivia)"}
+    - {value: Bolivia > Santa Cruz Department > Warnes, source: "https://es.wikipedia.org/wiki/Río_Piraí_(Bolivia)"}
+    - {value: Bolivia > Santa Cruz Department > Montero, source: "https://es.wikipedia.org/wiki/Río_Piraí_(Bolivia)"}
+    - {value: Bolivia > Santa Cruz Department > Portachuelo, source: "https://es.wikipedia.org/wiki/Río_Piraí_(Bolivia)"}
+    - {value: Bolivia > Santa Cruz Department > San Pedro, source: "https://eju.tv/2026/12/santa-cruz-tendra-dos-dias-de-lluvias-intensas-y-esta-bajo-alerta-por-riesgo-de-desbordes-de-rios/", note: "at Hardeman, on its lower course"}
+  access: {value: open, source: "https://eldeber.com.bo/pais/sonso-11-metros-cierra-mes-festivo-cruceno-cabanas-pirai_1791146264", note: "at the eating huts beside it, in October 2026. When floods are feared keep away: on 2 December 2026 the municipality of La Guardia forbade people to enter the bed or stay on the banks"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Río_Piraí_(Bolivia)"
+  picture: "Río Piraí - Santa Cruz - Bolivia.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Río_Piraí_(Bolivia)"
+  - "https://fr.wikipedia.org/wiki/Río_Piraí"
+  - "https://de.wikipedia.org/wiki/Río_Piraí"
+  - "https://eldeber.com.bo/pais/sonso-11-metros-cierra-mes-festivo-cruceno-cabanas-pirai_1791146264"
+  - "https://eldeber.com.bo/santa-cruz/declaran-alerta-naranja-guardia-posible-crecida-rio-pirai_1796250366"
+  - "https://eldeber.com.bo/santa-cruz/tala-65-hectareas-cordon-ecologico-activa-procesos-reaviva-temor-otro-turbion_1794177554"
+  - "https://eju.tv/2026/12/santa-cruz-tendra-dos-dias-de-lluvias-intensas-y-esta-bajo-alerta-por-riesgo-de-desbordes-de-rios/"
+  - "https://en.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://www.wikidata.org/wiki/Q2038584"
+unmodelled: []
+notes: |
+  The river on the western edge of the city. In the hot months people bathe in it, and families eat at the huts beside it. The name is Guaraní, "fish" and "water". Below the city it runs on north to the Yapacaní and so to the Amazon.
+  It can rise suddenly and is dangerous then. Before dawn on 18 March 1983 it broke out on a front of some 10 km, destroyed the village of El Chorrito, and flooded the west of the city and the first botanic garden. Families who lost their homes were moved to a new quarter in the east, Plan 3000.
+  After that dykes were built, and a belt of forest was kept along the bank, the Cordón Ecológico, about 1,500 hectares. In November 2026 the department found that 65 hectares of it had been felled.

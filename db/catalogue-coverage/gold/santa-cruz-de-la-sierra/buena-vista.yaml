@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: buena-vista
+ids: {wikidata: Q1001758}
+statements:
+  name: Buena Vista
+  alias: [Buenavista]
+  shape: area
+  location: {lat: -17.46, lon: -63.66028}
+  placed_in: Bolivia > Santa Cruz Department > Buena Vista
+  founded: {from: "1694-11-26", source: "https://en.wikipedia.org/wiki/Buena_Vista,_Bolivia", note: "as a Jesuit mission; the Spanish article has the same day and names Father Juan de Montenegro, and a mission of the Santos Desposorios set up on 26 February 1723"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Buena_Vista,_Bolivia"
+  picture: {value: "Iglesia de los Santos Desposorios in Buena Vista, Bolivia.png", note: "the church on the square, in December 2023"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Buena_Vista,_Bolivia"
+  - "https://es.wikipedia.org/wiki/Buena_Vista_(Bolivia)"
+  - "https://de.wikipedia.org/wiki/Buena_Vista_(Santa_Cruz)"
+  - "https://eju.tv/2016/08/la-magica-puerta-al-parque-nacional-amboro/"
+  - "https://eju.tv/2017/05/hallan-vestigios-de-templo-misional-de-buena-vista/"
+  - "https://eju.tv/2021/09/buena-vista-magico-destino-turistico-y-gastronomico-de-santa-cruz/"
+  - "https://eldeber.com.bo/santa-cruz/2025-10-5-19-35-9-buenavista-celebra-el-dia-de-la-tradicion-con-cultura-juegos-tipicos-y-orgullo-cruceno"
+  - "https://eju.tv/2026/12/santa-cruz-invita-a-recorrer-sus-cinco-regiones-durante-el-feriado-largo/"
+unmodelled: []
+notes: |
+  A small town at the northern edge of Amboró, from which people set out for the park, 99 km north-west of Santa Cruz and about two hours by road.
+  It is called the capital of coffee and of jipijapa, the palm leaf that is woven here into household things and ornaments. One can walk round a coffee farm, and bathe at the beaches of the river Surutú (press of 2016 and 2021).
+  It began as a Jesuit mission. The mission church, of adobe and tile with a tower of three stages, built in 1723 and altered later, was pulled down in the 1960s for the present one, and its remains were dug up in 2017. An orchestra named after the Santos Desposorios, the Betrothal of Mary and Joseph, plays baroque music in the town, and on 5 October 2025 it played at the Day of Tradition.
+  The municipality had 13,651 people in 2024.

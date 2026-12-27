@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: birdwatching-in-amboro
+statements:
+  name: Birdwatching in Amboró
+  shape: none
+  is_class: true
+  placed_in: {value: Bolivia > Santa Cruz Department, source: "https://en.wikipedia.org/wiki/Amboró_National_Park"}
+  held_at:
+    - {value: amboro-national-park, source: "https://en.wikipedia.org/wiki/Amboró_National_Park"}
+    - {value: refugio-los-volcanes, source: "https://www.birdingecotours.com/?p=3555", note: "two nights of a tour of 16 days"}
+  access: {value: open, source: "https://www.birdingecotours.com/?p=3555", note: "on 19 November 2026 this firm sold the tour to private groups on request and had stopped its fixed departures, since strikes had kept it from running the trip of 2022"}
+  picture: {rule: "A bird of Amboró, such as the military macaw, seen in the park", note: "none taken in the park was found on Commons in December 2026"}
+kinds:
+  wildlife-encounters: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Amboró_National_Park"
+  - "https://es.wikipedia.org/wiki/Parque_nacional_Amboró"
+  - "https://de.wikipedia.org/wiki/Nationalpark_Amboró"
+  - "https://www.birdingecotours.com/?p=3555"
+  - "https://birdsofbolivia.org/?p=4595"
+  - "https://eju.tv/2021/02/conozca-estos-sitios-turisticos-de-santa-cruz-que-han-encantado-a-expertos/"
+unmodelled:
+  - fact: "Birds are watched from many places in and round the park, the cloud forest of Siberia above Comarapa among them"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Wet lowland forest, cloud forest and dry valleys meet at Amboró, and so do their birds: 912 kinds by the English article on the park, 818 by the Spanish one and 830 by the German one.
+  At the lodge Refugio Los Volcanes a tour looks for the military macaw, the Bolivian recurvebill, the rufescent screech owl and the Yungas manakin among others. Siberia, the cloud forest above Comarapa, has been called a paradise of hummingbirds.

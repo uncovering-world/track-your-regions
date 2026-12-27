@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: saltena
+ids: {wikidata: Q980388}
+statements:
+  name: Salteña
+  shape: none
+  placed_in: {value: Bolivia, source: "https://en.wikipedia.org/wiki/Salteña", note: "the article has it begin at Potosí"}
+  season_rule: {value: "all year, from 7:00 to noon; in Santa Cruz above all on Sundays", source: "https://en.wikipedia.org/wiki/Salteña"}
+  access: {value: open, source: "https://www.jornadanet.com/santa-cruz-de-la-sierra-que-ver/", note: "named among the foods of the city on 13 December 2026; most sellers have none left by the middle of the morning, by the English article"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Salteña"
+  picture: "Salteñas de Bolivia.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Salteña"
+  - "https://es.wikipedia.org/wiki/Salteña"
+  - "https://fr.wikipedia.org/wiki/Salteña"
+  - "https://www.jornadanet.com/santa-cruz-de-la-sierra-que-ver/"
+unmodelled:
+  - fact: "The salteña is a snack of all Bolivia, which a traveller in Santa Cruz de la Sierra expects to find there"
+    class: belongs-elsewhere
+    missing: "a food of a whole country that a city's travellers expect: placed in Bolivia it is not listed in Santa Cruz de la Sierra"
+  - fact: "Salteñas are sold in the street and in shops all over the city"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Pies of this sort stand in the recipe book of Josepha de Escurrechea, Potosí, 1776"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  A baked pie with a hard, sweet crust and a hot, runny filling of beef, chicken or pork with potato, chilli and sometimes egg. The broth is set with gelatine and melts in the oven. Some places have one without meat.
+  Whose it was first is disputed. The English and Spanish articles have it grow out of the Spanish empanada at Potosí. An older story, told by Antonio Paredes Candia, has the writer Juana Manuela Gorriti, an exile from Salta in Argentina, sell pies with broth at Potosí, or at Tarija by the French article, whence the name; the English article calls it a legend. That one Leonora de Flores invented it comes from a novel of 2002, whose author said that he had made it up.

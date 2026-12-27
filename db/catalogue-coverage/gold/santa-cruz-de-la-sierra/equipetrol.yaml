@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: equipetrol
+statements:
+  name: Equipetrol
+  alias: [Barrio Equipetrol]
+  shape: area
+  location: {value: {lat: -17.76025, lon: -63.19964}, source: "https://www.openstreetmap.org/way/407706636", note: "a business centre on Avenida San Martín, the street of the clubs; the map does not draw the quarter"}
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  access: {value: open, source: "https://eldeber.com.bo/te-puede-interesar/caminando-vida-rompe-record-solidaridad_1796933280", note: "a quarter of the city; in December 2026 more than 2,600 people walked along its main street for charity"}
+  visible: something
+  picture: {value: "Skyline of the Equipetrol Neighborhood.jpg", note: "the towers towards Equipetrol Norte, in 2025"}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Equipetrol_Norte"
+  - "https://eju.tv/2009/11/un-manhattan-cruceo-en-equipetrol/"
+  - "https://eju.tv/2017/03/demuelen-la-casa-del-expresidente-hugo-banzer/"
+  - "https://eju.tv/2019/03/las-denominaciones-de-las-calles-que-los-vecinos-desconocen/"
+  - "https://eldeber.com.bo/edicion-impresa/de-calles-y-una-avenida-escondida_353940/"
+  - "https://eldeber.com.bo/te-puede-interesar/caminando-vida-rompe-record-solidaridad_1796933280"
+  - "https://eldeber.com.bo/santa-cruz/alcaldia-capital-crucena-reporta-mejoras-drenaje-lluvias-pide-no-echar-basura-canales_1795711838"
+  - "https://en.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://es.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://www.openstreetmap.org/way/407706636"
+unmodelled: []
+notes: |
+  The quarter for going out at night: clubs and bars on and near Avenida San Martín, in the north of the city and near the centre, with big hotels and restaurants among them.
+  It began as a quiet quarter of houses. A shopping centre, El Chuubi, drew the young, the nights grew loud, and the neighbours let their houses to firms; since about 2008 towers of offices and flats have gone up, most of them in Equipetrol Norte, beyond the third ring road. That northern part was laid out in the 1970s, and has the Ventura Mall of 2013. No page read gives the year of Equipetrol itself.
+  In heavy rain the avenue floods: on 25 November 2026 its pavements were under water.
+  Its streets are named after heroes and writers of Argentina. The house of Hugo Banzer, twice president of Bolivia, stood opposite the hotel Los Tajibos until it was pulled down in 2017 for offices.

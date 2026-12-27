@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-el-arenal
+ids: {wikidata: Q21806709}
+statements:
+  name: Parque El Arenal
+  alias: [El Arenal]
+  shape: area
+  outline: {osm: way/302424065}
+  location: {lat: -17.77757, lon: -63.18053}
+  address: "between Avenida Beni and Calle Aroma, Santa Cruz de la Sierra"
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  construction:
+    - {until: "1968", source: "https://eldeber.com.bo/santa-cruz/arenal-recupera-barquitos-vuelve-convocar-familias_1796600843", note: "the lagoon made into a park; the Spanish article has the work begin in 1958"}
+    - {from: "197X", until: "", source: "https://eju.tv/2014/09/el-arenal-historico-primer-parque-urbano-de-la-ciudad-2/", note: "early in the decade: the museum and the restaurant on the island, the first mural, and drains to stop the lagoon flooding Los Pozos"}
+    - {from: "1972", until: "1973", source: "https://eju.tv/2026/09/restauradas-y-renovadas-la-hidra-y-las-sirenas-vuelven-a-el-arenal-tras-16-anos/", note: "the two mermaids and the hydra; made in 1972 by this page, set up in 1973 by El Deber"}
+    - {until: "2010", source: "https://eldeber.com.bo/santa-cruz/hidras-sirenas-retornan-parque-arenal-16-anos_1787053361", note: "remodelled for 12 million bolivianos, when the sculptures were taken away"}
+    - {until: "2026-10", source: "https://eju.tv/2026/10/inauguran-mosaico-homenaje-y-paseo-de-la-fama-en-el-parque-el-arenal-para-inmortalizar-el-legado-de-pippo-el-peinador-de-reinas/", note: "a mosaic and a sculpture of a crown in the amphitheatre, for the queens' hairdresser Pippo Galarza"}
+  stood: {from: "1968", source: "https://eldeber.com.bo/santa-cruz/arenal-recupera-barquitos-vuelve-convocar-familias_1796600843"}
+  maker:
+    - {value: Sergio Antelo, role: architect, source: "https://eju.tv/2014/09/el-arenal-historico-primer-parque-urbano-de-la-ciudad-2/", note: "the works of the early 1970s"}
+    - {value: Lorgio Vaca, role: artist, source: "https://eju.tv/2014/09/el-arenal-historico-primer-parque-urbano-de-la-ciudad-2/", note: "the first mural, destroyed since"}
+    - {value: Mario Mercado Anglarill, role: artist, source: "https://eju.tv/2026/09/restauradas-y-renovadas-la-hidra-y-las-sirenas-vuelven-a-el-arenal-tras-16-anos/", note: "the mermaids and the hydra"}
+    - {value: Carlos Paz, role: artist, source: "https://eju.tv/2026/10/inauguran-mosaico-homenaje-y-paseo-de-la-fama-en-el-parque-el-arenal-para-inmortalizar-el-legado-de-pippo-el-peinador-de-reinas/", note: "the mosaic and the crown of 2026"}
+  closure:
+    - {from: "2023?", until: "", source: "https://eju.tv/2023/08/vecinos-cuestionan-demora-en-refaccion-del-parque-el-arenal-en-santa-cruz/", note: "for works, in August 2023; no page read gives its beginning or its end"}
+    - {from: "2025?", until: "", source: "https://eldeber.com.bo/santa-cruz/casi-el-50-del-parque-el-arenal-se-encuentra-restaurado-segun-la-alcaldia-crucena_527993/", note: "for works, on 27 August and still on 12 September 2025, to open again for the feast of the 23rd; no page read tells whether it did"}
+    - {from: "2026?", until: "2026-09-23", source: "https://eju.tv/2026/09/el-parque-el-arenal-abre-sus-puertas-renovado-para-la-coronacion-de-camila-zenteno-y-la-serenata-a-santa-cruz/", note: "for works, going on in August; the doors were to open at 19:00 that evening"}
+  access: {value: open, source: "https://eldeber.com.bo/santa-cruz/feriado-navideno-familias-acuden-masivamente-parque-arenal-disfrutar-barquitos-pedal_1798228776", note: "full of families on 25 December 2026. Pedal boats go on the lagoon, free of charge every day 9:00-11:00 until the first days of February 2027 (El Deber, 21 December 2026)"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Parque_El_Arenal"
+  picture: "Parque El Arenal.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://es.wikipedia.org/wiki/Parque_El_Arenal"
+  - "https://es.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://distritomunicipal11.gmsantacruz.gob.bo/mi-distrito/centros-de-esparcimiento-y-recreacion/"
+  - "https://eju.tv/2014/09/el-arenal-historico-primer-parque-urbano-de-la-ciudad-2/"
+  - "https://eju.tv/2023/08/vecinos-cuestionan-demora-en-refaccion-del-parque-el-arenal-en-santa-cruz/"
+  - "https://eju.tv/2026/09/restauradas-y-renovadas-la-hidra-y-las-sirenas-vuelven-a-el-arenal-tras-16-anos/"
+  - "https://eju.tv/2026/09/el-parque-el-arenal-abre-sus-puertas-renovado-para-la-coronacion-de-camila-zenteno-y-la-serenata-a-santa-cruz/"
+  - "https://eju.tv/2026/10/inauguran-mosaico-homenaje-y-paseo-de-la-fama-en-el-parque-el-arenal-para-inmortalizar-el-legado-de-pippo-el-peinador-de-reinas/"
+  - "https://eldeber.com.bo/santa-cruz/casi-el-50-del-parque-el-arenal-se-encuentra-restaurado-segun-la-alcaldia-crucena_527993/"
+  - "https://eldeber.com.bo/santa-cruz/ponen-punto-el-parque-el-arenal-para-la-serenata-santa-cruz_529904/"
+  - "https://eldeber.com.bo/santa-cruz/hidras-sirenas-retornan-parque-arenal-16-anos_1787053361"
+  - "https://eldeber.com.bo/santa-cruz/alcaldia-crucena-realiza-trabajos-parque-arenal-rumbo-24-septiembre_1786984638"
+  - "https://eldeber.com.bo/santa-cruz/trabajo-meticuloso-restaurar-sirenas-hidra-vuelvan-arenal_1787927478"
+  - "https://eldeber.com.bo/santa-cruz/arenal-hoy-recibe-hidra-sirenas-restauradas_1789643084"
+  - "https://eldeber.com.bo/santa-cruz/arenal-recupera-barquitos-vuelve-convocar-familias_1796600843"
+  - "https://eldeber.com.bo/santa-cruz/habilitan-paseos-gratuitos-barquitos-parque-arenal_1797884652"
+  - "https://eldeber.com.bo/santa-cruz/feriado-navideno-familias-acuden-masivamente-parque-arenal-disfrutar-barquitos-pedal_1798228776"
+  - "https://www.wikidata.org/wiki/Q21806709"
+unmodelled: []
+notes: |
+  A lagoon with an island, a few streets north of the main square, and the city's first urban park. People once fetched water here, and travellers coming from the north rested on its banks.
+  In the lagoon stand two mermaids, about 2.20 m high and 4 m wide each, and a hydra with seven heads. They were taken away in 2010 and spent 16 years in another park, neglected by El Deber's account and looked after by the neighbours by their own, until they came back, restored by Rubén Vaqueros, in September 2026.
+  The first mural on the island, by Lorgio Vaca, was destroyed by an explosion; the page that tells of it gives no date. There was also a museum on the island.
+  On the evening of 23 September the city is serenaded here before its feast day and the queen of Santa Cruz is crowned; some 30,000 people come.

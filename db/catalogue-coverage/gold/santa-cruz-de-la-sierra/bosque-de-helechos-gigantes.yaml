@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bosque-de-helechos-gigantes
+statements:
+  name: Bosque de helechos gigantes
+  alias: [Bosque de los helechos gigantes, Bosque de Los Helechos, Giant fern forest]
+  shape: area
+  location: {value: {lat: -18.0585, lon: -63.90989}, source: "https://www.openstreetmap.org/node/4334603393", note: "the point the map calls Bosque de Helechos La Yunga; the map names other fern woods nearer to Samaipata too"}
+  placed_in: {value: Bolivia > Santa Cruz Department > Mairana, source: "https://eldeber.com.bo/santa-cruz/turismo-local-visitar-santa-cruz-feriado-largo_1761839422", note: "at the community of La Yunga"}
+  within: {value: amboro-national-park, source: "https://es.wikipedia.org/wiki/Samaipata", note: "in the managed area and partly in the park proper"}
+  access: {value: open, source: "https://eldeber.com.bo/santa-cruz/turismo-local-visitar-santa-cruz-feriado-largo_1761839422", note: "named by the department among the places to visit on the holiday of 1 to 3 November 2025; no page read gives a price of today"}
+  visible: something
+  picture: {value: "Amboró, Helechos gigantes.JPG", note: "tree ferns in the park"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Samaipata"
+  - "https://es.wikipedia.org/wiki/Parque_nacional_Amboró"
+  - "https://en.wikivoyage.org/wiki/Amboró_National_Park"
+  - "https://en.wikivoyage.org/wiki/Samaipata"
+  - "https://eldeber.com.bo/santa-cruz/turismo-local-visitar-santa-cruz-feriado-largo_1761839422"
+  - "https://eju.tv/2021/02/conozca-estos-sitios-turisticos-de-santa-cruz-que-han-encantado-a-expertos/"
+  - "https://eju.tv/2018/09/las-8-joyas-turisticas-de-santa-cruz-que-si-o-si-debes-visitar/"
+  - "https://www.opinion.com.bo/articulo/tendencias/hechizo-parque-amboro/20111011202400381076.html"
+  - "https://eldeber.com.bo/santa-cruz/colegio-de-ingenieros-forestales-confirma-que-el-camino-por-el-bosque-de-los-helechos-gigantes-tenia_337368/"
+  - "https://eldeber.com.bo/pais/fiscal-general-se-suma-a-la-festividad-religiosa-en-la-comunidad-la-yunga-que-congrega-a-feligreses-_394477"
+  - "https://commons.wikimedia.org/wiki/File:Amboró,_Helechos_gigantes.JPG"
+  - "https://www.openstreetmap.org/node/4334603393"
+unmodelled: []
+notes: |
+  Cloud forest with tree ferns on the southern edge of Amboró, walked from La Yunga, 13 km from Mairana. The ferns are said to be 800 to 1,000 years old, by the Spanish article on Samaipata and the press.
+  The people of La Yunga set up a place for visitors, Los Helechos (Opinión, 2011). Agencies in Samaipata sell walks in the cloud forest of Amboró with a guide.
+  The name is used of more than one place. In 2023 El Deber told of ferns felled for a road at Los Curichales, in "the forest of the giant ferns" of Samaipata, a protected area; in December 2024 it put a Bosque de Los Helechos 15 km from La Yunga, in the municipality of Samaipata. No page read tells whether that is another forest or another part of this one.

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-casa-del-camba
+statements:
+  name: La Casa del Camba
+  alias: [Casa del Camba]
+  shape: point
+  location: {value: {lat: -17.77002, lon: -63.17361}, source: "https://www.openstreetmap.org/node/4209755932"}
+  address: "Avenida Cristóbal de Mendoza, on the second ring road, Santa Cruz de la Sierra"
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  stood: true
+  use: {value: restaurant, source: "https://eldeber.com.bo/edicion-impresa/comer-en-santa-cruz_325482/"}
+  visible: something
+  picture: {rule: "The open-air tables and the band", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://eldeber.com.bo/edicion-impresa/comer-en-santa-cruz_325482/"
+  - "https://eldeber.com.bo/santa-cruz/sabores-crucenos-un-viaje-a-la-cocina-tradicional-camba_383740/"
+  - "https://eldeber.com.bo/te-puede-interesar/degustacion-urbana-en-santa-cruz-chefs-sorpresa-y-empanaditas-de-queperi-bajo-la-valla_519435/"
+  - "https://eju.tv/2021/07/fernando-medina-parada-santa-cruz-debe-ser-la-ciudad-gastronomica-de-bolivia/"
+  - "https://en.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://es.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://www.openstreetmap.org/node/4209755932"
+unmodelled: []
+notes: |
+  A big restaurant for the food of the lowlands, with most of its tables in the open air, live music, the tamborita band among it, and a floor to dance on. The people of Santa Cruz are called "cambas".
+  It is busy on Fridays and Saturdays. The company behind it had a second house in Urubó and franchises in other parts of Bolivia in 2021.
+  Whether it is open in December 2026 is not known. El Deber named it in September 2024 among the places to try the city's dishes, and on 20 June 2025 its cooks were to serve small pies at a street tasting. No page read gives the year it was founded.

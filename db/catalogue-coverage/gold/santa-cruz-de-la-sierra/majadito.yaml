@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: majadito
+ids: {wikidata: Q27304980}
+statements:
+  name: Majadito
+  alias: [Majao, Majau]
+  shape: none
+  placed_in:
+    - {value: Bolivia > Santa Cruz Department, source: "https://es.wikipedia.org/wiki/Majadito"}
+    - {value: Bolivia > Beni Department, source: "https://es.wikipedia.org/wiki/Majadito"}
+    - {value: Bolivia > Pando Department, source: "https://es.wikipedia.org/wiki/Majadito", note: "the French article has only Beni and Santa Cruz"}
+  held_at: {value: cabanas-del-rio-pirai, source: "https://eldeber.com.bo/edicion-impresa/las-cabanas-del-pirai-medio-siglo-conservando-el-sabor-tipico-cruceno_339445/", note: "with duck above all; every day from 8:00 to the end of the afternoon, in September 2023"}
+  season_rule: {value: "all year", source: "https://eju.tv/2021/09/cual-es-el-plato-tipico-mas-consumido-en-santa-cruz/", note: "eaten more than four times a month by 97% of the people of the department, by a survey of 2021"}
+  access: {value: open, source: "https://eju.tv/2026/09/sabores-de-septiembre-la-gastronomia-crucena-se-convierte-en-el-gran-iman-para-locales-y-visitantes/", note: "in the eating halls of the city's markets, in September 2026"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Majadito"
+  picture: "Majadito.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Majadito"
+  - "https://fr.wikipedia.org/wiki/Majadito"
+  - "https://eldeber.com.bo/edicion-impresa/las-cabanas-del-pirai-medio-siglo-conservando-el-sabor-tipico-cruceno_339445/"
+  - "https://eju.tv/2021/09/cual-es-el-plato-tipico-mas-consumido-en-santa-cruz/"
+  - "https://eju.tv/2026/09/sabores-de-septiembre-la-gastronomia-crucena-se-convierte-en-el-gran-iman-para-locales-y-visitantes/"
+  - "https://eldeber.com.bo/edicion-impresa/siguen-cocinandose-igual-que-hace-50-anos-los-platos-tipicos-de-santa-cruz_246836/"
+unmodelled:
+  - fact: "Majadito is served in markets and restaurants all over the city and the lowlands"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Rice cooked with charque, beef dried with salt, and coloured with the seeds of urucú, with a fried egg, fried plantain and cassava. It is also made with duck or chicken; no page read tells of one without meat.
+  There are two ways: tostado, of long rice that is first toasted in oil, and batido, of shorter rice stirred all the while as broth is added.
+  The name comes from majar, to pound, as the meat is pounded in a wooden mortar, the tacú. The historian Susana Hurtado ties the dish to the founding of Santa Cruz in the 16th century; no page read gives a first written mention.

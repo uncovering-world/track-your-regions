@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mercado-los-pozos
+ids: {wikidata: Q141144221}
+statements:
+  name: Mercado Los Pozos
+  alias: [Los Pozos, Mercado General Los Pozos, Antiguo mercado Los Pozos]
+  shape: area
+  location: {value: {lat: -17.77851, lon: -63.17759}, source: "https://www.openstreetmap.org/way/392072329"}
+  outline: {osm: way/392072329}
+  address: "Calle Quijarro, Calle Campero, Calle Aroma and Calle 6 de Agosto, Santa Cruz de la Sierra"
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  stood: true
+  use: {value: market, source: "https://es.wikipedia.org/wiki/Mercado_Los_Pozos"}
+  access: {value: open, source: "https://eldeber.com.bo/santa-cruz/despejan-zona-pozos-alcaldia-puede-revertir-3-000-puestos-mercados_1792493935", note: "in October 2026, when the city was clearing the stalls from the streets round it; no page read gives the hours"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Mercado_Los_Pozos"
+  picture: {rule: "The halls and the stalls in the streets of the old market", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Mercado_Los_Pozos"
+  - "https://eldeber.com.bo/santa-cruz/pozos-alcaldia-busca-evitar-comerciantes-vuelvan-ocupar-aceras_1792361742"
+  - "https://eldeber.com.bo/santa-cruz/continuan-operativos-despejar-calles-mercado-antiguo-pozos_1792418435"
+  - "https://eldeber.com.bo/santa-cruz/despejan-zona-pozos-alcaldia-puede-revertir-3-000-puestos-mercados_1792493935"
+  - "https://eju.tv/2023/10/santa-cruz-voraz-incendio-consume-el-mercado-nuevo-los-pozos/"
+  - "https://en.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://www.wikidata.org/wiki/Q141144221"
+  - "https://www.openstreetmap.org/way/392072329"
+unmodelled: []
+notes: |
+  The big market of the old centre, inside the first ring road and near the park of El Arenal. A decree of 29 March 1979 allowed it to be built; no page read tells when it was begun or opened. Its stalls had spilt over the streets round it. In October 2026 the city drove the stalls off the pavements and roads, and guards stayed to keep them clear.
+  Watch your bag and your telephone: a man was killed near the market in April 2026, shops were robbed in August, and in the corner called Los Cachis, where used things are sold, some are said to be stolen.
+  A fire in 2011 led the city to build a second one, the Nuevo Mercado Los Pozos, far out between the seventh and the eighth ring road; traders began to move there in 2018, and a fire burnt at least 60 of its stalls in October 2023. The old market went on.

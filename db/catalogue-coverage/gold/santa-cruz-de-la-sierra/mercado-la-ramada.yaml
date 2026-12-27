@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mercado-la-ramada
+ids: {wikidata: Q141248301}
+statements:
+  name: Mercado Nuevo La Ramada
+  alias: [Mercado La Ramada, La Ramada, Nuevo Mercado La Ramada, Centro de Abastecimiento Minorista Sur]
+  shape: area
+  outline: {osm: way/498121295}
+  location: {lat: -17.83708, lon: -63.21507}
+  address: "Avenida Moscú, between the sixth and the seventh ring road, Santa Cruz de la Sierra"
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  construction: {until: "2018-04", source: "https://es.wikipedia.org/wiki/Mercado_Nuevo_La_Ramada", note: "nine tenths done in December 2017"}
+  founded: {from: "2018-04-30", source: "https://es.wikipedia.org/wiki/Mercado_Nuevo_La_Ramada"}
+  stood: {from: "2018-04", source: "https://es.wikipedia.org/wiki/Mercado_Nuevo_La_Ramada"}
+  maker: {value: Arterias Urbanas, role: artist, source: "https://es.wikipedia.org/wiki/Mercado_Nuevo_La_Ramada", note: "the murals"}
+  use: {value: market, from: "2018-04-30", source: "https://es.wikipedia.org/wiki/Mercado_Nuevo_La_Ramada"}
+  access: {value: open, source: "https://eju.tv/2026/11/santa-cruz-notifican-para-su-reversion-puestos-cerrados-y-sin-uso-del-nuevo-mercado-la-ramada/", note: "in November 2026, with many stalls shut; no page read gives the hours"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Mercado_Nuevo_La_Ramada"
+  picture: {rule: "The halls of the new market with the murals", note: "no picture of it was found on Commons in December 2026"}
+kinds:
+  markets: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Mercado_Nuevo_La_Ramada"
+  - "https://eju.tv/2026/11/santa-cruz-notifican-para-su-reversion-puestos-cerrados-y-sin-uso-del-nuevo-mercado-la-ramada/"
+  - "https://eldeber.com.bo/santa-cruz/despejan-zona-pozos-alcaldia-puede-revertir-3-000-puestos-mercados_1792493935"
+  - "https://eldeber.com.bo/santa-cruz/incendio-afecta-menos-10-puestos-comida-mercado-nuevo-ramada_1780315578"
+  - "https://eldeber.com.bo/santa-cruz/operativo-ramada-decomisan-mercaderia-invade-espacios-publicos_1795021226"
+  - "https://eldeber.com.bo/santa-cruz/alcaldia-capital-crucena-reporta-mejoras-drenaje-lluvias-pide-no-echar-basura-canales_1795711838"
+  - "https://en.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://es.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://www.wikidata.org/wiki/Q141248301"
+unmodelled:
+  - fact: "In 2026 many of the stalls of the new La Ramada market were shut, while its central hall and food court traded"
+    class: part-state
+    missing: "a closure of parts of a place that is itself open"
+notes: |
+  There are two markets of this name, and the one written here is the new one, far out in the south, which the city built with room for 5,800 stalls to take the traders off the streets of the old La Ramada. It opened on 30 April 2018. Young artists painted its walls with scenes and goods of Bolivia.
+  Many traders went back to the old streets, and in 2026 much of the new halls stood empty: business was in the central hall and the food court, and some aisles had two or four sellers left. In June 2026 a fire damaged ten food stalls in front of it.
+  The market the English Wikivoyage names for cheap second-hand things is La Ramada, without saying which. The old one still trades: on 18 November 2026 the city drove its stalls off the pavements. The Spanish Wikivoyage warns of quiet theft by groups there.

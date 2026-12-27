@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pan-de-arroz
+statements:
+  name: Pan de arroz
+  shape: none
+  placed_in:
+    - {value: Bolivia > Santa Cruz Department, source: "https://es.wikipedia.org/wiki/Pan_de_arroz", note: "made first here, by the article, and much eaten in Beni and Pando too"}
+    - {value: Bolivia > Santa Cruz Department > Warnes, source: "https://eldeber.com.bo/tendencias/warnes-esta-de-fiesta-y-elige-a-sus-representantes-de-belleza_204120", note: "held for its capital, with a feast of its own in October"}
+  access: {value: open, source: "https://eju.tv/2026/09/sabores-de-septiembre-la-gastronomia-crucena-se-convierte-en-el-gran-iman-para-locales-y-visitantes/", note: "sold at the Plaza del Cementerio in the city, in September 2026"}
+  picture: "Pan de arroz, Bolivia.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Pan_de_arroz"
+  - "https://eldeber.com.bo/para-ellas/pan-de-arroz_292051"
+  - "https://eldeber.com.bo/tendencias/warnes-esta-de-fiesta-y-elige-a-sus-representantes-de-belleza_204120"
+  - "https://eldeber.com.bo/edicion-impresa/siguen-cocinandose-igual-que-hace-50-anos-los-platos-tipicos-de-santa-cruz_246836/"
+  - "https://eju.tv/2026/09/sabores-de-septiembre-la-gastronomia-crucena-se-convierte-en-el-gran-iman-para-locales-y-visitantes/"
+  - "https://eju.tv/2026/09/sabor-cruceno-este-domingo-llega-el-festival-de-la-patasca-a-las-cabanas-del-rio-pirai/"
+unmodelled:
+  - fact: "Pan de arroz is sold on squares, in markets and at fairs in the city and at Warnes"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A small flat bread of rice flour, pounded cassava and white cheese, baked on banana leaves in a wood oven, which give it their taste. Some make it sweet and some salty. There is no meat in the recipe read, nor wheat; some cooks use lard.
+  The Spanish article is on the rice bread of Asia, and has a section on this one.
+  Rice pounded in the wooden mortar, the tacú, gives another taste than bought flour, by the head of a body that promotes the food of Chiquitos (2021).
+  It was announced among the baked things of a festival at the Cabañas del Río Piraí on 6 September 2026; no page read says that they have it every day.

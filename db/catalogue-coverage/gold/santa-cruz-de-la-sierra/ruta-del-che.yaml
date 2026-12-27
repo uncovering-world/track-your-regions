@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ruta-del-che
+ids: {wikidata: Q2177508}
+statements:
+  name: Route of Che
+  alias: [Ruta del Che, La ruta del Che]
+  shape: none
+  placed_in: {value: Bolivia > Santa Cruz Department, source: "https://de.wikipedia.org/wiki/Ruta_del_Che", note: "in the provinces of Florida, Vallegrande and Cordillera"}
+  access: {value: open, source: "https://eldeber.com.bo/cultura-y-entretenimiento/2025-10-8-12-5-22-vallegrande-promueve-turismo-historico-celebrando-la-herencia-del-che-guevara", note: "in October 2025 local guides showed the laundry, the morgue and the grave of Tania at Vallegrande, and a trip to La Higuera was to go if enough people signed up at the Casa de la Cultura. On 6 October 2026 El Deber wrote that the pilgrimages and visits of his followers were no longer seen at Vallegrande. The British advice, read in December 2026, tells of a state of emergency, roadblocks that nobody should try to cross, and a strike of public transport between cities"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Route_of_Che"
+  picture: {value: "Che Guevara statue.jpg", note: "the bust at La Higuera, in April 2003"}
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Route_of_Che"
+  - "https://es.wikipedia.org/wiki/Ruta_del_Che"
+  - "https://de.wikipedia.org/wiki/Ruta_del_Che"
+  - "https://es.wikipedia.org/wiki/Samaipata"
+  - "https://eju.tv/2018/09/las-8-joyas-turisticas-de-santa-cruz-que-si-o-si-debes-visitar/"
+  - "https://eju.tv/2023/01/para-este-fin-de-semana-largo-conozca-los-destinos-turisticos-que-ofrece-santa-cruz-y-algunos-precios/"
+  - "https://eldeber.com.bo/cultura-y-entretenimiento/2025-10-8-12-5-22-vallegrande-promueve-turismo-historico-celebrando-la-herencia-del-che-guevara"
+  - "https://eldeber.com.bo/santa-cruz/vallegrande-alista-aniversario-recuerdo-che-guevara_1791318819"
+  - "https://www.gov.uk/foreign-travel-advice/bolivia"
+unmodelled:
+  - fact: "Ernesto Guevara was killed at La Higuera on 9 October 1967"
+    class: person-tie
+    missing: "a person's tie to a place that is neither its maker nor its subject"
+  - fact: "Tamara Bunke, called Tania, was killed at the ford Vado del Yeso"
+    class: person-tie
+    missing: "a person's tie to a place that is neither its maker nor its subject"
+notes: |
+  The places in the hills south-west of Santa Cruz where Ernesto Guevara, called Che, and his guerrillas fought in 1966 and 1967, and where he died. The whole is some 800 km; most trips go only to Vallegrande, 250 km from the city, and La Higuera.
+  He was wounded and taken in the ravine Quebrada del Churo, held in the school of La Higuera, a hamlet of some 30 houses at 2,160 m, and shot there on 9 October 1967. The army showed his body in the laundry of the hospital Nuestro Señor de Malta at Vallegrande and buried him in secret; the grave was found in 1997. The school is a small museum now, and a bust stands by it, set up in 1978, which the military governments tried more than once to destroy and unnamed people built up again. Vallegrande has a memorial.
+  Further south lie Camiri, whose barracks held Régis Debray and Ciro Bustos, who were tortured there, Lagunillas with a museum, the farm on the river Ñancahuazú, and the ford Vado del Yeso, where the second column was ambushed and Tamara Bunke, called Tania, died.
+  A traveller does not follow the order of events: one comes first to Vallegrande, for the laundry and the museum with the mausoleum where the bones were found, and ends at La Higuera, where the school cost 10 bolivianos (BOB) to enter (eju.tv, 2018). From La Higuera one can walk to the Churo. Samaipata, which the guerrillas took for some hours, has a file and says so from its own side.

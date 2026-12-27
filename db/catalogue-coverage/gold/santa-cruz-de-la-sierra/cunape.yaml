@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cunape
+ids: {wikidata: Q3007979}
+statements:
+  name: Cuñapé
+  shape: none
+  placed_in: {value: Bolivia > Santa Cruz Department, source: "https://eldeber.com.bo/para-ellas/cunape-la-versatilidad-de-un-clasico-cruceno-en-tres-versiones-deliciosas_248426/", note: "and from there all over the east of the country"}
+  held_at: {value: cabanas-del-rio-pirai, source: "https://eldeber.com.bo/edicion-impresa/las-cabanas-del-pirai-medio-siglo-conservando-el-sabor-tipico-cruceno_339445/", note: "every day from 8:00 to the end of the afternoon, in September 2023"}
+  season_rule: {value: "all year, with the afternoon's coffee or tea", source: "https://es.wikipedia.org/wiki/Cuñapé"}
+  access: {value: open, source: "https://eju.tv/2026/09/sabores-de-septiembre-la-gastronomia-crucena-se-convierte-en-el-gran-iman-para-locales-y-visitantes/", note: "sold at the Mercado Nuevo, baked in a clay oven, in September 2026"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Cuñapé"
+  picture: "Cuñape.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Cuñapé"
+  - "https://fr.wikipedia.org/wiki/Cuñapé"
+  - "https://eldeber.com.bo/para-ellas/cunape-la-versatilidad-de-un-clasico-cruceno-en-tres-versiones-deliciosas_248426/"
+  - "https://eldeber.com.bo/edicion-impresa/las-cabanas-del-pirai-medio-siglo-conservando-el-sabor-tipico-cruceno_339445/"
+  - "https://eju.tv/2021/09/cual-es-el-plato-tipico-mas-consumido-en-santa-cruz/"
+  - "https://eju.tv/2026/09/sabores-de-septiembre-la-gastronomia-crucena-se-convierte-en-el-gran-iman-para-locales-y-visitantes/"
+  - "https://eju.tv/2026/09/mes-aniversario-santa-cruz-abre-sus-ferias-artesanales-con-la-muestra-sao-y-cunape/"
+unmodelled:
+  - fact: "Cuñapé is sold in markets, tea rooms, kiosks and supermarkets all over the city"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A small round bun of cassava starch and much white cheese, with egg, milk and sometimes cinnamon, baked until the crust is firm and the inside chewy. There is no gluten in it, and no meat unless bacon is worked in, as in one recipe of El Deber. It is best warm.
+  The name is Guaraní, from the word for bread, or from those for woman and for flat or breast: the articles do not agree. The chipá of Paraguay and Argentina and the pão de queijo of Brazil are its kin.
+  A survey of 2021 found it the favourite of the department's baked snacks. For 6 September 2026 the city announced a fair at the Manzana 1 given over to it.

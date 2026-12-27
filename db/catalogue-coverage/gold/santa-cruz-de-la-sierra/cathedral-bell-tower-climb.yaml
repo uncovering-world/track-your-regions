@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cathedral-bell-tower-climb
+statements:
+  name: Climb of the cathedral's bell tower
+  alias: [Mirador de la Catedral, Climb the church tower]
+  shape: none
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  held_at: {value: catedral-de-santa-cruz, source: "https://eldeber.com.bo/edicion-impresa/la-catedral-resiste_240243/"}
+  access: {value: open, source: "https://www.jornadanet.com/santa-cruz-de-la-sierra-que-ver/", note: "recommended to visitors on 13 December 2026, without hours or a price. The last price read is of January 2022, 10 bolivianos (BOB) for the lookout and the cathedral's museum together, an offer for that season; Wikivoyage has 3 bolivianos, in May 2018"}
+  picture: {value: "Campanario de la Catedral de Santa Cruz de la Sierra.jpg", note: "the bells inside a tower, in 2018"}
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://www.jornadanet.com/santa-cruz-de-la-sierra-que-ver/"
+  - "https://eldeber.com.bo/edicion-impresa/la-catedral-resiste_240243/"
+  - "https://eldeber.com.bo/santa-cruz/el-museo-catedralicio-de-santa-cruz-se-abre-a-la-modernidad-y-estrena-pagina-de-facebook_264208"
+  - "https://eldeber.com.bo/cultura-y-entretenimiento/raquel-terceros-unico-riesgo-conocer-santa-cruz-enamorarse-esta-tierra-no-querer-irse-jamas_1781530274"
+  - "https://en.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+unmodelled: []
+notes: |
+  A hundred steps up the west tower to a view over the square, the roofs of the centre and the city's trees and high buildings; twenty steps more lead to the clock, which strikes every quarter of an hour.
+  Photographs may be taken up here, not in the museum below. In 2021 the east tower was under works that went slowly for want of money: firmer rails on the stairs, and a café planned at the top. No page read says whether they were finished.
+  In June 2026 the city's secretary for culture named the climb among the things a visitor should do.

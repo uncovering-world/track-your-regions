@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santuario-de-cotoca
+statements:
+  name: Sanctuary of the Virgin of Cotoca
+  alias: [Santuario de la Virgen de Cotoca, Santuario de Cotoca, Santuario de la Purísima Concepción de Cotoca]
+  shape: point
+  location: {value: {lat: -17.7545, lon: -62.9965}, source: "https://www.openstreetmap.org/node/1022306436"}
+  placed_in: Bolivia > Santa Cruz Department > Cotoca
+  within: {value: cotoca, source: "https://es.wikipedia.org/wiki/Virgen_de_Cotoca"}
+  construction:
+    - {from: "182X?", source: "https://es.wikipedia.org/wiki/Virgen_de_Cotoca", note: "the third church, begun in the first years of the Republic, in adobe, under the direction of the priest Meleán; a book by Aquiles Gómez, cited on eju.tv in 2016, has the present church built by the engineer Antonio Vicente Peña from early 1870"}
+    - {from: "1902", source: "https://es.wikipedia.org/wiki/Virgen_de_Cotoca", note: "the tower, handed over in that year"}
+  stood: {from: "182X?", source: "https://es.wikipedia.org/wiki/Virgen_de_Cotoca"}
+  maker:
+    - {value: Bernardo Cadario, role: builder, source: "https://es.wikipedia.org/wiki/Virgen_de_Cotoca", note: "the tower"}
+    - {value: Camilo de Agrazar, role: artist, source: "https://es.wikipedia.org/wiki/Virgen_de_Cotoca", note: "a friar, who decorated the inside"}
+  dedicated_to: [Q6163378]
+  access: {value: open, source: "https://eju.tv/2026/12/romeria-a-cotoca-cientos-de-fieles-llegan-al-santuario-con-la-fe-puesta-en-la-mamita/", note: "masses through the night of 14 to 15 December 2026; no page read gives the hours of an ordinary day or a rule of dress"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Virgen_de_Cotoca"
+  picture: {value: "Santuario de la Virgen de Cotoca.JPG", note: "the front and the tower, in August 2010"}
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://es.wikipedia.org/wiki/Virgen_de_Cotoca"
+  - "https://en.wikipedia.org/wiki/Virgen_de_Cotoca"
+  - "https://es.wikipedia.org/wiki/Cotoca"
+  - "https://en.wikivoyage.org/wiki/Santa_Cruz_de_la_Sierra"
+  - "https://www.wikidata.org/wiki/Q6163378"
+  - "https://eju.tv/?p=840392"
+  - "https://eju.tv/2025/12/inicia-la-romeria-a-cotoca-miles-de-peregrinos-caminan-al-santuario-con-fe-y-devocion-por-la-mamita/"
+  - "https://eju.tv/2026/12/arquidiocesis-de-santa-cruz-invita-al-pueblo-cruceno-a-caminar-con-fe-y-devocion-en-la-tradicional-romeria-a-la-virgen-de-cotoca/"
+  - "https://eju.tv/2026/12/romeria-a-cotoca-cientos-de-fieles-llegan-al-santuario-con-la-fe-puesta-en-la-mamita/"
+  - "https://eldeber.com.bo/santa-cruz/fe-agradecimiento-movilizan-miles-peregrinos-ver-virgen-cotoca_1796727577"
+  - "https://www.openstreetmap.org/node/1022306436"
+unmodelled: []
+notes: |
+  The church of the Mamita, a small carved figure of Mary of about the 18th century, dressed in white and sky blue, whom the people of Santa Cruz hold for the patron of eastern Bolivia.
+  By legend the figure was found inside a tree. In the best-known telling two woodcutters came upon her as they felled it; in another, enslaved people fled into the forest because their master accused them wrongly of a murder, found her there, and came back to hear that the real killers were known. A document of 1799 speaks of three free men of mixed descent, who found her at the foot of a thick tree.
+  The first chapel was opened with a mass on 15 December 1799; the English article has 1800. The present church had a full repair in 1844, by the priest Martín Mariano del Carrillo, and another in 1865, by the engineer Antonio Vicente Peña. It was declared a sanctuary on 6 May 1976 (the Spanish article).
+  Her feast is on 8 December, and again on the 15th. On the evenings before, thousands walk here from the city, some 20 km, and light candles; in 2026 they set out on 7 and 14 December from the parish of María Reina de la Paz, at the fourth ring road, and the police closed the road for them. For 2025 close to a million were expected.
+  Dominicans look after the sanctuary. Wikidata has an item for the image, Q6163378, and none was found for the church.

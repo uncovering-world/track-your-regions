@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: amboro-national-park
+ids: {wikidata: Q1631766}
+statements:
+  name: Amboró National Park
+  alias: [Parque nacional Amboró, Parque nacional y área natural de manejo integrado Amboró, PN-ANMI Amboró]
+  shape: area
+  outline: {osm: relation/9576261}
+  location: {lat: -17.78333, lon: -63.98333}
+  placed_in:
+    - {value: Bolivia > Santa Cruz Department > Buena Vista, source: "https://en.wikipedia.org/wiki/Amboró_National_Park", note: "the northern way in"}
+    - {value: Bolivia > Santa Cruz Department > Samaipata, source: "https://en.wikipedia.org/wiki/Amboró_National_Park", note: "a southern way in"}
+    - {value: Bolivia > Santa Cruz Department > Mairana, source: "https://en.wikipedia.org/wiki/Amboró_National_Park", note: "a southern way in"}
+    - {value: Bolivia > Santa Cruz Department > El Torno, source: "https://eju.tv/2026/11/el-jardin-de-las-delicias-renace-en-el-torno-y-apuesta-por-el-turismo-comunitario-tras-la-riada/", note: "the managed area on its eastern edge"}
+    - {value: Bolivia > Santa Cruz Department > Comarapa, source: "https://en.wikipedia.org/wiki/Amboró_National_Park", note: "a southern way in"}
+    - {value: Bolivia > Santa Cruz Department > Pampagrande, source: "https://en.wikipedia.org/wiki/Amboró_National_Park", note: "a southern way in"}
+    - {value: Bolivia > Santa Cruz Department > Yapacaní, source: "https://en.wikipedia.org/wiki/Amboró_National_Park", note: "a northern way in"}
+    - {value: Bolivia > Santa Cruz Department > San Carlos, source: "https://www.opinion.com.bo/articulo/tendencias/hechizo-parque-amboro/20111011202400381076.html", note: "the way to the camp of Mataracú"}
+    - {value: Bolivia > Santa Cruz Department > Porongo, source: "https://www.opinion.com.bo/articulo/tendencias/tierra-oriental-porongo-puerta-iacute-so-terrenal/20180923175900678400.html", note: "one of nine municipalities that share the park, by that page, which does not name the others"}
+  founded: {from: "1973-12-20", source: "https://es.wikipedia.org/wiki/Parque_nacional_Amboró", note: "as the Germán Busch nature reserve, of 180,000 ha; a national park since 16 August 1984"}
+  access: {value: open, source: "https://eldeber.com.bo/pais/feriado-1-mayo-da-paso-fin-semana-largo-activa-turismo-bolivia_1777410482", note: "named among the country's destinations for the holiday by the tourism ministry in April 2026. One needs a guide by law, by the English article and Wikivoyage, whose page on Samaipata says that one can also walk alone; entry is free by its page on the park, 15 bolivianos (BOB) by that on Samaipata"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Amboró_National_Park"
+  picture: {value: "Bolivia, Amboró National Park, 2009.jpg", note: "cloud over the forest, in August 2009"}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Amboró_National_Park"
+  - "https://es.wikipedia.org/wiki/Parque_nacional_Amboró"
+  - "https://de.wikipedia.org/wiki/Nationalpark_Amboró"
+  - "https://fr.wikipedia.org/wiki/Parc_national_Amboró"
+  - "https://en.wikivoyage.org/wiki/Amboró_National_Park"
+  - "https://en.wikivoyage.org/wiki/Samaipata"
+  - "https://es.wikivoyage.org/wiki/Samaipata"
+  - "https://www.opinion.com.bo/articulo/tendencias/hechizo-parque-amboro/20111011202400381076.html"
+  - "https://www.opinion.com.bo/articulo/tendencias/tierra-oriental-porongo-puerta-iacute-so-terrenal/20180923175900678400.html"
+  - "https://www.opinion.com.bo/articulo/pais/guardaparques-piden-dejar-efecto-instructivo-poner-disposicion-cargos/20260911113015996024.html"
+  - "https://eldeber.com.bo/pais/feriado-1-mayo-da-paso-fin-semana-largo-activa-turismo-bolivia_1777410482"
+  - "https://eldeber.com.bo/santa-cruz/turismo-local-visitar-santa-cruz-feriado-largo_1761839422"
+  - "https://eju.tv/2026/11/el-jardin-de-las-delicias-renace-en-el-torno-y-apuesta-por-el-turismo-comunitario-tras-la-riada/"
+  - "https://www.gov.uk/foreign-travel-advice/bolivia"
+unmodelled: []
+notes: |
+  Forested mountains west of Santa Cruz where the Andes, the Amazon forest and the dry Chaco meet, at the bend of the range called the Elbow of the Andes. Spectacled bears, jaguars, pumas and military macaws live here. The articles count from 818 to 912 kinds of birds and about 3,000 of plants.
+  The protected area was enlarged to 637,600 ha on 11 October 1991 without asking the people who lived there, who protested. On 3 October 1995 it was divided into a national park of 442,500 ha, where nobody may settle, and round it a managed area of 195,100 ha with 97 communities (Opinión, 2011). Many of the walks and falls that visitors see are in the managed area.
+  There are two sides. In the north, dirt roads lead from Buena Vista and Yapacaní to the camps of La Chonta, Macuñucú and Mataracú, in low wet forest. In the south, Samaipata, Mairana and Comarapa lead to cloud forest and giant ferns. The park climbs from 300 m to 3,338 m, and gets 1,400 to 4,000 mm of rain a year; a four-wheel-drive car is advised.
+  From Samaipata a guided walk costs 210 bolivianos (BOB) a person in a group of four and 320 in a group of two (Wikivoyage, 2026).
+  In September 2026 the association of park rangers protested against an order that put the posts of Bolivia's protected areas at the ministry's disposal. No page read says that this closed the park.
+  The British advice against all but essential travel, read in December 2026, covers the Chapare in the department of Cochabamba, further west on the road that passes Buena Vista, "due to a high level of gang-related violent crime", and not this park.
+  The German article gives another point, -17.8167, -64.05.

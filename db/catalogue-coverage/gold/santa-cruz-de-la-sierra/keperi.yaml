@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: keperi
+ids: {wikidata: Q106115046}
+statements:
+  name: Keperí
+  alias: [Queperí, Keperí al horno]
+  shape: none
+  placed_in:
+    - {value: Bolivia > Santa Cruz Department, source: "https://es.wikipedia.org/wiki/Queperí", note: "eaten all over the country; El Deber has it come from the cattle plains of eastern Bolivia"}
+    - {value: Bolivia > Beni Department, source: "https://es.wikipedia.org/wiki/Queperí"}
+    - {value: Bolivia > Pando Department, source: "https://es.wikipedia.org/wiki/Queperí"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Queperí"
+  picture: "Keperí.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Queperí"
+  - "https://eju.tv/2021/09/cual-es-el-plato-tipico-mas-consumido-en-santa-cruz/"
+  - "https://eldeber.com.bo/gente/keperi-al-horno-seduce-al-paladar-con-su-agradable-sabor_187460/"
+  - "https://eldeber.com.bo/yo-cocino/secretos-para-preparar-el-mejor-keperi_255766/"
+  - "https://eldeber.com.bo/para-ellas/al-rescate-de-platos-tipicos-de-la-gastronomia-crucena_340853/"
+  - "https://eldeber.com.bo/edicion-impresa/siguen-cocinandose-igual-que-hace-50-anos-los-platos-tipicos-de-santa-cruz_246836/"
+unmodelled: []
+notes: |
+  Beef from between the ribs and the shoulder, a tough cut, left for hours in green papaya, citrus juice or milk until it is tender, then roasted slowly in the oven; some fry it. The dish has its name from the cut. It comes with rice cooked with milk and cheese, cassava and a salad of tomato and lettuce.
+  Families eat it at the weekend. The historian Susana Hurtado holds it to be of Turkish origin.
+  No page read names a place in the city that serves it.

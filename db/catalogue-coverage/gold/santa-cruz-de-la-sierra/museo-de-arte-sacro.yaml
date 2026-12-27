@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-arte-sacro
+statements:
+  name: Museo Catedralicio de Arte Sacro Monseñor Carlos Gericke Suárez
+  alias: [Museo de Arte Sacro, Museo Catedralicio, Museo de Arte Sacro Monseñor Gericke]
+  shape: point
+  location: {value: {lat: -17.784458, lon: -63.182342}, source: "https://commons.wikimedia.org/wiki/File:Puerta_de_ingreso_museo_de_arte_sacro_%22Mons._Carlos_Gericke_Suárez%22.jpg", note: "where a photograph of its door was taken in 2017"}
+  address: "Catedral Metropolitana, Plaza 24 de Septiembre, Santa Cruz de la Sierra"
+  placed_in: Bolivia > Santa Cruz Department > Santa Cruz de la Sierra
+  part_of: {value: catedral-de-santa-cruz, role: feature, source: "https://eldeber.com.bo/santa-cruz/el-museo-catedralicio-de-santa-cruz-se-abre-a-la-modernidad-y-estrena-pagina-de-facebook_264208", note: "one ticket for its rooms and the tower in 2022"}
+  founded: {from: "1983-09-22", source: "https://distritomunicipal11.gmsantacruz.gob.bo/museo-de-arte-sacro-monsenor-gericke/"}
+  stood: {from: "1915-08-18", source: "https://distritomunicipal11.gmsantacruz.gob.bo/catedral-metropolitana-basilica-menor-de-san-lorenzo/", note: "the cathedral it is in, consecrated on that day"}
+  use: {value: museum, from: "1983-09-22", source: "https://distritomunicipal11.gmsantacruz.gob.bo/museo-de-arte-sacro-monsenor-gericke/"}
+  access: {value: open, source: "https://eju.tv/2026/07/catedral-metropolitana-de-santa-cruz-realiza-jornada-de-induccion-informativa-a-50-guias-de-turismo-para-difundir-con-precision-su-riqueza-historica-patrimonial-y-espiritual/", note: "fifty of the city's guides were shown its four rooms in July 2026. Monday to Friday 9:00-12:00, by El Deber in January 2022 and by the city's undated page. The last price read is of January 2022 too: 10 bolivianos (BOB) for the rooms and the tower together, an offer for that season. No photographs inside"}
+  visible: something
+  picture: {value: "Puerta de ingreso museo de arte sacro \"Mons. Carlos Gericke Suárez\".jpg", note: "its door inside the church, in 2017"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://distritomunicipal11.gmsantacruz.gob.bo/museo-de-arte-sacro-monsenor-gericke/"
+  - "https://distritomunicipal11.gmsantacruz.gob.bo/catedral-metropolitana-basilica-menor-de-san-lorenzo/"
+  - "https://eju.tv/2026/07/catedral-metropolitana-de-santa-cruz-realiza-jornada-de-induccion-informativa-a-50-guias-de-turismo-para-difundir-con-precision-su-riqueza-historica-patrimonial-y-espiritual/"
+  - "https://eldeber.com.bo/santa-cruz/el-museo-catedralicio-de-santa-cruz-se-abre-a-la-modernidad-y-estrena-pagina-de-facebook_264208"
+  - "https://eldeber.com.bo/edicion-impresa/la-catedral-resiste_240243/"
+  - "https://eju.tv/2014/09/la-catedral-la-obra-mas-grande-del-oriente-boliviano/"
+  - "https://commons.wikimedia.org/wiki/File:Puerta_de_ingreso_museo_de_arte_sacro_%22Mons._Carlos_Gericke_Suárez%22.jpg"
+unmodelled: []
+notes: |
+  The cathedral's own museum, in four rooms: carved wood, with a pulpit and a Saint James the Moor-slayer of the 18th century; vestments; silver; and paintings of saints and bishops, with the bishops' decorations. The pieces go back to 1603.
+  Among them are a skullcap of Pius XII, a chasuble of John Paul II, a paten of Pope Francis, and what the city's page calls the smallest book in the world.
+  The priest Carlos Gericke, who also had the cathedral's bricks laid bare, founded it with a committee of parishioners. In 2021 its director was also its guide and its cleaner.
