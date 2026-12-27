@@ -27,8 +27,7 @@ import { recordAfterItemsOutcomes, recordItemOutcome, recordItemFailure, recordF
 import { applyAdmissionSweep, questionPins } from './admissionStep.js';
 import { askVisitQuestions } from './visit/visitQuestions.js';
 import { proposeOpeningTimes } from './timeProposals.js';
-import { refreshWikipediaEditions } from './wikipediaEditions.js';
-import { proposeFindSites } from './findSiteProposals.js';
+import { keepSubsetCopies } from './subsetCopies.js';
 import {
   completionMessage,
   computeFinalStatus,
@@ -192,27 +191,6 @@ async function detectMissing<T>(
   progress.missing = missing.length;
   changes.push(...missing);
   return null;
-}
-
-/**
- * The two copies a real run takes from the local Wikidata subset for readers and
- * curators, never the run's own work: every edition of the articles the catalogue
- * now links, for a reader's languages (#2209), and the sites the finds with no
- * place of discovery stand on, for a curator (#2242). A failure of either is
- * logged and its table keeps what the last run left; a dry run writes nothing.
- */
-async function keepSubsetCopies(dryRun: boolean, logPrefix: string): Promise<void> {
-  if (dryRun) return;
-  await refreshWikipediaEditions().then((kept) => {
-    if (kept) console.log(`${logPrefix} Kept ${kept.editions} Wikipedia editions of ${kept.items} items`);
-  }).catch((error: unknown) => {
-    console.error('%s Keeping the Wikipedia editions failed:', logPrefix, error);
-  });
-  await proposeFindSites().then((proposed) => {
-    if (proposed) console.log(`${logPrefix} Proposed ${proposed} finds' sites`);
-  }).catch((error: unknown) => {
-    console.error('%s Proposing the finds\' sites failed:', logPrefix, error);
-  });
 }
 
 /**

@@ -20,6 +20,7 @@ import {
 import { ListedKind, PlaceKind } from './placeKind.js';
 import { AddressTyped, PlaceAddress } from './placeAddress.js';
 import { ClosureMark, PartClosure, PartSeason, SeasonMark } from './openingMarks.js';
+import { Websites } from './website.js';
 
 /** Whose text the description is, which the reader is shown beside it (ADR-0149). */
 export const DescriptionSource = z.enum(TEXT_SOURCES).nullable().describe(
@@ -140,6 +141,7 @@ export const ExperienceLocationDetail = ExperienceLocation.extend({
     "A part's own official website, read off its Wikidata item (#3650). Never the whole's, which its own read gives."
     + ' Null where the part holds none and on any other pin.',
   ),
+  websites: Websites.optional(),
   region_path: z.string().nullable().describe(
     'The leaf region the place lies in, with its ancestors, in the world view of the region asked about, such as'
     + ' `Europe > France > Paris`. The card shows it for a place outside that region. Null where no region was asked'
@@ -580,6 +582,7 @@ export const ExperienceDetail = z.strictObject({
     .describe("Whose photograph the picture is, off the place's metadata, as every list sends it beside `image_url`."),
   metadata: z.record(z.string(), z.unknown()).nullable()
     .describe("The source's metadata, as an open record until #574 settles its model."),
+  websites: Websites.optional(),
   inscription_typed: InscriptionTyped.optional(),
   address: PlaceAddress.optional().describe('Its address, where one is known (ADR-0312): most often on a famous person\'s place.'),
   address_typed: AddressTyped.optional(),

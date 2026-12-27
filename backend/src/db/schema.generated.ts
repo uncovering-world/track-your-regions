@@ -1093,8 +1093,8 @@ export interface ExperienceVisitSuggestionsRow {
 export interface ExperienceWebsitesRow {
   experience_id: number;
   url: string;
-  language: string | null;
   ordinal: number;
+  languages: string[];
 }
 
 /** The table `experiences`. */
@@ -2859,7 +2859,7 @@ export const COLUMN_WIDTHS = {
   },
   experience_websites: {
     url: 1000,
-    language: 16,
+    languages: 16,
   },
   experiences: {
     name: 500,
