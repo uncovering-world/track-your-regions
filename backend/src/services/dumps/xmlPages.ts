@@ -1,12 +1,14 @@
 /**
- * English Wikivoyage's articles, read from its XML content export a line at
- * a time (#2089, #2355): what the world-view extraction reads instead of
- * asking the Action API page by page. The export writes the legacy dumps'
- * `export-0.11` schema and every namespace.
+ * The pages of a wiki's XML dump, read a line at a time: English Wikivoyage's
+ * content export (#2089, #2355), which the world-view extraction reads instead
+ * of asking the Action API page by page, and the blocks of the Wikipedias'
+ * multistream files that hold famous people's articles (ADR-0336). Both write
+ * the `export-0.11` schema, with every namespace in one file.
  *
  * A page is `<page>` … `</page>`: its `<title>`, its namespace `<ns>`, its id
- * (the first `<id>`, before the revision's own), a `<redirect title="…" />`
- * where it is one, and the revision's `<text>`, which runs over as many lines
+ * (the first `<id>`), a `<redirect title="…" />` where it is one, and one
+ * revision: its `<id>` (the second), its `<timestamp>`, its contributor's id
+ * and its `<text>`, which runs over as many lines
  * as the wikitext has. The dump escapes every `<` inside a text, so a line of
  * an article never opens or closes an element. Only articles (namespace 0)
  * are handed over, and only theirs is the text kept: a template's or a
@@ -19,12 +21,16 @@ export interface DumpPage {
   title: string;
   /** The title a redirect points to, without a section; null for an article. */
   redirectTo: string | null;
+  /** The revision the text is of, and when it was saved, as the dump writes it (`2026-11-30T21:04:05Z`); null where the page names none. */
+  revision: number | null;
+  timestamp: string | null;
   /** The wikitext of the page's revision; empty for a redirect's or a text the dump left out. */
   wikitext: string;
 }
 
 const TITLE = /<title>([^<]*)<\/title>/;
 const NAMESPACE = /<ns>(-?\d+)<\/ns>/;
+const TIMESTAMP = /<timestamp>([^<]+)<\/timestamp>/;
 const ID = /<id>(\d+)<\/id>/;
 const REDIRECT = /<redirect title="([^"]*)"\s*\/>/;
 /** A text's opening tag, with what follows it on the line: `<text bytes="12" xml:space="preserve">== Regions ==`. */
@@ -54,6 +60,8 @@ export class PageReader {
   private title: string | null = null;
   private namespace: number | null = null;
   private id: number | null = null;
+  private revision: number | null = null;
+  private timestamp: string | null = null;
   private redirectTo: string | null = null;
   /** The text's lines so far, while inside a `<text>` of an article; null outside one. */
   private text: string[] | null = null;
@@ -73,7 +81,9 @@ export class PageReader {
     }
     if (line.includes('</page>')) {
       if (this.namespace === 0 && this.title !== null && this.id !== null) {
-        this.onPage({ id: this.id, title: this.title, redirectTo: this.redirectTo, wikitext: this.wikitext });
+        this.onPage({
+          id: this.id, title: this.title, redirectTo: this.redirectTo, revision: this.revision, timestamp: this.timestamp, wikitext: this.wikitext,
+        });
       }
       this.reset();
       return;
@@ -107,9 +117,16 @@ export class PageReader {
       this.redirectTo = withoutSection(unescapeXml(redirect[1])) || null;
       return;
     }
-    // The page's own id comes before its revision's and its contributor's.
-    const id = this.id === null ? ID.exec(line) : null;
-    if (id) this.id = Number(id[1]);
+    const timestamp = TIMESTAMP.exec(line);
+    if (timestamp) {
+      this.timestamp = timestamp[1];
+      return;
+    }
+    // The page's own id comes first, then its revision's, then its contributor's.
+    const id = this.revision === null ? ID.exec(line) : null;
+    if (!id) return;
+    if (this.id === null) this.id = Number(id[1]);
+    else this.revision = Number(id[1]);
   }
 
   private textOpened(line: string, open: RegExpExecArray): void {
@@ -134,6 +151,8 @@ export class PageReader {
     this.title = null;
     this.namespace = null;
     this.id = null;
+    this.revision = null;
+    this.timestamp = null;
     this.redirectTo = null;
     this.text = null;
     this.inText = false;

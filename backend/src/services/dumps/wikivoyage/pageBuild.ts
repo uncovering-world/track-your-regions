@@ -19,7 +19,7 @@ import { fetchText } from '../fetch.js';
 import { readDump } from '../read.js';
 import { numberOf, textOf } from '../wikipedia/sqlInsert.js';
 import { Batches, readTable, type TableBuildOptions } from '../wikipedia/tableRead.js';
-import { PageReader } from './pageLine.js';
+import { PageReader } from '../xmlPages.js';
 import { createNextTable, dropNextTable, indexNextTable, keepPages, swapIn, type KeptPage } from './pageTables.js';
 
 /** The columns a page property is read by, which the file's `CREATE TABLE` must name there (`InsertReader`). */
