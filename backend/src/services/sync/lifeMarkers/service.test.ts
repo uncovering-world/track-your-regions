@@ -3,7 +3,8 @@ import type { ImageCredit, StoredCredit } from '../imageCredit.js';
 import type { ListedPerson } from '../../famousPeople/people.js';
 import type { ChosenMarker } from './choice.js';
 import { pairKey } from './pairs.js';
-import { admittedFor, creditedPicture, photoMark, subjectsOf } from './service.js';
+import { creditedPicture, NO_PLACE_PHOTOS } from './placePhotos.js';
+import { admittedFor, pictureFor, subjectsOf } from './service.js';
 
 const LEIBNIZ: ListedPerson = { wikidata: 'Q9047', name: 'Gottfried Wilhelm Leibniz', list: 'world' };
 const SUTTNER: ListedPerson = { wikidata: 'Q18456', name: 'Bertha von Suttner', list: 'local' };
@@ -40,11 +41,15 @@ describe('what a run writes of a marker of a famous life (ADR-0277)', () => {
     }]);
   });
 
-  it('keeps which photo said it, and that the picture is that photo only where the marker names none (ADR-0294)', () => {
+  it('shows the picture the marker names, then the photo that says what happened there, then one that names the person (#3463)', () => {
     const { marker } = chosen();
-    expect(photoMark({ marker })).toEqual({});
-    expect(photoMark({ marker, photo: 'Leibniz.jpg' })).toEqual({ photo: 'Leibniz.jpg', picturedBy: 'photo' });
-    expect(photoMark({ marker: { ...marker, wikimediaCommons: 'File:Leibniz in Jena.jpg' }, photo: 'Leibniz.jpg' })).toEqual({ photo: 'Leibniz.jpg' });
+    const given = { file: 'Leibniz plaque.jpg', imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Leibniz%20plaque.jpg' };
+    const photos = { ...NO_PLACE_PHOTOS, byRef: new Map([[marker.ref, given]]) };
+    const named = { ...marker, wikimediaCommons: 'File:Leibniz in Jena.jpg' };
+    expect(pictureFor(chosen({ marker: named, photo: 'Leibniz.jpg' }), { photos })).toEqual({ imageUrl: URL, photo: null });
+    expect(pictureFor(chosen({ photo: 'Leibniz.jpg' }), { photos })).toEqual({ imageUrl: URL, photo: 'Leibniz.jpg' });
+    expect(pictureFor(chosen({ imageUrl: null }), { photos })).toEqual({ imageUrl: given.imageUrl, photo: given.file });
+    expect(pictureFor(chosen({ imageUrl: null }), { photos: NO_PLACE_PHOTOS })).toEqual({ imageUrl: null, photo: null });
   });
 
   it('says who each person was and links their article, where the kept copies say (#3363)', () => {

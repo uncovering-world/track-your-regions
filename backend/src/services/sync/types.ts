@@ -184,6 +184,14 @@ export interface LineCheckTally {
   spent?: true;
 }
 
+/** The photos of Commons given to famous people's places whose source names no picture (`lifeMarkers/placePhotos.ts`). */
+export interface PlacePhotosTally {
+  /** Places written with one. */
+  given: number;
+  /** Places the kept copy was not looked through for, which keep the picture they hold. */
+  unread: number;
+}
+
 /** The markers of famous people a run knows nothing of (ADR-0277): none of them is read as a no. */
 export interface LifeMarkersTally {
   /** Markers the map gives no inscription of, and no photo beside them says anything of. */
@@ -206,6 +214,7 @@ export interface LifeMarkersTally {
   actsUnread: number;
   /** Why any was; null where every one was read. */
   actsWhy: LifeMarkersTally['why'];
+  photos: PlacePhotosTally;
 }
 
 /** When the parts of the extended World Heritage sites joined the List, as a run left them (ADR-0322). */
@@ -261,6 +270,7 @@ export interface LifeHomesTally {
   calls: number;
   usd: number;
   limitUsd: number;
+  photos: PlacePhotosTally;
 }
 
 /** How many places a run gives an address they had none of, another one, or none any more. */

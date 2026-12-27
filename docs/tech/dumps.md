@@ -1450,13 +1450,15 @@ keeps what Commons says of the pictures that may show a place of the catalogue o
 weekly search index of its files. No picture is copied. The index names a file's author
 only in the free text of its page, so the credit of a picture is asked of Commons live.
 
-The run of Famous people's markers reads it (`photosBeside`, `lifeMarkers/photoStore.ts`): what the photos
-beside a marker without words say (`docs/tech/experiences.md` § Famous people's places). It reads the pictures kept as `near`,
-by a point, through an index over those alone (`idx_commons_files_near`). The run does not start without a whole copy (`needCommonsCopy`, ADR-0334).
+The runs of Famous people's markers and of Famous people's houses read it (`photosBeside`,
+`lifeMarkers/photoStore.ts`): what the photos beside a marker without words say, and the photo of a place whose
+source names none (`docs/tech/experiences.md` § Famous people's places). They read the pictures kept as `near`,
+by a point, through an index over those alone (`idx_commons_files_near`). Neither run starts without a whole copy (`needCommonsCopy`, ADR-0334).
 
 - **What it looks for** (`whatIsSought`, `sought.ts`): the Wikidata items of the places some kind
   admits, the Commons categories the local Wikidata copy links to those items, and points: the pin of
-  each such place without a picture, and each marker of a famous person the map gives no words of. A
+  each such place without a picture or with one a run took from this copy (`record_rule_reads.photo`),
+  and each marker of a famous person the map gives no words of. A
   part of a World Heritage site in no kind of its own is not among them. Without the Wikidata copy or
   the OpenStreetMap layer the build stops before it reads anything.
 - **What it keeps** (`keeperOfFiles`, `keeping.ts`): a picture file for one or more of four reasons,

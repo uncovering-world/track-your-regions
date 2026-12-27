@@ -111,10 +111,12 @@ export interface EvidenceRecord {
   metadata: Record<string, unknown> | null;
   /** The Wikidata item and statement of each field the run read off an item its record does not hold. */
   readFrom?: Readonly<Record<string, WikidataReading>>;
+  /** What the rule read, the photo of Commons it gave the place among it. */
+  ruleReads?: { photo?: string } | null;
 }
 
 interface UnescoMark { id?: unknown; readAt?: unknown; facts?: unknown; text?: unknown }
-interface OsmMark { extentFrom?: unknown; object?: unknown; readAt?: unknown; extentReadAt?: unknown; photo?: unknown; picturedBy?: unknown }
+interface OsmMark { extentFrom?: unknown; object?: unknown; readAt?: unknown; extentReadAt?: unknown; photo?: unknown }
 
 /** The statement a field is read from by its name, the local names under their language. */
 function statementOf(table: Readonly<Record<string, string>>, field: string): string | undefined {
@@ -143,14 +145,13 @@ function unescoEvidence(field: string, mark: UnescoMark | undefined): FieldEvide
 /** What a marker with no words is told by a photo instead (ADR-0294), which is no tag of its object. */
 const TOLD_BY_PHOTO: ReadonlySet<string> = new Set(['name', 'type']);
 
-/** What comes of the picture, which is that photo only where the object names no picture of its own. */
+/** What comes of the picture, which no source names where the run took it from the copy of Commons (`lifeMarkers/placePhotos.ts`). */
 const OF_THE_PICTURE: ReadonlySet<string> = new Set(['imageUrl', 'metadata.imageCredit']);
 
 /** A field of a place known by its OpenStreetMap object: the object's tag, as of the day the layer read is current to. */
 function markerEvidence(field: string, of: string, mark: OsmMark | undefined): FieldEvidence | null {
   if (!Object.hasOwn(MARKER_TAGS, field) || typeof mark?.readAt !== 'string') return null;
   if (mark.photo !== undefined && TOLD_BY_PHOTO.has(field)) return null;
-  if (mark.picturedBy === 'photo' && OF_THE_PICTURE.has(field)) return null;
   return { door: 'openstreetmap', of, statement: MARKER_TAGS[field], readAt: mark.readAt.slice(0, 10) };
 }
 
@@ -161,6 +162,7 @@ function markerEvidence(field: string, of: string, mark: OsmMark | undefined): F
 export function fieldEvidence(field: string, record: EvidenceRecord, wikidataReadAt: string): FieldEvidence | null {
   const metadata = record.metadata ?? {};
   if (field === 'boundary') return outlineEvidence(metadata.osm as OsmMark | undefined);
+  if (record.ruleReads?.photo !== undefined && OF_THE_PICTURE.has(field)) return null;
   const named = record.readFrom && Object.hasOwn(record.readFrom, field) ? record.readFrom[field] : undefined;
   if (named && WIKIDATA_ITEM.test(named.of)) {
     return { door: 'wikidata', of: named.of, statement: named.statement, readAt: named.readAt ?? wikidataReadAt };

@@ -3,13 +3,17 @@ import { LIFE_HOMES_SOURCE_ID, LIFE_MARKERS_SOURCE_ID, placeInSentence } from '@
 import { pool } from '../../db/index.js';
 import { writeRecordAddress } from '../../db/recordAddressWriter.js';
 import { askJevChoice, askJevChoices, JEV_MODEL, jevConfigured, type JevChoiceAsked, type JevChoiceQuestion } from '../../services/jev/jevClient.js';
-import { HOUSE_EDITIONS } from '../../services/dumps/houseArticles/editions.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from '../../services/sync/experienceUpsert.js';
 import { syncLifeHomes } from '../../services/sync/lifeHomes/service.js';
 import { buildingsOfLives } from '../../services/sync/lifeHomes/statements.js';
 import { replaceMarkerAddresses } from '../../services/sync/lifeMarkers/addressStore.js';
 import { syncLifeMarkers } from '../../services/sync/lifeMarkers/service.js';
 import { getSyncStatus } from '../../services/sync/syncOrchestrator.js';
+import { clearCommonsCopy, commonsCopyOf } from '../../testSupport/commonsCopy.js';
+import {
+  articlesOf, BUILDING, CASA_AZUL, clearArticles, clearSubset, DUMP_DAY, FINCA, GAGARIN, HEMINGWAY, HEMINGWAY_PLAQUE, HOUSES, KAHLO, KAHLO_PLAQUE, KLUSHINO, mapPlaque, opening, STATION, subsetOf, SUTTNER_PLAQUE, type House,
+} from '../../testSupport/houseCopies.js';
+import { creditsForRun } from '../../services/sync/commonsCredits.js';
 import { editExperience } from './curationEditController.js';
 import { editExperienceBodySchema } from '../../types/index.js';
 import { getExperience } from './experienceQueryController.js';
@@ -21,48 +25,17 @@ import { answerTimeProposalUnderLock, queryTimeProposals } from './timeProposals
 /**
  * Whole runs of Famous people's houses (ADR-0293) over a small subset, against
  * PostgreSQL. Jev, Wikipedia, Commons and the questions to live Wikidata are
- * the only things not run: Jev answers by a word of the text.
- *
- * - KLUSHINO: the museum in Gagarin's village, which no other kind holds;
- * - CASA_AZUL: Kahlo's house, held by Monuments & memorials first, with a plaque
- *   to her 45 m away;
- * - FINCA: Hemingway's house, with a plaque of his at its gate that a run of the
- *   markers found first and a traveller visited;
- * - STATION: a museum of three Wikipedias that says of nobody that they lived there.
+ * the only things not run: Jev answers by a word of the text. The houses are
+ * `testSupport/houseCopies.ts`'s.
  */
 
 const MONUMENTS_SOURCE_ID = 6;
-const KLUSHINO = 'Q57540438';
-const CASA_AZUL = 'Q2663377';
-const FINCA = 'Q5449801';
-const STATION = 'Q990033491';
-const HOUSE_MUSEUM = 'Q2087181';
-const MUSEUM = 'Q33506';
-const BUILDING = 'Q41176';
-const GAGARIN = 'Q7327';
-const KAHLO = 'Q5588';
-const HEMINGWAY = 'Q23434';
-const KAHLO_PLAQUE = 990033490001;
-const HEMINGWAY_PLAQUE = 990033490002;
 const ADMIN = '00000000-0000-4000-8000-000000033491';
 const SITE = '990033';
-const SUTTNER_PLAQUE = 990033490003;
 const HEMINGWAY_GARDEN_PLAQUE = 990033490004;
-const DUMP_DAY = '2026-12-14';
 
-interface House { item: string; label: string; words: string; lat: number; lon: number; titles: Record<string, string>; opening: string }
-const HOUSES: House[] = [
-  { item: KLUSHINO, label: 'Yuri Gagarin House Museum', words: 'museum in Klushino, Russia', lat: 55.6711, lon: 34.7394, titles: { enwiki: 'Gagarin House (Klushino)', ruwiki: 'Дом Гагарина' }, opening: 'The house where Yuri Gagarin was born and lived until 1945.' },
-  { item: CASA_AZUL, label: 'Frida Kahlo Museum', words: 'house museum in Mexico City', lat: 19.3551, lon: -99.1625, titles: { enwiki: 'Frida Kahlo Museum', eswiki: 'Museo Frida Kahlo', dewiki: 'Museo Frida Kahlo' }, opening: 'The Blue House, where Frida Kahlo was born, lived and died in 1954.' },
-  { item: FINCA, label: 'Finca Vigía', words: 'house museum in Cuba', lat: 23.0678, lon: -82.2964, titles: { enwiki: 'Finca Vigía', eswiki: 'Finca Vigía', frwiki: 'Finca Vigía' }, opening: 'The house where Ernest Hemingway lived from 1939.' },
-  { item: STATION, label: 'Old Station Museum', words: 'house museum', lat: 50.1, lon: 14.4, titles: { enwiki: 'Old Station', dewiki: 'Alter Bahnhof', frwiki: 'Vieille gare' }, opening: 'A museum of a station. Yuri Gagarin opened it.' },
-];
-const PLAQUES: Array<[id: number, person: string, inscription: string, lon: number, lat: number]> = [
-  [KAHLO_PLAQUE, KAHLO, 'Frida Kahlo lived here', -99.1621, 19.3552],
-  [HEMINGWAY_PLAQUE, HEMINGWAY, 'Ernest Hemingway lived here', -82.2961, 23.0681],
-  // Near no house of hers, so a run of the markers always admits one.
-  [SUTTNER_PLAQUE, 'Q18456', 'Bertha von Suttner lived here', 15.76, 48.63],
-];
+/** The one point a copy of Commons was looked through for that says nothing of the houses. */
+const NOWHERE: Parameters<typeof commonsCopyOf>[0] = { 'place/0': [0, 0] };
 const plaqueRef = (id: number) => `node/${id}`;
 const runs: number[] = [];
 let adminId = 0;
@@ -104,71 +77,6 @@ async function actsByWord(state: Record<string, unknown>, questions: Record<stri
   }));
   return { answers, model: JEV_MODEL, inputTokens: 1180 };
 }
-
-const SUBSET = 'wikidata_entities, wikidata_claims, wikidata_labels, wikidata_sitelinks, wikidata_class_closure, wikidata_subset_builds';
-
-async function clearSubset(): Promise<void> {
-  await pool.query(`TRUNCATE ${SUBSET}, osm_layer_builds, osm_objects, life_marker_addresses`);
-  await pool.query("DELETE FROM dump_builds WHERE dump IN ('wikidata-entities', 'osm-planet')");
-}
-
-const buildOf = async (dump: string) => (await pool.query<{ id: number }>(
-  "INSERT INTO dump_builds (dump, mode, status) VALUES ($1, 'local', 'success') RETURNING id", [dump],
-)).rows[0].id;
-
-async function clearArticles(): Promise<void> {
-  await pool.query('TRUNCATE house_articles, house_article_links, house_article_editions');
-  await pool.query("DELETE FROM dump_builds WHERE dump = 'wikipedia-articles'");
-}
-
-/** The copy of the houses' articles, whole, each read in the first of its editions; `links` gives the item of each title one links. */
-async function articlesOf(houses: readonly House[], links: Record<string, Record<string, string>> = {}): Promise<void> {
-  await clearArticles();
-  await pool.query(
-    "INSERT INTO house_article_editions (wiki, dump_date, build_id, looked_for, found) SELECT unnest($1::text[]), $2, $3, '{}', 0",
-    [HOUSE_EDITIONS, DUMP_DAY, await buildOf('wikipedia-articles')],
-  );
-  for (const { item, titles, opening } of houses) {
-    const wiki = HOUSE_EDITIONS.find(edition => titles[edition])!;
-    const linked = Object.entries(links[item] ?? {});
-    await pool.query(
-      `INSERT INTO house_articles (item, wiki, title, revision, opening, further, links)
-       VALUES ($1, $2, $3, 1, $4, 'A museum of a station. Yuri Gagarin opened it in 1961.', $5::text[])`,
-      [item, wiki, titles[wiki], opening, linked.map(([title]) => title)],
-    );
-    for (const [title, of] of linked) await pool.query('INSERT INTO house_article_links (wiki, title, item) VALUES ($1, $2, $3)', [wiki, title, of]);
-  }
-}
-/** The houses with other openings, by item. */
-const opening = (by: (house: House) => string | undefined) => HOUSES.map(house => ({ ...house, opening: by(house) ?? house.opening }));
-
-async function subsetOf(houses: readonly House[]): Promise<void> {
-  await articlesOf(houses);
-  await clearSubset();
-  await pool.query("INSERT INTO wikidata_subset_builds (build_id, dump_date, counts) VALUES ($1, $2, '{}')", [await buildOf('wikidata-entities'), DUMP_DAY]);
-  await pool.query("INSERT INTO wikidata_class_closure (class, ancestor) SELECT $1, unnest($2::text[])", [HOUSE_MUSEUM, [HOUSE_MUSEUM, MUSEUM, BUILDING]]);
-  for (const { item, label, words, lat, lon, titles } of houses) {
-    const point = { latitude: lat, longitude: lon, altitude: null, precision: 0.0001, globe: 'http://www.wikidata.org/entity/Q2' };
-    const claims = { P31: [{ id: `${item}$1`, value: HOUSE_MUSEUM }], P625: [{ id: `${item}$2`, value: point }] };
-    await pool.query('INSERT INTO wikidata_entities (id, sitelink_count, entity) VALUES ($1, $2, $3)',
-      [item, Object.keys(titles).length, JSON.stringify({ id: item, labels: { en: label }, descriptions: { en: words }, claims, sitelinks: titles })]);
-    await pool.query(
-      `INSERT INTO wikidata_claims (subject, property, statement_id, rank, value_item, value)
-       VALUES ($1, 'P31', $1 || '$1', 0, $2, NULL), ($1, 'P625', $1 || '$2', 0, NULL, $3)`, [item, HOUSE_MUSEUM, JSON.stringify(point)],
-    );
-    await pool.query("INSERT INTO wikidata_labels (id, language, label, description) VALUES ($1, 'en', $2, $3)", [item, label, words]);
-    await pool.query('INSERT INTO wikidata_sitelinks (id, site, title) SELECT $1, * FROM unnest($2::text[], $3::text[])', [item, Object.keys(titles), Object.values(titles)]);
-  }
-  await pool.query(
-    `INSERT INTO osm_layer_builds (build_id, planet_file, dump_date, replicated_at, objects, pinned) VALUES ($1, 'planet.osm.pbf', $2, '2026-12-14T00:00:00Z', $3, 0)`,
-    [await buildOf('osm-planet'), DUMP_DAY, PLAQUES.length],
-  );
-  for (const plaque of PLAQUES) await mapPlaque(plaque);
-}
-
-const mapPlaque = ([id, person, inscription, lon, lat]: (typeof PLAQUES)[number]) =>
-  pool.query("INSERT INTO osm_objects (osm_type, osm_id, tags, geom) VALUES ('N', $1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))",
-    [id, JSON.stringify({ historic: 'memorial', memorial: 'plaque', 'subject:wikidata': person, inscription }), lon, lat]);
 
 async function clearPlaces(): Promise<void> {
   const { rows } = await pool.query<{ id: number }>(
@@ -230,11 +138,13 @@ beforeEach(async () => {
   openingTokens = 600;
   await clearPlaces();
   await subsetOf(HOUSES);
+  await commonsCopyOf(NOWHERE, []);
 });
 
 afterAll(async () => {
   await clearPlaces();
   await clearSubset();
+  await clearCommonsCopy();
   await pool.query('DELETE FROM experience_sync_logs WHERE id = ANY($1::int[])', [runs]);
   await pool.query('DELETE FROM users WHERE uuid = $1', [ADMIN]);
   await pool.end();
@@ -257,6 +167,55 @@ describe("a run of famous people's houses (ADR-0293)", () => {
       via: 'life-house', item: GAGARIN, read_from: 'article', acts: ['born', 'lived'], article: 'https://en.wikipedia.org/wiki/Gagarin_House_(Klushino)',
     }]);
   });
+
+  it('shows a house Wikidata names no picture of by a photo of Commons whose credit names somebody, and leaves another source\'s picture (#3463)', async () => {
+    const photoUrl = 'http://commons.wikimedia.org/wiki/Special:FilePath/Yuri%20Gagarin%20in%20Klushino.jpg';
+    const credited = (author: string | null) => vi.mocked(creditsForRun).mockImplementation(async urls => new Map([...urls].flatMap(url =>
+      (url ? [[url, { author, license: null, licenseUrl: null, detailsUrl: 'https://commons.wikimedia.org/wiki/File:X.jpg' }] as const] : []))));
+    const shown = async (ref: string) => (await pool.query(
+      `SELECT e.image_url AS url, r.photo, e.metadata->'imageCredit'->>'author' AS author FROM source_records m JOIN experiences e ON e.id = m.experience_id
+         LEFT JOIN record_rule_reads r ON r.record_id = m.id WHERE m.source_id = $1 AND m.external_id = $2`, [LIFE_HOMES_SOURCE_ID, ref],
+    )).rows[0];
+    const none = { url: null, photo: null, author: null };
+    // The Casa Azul is read by Monuments & memorials too, off the same item, and Finca Vigía has the picture of a World Heritage site.
+    const siteUrl = 'http://commons.wikimedia.org/wiki/Special:FilePath/Finca%20Vig%C3%ADa.jpg';
+    await upsertExperienceRecord(monument());
+    const { experienceId: site } = await upsertExperienceRecord({
+      ...monument(), sourceId: 1, externalId: SITE, name: 'Finca Vigía', nameLocal: { en: 'Finca Vigía' }, lon: -82.2964, lat: 23.0678, imageUrl: siteUrl, metadata: { wikidataQid: FINCA },
+    });
+    await pool.query(
+      `INSERT INTO place_identifiers (experience_id, scheme, value, identifies, claims_identity, basis)
+       VALUES ($1, 'wikidata', $2, true, true, '{site-items}') ON CONFLICT (experience_id, scheme, value) DO UPDATE SET identifies = true, claims_identity = true`,
+      [site, FINCA],
+    );
+    try {
+      await runHomes();
+      const [klushino, casa, finca] = [await placeOf(KLUSHINO), await placeOf(CASA_AZUL), await placeOf(FINCA)];
+      await commonsCopyOf({ [`place/${klushino}`]: [34.7394, 55.6711], [`place/${casa}`]: [-99.1625, 19.3551], [`place/${finca}`]: [-82.2964, 23.0678] }, [
+        { file: 'Yuri Gagarin in Klushino.jpg', lon: 34.7394, lat: 55.6711, metres: 20 },
+        { file: 'Frida Kahlo Museum 1.jpg', lon: -99.1625, lat: 19.3551, metres: 5 },
+        { file: 'Ernest Hemingway at home.jpg', lon: -82.2964, lat: 23.0678, metres: 5 },
+      ]);
+      credited(null);
+      expect(await runHomes()).toContain('as their source names no picture: 0');
+      expect(await shown(KLUSHINO)).toEqual(none);
+
+      credited('A photographer');
+      expect(await runHomes()).toContain('as their source names no picture: 1');
+      const given = { url: photoUrl, photo: 'Yuri Gagarin in Klushino.jpg', author: 'A photographer' };
+      expect(await shown(KLUSHINO)).toEqual(given);
+      expect(await shown(CASA_AZUL)).toEqual(none);
+      expect(await shown(FINCA)).toMatchObject({ url: siteUrl, photo: null });
+
+      // A copy that did not look there, and Commons does not answer: the photo stands with the credit it has.
+      await commonsCopyOf(NOWHERE, []);
+      vi.mocked(creditsForRun).mockResolvedValue(new Map());
+      expect(await runHomes()).toContain('as their source names no picture: 1. Places without a picture that copy was not looked through for: ');
+      expect(await shown(KLUSHINO)).toEqual(given);
+    } finally {
+      vi.mocked(creditsForRun).mockReset().mockResolvedValue(new Map());
+    }
+  }, 30_000);
 
   it('says who each person was and links their article, on a list or not (#3363)', async () => {
     const DAUGHTER = 'Q990033492';
@@ -371,6 +330,17 @@ describe("a run of famous people's houses (ADR-0293)", () => {
   it('does not start without a whole copy of the articles, and says what to build', async () => {
     await pool.query("DELETE FROM house_article_editions WHERE wiki = 'fawiki'");
     await expect(runHomes()).rejects.toThrow('The copy of the articles about houses is missing or not whole');
+    expect(await kindHolds()).toEqual({});
+  });
+
+  it('does not start without a whole copy of what Commons says of its pictures, a preview neither, and says what to build', async () => {
+    const refused = 'The copy of the pictures on Wikimedia Commons is missing or not whole: start its build under Public Dumps';
+    // The build's record outlives its rows, then goes too.
+    await pool.query('TRUNCATE commons_files_sought');
+    await expect(runHomes()).rejects.toThrow(refused);
+    await clearCommonsCopy();
+    await expect(runHomes()).rejects.toThrow(refused);
+    await expect(runHomes({ dryRun: true })).rejects.toThrow(refused);
     expect(await kindHolds()).toEqual({});
   });
 

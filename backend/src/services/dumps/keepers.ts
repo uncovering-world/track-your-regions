@@ -227,7 +227,7 @@ const KEEPERS: Partial<Record<DumpKey, Keeper>> = {
     schedule: scheduled('wikipedia-articles', BY_HAND),
   },
   'commons-files': {
-    title: 'Pictures on Wikimedia Commons', feeds: 'Famous people\'s markers read in it what a plaque says where the map does not.',
+    title: 'Pictures on Wikimedia Commons', feeds: 'Famous people\'s markers and houses take from it the photo of a place whose source names none. It also tells what a plaque says where the map does not.',
     build: buildFiles, latest: latestFiles, samples: false, fromCopy: false,
     schedule: scheduled('commons-files', BY_HAND),
   },

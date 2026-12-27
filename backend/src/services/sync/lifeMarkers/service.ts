@@ -35,7 +35,7 @@ import { writeRecordAddress, type AddressSaid } from '../../../db/recordAddressW
 import { layerState } from '../../dumps/osm/layerTables.js';
 import { readFamousPeople } from '../../famousPeople/people.js';
 import { creditsForRun } from '../commonsCredits.js';
-import { creditNames, creditToWrite, readStoredCredits, type ImageCredit, type StoredCredit } from '../imageCredit.js';
+import { readStoredCredits, type ImageCredit, type StoredCredit } from '../imageCredit.js';
 import { upsertExperienceRecord } from '../experienceUpsert.js';
 import type { FetchResult, ProcessItemResult, SyncRunContext, SyncServiceConfig } from '../syncContract.js';
 import { orchestrateSync } from '../syncOrchestrator.js';
@@ -58,6 +58,7 @@ import { namesOfPeople } from './personNames.js';
 import { photoWord } from './photoLives.js';
 import { needCommonsCopy, photosBeside } from './photoStore.js';
 import { pictureOf } from './picture.js';
+import { creditedPicture, NO_PLACE_PHOTOS, photosOfPlaces, placePhotosTally, type PlacePhotos } from './placePhotos.js';
 import { refreshPortraits } from '../places/personPortraits.js';
 import { whoTheyWere, type WhoTheyWere } from '../places/whoTheyWere.js';
 import { readPairs, type ReadOptions } from './reading.js';
@@ -121,6 +122,8 @@ export async function chooseFrom(
 interface RunState {
   /** The instant the layer read is current to. */
   currentTo: string;
+  /** The photos of the copy given the markers whose object names no picture. */
+  photos: PlacePhotos;
   credits: Map<string, ImageCredit>;
   stored: Map<string, StoredCredit>;
   /** What was read of each person at each marker, by `pairKey`. */
@@ -183,36 +186,23 @@ async function fetchMarkers(state: RunState, progress: SyncProgress, joinMarkers
   if (progress.cancel) throw new Error('Sync cancelled');
   state.who = await whoTheyWere(chosen.flatMap(({ lives }) => lives.map(({ person }) => person.wikidata)));
   const photosStanding = standing.filter(({ inscription }) => inscription === null).length;
+  state.photos = await photosOfPlaces(LIFE_MARKERS_SOURCE_ID, chosen.filter(({ imageUrl }) => imageUrl === null)
+    .map(({ marker: { ref, lon, lat }, lives }) => ({ ref, lon, lat, people: lives.map(({ person }) => person.wikidata) })));
+  state.stored = await readStoredCredits(LIFE_MARKERS_SOURCE_ID);
+  state.credits = await creditsForRun(chosen.map(each => pictureFor(each, state).imageUrl), progress);
   progress.lifeMarkers = {
     silent, fromPhotos: chosen.filter(({ photo }) => photo !== undefined).length, photosStanding, photosWaiting, studied,
     standing: standing.length - photosStanding, waiting, why, ...actsTally(state, chosen),
+    photos: placePhotosTally(state.photos, state.credits, state.stored),
   };
   state.currentTo = currentTo;
   state.addresses = await addressesOf(chosen.map(({ marker }) => marker));
-  state.stored = await readStoredCredits(LIFE_MARKERS_SOURCE_ID);
-  state.credits = await creditsForRun(chosen.map(({ imageUrl }) => imageUrl), progress);
   return {
     items: chosen,
     fetchedCount: markers.length,
     typeVocabulary: TYPES,
     unread: standing.map(marker => ({ externalId: marker.ref, name: marker.people.map(({ name }) => name).join(' and ') })),
   };
-}
-
-/**
- * The marker's picture with its credit, or neither: a file the map names may
- * be gone from Commons, and a picture whose author nobody could name is not
- * shown (ADR-0043), so the link to the file's page is no credit here. The credit the place already holds for the file stands
- * where Commons did not answer.
- */
-export function creditedPicture(
-  chosen: ChosenMarker, credits: ReadonlyMap<string, ImageCredit>, stored: StoredCredit | undefined,
-): { imageUrl: string | null; credit: { imageCredit?: ImageCredit | null } } {
-  const { imageUrl } = chosen;
-  const credit = creditToWrite(imageUrl === null ? undefined : credits.get(imageUrl), stored, imageUrl);
-  // A curator's own picture keeps its credit, and is not the run's to weigh.
-  if (stored?.imageClaimed) return { imageUrl, credit };
-  return credit.imageCredit && creditNames(credit.imageCredit) ? { imageUrl, credit } : { imageUrl: null, credit: {} };
 }
 
 /** Why the rule admits a marker (ADR-0277): the people whose life it marks, and the world list where any of them is on it. */
@@ -242,13 +232,16 @@ export function subjectsOf(
 }
 
 /**
- * The photo that says what happened there, where the marker has no words of its
- * own (ADR-0294), and whether the picture is that photo too: a marker that names
- * a picture keeps its own.
+ * The marker's picture, and the photo of the copy it is, where it is one: the
+ * file its object names comes first, then the photo that says what happened
+ * there (ADR-0294), then one that names the person (`placePhotos.ts`).
  */
-export function photoMark({ marker, photo }: Pick<ChosenMarker, 'marker' | 'photo'>): { photo?: string; picturedBy?: 'photo' } {
-  if (photo === undefined) return {};
-  return pictureOf(marker) ? { photo } : { photo, picturedBy: 'photo' };
+export function pictureFor(
+  { marker, photo, imageUrl }: Pick<ChosenMarker, 'marker' | 'photo' | 'imageUrl'>, { photos }: Pick<RunState, 'photos'>,
+): { imageUrl: string | null; photo: string | null } {
+  if (imageUrl !== null) return { imageUrl, photo: pictureOf(marker) === null ? photo ?? null : null };
+  const given = photos.byRef.get(marker.ref);
+  return given ? { imageUrl: given.imageUrl, photo: given.file } : { imageUrl: null, photo: null };
 }
 
 async function writeMarker(state: RunState, chosen: ChosenMarker, context: SyncRunContext): Promise<ProcessItemResult> {
@@ -257,7 +250,8 @@ async function writeMarker(state: RunState, chosen: ChosenMarker, context: SyncR
   const held = await heldLifePlace(pool, { sourceId: LIFE_MARKERS_SOURCE_ID, ref: marker.ref });
   // A chosen marker marks somebody's life, so it is always made something.
   const { name, nameLocal, type, types } = madeOf(held, livesAfter(held, commemorates))!;
-  const { imageUrl, credit } = creditedPicture(chosen, state.credits, state.stored.get(marker.ref));
+  const picture = pictureFor(chosen, state);
+  const { imageUrl, credit } = creditedPicture(picture, state.credits, state.stored.get(marker.ref));
   const { experienceId, changeSet, nameSnapshot, returnedFromMissing, groundMoved } = await upsertExperienceRecord({
     sourceId: LIFE_MARKERS_SOURCE_ID,
     externalId: marker.ref,
@@ -276,12 +270,13 @@ async function writeMarker(state: RunState, chosen: ChosenMarker, context: SyncR
       // The object the marker was read from, the tag, the door and the day (ADR-0059 decision 2).
       // Its own key: `osm` is what the map said of a place's outline, and goes with the outline (ADR-0146).
       markerObject: {
-        object: marker.ref, tag: 'historic=memorial', readAt: state.currentTo, door: 'local', ...photoMark(chosen),
+        object: marker.ref, tag: 'historic=memorial', readAt: state.currentTo, door: 'local', ...(chosen.photo === undefined ? {} : { photo: chosen.photo }),
       },
       ...(marker.inscription === null ? {} : { inscription: marker.inscription }),
       ...credit,
     },
     subjects: { commemorates, depicts: null },
+    ruleReads: imageUrl !== null && picture.photo ? { photo: picture.photo } : null,
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
   if (!context.dryRun) {
     if (groundMoved) context.onLocationsChanged(experienceId);
@@ -294,7 +289,7 @@ async function writeMarker(state: RunState, chosen: ChosenMarker, context: SyncR
 /** The source's run, as the orchestrator takes it. */
 export function lifeMarkersSource(joinMarkers: JoinMarkers): SyncServiceConfig<ChosenMarker> {
   const state: RunState = {
-    currentTo: '', credits: new Map(), stored: new Map(), acts: new Map(), actsWhy: null, who: new Map(), addresses: new Map(),
+    currentTo: '', photos: NO_PLACE_PHOTOS, credits: new Map(), stored: new Map(), acts: new Map(), actsWhy: null, who: new Map(), addresses: new Map(),
   };
   return {
     sourceId: LIFE_MARKERS_SOURCE_ID,

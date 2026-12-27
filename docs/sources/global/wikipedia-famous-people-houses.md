@@ -70,6 +70,8 @@ what the reading was measured on.
 
 ## What the reading settles
 
+- A house Wikidata names no picture of is shown by a photo of Commons taken within 60 m that names its person in full,
+  read from the kept copy of Commons' search index (ADR-0332, `docs/tech/dumps.md` § The pictures of Wikimedia Commons).
 - An article is read in English where there is one, else in the first of the thirty editions of
   `HOUSE_EDITIONS` (`services/dumps/houseArticles/editions.ts`) that has one. 72 houses have one in none of them.
 - A category says less than the article. *Historic house museums* holds town houses, manors and a cave
