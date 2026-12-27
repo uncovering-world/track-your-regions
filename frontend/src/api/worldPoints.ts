@@ -121,8 +121,9 @@ export async function fetchWorldPoints(query: WorldPointsQuery): Promise<WorldPo
  * There is no id at the overview and no hover either — the heat is not a thing
  * a pointer can be over.
  *
- * An overview feature carries only its weight, how many places its cell holds
- * (`w`). Names and identity are populated only for the markers tier.
+ * An overview feature carries only its weight (`w`), how many places its cell
+ * stands for: a site counts once, shared over its parts that are no places of a
+ * kind of their own. Names and identity are populated only for the markers tier.
  *
  * `iconFor` names the split disc of a place in several kinds; the layer that
  * draws it decides when there is one (`worldSplitIconFor`), since a map of one
@@ -133,7 +134,7 @@ export function worldPointsCollection(
   iconFor?: (kinds: NonNullable<WorldPointKinds>) => string | undefined,
 ): GeoJSON.FeatureCollection<GeoJSON.Point, Partial<WorldPointProperties>> {
   const { count, lng, lat, weight } = answer;
-  // An overview point's only property: how many places its cell holds (#3100).
+  // An overview point's only property: how many places its cell stands for (#3100).
   const weighed = (index: number): Partial<WorldPointProperties> => (weight ? { w: weight[index] } : {});
   const features = new Array<GeoJSON.Feature<GeoJSON.Point, Partial<WorldPointProperties>>>(count);
   const labelled = answer.detail === 'markers' && answer.placeId !== undefined;

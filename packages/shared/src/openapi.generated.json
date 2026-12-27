@@ -60433,12 +60433,10 @@
             }
           },
           "weight": {
-            "description": "Overview only: how many places the point stands for. The overview answers one point per cell of a grid (a tenth of a degree, coarser only for a catalogue that outgrows it), at the mean of its places (#3100).",
+            "description": "Overview only: how many places the point stands for. A site seen by its parts counts once in all, a share at each part that is no place of a kind of its own. The overview answers one point per cell of a grid (a tenth of a degree, coarser only for a catalogue that outgrows it), at the mean of its places (#3100).",
             "type": "array",
             "items": {
-              "type": "integer",
-              "minimum": -9007199254740991,
-              "maximum": 9007199254740991
+              "type": "number"
             }
           },
           "placeId": {
