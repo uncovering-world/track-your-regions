@@ -72,14 +72,18 @@ import { diffPlacements, type PlacementDiff } from '../museum/placementDiff.js';
 import { museumRule } from '../museum/venueTest.js';
 import { applyFolds, survivorOf } from '../museum/venueGraph.js';
 import type { Fold } from '../museum/venueFolds.js';
-import { fetchMuseumClasses } from '../museum/queries.js';
+import { fetchMuseumClasses, type PoolWork } from '../museum/queries.js';
 import {
   collectWorks,
   worksOf,
+  heldBy,
+  type WorkFacts,
   type WorksCollection,
   type WorksCollectorOptions,
 } from '../museum/worksCollector.js';
 import { withArticles } from '../museum/workArticles.js';
+import { placedAnywhere, placedWhateverAdmits, unwrittenVenuesOf, type UnwrittenVenue } from '../museum/unwrittenVenues.js';
+import { refusedFinds, rememberUnderFloor } from './refusedFinds.js';
 import { withPlaceArticles } from '../articleChoice.js';
 import type { SharedWorks } from '../museum/worksGather.js';
 import { holdingWhy, keptElsewhere, refusedHoldingWhy, type HandOver } from '../museum/venueSide.js';
@@ -110,6 +114,7 @@ import { museumNature } from './museumTest.js';
 // (`museumVerdict.ts`, split out at this file's own seam).
 import {
   isThisKind,
+  treasureOf,
   type CollectedArchaeologyMuseum,
   type MuseumJudging,
 } from './museumVerdict.js';
@@ -164,6 +169,17 @@ export interface CollectedArchaeology {
   refusedOutlines: RefusedOutline[];
   diff: PlacementDiff;
   /**
+   * The venues of `recorded` the run does not write finds at as a museum, each
+   * with the finds it places there (#3252): a museum it no longer admits. Only
+   * where it places a find or the source has a link today: the source's records
+   * are thousands of sites, which hold none.
+   */
+  unwritten: UnwrittenVenue[];
+  /** The finds the run places at any venue today, written or not: what the floor at unwritten venues counts. */
+  placedToday: string[];
+  /** The stored finds placed nowhere today that the run's own rule refused, which leave the base of the floor over the museums it does not write (`refusedFinds`, ADR-0339). */
+  refusedFinds: ReadonlySet<string>;
+  /**
    * Why the surroundings tier was not read this run, when it was not: the sweep
    * then leaves its rows as they stand (ADR-0175 decision 6).
    */
@@ -190,6 +206,12 @@ export interface ArchaeologyPipelineDeps {
   sparql: SparqlFn;
   /** Where the previous run left each find, so this run can say what it moved. */
   previousPlacements: Record<string, string[]>;
+  /**
+   * The places this source holds a record of (#3252), by item: where the run
+   * writes the finds it places even when it does not write the museum. Read by
+   * the run (`readRecordedVenues`); a test that asks nothing of them passes none.
+   */
+  recorded?: ReadonlySet<string>;
   /**
    * What the source holds as admitted before the run, so the stay line has
    * something to hold — split by door, because one source fills both. Each
@@ -442,6 +464,22 @@ function foldedAway(works: WorksCollection): Map<string, FilteredEntity> {
   }]));
 }
 
+/**
+ * The recorded places whose finds the run answers for beside its museums
+ * (#3252): where the source has a link today, and where the run places a find.
+ * The second not at a site the run writes, whose finds are in a museum
+ * somewhere else: only a link already standing there is answered for.
+ */
+function venuesToAnswer(
+  { recorded = new Set(), previousPlacements }: Pick<ArchaeologyPipelineDeps, 'recorded' | 'previousPlacements'>,
+  sites: readonly CollectedArchaeologySite[],
+  findsAt: ReadonlyMap<string, unknown>,
+): Set<string> {
+  const linked = new Set(Object.values(previousPlacements).flat());
+  const written = new Set(sites.map((site) => site.qid));
+  return new Set([...recorded].filter((venue) => linked.has(venue) || (findsAt.has(venue) && !written.has(venue))));
+}
+
 // =============================================================================
 // The pipeline
 // =============================================================================
@@ -466,7 +504,8 @@ export async function collectArchaeology(
   const museumClasses = await deps.works?.museumClasses() ?? await fetchMuseumClasses(run.sparql, () => run.step());
 
   const reader = findFactsReader();
-  const options = findsOptions(deps, {
+  const underFloor = rememberUnderFloor(deps.underFloorFinds);
+  const options = findsOptions({ ...deps, underFloorFinds: underFloor.read }, {
     trees, rule: museumRule(museumClasses), workFacts: reader.workFacts,
   });
   const collected = deps.works ? await worksOf(run, await deps.works.gathered(), options) : await collectWorks(run, options);
@@ -535,6 +574,13 @@ export async function collectArchaeology(
   // last verdict admitted that no round has read, and stops when nothing is
   // new. It terminates: the set of museums read only grows, and every one of
   // them is a candidate of a finite pass.
+  // The Chimera of Arezzo, undated, at the National Archaeological Museum of
+  // Florence: a sculpture the find rule refuses, kept in a museum of
+  // archaeology (ADR-0229).
+  const keptInItsMuseum = (rootClasses: WorksCollection['rootClasses']) => {
+    const sculpture = sculptureClassesOf(rootClasses);
+    return (work: PoolWork, facts: WorkFacts | undefined) => keptInAnArchaeologyMuseum(work, facts, trees, sculpture);
+  };
   const { works, verdict, side } = await readAdmittedHoldings(run, settled, options, judging, {
     pool,
     members: members.judged,
@@ -550,13 +596,7 @@ export async function collectArchaeology(
     // A shelf files the Mausoleum at Halicarnassus beside its fragments: a
     // site of this kind is never one of its finds (ADR-0166).
     shelfPlace: (classes) => [...classes.keys()].some((cls) => isSiteClass(cls, trees)),
-    // The Chimera of Arezzo, undated, at the National Archaeological Museum of
-    // Florence: a sculpture the find rule refuses, kept in a museum of
-    // archaeology (ADR-0229).
-    keptInItsMuseum: (rootClasses) => {
-      const sculpture = sculptureClassesOf(rootClasses);
-      return (work, facts) => keptInAnArchaeologyMuseum(work, facts, trees, sculpture);
-    },
+    keptInItsMuseum,
   });
 
   // A museum that folded into a survivor this run writes is that survivor's, and
@@ -564,7 +604,6 @@ export async function collectArchaeology(
   // would have said, and is reported once by the address below.
   const folded = foldedAway(works);
   const items = verdict.items.filter((item) => !folded.has(item.qid));
-  await withArticles(run, items.flatMap((item) => item.treasures));
   const refused = verdict.refused;
 
   // The kind's other door, run after the museums and over its own pool
@@ -606,6 +645,24 @@ export async function collectArchaeology(
       ...surroundings.filtered,
     ],
   });
+
+  // The finds at the museums this source holds a record of and does not admit
+  // (#3252): the Franks Casket at the Bargello, which has one panel of it and
+  // whose record stays refused, beside the rest of it at the British Museum.
+  // This kind keeps no museum out by name.
+  const placedAt = placedWhateverAdmits(works.pool.keys(), works.afterFolds, {});
+  const findsAt = heldBy(works.pool, placedAt);
+  const unwritten = unwrittenVenuesOf(
+    venuesToAnswer(deps, union.siteItems, findsAt), admitted,
+    (venue) => (findsAt.get(venue) ?? []).map((find) => treasureOf(find, reader.facts, findsDoor)), {},
+  );
+  const placedToday = placedAnywhere(placedAt);
+  // What left by the run's own rule, told from what it failed to see (ADR-0339).
+  const refusedToday = await refusedFinds(run, {
+    stored: deps.previousPlacements, placedToday, options, underFloor: underFloor.named(), museums: items,
+    folds: works.folds, handOvers: deps.handOvers, keptInItsMuseum: keptInItsMuseum(works.rootClasses),
+  });
+  await withArticles(run, [...items.flatMap((item) => item.treasures), ...unwritten.flatMap((venue) => venue.artworks)]);
 
   const nameOf = (qid: string) => rows.get(qid)?.label ?? works.graph.details.get(qid)?.label ?? qid;
   reportProposal({
@@ -660,6 +717,9 @@ export async function collectArchaeology(
     // What the map draws around a refused site, read with the rest (ADR-0236).
     refusedOutlines: refusedOutlinesOf(union.filtered, [sites.read.judged, surroundings.judged], sites.read.readAt),
     diff: diffPlacements(deps.previousPlacements, current),
+    unwritten,
+    placedToday,
+    refusedFinds: refusedToday,
     ...(surroundings.skipped ? { surroundingsSkipped: surroundings.skipped } : {}),
   };
 }

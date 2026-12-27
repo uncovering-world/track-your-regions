@@ -37,7 +37,8 @@
  * time. The cost is stated in the ADR: a change that legitimately drops more
  * than a tenth of the works at admitted museums in one run is refused too, and
  * a person has to read the reason, except a drop the run's own fame line
- * decides, which leaves the base (ADR-0110).
+ * decides, which leaves the base (ADR-0110). Archaeology's find rule decides so
+ * at the museums its run does not write alone (`unwrittenFloorReason`, ADR-0339).
  */
 
 /**

@@ -104,8 +104,8 @@ export interface FetchResult<T> {
   /**
    * Why the run may not withdraw at some of the places it writes contents at,
    * under a floor of their own that the source's own step applies there, or
-   * absent: Art Museums' floor over the venues it holds a record of and does
-   * not write (#3236). It goes onto the log row and into the run's status as
+   * absent: Art Museums' and Archaeology's floor over the venues the source
+   * holds a record of and does not write (#3236, #3252). It goes onto the log row and into the run's status as
    * `withdrawalSkippedReason` does, and never into the context, so the places
    * outside that scope withdraw as their own floor allows.
    */
@@ -265,7 +265,8 @@ export interface SyncServiceConfig<T> {
    * detection: what only the whole pass can do — the World Heritage run's
    * record of how its components resolved to Wikidata items (#1269),
    * Archaeology's outlines of the sites it refused (ADR-0236), or Art Museums'
-   * works at the venues it holds a record of and does not write (#3236). What it
+   * and Archaeology's works at the venues the source holds a record of and does
+   * not write (#3236, #3252). What it
    * moved in a place's contents, and a place it failed to write, it answers,
    * and the run records each as an item's (`recordAfterItemsOutcomes`). A
    * preview is told so by `context.dryRun`; a failure of the whole step is

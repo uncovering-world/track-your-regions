@@ -981,7 +981,7 @@ export const SITE_WORLD: WorldOptions = {
 
 export function collect(w: World, opts: {
   line?: SourceLine; admitted?: string[]; admittedSites?: string[]; previousPlacements?: Record<string, string[]>;
-  shownElsewhere?: Iterable<string>;
+  recorded?: string[]; shownElsewhere?: Iterable<string>;
   openFindsDoor?: ArchaeologyPipelineDeps['openFindsDoor'];
   underFloorFinds?: ArchaeologyPipelineDeps['underFloorFinds'];
   handOvers?: ArchaeologyPipelineDeps['handOvers'];
@@ -992,6 +992,7 @@ export function collect(w: World, opts: {
   return collectArchaeology({
     sparql: (query: string) => Promise.resolve(answer(w, query)),
     previousPlacements: opts.previousPlacements ?? {},
+    ...(opts.recorded ? { recorded: new Set(opts.recorded) } : {}),
     admittedMuseums: new Set(opts.admitted ?? []),
     admittedSites: new Set(opts.admittedSites ?? []),
     sites: siteShare(new Set(opts.admittedSites ?? [])),

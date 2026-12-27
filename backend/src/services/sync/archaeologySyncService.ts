@@ -66,13 +66,15 @@ import {
 } from './archaeology/runDoors.js';
 // One item at a time, once the run has decided: the writers and what they were
 // told about this pass (`archaeology/writer.ts`).
-import { processItem, rememberRun, writeRefusedSites } from './archaeology/writer.js';
+import { processItem, rememberRun, writeAfterItems } from './archaeology/writer.js';
 // The museum run's reader, taking the source as an argument since the day the
 // floor was written: "where the catalogue offers each work" is the same
 // question for any kind that hangs treasures off a venue, and asking it twice
 // in two files is how the floor and the diff come to disagree.
 import { readPreviousPlacements } from './museumSyncService.js';
 import { measureWorksCoverage, worksCoverageSkipReason } from './museum/worksCoverage.js';
+// The museums this source holds a record of and does not admit, the Art Museums run's own code for them (#3252).
+import { hangingAt, placedByWork, readableVenues, readRecordedVenues, unwrittenRunOf } from './museum/unwrittenVenues.js';
 import {
   delay,
   SPARQL_DELAY_MS,
@@ -111,6 +113,7 @@ async function fetchArchaeologyItems(
   const line = await readSourceLine(ARCHAEOLOGY_SOURCE_ID);
   const findsLine = contentsLine(line);
   const previousPlacements = await readPreviousPlacements(ARCHAEOLOGY_SOURCE_ID);
+  const recorded = await readRecordedVenues(ARCHAEOLOGY_SOURCE_ID);
   const handOvers = await readHandOvers(ARCHAEOLOGY_SOURCE_ID);
   // What English Wikipedia files in each admitted museum's collection (ADR-0166).
   const articleHoldings = await articleHoldingsReader(LOG_PREFIX);
@@ -165,6 +168,8 @@ async function fetchArchaeologyItems(
         read: () => collectArchaeology({
           ...doors.deps,
           previousPlacements,
+          // Where the run writes the finds it places though it may not write the museum (#3252).
+          recorded: new Set(recorded.keys()),
           admittedMuseums,
           admittedSites,
           // The sites, and the trees both doors read, come from the pass's
@@ -239,20 +244,26 @@ async function fetchArchaeologyItems(
     stored: previousPlacements,
     admitted: museums.map((m) => ({ qid: m.qid, works: m.treasures.map((t) => t.externalId) })),
   };
-  const placedThisRun = new Map<string, Set<string>>();
-  for (const venue of coverage.admitted) {
-    for (const find of venue.works) {
-      const venues = placedThisRun.get(find) ?? new Set<string>();
-      venues.add(venue.qid);
-      placedThisRun.set(find, venues);
-    }
-  }
+  // What the subset cannot read is left as it is, not read as gone: the sites
+  // were read through the pass's door, the rest through this run's.
+  const { sparql: placesDoor } = await gather(progress);
+  const unread = subset || readsSubset(placesDoor) ? await unreadOnSubset(ARCHAEOLOGY_SOURCE_ID) : undefined;
+  // Every museum the run writes finds at, the ones it does not write included (#3252).
+  const unwrittenVenues = readableVenues(collected.unwritten, recorded, unread);
+  const placedThisRun = placedByWork([...coverage.admitted, ...unwrittenVenues.map(hangingAt)]);
   const measured = measureWorksCoverage(coverage);
   console.log(
     `${LOG_PREFIX} Find coverage: ${measured.seen} of ${measured.stored} finds offered at `
     + `the ${measured.museums} admitted museums placed again`,
   );
   const withdrawalSkippedReason = worksCoverageSkipReason(coverage, 'museums');
+  // The floor over the museums the run does not write (#3252). A find the run
+  // read and its own rule refuses is its decision, not one it failed to see, and
+  // leaves this floor's base alone: the one above counts every find (ADR-0339).
+  const unwritten = await unwrittenRunOf({
+    venues: unwrittenVenues, stored: previousPlacements, placedToday: collected.placedToday,
+    decided: async () => collected.refusedFinds,
+  });
 
   // Whose photographs these are. Asked after the collection rather than during
   // it: only the rows this run will write are worth crediting — the museums and
@@ -266,23 +277,22 @@ async function fetchArchaeologyItems(
     // taken by somebody, exactly as a museum's was. Only a museum holds finds.
     ...items.map((item) => item.imageUrl),
     ...museums.flatMap((m) => m.treasures.map((t) => t.imageUrl)),
+    ...unwrittenVenues.flatMap((venue) => venue.artworks.map((t) => t.imageUrl)),
   ], progress);
 
   // What the writers are told about this pass, once, before the first row is
   // written (`archaeology/writer.ts`).
   rememberRun({
-    imageCredits, storedCredits, storedTreasureCredits, placedThisRun, findsLine, osmDoor: osmDoorName,
+    imageCredits, storedCredits, storedTreasureCredits, placedThisRun, unwritten, findsLine, osmDoor: osmDoorName,
     refusedOutlines: collected.refusedOutlines, writtenItems: items.map((item) => item.qid),
   });
 
-  // What the subset cannot read is left as it is, not read as gone: the sites
-  // were read through the pass's door, the rest through this run's.
-  const { sparql: placesDoor } = await gather(progress);
-  const unread = subset || readsSubset(placesDoor) ? await unreadOnSubset(ARCHAEOLOGY_SOURCE_ID) : undefined;
   // Not read this run: the surroundings tier's rows stay as they are (ADR-0175 decision 6).
   const spareTier = surroundingsSkipped ? 'surroundings' as const : undefined;
   return {
-    items, fetchedCount: fetched, filtered, refusedContents, withdrawalSkippedReason, unread, ...(spareTier ? { spareTier } : {}),
+    items, fetchedCount: fetched, filtered, refusedContents, withdrawalSkippedReason, unread,
+    // Said on the log row and in the status; applied at those museums alone (`writeAfterItems`).
+    scopedWithdrawalSkippedReason: unwritten.skippedReason, ...(spareTier ? { spareTier } : {}),
   };
 }
 
@@ -321,8 +331,9 @@ export function archaeologySource(
     fetchItems: (progress) => fetchArchaeologyItems(progress, gather, options.refreshCache === true),
     // One item at a time, dispatched on its type by `archaeology/writer.ts`.
     processItem,
-    // Then the outlines of the sites it refused that another kind admits (ADR-0236).
-    afterItems: writeRefusedSites,
+    // Then the outlines of the sites it refused that another kind admits (ADR-0236),
+    // and the finds at the museums it holds a record of and does not write (#3252).
+    afterItems: writeAfterItems,
     // Each site's and museum's lifetime, from its own item, with the end a site's
     // rule reads: an end statement is no end of a ruin, Basilica Aemilia's (#1719, #2649).
     lifetimeReading: { end: siteEnd },

@@ -274,9 +274,9 @@ async function afterFetch(
 }
 
 /** A collection that admits `items`, with nothing refused and nothing moved. */
-function collected(items: CollectedArchaeologyItem[], fetched = 900): void {
+function collected(items: CollectedArchaeologyItem[], fetched = 900, refusedFinds: ReadonlySet<string> = new Set()): void {
   mockedCollect.mockResolvedValueOnce({
-    items, fetched, filtered: [], diff: { moved: [], gained: [], lost: [], dropped: [] },
+    items, fetched, filtered: [], diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [], refusedFinds,
   });
 }
 
@@ -664,6 +664,15 @@ describe('what the archaeology run fetches', () => {
     expect(result.withdrawalSkippedReason).toContain('at the 1 museums it admits');
     // And the sites are still written: the proposal is both doors' (ADR-0058).
     expect(result.items).toHaveLength(3);
+  });
+
+  it('counts the finds its own rule refused in the floor over the museums it admits (ADR-0339)', async () => {
+    // Eight of the ten placed again, below 90 % though the rule refuses the other two.
+    mockedQuery.mockResolvedValueOnce(lineRow()).mockResolvedValueOnce({ rows: STORED });
+    collected(
+      [museum({ treasures: STORED.slice(0, 8).map(({ work }) => rosetta({ externalId: work, name: work })) })], 900, new Set(['Q1008', 'Q1009']),
+    );
+    expect((await (await configOf()).fetchItems(progress(), [])).withdrawalSkippedReason).toContain('8 of the 10 works');
   });
 
   it('vouches for a run that placed the finds again', async () => {

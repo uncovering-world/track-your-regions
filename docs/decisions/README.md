@@ -191,7 +191,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0107](0107-a-subset-build-cut-in-its-second-pass-is-picked-up-not-started-again.md) | A subset build cut in its second pass is picked up, not started again | Accepted | 2026-10-15 |
 | [0108](0108-gitleaks-reads-every-tracked-file-for-a-generic-credential.md) | gitleaks reads every tracked file for a generic credential | Accepted | 2026-10-15 |
 | [0109](0109-a-field-belongs-to-the-family-of-sources-that-brings-it.md) | A field belongs to the family of sources that brings it | Accepted — decisions 1 and 3 narrowed by [0111](0111-a-shared-field-that-names-a-familys-own-field-goes-with-it.md); decision 2 narrowed by [0138](0138-unescos-page-about-a-site-is-kept-by-every-other-familys-run.md); decisions 1 and 2 narrowed by [0153](0153-a-field-belongs-to-the-place-or-to-one-kind.md); decision 1 narrowed by [0190](0190-a-place-field-some-sources-read-is-kept-while-one-of-them-stands.md) | 2026-10-15 |
-| [0110](0110-a-works-floor-counts-the-sources-own-works-less-its-fame-decisions.md) | A works floor counts the source's own works, less what its fame line decides | Accepted | 2026-10-15 |
+| [0110](0110-a-works-floor-counts-the-sources-own-works-less-its-fame-decisions.md) | A works floor counts the source's own works, less what its fame line decides | Accepted — decision *A fame decision* narrowed by [0339](0339-a-find-archaeologys-own-rule-refuses-leaves-a-museum-the-run-no-longer-admits.md) | 2026-10-15 |
 | [0111](0111-a-shared-field-that-names-a-familys-own-field-goes-with-it.md) | A shared field that names another family's own field goes with that field | Accepted — narrowed by [0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md) | 2026-10-16 |
 | [0112](0112-a-handed-over-work-its-statements-place-nowhere-goes-where-the-refusal-named.md) | A handed-over work its own statements place nowhere goes where the refusal named | Accepted | 2026-10-16 |
 | [0113](0113-a-regions-reference-map-is-kept-in-the-database-as-raster-bytes.md) | A region's reference map is kept in the database, as raster bytes | Accepted | 2026-10-16 |
@@ -415,6 +415,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0336](0336-where-a-famous-person-lived-and-worked-is-read-in-their-biographies.md) | Where a famous person lived and worked is read in their biographies | Accepted | 2026-12-27 |
 | [0337](0337-a-famous-persons-place-takes-a-photo-that-names-them-in-full.md) | A famous person's place takes a photo that names them in full | Accepted | 2026-12-27 |
 | [0338](0338-a-visit-that-names-no-part-says-some-of-its-places.md) | A visit that names no part says "Some of 182 places", and the way to name them stays | Accepted | 2026-12-27 |
+| [0339](0339-a-find-archaeologys-own-rule-refuses-leaves-a-museum-the-run-no-longer-admits.md) | A find Archaeology's own rule refuses leaves a museum the run no longer admits | Accepted | 2026-12-27 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
