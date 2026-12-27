@@ -137,3 +137,6 @@ ds-bundle/
 # only when a check is interrupted.
 frontend/src/api/client.check.generated.ts
 frontend/src/api/adminClient.check.generated.ts
+
+# The relief under the map, fetched from its release (martin/README.md)
+martin/ground/*.mbtiles

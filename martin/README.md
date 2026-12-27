@@ -134,6 +134,8 @@ default), publishing a new function and dropping one that is gone:
 curl -s localhost:3000/catalog | jq '.tiles | keys'
 ```
 
+The two `ground-*` sources beside them are files, below.
+
 ### Function Sources (dynamic queries)
 
 | Endpoint | Parameters | Description |
@@ -168,6 +170,29 @@ instead, and Martin answered HTTP 500 with the database's error text on its
 public port (#664, #918). `tileScopeGuards.test.ts` refuses any direct read
 of `query_params` in a source, in whatever spelling, and `tileParamGuard.db.test.ts` runs the helper and all five sources on
 malformed values.
+
+### File Sources (the ground)
+
+| Endpoint | File | Description |
+|----------|------|-------------|
+| `/ground-light/{z}/{x}/{y}` | `ground/light.mbtiles` | Relief, sea depths, lakes and rivers for the light theme |
+| `/ground-dark/{z}/{x}/{y}` | `ground/dark.mbtiles` | The same for the dark theme |
+
+They are 512-pixel WebP tiles, zooms 0 to 6, and MapLibre draws the last of them larger beyond that
+(ADR-0315). They hold public data only: ETOPO 2022 (NOAA, CC0) and Natural Earth (public domain).
+
+The files are 58 MB and are not in the repository, which holds how they are made, in `ground/`:
+
+- `draw.py` draws them, and `build.sh` fetches its sources, checks them and runs it.
+- `.github/workflows/ground.yml` does that when the folder changes, and publishes the two files as a
+  GitHub release. `name.sh` gives the release its name, from what the picture is made of.
+- `ground.sha256` holds the sums of the published files. After a change of the picture the workflow
+  fails until the sums it prints are committed there.
+- `fetch.sh` brings the files into the `ground` volume. The `ground` service runs it before Martin
+  starts, and what the volume holds already is kept. When the release cannot be reached, the map
+  shows a plain ground and Martin runs on.
+
+After a pull that changes the picture: `docker compose up -d --force-recreate ground martin`.
 
 ### Example Usage
 

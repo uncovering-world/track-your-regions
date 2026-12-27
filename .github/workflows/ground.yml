@@ -1,0 +1,82 @@
+name: Ground
+
+# The relief under the traveller's map is drawn by a script from open data
+# (martin/ground/, ADR-0315). Its two files are 58 MB and are not kept in the
+# repository: this draws them when the recipe changes and publishes them as a
+# release named after that recipe, and Martin's stack fetches them from there.
+# A release that is there already is only compared with ground.sha256.
+#
+# Its own workflow rather than a job of ci.yml, whose every job is a job of the
+# gate map (scripts/ci-failsafe.test.mjs): it publishes, and a gate only reads.
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches-ignore: ['gh-readonly-queue/**']
+    paths: ['martin/ground/**', '.github/workflows/ground.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ground
+  cancel-in-progress: false
+
+jobs:
+  ground:
+    name: Ground
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Look for the release of this recipe
+        id: release
+        run: |
+          name="$(sh martin/ground/name.sh)"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/tiles"
+          if gh release download "$name" --dir "$RUNNER_TEMP/tiles" --pattern '*.mbtiles'; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Python
+        if: steps.release.outputs.found != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Draw the ground
+        if: steps.release.outputs.found != 'true'
+        run: |
+          pip install --only-binary :all: -r martin/ground/requirements.txt
+          martin/ground/build.sh "$RUNNER_TEMP/sources" "$RUNNER_TEMP/tiles"
+
+      - name: Publish it
+        if: steps.release.outputs.found != 'true'
+        env:
+          NAME: ${{ steps.release.outputs.name }}
+        run: |
+          gh release create "$NAME" "$RUNNER_TEMP/tiles/light.mbtiles" "$RUNNER_TEMP/tiles/dark.mbtiles" \
+            --target "$GITHUB_SHA" --latest=false --title "Relief of the map ($NAME)" \
+            --notes "Relief, sea depths, lakes and rivers for the map, drawn by martin/ground/draw.py. Made from ETOPO 2022 (NOAA, CC0) and Natural Earth (public domain)."
+
+      - name: Compare it with ground.sha256
+        run: |
+          cd "$RUNNER_TEMP/tiles"
+          sha256sum dark.mbtiles light.mbtiles | tee ground.sha256
+          if ! diff -u "$GITHUB_WORKSPACE/martin/ground/ground.sha256" ground.sha256; then
+            {
+              echo "Commit these lines as martin/ground/ground.sha256:"
+              echo '```'
+              cat ground.sha256
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
