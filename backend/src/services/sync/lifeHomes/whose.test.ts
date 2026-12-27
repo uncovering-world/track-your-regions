@@ -58,7 +58,7 @@ const store: ArticleStore = {
 const namesIn = vi.fn();
 const run = (places = PLACES, listed = LISTED, spend?: RunSpend) => whoseHomes(places, {
   store, listed, namesIn, onPhase: message => { phases.push(message); },
-  jev: { spend, store: { kept: async () => [], keep: async (row) => { kept.push(row); }, keptActs: async () => [], keepActs: async () => undefined } },
+  jev: { spend, store: { kept: async () => [], keep: async (row) => { kept.push(row); }, keptActs: async () => [], keepActs: async () => undefined, keptBiographies: async () => [], keepBiography: async () => undefined } },
 });
 const people = (read: Awaited<ReturnType<typeof run>>['read']) =>
   Object.fromEntries([...read].map(([item, lives]) => [item, typeof lives === 'string' ? lives : lives.map(({ person }) => person)]));

@@ -2,7 +2,8 @@
  * What a house's article says a person did at the place, read by Jev in one
  * call an article, a closed question a person (ADR-0299), and, for those it
  * admits, in a call each, whether it means them or a namesake (ADR-0317) and what
- * they did there (ADR-0293 decision 3), asked and kept as `jev/askPairs.ts` says.
+ * they did there (ADR-0293 decision 3), and what a person's biography says of a
+ * place it names (ADR-0336), all asked and kept as `jev/askPairs.ts` says.
  *
  * The article is text anybody can edit. It goes in as data beside the person's
  * name, and the answer is held to the options, so the most a hostile edit can
@@ -17,6 +18,7 @@ import {
   articleKey, homeQuestions, homeReadingOf, HOME_ADMITS_AT, HOME_QUESTION_VERSION, personKey, type HomeReading,
 } from '../../jev/homeQuestion.js';
 import { homeActsOf, homeActsQuestion, HOME_ACTS_QUESTION_VERSION, type HomeActsReading } from '../../jev/homeActsQuestion.js';
+import { biographyQuestion, biographyReadingOf, BIOGRAPHY_QUESTION_VERSION, type BiographyReading } from '../../jev/biographyQuestion.js';
 import { keyOfHome, type HomePair } from './homeText.js';
 import type { HomeReadingStore } from './readingStore.js';
 
@@ -116,5 +118,33 @@ export function readHomeActs(pairs: readonly AdmittedPair[], { store, ...options
       .filter(({ person, reading }) => (reading.namesake !== null || !known.has(person)) && (reading.draws !== null || !onNoList.has(person)))
       .map(({ person, key, reading }) => [`${person}\n${key}`, reading])),
     ask: ([pair]) => askHomeActs(pair, store),
+  }, options);
+}
+
+/** A person and the passages of their biographies that name one place: `article` holds the place's description and those passages. */
+export interface BiographyPair extends HomePair {
+  item: string;
+}
+
+async function askBiography({ person, name, item, article }: BiographyPair, store: HomeReadingStore): Promise<Answered<BiographyReading>> {
+  const { state, questions } = biographyQuestion(name, article);
+  const { answers, model, inputTokens } = await askJevChoices(state, questions);
+  const reading = biographyReadingOf(answers);
+  return {
+    readings: [reading],
+    inputTokens,
+    keep: () => store.keepBiography({
+      person, item, place: article.place, key: articleKey(article), question: BIOGRAPHY_QUESTION_VERSION, model, reading, answers, inputTokens,
+    }),
+  };
+}
+
+/** What each person's biographies tell of each place they name, one call a pair (ADR-0336 decision 5). */
+export function readBiographies(pairs: readonly BiographyPair[], { store, ...options }: HomeReadOptions): Promise<Readings<BiographyReading>> {
+  return askPairs(pairs, {
+    keyOf: keyOfHome,
+    kept: async people => new Map((await store.keptBiographies(people, BIOGRAPHY_QUESTION_VERSION, JEV_MODEL))
+      .map(({ person, key, reading }) => [`${person}\n${key}`, reading])),
+    ask: ([pair]) => askBiography(pair, store),
   }, options);
 }
