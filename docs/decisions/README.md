@@ -408,9 +408,10 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0328](0328-a-house-of-somebody-on-no-list-has-to-draw-a-traveller-for-them.md) | A house of somebody on no list has to draw a traveller for them | Accepted | 2026-12-26 |
 | [0329](0329-the-website-and-the-makers-follow-the-order-of-the-sources-and-ask-nobody-which-is-right.md) | The website and the makers follow the order of the sources, and nobody is asked which source is right | Accepted | 2026-12-26 |
 | [0331](0331-a-place-with-a-name-of-its-own-is-shown-by-it-and-only-a-list-is-by-the-person.md) | A place with a name of its own is shown by it, and only a list is by the person | Accepted | 2026-12-26 |
-| [0332](0332-wikimedia-commons-is-read-whole-from-its-weekly-search-index.md) | Wikimedia Commons is read whole from its weekly search index | Accepted | 2026-12-27 |
+| [0332](0332-wikimedia-commons-is-read-whole-from-its-weekly-search-index.md) | Wikimedia Commons is read whole from its weekly search index | Accepted — decisions 3 and 4 narrowed by [0337](0337-a-famous-persons-place-takes-a-photo-that-names-them-in-full.md) | 2026-12-27 |
 | [0333](0333-the-heat-is-stepped-and-madder.md) | The heat is drawn in steps, in madder | Accepted | 2026-12-26 |
 | [0334](0334-a-run-does-not-start-without-the-copies-it-reads.md) | A run does not start without the copies it reads | Accepted | 2026-12-27 |
+| [0337](0337-a-famous-persons-place-takes-a-photo-that-names-them-in-full.md) | A famous person's place takes a photo that names them in full | Accepted | 2026-12-27 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

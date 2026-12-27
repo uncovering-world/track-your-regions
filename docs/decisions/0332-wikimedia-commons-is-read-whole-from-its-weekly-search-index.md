@@ -1,7 +1,7 @@
 # ADR-0332: Wikimedia Commons is read whole from its weekly search index
 
 **Date:** 2026-12-27
-**Status:** Accepted
+**Status:** Accepted — decisions 3 and 4 narrowed by [ADR-0337](0337-a-famous-persons-place-takes-a-photo-that-names-them-in-full.md): a famous person's place takes a photograph that names them in full, with no curator asked, and one given so is looked for again
 **Narrows:** [ADR-0300](0300-an-article-about-a-house-is-read-from-wikimedias-weekly-search-index.md) decision 6, [ADR-0294](0294-a-photo-says-what-a-marker-without-words-marks-and-a-place-of-study-alone-is-out.md) decision 5
 
 ---
