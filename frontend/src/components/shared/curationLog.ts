@@ -1331,10 +1331,30 @@ export function takeableSeriesAnswer(
     && (other.action === 'series_question_answered' || other.action === 'series_question_taken_back'));
 }
 
+const idsOf = (value: unknown): number[] => (Array.isArray(value) ? value.filter((id): id is number => typeof id === 'number') : []);
+
+/**
+ * The points and works an act turned down (`contents_refused`) or asked about
+ * again (`contents_unrefused`), by id (#958). Null for any other act, and for a
+ * refusal of works logged before the log named them, which only the review
+ * page's turned-down list can take back.
+ */
+export function turnedDownContents(
+  { action, details }: { action: string; details?: unknown },
+): { recordIds: number[]; treasureIds: number[] } | null {
+  const d = (details ?? {}) as Record<string, unknown>;
+  if (action === 'contents_unrefused') return { recordIds: idsOf(d.recordIds), treasureIds: idsOf(d.treasureIds) };
+  if (action !== 'contents_refused') return null;
+  const recordIds = idsOf(d.refusedRecordIds ?? d.recordIds);
+  const treasureIds = idsOf(d.refusedTreasureIds ?? d.treasureIds);
+  const named = (count: unknown, ids: number[]) => ids.length > 0 || !count;
+  return named(d.locations, recordIds) && named(d.treasureLinks, treasureIds) ? { recordIds, treasureIds } : null;
+}
+
 /**
  * The membership a History row's keep-out can still be taken back on (#3084),
- * or null: a place a curator kept out of a kind, from its card or a crowded
- * city's window, while no answer about that membership's admission came after
+ * or null: a place a curator kept out of a kind, from its card, a crowded
+ * city's window or the review page (#958), while no answer about that membership's admission came after
  * it. The server says so of each row (`takeable`), asked of the whole log,
  * since a later answer may lie outside the caller's scope and the read leaves
  * it out; the take-back asks again under the place's lock.

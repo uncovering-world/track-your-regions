@@ -37,6 +37,8 @@ export interface ActEntry extends Act {
   created_at: string | null;
   /** Who acted, named as the screen names them. */
   who: string;
+  /** The region the act was about or taken in, for the trail's take-back of a rejection (#958). */
+  region_id?: number | null;
   /** The place the act was about, for the trail; the History is the place's own. */
   place?: { id: number; name: string; imageUrl: string | null; credit: ImageCredit | null };
   /** In a History, the entry a merge folded into this place that the act was about. */
@@ -97,7 +99,7 @@ function byDay(entries: readonly ActEntry[]): Array<{ key: string; day: string; 
 const TRAIL_BUTTONS = {
   whiteSpace: 'nowrap', position: 'sticky', right: 0, bgcolor: 'background.paper',
   // A shadow and not a border: the table's borders are collapsed, and one does not move with a held cell.
-  boxShadow: ({ palette }: Theme) => ({ xs: `inset 1px 0 0 ${palette.divider}`, lg: 'none' }),
+  boxShadow: ({ palette }: Theme) => ({ xs: `inset 1px 0 0 ${palette.divider}`, xl: 'none' }),
 } as const;
 
 export function CurationActTable({ entries, variant, showCurator = false, rowActions, rowUnder, rowNote, batchActs }: {
@@ -125,7 +127,7 @@ export function CurationActTable({ entries, variant, showCurator = false, rowAct
     <Box sx={{ overflowX: 'auto' }}>
       {/* The trail's columns are wide on a wide panel and close up on a narrow one, where its buttons stay in sight
           over the columns that scroll (`TRAIL_BUTTONS`); a History sits in the Curate dialog and wraps to its width. */}
-      <Table size="small" sx={trail ? { minWidth: 740, '& th, & td': { px: { xs: 1, lg: 2 } } } : undefined}>
+      <Table size="small" sx={trail ? { minWidth: 740, '& th, & td': { px: { xs: 1, xl: 2 } } } : undefined}>
         <TableHead>
           <TableRow>
             <TableCell>{trail ? 'Time' : 'When'}</TableCell>

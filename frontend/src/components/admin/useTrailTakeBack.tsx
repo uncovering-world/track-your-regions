@@ -73,9 +73,9 @@ export function useTrailTakeBack(): { button: (entry: ActEntry) => ReactNode; un
     return act;
   };
 
-  const button = ({ id, place, action, details }: ActEntry): ReactNode => {
+  const button = ({ id, place, action, details, region_id = null }: ActEntry): ReactNode => {
     if (!place || done.includes(id)) return null;
-    const labels = offeredLabels({ id, action, details }, place.id);
+    const labels = offeredLabels({ id, action, details, region_id }, place.id);
     if (labels.length === 0) return null;
     if (labels.length > 1) {
       return (
@@ -86,7 +86,7 @@ export function useTrailTakeBack(): { button: (entry: ActEntry) => ReactNode; un
           aria-expanded={choosing === id}
           aria-label={`Take back…: ${place.name}`}
           onClick={() => { setPressed(null); setChoosing(choosing === id ? null : id); }}
-          sx={{ py: 0, minHeight: 24, textTransform: 'none', fontSize: '0.7rem' }}
+          sx={{ py: 0, minHeight: 24, textTransform: 'none', fontSize: '0.8125rem' }}
         >
           Take back…
         </Button>

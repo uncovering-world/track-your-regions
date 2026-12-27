@@ -11,8 +11,8 @@
 
 import { useQueryClient } from '@tanstack/react-query';
 import {
-  takeBackCatalogueRefusal, takeBackKeepOut, takeBackMergeProposal, takeBackPointItem, takeBackSeriesAnswer, undoPlaceMerge,
-  undoSeparation,
+  setExperienceState, takeBackCatalogueRefusal, takeBackKeepOut, takeBackMergeProposal, takeBackPointItem, takeBackSeriesAnswer, undoPlaceMerge,
+  undoSeparation, unrefuseContents, unrejectExperience,
 } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import { useReviewAnswer, type ReviewAnswer } from '../../hooks/useReviewAnswer';
@@ -29,6 +29,19 @@ async function sendTakeBack(placeId: number, act: TakeBack): Promise<Sent> {
     case 'separation': return { otherId: (await undoSeparation(act.separationId)).separatedId };
     case 'pair': await takeBackMergeProposal(placeId, act.proposalId); return {};
     case 'series': await takeBackSeriesAnswer(placeId, act.answerLogId); return {};
+    case 'rejection': await unrejectExperience(placeId, act.regionId); return {};
+    case 'contents':
+      // The ids of a kind it holds none of go unsaid: named, even empty, or left out, each narrows the answer.
+      await unrefuseContents(placeId, {
+        ...(act.recordIds.length > 0 ? { recordIds: act.recordIds } : {}),
+        ...(act.treasureIds.length > 0 ? { treasureIds: act.treasureIds } : {}),
+        ...(act.membershipId !== null ? { membershipId: act.membershipId } : {}),
+      });
+      return {};
+    case 'listing':
+      // The place as the verdict left it, its flag cleared: one that has moved since is refused.
+      await setExperienceState(placeId, { membership: 'present', expected: { membership: 'former', flagged: false } });
+      return {};
     case 'keep-out': await takeBackKeepOut(placeId, act.membershipId, act.keptOutLogId); return {};
     case 'item': {
       // The item the row showed goes with the component's record: a history read before another
@@ -40,6 +53,9 @@ async function sendTakeBack(placeId: number, act: TakeBack): Promise<Sent> {
     }
   }
 }
+
+/** The acts whose take-back moves the place on a reader's lists and map. */
+const REACHES_LISTS = new Set<TakeBack['of']>(['series', 'keep-out', 'rejection', 'listing']);
 
 export interface TakeBackSender extends Pick<ReviewAnswer, 'busy' | 'refusal'> {
   /**
@@ -57,7 +73,7 @@ export function useTakeBack({ placeId: shown, regionId = null }: { placeId?: num
   const queryClient = useQueryClient();
   const answer = useReviewAnswer({ placeId: shown, regionId, scope: 'history', waitsForQueue: false });
 
-  const reread = (placeId: number, of: TakeBack['of'], otherId: number | undefined) => {
+  const reread = (placeId: number, act: TakeBack, otherId: number | undefined) => {
     queryClient.invalidateQueries({ queryKey: queryKeys.experience.curationLogAll });
     queryClient.invalidateQueries({ queryKey: queryKeys.admin.curatorActivityAll });
     queryClient.invalidateQueries({ queryKey: queryKeys.admin.curationActivityAll });
@@ -69,18 +85,20 @@ export function useTakeBack({ placeId: shown, regionId = null }: { placeId?: num
       queryClient.invalidateQueries({ queryKey: queryKeys.experience.one(otherId) });
       queryClient.invalidateQueries({ queryKey: queryKeys.experience.survivor(otherId) });
     }
-    // A series answer's parts are gone from the place, and a place kept out is back in its kind,
-    // on its lists and its map. A place the answer above does not know of is read for every act.
-    if (of === 'series' || of === 'keep-out' || shown === undefined) invalidateExperiences(queryClient, { experienceId: placeId });
+    // A series answer's parts are gone from the place, and a place kept out, rejected or dropped is
+    // back on its lists and its map. A place the answer above does not know of is read for every act.
+    if (REACHES_LISTS.has(act.of) || shown === undefined) {
+      invalidateExperiences(queryClient, { experienceId: placeId, regionId: act.of === 'rejection' ? act.regionId : null });
+    }
   };
 
   const take: TakeBackSender['take'] = (placeId, find, onSaved) => {
     answer.press({
       send: async () => {
         const act = typeof find === 'function' ? await find() : find;
-        return { of: act.of, ...await sendTakeBack(placeId, act) };
+        return { act, ...await sendTakeBack(placeId, act) };
       },
-      onSaved: ({ of, otherId }) => { reread(placeId, of, otherId); onSaved?.(); },
+      onSaved: ({ act, otherId }) => { reread(placeId, act, otherId); onSaved?.(); },
     });
   };
   return { take, busy: answer.busy, refusal: answer.refusal };

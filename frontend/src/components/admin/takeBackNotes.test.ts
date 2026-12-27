@@ -11,10 +11,11 @@ const note = (action: CurationLogAction, details: Record<string, unknown> | null
   takeBackNote({ id: 1, action, details, placeId: 202 });
 
 describe('how an act of the trail is taken back', () => {
-  it('says something of every act but the one with a button and the run’s own', () => {
+  it('says something of every act but those with a button and the run’s own', () => {
     const silent = CURATION_LOG_ACTIONS.filter(action => note(action) === null);
-    // A sent series answer with no details still has its button.
-    expect(silent).toEqual(['kept_out', 'admission_changed', 'series_question_answered']);
+    // Sent with no details, these still have their button.
+    expect([...silent].sort()).toEqual(
+      ['admission_changed', 'arrival_refused', 'kept_out', 'series_question_answered']);
   });
 
   it('is silent where the row has the button', () => {

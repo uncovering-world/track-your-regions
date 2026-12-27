@@ -36,6 +36,8 @@ function actEntryOf(entry: CuratorActivityEntry): ActEntry {
     id: entry.id,
     action: entry.action,
     details: entry.details,
+    region_id: entry.region_id,
+    region_name: entry.region_name,
     kind_id: entry.kind_id,
     kind_name: entry.kind_name,
     created_at: entry.created_at,
@@ -101,7 +103,7 @@ export function CurationActivityTable({ activity, showCurator = false, narrowedB
         </>
       )}
       rowUnder={takeBack.under}
-      rowNote={({ id, action, details, batch, place }) => (batch || !place ? null : takeBackNote({ id, action, details, placeId: place.id }))}
+      rowNote={({ batch, place, ...act }) => (batch || !place ? null : takeBackNote({ ...act, placeId: place.id }))}
       batchActs={(batch, entry) => <BatchActs batchId={batch.id} action={entry.action} narrowedBy={narrowedBy} />}
     />
   );

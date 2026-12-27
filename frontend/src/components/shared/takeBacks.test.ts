@@ -29,6 +29,13 @@ const ITEMS = row(3, 'component_items_answered', {
 const PAIR = row(4, 'merge_proposal_answered', { proposalId: 51, otherId: 15334, answer: 'two' });
 const SERIES = row(5, 'series_question_answered', { answer: 'not_series' });
 const KEPT_OUT = row(6, 'kept_out', { kind: 'Squares & streets' }, { membership_id: 7101, takeable: true });
+const ARRIVAL = row(7, 'arrival_refused', { note: null }, { membership_id: 7101, takeable: true });
+const TAKEN_OUT = row(7, 'marked_former', { takenOutOfKind: true }, { membership_id: 7101, takeable: true });
+const REJECTED = row(12, 'rejected', { before: { assignment: 'auto', rejected: false } }, { region_id: 310 });
+const TURNED_DOWN = row(13, 'contents_refused', {
+  locations: 1, treasureLinks: 2, refusedRecordIds: [31], refusedTreasureIds: [88, 89],
+}, { membership_id: 7101 });
+const DROPPED = row(14, 'marked_former', { membership: { old: 'present', new: 'former' }, note: null });
 
 describe('what a row can take back', () => {
   it.each([
@@ -36,7 +43,12 @@ describe('what a row can take back', () => {
     [SEPARATED, { of: 'separation', separationId: 4 }, 'Undo this separation'],
     [PAIR, { of: 'pair', proposalId: 51 }, 'Take back this answer'],
     [SERIES, { of: 'series', answerLogId: 5 }, 'Take back this answer'],
-    [KEPT_OUT, { of: 'keep-out', membershipId: 7101, keptOutLogId: 6 }, 'Take back this answer'],
+    [KEPT_OUT, { of: 'keep-out', membershipId: 7101, keptOutLogId: 6, arrival: false }, 'Put it back'],
+    [TAKEN_OUT, { of: 'keep-out', membershipId: 7101, keptOutLogId: 7, arrival: false }, 'Put it back'],
+    [ARRIVAL, { of: 'keep-out', membershipId: 7101, keptOutLogId: 7, arrival: true }, 'Put it back and publish'],
+    [REJECTED, { of: 'rejection', regionId: 310 }, 'Unreject'],
+    [TURNED_DOWN, { of: 'contents', membershipId: 7101, recordIds: [31], treasureIds: [88, 89] }, 'Ask again'],
+    [DROPPED, { of: 'listing' }, 'Take the verdict back'],
   ])('answers $action with its own act and words', (entry, act, label) => {
     const [found, ...rest] = takeBacksOf(entry, [entry], PLACE);
     expect(found).toEqual(act);
@@ -47,7 +59,7 @@ describe('what a row can take back', () => {
   });
 
   it('offers nothing on a row about an entry since merged into the place', () => {
-    for (const entry of [PAIR, SERIES, KEPT_OUT, ITEMS]) {
+    for (const entry of [PAIR, SERIES, KEPT_OUT, ITEMS, REJECTED, TURNED_DOWN, DROPPED]) {
       const folded = { ...entry, folded_id: 9701 };
       expect(takeBacksOf(folded, [folded], PLACE)).toEqual([]);
     }
@@ -59,7 +71,35 @@ describe('what a row can take back', () => {
     expect(offeredLabels(row(8, 'merge_proposal_answered', { proposalId: 51, answer: 'one' }), PLACE)).toEqual([]);
     expect(offeredLabels(row(9, 'series_question_answered', { answer: 'same_place' }), PLACE)).toEqual([]);
     expect(offeredLabels(row(10, 'component_items_answered', { accepted: [], refused: [{ recordId: 502, item: 'Q98503' }] }), PLACE)).toEqual([]);
+    // A rule's refusal confirmed: putting the place back goes against the rule, and says why on the card.
+    expect(offeredLabels(row(11, 'admission_confirmed', { pinned: true }), PLACE)).toEqual([]);
+    // A rejection whose region is deleted, one kind's listing ended, works turned down before the log named them.
+    expect(offeredLabels({ ...REJECTED, region_id: null }, PLACE)).toEqual([]);
+    expect(offeredLabels(row(11, 'marked_former', { takenOutOfKind: false }), PLACE)).toEqual([]);
+    expect(offeredLabels(row(11, 'contents_refused', { locations: 0, treasureLinks: 3, refusedRecordIds: [] }), PLACE)).toEqual([]);
     expect(offeredLabels(row(11, 'edited', { name: { old: 'a', new: 'b' } }), PLACE)).toEqual([]);
+  });
+});
+
+describe('an act that stands until a later one on the same thing', () => {
+  it('leaves a rejection standing after another region’s', () => {
+    const elsewhere = row(20, 'unrejected', {}, { region_id: 311 });
+    expect(takeBacksOf(REJECTED, [elsewhere, REJECTED], PLACE)).toEqual([{ of: 'rejection', regionId: 310 }]);
+  });
+
+  it('asks again only about what no later act has answered', () => {
+    const some = row(20, 'contents_unrefused', { recordIds: [31], treasureIds: [88] }, { membership_id: 7101 });
+    expect(takeBacksOf(TURNED_DOWN, [some, TURNED_DOWN], PLACE)).toEqual([
+      { of: 'contents', membershipId: 7101, recordIds: [], treasureIds: [89] },
+    ]);
+    // Turned down once more since: that act is the one to take back.
+    const again = row(21, 'contents_refused', { locations: 0, treasureLinks: 1, refusedRecordIds: [], refusedTreasureIds: [89] });
+    expect(takeBacksOf(TURNED_DOWN, [again, some, TURNED_DOWN], PLACE)).toEqual([]);
+  });
+
+  it('leaves the listing’s verdict standing after one kind’s', () => {
+    const oneKind = row(20, 'marked_former', { takenOutOfKind: false }, { membership_id: 7101 });
+    expect(takeBacksOf(DROPPED, [oneKind, DROPPED], PLACE)).toEqual([{ of: 'listing' }]);
   });
 });
 
@@ -72,6 +112,12 @@ describe('why a row has nothing left to take back', () => {
     [PAIR, row(20, 'merge_proposal_taken_back', { proposalId: 51, answer: 'two' }), 'Taken back'],
     [SERIES, row(20, 'series_question_taken_back', { answer: 'not_series' }), 'Taken back'],
     [KEPT_OUT, row(20, 'admission_overridden', {}, { membership_id: 7101 }), 'Put back'],
+    [ARRIVAL, row(20, 'admission_overridden', {}, { membership_id: 7101 }), 'Put back'],
+    [REJECTED, row(20, 'unrejected', {}, { region_id: 310 }), 'Unrejected'],
+    [REJECTED, row(20, 'rejected', {}, { region_id: 310 }), 'Rejected again'],
+    [REJECTED, row(20, 'removed_from_region', {}, { region_id: 310 }), 'Removed from region'],
+    [TURNED_DOWN, row(20, 'contents_unrefused', { recordIds: [31], treasureIds: [88, 89] }), 'Asked again'],
+    [DROPPED, row(20, 'state_restored', { membership: { old: 'former', new: 'present' } }), 'Verdict taken back'],
     [KEPT_OUT, row(20, 'separated', { separationId: 9 }, { membership_id: 7101 }), 'Separated'],
     [KEPT_OUT, row(20, 'merged', { mergeId: 30, survivorId: 1, foldedId: PLACE }), 'Merged into another place'],
   ])('names the act that settled $action', (entry, later, did) => {

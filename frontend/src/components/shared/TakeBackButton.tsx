@@ -23,7 +23,7 @@ export function TakeBackButton({ label, placeName, busy, onClick, ownLine = fals
       startIcon={<UndoIcon fontSize="small" />}
       busy={busy}
       onClick={onClick}
-      sx={{ py: 0, minHeight: 24, textTransform: 'none', fontSize: '0.7rem', ...(ownLine ? { display: 'flex' } : {}) }}
+      sx={{ py: 0, minHeight: 24, textTransform: 'none', fontSize: '0.8125rem', ...(ownLine ? { display: 'flex' } : {}) }}
     >
       {label}
     </AnswerButton>
