@@ -28,13 +28,19 @@
       "name": "entry chunk (gzip)",
       "path": "dist/assets/index-*.js",
       "gzip": true,
-      "limit": "185 kB"
+      "limit": "147 kB"
     },
     {
       "name": "startup shared chunk (gzip)",
       "path": "dist/assets/startup-*.js",
       "gzip": true,
       "limit": "155 kB"
+    },
+    {
+      "name": "map shared chunk (gzip)",
+      "path": "dist/assets/map-shared-*.js",
+      "gzip": true,
+      "limit": "14 kB"
     },
     {
       "name": "map library chunk (gzip)",

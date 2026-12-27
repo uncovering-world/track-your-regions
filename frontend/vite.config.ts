@@ -60,6 +60,44 @@ function sharedExportsRestart(): PluginOption {
 
 const MAPLIBRE = /node_modules[\\/]maplibre-gl[\\/]/;
 const STYLESHEET = /\.css(\?|$)/;
+/** The map screen's map, a chunk of its own beside the shell (`MainDisplay`). */
+const REGION_MAP = /[\\/]components[\\/]RegionMapVT\.tsx$/;
+/**
+ * What is imported file by file: this app's own modules, the icons and the
+ * map's React bindings. A package read through its index is left out, since the
+ * index imports all of it and the walk below would find every part shared.
+ */
+const ONE_BY_ONE = /(?:^(?!.*node_modules))|node_modules[\\/](?:@mui[\\/]icons-material|@vis\.gl|react-map-gl)[\\/]/;
+const ICON = /node_modules[\\/]@mui[\\/]icons-material[\\/]/;
+
+interface ModuleGraph {
+  getModuleInfo(id: string): { isEntry: boolean; importers: string[]; dynamicImporters: string[] } | null;
+}
+
+/**
+ * Whether the map screen's map and another lazy screen both import the module,
+ * by static imports: a walk up its importers to the modules a page asks for by
+ * themselves.
+ */
+function sharedWithTheMap(id: string, graph: ModuleGraph): boolean {
+  const seen = new Set([id]);
+  const waiting = [id];
+  let map = false;
+  let another = false;
+  for (const module of waiting) {
+    const info = graph.getModuleInfo(module);
+    if (!info) continue;
+    if (REGION_MAP.test(module)) map = true;
+    else if (info.isEntry || info.dynamicImporters.length > 0) another = true;
+    if (map && another) return true;
+    for (const importer of info.importers) {
+      if (seen.has(importer)) continue;
+      seen.add(importer);
+      waiting.push(importer);
+    }
+  }
+  return false;
+}
 
 export default defineConfig({
   plugins: [react(), previewCompression(), devServerTitle(), sharedExportsRestart()],
@@ -121,6 +159,14 @@ export default defineConfig({
             // shell never calls, is in it. Stylesheets stay out, so the page
             // keeps its one stylesheet in its order.
             { name: 'startup', tags: ['$initial'], minShareCount: 2, priority: 1, test: id => !STYLESHEET.test(id) },
+            // What the map screen's map shares with another lazy screen is one
+            // chunk beside it. The map is asked for on the screen most visits
+            // open, and Discover draws a map too: left automatic, their common
+            // modules are eight small files, a request each on both (#3658).
+            { debugName: 'map-shared', name: (id, graph) => (sharedWithTheMap(id, graph) ? 'map-shared' : null), priority: 1, test: id => ONE_BY_ONE.test(id) && !STYLESHEET.test(id) },
+            // The icons only lazy screens share: a few hundred bytes each, and
+            // left automatic a file and a request each.
+            { name: 'icons', test: ICON, minShareCount: 2, priority: 0 },
           ],
         },
       },
