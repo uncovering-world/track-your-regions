@@ -677,10 +677,10 @@ export function holdsTheView(
     || (decision.role !== undefined && sameList(decision.role, reading) && !decision.asked.some((one) => one.ofMembership));
 }
 
-/** The run's own record of the place: its id, and the kind its membership is in. */
+/** The run's own record of the place: its id, and the kind its membership is in, null for a record in a whole. */
 export interface LifetimeRecord {
   id: number;
-  kindId: number;
+  kindId: number | null;
 }
 
 /** What the gate weighs a run's reading against: the place's periods, its membership's own and the other kinds' (#3093). */
@@ -758,7 +758,7 @@ export async function placeStandingsOf(
 export async function settleRoles(
   client: PoolClient, lock: LockedExperience,
   before: { periods: readonly SourcedPeriod[]; by: PeriodsBy },
-  own: { kindId: number; standing: readonly SourcedPeriod[] | undefined; by: PeriodsBy },
+  own: { kindId: number | null; standing: readonly SourcedPeriod[] | undefined; by: PeriodsBy },
 ): Promise<void> {
   const { stored, memberships } = await placeStandingsOf(client, lock.id, own.kindId);
   const placeAfter = stored[PLACE_STOOD]?.periods ?? [];

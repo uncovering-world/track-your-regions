@@ -34,6 +34,7 @@ const FACT_TABLES = [
 
 /** The writers the gate decides for, each with the function that asks it. */
 const GATED: Record<string, string> = {
+  'addedPartContents.ts:writePart': 'decide',
   'componentAreas.ts:recordComponentAreas': 'recordComponentAreas',
   'componentContentWriter.ts:writeComponentContents': 'decide',
   'componentItemRelease.ts:releaseNumberItems': 'releaseNumberItems',

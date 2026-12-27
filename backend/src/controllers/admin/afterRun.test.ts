@@ -21,6 +21,10 @@ vi.mock('../../services/dumps/wikidata/subsetTables.js', async (importOriginal) 
   ...(await importOriginal<typeof import('../../services/dumps/wikidata/subsetTables.js')>()),
   heldSubset: vi.fn(async () => ({ dumpDate: '2026-10-05' })),
 }));
+vi.mock('../../services/sync/addedPartContents.js', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../services/sync/addedPartContents.js')>()),
+  fillAddedParts: vi.fn(async () => ({ places: 6, changed: 0, failed: 0 })),
+}));
 vi.mock('../../services/sync/crowding.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../services/sync/crowding.js')>()),
   refreshCrowding: vi.fn(async () => ({ measured: 3365, stale: [], crowded: 124 })),
@@ -47,6 +51,7 @@ vi.mock('../../services/sync/osm/placesOutlines.js', async (importOriginal) => (
 
 import { pool } from '../../db/index.js';
 import { heldSubset } from '../../services/dumps/wikidata/subsetTables.js';
+import { fillAddedParts } from '../../services/sync/addedPartContents.js';
 import { runComponentItemSearch } from '../../services/sync/componentItemJob.js';
 import { refreshCrowding } from '../../services/sync/crowding.js';
 import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
@@ -183,7 +188,7 @@ describe('the steps after a run', () => {
     await afterRun(3, [3, 6], accept);
 
     expect(drainPairing).not.toHaveBeenCalled();
-    expect(second.statusMessage).toBe('Sync completed: 502; the pairing was cancelled; the next one pairs the places this run changed; the display of crowded cities waits for the next run; the series check waits for the next run');
+    expect(second.statusMessage).toBe('Sync completed: 502; the pairing was cancelled; the next one pairs the places this run changed; the display of crowded cities waits for the next run; the places added with a group wait for the next run; the series check waits for the next run');
   });
 
   it('searches the items of the components a World Heritage run left without one, and only those', async () => {
@@ -278,6 +283,21 @@ describe('the steps after a run', () => {
     expect(run.statusMessage).toBe('Sync completed: 402; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities; asked whether 2 places are groups of places; the World Heritage list\'s answers failed; the server log has the cause');
   });
 
+  it('fills the places added with a group before the series check, and names the ones it could not write (#3737)', async () => {
+    const run = ended(402);
+    runningSyncs.set(4, run);
+    vi.mocked(fillAddedParts).mockResolvedValueOnce({ places: 6, changed: 5, failed: 1 });
+
+    expect(await afterRun(4, [4], accept)).toEqual(['the places added with a group']);
+    expect(run.statusMessage).toContain('; brought 5 places added with a group up to date with Wikidata; 1 place added with a group could not be written, for the cause in the server log; asked whether 2 places');
+
+    vi.mocked(fillAddedParts).mockClear();
+    runningSyncs.set(1, ended(403));
+    mockedQuery.mockResolvedValue({ rows: [] });
+    await afterRun(1, [1], accept);
+    expect(fillAddedParts).not.toHaveBeenCalled();
+  });
+
   it('names a join, a pairing or a series answer that failed inside its own step among the failures it answers (#3459)', async () => {
     runningSyncs.set(4, ended(402));
     vi.mocked(joinPlacesClaimingOneItem).mockResolvedValueOnce({ merged: [], refused: [], failed: true });
@@ -350,7 +370,7 @@ describe("Jev's reading of the open near pairs, after the pairing (#3370)", () =
     await afterRun(4, [4], accept, jev);
     log.mockRestore();
 
-    expect(steps).toEqual([1, 2, 3, 4, 5, 6].map(step => `Step ${step} of 6:`));
+    expect(steps).toEqual([1, 2, 3, 4, 5, 6, 7].map(step => `Step ${step} of 7:`));
   });
 
   it('says nothing where every open pair had its judgement', async () => {
