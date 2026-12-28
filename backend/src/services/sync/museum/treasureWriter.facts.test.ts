@@ -333,3 +333,36 @@ describe("what a run stores about when a work was made", () => {
     }
   });
 });
+
+describe('a fact its item states several times (ADR-0341)', () => {
+  beforeEach(resetQueries);
+
+  // Réunion de famille by Bazille (Q325981) states two photographs of itself.
+  const on = (year: number): MadeDate => ({ year, month: null, day: null, span: null, circa: false });
+  const [first, held] = ['A', 'B'].map(name => `http://commons.wikimedia.org/wiki/Special:FilePath/${name}.jpg`);
+  const credit = (author: string): ImageCredit => ({ author, license: 'CC BY 4.0', licenseUrl: null, detailsUrl: null });
+  const row = { external_id: 'Q12418', name: 'Mona Lisa', artists: ['Leonardo da Vinci'], ...madeRow(on(1877)), image_url: held, image_credit: credit('Whoever took B'), curated_fields: [], held: true };
+  const run = async (more: Partial<ProcessedContent>, stored: Record<string, unknown> = {}) => {
+    catalogue.holds([{ ...row, ...stored }]);
+    catalogue.writes({ id: 900, name: 'Mona Lisa' });
+    const { changed } = await upsertMuseumTreasures(EXPERIENCE_ID, [artwork({ made: on(1879), imageUrl: first, ...more })],
+      { fetched: new Map([[first, credit('Whoever took A')]]), stored: new Map() });
+    return changed.flatMap(({ fields }) => fields.map(({ field, held: asked, curatedConflict }) => `${field} ${asked ? 'asked' : ''}${curatedConflict ? 'claimed' : ''}`));
+  };
+  const BOTH = { imageUrl: [first, held], made: [on(1879), on(1877)] };
+
+  it('stays what the work holds while the item states it, the picture with its credit, and nothing is asked', async () => {
+    expect(await run({ stated: BOTH })).toEqual([]);
+    expect(madeWritten()[0]).toEqual([1877, null, null, null, false]);
+    expect(written('image_url')).toBe(held);
+    expect(JSON.parse(String(written('metadata')))).toEqual({ imageCredit: credit('Whoever took B') });
+  });
+
+  it('is asked about once the item states it no more', async () => {
+    expect(await run({ stated: { imageUrl: [first], made: [on(1879)] } })).toEqual(['made asked', 'image_url asked', 'metadata.imageCredit asked']);
+  });
+
+  it("leaves a curator's claim as it is, and the run's own value beside it", async () => {
+    expect(await run({ stated: BOTH }, { curated_fields: ['made', 'image_url'] })).toEqual(['made claimed', 'image_url claimed']);
+  });
+});
