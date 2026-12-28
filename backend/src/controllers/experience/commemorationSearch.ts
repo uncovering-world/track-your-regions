@@ -64,7 +64,7 @@ const factsAnswerSchema = z.object({ entities: z.record(z.string(), itemFactsSch
 const textOf = (value: unknown): string | null => (typeof value === 'string' && value.trim() ? value.trim() : null);
 
 /** One Action API answer, read whole; anything but a 200 is a failure of the search. */
-async function askWikidata<S extends z.ZodType>(params: Record<string, string>, signal: AbortSignal, schema: S): Promise<z.output<S>> {
+export async function askWikidata<S extends z.ZodType>(params: Record<string, string>, signal: AbortSignal, schema: S): Promise<z.output<S>> {
   const url = new URL(WIKIDATA_API);
   for (const [name, value] of Object.entries({ ...params, format: 'json' })) url.searchParams.set(name, value);
   const response = await actionApiFetch(url.toString(), { headers: { 'User-Agent': USER_AGENT }, signal }, {});
