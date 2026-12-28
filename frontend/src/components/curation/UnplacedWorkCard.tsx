@@ -51,7 +51,7 @@ function readRows(work: UnplacedWork): ReadRow[] {
     <Link href={wikidataItemUrl(work.item) ?? undefined} target="_blank" rel="noopener noreferrer">Wikidata ↗</Link>
   );
   return [
-    { label: 'Where it is', cells: [work.statedAt.length > 0 ? work.statedAt.join(', ') : 'Not stated'], source: entry },
+    { label: 'Where it is', cells: [work.statedAt.length > 0 ? work.statedAt.join('; ') : 'Not stated'], source: entry },
     { label: 'Articles about it', cells: [`${work.wikipedias} Wikipedias`], source: entry },
   ];
 }
@@ -113,10 +113,11 @@ function records(answer: Answer | '', venue: WorkVenue | null): string {
   return answer === 'shown_at' && venue?.placeName ? `shown at ${venue.placeName}` : '';
 }
 
-/** What the chosen answer does, in one line above its button. */
+/** What the chosen answer does, in one line above its button; nothing until a place is picked. */
 function consequence(answer: Answer, venue: WorkVenue | null): string {
   if (answer !== 'shown_at') return 'It gets no place, and nobody is asked about it again.';
-  if (venue && venue.placeId === null) return `${venue.label} is not in the catalogue, so the work cannot be added to it yet.`;
+  if (!venue) return '';
+  if (venue.placeId === null) return `${venue.label} is not in the catalogue, so the work cannot be added to it yet. "Not sure" leaves the question open.`;
   return "Visitors see it on that place's page.";
 }
 
@@ -127,6 +128,7 @@ export function UnplacedWorkCard({ work, onDone, onSkip }: {
   const [venue, setVenue] = useState<WorkVenue | null>(null);
   const answering = useReviewAnswer({ placeId: venue?.placeId ?? undefined, onDone });
   const ready = records(answer, venue);
+  const said = answer === '' ? '' : consequence(answer, venue);
   const save = () => {
     if (answer === '' || !ready) return;
     answering.press({
@@ -153,7 +155,7 @@ export function UnplacedWorkCard({ work, onDone, onSkip }: {
         {answer === '' ? <AnswerRefusal reason={answering.refusal} /> : (
           <Stack spacing={1.75} sx={{ mt: 2, pt: 1.75, borderTop: 1, borderColor: 'divider' }}>
             {answer === 'shown_at' && <VenueSearch value={venue} onChange={setVenue} disabled={answering.busy} />}
-            <Typography variant="body2" color="text.secondary">{consequence(answer, venue)}</Typography>
+            {said && <Typography variant="body2" color="text.secondary">{said}</Typography>}
             <AnswerRefusal reason={answering.refusal} />
             <Stack direction="row" justifyContent="flex-end">
               <AnswerButton variant="contained" busy={answering.busy} disabled={!ready} onClick={save}>{saveLabel(ready)}</AnswerButton>

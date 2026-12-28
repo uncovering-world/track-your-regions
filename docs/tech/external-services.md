@@ -162,7 +162,8 @@ and is switched off in June 2027, and its hostname does not move over.
     later, ADR-0305; one id on a part's card, a curator's typing, `controllers/experience/partItemController.ts`),
     `worldViewImport/pointMatcher.ts` `fetchWikidataP625Batch`, `geocodeController.ts`
     (`wbsearchentities`, a curator's click), `controllers/experience/commemorationSearch.ts`
-    (`wbsearchentities` + `wbgetentities`, a curator's typing) and
+    (`wbsearchentities` + `wbgetentities`, a curator's typing, for whom a place commemorates and for the
+    place that shows a famous work, #1751) and
     `scripts/catalogueCoverageLookup.ts` `apiGet` (`wbgetentities`, 50 ids a call: `facts`, and
     `statements` with a second call for the labels of the items its statements name, #3183).
   - Wikipedia: `sync/wikipediaCategories.ts` `askWikipediaOnce` → `postWikipedia` (categories,

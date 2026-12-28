@@ -597,11 +597,13 @@
    "function": "review_queue_marks_dirty",
    "kind": "mark"
   },
+  {
    "trigger": "trg_review_queue_dirty",
    "table": "treasures",
    "function": "review_queue_marks_dirty",
    "kind": "mark"
   },
+  {
    "trigger": "trg_review_queue_dirty",
    "table": "unplaced_works",
    "function": "review_queue_marks_dirty",
