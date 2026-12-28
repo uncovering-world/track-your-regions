@@ -464,6 +464,21 @@ const NAME_CONTAINS = '(e.name ILIKE $2 OR COALESCE(e.article_name ILIKE $2, fal
 /** The search's order, over the columns of its `matches`: stated once, since the statement asks it twice. */
 const SEARCH_ORDER = 'name_is DESC, name_contains DESC, readers DESC NULLS LAST, relevance DESC, id';
 
+/** Which places a query names: a part of either name, or a name like it. */
+const NAME_MATCHES = '(e.name ILIKE $2 OR e.name % $1 OR e.article_name ILIKE $2 OR e.article_name % $1)';
+/** The same where either name has to be the query itself, but for its case and accents. The length first: it is the cheap half. */
+const nameIsWhole = (name: string): string =>
+  `(length(${name}) <= 2 AND lower(immutable_unaccent(${name})) = lower(immutable_unaccent($1)))`;
+const NAME_IS_WHOLE = `(${nameIsWhole('e.name')} OR ${nameIsWhole('e.article_name')})`;
+
+/**
+ * Whether a query is two letters of an alphabet, Latin, Greek or Cyrillic: the
+ * start of a word, held by up to a third of all names, unless it is the whole name,
+ * as Ur is (#3766). Two characters of another writing are often a word.
+ */
+const isTwoLetters = (query: string): boolean =>
+  /^[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}]{2}$/u.test(query);
+
 /**
  * Search experiences by name: the shown one, and the title of the place's
  * English article
@@ -480,6 +495,8 @@ const SEARCH_ORDER = 'name_is DESC, name_contains DESC, readers DESC NULLS LAST,
 export async function searchExperiences(
   { query: { q: query, limit } }: { query: z.output<typeof experienceSearchQuerySchema> },
 ): Promise<ExperienceSearch> {
+  const typed = query.trim().normalize('NFC');
+  const whole = isTwoLetters(typed);
   const result = await pool.query<SearchRow>(`
     -- The match and its LIMIT first, the region context after it. A scalar
     -- subquery in the select list of the matching query would be carried
@@ -507,7 +524,7 @@ export async function searchExperiences(
         greatest(similarity(e.name, $1), similarity(e.article_name, $1)) as relevance,
         -- The second name, where it is what answers the query (#3476): the row says it, or a reader who typed
         -- "Sagrada Família" sees no reason for the Basilica and Expiatory Church of the Holy Family.
-        CASE WHEN NOT e.name ILIKE $2 AND (e.article_name ILIKE $2 OR NOT e.name % $1)
+        CASE WHEN ${whole ? `NOT ${nameIsWhole('e.name')}` : 'NOT e.name ILIKE $2 AND (e.article_name ILIKE $2 OR NOT e.name % $1)'}
              THEN e.article_name END AS also_called,
         -- In a crowded city's tail (ADR-0172): found, never counted, so the
         -- answer says so rather than leading to a list that does not hold it.
@@ -537,7 +554,7 @@ export async function searchExperiences(
       -- lifecycle filter: without the brackets, OR would re-admit every
       -- object whose name happens to match by trigram. Today's catalogue, and
       -- what a kind's section holds, marked.
-      WHERE (e.name ILIKE $2 OR e.name % $1 OR e.article_name ILIKE $2 OR e.article_name % $1)
+      WHERE ${whole ? NAME_IS_WHOLE : NAME_MATCHES}
         AND (${placeListedTodaySql()} OR ${placeNoLongerSql('e', TODAY)})
       -- A name that is the query, then one that contains it, each the better
       -- known first: "blue mosque" is Istanbul's before Kabul's, whose name is
@@ -582,7 +599,7 @@ export async function searchExperiences(
     FROM matches m
     -- A join does not carry the CTE's order.
     ORDER BY ${SEARCH_ORDER}
-  `, [query, `%${query}%`, limit]);
+  `, [whole ? typed : query, `%${whole ? typed : query}%`, limit]);
 
   return {
     query,
