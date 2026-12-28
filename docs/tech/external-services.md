@@ -621,9 +621,9 @@ a year: one request for each runtime an image is built on and one for each versi
 **ETOPO 2022 and Natural Earth** (`www.ngdc.noaa.gov`, `naciscdn.org`; `martin/ground/build.sh` and
 `martin/names/build.sh`, run by `.github/workflows/ground.yml`), from which the relief under the
 traveller's map is drawn and its seas, rivers and mountains are named (ADR-0315).
-- *Code:* five files, some 1.6 GB, fetched one after another when the recipe in `martin/ground/`
-  changes and no release holds its picture yet, and each checked against `sources.sha256`. The names take
-  four files of Natural Earth, some 10 MB, at each run of the workflow. Nothing is
+- *Code:* the heights in 288 files, 5 GB, and four files of Natural Earth, three at a time, fetched when
+  the recipe in `martin/ground/` changes and no release holds its picture yet, and each checked against
+  `sources.sha256`. The names and the water's edges take six files of Natural Earth, some 15 MB, at each run of the workflow. Nothing is
   asked by a server or a browser of ours: a stack fetches the finished tiles from this repository's
   releases (`fetch.sh`), once per release.
 - *Rules:* ETOPO 2022 is NOAA's, released under CC0. Natural Earth is in the public domain and asks

@@ -122,6 +122,8 @@ export interface MapTokens {
   land: string;
   sea: string;
   river: string;
+  /** The line round the sea and the lakes, where the ground is relief: as `draw.py` inks it further off. */
+  shore: string;
   wood: string;
   /** The built-up land of a town, its buildings and their edge, and the streets between them. */
   town: string;
@@ -150,12 +152,12 @@ export interface MapTokens {
 /** The colours of the traveller's map, over the ground `ATLAS_MAP_STYLES` draws in each theme. */
 export const MAP: Record<'light' | 'dark', MapTokens> = {
   light: {
-    land: '#eeead4', sea: '#c3dce0', river: '#7fb0c0', wood: '#cddbb0', town: '#e6d8bd', building: '#cfb691', buildingEdge: '#a98b66', road: '#fbf7ea',
+    land: '#eeead4', sea: '#c3dce0', river: '#7fb0c0', shore: '#5e8e9e', wood: '#cddbb0', town: '#e6d8bd', building: '#cfb691', buildingEdge: '#a98b66', road: '#fbf7ea',
     been: '#1f6b41', beenName: '#0d3a20', beenHalo: '#a9c79f', ink: '#2a2620', border: '#9a634b', name: '#45261a', water: '#1f6480', shape: '#574e3e', halo: '#f1ead4', space: '#e9eeeb',
     heat: ['#eadbb9', '#e5c8a3', '#dbaf8b', '#cb9274', '#b6715c', '#964c44'],
   },
   dark: {
-    land: '#2d3a35', sea: '#1b3b47', river: '#3d7385', wood: '#2f4a3c', town: '#46473f', building: '#6a6557', buildingEdge: '#8a8371', road: '#5d5b50',
+    land: '#2d3a35', sea: '#1b3b47', river: '#3d7385', shore: '#54757e', wood: '#2f4a3c', town: '#46473f', building: '#6a6557', buildingEdge: '#8a8371', road: '#5d5b50',
     been: '#8fd19b', beenName: '#eefbea', beenHalo: '#2c4a38', ink: '#f0ede2', border: '#b39a80', name: '#ecdcc0', water: '#93bfca', shape: '#c4bca6', halo: '#26332f', space: '#141d22',
     heat: ['#3f4239', '#544a3b', '#6f563f', '#8f6846', '#b48152', '#dba567'],
   },

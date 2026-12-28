@@ -685,18 +685,21 @@ the last. Every budget was met, the `warn` lines included.
 
 The traveller's map draws relief of our own (ADR-0315), which Martin serves from
 the files the recipe in `martin/ground/` draws, where it drew OpenStreetMap's raster tiles. What a
-page asks of it as it opens, in a window of 1350 × 940:
+page asks of it as it opens, in a window of 1350 × 940, measured on 2026-12-28 with the relief drawn to
+zoom 7 (ADR-0346):
 
 | Page | tiles | bytes |
 |------|-------|-------|
 | the world | 11 | 150 kB |
-| Europe | 10 | 139 kB |
-| Austria | 4 | 91 kB |
-| Wien | 1 | 33 kB |
+| Europe | 10 | 138 kB |
+| Austria | 9 | 188 kB |
+| Trentino-Alto Adige | 4 | 138 kB |
+| Wien | 1 | 28 kB |
 
 The names of the water and the land bring the italic face as soon as the map opens, 13.6 kB in two
 files: plain Latin, 11.5, and `names`, 2.1, which holds the few letters past it that these names have, such as the
-ā of *Tihāmah* (`frontend/scripts/cut-fonts.py`). Their vector tiles (`/ground-names`) are 15 to 25 kB. The streets come from
+ā of *Tihāmah* (`frontend/scripts/cut-fonts.py`). Their vector tiles (`/ground-names`), with the
+coasts and the rivers, are 32 to 42 kB on a page of the world, Europe or Austria. The streets come from
 OpenFreeMap once the map is near a city, and no lane fetches them
 (`UNSERVED_BASEMAP_HOSTS`). The relief is ours to serve, so it
 is counted by a page's `requests-except:openfreemap.org` lines (ADR-0118).
