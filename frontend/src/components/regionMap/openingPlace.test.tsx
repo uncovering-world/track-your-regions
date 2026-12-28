@@ -68,7 +68,7 @@ describe('a map built on a place', () => {
   let at: { center: unknown; zoom: number } = PRADO_VIEW;
   const steps: unknown[] = [];
   const map = {
-    getCenter: () => at.center, getZoom: () => at.zoom, jumpTo: (to: typeof at, event?: object) => { at = to; steps.push(event); },
+    getCenter: () => at.center, getZoom: () => at.zoom, getBearing: () => 0, getPitch: () => 0, jumpTo: (to: typeof at, event?: object) => { at = to; steps.push(event); },
     cameraForBounds: () => {
       if (at.zoom > 10) return { center: [17, 58], zoom: 3.6 };
       return at.zoom > 3 ? { center: [17, 53], zoom: 3 } : { center: [17, 54], zoom: 3.2 };
@@ -83,7 +83,7 @@ describe('a map built on a place', () => {
     expect(result.current.isOnPlace).toBe(true);
     act(() => result.current.noteLoad(map));
     expect(result.current.openedOn).toMatchObject({ placeId: 21796, region: { center: { lng: 17, lat: 53 }, zoom: 3 } });
-    expect(at).toEqual(PRADO_VIEW);
+    expect(at).toEqual({ ...PRADO_VIEW, bearing: 0, pitch: 0 });
     // None of the steps is the reader's own move.
     expect(steps).toEqual([RECKONED, RECKONED, RECKONED]);
     state.address = { regionId: null, experienceId: null };

@@ -144,7 +144,7 @@ describe('a click in the list frames a whole by its places', () => {
     clickInTheList(SEVILLE, { 1175: [at(1, -5.9931, 37.3858), at(2, -5.9910, 37.3833), at(3, -5.9925, 37.3846)] });
     expect(camera.cameraForBounds).toEqual([]);
     // As near as it takes to tell it from the other two, not from its own dot.
-    expect(camera.flyTo).toEqual([{ center: [-5.991, 37.3833], zoom: expect.closeTo(13.63, 1), duration: 800 }]);
+    expect(camera.flyTo).toEqual([{ bearing: 0, pitch: 0, center: [-5.991, 37.3833], zoom: expect.closeTo(13.63, 1), duration: 800 }]);
   });
 
   it('frames it by the frame of its places while the batch holds none', () => {
@@ -165,7 +165,7 @@ describe('a click in the list frames a whole by its places', () => {
 
   it('flies a place of its own to its own coordinate', () => {
     clickInTheList({ ...SEVILLE, id: 13223, name: 'Seville Cathedral', has_parts: false, longitude: -5.9931, latitude: 37.3858, focus: undefined });
-    expect(camera.flyTo).toEqual([{ center: [-5.9931, 37.3858], zoom: 8, duration: 800 }]);
+    expect(camera.flyTo).toEqual([{ bearing: 0, pitch: 0, center: [-5.9931, 37.3858], zoom: 8, duration: 800 }]);
   });
 
   it('stays still where the place can be told already', () => {
@@ -195,7 +195,7 @@ describe('a place opened by its address, as a link somebody sent', () => {
     arrive();
     expect(camera.flyTo).toEqual([]);
     camera.waiting?.();
-    expect(camera.flyTo).toEqual([{ center: [13.33, 52.49], zoom: 8, duration: 800 }]);
+    expect(camera.flyTo).toEqual([{ bearing: 0, pitch: 0, center: [13.33, 52.49], zoom: 8, duration: 800 }]);
   });
 
   it('is not gone to on a map that was built on it, while one built on another place goes', () => {

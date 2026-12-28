@@ -201,6 +201,8 @@ describe('frameGeoJson', () => {
     expect(asked.bounds[0][0]).toBeCloseTo(176.8997, 4);
     expect(asked.bounds[1][0]).toBeCloseTo(181.7714, 4);
     const flown = calls.flyTo[0] as { center: [number, number]; zoom: number; duration: number };
+    // The box was fitted for a straight map, so a turned one is straightened on the way (#3701).
+    expect(flown).toMatchObject({ bearing: 0, pitch: 0 });
     expect(flown.center[0]).toBeCloseTo(179.3356, 3);
     expect(flown.center[1]).toBeCloseTo(-16.7521, 3);
     expect(flown.duration).toBe(0);

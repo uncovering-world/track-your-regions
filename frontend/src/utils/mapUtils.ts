@@ -124,6 +124,9 @@ export function boxToFrame([west, south, east, north]: [number, number, number, 
   return { bounds: [[west, south], [shiftedEast, north]], maxZoom };
 }
 
+/** How a map stands wherever it is taken to: a turn or a tilt is of the ground the reader gave it over (#3701). */
+export const NORTH_UP = { bearing: 0, pitch: 0 } as const;
+
 /**
  * Smart bounds fitting that handles antimeridian-crossing regions.
  *
@@ -155,7 +158,7 @@ export function smartFitBounds(
     // cameraForBounds on a shifted bbox in [0, 360] space.
     const cam = map.cameraForBounds(shiftedBounds, { padding, maxZoom: effectiveMaxZoom });
     const zoom = Math.max(minZoom, cam?.zoom ?? 2);
-    map.flyTo({ center: anchorPoint as [number, number], zoom, duration });
+    map.flyTo({ ...NORTH_UP, center: anchorPoint as [number, number], zoom, duration });
   } else {
     // Normal region: cameraForBounds works correctly
     const cam = map.cameraForBounds(
@@ -165,12 +168,12 @@ export function smartFitBounds(
 
     if (cam && cam.zoom !== undefined) {
       const zoom = Math.max(minZoom, cam.zoom);
-      map.flyTo({ center: cam.center, zoom, duration });
+      map.flyTo({ ...NORTH_UP, center: cam.center, zoom, duration });
     } else {
       // Fallback: direct fitBounds (shouldn't normally happen)
       map.fitBounds(
         [[west, south], [east, north]],
-        { padding, duration, maxZoom: effectiveMaxZoom }
+        { ...NORTH_UP, padding, duration, maxZoom: effectiveMaxZoom }
       );
     }
   }

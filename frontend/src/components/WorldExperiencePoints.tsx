@@ -57,6 +57,7 @@ import { useAppAddress } from '../hooks/useAppAddress';
 import { useNavigation } from '../hooks/useNavigation';
 import { experienceDetailsQuery } from '../api/experienceCardQueries';
 import { openableRegion } from '../utils/openableRegion';
+import { NORTH_UP } from '../utils/mapUtils';
 import { queryKeys } from '../api/queryKeys';
 
 /**
@@ -185,6 +186,7 @@ export function WorldExperiencePoints({ kindId, kindNameOf }: WorldExperiencePoi
   const openPoint = useCallback(async (point: WorldPoint) => {
     const map = mapRefLatest.current?.getMap();
     const flyThere = () => map?.flyTo({
+      ...NORTH_UP,
       center: point.coordinates,
       zoom: Math.max(map.getZoom(), 8),
       duration: 800,

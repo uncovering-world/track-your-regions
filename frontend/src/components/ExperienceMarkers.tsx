@@ -79,7 +79,7 @@ import { useGroundsInView } from '../hooks/useGroundsInView';
 import { listedPinsBy, withShapes } from '../api/experiences';
 import type { Experience, ExperienceLocation, HeldGround } from '../api/experiences';
 import { locationLabel, pinLabel, pointOfRow } from '../utils/locationLabel';
-import { frameFocus, frameGeoJson, smartFitBounds } from '../utils/mapUtils';
+import { frameFocus, frameGeoJson, NORTH_UP, smartFitBounds } from '../utils/mapUtils';
 import { placeKindNames } from '../utils/placeKinds';
 import { pointPicture } from '../utils/pointPicture';
 import { subtitleOf } from './shared/lifeWords';
@@ -548,7 +548,7 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
         // On its way back from another place the map shows this one only for a moment.
         if (!fliesOnArrival && !map.isMoving() && canBeTold(map, point, others)) return;
         leaveFor(part !== undefined);
-        map.flyTo({ center: point, zoom: zoomToTellApart(point, others, map.getZoom()), duration: 800 });
+        map.flyTo({ ...NORTH_UP, center: point, zoom: zoomToTellApart(point, others, map.getZoom()), duration: 800 });
       };
 
       if (ground) {
