@@ -10,7 +10,7 @@
  */
 
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
@@ -60,14 +60,14 @@ const written = (location: ExperienceLocation, regionPath: string): ExperienceLo
   wikidata_item: null, is_part: true, unread: false, refused: false, joined_list: null,
 });
 
-function card(client: QueryClient, onCurate?: () => void, cardWaits = false) {
-  render(
+function card(client: QueryClient, onCurate?: () => void, cardWaits = false, row: Experience = SITE_ROW) {
+  const page = (shown: Experience, waits: boolean) => (
     <MemoryRouter>
       <QueryClientProvider client={client}>
         <HoverProvider>
           <PlacePage
-            experience={SITE_ROW}
-            cardWaits={cardWaits}
+            experience={shown}
+            cardWaits={waits}
             locations={PINS}
             locationsResolved
             isLocationVisited={() => false}
@@ -82,8 +82,10 @@ function card(client: QueryClient, onCurate?: () => void, cardWaits = false) {
           />
         </HoverProvider>
       </QueryClientProvider>
-    </MemoryRouter>,
+    </MemoryRouter>
   );
+  const view = render(page(row, cardWaits));
+  return { cardCame: (shown: Experience) => { view.rerender(page(shown, false)); } };
 }
 
 /** The site's own read, as the card waits for it. */
@@ -124,6 +126,59 @@ describe("an open card's own reads (#657)", () => {
     card(answeredClient(), undefined, true);
     expect(screen.getByTestId('place-on-its-way')).toBeInTheDocument();
     expect(screen.queryByText(PARAGRAPH)).toBeNull();
+  });
+
+  it('keeps the room of a picture that is late, at its own shape, and gives it back once it has come or failed (#3718)', () => {
+    vi.useFakeTimers();
+    try {
+      // Opened on a slow line: the page waits a second and a half, then opens with what it has.
+      card(answeredClient(), undefined, false, {
+        ...SITE_ROW, image_shape: 1.5, image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Pile_dwellings.jpg',
+      });
+      act(() => { vi.advanceTimersByTime(2000); });
+      const picture = screen.getByRole('img', { name: SITE_ROW.name });
+      const room = picture.closest('[data-picture-room]');
+      expect(room).toHaveStyle({ aspectRatio: '1.5' });
+      fireEvent.load(picture);
+      expect(document.querySelector('[data-picture-room]')).toBeNull();
+      fireEvent.error(picture);
+      expect(screen.queryByRole('img', { name: SITE_ROW.name })).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('keeps room for a picture whose address is still being read, and none for a place without one', () => {
+    vi.useFakeTimers();
+    try {
+      const { cardCame } = card(answeredClient(), undefined, true, { ...SITE_ROW, has_picture: true });
+      act(() => { vi.advanceTimersByTime(2000); });
+      expect(document.querySelectorAll('[data-picture-room]')).toHaveLength(1);
+      // The credit comes with the address, and its line stays for a picture that asks for none.
+      cardCame({
+        ...SITE_ROW, has_picture: true, image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Pile_dwellings.jpg',
+        image_credit: { license: 'Public domain' } as Experience['image_credit'],
+      });
+      const caption = screen.getByRole('img', { name: SITE_ROW.name }).closest('figure')!.querySelector('figcaption')!;
+      expect(caption).toBeEmptyDOMElement();
+      expect(caption).toHaveStyle({ minHeight: '1lh' });
+      cleanup();
+      card(answeredClient(), undefined, true, { ...SITE_ROW, has_picture: false });
+      act(() => { vi.advanceTimersByTime(2000); });
+      expect(screen.getByText(PARAGRAPH)).toBeInTheDocument();
+      expect(document.querySelector('[data-picture-room]')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it.each([
+    ['keeps the room of a line the list left to be read', undefined, 1],
+    ['keeps none for a place known to have no line', null, 0],
+  ])('%s', (_what, subtitle, lines) => {
+    card(answeredClient(), undefined, true, { ...SITE_ROW, subtitle } as Experience);
+    const heading = screen.getByRole('heading', { name: SITE_ROW.name });
+    expect(heading.parentElement!.querySelectorAll(':scope > p[aria-hidden]')).toHaveLength(lines);
   });
 
   it('writes where a part outside the region lies from the read asked about the region', () => {

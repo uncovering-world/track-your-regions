@@ -15,7 +15,7 @@ import {
   Skeleton,
 } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
-import { cardImageUrl, isImagePreloaded } from '../../utils/imagePreload';
+import { cardImageUrl, isImagePreloaded, isImageSettled } from '../../utils/imagePreload';
 import { useExperienceCardReady } from '../../hooks/useExperienceCardReady';
 import { inDangerLabel } from '../../utils/dangerLabel';
 import { useAuth } from '../../hooks/useAuth';
@@ -245,6 +245,8 @@ export function PlacePage({
         <PlaceTitle name={shownName} />
       </Typography>
       {subtitle && <Typography color="text.secondary" sx={{ mt: 0.5 }}>{subtitle}</Typography>}
+      {/* Its room is kept while it is read, so what is under it stays where it is. A place without a line says `null`. */}
+      {cardWaits && experience.subtitle === undefined && !subtitle && <Typography aria-hidden sx={{ mt: 0.5 }}>{'\u00a0'}</Typography>}
       <Marks>
         {mark && <NoLongerChip mark={mark} kindId={experience.kind_id} kindName={experience.kind_name} />}
         <OpeningMarks closure={experience.closure} season={experience.season} ruin={experience.ruin} secular={experience.secular} />
@@ -280,7 +282,7 @@ export function PlacePage({
 
       {!ready ? <BodyOnItsWay /> : (
       <Box sx={{ mt: 2.5 }}>
-      <PlacePicture place={experience} name={shownName} ready={ready} />
+      <PlacePicture key={experience.id} place={experience} name={shownName} waits={cardWaits} />
       <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
         {[kindWords, partsHere].filter(Boolean).map(line => <Box component="span" key={line} sx={{ display: 'block' }}>{line}</Box>)}
       </Typography>
@@ -396,25 +398,45 @@ function partsHereWords(here: number, all: number): string | null {
   return `${here} of its ${all.toLocaleString()} places ${here === 1 ? 'is' : 'are'} in this region`;
 }
 
+/** How high a place's picture may stand. */
+const PICTURE_HEIGHT = 420;
+/** The shape a picture's room takes where nobody has read its own. */
+const UNREAD = 4 / 3;
+
 /**
- * The place's picture at its own shape, with whose it is under it. Drawn once its bytes are here,
- * so a picture that never arrives leaves no hole; the address is the one the tile's hover fetched.
+ * The place's picture at its own shape, with whose it is under it. A page opened before the picture
+ * has come, on a slow line, keeps its room, so what is read under it does not move when it does
+ * (#3718); a picture that never comes gives the room back.
  */
-function PlacePicture({ place, name, ready }: { place: Experience; name: string; ready: boolean }) {
+function PlacePicture({ place, name, waits }: { place: Experience; name: string; waits: boolean }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const [drawnUrl, setDrawnUrl] = useState<string | null>(null);
   // Empty for a host the product may not draw from (ADR-0043), which an `src` would resolve to this very page.
   const url = cardImageUrl(place.image_url);
-  if (!url || failedUrl === url || !(ready || isImagePreloaded(url))) return null;
+  const isComing = waits && Boolean(place.has_picture);
+  // Whose the picture is came after its room: the credit's line stays, for a picture that asks for none too.
+  const [keepsCreditLine] = useState(!url);
+  const isHere = Boolean(url) && (drawnUrl === url || isImagePreloaded(url));
+  const isRefused = Boolean(url) && (failedUrl === url || (!isHere && isImageSettled(url)));
+  if (isRefused || (!url && !isComing)) return null;
+  const shape = place.image_shape ?? UNREAD;
   return (
     <Box component="figure" sx={{ m: 0, mb: 2 }}>
-      <Box
-        component="img"
-        src={url}
-        alt={name}
-        onError={() => setFailedUrl(url)}
-        sx={{ display: 'block', maxWidth: '100%', maxHeight: 420, borderRadius: 1 }}
-      />
-      <Box component="figcaption" sx={{ mt: 0.5 }}><ImageCreditLine credit={place.image_credit} surface="line" /></Box>
+      <Box data-picture-room={isHere ? undefined : ''} sx={isHere ? undefined : { aspectRatio: shape, width: PICTURE_HEIGHT * shape, maxWidth: '100%', borderRadius: 1, bgcolor: 'action.hover' }}>
+        {url && (
+          <Box
+            component="img"
+            src={url}
+            alt={name}
+            onLoad={() => setDrawnUrl(url)}
+            onError={() => setFailedUrl(url)}
+            sx={{ display: 'block', maxWidth: '100%', maxHeight: PICTURE_HEIGHT, borderRadius: 1 }}
+          />
+        )}
+      </Box>
+      <Box component="figcaption" sx={{ mt: 0.5, typography: 'caption', minHeight: keepsCreditLine ? '1lh' : undefined }}>
+        <ImageCreditLine credit={place.image_credit} surface="line" />
+      </Box>
     </Box>
   );
 }
