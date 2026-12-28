@@ -146,9 +146,11 @@ afterAll(async () => {
   await pool.end();
 });
 
+const MADE = { year: 1503, month: null, day: null, span: null, circa: false };
+const PICTURE = 'http://commons.wikimedia.org/wiki/Special:FilePath/Mona%20Lisa.jpg';
 const monaLisaRow = {
-  qid: MONA_LISA, label: 'Mona Lisa', sitelinks: EDITIONS.length, creators: ['Leonardo da Vinci'], made: { year: 1503, month: null, day: null, span: null, circa: false },
-  imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Mona%20Lisa.jpg', type: 'painting', typeQid: PAINTING,
+  qid: MONA_LISA, label: 'Mona Lisa', sitelinks: EDITIONS.length, creators: ['Leonardo da Vinci'], made: MADE,
+  imageUrl: PICTURE, type: 'painting', typeQid: PAINTING, stated: { imageUrl: [PICTURE], made: [MADE] },
 };
 
 describe('Art Museums read from the subset (#1460)', () => {

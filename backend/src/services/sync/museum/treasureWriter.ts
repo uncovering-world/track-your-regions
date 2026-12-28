@@ -13,6 +13,7 @@ import { inTransaction, pool } from '../../../db/index.js';
 import { creditToWrite, type ImageCredit, type StoredCredit } from '../imageCredit.js';
 import { retirePassAfterNewContent } from '../curationDecay.js';
 import { proposeHeldParts, type WriteRun } from '../heldProposalPointer.js';
+import { keptValues } from '../heldValues.js';
 import { keptOfWork, makersToWrite, workChanges, type WorkMakers } from '../contentsChangeSet.js';
 import { tidyLabel } from '@tyr/shared/labels';
 import { jsonEquals } from '@tyr/shared/equality';
@@ -290,6 +291,23 @@ interface StoredWork {
 }
 
 /**
+ * The run's offer as the work keeps it: a picture or a made date the row holds
+ * stays while the item states it as equally good (ADR-0341), the picture with
+ * its credit. A field a curator claimed is theirs, and the offer is the run's.
+ */
+function keepingHeld(
+  was: StoredWork, artwork: ProcessedContent, patch: { imageCredit?: ImageCredit | null },
+): { artwork: ProcessedContent; patch: { imageCredit?: ImageCredit | null } } {
+  const its = <Value>(field: string, value: Value): Value | null => (was.curatedFields.includes(field) ? null : value);
+  const { imageUrl, made } = keptValues(artwork, artwork.stated, { imageUrl: its('image_url', was.imageUrl), made: its('made', was.made) });
+  const stored = { credit: was.imageCredit, hasCredit: was.imageCredit !== null, imageUrl: was.imageUrl, imageClaimed: false };
+  return {
+    artwork: { ...artwork, ...(imageUrl ? { imageUrl } : {}), ...(made ? { made } : {}) },
+    patch: imageUrl ? creditToWrite(undefined, stored, imageUrl) : patch,
+  };
+}
+
+/**
  * What this run would change of a work it already held, through the gate, and
  * the columns that therefore stay the work's own (`keptOfWork`), and the
  * makers to write where they do not (`makersToWrite`).
@@ -564,13 +582,14 @@ async function writeWork(
     experienceId: number; run: TreasureWriteRun; passes: boolean; iconicEnter: number; iconicStay: number;
   },
 ): Promise<{ id: number; name: string; change: ContentItemChange | null }> {
-  const made = madeParams(artwork.made);
   return inTransaction(async (client) => {
     const was = await lockStoredWork(client, artwork.externalId, run.sourceId);
+    const its = was ? keepingHeld(was, artwork, patch) : { artwork, patch };
+    const made = madeParams(its.artwork.made);
     // A work nobody held is written whole. One another run stores between the
     // read and this statement was not asked about, so it keeps its own.
     const { change, kept, makers } = was
-      ? rewriteOf(was, artwork, patch)
+      ? rewriteOf(was, its.artwork, its.patch)
       : { change: null, kept: ASKED_ABOUT, makers: makersToWrite(null, artwork) };
     const { rows: [stored] } = await client.query<{ id: number; name: string }>(
       `INSERT INTO treasures (
@@ -639,11 +658,11 @@ async function writeWork(
         artwork.treasureType,
         makers.artists,
         made[0],
-        artwork.imageUrl,
+        its.artwork.imageUrl,
         artwork.sitelinksCount,
         artwork.sitelinksCount >= iconicEnter || artwork.readIconic === true,
         // What `treasureMetadata` serialises, from the patch computed above.
-        serialiseMetadata(patch),
+        serialiseMetadata(its.patch),
         iconicEnter,
         iconicStay,
         run.sourceId,
