@@ -1,7 +1,8 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { pool } from '../../db/index.js';
 import { writeComponentLines } from '../../services/sync/componentLineWriter.js';
-import { correctPlaceBodySchema, editExperienceBodySchema, editWorkBodySchema } from '../../types/index.js';
+import { correctPlaceBodySchema, editExperienceBodySchema } from '../../types/index.js';
+import { editWorkBodySchema } from '../../types/workSchemas.js';
 import { editExperience } from './curationEditController.js';
 import { takeBackEdit } from './editTakeBackController.js';
 import { correctPlace } from './placeCorrectionController.js';

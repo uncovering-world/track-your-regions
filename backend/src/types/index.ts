@@ -12,12 +12,12 @@ import { VIEW_FIELDS } from '../db/sourceViews.js';
 import { parseBbox } from '../db/bboxEnvelopes.js';
 import { CHECK_VALUES, COLUMN_WIDTHS } from '../db/schema.generated.js';
 import { CONTENT_KINDS } from '../services/sync/types.js';
-import { foldLabel, tidyLabel } from '@tyr/shared/labels';
 import { SPENDING_LIMIT_MAX_USD } from '@tyr/shared/spendingLimits';
 import { CV_PIPELINE_SETTING, JEV_COMPONENT_RUNS_SETTING, MODEL_SETTING_KEYS } from '@tyr/shared/aiSettings';
 import { CURATION_LOG_ACTIONS, GONE_REASON_CODES, REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import { admissionWhyBodySchema } from './admissionWhyBody.js';
 import { safeImageUrlSchema, safeUrlSchema } from './urlSchemas.js';
+import { storedName } from './storedName.js';
 import { instantSchema } from './instants.js';
 import { NULL_ISLAND_REFUSAL, offNullIsland } from './nullIsland.js';
 import { ARTICLE_PATTERN, BBOX_PATTERN, commonsFileUrlSchema, LANGUAGES_PATTERN, TWO_SEARCHED } from './queryPatterns.js';
@@ -45,7 +45,7 @@ export * from './regionListSchemas.js';
 // A learned rule's words, wherever a request sends them (#2926).
 export * from './learnedRuleSchemas.js';
 import {
-  additionReasonSchema, answeredMembershipSchema, openRegionSchema, reasonsOf, sourceAnswerReasonSchema, workMadeDaySchema,
+  additionReasonSchema, answeredMembershipSchema, openRegionSchema, reasonsOf, sourceAnswerReasonSchema,
 } from './curatorActSchemas.js';
 
 // =============================================================================
@@ -96,19 +96,6 @@ export const searchQuerySchema = z.object({
 // =============================================================================
 // Reusable field schemas
 // =============================================================================
-
-/**
- * A name as the catalogue stores one: as a person would type it (#835).
- *
- * Tidied before it is judged — the edges trimmed, a run of whitespace inside
- * collapsed to one space (`tidyLabel`, the rule every importer's writer applies)
- * — so a title of nothing but spaces is refused as empty rather than stored,
- * and what the route's schema parses is what the row will hold. The
- * width is measured on the tidied form, which is never longer. Case, dashes and
- * accents are the curator's own and pass untouched.
- */
-const storedName = (max: number) =>
-  z.string().transform(tidyLabel).pipe(z.string().min(1).max(max));
 
 /** A place's address as a curator types it: one line, kept as written (ADR-0312). `''` is none. */
 const typedAddress = z.string().trim().max(500)
@@ -233,59 +220,6 @@ export const componentRecordParamsSchema = z.object({
   id: rowIdSchema,
   recordId: rowIdSchema,
 });
-
-/**
- * A curator's correction to one work: what it is called, who made it, when,
- * and which photograph it is shown by.
- *
- * `artists` is a list because a work often has more than one maker (#720), and
- * an **empty** list is a value a curator can mean — "the source names someone
- * and nobody knows who made this" — which is why it is not folded into absence.
- * Twenty is a bound rather than a judgement: the most any stored work names is
- * the Moon Museum's six, and the Fountain of Cybele's seven among monuments.
- * `attributedArtists` names those of them held by attribution alone (ADR-0320),
- * and comes only with `artists`: absent, every maker sent is certain.
- *
- * `made` accepts null for the same reason: a date withdrawn is an answer. It is a
- * year, or its month, or its day, as precisely as the curator knows it, and never
- * a span or circa (#2651), with the last date beside it where the work is dated to a
- * range (#3354). Its floor is the oldest tools (`EARLIEST_MADE_YEAR`): a
- * curator cannot be refused the Clacton Spear's 400,000 BC the catalogue shows.
- *
- * `imageUrl` is `safeImageUrlSchema`, the same field `editExperienceBodySchema`
- * takes: a Commons file or an `/images/` path we host, normalised to the
- * spelling the drawing side reads. `''` clears the picture. The credit is not
- * in the body and never could be — it belongs to the file and is fetched from
- * Commons for it (`workEditController`).
- */
-export const editWorkBodySchema = z.object({
-  name: storedName(COLUMN_WIDTHS.treasures.name).optional(),
-  artists: z.array(storedName(COLUMN_WIDTHS.treasures.artists)).max(20).optional(),
-  attributedArtists: z.array(storedName(COLUMN_WIDTHS.treasures.artists)).max(20).optional(),
-  made: workMadeDaySchema.nullable().optional(),
-  imageUrl: safeImageUrlSchema,
-}).refine(
-  body => body.name !== undefined || body.artists !== undefined
-    || body.made !== undefined || body.imageUrl !== undefined,
-  { message: 'Nothing to change: pass a name, the makers, when it was made, a picture, or any of them' },
-).refine(
-  // The importer dedupes by entity and by folded label, so a stored list never
-  // names the same person twice; without this an edit could store what no run
-  // can produce, and `creators()` would render it — "Edward Savage and Edward
-  // Savage". Folded, so the check is the same question the importer asks.
-  body => body.artists === undefined || !hasRepeatedLabel(body.artists),
-  { message: 'The same maker is named twice' },
-).refine(
-  // Spelled as the list spells it, which is what the table compares.
-  body => (body.attributedArtists ?? []).every(name => body.artists?.includes(name)),
-  { message: 'A maker marked as attributed is not in the list of makers' },
-);
-
-/** Whether two entries of a list name the same person, ignoring their typesetting. */
-function hasRepeatedLabel(values: readonly string[]): boolean {
-  const seen = new Set(values.map(foldLabel));
-  return seen.size !== values.length;
-}
 
 export const markTreasureViewedBodySchema = z.object({
   experienceId: bodyRowIdSchema.optional(),

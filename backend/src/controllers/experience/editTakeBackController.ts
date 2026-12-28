@@ -22,8 +22,9 @@ import type { EditTakenBack } from '../../api/responses/curation.js';
 import { pool } from '../../db/index.js';
 import { badRequest, createError, notFound } from '../../middleware/errorHandler.js';
 import {
-  correctPlaceBodySchema, editExperienceBodySchema, editWorkBodySchema, type curationLogRowParamsSchema,
+  correctPlaceBodySchema, editExperienceBodySchema, type curationLogRowParamsSchema,
 } from '../../types/index.js';
+import { editWorkBodySchema } from '../../types/workSchemas.js';
 import { writeEdit } from './curationEditController.js';
 import type { Restoration } from './editRestoration.js';
 import { resolveExperienceScope } from './experienceScope.js';

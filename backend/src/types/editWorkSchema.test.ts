@@ -12,7 +12,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { editWorkBodySchema } from './index.js';
+import { editWorkBodySchema } from './workSchemas.js';
 
 const parse = (body: unknown) => editWorkBodySchema.safeParse(body);
 

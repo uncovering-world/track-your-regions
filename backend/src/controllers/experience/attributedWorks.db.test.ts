@@ -3,7 +3,7 @@ import { pool } from '../../db/index.js';
 import { insertChange } from '../../testSupport/changes.js';
 import { upsertVenueTreasures } from '../../services/sync/museum/treasureWriter.js';
 import type { ContentsDelta, ProcessedContent } from '../../services/sync/types.js';
-import { editWorkBodySchema } from '../../types/index.js';
+import { editWorkBodySchema } from '../../types/workSchemas.js';
 import { publishUnderLock } from './publishController.js';
 import { editWork } from './workEditController.js';
 
