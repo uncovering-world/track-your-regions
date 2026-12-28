@@ -143,11 +143,12 @@ Moved to Pair:
 The maintainer has a minute for you. Work that runs goes on.
 
 1. Re-check each line of the first part; what has settled itself goes out unasked.
-2. Show at most five at once, the ones that free the most work first, as
-   `docs/tech/work-tracking.md` § How it is explained says. Each has a number and three short parts:
-   what a person gets from the ticket, what is unclear, and what you would do. For each the answer
-   is one of three: **yes, do so**; **another answer**; or **Pair**, and you forget it. Add in one
-   sentence what you moved to Pair yourself.
+2. Ask **one question in a message**, the one that frees the most work first, and wait for its
+   answer before the next. Read the issue again before you ask: it may hold the maintainer's
+   decision already. Write it as `docs/tech/work-tracking.md` § How it is explained says, whole in
+   itself: what a person gets from the ticket, what is unclear, shown on one real place, and what
+   you would do. The answer is one of three: **yes, do so**; **another answer**; or **Pair**, and
+   you forget it. After the last one, add in one sentence what you moved to Pair yourself.
 3. For each answer, at once: write it into the issue's requirements, set *AI fit* to Pair where that
    was the word, take the line off the list, and add an `ask` entry to the journal. No answer leaves
    the line where it is.
