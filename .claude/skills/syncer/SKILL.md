@@ -42,9 +42,11 @@ $ARGUMENTS begins with one of these words, and what follows it is a reminder; em
 
 ## The local files
 
-Both are in `docs/local/syncer/` of the **main checkout** (never a worktree's), which git ignores:
+They are in `docs/local/syncer/` of the **main checkout** (never a worktree's), which git ignores:
 
 - `setup.json` and `setup.md`: where the stack runs and how it is reached; `setup` writes them.
+- `plan.json`: the sessions, their shares and what they say lies ahead, as `scripts/limit-forecast.mjs`
+  reads it (its head says the form); its older copies `plan-*.json`, and `forecast.json`, which the script writes.
 - `state.md`: what runs, what is owed to whom, the maintainer's decisions still in force, the
   numbers handed out. Keep it current as you go: a session can end at any moment, and this file
   is all the next one has. Rewrite it when it grows past two screens; what is done goes out.
@@ -85,14 +87,14 @@ node scripts/syncer-look.mjs
 ```
 
 and `ListAgents`. The script prints main's CI, what each open pull request asks for, how much of
-the account's limits is used and by whom, whether a sweep of the issues is owed, the locks, the memory and disk, and what runs on the stack. It changes nothing. A part it could not read is
+the account's limits is used and by whom, whether the plan for them is to be reviewed, whether a sweep of the issues is owed, the locks, the memory and disk, and what runs on the stack. It changes nothing. A part it could not read is
 marked `NOT READ`: read that part by hand, never as "all is well".
 
 Then go through this list, and act on what you find:
 
 1. **The limit, before anything else.** Read the lines under `seven_day`. `ASKS` there means that it
-   ends before its reset: act on it in this same look (*The account's limits*, below), and only
-   then go on.
+   ends before its reset, and `REVIEW the plan` under `forecast` that the plan is due or no longer fits: act on
+   either in this same look (*The account's limits*, below), and only then go on.
 2. **A pull request that asks for something.** A line under it is what its author's watcher
    should have woken on: a review that ended, an unanswered thread, a red check, a conflict, a
    green one nobody merged. If the last look showed the same line, or the notice behind it is over
@@ -151,8 +153,8 @@ Every session spends from one weekly limit, and one of five hours. At each `look
 3. **Hold each session to its share.** Every working session has a share of what is left of the
    week's limit, in per cent, until the reset. Propose the shares to the maintainer by the
    priorities, all of them together within what is left; the maintainer's yes to them is also the
-   yes to stopping whoever used theirs up. Write each into `state.md` beside what the session had
-   spent by then, and tell the session its own. At each `look` take the line
+   yes to stopping whoever used theirs up. Write each into `plan.json` beside what the session had
+   spent by then (`before`), and tell the session its own. At each `look` take the line
    `of the week's limit since the reset`, subtract what was spent before the share was given, and
    write to whoever is over: finish what is at hand, start nothing new, and say what more it needs
    and why. The line is a near guess: it shares the limit's figure out by weight, and it misses the
@@ -160,10 +162,31 @@ Every session spends from one weekly limit, and one of five hours. At each `look
 4. **A pause** the maintainer agreed to is told to each session with its end: finish or push what
    is at hand, write down where it stopped, start nothing. Note each answer. When the limit resets,
    wake them yourself, each with its task and with what happened meanwhile.
-5. **What is left just before a reset is lost**, so propose something small to spend it on: one
+5. **Review the plan when `forecast` says `REVIEW`.** What is left at the reset is lost, so the aim is
+   `leave` in `plan.json`, which the maintainer sets.
+   1. Copy the plan to `plan-<date>-<hour>.json`: the script learns from the old estimates how each
+      session's come true. Then hold the last one to what came:
+      `node scripts/limit-forecast.mjs --limits <folder> --plan <the plan of then> --at <its time>`. When the
+      plain pace was nearer several times running, tell the maintainer.
+   2. Ask each working and each postponed session for four lines, with nothing reread for them and no
+      per cent: how many pull requests it will finish by the reset; their size against its usual
+      one (0.5, 1, 2); its pace against its usual day from when on (0 stands still, 0.5, 1, 2), with the
+      early, likely and late time of a beginning that waits for something; what could upset it all. The
+      first three are `estimate`, whose form the script's head says.
+   3. Run the forecast (without `--at`; it takes half a minute, so a `look` does not). Where a session's two
+      reckonings differ, ask it why before you act on either.
+   4. *You decide, and tell the maintainer in a few lines*: the order and the pace inside the approved
+      shares. *The maintainer decides*: a larger share, new large work, waking or stopping a session. Propose
+      the postponed work that `fits`, by its priority, in one question.
+   5. Set `review.last`; after a reset also every `before` to 0.
+
+   **A postponed session takes the maintainer's word, not yours.** When one is postponed, ask the
+   maintainer to tell it in its own tab on what it may begin, such as "when Syncer says there is room": then your
+   message is enough. Where that was not said, ask for a yes in its tab.
+6. **What is left just before a reset is lost**, so propose something small to spend it on: one
    session at a time, a task that can stop anywhere, with a share of the limit you name to it. Watch
    the weight and stop it there. Below two percent, start nothing that would hurt if it were cut off.
-6. **Money is another matter**: a paid model call or a paid service needs the maintainer's own yes,
+7. **Money is another matter**: a paid model call or a paid service needs the maintainer's own yes,
    however much of the limits is left.
 
 ## Whose word counts
@@ -238,13 +261,14 @@ Write what a program reads into `setup.json`:
   "writtenOn": "<this machine's name>",
   "stand": { "ssh": null, "checkout": "/path/to/track-your-regions" },
   "locks": ["/path/to/heavy.lock"],
-  "limits": "/path/to/saved/limits"
+  "limits": "/path/to/saved/limits",
+  "plan": "/path/to/track-your-regions/docs/local/syncer/plan.json"
 }
 ```
 
 `ssh` is `null` when the stack runs on this machine, or the host as `ssh <host>` takes it; a
 stack started with another `STACK_NAME` gets it as `stand.name`. `limits` is left out where nothing
-saves them. The rest, with the ways of this machine a newcomer would trip over, goes into `setup.md`. No password,
+saves them, and `plan` with it. The rest, with the ways of this machine a newcomer would trip over, goes into `setup.md`. No password,
 token or key goes into either. Then run `look`: it says when it cannot reach the stack.
 
 ## `handover`
