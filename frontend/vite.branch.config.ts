@@ -53,6 +53,14 @@ const toBackend = (target: string): ProxyOptions => ({
 });
 
 const branch: UserConfig = {
+  // The branch's production build (`npm run dev:frontend:branch:built`), which
+  // performance is measured on: same address, and the same proxy, which Vite's
+  // preview server takes from `server`.
+  preview: {
+    host: 'localhost',
+    port,
+    strictPort: true,
+  },
   server: {
     host: 'localhost',
     port,

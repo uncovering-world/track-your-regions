@@ -25,6 +25,7 @@
     "dev:frontend:mode": "./scripts/frontend-mode.sh status",
     "dev:branch": "scripts/branch-preview.sh",
     "dev:frontend:branch": "cd frontend && VITE_API_URL=http://localhost:${BRANCH_PORT:-5181} VITE_MARTIN_URL=http://localhost:${BRANCH_PORT:-5181}/tiles npx vite --config vite.branch.config.ts",
+    "dev:frontend:branch:built": "cd frontend && export VITE_API_URL=http://localhost:${BRANCH_PORT:-5181} VITE_MARTIN_URL=http://localhost:${BRANCH_PORT:-5181}/tiles && npx vite build --config vite.branch.config.ts && npx vite preview --config vite.branch.config.ts",
     "build": "npm --prefix backend run build && npm --prefix frontend run build",
     "lint": "npm --prefix backend run lint && npm --prefix frontend run lint && npm --prefix packages/shared run lint",
     "lint:fix": "npm --prefix backend run lint:fix && npm --prefix frontend run lint:fix && npm --prefix packages/shared run lint:fix",

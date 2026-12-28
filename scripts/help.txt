@@ -52,6 +52,7 @@ Development:
   dev:frontend:dev         Back to the dev server
   dev:frontend:mode        Say which of the two the dev stack is serving
   dev:frontend:branch      Serve this checkout's frontend on 5181 against the dev stack's backend, to look at a branch's screens
+  dev:frontend:branch:built  The same address serving this checkout's production build, to measure a branch's speed
   dev:branch               Serve this checkout's backend read-only on 3091 against the dev stack's database, and its frontend on 5181 against it
 
 Testing:
