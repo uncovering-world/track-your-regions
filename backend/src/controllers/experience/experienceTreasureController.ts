@@ -7,6 +7,7 @@
 import type { z } from 'zod/v4';
 import type { ExperienceTreasuresResponse } from '../../api/responses/experiences.js';
 import type { Ticked, TreasureViewMarked, TreasureViewUnmarked, ViewedTreasureIds } from '../../api/responses/visited.js';
+import { pictureShapeSql } from '../../db/pictureShapes.js';
 import { pool } from '../../db/index.js';
 import type { TreasuresRow, UserVisitsRow } from '../../db/schema.generated.js';
 import { MEMBERSHIPS, linkKindsSql, membershipOfferedSql, placeOfferedSql, rowKindJoinSql } from '../../db/membership.js';
@@ -85,6 +86,7 @@ export async function getExperienceTreasures(
       -- which of a screen that shows a picture ask one thing -- that whoever
       -- took it is named wherever it appears. A list of works is showing them.
       t.metadata->'imageCredit' AS image_credit,
+      ${pictureShapeSql('t')} AS image_shape,
       -- Where the object was dug up, for the kind whose works are finds: an
       -- archaeology museum's holdings are things taken from somewhere, and
       -- that somewhere is half of what the object is (ADR-0058). The Rosetta

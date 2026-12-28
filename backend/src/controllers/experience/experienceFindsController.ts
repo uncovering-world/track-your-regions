@@ -19,6 +19,7 @@
 import type { z } from 'zod/v4';
 import type { SiteFindsResponse } from '../../api/responses/experiences.js';
 import type { idParamSchema } from '../../types/index.js';
+import { pictureShapeSql } from '../../db/pictureShapes.js';
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS, kindRecordSql, placeOfferedSql } from '../../db/membership.js';
 import { siteFindOf, type SiteFindRow } from './experienceAnswerRows.js';
@@ -75,6 +76,7 @@ export async function getSiteFinds(
       -- (ADR-0043): a share of Commons files ask that the author be named
       -- wherever the picture appears, and this list shows it.
       t.metadata->'imageCredit' AS image_credit,
+      ${pictureShapeSql('t')} AS image_shape,
       (SELECT COALESCE(json_agg(json_build_object(
                 'id', v.id, 'name', v.name, 'kind_id', v.kind_id,
                 'regions', ${readerRegionsJsonSql('v.id')})
