@@ -4002,6 +4002,11 @@ export interface ExperienceSearchResult {
   /** Only on a whole a reader is shown a place of: the frame of its places, which a map frames it by while it holds none of them. */
   focus?: PlaceFocus;
   relevance: number;
+  /**
+     * The title of its English Wikipedia article, only where that name answered the query and the shown one did not: "Sagrada Família" for the Basilica and Expiatory Church of the Holy Family (#3476).
+     * @nullable
+     */
+  also_called: string | null;
   /** Whether a crowded city crowds the place out of every list it is in (ADR-0172): ten better-known places of its kind and type lie within 10 km, or a curator who weighed them keeps it in the shadow (ADR-0180). It is opened from its region's tail, never from the list itself. */
   in_tail: boolean;
   /** Where the place is found only in a kind's section (ADR-0217 decision 7): which kind's, and what ended, as the section marks it. Nelson's Pillar is found under Dublin's Monuments & memorials, "Destroyed in 1966". Null on a place today's lists hold. */
@@ -5368,6 +5373,11 @@ export interface ExperienceDetail {
   type: string | null;
   /** The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, "Hovedstaden, Skåne" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none. */
   leaf_region_names: string[] | null;
+  /**
+     * The title of its English Wikipedia article, its disambiguating bracket left out: a name a curator may choose, never the shown one by itself (#3476). Null where it links none.
+     * @nullable
+     */
+  article_name: string | null;
   /** @nullable */
   image_url: string | null;
   /** Whose photograph the picture is, off the place's metadata, as every list sends it beside `image_url`. */
@@ -8836,6 +8846,11 @@ export interface ReviewQueueItem {
   unesco_url?: string | null;
   /** @nullable */
   wikipedia_url?: string | null;
+  /**
+     * The title of its English Wikipedia article, offered as one more name where the card asks about the name (#3476).
+     * @nullable
+     */
+  article_name?: string | null;
   /**
      * What the object is, in a line: its subtitle (Wikidata's line) where it has one, else its description (UNESCO's paragraph, a curator's text) (#1780).
      * @nullable

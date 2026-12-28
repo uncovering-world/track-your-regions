@@ -61,6 +61,7 @@ vi.mock('../../api/curation', () => ({
   setPartRecordState: vi.fn(),
   acceptSourceValue: vi.fn(),
   declineSourceValue: vi.fn(),
+  editExperience: vi.fn(),
   declineHeld: vi.fn(),
   publishExperience: vi.fn(),
   unrefuseContents: vi.fn(),
@@ -70,6 +71,8 @@ vi.mock('../../api/experiences', () => ({
 }));
 
 import { shaped, renderQueue, openRow, MISSING, CONFLICT } from './reviewQueueFixtures';
+import { editExperience } from '../../api/curation';
+import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { mockedState, mockedStanding, mockedAccept, mockedDecline, resetCardMocks } from './reviewQueueCardMocks';
 
 describe('ReviewQueue', () => {
@@ -485,5 +488,25 @@ describe('ReviewQueue', () => {
     // wrote the credit in the same statement — and the card said nothing about a
     // photographer, so without this line the name simply stops being there.
     expect(await screen.findByText(/picture credit dropped with it/)).toBeInTheDocument();
+  });
+
+  it("names the place by its article's title, then refuses the source's name, and says the first landed where the second does not (#3476)", async () => {
+    const edit = vi.mocked(editExperience);
+    edit.mockReset();
+    edit.mockResolvedValue({} as never);
+    mockedFetch.mockResolvedValue({
+      missing: [], conflicts: [{ ...CONFLICT, article_name: 'Serengeti' }],
+      refused: [], keptOut: [], arrivals: [], held: [], contents: [], limit: 25,
+    });
+    mockedDecline.mockRejectedValue(new Error('A newer run has proposed something else'));
+    renderQueue();
+    vi.mocked(invalidateExperiences).mockClear();
+    fireEvent.click(await screen.findByRole('button', { name: 'Use Wikipedia’s title' }));
+
+    await waitFor(() => expect(mockedDecline).toHaveBeenCalledWith(88, ['name'], 41));
+    expect(edit).toHaveBeenCalledWith(88, { name: 'Serengeti' });
+    expect(edit.mock.invocationCallOrder[0]).toBeLessThan(mockedDecline.mock.invocationCallOrder[0]);
+    expect(await screen.findByText('Named “Serengeti”')).toBeInTheDocument();
+    expect(vi.mocked(invalidateExperiences)).toHaveBeenCalledWith(expect.anything(), { experienceId: 88 });
   });
 });

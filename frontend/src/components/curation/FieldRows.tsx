@@ -21,6 +21,7 @@ import { alpha, type Theme } from '@mui/material/styles';
 import { Box, Link, Stack, Tooltip, Typography } from '@mui/material';
 import { AnswerButton } from '../shared/AnswerButton';
 import type { ProposedField } from '../../api/reviewQueue';
+import { offeredArticleName } from '../../utils/articleName';
 import { safeHref } from '../../utils/safeHref';
 import { FactValue, isTextChange, Term } from './FactTable';
 import type { FactRow } from './factRows';
@@ -183,11 +184,13 @@ export function FieldTable({ children }: { children: ReactNode }) {
 }
 
 /** A row's two answers, current first, and neither coloured (#2650): a wrong proposal reaches the card as often as a right one, and the tint already marks the change. */
-export function AnswerCell({ words, busy, onKeep, onTake }: {
+export function AnswerCell({ words, busy, onKeep, onTake, other }: {
   words: { keep: string; take: string };
   busy: boolean;
   onKeep: () => void;
   onTake: () => void;
+  /** One more value to choose, shown in the row's Proposed cell. */
+  other?: { label: string; onUse: () => void } | null;
 }) {
   return (
     <Box component="td" sx={{ ...cell, pr: 0, [STACKED]: { ...STACKED_CELL, pt: 1 } }}>
@@ -196,22 +199,27 @@ export function AnswerCell({ words, busy, onKeep, onTake }: {
           <AnswerButton size="small" variant="outlined" color="inherit" busy={busy} onClick={onKeep}>{words.keep}</AnswerButton>
         </Tooltip>
         <AnswerButton size="small" variant="outlined" color="inherit" busy={busy} onClick={onTake}>{words.take}</AnswerButton>
+        {other && <AnswerButton size="small" variant="outlined" color="inherit" busy={busy} onClick={other.onUse}>{other.label}</AnswerButton>}
       </Stack>
     </Box>
   );
 }
 
-export function FieldRows({ fields, place, placeId, busy, onKeep, onTake }: {
+export function FieldRows({ fields, place, placeId, busy, articleName, onKeep, onTake, onUseName }: {
   fields: FieldRowsField[];
   /** The place's item and article, which a value read from it is linked to. */
   place: ReadPlace;
   /** The place a moved point belongs to, whose outline the map draws. */
   placeId?: number;
   busy: boolean;
+  /** The title of the place's English article, offered in the name's row where it is neither name there (#3476). */
+  articleName?: string | null;
   /** "Keep": settles the field and changes nothing readers see. */
   onKeep: (field: string) => void;
   /** "Add", "Move", "Use new text": writes the proposed value. */
   onTake: (field: string) => void;
+  /** "Use Wikipedia's title": gives the place that name instead of either. */
+  onUseName?: (name: string) => void;
 }) {
   return (
     <FieldTable>
@@ -220,6 +228,7 @@ export function FieldRows({ fields, place, placeId, busy, onKeep, onTake }: {
             if (!first) return null;
             const words = answerWords(field.field, first.kind);
             const several = rows.length > 1;
+            const title = field.field === 'name' && onUseName ? offeredArticleName(articleName, [first.before, first.after]) : null;
             return (
               <Box component="tr" key={field.field} sx={{ [STACKED]: STACKED_ROW }}>
                 <Box component="th" scope="row" sx={{ ...cell, fontWeight: 600 }}>
@@ -253,13 +262,21 @@ export function FieldRows({ fields, place, placeId, busy, onKeep, onTake }: {
                         <ProposedNote field={field} row={row} placeId={placeId} />
                       </Box>
                     ))}
+                    {title && (
+                      <Typography variant="body2" color="text.secondary" component="div" sx={SMALL}>
+                        Wikipedia’s title: <Box component="span" sx={{ color: 'text.primary' }}>{title}</Box>
+                      </Typography>
+                    )}
                   </Stack>
                 </Box>
                 <Box component="td" sx={cell}>
                   <StackLabel>From</StackLabel>
                   <ReadFromCell field={field} place={place} />
                 </Box>
-                <AnswerCell words={words} busy={busy} onKeep={() => onKeep(field.field)} onTake={() => onTake(field.field)} />
+                <AnswerCell
+                  words={words} busy={busy} onKeep={() => onKeep(field.field)} onTake={() => onTake(field.field)}
+                  other={title && onUseName ? { label: 'Use Wikipedia’s title', onUse: () => onUseName(title) } : null}
+                />
               </Box>
             );
           })}

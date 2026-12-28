@@ -55,6 +55,7 @@ const EXPERIENCE_ROW = {
   description_source: null, description_adapted: false,
   type: 'cultural',
   leaf_region_names: ['Gyeongsangbuk-do', 'Jeollanam-do'],
+  article_name: null,
   image_url: null,
   image_credit: null,
   metadata: {},
@@ -505,7 +506,7 @@ describe('lifecycle visibility across the read paths', () => {
     // Unbracketed, `OR` binds looser than the lifecycle AND and every lost
     // object matching by trigram comes straight back
     const sql = String(mockedQuery.mock.calls[0][0]);
-    expect(sql).toMatch(/WHERE \(e\.name ILIKE \$2 OR e\.name % \$1\)/);
+    expect(sql).toContain(`WHERE (e.name ILIKE $2 OR e.name % $1 OR e.article_name ILIKE $2 OR e.article_name % $1)\n        AND (`);
   });
 
   it('counts what stands and is listed, never a section\'s places (ADR-0217 d6)', async () => {

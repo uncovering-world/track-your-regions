@@ -74,7 +74,6 @@ import { CrowdedGroups, CrowdingAnswered, CrowdingGroup, CrowdingPlaceView } fro
 import {
   ExperienceDetail,
   ExperienceKinds,
-  WikipediaEditions,
   ExperienceLocationsResponse,
   ExperiencePicture,
   ExperienceSearch,
@@ -88,6 +87,7 @@ import {
   RegionGroundsResponse,
   SiteFindsResponse,
 } from '../api/responses/experiences.js';
+import { WikipediaEditions } from '../api/responses/wikipediaEditions.js';
 import { getPlaceCards } from '../controllers/experience/placeCardsController.js';
 import { PlaceCardsResponse } from '../api/responses/placeCards.js';
 import { WorldPointsResponse } from '../api/responses/worldPoints.js';

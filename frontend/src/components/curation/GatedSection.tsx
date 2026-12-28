@@ -19,6 +19,7 @@ import {
 } from '@mui/material';
 import {
   declineHeld,
+  editExperience,
   publishExperience,
   refuseArrival,
   refuseContents,
@@ -29,7 +30,7 @@ import {
 import { namedMembership } from '../../utils/namedMembership';
 import type { HeldPart, ProposedField, ReviewQueueItem } from '../../api/reviewQueue';
 import { plural } from '../../utils/plural';
-import { CHANGE_ANSWERS, CHANGE_COLUMNS, SAID } from './selection/answerWords';
+import { CHANGE_ANSWERS, CHANGE_COLUMNS, namedSaid, SAID } from './selection/answerWords';
 import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { GatedRow } from './queueCard';
@@ -266,6 +267,13 @@ export function GatedSection({ group, heading, onDone }: {
             busy={answering}
             onKeep={field => refuse({ fields: [field] }, lastField(field, SAID.keptCurrent))}
             onTake={field => publish({ heldFields: [field], expectedSyncLogId: held?.sync_log_id ?? 0 }, lastField(field, SAID.usedProposed))}
+            articleName={item.article_name}
+            // An edit answers the held name on the server (`settleHeldByEdit`).
+            onUseName={name => answer.press({
+              send: () => editExperience(group.id, { name }),
+              said: lastField('name', namedSaid(name)),
+              outcome: () => namedSaid(name),
+            })}
           />
         )}
 

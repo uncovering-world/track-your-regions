@@ -71,6 +71,7 @@ import { SubjectLinesFields, subjectValues } from './SubjectLinesFields';
 import { isHouseOfALife, marksALife } from './LifeMarkerFields';
 import { addressText } from '../../utils/placeAddress';
 import { inscriptionLines, isCutInscription } from '../../utils/inscription';
+import { NameField } from './NameField';
 import { MakersField, makerValues, tidyMakers } from './MakersField';
 import { PlacePins } from './AdmissionPins';
 import { PlaceIdentifiers } from './PlaceIdentifiers';
@@ -405,12 +406,10 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
         </Typography>
 
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 2 }}>
-          <TextField
-            label="Name"
-            {...form.field('name', madeOfLives ? { helperText: 'Follows what the person did here, until you type your own' } : undefined)}
-            fullWidth
-            size="small"
-            required
+          <NameField
+            field={form.field('name', madeOfLives ? { helperText: 'Follows what the person did here, until you type your own' } : undefined)}
+            articleName={detailQuery.data?.article_name}
+            onPick={name => form.set('name', name)}
           />
           {/* Where it is, beside what it is called: a fact of the object, read as a
               field of this form. For a museum or a monument the one place is the

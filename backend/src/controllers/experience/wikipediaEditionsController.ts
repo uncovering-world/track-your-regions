@@ -17,7 +17,7 @@
 
 import type { z } from 'zod/v4';
 import { articleEdition } from '@tyr/shared/wikipedia';
-import type { WikipediaEditions } from '../../api/responses/experiences.js';
+import type { WikipediaEditions } from '../../api/responses/wikipediaEditions.js';
 import { pool } from '../../db/index.js';
 import { readFailure } from '../../middleware/errorHandler.js';
 import type { wikipediaEditionsQuerySchema } from '../../types/index.js';

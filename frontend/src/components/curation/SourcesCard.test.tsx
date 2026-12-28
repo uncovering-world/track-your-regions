@@ -10,7 +10,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 
-vi.mock('../../api/curation', () => ({ chooseSourceViews: vi.fn(), suggestSourceViews: vi.fn() }));
+vi.mock('../../api/curation', () => ({ chooseSourceViews: vi.fn(), suggestSourceViews: vi.fn(), editExperience: vi.fn() }));
 vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAdmin: false }) }));
 vi.mock('../shared/PointPreviewDialog', () => ({
   PointPreviewDialog: ({ open, name, pins, movedTo }: {
@@ -29,11 +29,12 @@ vi.mock('../shared/PointPreviewDialog', () => ({
   ),
 }));
 
-import { chooseSourceViews, suggestSourceViews } from '../../api/curation';
+import { chooseSourceViews, editExperience, suggestSourceViews } from '../../api/curation';
 import { AnswerBenchContext, type AnswerRow, type AnswerStage } from '../../hooks/useReviewAnswer';
 import { SourcesCard } from './SourcesCard';
 
 const mockedChoose = chooseSourceViews as unknown as ReturnType<typeof vi.fn>;
+const mockedEdit = editExperience as unknown as ReturnType<typeof vi.fn>;
 const mockedSuggest = suggestSourceViews as unknown as ReturnType<typeof vi.fn>;
 
 const UNESCO = {
@@ -129,6 +130,8 @@ function renderCard(onDone = vi.fn(), item = RILA) {
 describe('a place two sources describe differently', () => {
   beforeEach(() => {
     mockedChoose.mockReset();
+    mockedEdit.mockReset();
+    mockedEdit.mockResolvedValue({});
     mockedSuggest.mockReset();
     mockedSuggest.mockResolvedValue({ configured: false, suggestions: [] });
   });
@@ -309,6 +312,101 @@ describe('a place two sources describe differently', () => {
     await waitFor(() => expect(onDone).toHaveBeenCalledWith(
       'Rila Monastery: now shows name from the source you chose',
     ));
+  });
+
+  const ARTICLE = 'Name: the title of its English Wikipedia article';
+  const TITLED = { ...RILA, article_name: 'Rila monastery complex' } as ReviewQueueItem;
+
+  it("offers the title of its English article beside the sources' names, and saves it with the other choices (#3476)", async () => {
+    mockedChoose.mockResolvedValue({ experienceId: 450, fields: ['name', 'imageUrl'], changed: ['imageUrl'] });
+    const onDone = renderCard(vi.fn(), TITLED);
+
+    fireEvent.click(radio('Name: Places of worship'));
+    fireEvent.click(radio(ARTICLE));
+    expect(radio('Name: Places of worship')).not.toBeChecked();
+    fireEvent.click(radio('Picture: Places of worship'));
+    fireEvent.click(screen.getByRole('button', { name: 'Save my choices' }));
+
+    await waitFor(() => expect(mockedChoose).toHaveBeenCalledWith(450, [
+      { field: 'name', membershipId: null }, { field: 'imageUrl', membershipId: 3045 },
+    ]));
+    expect(mockedEdit).toHaveBeenCalledWith(450, { name: 'Rila monastery complex' });
+    expect(mockedEdit.mock.invocationCallOrder[0]).toBeLessThan(mockedChoose.mock.invocationCallOrder[0]);
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith(
+      'Named “Rila monastery complex”, now shows picture from the source you chose',
+    ));
+  });
+
+  it('writes no name when a source’s name is picked after the title, or what readers see is kept', async () => {
+    mockedChoose.mockResolvedValue({ experienceId: 450, fields: [], changed: [] });
+    renderCard(vi.fn(), TITLED);
+    fireEvent.click(radio(ARTICLE));
+    fireEvent.click(radio('Name: Places of worship'));
+    expect(radio(ARTICLE)).not.toBeChecked();
+    fireEvent.click(radio(ARTICLE));
+    fireEvent.click(screen.getByRole('button', { name: 'Keep what readers see' }));
+    await waitFor(() => expect(mockedChoose).toHaveBeenCalledWith(450, [
+      { field: 'name', membershipId: 379 }, { field: 'imageUrl', membershipId: 379 },
+    ]));
+    expect(mockedEdit).not.toHaveBeenCalled();
+  });
+
+  it('says the name is written where the choice after it is refused', async () => {
+    mockedChoose.mockRejectedValue(new Error('Another curator answered this place a moment ago.'));
+    const onDone = renderCard(vi.fn(), TITLED);
+    fireEvent.click(radio(ARTICLE));
+    fireEvent.click(screen.getByRole('button', { name: 'Save my choices' }));
+    expect((await screen.findByRole('alert')).textContent).toBe('Not saved. Another curator answered this place a moment ago.');
+    expect(onDone).toHaveBeenCalledWith('Named “Rila monastery complex”');
+  });
+
+  it('keeps the name written when the choices are saved again after a refusal', async () => {
+    mockedChoose.mockRejectedValueOnce(new Error('Try again in a moment.'));
+    const client = new QueryClient();
+    const drawn = (item: ReviewQueueItem) => (
+      <QueryClientProvider client={client}><SourcesCard item={item} onDone={vi.fn()} /></QueryClientProvider>
+    );
+    const { rerender } = render(drawn(TITLED));
+    fireEvent.click(radio('Name: Places of worship'));
+    fireEvent.click(radio(ARTICLE));
+    fireEvent.click(radio('Picture: Places of worship'));
+    fireEvent.click(screen.getByRole('button', { name: 'Save my choices' }));
+    await screen.findByRole('alert');
+
+    // The place read again: its name is the title, which no source gives.
+    rerender(drawn({
+      ...TITLED, name: 'Rila monastery complex',
+      source_views: TITLED.source_views!.map(field => (field.field === 'name'
+        ? { ...field, views: field.views.map(view => ({ ...view, shown: false })) } : field)),
+    }));
+    expect(radio('Name: UNESCO World Heritage Sites')).not.toBeChecked();
+    expect(radio('Name: Places of worship')).not.toBeChecked();
+    mockedChoose.mockResolvedValue({ experienceId: 450, fields: ['name', 'imageUrl'], changed: ['imageUrl'] });
+    fireEvent.click(screen.getByRole('button', { name: 'Save my choices' }));
+    await waitFor(() => expect(mockedChoose).toHaveBeenLastCalledWith(450, [
+      { field: 'name', membershipId: null }, { field: 'imageUrl', membershipId: 3045 },
+    ]));
+    expect(mockedEdit).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not choose another title read again in place of the one picked', () => {
+    const client = new QueryClient();
+    const drawn = (item: ReviewQueueItem) => (
+      <QueryClientProvider client={client}><SourcesCard item={item} onDone={vi.fn()} /></QueryClientProvider>
+    );
+    const { rerender } = render(drawn(TITLED));
+    fireEvent.click(radio(ARTICLE));
+    expect(radio(ARTICLE)).toBeChecked();
+    rerender(drawn({ ...TITLED, article_name: 'Rila monastic complex' }));
+    expect(radio(ARTICLE)).not.toBeChecked();
+    expect(radio('Name: UNESCO World Heritage Sites')).toBeChecked();
+  });
+
+  it('offers no title a source already gives, and none where the name is not asked', () => {
+    renderCard(vi.fn(), { ...RILA, article_name: 'Rila Monastery' } as ReviewQueueItem);
+    expect(screen.queryByRole('radio', { name: ARTICLE })).toBeNull();
+    renderCard(vi.fn(), { ...LIBERTY, article_name: 'Liberty Enlightening the World' } as ReviewQueueItem);
+    expect(screen.queryByRole('radio', { name: ARTICLE })).toBeNull();
   });
 
   it("marks the value Jev is sure of as suggested, with no figure, and chooses nothing for the curator", async () => {

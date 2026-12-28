@@ -1140,6 +1140,7 @@ export interface ExperiencesRow {
   address_en: string | null;
   address_origin: string | null;
   address_read_from: string | null;
+  article_name: string | null;
 }
 
 /** The table `find_site_links`. */

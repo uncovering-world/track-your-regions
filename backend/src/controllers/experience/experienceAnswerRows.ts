@@ -351,6 +351,7 @@ export interface ExperienceDetailRow extends PlacePosition, AddressRow {
   type: string | null;
   /** The base-layer leaf regions it is placed in, by name (`placeLeafRegionNamesSql`, ADR-0232 decision 5). */
   leaf_region_names: string[] | null;
+  article_name: string | null;
   image_url: string | null;
   image_credit: ImageCredit | null;
   metadata: Record<string, unknown> | null;
@@ -414,6 +415,7 @@ export function experienceDetailOf(
     description_adapted: row.description_adapted,
     type: row.type,
     leaf_region_names: row.leaf_region_names,
+    article_name: row.article_name,
     image_url: row.image_url,
     image_credit: creditOf(row.image_credit),
     metadata: row.metadata,
@@ -490,6 +492,7 @@ export interface SearchRow extends PlacePosition {
   gone: boolean;
   missing_since: Date | null;
   relevance: number;
+  also_called: string | null;
   in_tail: boolean;
   no_longer: (NoLongerMark & { kind_id: number; kind_name: string }) | null;
   regions: ExperienceRegionRef[];
@@ -515,6 +518,7 @@ export function searchResultOf(row: SearchRow): ExperienceSearchResult {
     missing_since: iso(row.missing_since),
     ...positionOf(row),
     relevance: row.relevance,
+    also_called: row.also_called,
     in_tail: row.in_tail,
     no_longer: row.no_longer && {
       kind_id: row.no_longer.kind_id, kind_name: row.no_longer.kind_name, cause: row.no_longer.cause,

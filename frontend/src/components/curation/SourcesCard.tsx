@@ -18,9 +18,12 @@
  * hold one value are one choice: picking either picks the value. A kind that
  * refused the place is no source of it and is not on the card
  * (`placeViewsSql`, #2212).
+ *
+ * A contested name has one more choice under its values: the title of the
+ * place's English article, where no source gives it (#3476).
  */
 
-import { useState, type ReactNode } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import { alpha, type Theme } from '@mui/material/styles';
 import { Box, Card, CardContent, Link, Stack, Typography } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
@@ -29,6 +32,7 @@ import { chooseSourceViews, suggestSourceViews } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { useReviewAnswer } from '../../hooks/useReviewAnswer';
+import { offeredArticleName } from '../../utils/articleName';
 import { distanceLabel } from '../../utils/moveDescription';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl, wikipediaTitleWords } from '../../utils/wikidataLinks';
@@ -40,10 +44,11 @@ import { VIEW_FIELD_WORD } from './feed/rowSpecific';
 import { minuteCellSize } from './minuteCell';
 import { ItemHeader } from './queueCard';
 import { JEV_SURE, JevReading } from './JevReading';
-import { SAID } from './selection/answerWords';
+import { namedSaid, SAID } from './selection/answerWords';
 import { sourceIdHref, worldHeritagePartsHref } from './SourceId';
 import { kindsOf, recordsOf, viewGroups, type SourceView, type SourceViewField, type ViewGroup } from './sourceGroups';
 import { PictureClassMark } from './PictureClassMark';
+import { useNamedAnswer } from './useNamedAnswer';
 import { placeInSentence } from '@tyr/shared/commemorates';
 
 type QuietField = NonNullable<ReviewQueueItem['quiet_fields']>[number];
@@ -204,10 +209,11 @@ function BothPoints({ name, placeId, groups, onKeep, pending }: {
 }
 
 /** What the curator is told once the answer landed. */
-function outcomeOf(name: string, changed: readonly SourceViewField['field'][]): string {
+function outcomeOf(name: string, changed: readonly SourceViewField['field'][], named: string | null): string {
   const place = placeInSentence(name, 'start');
-  if (changed.length === 0) return `${place}: keeps what readers see`;
-  return `${place}: now shows ${changed.map(field => VIEW_FIELD_WORD[field]).join(', ')} from the source you chose`;
+  if (changed.length === 0) return named ? namedSaid(named) : `${place}: keeps what readers see`;
+  const taken = `now shows ${changed.map(field => VIEW_FIELD_WORD[field]).join(', ')} from the source you chose`;
+  return named ? `${namedSaid(named)}, ${taken}` : `${place}: ${taken}`;
 }
 
 /** A small mark beside a value: "readers see this" in the tint, "suggested" in grey. */
@@ -260,6 +266,26 @@ function ViewCell({ field, view, group, chosen, suggested, experienceId, onPick 
   );
 }
 
+/** The one choice of a contested name that no source gives, across the sources' columns: the title of its English article. */
+function ArticleNameChoice({ title, experienceId, columns, chosen, onPick }: {
+  title: string; experienceId: number; columns: number; chosen: boolean; onPick: () => void;
+}) {
+  return (
+    <tr>
+      <Box component="td" colSpan={columns} sx={{ ...cell, pt: 0 }}>
+        <Box component="label" sx={{ display: 'inline-flex', gap: 0.75, alignItems: 'flex-start', cursor: 'pointer' }}>
+          <Box component="input" type="radio" name={`${experienceId}-name`} checked={chosen} onChange={onPick}
+            aria-label="Name: the title of its English Wikipedia article" sx={{ mt: 0.5, flex: 'none' }} />
+          <Box>
+            {title}
+            <Box component="span" sx={{ ...SMALL, display: 'block', color: 'text.secondary' }}>the title of its English Wikipedia article</Box>
+          </Box>
+        </Box>
+      </Box>
+    </tr>
+  );
+}
+
 const cell = {
   py: 1.25, pr: 1.5, verticalAlign: 'top', textAlign: 'left', borderBottom: 1, borderColor: 'divider',
 } as const;
@@ -276,8 +302,19 @@ export function SourcesCard({ item, onDone }: {
   const readersSee = Object.fromEntries(
     fields.map(field => [field.field, field.views.find(view => view.shown)?.membership_id ?? null]),
   );
-  const [chosen, setChosen] = useState<Record<string, number | null>>(readersSee);
-  const changes = fields.filter(field => {
+  // Only the curator's own picks are held: the rest follows the place as it is read again, so a
+  // name written by an answer whose second half was refused is not chosen away by the next one.
+  const [ownPicks, setOwnPicks] = useState<Record<string, number>>({});
+  const chosen: Record<string, number | null> = { ...readersSee, ...ownPicks };
+  // The title of its English article, where the name is asked and nobody gives that one, and whether it is the name chosen.
+  const names = fields.find(field => field.field === 'name');
+  const articleName = names ? offeredArticleName(item.article_name, [item.name, ...names.views.map(view => view.value)]) : null;
+  // The title itself is held: another one, read again after the article's address changed, is not the one picked.
+  const [pickedTitle, setPickedTitle] = useState<string | null>(null);
+  const ownName = pickedTitle === articleName ? articleName : null;
+  const picked = (field: string, membershipId: number) => chosen[field] === membershipId && !(field === 'name' && ownName);
+  const changes = (ownName ? 1 : 0) + fields.filter(field => {
+    if (field.field === 'name' && ownName) return false;
     const pick = chosen[field.field];
     return pick != null && !field.views.find(view => view.membership_id === pick)?.shown;
   }).length;
@@ -286,17 +323,21 @@ export function SourcesCard({ item, onDone }: {
   // to send are handed in, since a pin on the map answers with the choices as they
   // stand plus its own point, before the state has moved.
   const answer = useReviewAnswer({ placeId: item.id, onDone });
-  const save = (picks: Record<string, number | null>, said: string) => answer.press({
-    send: () => chooseSourceViews(item.id, fields.map(field => ({
-      field: field.field, membershipId: picks[field.field] ?? null,
-    }))),
-    said,
-    outcome: data => outcomeOf(item.name, data.changed),
-  });
+  const naming = useNamedAnswer(item.id, onDone);
+  const save = (picks: Record<string, number | null>, said: string, named = ownName) => {
+    // A name no source gives is the place's own, so its choice names no source and keeps it.
+    const choose = () => chooseSourceViews(item.id, fields.map(field => ({
+      field: field.field, membershipId: named && field.field === 'name' ? null : picks[field.field] ?? null,
+    })));
+    answer.press({
+      send: () => (named ? naming(named, choose) : choose()),
+      said,
+      outcome: data => outcomeOf(item.name, data.changed, named),
+    });
+  };
   const keepPoint = (membershipId: number) => {
-    const picks = { ...chosen, location: membershipId };
-    setChosen(picks);
-    save(picks, SAID.saved);
+    setOwnPicks(previous => ({ ...previous, location: membershipId }));
+    save({ ...chosen, location: membershipId }, SAID.saved);
   };
 
   // Jev's suggestion, where this deployment asks Jev (#1260): a mark where it is
@@ -314,7 +355,14 @@ export function SourcesCard({ item, onDone }: {
       .find(one => one.field === field && group.views.some(view => view.membership_id === one.membershipId))?.confidence;
     return confidence !== undefined && confidence >= JEV_SURE ? confidence : undefined;
   };
-  const pick = (field: string, membershipId: number) => setChosen(previous => ({ ...previous, [field]: membershipId }));
+  const pick = (field: string, membershipId: number) => {
+    setOwnPicks(previous => ({ ...previous, [field]: membershipId }));
+    if (field === 'name') setPickedTitle(null);
+  };
+  const pickArticleName = () => {
+    setOwnPicks(({ name: _source, ...others }) => others);
+    setPickedTitle(articleName);
+  };
   const quiet = quietLine(item.quiet_fields ?? [], columns.length);
 
   return (
@@ -339,9 +387,12 @@ export function SourcesCard({ item, onDone }: {
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ field, groups }) => (
-                <tr key={field.field}>
-                  <Box component="th" scope="row" sx={{ ...cell, fontWeight: 600 }}>
+              {rows.map(({ field, groups }) => {
+                const offered = field.field === 'name' ? articleName : null;
+                return (
+                <Fragment key={field.field}>
+                <tr>
+                  <Box component="th" scope="row" rowSpan={offered ? 2 : undefined} sx={{ ...cell, fontWeight: 600 }}>
                     <Typography variant="body2" component="span" sx={{ fontWeight: 600 }}>{FIELD_LABEL[field.field]}</Typography>
                     {field.field === 'location' && field.metres != null && (
                       <Box component="span" sx={{ ...SMALL, display: 'block', fontWeight: 400, color: 'text.secondary' }}>
@@ -356,13 +407,13 @@ export function SourcesCard({ item, onDone }: {
                     const view = field.views.find(one => recordKey(one) === column.key);
                     const group = view && groups.find(one => one.views.includes(view));
                     return (
-                      <Box component="td" key={column.key} sx={cell}>
+                      <Box component="td" key={column.key} sx={offered ? { ...cell, borderBottom: 0 } : cell}>
                         {view && group ? (
                           <ViewCell
                             field={field.field}
                             view={view}
                             group={group}
-                            chosen={group.views.some(one => one.membership_id === chosen[field.field])}
+                            chosen={group.views.some(one => picked(field.field, one.membership_id))}
                             suggested={suggestedFor(field.field, group)}
                             experienceId={item.id}
                             onPick={() => pick(field.field, group.lead.membership_id)}
@@ -372,7 +423,15 @@ export function SourcesCard({ item, onDone }: {
                     );
                   })}
                 </tr>
-              ))}
+                {offered && (
+                  <ArticleNameChoice
+                    title={offered} experienceId={item.id} columns={columns.length}
+                    chosen={ownName !== null} onPick={pickArticleName}
+                  />
+                )}
+                </Fragment>
+                );
+              })}
             </tbody>
           </Box>
         </Box>
@@ -382,7 +441,7 @@ export function SourcesCard({ item, onDone }: {
         <AnswerRefusal reason={answer.refusal} />
         {/* Current first, and neither coloured (#2650). */}
         <Stack direction="row" spacing={1} sx={{ mt: 2 }} flexWrap="wrap" useFlexGap>
-          <AnswerButton variant="outlined" color="inherit" busy={answer.busy} onClick={() => { setChosen(readersSee); save(readersSee, SAID.keptCurrent); }}>
+          <AnswerButton variant="outlined" color="inherit" busy={answer.busy} onClick={() => { setOwnPicks({}); setPickedTitle(null); save(readersSee, SAID.keptCurrent, null); }}>
             Keep what readers see
           </AnswerButton>
           <AnswerButton variant="outlined" color="inherit" busy={answer.busy} disabled={changes === 0} onClick={() => save(chosen, SAID.saved)}>

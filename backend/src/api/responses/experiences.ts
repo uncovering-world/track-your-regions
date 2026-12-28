@@ -581,6 +581,7 @@ export const ExperienceDetail = z.strictObject({
     'The base-layer leaf regions the place is placed in, by name: what a curator\'s place line and the search hint'
     + ' say of where it is, "Hovedstaden, Skåne" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none.',
   ),
+  article_name: z.string().nullable().describe('The title of its English Wikipedia article, its disambiguating bracket left out: a name a curator may choose, never the shown one by itself (#3476). Null where it links none.'),
   image_url: z.string().nullable(),
   image_credit: ImageCredit.nullable()
     .describe("Whose photograph the picture is, off the place's metadata, as every list sends it beside `image_url`."),
@@ -749,6 +750,7 @@ export const ExperienceSearchResult = z.strictObject({
     + ' none of them.',
   ),
   relevance: z.number(),
+  also_called: z.string().nullable().describe('The title of its English Wikipedia article, only where that name answered the query and the shown one did not: "Sagrada Família" for the Basilica and Expiatory Church of the Holy Family (#3476).'),
   in_tail: z.boolean().describe(
     'Whether a crowded city crowds the place out of every list it is in (ADR-0172): ten better-known places of its kind'
     + ' and type lie within 10 km, or a curator who weighed them keeps it in the shadow (ADR-0180). It is opened from'
@@ -897,16 +899,3 @@ export const NewBadgesSeen = z.strictObject({
   recorded: z.array(z.number().int()).describe('The objects whose first impression this call recorded. Only the first is kept.'),
 }).describe('Which New chips were recorded as shown.');
 export type NewBadgesSeen = z.infer<typeof NewBadgesSeen>;
-
-export const WikipediaEdition = z.strictObject({
-  article: z.string().describe('The English article asked about, as the catalogue links it.'),
-  url: z.string().describe('The same item\'s article in the first of the reader\'s languages its item has.'),
-  language: z.string().describe('That article\'s language, as the reader named it: `ru`, `de`, `zh-classical`.'),
-}).describe('An English article\'s edition in a reader\'s language (#2209).');
-
-export const WikipediaEditions = z.strictObject({
-  editions: z.array(WikipediaEdition).describe(
-    'One entry per English article asked about whose item has an article in one of the reader\'s languages ahead of English; an article without one is left out, and its English link stands.',
-  ),
-}).describe('Which edition each English article opens in for a reader\'s languages, first choice first (#2209).');
-export type WikipediaEditions = z.infer<typeof WikipediaEditions>;

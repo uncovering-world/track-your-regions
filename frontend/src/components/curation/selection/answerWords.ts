@@ -368,6 +368,11 @@ export const SAID = {
   kept: 'Kept',
 } as const;
 
+/** The line for a place given a name that is neither the one it had nor the one proposed. */
+export function namedSaid(name: string): string {
+  return `Named “${name}”`;
+}
+
 /** The line for an arrival put into the kind it belongs in: moved there, or added there as well. */
 export function movedToKind(kindName: string, stays = false): string {
   return `${stays ? 'Added to' : 'Moved to'} ${kindName}`;

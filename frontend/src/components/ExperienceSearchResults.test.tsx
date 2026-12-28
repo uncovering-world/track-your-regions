@@ -15,6 +15,15 @@ const answer = (id: number, name: string, inTail: boolean) => ({
   source_membership: 'present', gone: false, missing_since: null, regions: [LAZIO],
 }) as unknown as ExperienceSearchResult;
 
+describe('a place found by its second name (#3476)', () => {
+  it('says which name answered, and only on that row', () => {
+    const basilica = { ...answer(1, 'Basilica and Expiatory Church of the Holy Family', false), also_called: 'Sagrada Família' };
+    render(<ExperienceSearchResults results={[basilica, answer(2, 'Santa Sabina', false)]} worldViewId={5} onSelect={vi.fn()} />);
+    expect(screen.getAllByText(/Also called/)).toHaveLength(1);
+    expect(screen.getByRole('button', { name: /Holy Family/ })).toHaveTextContent('Also called Sagrada Família');
+  });
+});
+
 describe('the search mark of a shadowed place', () => {
   it('marks a place the list leaves out, and only that one', () => {
     render(
