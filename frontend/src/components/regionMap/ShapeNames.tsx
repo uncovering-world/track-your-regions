@@ -52,8 +52,11 @@ export function shapeNames(mode: keyof typeof MAP, [lng, lat]: Middle): SymbolLa
   };
 }
 
-/** A raster is shown from half a zoom before its own, and the picture of zoom 6 holds no line (`LINES_FROM` in `draw.py`). */
-const LINES_FROM = 5.5;
+/**
+ * The picture of zoom 6 holds no line (`LINES_FROM` in `draw.py`). A raster is shown from half a zoom before its
+ * own, and in the middle of the screen MapLibre asks for it 0.08 sooner still (`createCalculateTileZoomFunction`).
+ */
+const LINES_FROM = 5.4;
 /** Past the streets' first zoom these lines give way to the streets' own water, once that has had time to come. */
 const LINES_TO = STREETS_FROM + 0.6;
 
