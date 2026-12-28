@@ -14,7 +14,7 @@ import type {
   Experience as ListedExperience, ExperienceDetail, ExperienceKinds, ExperienceLocationsResponse, ExperiencePicture,
   ExperienceSearch, ExperiencesByRegionResponse as ListedRegionResponse, ExperienceTreasuresResponse, GroundShape, ImageCredit,
   ListedImageCredit, NewBadgesSeen, NoLongerExperience as ListedNoLonger, NotYetExperience as ListedNotYet,
-  PastRegionListResponse as ListedPastRegionResponse, PlaceGround, RegionExperienceCounts,
+  PastRegionListResponse as ListedPastRegionResponse, PlaceCard as ListedPlaceCard, PlaceGround, RegionExperienceCounts,
   RegionExperienceLocation as ListedRegionLocation, RegionExperienceLocationsResponse as ListedRegionLocationsResponse,
   RegionGroundsResponse, RegionTailResponse as ListedRegionTailResponse, SiteFindsResponse,
 } from './client.generated';
@@ -23,7 +23,7 @@ import {
   getExperiencesByIdTreasures,
   getExperiencesByRegionByRegionId, getExperiencesByRegionByRegionIdGrounds, getExperiencesByRegionByRegionIdLocations,
   getExperiencesByRegionByRegionIdTail, getExperiencesKinds,
-  getExperiencesByRegionByRegionIdTailCounts,
+  getExperiencesByRegionByRegionIdTailCounts, getExperiencesCards,
   getExperiencesRegionCounts, getExperiencesSearch, postExperiencesNewBadgesSeen,
   postUsersMePastListsRegionCounts, postUsersMePastListsRegionsByRegionId,
 } from './client.generated';
@@ -171,6 +171,8 @@ export async function fetchExperiencesByRegion(
     kindId?: number;
     /** The places with a pin in this view, `west > east` across the antimeridian, and their count; the region's where absent. */
     box?: GroundsQuery['box'];
+    /** How many places with a picture, the best known first, come with it and their line; every one where absent (`usePlaceCard` reads the rest). */
+    cards?: number;
   }
 ): Promise<ExperiencesByRegionResponse> {
   // Each is sent only when it moves off the route's default.
@@ -180,10 +182,20 @@ export async function fetchExperiencesByRegion(
     offset: options?.offset || undefined,
     kindId: options?.kindId,
     bbox: options?.box && bboxOf(options.box),
+    cards: options?.cards,
   });
   return {
     ...list, experiences: list.experiences.map(withFilePage), noLonger: list.noLonger.map(withFilePage), ...heldPortraits(list),
   } as ExperiencesByRegionResponse;
+}
+
+/** What a row of the list is drawn with, read apart from it (#3718). */
+export type PlaceCard = Held<ListedPlaceCard>;
+
+/** The cards of up to `PLACE_CARDS_MAX` places; one nobody is offered any more has none. */
+export async function fetchPlaceCards(ids: readonly number[]): Promise<PlaceCard[]> {
+  const { cards } = await getExperiencesCards({ ids: ids.join(',') });
+  return cards.map(withFilePage) as PlaceCard[];
 }
 
 /**

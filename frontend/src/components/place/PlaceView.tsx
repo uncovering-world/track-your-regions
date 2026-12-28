@@ -9,6 +9,7 @@ import { useAuth } from '../../hooks/useAuth';
 import { useExperienceContext } from '../../hooks/useExperienceContext';
 import { subscribeToHoverTarget, useHoverActions } from '../../hooks/useHoverContext';
 import { useNavigation } from '../../hooks/useNavigation';
+import { usePlaceCard } from '../../hooks/usePlaceCard';
 import { usePinVisits, useVisitedExperiences, useVisitWritePending } from '../../hooks/useVisitedExperiences';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { scrollToCenter } from '../../utils/scrollUtils';
@@ -65,7 +66,8 @@ function PlaceOnItsWay() {
   );
 }
 
-function OpenPlace({ place, scrollRef }: { place: Experience; scrollRef: RefObject<HTMLDivElement | null> }) {
+function OpenPlace({ place: listed, scrollRef }: { place: Experience; scrollRef: RefObject<HTMLDivElement | null> }) {
+  const { place, waits } = usePlaceCard(listed);
   const {
     regionId, curatesRegion, selectedPointId, openPoint, closePoint, dropPoint,
   } = useExperienceContext();
@@ -135,6 +137,7 @@ function OpenPlace({ place, scrollRef }: { place: Experience; scrollRef: RefObje
       ) : (
         <PlacePage
           experience={place}
+          cardWaits={waits}
           mark={markOf(place)}
           locations={locations}
           locationsResolved={locationsResolved}

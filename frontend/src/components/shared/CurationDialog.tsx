@@ -134,13 +134,15 @@ interface CurationDialogProps {
  * typed and not yet saved has no credit until the save resolves one
  * (`PATCH /experiences/:id/edit` writes `metadata.imageCredit` beside
  * `image_url`), and a credit under somebody else's photograph names a person
- * for a picture that is not theirs. Read off the row, which every list this
- * dialog opens from sends beside `image_url` (the region list's `Experience`).
+ * for a picture that is not theirs. So both are read off one `stored`: the row,
+ * or the detail read where a long list came without the row's picture (ADR-0342).
  */
-function creditForPreview(editImageUrl: string, row: CurationTarget): ImageCredit | null {
-  if (editImageUrl !== (row.image_url || '')) return null;
-  return row.image_credit;
+function creditForPreview(editImageUrl: string, stored: StoredPicture | undefined): ImageCredit | null {
+  if (editImageUrl !== (stored?.image_url || '')) return null;
+  return stored?.image_credit ?? null;
 }
+
+type StoredPicture = Pick<CurationTarget, 'image_url' | 'image_credit'>;
 
 /** What the edit form holds, named by the request body's keys (ADR-0076). */
 type EditFields = Required<Pick<Parameters<typeof editExperience>[1],
@@ -241,20 +243,21 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
     staleTime: 300_000,
   });
 
-  // The stored values. The description and the two links arrive with the
-  // detail read, and the form moves them in only where the curator has not
+  // The stored values. The description, the two links, and the line and the picture
+  // a long list came without (ADR-0342) arrive with the detail read, and the form moves them in only where the curator has not
   // typed; the description's field waits for it. The name is compared and sent
   // as the endpoint stores it (`tidyLabel`, #835), and an emptied one, which
   // the endpoint refuses, holds the save back.
   const metadata = detailQuery.data?.metadata;
   const stored: PlaceText = detailQuery.data ?? null;
+  const storedPicture: StoredPicture | undefined = experience?.image_url ? experience : detailQuery.data;
   const form = useEditForm<EditFields>({
     initial: {
       name: experience?.name ?? '',
-      subtitle: experience?.subtitle ?? '',
+      subtitle: experience?.subtitle ?? detailQuery.data?.subtitle ?? '',
       description: stored?.description ?? '',
       type: experience?.type ?? '',
-      imageUrl: experience?.image_url ?? '',
+      imageUrl: storedPicture?.image_url ?? '',
       websiteUrl: text(metadata?.website),
       wikipediaUrl: text(metadata?.wikipediaUrl),
       // The line readers are shown, so saving it untouched is no change and claims nothing (ADR-0312).
@@ -511,7 +514,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
                 emptied box draws nothing: the picture is the field's value, and
                 the removal readers get is the removal the curator sees. */}
             {imageUrl && (
-              <PictureWithCredit url={imageUrl} credit={creditForPreview(imageUrl, experience)} alt="Picture preview" />
+              <PictureWithCredit url={imageUrl} credit={creditForPreview(imageUrl, storedPicture)} alt="Picture preview" />
             )}
           </Box>
           <TextField

@@ -18,7 +18,7 @@
 
 import { useCallback, useMemo, useState } from 'react';
 import { useQueries, type UseQueryResult } from '@tanstack/react-query';
-import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
+import { CARDS_WITH_LIST, WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import { fetchExperiencesByRegion, type Experience } from '../api/experiences';
 import { queryKeys } from '../api/queryKeys';
 import { boxCovers } from '../components/experienceMarkers/groundsView';
@@ -69,7 +69,7 @@ export function useRowsInView({ regionId, view, asked }: {
   const answers = useQueries({
     queries: boxes.map(asking => ({
       queryKey: queryKeys.experiences.byRegionInView(regionId, asking),
-      queryFn: () => fetchExperiencesByRegion(regionId!, { includeChildren: false, limit: WHOLE_REGION_LIMIT, box: asking }),
+      queryFn: () => fetchExperiencesByRegion(regionId!, { includeChildren: false, limit: WHOLE_REGION_LIMIT, box: asking, cards: CARDS_WITH_LIST }),
       staleTime: 300_000,
     })),
     combine,

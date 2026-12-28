@@ -22,7 +22,7 @@
  */
 
 import { createContext, useContext, useMemo, useRef, useSyncExternalStore, type ReactNode } from 'react';
-import type { ImageCredit } from '../api/experiences';
+import type { Experience, ImageCredit } from '../api/experiences';
 import type { RowMarks } from '../components/shared/OpeningMarks';
 
 export interface HoverPreview {
@@ -53,6 +53,8 @@ export interface HoverPreview {
    */
   marks?: RowMarks;
   imageUrl: string | null;
+  /** The place's row, where the list left its line and picture to be read apart: the card reads them (`usePlaceCard`). */
+  apart?: Experience;
   /** Whose photograph it is. Carried with the picture, because the card shows one. */
   imageCredit: ImageCredit | null;
   /**

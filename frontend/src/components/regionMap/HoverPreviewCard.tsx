@@ -19,6 +19,7 @@ import type * as maplibregl from 'maplibre-gl';
 import { Box, Typography, alpha, keyframes } from '@mui/material';
 import type { MapRef } from 'react-map-gl/maplibre';
 import { useHoverSelector, type HoverPreview } from '../../hooks/useHoverContext';
+import { useWholePreview } from './useWholePreview';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
@@ -43,6 +44,8 @@ const cardIn = keyframes`
 `;
 
 const WIDTH = 260;
+/** The height a picture is given while it is on its way: that of most of them, three high to four or five wide. */
+const FRAME = 172;
 const EDGE = 16;
 /** The tallest the card gets with its picture, and the ring round a dot. */
 const TALLEST = 340;
@@ -104,12 +107,14 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
   // The store holds this object, so the selector hands back the same reference
   // until the preview itself changes — which is what keeps the card still while
   // the pointer crosses places of the object it already describes.
-  const hoverPreview = useHoverSelector(s => s.hoverPreview);
+  const { preview: hoverPreview, waits } = useWholePreview(useHoverSelector(s => s.hoverPreview));
 
   // Held as *which* picture failed, not as a flag: this card stays mounted while
   // the pointer crosses objects, so a flag would blank every picture after the
   // first refusal — and four of these URLs in five refuse (#557).
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  // The picture that has come: until then its frame is kept, or the words under it would jump up and back.
+  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
   const image = useMemo(() => {
     if (!hoverPreview) return null;
     const imageUrl = extractImageUrl(hoverPreview.imageUrl);
@@ -155,6 +160,7 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
         animation: `${cardIn} 170ms cubic-bezier(0.2, 0.8, 0.2, 1) 100ms backwards`,
       }}
     >
+      {waits && !image && <Box data-frame="" sx={{ height: FRAME, backgroundColor: 'action.hover' }} />}
       {image && (
         <Box
           component="img"
@@ -167,10 +173,12 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
           sx={{
             width: '100%',
             maxHeight: 180,
+            minHeight: loadedUrl === image ? undefined : FRAME,
             objectFit: 'contain',
             display: 'block',
             backgroundColor: 'action.hover',
           }}
+          onLoad={() => setLoadedUrl(image)}
           onError={() => setFailedUrl(image)}
         />
       )}
@@ -179,7 +187,7 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
             first one's picture, and a click asks which (#2776). */}
         {hoverPreview.placesHere && hoverPreview.placesHere.length > 1
           ? <GroundPlacesList places={hoverPreview.placesHere} />
-          : <OnePlace preview={hoverPreview} />}
+          : <OnePlace preview={hoverPreview} waits={waits} />}
         {/* The largest picture the map ever shows, so the licence condition
             applies here as much as on the detail panel: the author is named
             wherever the work appears. */}
@@ -198,12 +206,13 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
 }
 
 /** The card's body for one place: what a pin's hover names. */
-function OnePlace({ preview: hoverPreview }: { preview: HoverPreview }) {
+function OnePlace({ preview: hoverPreview, waits }: { preview: HoverPreview; waits: boolean }) {
   const { title, under } = hoverPreview.words ?? { title: hoverPreview.experienceName, under: hoverPreview.locationName };
   return (
     <>
       <PlaceTitleLine name={title} variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2 }} />
       <PlaceSubtitle subtitle={hoverPreview.subtitle} saysWho={hoverPreview.saysWho} />
+      {waits && hoverPreview.subtitle === null && hoverPreview.apart?.subtitle === undefined && <Typography aria-hidden variant="caption" sx={{ lineHeight: 1.3 }}>{'\u00a0'}</Typography>}
       {under && (
         // Two lines, since a World Heritage site's name is long and this is where a part says it.
         <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1.3, display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2, overflow: 'hidden', overflowWrap: 'anywhere' }}>

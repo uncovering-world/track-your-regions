@@ -60,13 +60,14 @@ const written = (location: ExperienceLocation, regionPath: string): ExperienceLo
   wikidata_item: null, is_part: true, unread: false, refused: false, joined_list: null,
 });
 
-function card(client: QueryClient, onCurate?: () => void) {
+function card(client: QueryClient, onCurate?: () => void, cardWaits = false) {
   render(
     <MemoryRouter>
       <QueryClientProvider client={client}>
         <HoverProvider>
           <PlacePage
             experience={SITE_ROW}
+            cardWaits={cardWaits}
             locations={PINS}
             locationsResolved
             isLocationVisited={() => false}
@@ -117,6 +118,12 @@ describe("an open card's own reads (#657)", () => {
     card(answeredClient());
     expect(screen.getByText(PARAGRAPH)).toBeInTheDocument();
     expect(screen.getByText('Text:', { exact: false })).toHaveTextContent('UNESCO World Heritage Centre');
+  });
+
+  it('opens once: not before the line and the picture its list left out have come (#3718)', () => {
+    card(answeredClient(), undefined, true);
+    expect(screen.getByTestId('place-on-its-way')).toBeInTheDocument();
+    expect(screen.queryByText(PARAGRAPH)).toBeNull();
   });
 
   it('writes where a part outside the region lies from the read asked about the region', () => {

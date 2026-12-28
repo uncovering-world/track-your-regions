@@ -29,6 +29,7 @@ import {
 } from './groundPointer';
 import type { MarkerData } from './buildMarkers';
 import { dotWords } from './dotWords';
+import { apartOf } from '../../hooks/usePlaceCard';
 import type { HoverPreview } from '../../hooks/useHoverContext';
 import type { Experience, ExperienceLocation } from '../../api/experiences';
 import { placeKindNames } from '../../utils/placeKinds';
@@ -52,6 +53,7 @@ function previewOfMarker(marker: MarkerData, at: [number, number]): HoverPreview
     findsCount: marker.experience.finds_count,
     marks: marksOfRow(marker.experience),
     castGroup: marker.experience.cast_group,
+    ...apartOf(marker.experience),
     ...pointPicture(marker.experience, marker.location),
     longitude: at[0],
     latitude: at[1],
@@ -72,7 +74,8 @@ function previewOfPlace(exp: Experience, at: [number, number]): HoverPreview {
     findsCount: exp.finds_count,
     marks: marksOfRow(exp),
     castGroup: exp.cast_group,
-    imageUrl: exp.image_url,
+    ...apartOf(exp),
+    imageUrl: exp.image_url ?? null,
     imageCredit: exp.image_credit ?? null,
     longitude: at[0],
     latitude: at[1],
@@ -275,6 +278,7 @@ export function useMarkerInteractions({
         findsCount: exp.finds_count,
         marks: marksOfRow(exp),
         castGroup: exp.cast_group,
+        ...apartOf(exp),
         ...pointPicture(exp, point),
         longitude: coordinates[0],
         latitude: coordinates[1],

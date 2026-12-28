@@ -19,11 +19,11 @@ export interface PointPicture {
 }
 
 export function pointPicture(
-  object: { image_url: string | null; image_credit?: ImageCredit | null },
+  object: { image_url?: string | null; image_credit?: ImageCredit | null },
   point: Pick<ExperienceLocation, 'image_url' | 'image_credit'> | null | undefined,
 ): PointPicture {
   if (point?.image_url) {
     return { imageUrl: point.image_url, imageCredit: point.image_credit ?? null, pictureOfObject: false };
   }
-  return { imageUrl: object.image_url, imageCredit: object.image_credit ?? null, pictureOfObject: Boolean(point) };
+  return { imageUrl: object.image_url ?? null, imageCredit: object.image_credit ?? null, pictureOfObject: Boolean(point) };
 }

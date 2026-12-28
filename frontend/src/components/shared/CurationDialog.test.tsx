@@ -795,6 +795,12 @@ describe('CurationDialog showing the picture it edits', () => {
     expect(screen.getByText('CC BY 2.0')).toBeInTheDocument();
   });
 
+  it('shows the line, the picture and its credit of a place opened before its list had read them (#3718)', async () => {
+    mockedDetail.mockResolvedValue({ ...onCommons, ...BAMIYAN_TEXT, ...SHAPE_READ, subtitle: 'valley in Afghanistan', metadata: {} });
+    renderDialog({ ...bamiyan, subtitle: undefined, image_url: undefined, image_credit: undefined } as unknown as Experience);
+    expect(await Promise.all([...['valley in Afghanistan', COMMONS_PICTURE].map(value => screen.findByDisplayValue(value)), screen.findByText('CC BY 2.0')])).toHaveLength(3);
+  });
+
   it('draws nothing once the box is emptied — no frame, and no credit under it', () => {
     renderDialog(onCommons);
 

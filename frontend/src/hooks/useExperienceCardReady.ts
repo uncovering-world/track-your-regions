@@ -62,6 +62,8 @@ export function useExperienceCardReady(
    * would grow lines under the reader.
    */
   asksPlacesIn?: number | null,
+  /** The row's own line and picture are still being read (ADR-0342): its picture is not known to be none. */
+  cardWaits = false,
 ): boolean {
   // Same keys the card itself reads, so this starts the requests rather than
   // duplicating them, and the card finds them done.
@@ -112,5 +114,5 @@ export function useExperienceCardReady(
 
   if (!enabled) return false;
   if (capReached) return true;
-  return !details.isPending && !contents.isPending && findsSettled && placesSettled && imageSettled && locationsSettled;
+  return !cardWaits && !details.isPending && !contents.isPending && findsSettled && placesSettled && imageSettled && locationsSettled;
 }

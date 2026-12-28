@@ -120,7 +120,7 @@ export function ExperienceCard({
   else if (experience.has_parts) count = wholeCountLabel(experience.leaf_count, progress, showCheckbox);
   else if (experience.location_count > 1) count = placesCount(experience.location_count);
   const isRejected = experience.is_rejected;
-  const imageUrl = extractImageUrl(experience.image_url);
+  const imageUrl = extractImageUrl(experience.image_url ?? null);
   // The kind's colour, refined by the type where the types are told apart —
   // one rule for the card's edge, its chip and its pin (#814).
   const colors = experienceColors(experience.kind_id, experience.type);
