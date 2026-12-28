@@ -15,7 +15,7 @@ describe('how an act of the trail is taken back', () => {
     const silent = CURATION_LOG_ACTIONS.filter(action => note(action) === null);
     // Sent with no details, these still have their button.
     expect([...silent].sort()).toEqual(
-      ['admission_changed', 'arrival_refused', 'kept_out', 'series_question_answered']);
+      ['admission_changed', 'arrival_refused', 'kept_out', 'series_question_answered', 'work_placed']);
   });
 
   it('is silent where the row has the button', () => {

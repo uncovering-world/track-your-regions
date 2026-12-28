@@ -31,6 +31,7 @@ export type TakeBack =
   | { of: 'rejection'; regionId: number }
   | { of: 'contents'; membershipId: number | null; recordIds: number[]; treasureIds: number[] }
   | { of: 'listing' }
+  | { of: 'work'; logId: number }
   | { of: 'edit'; logId: number; label: string; partId?: number };
 
 /** What the rules read of a row of the place's log. */
@@ -126,9 +127,9 @@ export function editNote({ action, details }: Pick<LogRow, 'action' | 'details'>
 }
 
 /**
- * The three families whose act stands until a later one on the same thing: a
- * place rejected from a region, points and works turned down, and a place
- * recorded as dropped by its source. Of the points and works, those a later act
+ * The families whose act stands until a later one on the same thing: a place
+ * rejected from a region, points and works turned down, a work a curator
+ * placed, and a place recorded as dropped by its source. Of the points and works, those a later act
  * has not asked about again are left.
  */
 function plainAnswer(entry: LogRow, log: readonly LogRow[], placeId: number): TakeBack | null {
@@ -137,6 +138,7 @@ function plainAnswer(entry: LogRow, log: readonly LogRow[], placeId: number): Ta
     return left && { of: 'contents', membershipId: entry.membership_id, ...left };
   }
   if (log.some(row => row.id > entry.id && settles(entry, row, placeId))) return null;
+  if (entry.action === 'work_placed') return { of: 'work', logId: entry.id };
   // A region deleted since took the rejection with it.
   if (entry.action === 'rejected' && entry.region_id !== null) return { of: 'rejection', regionId: entry.region_id };
   return placeListingEnded(entry) ? { of: 'listing' } : null;
@@ -164,6 +166,7 @@ export function takeBackLabel(act: TakeBack): string {
   if (act.of === 'keep-out') return act.arrival ? 'Put it back and publish' : 'Put it back';
   if (act.of === 'rejection') return 'Unreject';
   if (act.of === 'contents') return 'Ask again';
+  if (act.of === 'work') return 'Take off';
   if (act.of === 'listing') return 'Take the verdict back';
   if (act.of === 'edit') return act.label;
   if (act.of !== 'item') return 'Take back this answer';
@@ -210,6 +213,8 @@ const SETTLED: Partial<Record<CurationLogAction, string>> = {
   rejected: 'Rejected again',
   contents_refused: 'Turned down again',
   marked_former: 'Recorded again',
+  work_taken_off: 'Taken off',
+  work_placed: 'Added again',
 };
 
 const detail = (row: Pick<LogRow, 'details'>, key: string): unknown => (row.details as Record<string, unknown> | null)?.[key];
@@ -239,6 +244,8 @@ function settles(entry: LogRow, other: LogRow, placeId: number): boolean {
       return mine !== null && answered !== null
         && (mine.recordIds.some(id => answered.recordIds.includes(id)) || mine.treasureIds.some(id => answered.treasureIds.includes(id)));
     }
+    case 'work_placed':
+      return other.folded_id === null && (other.action === 'work_placed' || other.action === 'work_taken_off') && same('workId');
     case 'marked_former':
       return other.folded_id === null && detail(other, 'membership') !== undefined
         && (other.action === 'state_restored' || other.action === 'marked_former');

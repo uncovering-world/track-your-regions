@@ -35,6 +35,7 @@ const REJECTED = row(12, 'rejected', { before: { assignment: 'auto', rejected: f
 const TURNED_DOWN = row(13, 'contents_refused', {
   locations: 1, treasureLinks: 2, refusedRecordIds: [31], refusedTreasureIds: [88, 89],
 }, { membership_id: 7101 });
+const PLACED = row(10, 'work_placed', { workId: 88, item: 'Q204221', name: 'Book of Kells' });
 const DROPPED = row(14, 'marked_former', { membership: { old: 'present', new: 'former' }, note: null });
 
 describe('what a row can take back', () => {
@@ -158,6 +159,15 @@ describe('an edit whose old values its row puts back', () => {
   });
 });
 
+describe('a work a curator placed', () => {
+  it('is taken off its place, until a later act on the same work', () => {
+    const other = row(20, 'work_taken_off', { workId: 89 });
+    expect(takeBacksOf(PLACED, [other, PLACED], PLACE)).toEqual([{ of: 'work', logId: PLACED.id }]);
+    expect(takeBacksOf(PLACED, [other, PLACED], PLACE).map(takeBackLabel)).toEqual(['Take off']);
+    expect(takeBacksOf(PLACED, [row(21, 'work_taken_off', { workId: 88 }), PLACED], PLACE)).toEqual([]);
+  });
+});
+
 describe('why a row has nothing left to take back', () => {
   it.each([
     [MERGED, row(20, 'merge_undone', { mergeId: 12 }), 'Undone'],
@@ -173,6 +183,8 @@ describe('why a row has nothing left to take back', () => {
     [REJECTED, row(20, 'removed_from_region', {}, { region_id: 310 }), 'Removed from region'],
     [TURNED_DOWN, row(20, 'contents_unrefused', { recordIds: [31], treasureIds: [88, 89] }), 'Asked again'],
     [DROPPED, row(20, 'state_restored', { membership: { old: 'former', new: 'present' } }), 'Verdict taken back'],
+    [PLACED, row(20, 'work_taken_off', { workId: 88 }), 'Taken off'],
+    [PLACED, row(20, 'work_placed', { workId: 88 }), 'Added again'],
     [KEPT_OUT, row(20, 'separated', { separationId: 9 }, { membership_id: 7101 }), 'Separated'],
     [KEPT_OUT, row(20, 'merged', { mergeId: 30, survivorId: 1, foldedId: PLACE }), 'Merged into another place'],
   ])('names the act that settled $action', (entry, later, did) => {

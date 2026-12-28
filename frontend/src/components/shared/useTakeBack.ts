@@ -58,6 +58,7 @@ async function sendTakeBack(placeId: number, act: TakeBack): Promise<Sent> {
       // The place as the verdict left it, its flag cleared: one that has moved since is refused.
       await setExperienceState(placeId, { membership: 'present', expected: { membership: 'former', flagged: false } });
       return {};
+    case 'work': await takeBackEdit(placeId, act.logId); return {};
     case 'edit':
       try {
         return { otherId: act.partId, stands: (await takeBackEdit(placeId, act.logId)).stands };
@@ -77,7 +78,7 @@ async function sendTakeBack(placeId: number, act: TakeBack): Promise<Sent> {
 }
 
 /** The acts whose take-back moves the place on a reader's lists and map. */
-const REACHES_LISTS = new Set<TakeBack['of']>(['series', 'keep-out', 'rejection', 'listing', 'edit']);
+const REACHES_LISTS = new Set<TakeBack['of']>(['series', 'keep-out', 'rejection', 'listing', 'edit', 'work']);
 
 export interface TakeBackSender extends Pick<ReviewAnswer, 'busy' | 'refusal'> {
   /**
@@ -108,7 +109,7 @@ export function useTakeBack({ placeId: shown, regionId = null }: { placeId?: num
       queryClient.invalidateQueries({ queryKey: queryKeys.experience.survivor(otherId) });
     }
     // A work's take-back shows at every museum that holds the work, as its correction does.
-    if (act.of === 'edit') queryClient.invalidateQueries({ queryKey: queryKeys.experience.contentsAll });
+    if (act.of === 'edit' || act.of === 'work') queryClient.invalidateQueries({ queryKey: queryKeys.experience.contentsAll });
     // A series answer's parts are gone from the place, and a place kept out, rejected or dropped is
     // back on its lists and its map. A place the answer above does not know of is read for every act.
     if (REACHES_LISTS.has(act.of) || shown === undefined) {
