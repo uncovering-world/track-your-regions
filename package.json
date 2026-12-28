@@ -82,6 +82,7 @@
     "perf:api": "node scripts/perf-api.mjs",
     "perf:local": "./scripts/perf-local.sh",
     "perf:devices": "npm --prefix frontend run lighthouse:devices --",
+    "perf:use": "npm --prefix frontend run perf:use --",
     "test:stack:up": "./scripts/test-stack.sh up",
     "test:stack:down": "./scripts/test-stack.sh down",
     "test:stack:status": "./scripts/test-stack.sh status",

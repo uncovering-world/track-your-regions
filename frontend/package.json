@@ -19,6 +19,7 @@
     "size": "size-limit",
     "lighthouse": "node perf/lighthouse.mjs",
     "lighthouse:devices": "node perf/devices.mjs",
+    "perf:use": "node perf/use.mjs",
     "knip": "knip --include files,dependencies,unlisted",
     "knip:full": "knip",
     "api:client": "node scripts/api-client.mjs",

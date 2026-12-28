@@ -1614,6 +1614,7 @@ npm run perf           # Lighthouse against the production build on the isolated
 npm run perf:api       # p50/p95 of the hot read endpoints against a running stack (a measurement, not a gate)
 npm run perf:local     # all of the above on the dev stack and its real catalogue - owed on a change to what the browser loads
 npm run perf:devices   # the same pages as on an inexpensive phone and laptop, played; two versions with --old and --new. Its figures only warn
+npm run perf:use       # the map screen while somebody uses it: clicks, hover, scroll, drag, zoom; two versions with --old and --new. Its figures only warn
 ```
 
 **A visitor downloads the shell, not the whole application** (#643). The
