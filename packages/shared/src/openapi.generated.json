@@ -61874,7 +61874,7 @@
               ],
               "additionalProperties": false
             },
-            "description": "The works the catalogue holds by that name, the best known first."
+            "description": "The works the catalogue holds by that name, those Wikidata found too first, then the best known."
           },
           "items": {
             "anyOf": [

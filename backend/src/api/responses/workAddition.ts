@@ -13,7 +13,7 @@ export const WorkCandidates = z.strictObject({
     item: z.string().nullable().describe('Its Wikidata item; null for a work a curator typed in.'),
     shownAt: z.array(z.string()).describe('The places it is at now, by name.'),
     here: z.boolean().describe('Already among the works of the place asked about.'),
-  })).describe('The works the catalogue holds by that name, the best known first.'),
+  })).describe('The works the catalogue holds by that name, those Wikidata found too first, then the best known.'),
   items: z.array(z.strictObject({
     item: z.string().describe('The Wikidata item: "Q12418", the Mona Lisa.'),
     label: z.string(),
