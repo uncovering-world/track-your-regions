@@ -30,7 +30,8 @@ import { NavigationControl, type MapRef } from 'react-map-gl/maplibre';
 import { GuardedMap as Map } from '../../../../shared/GuardedMap';
 import type { Region } from '../../../../../types';
 import type { RegionMember } from '../../../../../api/regions';
-import { MAP_STYLE, OSM_ATTRIBUTION_CONTROL } from '../../../../../constants/mapStyles';
+import { BASEMAP_ATTRIBUTION_CONTROL } from '../../../../../constants/mapStyles';
+import { BASEMAP_STYLE } from '../../../../../utils/basemap';
 import type { SubdivisionGroup } from './types';
 import { getGroupColor } from './types';
 import { mapDataWithColors, descendantDataWithColors } from './subdivisionMapColors';
@@ -539,8 +540,8 @@ export function MapViewTab({
                 zoom: 2,
               }}
               style={{ width: '100%', height: '100%' }}
-              mapStyle={MAP_STYLE}
-              attributionControl={OSM_ATTRIBUTION_CONTROL}
+              mapStyle={BASEMAP_STYLE}
+              attributionControl={BASEMAP_ATTRIBUTION_CONTROL}
               onLoad={() => setMapLoaded(true)}
               onClick={handleMapClick}
               onMouseMove={handleMapMouseMove}

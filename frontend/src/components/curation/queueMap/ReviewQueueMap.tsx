@@ -37,7 +37,8 @@ import {
 import type { QueueMapPlace } from '../../../api/reviewQueue';
 import { fetchRegionAncestors } from '../../../api/regions';
 import { queryKeys } from '../../../api/queryKeys';
-import { MAP_STYLE, OSM_ATTRIBUTION_CONTROL } from '../../../constants/mapStyles';
+import { BASEMAP_ATTRIBUTION_CONTROL } from '../../../constants/mapStyles';
+import { BASEMAP_STYLE } from '../../../utils/basemap';
 import type { ReviewAddress } from '../../../utils/appUrl';
 import { frameGeoJson, smartFitBounds } from '../../../utils/mapUtils';
 import { pointInView } from '../../../utils/viewBounds';
@@ -233,8 +234,8 @@ export function ReviewQueueMap({
         <GuardedMap
           ref={map}
           initialViewState={{ longitude: 0, latitude: 20, zoom: 1 }}
-          mapStyle={MAP_STYLE}
-          attributionControl={OSM_ATTRIBUTION_CONTROL}
+          mapStyle={BASEMAP_STYLE}
+          attributionControl={BASEMAP_ATTRIBUTION_CONTROL}
           style={{ width: '100%', height: '100%' }}
           onLoad={() => setLoaded(true)}
           interactiveLayerIds={QUESTION_PIN_LAYERS}

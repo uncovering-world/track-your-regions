@@ -22,6 +22,13 @@ services:
       # write to a spec's rows mid-run (#2780, backend/src/bootWriters.ts).
       BOOT_TIMERS: "off"
 
+  # The default basemap, whatever a developer's .env names: its host is the one
+  # the headless lanes keep from resolving (frontend/tests/unservedBasemap.mjs).
+  frontend:
+    environment:
+      VITE_BASEMAP_STYLE_URL: ""
+      VITE_BASEMAP_ATTRIBUTION: ""
+
   e2e:
     build:
       context: ./frontend

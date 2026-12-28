@@ -18,7 +18,8 @@ import { NavigationControl, Source, Layer } from 'react-map-gl/maplibre';
 import { GuardedMap as MapGL } from '../shared/GuardedMap';
 import * as turf from '@turf/turf';
 import { acceptBatchMatches, type ColorMatchCluster } from '../../api/admin/worldViewImport';
-import { CvMatchMap, CV_MAP_STYLE } from './CvMatchMap';
+import { LABEL_FONT, PLAIN_MAP_STYLE } from '../../constants/mapStyles';
+import { CvMatchMap } from './CvMatchMap';
 import { ShapeCreditLine } from './ShapeCreditLine';
 import type { CvMatchDialogState } from './useCvMatchPipeline';
 import { detectSpatialAnomaliesClient } from '../../utils/spatialAnomalyDetector';
@@ -304,7 +305,7 @@ export function CvGeoPreviewSection({ cvMatchDialog, setCVMatchDialog, highlight
             <MapGL
               initialViewState={{ longitude: 0, latitude: 0, zoom: 1 }}
               style={{ width: '100%', height: '100%', borderRadius: 4 }}
-              mapStyle={CV_MAP_STYLE}
+              mapStyle={PLAIN_MAP_STYLE}
               onLoad={(e) => fitMapToPreview(e.target, wvPreview)}
             >
               <NavigationControl position="top-right" showCompass={false} />
@@ -334,7 +335,7 @@ export function CvGeoPreviewSection({ cvMatchDialog, setCVMatchDialog, highlight
                   layout={{
                     'text-field': ['get', 'title'],
                     'text-size': 12,
-                    'text-font': ['Open Sans Semibold'],
+                    'text-font': LABEL_FONT,
                     'text-allow-overlap': true,
                   }}
                   paint={{

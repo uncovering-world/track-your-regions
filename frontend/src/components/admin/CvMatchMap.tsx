@@ -7,13 +7,13 @@
 
 import { useCallback, useState, useRef, useMemo } from 'react';
 import { Box, Typography, Button } from '@mui/material';
-import * as maplibregl from 'maplibre-gl';
 import MapGL, { NavigationControl, Source, Layer, type MapRef } from 'react-map-gl/maplibre';
 import * as turf from '@turf/turf';
 import type { ClusterGeoInfo, SiblingRegionGeometry } from '../../api/admin/worldViewImport';
 import { MapUnavailable } from '../shared/MapUnavailable';
 import { isWebGLAvailable } from '../../utils/webgl';
 import { frameGeoJson } from '../../utils/mapUtils';
+import { LABEL_FONT, PLAIN_MAP_STYLE } from '../../constants/mapStyles';
 
 /** Merge multiple geometries into one using turf.union. Returns null if no valid geometries. */
 export function mergeGeometries(geoms: GeoJSON.Geometry[]): GeoJSON.Geometry | null {
@@ -52,14 +52,6 @@ export function mergeGeomsIntoSibling(
     return merged ? { ...s, geometry: merged } : s;
   });
 }
-
-// Blank map style for CV preview — no basemap tiles that blend with colored divisions
-export const CV_MAP_STYLE: maplibregl.StyleSpecification = {
-  version: 8,
-  glyphs: 'https://fonts.openmaptiles.org/{fontstack}/{range}.pbf',
-  sources: {},
-  layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#f5f5f5' } }],
-};
 
 export interface CvMatchMapProps {
   geoPreview: { featureCollection: GeoJSON.FeatureCollection; clusterInfos: ClusterGeoInfo[] };
@@ -338,7 +330,7 @@ export function CvMatchMap({ geoPreview, onAccept, onReject, onClusterReassign, 
         ref={mapRef}
         initialViewState={{ longitude: 0, latitude: 0, zoom: 1 }}
         style={{ width: '100%', height: '100%', borderRadius: 4, outline: outlineStyle }}
-        mapStyle={CV_MAP_STYLE}
+        mapStyle={PLAIN_MAP_STYLE}
         interactiveLayerIds={['cv-divisions-fill']}
         onMouseMove={(e) => {
           const f = e.features?.[0];
@@ -451,7 +443,7 @@ export function CvMatchMap({ geoPreview, onAccept, onReject, onClusterReassign, 
             layout={{
               'text-field': ['get', 'regionName'],
               'text-size': 13,
-              'text-font': ['Open Sans Semibold'],
+              'text-font': LABEL_FONT,
               'text-allow-overlap': true,
             }}
             paint={{

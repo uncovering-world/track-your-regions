@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Layer, type MapRef, Source, useMap } from 'react-map-gl/maplibre';
 import { useTheme } from '@mui/material/styles';
-import { NAMES_SLOT, nearNames, STREETS, STREETS_ATTRIBUTION, STREETS_FROM, STREETS_SLOT, streetLayers } from '../../constants/atlasStyle';
+import { NAMES_SLOT, nearNames, STREETS, STREETS_FROM, STREETS_SLOT, streetLayers } from '../../constants/atlasStyle';
+import { OPENFREEMAP_ATTRIBUTION } from '../../constants/mapStyles';
 import { useNameFont } from './nameFont';
 
 const WATER = 'italic 400 48px "Atlas Serif"';
@@ -64,7 +65,7 @@ export function AtlasStreets() {
   }, [map, near]);
   if (!near) return null;
   return (
-    <Source id={STREETS} type="vector" url="https://tiles.openfreemap.org/planet" attribution={STREETS_ATTRIBUTION}>
+    <Source id={STREETS} type="vector" url="https://tiles.openfreemap.org/planet" attribution={OPENFREEMAP_ATTRIBUTION}>
       {streetLayers(mode).map(layer => <Layer key={layer.id} {...layer} beforeId={STREETS_SLOT} />)}
       <StreetNames mode={mode} />
     </Source>

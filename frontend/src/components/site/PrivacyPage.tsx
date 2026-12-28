@@ -137,7 +137,7 @@ export function PrivacyPage({ PageLink }: { PageLink: typeof RouterLink }) {
         <FactTable label="Who else your browser contacts" columns={THIRD_PARTY_COLUMNS} facts={THIRD_PARTY_FACTS} />
         <Text>
           Wikimedia sets cookies of its own when it sends a picture.
-          When a picture or a map&apos;s letters fail to load, your browser may report it to Wikimedia or to Cloudflare, because they ask it to.
+          When a picture or a map fails to load, your browser may report it to Wikimedia or to Cloudflare, because they ask it to.
           A link to another site contacts it only when you follow the link.
         </Text>
       </Section>

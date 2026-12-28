@@ -23,7 +23,8 @@ import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Box, Stack, Tooltip, Typography, type SxProps, type Theme } from '@mui/material';
 import { Layer, Marker, NavigationControl, Source, type MapRef } from 'react-map-gl/maplibre';
 import type { CrowdingGroupPlace, CrowdingPlaceView } from '../../../api/crowding';
-import { MAP_STYLE, OSM_ATTRIBUTION_CONTROL } from '../../../constants/mapStyles';
+import { BASEMAP_ATTRIBUTION_CONTROL } from '../../../constants/mapStyles';
+import { BASEMAP_STYLE } from '../../../utils/basemap';
 import { frameGeoJson } from '../../../utils/mapUtils';
 import { GuardedMap } from '../../shared/GuardedMap';
 import { CIRCLE_GROUPS, circleGroups, groupOf, GROUP_WORDS, type CircleGroup } from './circleGroups';
@@ -227,8 +228,8 @@ export function CrowdingMap({ view, staging, hovered, frame: frameSx, onHover, o
       <GuardedMap
         ref={map}
         initialViewState={{ longitude: start?.longitude ?? 0, latitude: start?.latitude ?? 0, zoom: start ? 10 : 1 }}
-        mapStyle={MAP_STYLE}
-        attributionControl={OSM_ATTRIBUTION_CONTROL}
+        mapStyle={BASEMAP_STYLE}
+        attributionControl={BASEMAP_ATTRIBUTION_CONTROL}
         style={{ width: '100%', height: '100%' }}
         onLoad={frame}
         unavailableCompact

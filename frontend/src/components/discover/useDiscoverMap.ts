@@ -20,7 +20,8 @@
 import { useEffect } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import { isWebGLAvailable } from '../../utils/webgl';
-import { MAP_STYLE, OSM_ATTRIBUTION_CONTROL } from '../../constants/mapStyles';
+import { BASEMAP_ATTRIBUTION_CONTROL } from '../../constants/mapStyles';
+import { BASEMAP_STYLE } from '../../utils/basemap';
 import { addDiscoverMapLayers, LAYER_CLUSTERS, OVER_THE_GROUNDS } from './discoverMapLayers';
 import {
   SCENE_SOURCES, LAYER_MARKERS, LAYER_HIGHLIGHT_POINT, MARKER_LAYERS,
@@ -82,11 +83,11 @@ export function useDiscoverMap({
 
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
-      style: MAP_STYLE,
+      style: BASEMAP_STYLE,
       center: [15, 30],
       zoom: 2,
-      // The tiles' credit, shown in full rather than behind a button (#2350).
-      attributionControl: { ...OSM_ATTRIBUTION_CONTROL, compact: false },
+      // The basemap's credit, shown in full rather than behind a button (#2350).
+      attributionControl: { ...BASEMAP_ATTRIBUTION_CONTROL, compact: false },
     });
 
     map.addControl(new maplibregl.NavigationControl(), 'top-right');

@@ -52,7 +52,7 @@
  * and nothing else, is cut short with the whole as its hover text, and hangs on the side
  * of its pin where it covers no other pin or label (`PinsOnMap`, `pinLayout.ts`). No
  * legend stands over labelled pins; a move, whose two pins carry no label, keeps one.
- * The basemap is drawn muted (`MUTED_MAP_STYLE`), so the pins are its strongest marks.
+ * The basemap is a pale one (`BASEMAP_STYLE`), so the pins are its strongest marks.
  *
  * **The ground can be looked at from above** (#2204). A switch over the map turns the
  * street basemap into EOX's Sentinel-2 mosaic (`SATELLITE_MAP_STYLE`, ADR-0186): whether
@@ -86,7 +86,8 @@ import { Box, Dialog, DialogContent, DialogTitle, IconButton, ToggleButton, Togg
 import CloseIcon from '@mui/icons-material/Close';
 import { Layer, Marker, Source } from 'react-map-gl/maplibre';
 import { GuardedMap } from './GuardedMap';
-import { MUTED_MAP_STYLE, OSM_ATTRIBUTION_CONTROL, SATELLITE_MAP_STYLE } from '../../constants/mapStyles';
+import { BASEMAP_ATTRIBUTION_CONTROL, SATELLITE_MAP_STYLE } from '../../constants/mapStyles';
+import { BASEMAP_STYLE } from '../../utils/basemap';
 import { PointCorrection, type PlaceToCorrect } from './PointCorrection';
 import {
   PIN_COLOURS, PINS_MAX_ZOOM, PinLegend, PinLinks, PinsOnMap, pinColour, pinsApart, pinsGeoJson, pinsView, type MapPin,
@@ -366,10 +367,10 @@ export function PointPreviewDialog({
             {open && (
               <GuardedMap
                 initialViewState={view}
-                mapStyle={ground === 'satellite' ? SATELLITE_MAP_STYLE : MUTED_MAP_STYLE}
-                // Built once with the map: over the imagery the corner keeps OpenStreetMap's
+                mapStyle={ground === 'satellite' ? SATELLITE_MAP_STYLE : BASEMAP_STYLE}
+                // Built once with the map: over the imagery the corner keeps the basemap's
                 // credit, whose data the outlines and the rows still draw, and EOX's joins it.
-                attributionControl={OSM_ATTRIBUTION_CONTROL}
+                attributionControl={BASEMAP_ATTRIBUTION_CONTROL}
                 style={{ width: '100%', height: '100%' }}
                 unavailableCompact
                 unavailableDetail="The coordinates are below; the rest of this card needs no map."

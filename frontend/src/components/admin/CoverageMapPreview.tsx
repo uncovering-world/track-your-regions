@@ -23,8 +23,8 @@ import type { GeoSuggestResult } from '../../api/admin/worldViewImport';
 import type { RegionSearchResult } from '../../api/regions';
 import type { TreeNodeInfo } from './coverageResolveUtils';
 import { ContextTreeNode } from './CoverageGapTree';
-
-const MAP_STYLE = 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
+import { BASEMAP_ATTRIBUTION_CONTROL } from '../../constants/mapStyles';
+import { BASEMAP_STYLE } from '../../utils/basemap';
 
 interface CoverageMapPreviewProps {
   mapRef: Ref<MapRef>;
@@ -101,7 +101,8 @@ export function CoverageMapPreview({
             ref={mapRef}
             initialViewState={{ longitude: 0, latitude: 20, zoom: 1 }}
             style={{ width: '100%', height: '100%' }}
-            mapStyle={MAP_STYLE}
+            mapStyle={BASEMAP_STYLE}
+            attributionControl={BASEMAP_ATTRIBUTION_CONTROL}
           >
             <NavigationControl position="top-right" showCompass={false} />
 

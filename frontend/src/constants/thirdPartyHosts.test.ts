@@ -7,7 +7,7 @@
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import { PICTURE_HOSTS } from '@tyr/shared/pictures';
-import { THIRD_PARTIES } from './thirdPartyHosts';
+import { chosenBasemap, THIRD_PARTIES } from './thirdPartyHosts';
 
 const LISTED = THIRD_PARTIES.flatMap(({ hosts }) => hosts);
 
@@ -29,7 +29,6 @@ const LED_TO: Record<string, { file: string; by: string; why: string }> = {
   'accounts.google.com': { file: 'components/auth/LoginDialog.tsx', by: 'getGoogleAuthUrl()', why: 'the server redirects the sign-in there' },
   '*.googleusercontent.com': { file: 'components/auth/UserMenu.tsx', by: 'src={avatarUrl', why: 'a Google account\'s picture is the address Google gave' },
   'appleid.apple.com': { file: 'components/auth/LoginDialog.tsx', by: 'getAppleAuthUrl()', why: 'the server redirects the sign-in there' },
-  'tiles.basemaps.cartocdn.com': { file: 'components/admin/GapAnalysis.tsx', by: 'basemaps.cartocdn.com/gl/positron-gl-style/style.json', why: 'the style names its tiles, glyphs and sprite there' },
 };
 
 /** What a value is given to when the browser fetches it unasked. */
@@ -120,7 +119,7 @@ describe('the servers a browser contacts', () => {
 
   it('are on the page\'s list wherever an address stands where the browser loads it', () => {
     const loaded = NAMED.filter(({ loads }) => loads);
-    expect(loaded.map(({ host }) => host)).toContain('tile.openstreetmap.org');
+    expect(loaded.map(({ host }) => host)).toContain('tiles.openfreemap.org');
     expect(loaded.filter(({ host }) => !LISTED.includes(host))).toEqual([]);
   });
 
@@ -140,6 +139,17 @@ describe('the servers a browser contacts', () => {
   it('are named once', () => {
     expect(new Set(LISTED).size).toBe(LISTED.length);
     expect(ONLY_LINKED.filter((host) => LISTED.includes(host))).toEqual([]);
+  });
+});
+
+describe('the server of a basemap the deployment chose', () => {
+  it('is named by its host', () => {
+    expect(chosenBasemap('https://maps.example.org/pale.json', 'https://site.example')).toMatchObject([{ name: 'maps.example.org', hosts: ['maps.example.org'] }]);
+  });
+
+  it('is not named again where it is the default\'s, nor where it is this site', () => {
+    expect(chosenBasemap('https://tiles.openfreemap.org/styles/bright', 'https://site.example')).toEqual([]);
+    expect(chosenBasemap('/basemap/style.json', 'https://site.example')).toEqual([]);
   });
 });
 

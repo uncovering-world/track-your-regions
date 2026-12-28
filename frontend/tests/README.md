@@ -16,14 +16,12 @@ This folder contains automated tests for the frontend.
 
 ## No basemap from outside servers
 
-No headless run asks `tile.openstreetmap.org`, whose tile usage policy does
-not allow headless bots (#2351), nor `tiles.openfreemap.org`, which serves
-everybody for free. `playwright.config.ts` and the Lighthouse
-runner launch Chrome with those hosts unresolvable (`unservedBasemap.mjs`), so
-the traveller's map draws its relief without streets and the others draw
-the regions over an empty background, and
-`unservedBasemap.test.mjs` holds that every host `OSM_RASTER_SOURCE` and the
-atlas style draw from is on the list.
+No headless run asks `tiles.openfreemap.org`, which serves everybody for free
+(#2351). `playwright.config.ts` and the Lighthouse runner launch Chrome with
+that host unresolvable (`unservedBasemap.mjs`), so the traveller's map draws its
+relief without streets and the others draw the regions over a plain ground, and
+`unservedBasemap.test.mjs` holds that every host the default basemap and the
+atlas streets are asked from is on the list.
 
 ## Prerequisites
 

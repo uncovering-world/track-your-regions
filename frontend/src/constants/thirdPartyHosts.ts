@@ -9,6 +9,8 @@
  * it, since the browser goes there unasked.
  */
 
+import { BASEMAP_STYLE_URL } from './mapStyles';
+
 export interface ThirdParty {
   readonly name: string;
   /** The hosts, `*.` for every name under one. */
@@ -19,25 +21,35 @@ export interface ThirdParty {
   readonly when: string;
 }
 
-export const THIRD_PARTIES: readonly ThirdParty[] = [
-  {
-    name: 'OpenStreetMap',
-    hosts: ['tile.openstreetmap.org'],
+const OPENFREEMAP_HOST = 'tiles.openfreemap.org';
+
+/**
+ * The server of a basemap the deployment chose (`BASEMAP_STYLE_URL`), where it is neither
+ * OpenFreeMap's nor this site's own: no list written here could name it.
+ */
+export function chosenBasemap(styleUrl: string, own: string): ThirdParty[] {
+  const { host } = new URL(styleUrl, own);
+  if (host === OPENFREEMAP_HOST || host === new URL(own).host) return [];
+  return [{
+    name: host,
+    hosts: [host],
     what: 'The map on the Discover page and in the tools a curator or an administrator works with',
     when: 'When one of those maps is on screen',
-  },
+  }];
+}
+
+const CHOSEN = chosenBasemap(BASEMAP_STYLE_URL, window.location.origin);
+/** Whether the maps beside the traveller's are OpenFreeMap's too, or on a ground the deployment chose. */
+const ALL_MAPS = new URL(BASEMAP_STYLE_URL, window.location.origin).host === OPENFREEMAP_HOST;
+
+export const THIRD_PARTIES: readonly ThirdParty[] = [
   {
     name: 'OpenFreeMap',
-    hosts: ['tiles.openfreemap.org'],
-    what: 'The streets, water and buildings of the part of the map you are looking at',
-    when: 'When you bring the map near enough to see them',
+    hosts: [OPENFREEMAP_HOST],
+    what: `The streets, water and buildings of the part of the map you are looking at${ALL_MAPS ? '. On the Discover page and in the tools of a curator or an administrator, the whole map' : ''}`,
+    when: `When you bring the map near enough to see them${ALL_MAPS ? ', and when one of those other maps is on screen' : ''}`,
   },
-  {
-    name: 'OpenMapTiles',
-    hosts: ['fonts.openmaptiles.org'],
-    what: 'The letters and figures drawn on a map',
-    when: 'When a map shows a name or a number',
-  },
+  ...CHOSEN,
   {
     name: 'Wikimedia',
     hosts: ['commons.wikimedia.org', 'upload.wikimedia.org', 'thumb.wikimedia.org'],
@@ -61,11 +73,5 @@ export const THIRD_PARTIES: readonly ThirdParty[] = [
     hosts: ['tiles.maps.eox.at'],
     what: 'The satellite view',
     when: 'When a curator turns it on to place a point',
-  },
-  {
-    name: 'CARTO',
-    hosts: ['basemaps.cartocdn.com', 'tiles.basemaps.cartocdn.com'],
-    what: 'The pale map under a region being edited',
-    when: 'On the admin panel and in the region editor',
   },
 ];

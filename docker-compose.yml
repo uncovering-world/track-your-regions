@@ -263,6 +263,10 @@ services:
       # even after changing BACKEND_PORT.
       VITE_API_URL: ${FRONTEND_API_URL_OVERRIDE:-http://localhost:${BACKEND_PORT:-3001}}
       VITE_MARTIN_URL: ${FRONTEND_MARTIN_URL_OVERRIDE:-http://localhost:${MARTIN_PORT:-3000}}
+      # The basemap under every map but the traveller's, and its credit (ADR-0343).
+      # Empty is the default, OpenFreeMap's Positron with its own credit.
+      VITE_BASEMAP_STYLE_URL: ${BASEMAP_STYLE_URL:-}
+      VITE_BASEMAP_ATTRIBUTION: ${BASEMAP_ATTRIBUTION:-}
       # `dev` (Vite dev server) or `preview` (a production build, served
       # compressed). The performance lane in scripts/test-stack.sh sets
       # `preview`; everything else leaves the default. The image's own CMD
