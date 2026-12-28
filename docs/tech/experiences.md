@@ -5354,6 +5354,12 @@ painting. See [ADR-0023](../decisions/0023-works-first-museum-selection.md).
   owner or a location: the ownership anchor the broad roots used to carry was what made their
   query unaffordable, and it cost the catalogue unowned works such as *Sunflowers* and the
   *Burghers of Calais*. A work with no venue statement is simply homeless when placement runs
+- Keeps the famous works it places nowhere as questions to a curator (`unplaced_works`,
+  `museum/unplacedWorks.ts`, [ADR-0345](../decisions/0345-a-famous-work-no-source-places-is-asked-about-on-a-card-of-its-own.md)):
+  the Book of Kells, with the library its item names. A work nobody can see is left out, and so are an
+  item with a coordinate of its own, which says where it stands, and a person. The run reads them again
+  each time and takes back the rows it no longer reads. It takes back none where it saw too little of what
+  the catalogue holds or could not read the questions, and, on the local Wikidata copy, none whose item the copy lacks
 - Resolves where a work actually hangs from its current `P195`/`P276` statements, dropping any
   statement carrying a `pq:P582` end-time qualifier — **per statement, not per value**, so a
   value with both an ended and a standing statement keeps the standing one: a venue the two

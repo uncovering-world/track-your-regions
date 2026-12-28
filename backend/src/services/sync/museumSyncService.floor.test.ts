@@ -61,6 +61,12 @@ vi.mock('./museum/treasureWriter.js', () => ({
     added: [], withdrawn: [], returned: [], changed: [],
   }),
 }));
+const questions = vi.hoisted(() => ({ writeUnplacedWorks: vi.fn(async () => ({ asked: 1, withdrawn: 0 })) }));
+vi.mock('../../db/unplacedWorkWriter.js', () => questions);
+const unwritten = vi.hoisted(() => ({ writeUnwrittenVenues: vi.fn(async () => undefined) }));
+vi.mock('./museum/unwrittenVenues.js', async importOriginal => ({
+  ...await importOriginal<typeof import('./museum/unwrittenVenues.js')>(), ...unwritten,
+}));
 vi.mock('./commonsCredits.js', () => ({ creditsForRun: vi.fn().mockResolvedValue(new Map()) }));
 vi.mock('./imageCredit.js', () => ({
   readStoredCredits: vi.fn().mockResolvedValue(new Map()),
@@ -266,5 +272,46 @@ describe('the museum run and its floor', () => {
     const deps = mockedCollect.mock.calls[0][0];
     expect(readsSubset(deps.sparql)).toBe(true);
     expect(deps.pause).toBeUndefined();
+  });
+});
+
+describe('the famous works a run places nowhere (#1751)', () => {
+  const KELLS = { item: 'Q204221', name: 'Book of Kells', type: 'illuminated manuscript', makers: [], imageUrl: null, sitelinks: 53, statedAt: [] };
+
+  /** What the run wrote at its other venues, which `afterItems` hands on whatever the questions do. */
+  const WRITTEN = [] as never;
+  beforeEach(() => { unwritten.writeUnwrittenVenues.mockResolvedValue(WRITTEN); });
+
+  /** What the run asks after its museums, where it placed `seen` of the Louvre's ten works. */
+  async function askedAfter(seen: number, dryRun = false, unplacedWorks: typeof KELLS[] | null = [KELLS]) {
+    mockedQuery.mockResolvedValueOnce({ rows: STORED });
+    mockedCollect.mockResolvedValueOnce({
+      items: [museum(LOUVRE, STORED.slice(0, seen).map(({ work }) => work))], fetched: 291, filtered: [],
+      diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [], replaced: [], unplacedWorks,
+    });
+    const config = await configOf();
+    await config.fetchItems(progress(), []);
+    const written = await config.afterItems!(progress(), { syncLogId: 42, dryRun, withdrawalSkippedReason: null } as unknown as SyncRunContext);
+    expect(written).toBe(WRITTEN);
+    return questions.writeUnplacedWorks.mock.calls.map((call) => (call as unknown[])[3]);
+  }
+
+  it('are asked about by a run that saw enough, once the works at its other venues are written', async () => {
+    expect(await askedAfter(10)).toEqual([[expect.objectContaining({ item: 'Q204221' })]]);
+    expect(unwritten.writeUnwrittenVenues.mock.invocationCallOrder[0])
+      .toBeLessThan(questions.writeUnplacedWorks.mock.invocationCallOrder[0]);
+  });
+
+  it('are left as they were by a run too thin to believe, and by a dry run', async () => {
+    expect(await askedAfter(1)).toEqual([]);
+    expect(await askedAfter(10, true)).toEqual([]);
+    // Nor by one that could not read them: an empty list would take every question back.
+    expect(await askedAfter(10, false, null)).toEqual([]);
+  });
+
+  it('cost the run nothing it wrote where they cannot be kept', async () => {
+    vi.spyOn(console, 'error').mockImplementationOnce(() => undefined);
+    questions.writeUnplacedWorks.mockRejectedValueOnce(new Error('relation "unplaced_works" does not exist'));
+    expect(await askedAfter(10)).toHaveLength(1);
   });
 });

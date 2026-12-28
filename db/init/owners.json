@@ -1328,6 +1328,11 @@
    "when": "a run of Famous people's markers, a dry run included: one row per call to Jev about what one person did where one inscription says their life was"
   },
   {
+   "table": "unplaced_works",
+   "writer": "backend/src/db/unplacedWorkWriter.ts",
+   "when": "a run of Art Museums that saw enough of what the catalogue holds: the famous works it places nowhere, read again on every run, and the ones it no longer reads taken back"
+  },
+  {
    "table": "article_items",
    "writer": "services/sync/places/articleItems.ts",
    "reader": "services/sync/places/articleItems.ts",

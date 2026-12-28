@@ -183,6 +183,7 @@ export const TABLE_TIERS: Record<RelationName, Tier> = {
   sign_up_links: 'serving',
   subject_line_checks: 'workbench',
   treasures: 'serving',
+  unplaced_works: 'serving',
   user_auth_providers: 'serving',
   user_new_badge_views: 'serving',
   user_visit_trips: 'serving',

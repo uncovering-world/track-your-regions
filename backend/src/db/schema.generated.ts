@@ -2134,6 +2134,23 @@ export interface TreasuresRow {
   attributed_artists: string[];
 }
 
+/** The table `unplaced_works`. */
+export interface UnplacedWorksRow {
+  id: number;
+  item: string;
+  source_id: number;
+  name: string;
+  work_type: string;
+  makers: string[];
+  image_url: string | null;
+  image_credit: unknown | null;
+  sitelinks_count: number;
+  stated_at: string[];
+  asked_at: Date;
+  read_at: Date;
+  sync_log_id: number | null;
+}
+
 /** The table `user_auth_providers`. */
 export interface UserAuthProvidersRow {
   id: number;
@@ -2558,6 +2575,7 @@ export const RELATION_SCHEMAS = {
   source_records: "public",
   subject_line_checks: "workbench",
   treasures: "public",
+  unplaced_works: "public",
   user_auth_providers: "public",
   user_new_badge_views: "public",
   user_visit_trips: "public",
@@ -3088,6 +3106,14 @@ export const COLUMN_WIDTHS = {
     curated_fields: 40,
     wikipedia_url: 1000,
     attributed_artists: 500,
+  },
+  unplaced_works: {
+    item: 20,
+    name: 500,
+    work_type: 50,
+    makers: 500,
+    image_url: 1000,
+    stated_at: 500,
   },
   user_auth_providers: {
     provider_id: 255,

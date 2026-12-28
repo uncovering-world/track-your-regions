@@ -1,7 +1,7 @@
 # ADR-0166: A work Wikipedia files in a museum's collection is the museum's where Wikidata says nothing
 
 **Date:** 2026-10-30
-**Status:** Accepted — decision 3 narrowed by [ADR-0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md): what placed a work is on its placement, not on the work
+**Status:** Accepted — decision 3 narrowed by [ADR-0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md): what placed a work is on its placement, not on the work; what it says of a concept is narrowed by [ADR-0345](0345-a-famous-work-no-source-places-is-asked-about-on-a-card-of-its-own.md): a curator settles once what a run cannot tell from an object
 
 ---
 
