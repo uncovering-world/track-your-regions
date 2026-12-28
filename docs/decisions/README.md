@@ -418,6 +418,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0339](0339-a-find-archaeologys-own-rule-refuses-leaves-a-museum-the-run-no-longer-admits.md) | A find Archaeology's own rule refuses leaves a museum the run no longer admits | Accepted | 2026-12-27 |
 | [0340](0340-a-version-of-a-series-readers-see-is-shown-at-once.md) | A version of a series readers see is shown at once | Accepted | 2026-12-28 |
 | [0341](0341-a-run-keeps-the-value-accepted-before-while-its-item-states-it-as-equally-good.md) | A run keeps the value accepted before while its item states it as equally good | Accepted | 2026-12-28 |
+| [0342](0342-a-long-list-comes-without-what-its-rows-are-drawn-with.md) | A long list comes without what its rows are drawn with, which is read as the list comes to them | Accepted | 2026-12-28 |
 | [0343](0343-every-other-map-lies-on-one-basemap-a-deployment-may-choose.md) | Every other map lies on one basemap, OpenFreeMap's unless a deployment chooses its own | Accepted | 2026-12-28 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 

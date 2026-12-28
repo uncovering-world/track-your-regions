@@ -171,6 +171,19 @@ export const groundsInViewLimiter = rateLimit({
   message: { error: 'Too many requests, please try again later' },
 });
 
+/**
+ * A region's list asking for the lines and pictures of the rows it comes to
+ * (#3718): its own budget, so somebody scrolling through Europe spends none of
+ * the reads its cards share. A read is one indexed statement over a hundred ids.
+ */
+export const placeCardsLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 120, // per minute per IP: at a hundred places each, more than twice Europe's whole list
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Too many requests, please try again later' },
+});
+
 // =============================================================================
 // Authenticated User Rate Limiter
 // =============================================================================

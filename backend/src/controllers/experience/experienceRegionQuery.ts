@@ -371,7 +371,9 @@ export function buildRegionQueries(opts: {
       ),
       ${standingSql(listDays, showRejected, listKind)}
       SELECT listed.* FROM (
-      ${rowColumnsSql(readerParam, rejectionSelect, canCurateSelect, false, listDays)}
+      ${rowColumnsSql(readerParam, rejectionSelect, canCurateSelect, false, listDays)},
+        -- Which rows carry their card (#3718): a wall shows the photographed first, so they are numbered first.
+        row_number() OVER (ORDER BY e.image_url IS NULL, p.rank, k.display_priority, e.id)::int AS standing
       FROM standing p
       JOIN experiences e ON e.id = p.id
       ${rowKindJoinSql('e', 'm', 'k', listDays)}

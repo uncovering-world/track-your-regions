@@ -2696,6 +2696,12 @@ export interface ListedPersonPortrait {
 export type PastRegionListResponsePortraits = {[key: string]: ListedPersonPortrait};
 
 /**
+ * One line under the name that says what the place is, such as Wikidata's "museum in Saint Petersburg, Russia" (#1795). Null where no source gave one.
+ * @nullable
+ */
+export type PlaceLine = string | null;
+
+/**
  * Where a whole is, measured over the places of it this caller is shown, as a region's frame is (#2122): the Struve Geodetic Arc from Hammerfest to the Black Sea. A whole has no coordinate of its own.
  */
 export interface PlaceFocus {
@@ -2931,11 +2937,7 @@ export interface Experience {
      */
   id: number;
   name: string;
-  /**
-     * One line under the name that says what the place is, such as Wikidata's "museum in Saint Petersburg, Russia" (#1795). Null where no source gave one.
-     * @nullable
-     */
-  subtitle: string | null;
+  subtitle?: PlaceLine | null;
   /**
      * The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null on a museum, whose kind has no types (ADR-0045).
      * @nullable
@@ -2948,9 +2950,11 @@ export interface Experience {
      */
   kind_id: number;
   /** @nullable */
-  image_url: string | null;
+  image_url?: string | null;
   /** Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043). */
-  image_credit: ListedImageCredit | null;
+  image_credit?: ListedImageCredit | null;
+  /** Only on a row a list with `cards` sent without its card: the place has a picture. Its `image_url` and `image_credit` are then absent, and so is a `subtitle` the row can wait for, and `GET /cards` gives them (#3718). */
+  has_picture?: boolean;
   in_danger: boolean;
   /** The year the site was listed in danger. Null where the listing carries no year. */
   danger_since: number | null;
@@ -3130,11 +3134,7 @@ export interface NoLongerExperience {
      */
   id: number;
   name: string;
-  /**
-     * One line under the name that says what the place is, such as Wikidata's "museum in Saint Petersburg, Russia" (#1795). Null where no source gave one.
-     * @nullable
-     */
-  subtitle: string | null;
+  subtitle?: PlaceLine | null;
   /**
      * The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null on a museum, whose kind has no types (ADR-0045).
      * @nullable
@@ -3147,9 +3147,11 @@ export interface NoLongerExperience {
      */
   kind_id: number;
   /** @nullable */
-  image_url: string | null;
+  image_url?: string | null;
   /** Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043). */
-  image_credit: ListedImageCredit | null;
+  image_credit?: ListedImageCredit | null;
+  /** Only on a row a list with `cards` sent without its card: the place has a picture. Its `image_url` and `image_credit` are then absent, and so is a `subtitle` the row can wait for, and `GET /cards` gives them (#3718). */
+  has_picture?: boolean;
   in_danger: boolean;
   /** The year the site was listed in danger. Null where the listing carries no year. */
   danger_since: number | null;
@@ -3293,11 +3295,7 @@ export interface NotYetExperience {
      */
   id: number;
   name: string;
-  /**
-     * One line under the name that says what the place is, such as Wikidata's "museum in Saint Petersburg, Russia" (#1795). Null where no source gave one.
-     * @nullable
-     */
-  subtitle: string | null;
+  subtitle?: PlaceLine | null;
   /**
      * The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null on a museum, whose kind has no types (ADR-0045).
      * @nullable
@@ -3310,9 +3308,11 @@ export interface NotYetExperience {
      */
   kind_id: number;
   /** @nullable */
-  image_url: string | null;
+  image_url?: string | null;
   /** Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043). */
-  image_credit: ListedImageCredit | null;
+  image_credit?: ListedImageCredit | null;
+  /** Only on a row a list with `cards` sent without its card: the place has a picture. Its `image_url` and `image_credit` are then absent, and so is a `subtitle` the row can wait for, and `GET /cards` gives them (#3718). */
+  has_picture?: boolean;
   in_danger: boolean;
   /** The year the site was listed in danger. Null where the listing carries no year. */
   danger_since: number | null;
@@ -4194,6 +4194,26 @@ export interface ExperiencesByRegionResponse {
   offset: number;
   /** Only for a curator or admin: whether their scope reaches this region, which its own actions (add a place, put a refused one back) need (#613). */
   curatesRegion?: boolean;
+}
+
+/**
+ * What a row of a region's list is drawn with, read apart from it (#3718): its line, its picture and the credit.
+ */
+export interface PlaceCard {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  subtitle: PlaceLine | null;
+  /** @nullable */
+  image_url: string | null;
+  image_credit: ListedImageCredit | null;
+}
+
+export interface PlaceCardsResponse {
+  /** Those of the places asked for that a reader is offered, in no order. */
+  cards: PlaceCard[];
 }
 
 /**
@@ -15632,6 +15652,12 @@ export type GetExperiencesByRegionByRegionIdParams = {
    * @maximum 9007199254740991
    */
   offset?: number;
+  /**
+   * How many of the places with a picture, the best known first, come with their line, picture and credit; the others say `has_picture`, and `GET /api/experiences/cards` gives the rest of them. Every place comes with its own where absent.
+   * @minimum 0
+   * @maximum 5000
+   */
+  cards?: number;
 };
 
 export type GetExperiencesByRegionByRegionIdIncludeChildren = typeof GetExperiencesByRegionByRegionIdIncludeChildren[keyof typeof GetExperiencesByRegionByRegionIdIncludeChildren];
@@ -15641,6 +15667,14 @@ export const GetExperiencesByRegionByRegionIdIncludeChildren = {
   true: 'true',
   false: 'false',
 } as const;
+
+export type GetExperiencesCardsParams = {
+  /**
+   * @maxLength 1100
+   * @pattern ^[1-9]\d{0,8}(?:,[1-9]\d{0,8}){0,99}$
+   */
+  ids: string;
+};
 
 export type GetExperiencesByRegionByRegionIdTailParams = {
   includeChildren?: GetExperiencesByRegionByRegionIdTailIncludeChildren;
@@ -19765,6 +19799,37 @@ export const getExperiencesByRegionByRegionId = async (regionId: number,
     params?: GetExperiencesByRegionByRegionIdParams, options?: Parameters<typeof apiFetch>[1]): Promise<ExperiencesByRegionResponse> => {
 
   return apiFetch<ExperiencesByRegionResponse>(getGetExperiencesByRegionByRegionIdUrl(regionId,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getGetExperiencesCardsUrl = (params: GetExperiencesCardsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/experiences/cards?${stringifiedParams}` : `/api/experiences/cards`
+}
+
+/**
+ * @summary Read the line, the picture and its credit of up to a hundred places
+ */
+export const getExperiencesCards = async (params: GetExperiencesCardsParams, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceCardsResponse> => {
+
+  return apiFetch<PlaceCardsResponse>(getGetExperiencesCardsUrl(params),
   {
     ...options,
     method: 'GET'

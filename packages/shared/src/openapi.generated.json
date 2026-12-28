@@ -13606,6 +13606,17 @@
               "minimum": 0,
               "maximum": 9007199254740991
             }
+          },
+          {
+            "in": "query",
+            "name": "cards",
+            "schema": {
+              "description": "How many of the places with a picture, the best known first, come with their line, picture and credit; the others say `has_picture`, and `GET /api/experiences/cards` gives the rest of them. Every place comes with its own where absent.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5000
+            },
+            "description": "How many of the places with a picture, the best known first, come with their line, picture and credit; the others say `has_picture`, and `GET /api/experiences/cards` gives the rest of them. Every place comes with its own where absent."
           }
         ],
         "responses": {
@@ -13615,6 +13626,51 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ExperiencesByRegionResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/cards": {
+      "get": {
+        "operationId": "getExperiencesCards",
+        "summary": "Read the line, the picture and its credit of up to a hundred places",
+        "tags": [
+          "experiences"
+        ],
+        "x-access": "public",
+        "security": [],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "ids",
+            "schema": {
+              "type": "string",
+              "maxLength": 1100,
+              "pattern": "^[1-9]\\d{0,8}(?:,[1-9]\\d{0,8}){0,99}$"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceCardsResponse"
                 }
               }
             }
@@ -32521,11 +32577,7 @@
             "type": "string"
           },
           "subtitle": {
-            "description": "One line under the name that says what the place is, such as Wikidata's \"museum in Saint Petersburg, Russia\" (#1795). Null where no source gave one.",
-            "type": [
-              "string",
-              "null"
-            ]
+            "$ref": "#/components/schemas/PlaceLine"
           },
           "type": {
             "description": "The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null on a museum, whose kind has no types (ADR-0045).",
@@ -32547,6 +32599,7 @@
             ]
           },
           "image_credit": {
+            "description": "Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043).",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/ListedImageCredit"
@@ -32554,8 +32607,11 @@
               {
                 "type": "null"
               }
-            ],
-            "description": "Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043)."
+            ]
+          },
+          "has_picture": {
+            "description": "Only on a row a list with `cards` sent without its card: the place has a picture. Its `image_url` and `image_credit` are then absent, and so is a `subtitle` the row can wait for, and `GET /cards` gives them (#3718).",
+            "type": "boolean"
           },
           "in_danger": {
             "type": "boolean"
@@ -32748,11 +32804,8 @@
         "required": [
           "id",
           "name",
-          "subtitle",
           "type",
           "kind_id",
-          "image_url",
-          "image_credit",
           "in_danger",
           "danger_since",
           "longitude",
@@ -42587,11 +42640,7 @@
             "type": "string"
           },
           "subtitle": {
-            "description": "One line under the name that says what the place is, such as Wikidata's \"museum in Saint Petersburg, Russia\" (#1795). Null where no source gave one.",
-            "type": [
-              "string",
-              "null"
-            ]
+            "$ref": "#/components/schemas/PlaceLine"
           },
           "type": {
             "description": "The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null on a museum, whose kind has no types (ADR-0045).",
@@ -42613,6 +42662,7 @@
             ]
           },
           "image_credit": {
+            "description": "Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043).",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/ListedImageCredit"
@@ -42620,8 +42670,11 @@
               {
                 "type": "null"
               }
-            ],
-            "description": "Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043)."
+            ]
+          },
+          "has_picture": {
+            "description": "Only on a row a list with `cards` sent without its card: the place has a picture. Its `image_url` and `image_credit` are then absent, and so is a `subtitle` the row can wait for, and `GET /cards` gives them (#3718).",
+            "type": "boolean"
           },
           "in_danger": {
             "type": "boolean"
@@ -42817,11 +42870,8 @@
         "required": [
           "id",
           "name",
-          "subtitle",
           "type",
           "kind_id",
-          "image_url",
-          "image_credit",
           "in_danger",
           "danger_since",
           "longitude",
@@ -43162,11 +43212,7 @@
             "type": "string"
           },
           "subtitle": {
-            "description": "One line under the name that says what the place is, such as Wikidata's \"museum in Saint Petersburg, Russia\" (#1795). Null where no source gave one.",
-            "type": [
-              "string",
-              "null"
-            ]
+            "$ref": "#/components/schemas/PlaceLine"
           },
           "type": {
             "description": "The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null on a museum, whose kind has no types (ADR-0045).",
@@ -43188,6 +43234,7 @@
             ]
           },
           "image_credit": {
+            "description": "Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043).",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/ListedImageCredit"
@@ -43195,8 +43242,11 @@
               {
                 "type": "null"
               }
-            ],
-            "description": "Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043)."
+            ]
+          },
+          "has_picture": {
+            "description": "Only on a row a list with `cards` sent without its card: the place has a picture. Its `image_url` and `image_credit` are then absent, and so is a `subtitle` the row can wait for, and `GET /cards` gives them (#3718).",
+            "type": "boolean"
           },
           "in_danger": {
             "type": "boolean"
@@ -43466,11 +43516,8 @@
         "required": [
           "id",
           "name",
-          "subtitle",
           "type",
           "kind_id",
-          "image_url",
-          "image_credit",
           "in_danger",
           "danger_since",
           "longitude",
@@ -46406,6 +46453,59 @@
         "additionalProperties": false,
         "description": "What OpenStreetMap holds at a point: the object nearest it, at the level of a building (Nominatim's reverse lookup). Every field null where it holds nothing there. The data is OpenStreetMap contributors', under the ODbL."
       },
+      "PlaceCard": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "subtitle": {
+            "$ref": "#/components/schemas/PlaceLine"
+          },
+          "image_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_credit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ListedImageCredit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "subtitle",
+          "image_url",
+          "image_credit"
+        ],
+        "additionalProperties": false,
+        "description": "What a row of a region's list is drawn with, read apart from it (#3718): its line, its picture and the credit."
+      },
+      "PlaceCardsResponse": {
+        "type": "object",
+        "properties": {
+          "cards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaceCard"
+            },
+            "description": "Those of the places asked for that a reader is offered, in no order."
+          }
+        },
+        "required": [
+          "cards"
+        ],
+        "additionalProperties": false
+      },
       "PlaceClosure": {
         "type": "object",
         "properties": {
@@ -47021,6 +47121,13 @@
           "waiting",
           "kept-out",
           "refused"
+        ]
+      },
+      "PlaceLine": {
+        "description": "One line under the name that says what the place is, such as Wikidata's \"museum in Saint Petersburg, Russia\" (#1795). Null where no source gave one.",
+        "type": [
+          "string",
+          "null"
         ]
       },
       "PlaceMaker": {

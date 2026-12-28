@@ -88,6 +88,8 @@ import {
   RegionGroundsResponse,
   SiteFindsResponse,
 } from '../api/responses/experiences.js';
+import { getPlaceCards } from '../controllers/experience/placeCardsController.js';
+import { PlaceCardsResponse } from '../api/responses/placeCards.js';
 import { WorldPointsResponse } from '../api/responses/worldPoints.js';
 import {
   getExperience,
@@ -142,10 +144,11 @@ import {
   markNewBadgesSeen,
 } from '../controllers/experience/index.js';
 import { getWikipediaEditions } from '../controllers/experience/wikipediaEditionsController.js';
-import { publicReadLimiter, searchLimiter, authenticatedLimiter, pictureHoverLimiter, groundsInViewLimiter } from '../middleware/rateLimiter.js';
+import { publicReadLimiter, searchLimiter, authenticatedLimiter, pictureHoverLimiter, groundsInViewLimiter, placeCardsLimiter } from '../middleware/rateLimiter.js';
 import {
   experienceSearchQuerySchema,
   experiencesByRegionQuerySchema,
+  placeCardsQuerySchema,
   regionTailQuerySchema,
   experienceRegionCountsQuerySchema,
   experienceLocationsQuerySchema,
@@ -276,6 +279,15 @@ export const experienceReadRoutes = [
     scope: ({ params }) => ({ regionId: params.regionId }),
     response: ExperiencesByRegionResponse,
     handler: getExperiencesByRegion,
+  }),
+  // What the rows of a long list are drawn with, for the ones on screen
+  // (#3718). `public`: it reads only what a reader is offered.
+  defineRoute({
+    method: 'get', path: '/cards', access: 'public', cache: 'shared-revalidate', limiter: placeCardsLimiter,
+    summary: 'Read the line, the picture and its credit of up to a hundred places',
+    query: placeCardsQuerySchema,
+    response: PlaceCardsResponse,
+    handler: getPlaceCards,
   }),
   // A region's tail: what a crowded city crowds out of its list (ADR-0172),
   // read on its own and ranked. `optional` as the list is.

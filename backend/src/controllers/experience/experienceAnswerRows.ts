@@ -292,6 +292,20 @@ export function experienceOf(row: ExperienceListRow): Experience {
   };
 }
 
+/**
+ * A row of a long list without what it is drawn with, which `placeCardsController.ts` answers for the rows on
+ * screen (#3718). A row drawn by its words alone, for want of a picture or under the person who lived there,
+ * keeps its line: its height follows the line, and the rows under it would move when it came.
+ */
+export function withoutCard(place: Experience): Experience {
+  if (!place.image_url) return place;
+  const row = { ...place, has_picture: true };
+  delete row.image_url;
+  delete row.image_credit;
+  if (place.subtitle && !place.marked_lives?.length) delete row.subtitle;
+  return row;
+}
+
 /** A row of a kind's section: a list's row, and the mark `noLongerMarkSql` builds. */
 export interface NoLongerRow extends ExperienceListRow {
   no_longer: NoLongerMark;

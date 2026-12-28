@@ -44,7 +44,7 @@ import { maySeeUnreadExperience, seesRejectedIn } from './experienceScope.js';
 import { readerRegionsJsonSql } from './readerRegions.js';
 import { withDangerFields } from './experienceDanger.js';
 import {
-  experienceDetailOf, experienceOf, noLongerOf, notYetOf, searchResultOf,
+  experienceDetailOf, experienceOf, noLongerOf, notYetOf, searchResultOf, withoutCard,
   type ExperienceDetailRow, type ExperienceListRow, type NoLongerRow, type NotYetRow, type SearchRow,
 } from './experienceAnswerRows.js';
 import { notFound } from '../../middleware/errorHandler.js';
@@ -315,7 +315,7 @@ export async function getExperiencesByRegion(
   // name after today is not known.
   const { list } = await readRegionList({
     regionId, includeChildren: q.includeChildren !== 'false', limit, offset, caller, kindId: q.kindId,
-    bbox: parseBbox(q.bbox) ?? undefined,
+    bbox: parseBbox(q.bbox) ?? undefined, cards: q.cards,
   });
   return list;
 }
@@ -333,8 +333,11 @@ export async function getExperiencesByRegion(
  *
  * With `bbox`, the places a map drawing that view shows, and their count; the
  * sections and the tail's counts stay the region's.
+ *
+ * With `cards`, only so many of the places carry what their row is drawn with
+ * (`withoutCard`); a section's few rows always do.
  */
-export async function readRegionList({ regionId, includeChildren, limit, offset, caller, year, kindId, bbox }: {
+export async function readRegionList({ regionId, includeChildren, limit, offset, caller, year, kindId, bbox, cards }: {
   regionId: number;
   includeChildren: boolean;
   limit: number;
@@ -343,6 +346,7 @@ export async function readRegionList({ regionId, includeChildren, limit, offset,
   year?: number;
   kindId?: number;
   bbox?: Bbox;
+  cards?: number;
 }): Promise<{ list: ExperiencesByRegionResponse; notYet: NotYetExperience[] }> {
 
   const userRole = caller?.role;
@@ -381,7 +385,10 @@ export async function readRegionList({ regionId, includeChildren, limit, offset,
   // catalogue named only later; the tail stays today's (ADR-0172).
   // And the portraits of the people the page names, once each, by their items (ADR-0313).
   // The driver's rows, read as the columns `buildRegionQueries` selects.
-  const experiences = result.rows.map(row => experienceOf(withDangerFields(row) as ExperienceListRow));
+  const experiences = result.rows.map(row => {
+    const place = experienceOf(withDangerFields(row) as ExperienceListRow);
+    return cards !== undefined && row.standing > cards ? withoutCard(place) : place;
+  });
   const [countResult, tailCounts, noLonger, marks, portraits, notYet] = await Promise.all([
     pool.query(countQuery, countParams),
     pool.query<{ kind_id: number; type: string | null; count: number }>(regionTailCountsQuery(includeChildren), [regionId]),

@@ -40,6 +40,7 @@ Unauthenticated endpoints serving the main UI. Applied to all `optionalAuth` and
 | `publicReadLimiter` | 1 min | 60 | World view/region reads, experience browsing, kinds, treasures, geometries, `GET /api/site` |
 | `pictureHoverLimiter` | 1 min | 120 | `GET /api/experiences/:id/picture` (#927) |
 | `groundsInViewLimiter` | 1 min | 120 | `GET /api/experiences/by-region/:regionId/grounds` (#2786, ADR-0241) |
+| `placeCardsLimiter` | 1 min | 120 | `GET /api/experiences/cards` (#3718) |
 
 **Files using this limiter:**
 - `siteRoutes.ts` — `GET /api/site`
@@ -53,6 +54,11 @@ times a minute. Under `publicReadLimiter` those rests would spend the reads the
 region lists and cards need — the reason `experienceCardQueries.ts` warms
 nothing on hover. Each one reads one indexed row, so its ceiling is twice the
 public read's, and it is fixed rather than read from the environment.
+
+`placeCardsLimiter` is the same for a long list: it asks for the lines and
+pictures of its rows a portion at a time as it is scrolled (`useCardsAhead`), and
+a place a map's pin or a link opens asks for its own. A read is one statement over
+at most `PLACE_CARDS_MAX` ids.
 
 `groundsInViewLimiter` is the same for a region's map: both experience maps ask
 for the outlines and lines in view as the map comes to rest
