@@ -1,7 +1,7 @@
 # ADR-0345: A famous work no source places is asked about on a card of its own
 
 **Date:** 2026-12-28
-**Status:** Accepted
+**Status:** Accepted — decision 2 narrowed by [ADR-0347](0347-a-famous-series-that-stands-nowhere-brings-its-versions-to-their-museums.md)
 **Issue:** [#1751](https://github.com/uncovering-world/track-your-regions/issues/1751)
 
 ---

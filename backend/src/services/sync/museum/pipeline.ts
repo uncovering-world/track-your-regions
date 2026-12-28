@@ -493,8 +493,9 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
   const recorded = deps.recorded ?? new Set<string>();
 
   // A museum that holds a version of a painting series shows it in place of
-  // the series (#1733). After admission, which reads the series alone.
-  const swap = await swapSeriesForVersions(run, { collection: side.collection, current, placedAt, recorded }, options);
+  // the series (#1733), and a famous series that stands nowhere brings its
+  // versions to theirs. After admission, which reads the series alone.
+  const swap = await swapSeriesForVersions(run, { collection: side.collection, current, placedAt, recorded, admitted }, options);
   // The times keep each series placed where it was: one whose version stands
   // for it never left on a date, and its link is withdrawn as any the run no longer writes.
   const times = timesOver(linkTimesOf({
@@ -506,7 +507,7 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
     placedToday: swap.afterFolds,
     written: swap.current,
     venues: new Set([...admitted, ...recorded]),
-  }), swap.added);
+  }), swap.inPlace);
   const shownDoor = doorOver(door, swap.seriesOf);
   const contentsAt = (at: Record<string, string[]>) => artworksOf(swap.pool, at, shownDoor, times, swap.versionOf);
   const items = buildItems(tier, pool, graph, door, contentsAt(swap.current));
@@ -562,7 +563,8 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
   ].filter((entry) => !admitted.has(entry.externalId));
 
   // The museums are collected by now: a failure to read the questions costs none of them.
-  const unplacedWorks = await unplacedWorksOf(run, { pool, statements, placed: afterFolds, unseen }, (qid) => graph.details.get(qid)?.label)
+  // A series whose versions are placed is no question.
+  const unplacedWorks = await unplacedWorksOf(run, { pool, statements, placed: { ...afterFolds, ...swap.broughtTo }, unseen }, (qid) => graph.details.get(qid)?.label)
     .catch((error: unknown) => {
       deps.checkCancel?.();
       console.error('%s The works placed nowhere could not be read:', LOG_PREFIX, error);

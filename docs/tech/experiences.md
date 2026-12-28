@@ -5443,6 +5443,13 @@ painting. See [ADR-0023](../decisions/0023-works-first-museum-selection.md).
   the gate as any new work does. The series' link stays on show while no version of it is readable
   there (`LinkReconciliation.versions`): a curator refused the version at the museum, or its work
   was stored `pending` before. A tick on the series stays on the series
+- **A famous painting series that stands nowhere brings its versions to their museums**
+  ([ADR-0347](../decisions/0347-a-famous-series-that-stands-nowhere-brings-its-versions-to-their-museums.md),
+  `seriesNowhere` in `seriesVersions.ts`). *The Card Players* is five paintings, and its own item leads
+  to no museum we show. Each version its item names, or that names it, goes to the museum its own
+  statements place it at, among those the run admits or its source holds, as famous as the series. It
+  admits no museum, and it meets the gate as any new work does. A curator is not asked where such a
+  series is shown, unless its versions stand nowhere either (`PipelineResult.unplacedWorks`)
 - An entity counts as a venue only if it passes a test: a museum-like class under `wdt:P279*` of
   `museum` (Q33506) or of a house museum class (`MUSEUM_CLASS_ROOTS` in `venueTest.ts`),
   coordinates of its own (`P625`), not dissolved (`P576`), and not on a
@@ -14967,7 +14974,8 @@ what is wrong.
 **Where is this famous work shown?** (#1751, ADR-0345) — the `unplaced-works` row, last of all kinds:
 a work at the museums' fame line that no place shows today, that is no place of the catalogue,
 that somebody can see and whose item has no coordinate, such as the Book of Kells
-(`unplaced_works`, `unplacedWorkOpenSql`). It is about no place, so its key is the row's number
+(`unplaced_works`, `unplacedWorkOpenSql`). A painting series one of whose versions stands in a
+museum is not asked about (ADR-0347 decision 2). It is about no place, so its key is the row's number
 below zero (`?row=unplaced-works:-5`), it falls under *Unplaced* and the map draws nothing for it.
 Only an admin or a curator of every region, or of the source that collected it, is asked.
 
