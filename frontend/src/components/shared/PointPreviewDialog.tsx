@@ -52,7 +52,7 @@
  * and nothing else, is cut short with the whole as its hover text, and hangs on the side
  * of its pin where it covers no other pin or label (`PinsOnMap`, `pinLayout.ts`). No
  * legend stands over labelled pins; a move, whose two pins carry no label, keeps one.
- * The basemap is a pale one (`BASEMAP_STYLE`), so the pins are its strongest marks.
+ * The basemap is a pale one (`BASEMAP_NAMING_BUILDINGS`), so the pins are its strongest marks.
  *
  * **The ground can be looked at from above** (#2204). A switch over the map turns the
  * street basemap into EOX's Sentinel-2 mosaic (`SATELLITE_MAP_STYLE`, ADR-0186): whether
@@ -87,7 +87,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import { Layer, Marker, Source } from 'react-map-gl/maplibre';
 import { GuardedMap } from './GuardedMap';
 import { BASEMAP_ATTRIBUTION_CONTROL, SATELLITE_MAP_STYLE } from '../../constants/mapStyles';
-import { BASEMAP_STYLE } from '../../utils/basemap';
+import { BASEMAP_NAMING_BUILDINGS } from '../../utils/basemap';
 import { PointCorrection, type PlaceToCorrect } from './PointCorrection';
 import {
   PIN_COLOURS, PINS_MAX_ZOOM, PinLegend, PinLinks, PinsOnMap, pinColour, pinsApart, pinsGeoJson, pinsView, type MapPin,
@@ -367,7 +367,7 @@ export function PointPreviewDialog({
             {open && (
               <GuardedMap
                 initialViewState={view}
-                mapStyle={ground === 'satellite' ? SATELLITE_MAP_STYLE : BASEMAP_STYLE}
+                mapStyle={ground === 'satellite' ? SATELLITE_MAP_STYLE : BASEMAP_NAMING_BUILDINGS}
                 // Built once with the map: over the imagery the corner keeps the basemap's
                 // credit, whose data the outlines and the rows still draw, and EOX's joins it.
                 attributionControl={BASEMAP_ATTRIBUTION_CONTROL}
