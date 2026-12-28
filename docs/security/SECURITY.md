@@ -439,11 +439,11 @@ OFL texts), so the shell — the page, its scripts, stylesheets and fonts —
 contacts no third-party origin. What a page draws still can: the visitor's map
 fetches the streets of a near view from `tiles.openfreemap.org` (ADR-0315; its
 relief is Martin's and its letters are the page's own), the maps of Discover and
-of the curator's and admin's tools their basemap tiles from
-`tile.openstreetmap.org` and their label glyphs from `fonts.openmaptiles.org`
-(`MAP_STYLE`, `frontend/src/constants/mapStyles.ts`),
-the admin's and editor's preview maps their basemap from
-`basemaps.cartocdn.com`, the point dialog's satellite view its imagery from
+of the curator's and admin's tools their basemap, letters included, from the same
+host, or from the one the deployment names (`BASEMAP_STYLE_URL`, ADR-0343, read by
+`frontend/src/constants/mapStyles.ts`; the setting is fixed when the frontend is
+built and is the operator's, and MapLibre sanitises the credit it draws),
+the point dialog's satellite view its imagery from
 `tiles.maps.eox.at`, only once a curator presses *Satellite* (ADR-0186), and
 the pictures come from Wikimedia Commons (ADR-0043).
 

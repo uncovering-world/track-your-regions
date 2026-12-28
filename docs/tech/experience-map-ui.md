@@ -594,9 +594,9 @@ left of it, on the first side where it covers no other pin or label and stays on
 (`labelSides`). A move's two pins are in the layout too (`drawnElsewhere`): an article's pin on the
 point the run proposes joins that pin rather than covering it, and every label avoids both. No legend
 stands over labelled pins, since the rows under the map are the key; a move, whose two pins carry no
-label, keeps its legend. The basemap is OpenStreetMap's standard tiles drawn muted
-(`MUTED_MAP_STYLE`, `constants/mapStyles.ts`): faded and greyed, its streets and squares stay
-readable, and its crosses and café icons no longer compete with the pins.
+label, keeps its legend. The basemap is the pale one every curator's map lies on
+(`BASEMAP_STYLE`, ADR-0343): its streets and squares stay readable, and it draws no crosses and
+no café icons to compete with the pins.
 
 **The ground can be seen from above** (#2204, ADR-0186). A *Map / Satellite* switch over the map
 (top left, shown as soon as the map exists, without waiting for its tiles) swaps the map's style for `SATELLITE_MAP_STYLE`
@@ -607,7 +607,7 @@ draws the outlines, the arrow and the pins again on top once the new style has l
 opens on the streets every time, so no imagery tile is asked for until the switch is pressed. The
 imagery's credit (`EOX_ATTRIBUTION`: EOX, the Copernicus Sentinel data, CC BY-NC-SA 4.0) is on its
 source, so MapLibre's control shows it while the imagery is drawn; the control is built once with
-the map, so OpenStreetMap's credit stays in the corner beside it; that line runs the map's whole
+the map, so the basemap's credit stays in the corner beside it; that line runs the map's whole
 width over the imagery, which is why a move's legend stands in the top right corner. What the mosaic settles: a field
 of ruins, a tell or a town (Kunya-Urgench's move, Larsa). What it does not: a single building or a
 small dig, which the satellite view behind the pin's Google Maps link shows; no keyed detailed

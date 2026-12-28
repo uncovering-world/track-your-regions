@@ -64,10 +64,7 @@ the policy page is the authority.
 | Nominatim | live, interactive; the API contract lane reads two routes once a run | yes | — |
 | Overpass API and its mirrors | live, fallback | yes | — |
 | QLever (OSM planet) | live, small batches | yes | — |
-| tiles.openfreemap.org | browser, near only | yes | — |
-| tile.openstreetmap.org | browser, on Discover and on curators' and administrators' maps | **no** (those maps depend on it) | #651 |
-| CARTO basemap style | browser | **no** (no key) | #651 |
-| fonts.openmaptiles.org | browser | no terms published | — |
+| tiles.openfreemap.org | browser: near on the traveller's map, always on Discover's and the curators' and administrators' | yes | — |
 | tiles.maps.eox.at (EOxCloudless) | browser, on a curator's switch | yes (non-commercial, credited) | — |
 | planet.openstreetmap.org | dump | yes | — |
 | data.unesco.org (`whc001`) | dump: one export a week, kept as a local copy | yes | — |
@@ -359,59 +356,40 @@ reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
   cached, since each becomes its record's view at once.
 - *Complies.*
 
-**OpenFreeMap** (`tiles.openfreemap.org/planet`, `AtlasStreets` in
-`frontend/src/components/regionMap/AtlasLayers.tsx`). It gives the traveller's map its streets, waters, woods,
-buildings and local names from zoom 8; the ground before that is ours (ADR-0315). Only the tiles are
-asked for: the style, the letters and the colours are our own.
-- *Rules* ([OpenFreeMap](https://openfreemap.org/), [terms](https://openfreemap.org/tos/)): no key, no
-  registration and no limit on requests, commercial use included; provided as it is, with no promise
-  of uptime. The credit is "OpenFreeMap © OpenMapTiles Data from OpenStreetMap", and MapLibre may add
+**OpenFreeMap** (`tiles.openfreemap.org`). Two uses:
+- `/planet`, `AtlasStreets` in `frontend/src/components/regionMap/AtlasLayers.tsx`: the traveller's map takes
+  its streets, waters, woods, buildings and local names from it from zoom 8; the ground before that is ours
+  (ADR-0315). Only the tiles are asked for: the style, the letters and the colours are our own.
+- `/styles/positron`, `BASEMAP_STYLE_URL` in `frontend/src/constants/mapStyles.ts`, fetched by
+  `frontend/src/utils/basemap.ts`: the default basemap of Discover's map and of every curator's and
+  administrator's (ADR-0343). The style leads to the same tiles, and to a shaded relief
+  (`/natural_earth`), a sprite and Noto Sans letters (`/fonts`) on the same host. A deployment that sets
+  `BASEMAP_STYLE_URL` asks its own provider instead, and answers for that provider's rules.
+
+What holds for both:
+- *Rules* ([OpenFreeMap](https://openfreemap.org/), [terms](https://openfreemap.org/tos/) last updated
+  2026-12-19, both read 2026-12-28): no key, no registration and no limit on map views or requests,
+  commercial use included; no automated collecting of data; provided as it is, with no promise of
+  uptime. The credit is "OpenFreeMap © OpenMapTiles Data from OpenStreetMap", and MapLibre may add
   it by itself.
-- *Credit:* `STREETS_ATTRIBUTION`, linked to all three and in the corner from the map's creation.
-- *Caching:* a tile's address carries the date of its build and is kept by the browser for years.
-- *When it does not answer:* the map keeps its ground, its regions and its places, without streets. The
-  ground is the relief up to about zoom 10.5, where it has faded out, and the plain colour of land past it.
-- *Headless runs:* none asks it, as with OpenStreetMap's own tiles below.
+- *Privacy* ([policy](https://openfreemap.org/privacy/), last updated 2026-12-17, read 2026-12-28): no
+  cookies, no IP address in the access log, an error log that may hold one, logs deleted after 7 days
+  (30 at most in a security incident). Served from Germany and Finland, delivered through Cloudflare.
+- *Credit:* `OPENFREEMAP_ATTRIBUTION`, linked to all three and in the corner from the map's creation
+  (`ATLAS_ATTRIBUTION_CONTROL`, `BASEMAP_ATTRIBUTION_CONTROL`, #2364). It is shown in full on the
+  traveller's map, on Discover and in the location picker, and at MapLibre's responsive default on the
+  other react-map-gl maps, which folds the credit behind its ⓘ on a map 640 px wide or less after the
+  first drag (#2350). `mapStyles.test.ts` holds that every map on the basemap names it and that none
+  turns the control off.
+- *Caching:* a tile's address carries the date of its build and is kept by the browser for years; the
+  style is kept for a day.
+- *When it does not answer:* the traveller's map keeps its ground, its regions and its places, without
+  streets. The ground is the relief up to about zoom 10.5, where it has faded out, and the plain colour of
+  land past it. Every other map is drawn on a plain pale ground with its own shapes, pins and
+  labels, after five seconds at most.
+- *Headless runs:* none asks it. The smoke and Lighthouse lanes, and `perf:local`, launch Chrome with
+  the host unresolvable (`frontend/tests/unservedBasemap.mjs`, #2351), so a request fails on the machine.
 - *Complies.*
-
-**tile.openstreetmap.org** (the raster source in `frontend/src/constants/mapStyles.ts`, and
-`LocationPicker`'s own style). The traveller's map does not ask it for anything (ADR-0315).
-- *Rules* ([tile usage policy](https://operations.osmfoundation.org/policies/tiles/)):
-  - HTTPS and a valid Referer;
-  - honour the cache headers;
-  - attribution clearly on the map;
-  - no prefetching or bulk use;
-  - no headless bots that pan or zoom.
-
-  The [attribution guidelines](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) ask
-  for the credit visible without interaction and linked to the copyright page.
-- *Credit:* every map that draws the tiles uses one source, `OSM_RASTER_SOURCE` in
-  `frontend/src/constants/mapStyles.ts`, which carries `OSM_ATTRIBUTION` (linked to the copyright
-  page), and keeps its attribution control on: in full on Discover and the location picker, and at
-  MapLibre's responsive default on the react-map-gl maps, which folds the credit behind its ⓘ on a
-  map 640 px wide or less after the first drag (#2350; `mapStyles.test.ts` holds that only the
-  shared source names the tiles and that no map turns the control off). Every map on the shared
-  styles names the credit in its control from its creation (`OSM_ATTRIBUTION_CONTROL`, #2364), so
-  it is in the corner before the tiles load and their arrival does not widen the corner under the
-  reader; MapLibre drops the source's copy as a duplicate.
-- *Headless runs:* none asks it. The smoke and Lighthouse lanes, and `perf:local`, launch Chrome
-  with the tile hosts unresolvable (`frontend/tests/unservedBasemap.mjs`, #2351), so a tile
-  request fails on the machine.
-- ***Does not comply***: the policy does not let an app depend on this server at all, which is
-  #651's question.
-
-**CARTO's Positron style** (`basemaps.cartocdn.com/gl/positron-gl-style/style.json`, drawn by the
-admin and editor maps that name it: `CoverageMapPreview`, `GapAnalysis`'s `COVERAGE_MAP_STYLE`,
-`OverlapResolutionDialog`, `SmartFlattenPreviewDialog`, `SmartSimplifyDialog`,
-`DivisionPreviewDialog`).
-- *Rules* ([basemap terms](https://carto.com/legal/basemap-terms/), last updated 2026-09-29): free
-  use needs a CARTO-issued key, keyless tiles are watermarked, and the free tier allows 5 M requests
-  a month for non-commercial use, with no proxying or caching.
-- ***Does not comply***: no key is sent. The style credits OpenStreetMap and CARTO itself. Recorded
-  on #651, which chooses the basemap.
-
-**fonts.openmaptiles.org** (the glyphs of `MAP_STYLE` and `CvMatchMap.tsx`; the traveller's map asks it for none, `ATLAS_MAP_STYLES`). The host publishes no
-terms and no limits, and describes itself as the glyph backend for open map styles.
 
 **tiles.maps.eox.at** (`SATELLITE_MAP_STYLE` in `frontend/src/constants/mapStyles.ts`, the point
 dialog's satellite view, #2204, ADR-0186).
