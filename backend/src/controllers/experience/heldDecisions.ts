@@ -53,7 +53,7 @@ import type { CheckValue } from '../../db/schema.generated.js';
 import type { ContentKind } from '../../services/sync/types.js';
 import { tidyLabel } from '@tyr/shared/labels';
 import { tidyLabelSql } from '../../services/sync/labelFold.js';
-import { answeredValueSql } from '../../services/sync/makerWrites.js';
+import { answeredValueSql } from '../../db/refusals.js';
 import { MEMBERSHIPS, partRecordSql } from '../../db/membership.js';
 import { CHANGE_FIELDS } from '../../db/changeFields.js';
 

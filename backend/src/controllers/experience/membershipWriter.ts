@@ -36,11 +36,13 @@ import type { PoolClient } from 'pg';
 import { membershipRead, type ActMembership } from '../../db/curationLogWriter.js';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import {
-  CURATOR_SOURCE_ID, MEMBERSHIP_CLAIMS, MEMBERSHIPS, componentRecordSql, kindRecordSql, membershipAdmittedSql, partRecordSql, partRecordUnreadSql,
+  CURATOR_SOURCE_ID, MEMBERSHIP_CLAIMS, MEMBERSHIPS, componentRecordSql, kindRecordSql, membershipAdmittedSql, membershipVisibleSql, partRecordSql,
+  partRecordUnreadSql,
 } from '../../db/membership.js';
 import { closeListing, reopenListing } from '../../db/listingWriter.js';
 import type { SourcedDate } from '../../db/placePeriodsWriter.js';
 import type { CheckValue } from '../../db/schema.generated.js';
+import { refusedFieldsSql } from '../../db/refusals.js';
 import { heldFieldExistsSql, heldPartExistsSql } from './waitingCounts.js';
 import { claimedSql, withClaimSql, withoutClaimSql } from '../../db/claims.js';
 
@@ -388,6 +390,34 @@ export async function clearAnsweredHeldPointers(client: PoolClient, lock: Locked
     `UPDATE ${MEMBERSHIPS} SET pending_change_sync_log_id = NULL, updated_at = NOW()
       WHERE id = ANY($1::int[]) AND experience_id = $2`,
     [ids, lock.id],
+  );
+}
+
+/**
+ * Ask again, on the place a separation took the records to, what a curator
+ * refused of their values for the original (ADR-0344). The refusal closed the
+ * card by clearing the pointer, so each record is pointed again at its source's
+ * newest proposal of a value it still reports, on a place readers see. The
+ * original's own answer stays with it, and answers nothing here.
+ */
+export async function askRefusedAgain(
+  client: PoolClient, original: LockedExperience, separated: LockedExperience, membershipIds: readonly number[],
+): Promise<void> {
+  await client.query(
+    `UPDATE ${MEMBERSHIPS} rec SET pending_change_sync_log_id = asked.sync_log_id, updated_at = NOW()
+       FROM (SELECT DISTINCT ON (m.id) m.id, ch.sync_log_id
+               FROM ${MEMBERSHIPS} m
+               JOIN experience_sources s ON s.id = m.source_id AND s.requires_curation
+              CROSS JOIN LATERAL (SELECT ${refusedFieldsSql('m', '$1::int')} AS fields) refused
+               JOIN experience_sync_changes ch ON ch.experience_id = m.experience_id
+               JOIN experience_sync_logs run ON run.id = ch.sync_log_id AND run.source_id = m.source_id
+              WHERE m.experience_id = $2 AND m.id = ANY($3::int[]) AND m.pending_change_sync_log_id IS NULL
+                AND ${membershipVisibleSql('m')}
+                AND ${hasChangeFieldSql('ch', 'cf.held AND cf.field = ANY (refused.fields)')}
+                AND ${heldFieldExistsSql('ch')}
+              ORDER BY m.id, ch.id DESC) asked
+      WHERE rec.id = asked.id AND rec.experience_id = $2`,
+    [original.id, separated.id, [...membershipIds]],
   );
 }
 

@@ -26,6 +26,7 @@ import { claimedSql, withoutClaimSql } from './claims.js';
 import { DESCRIPTION_SOURCE_ID, MEMBERSHIPS, componentRecordSql, placeHoldsKindSql } from './membership.js';
 import { shownByPartsSql } from './readerPredicates.js';
 import { placeStandsAtSql } from './placePins.js';
+import { refusedFieldsSql } from './refusals.js';
 import { madeOfSql, standingMergeOntoSql } from './placeWholes.js';
 import { castGroupSql } from './visits.js';
 
@@ -695,7 +696,10 @@ const DRAWS_AN_OUTLINE = `EXISTS (SELECT 1 FROM record_geometries drawn
  * The place a curator's separation makes of one kind's membership (ADR-0144):
  * the original's content, under the membership's own view of the name, the
  * subtitle, the picture and its credit, and the point (`reported_*`), and the
- * membership's source and id. The source's next run writes the rest through
+ * membership's source and id. What a curator refused of that view for the
+ * original is left out (ADR-0344): the place shows what was accepted of the
+ * field, once the record is on it, or none; a name and a point nothing was
+ * accepted of are the original's. The source's next run writes the rest through
  * the usual rules, finding its membership on this place. The membership's
  * outline and line are on its record and go with it (`record_geometries`,
  * ADR-0146 decision 5, ADR-0232 decision 2), and what OpenStreetMap said about
@@ -721,10 +725,10 @@ export async function insertSeparatedExperience(
       image_url, metadata, status, curated_fields
     )
     SELECT next.id,
-           COALESCE(m.reported_name, e.name), e.name_local,
-           CASE WHEN m.reported_name IS NULL THEN e.subtitle ELSE m.reported_subtitle END,
+           COALESCE(CASE WHEN NOT 'name' = ANY (refused.fields) THEN m.reported_name END, e.name), e.name_local,
+           CASE WHEN m.reported_name IS NULL THEN e.subtitle WHEN NOT 'subtitle' = ANY (refused.fields) THEN m.reported_subtitle END,
            CASE WHEN m.source_id = $3 AND NOT (${claimedSql('e', 'description')} AND e.metadata->>'descriptionAdaptedFrom' IS NULL) THEN e.description END, e.tags, stands.point,
-           CASE WHEN m.reported_name IS NULL THEN e.image_url ELSE m.reported_image_url END,
+           CASE WHEN m.reported_name IS NULL THEN e.image_url WHEN pictured THEN m.reported_image_url END,
            -- What OpenStreetMap said goes only with the outline it is about;
            -- the picture's credit and the article are the view's (#1975), the
            -- article read on its own column: a view can hold one without having
@@ -734,9 +738,10 @@ export async function insertSeparatedExperience(
               - CASE WHEN ${DRAWS_AN_OUTLINE} THEN '' ELSE 'osm' END
               - CASE WHEN m.source_id = $3 THEN '{}'::text[] ELSE ARRAY['unesco', 'descriptionAdaptedFrom'] END)
              || jsonb_strip_nulls(jsonb_build_object(
-                  'imageCredit', CASE WHEN m.reported_name IS NULL THEN e.metadata -> 'imageCredit' ELSE m.reported_image_credit END,
+                  'imageCredit', CASE WHEN m.reported_name IS NULL THEN e.metadata -> 'imageCredit' WHEN pictured THEN m.reported_image_credit END,
                   'wikipediaUrl', CASE WHEN m.reported_name IS NULL AND m.reported_wikipedia_url IS NULL
-                                       THEN e.metadata -> 'wikipediaUrl' ELSE to_jsonb(m.reported_wikipedia_url) END)),
+                                       THEN e.metadata -> 'wikipediaUrl'
+                                       WHEN NOT 'metadata.wikipediaUrl' = ANY (refused.fields) THEN to_jsonb(m.reported_wikipedia_url) END)),
            e.status,
            -- A curator's edit of UNESCO's text stays theirs on the place it
            -- goes to; a description a curator wrote as their own stays behind.
@@ -749,9 +754,12 @@ export async function insertSeparatedExperience(
                     THEN ARRAY['subtitle']::varchar[] ELSE '{}'::varchar[] END)
       FROM next, experiences e
       JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id AND m.id = $2
+      CROSS JOIN LATERAL (SELECT ${refusedFieldsSql('m', 'e.id')} AS fields) refused
+      -- A picture and its credit are one.
+      CROSS JOIN LATERAL (SELECT NOT refused.fields && ARRAY['imageUrl', 'metadata.imageCredit'] AS pictured) picture
       -- The membership's view of the point, else where the original stands: a
       -- dispersed whole holds no point of its own (ADR-0210).
-      CROSS JOIN LATERAL (SELECT COALESCE(m.reported_location, ${placeStandsAtSql('e')}) AS point) stands
+      CROSS JOIN LATERAL (SELECT COALESCE(CASE WHEN NOT 'location' = ANY (refused.fields) THEN m.reported_location END, ${placeStandsAtSql('e')}) AS point) stands
      WHERE e.id = $1 AND stands.point IS NOT NULL
     RETURNING id, (SELECT source_id FROM ${MEMBERSHIPS} WHERE id = $2) AS source_id
   `, [original.id, membershipId, DESCRIPTION_SOURCE_ID]);

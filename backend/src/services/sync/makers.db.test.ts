@@ -1,7 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienceUpsert.js';
-import { answeredValueSql } from './makerWrites.js';
+import { answeredValueSql } from '../../db/refusals.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { placeMakers as heldMakers, withHeldArticles, writeMakers } from '../../db/makerWriter.js';
 

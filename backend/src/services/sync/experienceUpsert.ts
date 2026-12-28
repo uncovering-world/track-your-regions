@@ -109,6 +109,7 @@ import { reportedArticle, reportedCreditOf, reportedWebsite } from './sourceView
 import { catalogueName, type NamedRecord } from './nameTwins.js';
 import { withChosenCoordinate } from './itemCoordinate.js';
 import { claimedSql } from '../../db/claims.js';
+import { refusalForPlaceSql } from '../../db/refusals.js';
 import { viewGeometrySql, writeRecordViews } from '../../db/recordGeometryWriter.js';
 import { isOsmObject } from '@tyr/shared/identifiers';
 import { withReadings, type WikidataReading } from './fieldEvidence.js';
@@ -336,8 +337,7 @@ function proposedBy(stored: Record<string, unknown> | null, changeSet: ChangeSet
  * source's (`source_id`), and no pass here decides it.
  */
 const REFUSED_VALUES = `(SELECT jsonb_object_agg(d.field, d.value) FROM experience_held_decisions d
-          WHERE d.experience_id = e.id AND d.record_id IS NULL AND d.treasure_id IS NULL
-            AND d.source_id IS NULL AND d.answer = 'refused')`;
+          WHERE ${refusalForPlaceSql('e.id')})`;
 
 /**
  * What is accepted of the run's item under `value`, on the run's own record or,

@@ -21,6 +21,7 @@
 
 import { pool } from '../../../db/index.js';
 import { claimedSql } from '../../../db/claims.js';
+import { refusalForPlaceSql } from '../../../db/refusals.js';
 import { MEMBERSHIPS, sourcePlacesSql } from '../../../db/membership.js';
 import type { ExperiencesRow, RecordRuleReadsRow } from '../../../db/schema.generated.js';
 import { SUBJECT_LINE_FIELDS } from '@tyr/shared/commemorates';
@@ -88,8 +89,7 @@ async function heldPlaces(sourceId: number, refs: readonly string[]): Promise<Ma
                      WHERE o.experience_id = e.id AND o.id <> m.id AND o.kind_id IS NOT NULL AND o.external_id = m.external_id) AS shared,
             r.photo,
             ARRAY(SELECT d.value #>> '{}' FROM experience_held_decisions d
-                   WHERE d.experience_id = e.id AND d.record_id IS NULL AND d.treasure_id IS NULL
-                     AND d.field = 'imageUrl' AND d.answer = 'refused') AS refused,
+                   WHERE ${refusalForPlaceSql('e.id')} AND d.field = 'imageUrl') AS refused,
             CASE WHEN ${claimedSql('e', SUBJECT_LINE_FIELDS.commemorates)} THEN ARRAY(
               SELECT s.item FROM experience_subjects s
                WHERE s.experience_id = e.id AND s.line = 'commemorates' AND s.item IS NOT NULL) END AS people
