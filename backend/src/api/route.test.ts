@@ -12,9 +12,9 @@ import { request } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { z } from 'zod/v4';
 
+vi.mock('../services/lastSeen.js', () => ({ markSeen: vi.fn() }));
 vi.mock('../services/authService.js', () => ({
   verifyAccessToken: vi.fn(),
-  updateUserLastSeen: vi.fn().mockResolvedValue(undefined),
 }));
 vi.mock('../db/index.js', () => ({
   pool: { query: vi.fn() },

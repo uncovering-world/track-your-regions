@@ -7,9 +7,9 @@ import express from 'express';
 import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
+vi.mock('../../services/lastSeen.js', () => ({ markSeen: vi.fn() }));
 vi.mock('../../services/authService.js', () => ({
   verifyAccessToken: vi.fn(() => ({ sub: 7, uuid: 'u', role: 'user' })),
-  updateUserLastSeen: vi.fn().mockResolvedValue(undefined),
 }));
 vi.mock('../../db/travellerExport.js', () => ({ travellerExportRows: vi.fn() }));
 

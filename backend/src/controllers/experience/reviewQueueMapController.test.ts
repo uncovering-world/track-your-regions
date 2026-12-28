@@ -17,9 +17,9 @@ import type { AddressInfo } from 'node:net';
 vi.mock('./reviewQueueKept.js', () => ({ KEPT_KEYS: 'review_queue_admin_keys', freshAdminKeys: vi.fn(async () => undefined) }));
 vi.mock('../../db/index.js', () => ({ pool: { query: vi.fn() } }));
 vi.mock('../../services/sync/pairingAfterCommit.js', () => ({ pairingSettled: vi.fn().mockResolvedValue(undefined) }));
+vi.mock('../../services/lastSeen.js', () => ({ markSeen: vi.fn() }));
 vi.mock('../../services/authService.js', () => ({
   verifyAccessToken: vi.fn(),
-  updateUserLastSeen: vi.fn().mockResolvedValue(undefined),
 }));
 
 import { pool } from '../../db/index.js';
