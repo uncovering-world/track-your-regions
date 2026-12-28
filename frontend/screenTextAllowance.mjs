@@ -59,7 +59,6 @@ export const SCREEN_TEXT_ALLOWANCE = {
   'src/components/shared/PlaceIdentifiers.tsx': { breaches: 1, slice: '#2444' },
   'src/components/shared/PointCorrection.tsx': { breaches: 4, slice: '#2444' },
   'src/components/shared/SiteFindQuestions.tsx': { breaches: 2, slice: '#2444' },
-  'src/components/shared/WorkCorrection.tsx': { breaches: 3, slice: '#2444' },
   'src/components/shared/WorkReach.tsx': { breaches: 3, slice: '#2444' },
   'src/components/shared/curationLog.ts': { breaches: 4, slice: '#2444' },
   'src/components/shared/tailNotice.ts': { breaches: 2, slice: '#2444' },

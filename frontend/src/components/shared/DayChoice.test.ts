@@ -37,7 +37,7 @@ describe('chosenDay', () => {
 const DAYS_ASKED_APART: Readonly<Record<string, string>> = {
   'components/curation/parts/PartListing.tsx': "When a part joined the List is a line between two places, saved for both (#2662, ADR-0302)",
   'components/shared/PastPositionsRows.tsx': 'A past position is a point on the map with its days (#2893)',
-  'components/shared/WorkCorrection.tsx': 'When a work was made is one date of the work, not periods of the place (#2651)',
+  'components/shared/WorkFields.tsx': 'When a work was made is one date of the work, not periods of the place (#2651)',
   'components/curation/GoneQuestion.tsx': 'A review card: whether a place is gone (ADR-0217)',
   'components/curation/HeldPeriodCard.tsx': 'A review card: the dates a run held back (ADR-0217)',
   'components/curation/HeritageMissing.tsx': 'A review card: whether a site left the World Heritage List (ADR-0217)',
