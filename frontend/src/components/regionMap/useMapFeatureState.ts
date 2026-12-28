@@ -7,7 +7,7 @@ import type { MapRef } from 'react-map-gl/maplibre';
 import type {
   ErrorEvent as MapErrorEvent, Map as MapLibreMap, MapSourceDataEvent,
 } from 'maplibre-gl';
-import type { RegionVisitHow } from '@tyr/shared/visits';
+import type { VisitPaint } from './visitPaint';
 import { subscribeToRegionHover, useRegionHoverActions } from '../../hooks/useRegionHover';
 
 const REGIONS_SOURCE_LAYER = 'regions';
@@ -88,8 +88,8 @@ interface UseMapFeatureStateOptions {
   mapLoaded: boolean;
   isCustomWorldView: boolean;
   isExploring: boolean;
-  /** How each region the reader has been to reads: counted or somewhere in (ADR-0219 decision 9). */
-  visitStates: Map<number, RegionVisitHow> | undefined;
+  /** How each region the reader has been to is painted (`visitPaint.ts`). */
+  visitPaint: Map<number, VisitPaint> | undefined;
   sourceLayerName: string;
   tileUrl: string | null;
   viewingRegionId: 'all-leaf' | number;
@@ -101,7 +101,7 @@ export function useMapFeatureState({
   mapLoaded,
   isCustomWorldView,
   isExploring,
-  visitStates,
+  visitPaint,
   sourceLayerName,
   tileUrl,
   viewingRegionId,
@@ -115,15 +115,15 @@ export function useMapFeatureState({
   // Track previously visited region IDs to clear their state when unmarked
   const prevVisitedRef = useRef<Set<number>>(new Set());
 
-  // Apply visited state to features using setFeatureState: `counted` or
-  // `somewhere`, every region the reader's visits paint in the view, ticked
-  // or not (Italy counted from Toscana, Europe from the Øresund Bridge). The
+  // Apply visited state to features using setFeatureState: `counted`, `holds`
+  // or `somewhere`, every region the reader's visits paint in the view, ticked
+  // or not (Italy, which holds Toscana, Europe from the Øresund Bridge). The
   // default view draws divisions, which hold no region and no visit state.
   useEffect(() => {
     if (!mapLoaded || !mapRef.current || !isCustomWorldView) return;
 
     const map = mapRef.current.getMap();
-    const currentVisited = visitStates || new Map<number, RegionVisitHow>();
+    const currentVisited = visitPaint || new Map<number, VisitPaint>();
     // A repaint a tile queued runs after this effect may be gone: France read
     // somewhere then, counted now, and the stale one must not paint it back.
     let active = true;
@@ -176,7 +176,7 @@ export function useMapFeatureState({
       active = false;
       map.off('sourcedata', handleSourceData);
     };
-  }, [mapLoaded, visitStates, isCustomWorldView, viewingRegionId, tileUrl, mapRef]);
+  }, [mapLoaded, visitPaint, isCustomWorldView, viewingRegionId, tileUrl, mapRef]);
 
   // Defer root overlay loading until main tiles render
   useEffect(() => {

@@ -31,8 +31,10 @@ type LinePaint = LineLayerSpecification['paint'];
 const COUNTED: ExpressionSpecification = ['==', ['feature-state', 'visited'], 'counted'];
 /** The traveller was somewhere in the region and has not said where on the counting layer. */
 const SOMEWHERE: ExpressionSpecification = ['==', ['feature-state', 'visited'], 'somewhere'];
-/** Either: the traveller has been in the region. */
-const VISITED: ExpressionSpecification = ['any', COUNTED, SOMEWHERE];
+/** A visited region lies under this one, which is not itself what was visited (`visitPaint.ts`). */
+const HOLDS: ExpressionSpecification = ['==', ['feature-state', 'visited'], 'holds'];
+/** Any of them: the traveller has been in the region. */
+const VISITED: ExpressionSpecification = ['any', COUNTED, SOMEWHERE, HOLDS];
 
 /** Nothing to see, and still a fill the pointer finds. */
 const UNTINTED = 0;
@@ -47,7 +49,10 @@ export interface ExploringParams {
  * whose reds turn a light green to brown, so the fill is stronger there (ADR-0333).
  */
 const visitFill = (selectedId: number | undefined) =>
-  (selectedId === undefined ? { counted: 0.62, somewhere: 0.2 } : { counted: 0.34, somewhere: 0.11 });
+  (selectedId === undefined ? { counted: 0.8, somewhere: 0.2 } : { counted: 0.34, somewhere: 0.11 });
+
+/** How strong the band along a counted region's border is. */
+const COUNTED_BAND = 0.32;
 
 /** A hull's fill beside a region's own: lighter, since it covers the water between islands too. */
 const HULL_SHARE = 0.8;
@@ -123,13 +128,22 @@ export function regionFillPaint(selectedId: number | undefined, c: MapTokens = M
  * country's edge: the fill inside can then stay light enough for the relief. A visited region only,
  * since round every country the bands of a fjord coast or an archipelago run together into blots.
  */
+const BAND_WIDTH: ExpressionSpecification = ['interpolate', ['linear'], ['zoom'], 3, 2, 7, 4];
+const BAND_OFFSET: ExpressionSpecification = ['interpolate', ['linear'], ['zoom'], 3, 1, 7, 2];
+
 export const visitedBandPaint = (c: MapTokens = MAP.light): LinePaint => ({
   'line-color': c.been,
-  'line-width': ['interpolate', ['linear'], ['zoom'], 3, 2, 7, 4],
+  'line-width': BAND_WIDTH,
   // Half the width: the band's outer edge runs on the border
-  'line-offset': ['interpolate', ['linear'], ['zoom'], 3, 1, 7, 2],
+  'line-offset': BAND_OFFSET,
   'line-blur': 0.8,
-  'line-opacity': ['case', COUNTED, 0.32, SOMEWHERE, 0.18, 0],
+  'line-opacity': ['case', COUNTED, COUNTED_BAND, ['any', SOMEWHERE, HOLDS], 0.18, 0],
+});
+
+/** A counted region the open level draws no shape for: seen from its continent it is small, so its fill is stronger. */
+export const countedFillPaint = (c: MapTokens = MAP.light): FillPaint => ({ 'fill-color': c.been, 'fill-opacity': 0.6 });
+export const countedBandPaint = (c: MapTokens = MAP.light): LinePaint => ({
+  'line-color': c.been, 'line-width': BAND_WIDTH, 'line-offset': BAND_OFFSET, 'line-blur': 0.8, 'line-opacity': COUNTED_BAND,
 });
 
 /** How strong a border is, `rest` being one nothing is said about. */

@@ -17,7 +17,7 @@
  * - useMapInteractions.ts — click/hover handlers, fly-to, navigation
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import Map, { Source, Layer, NavigationControl, type MapRef } from 'react-map-gl/maplibre';
 import { Box, CircularProgress, Typography, IconButton, Tooltip, useTheme } from '@mui/material';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
@@ -41,6 +41,8 @@ import { isWebGLAvailable } from '../utils/webgl';
 import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, PLACES_SLOT } from '../constants/atlasStyle';
 import { useRegionMetadata } from './regionMap/useRegionMetadata';
 import { ROOT_BORDER_TO, useTileUrls } from './regionMap/useTileUrls';
+import { CountedRegions } from './regionMap/CountedRegions';
+import { countedElsewhere, visitPaints } from './regionMap/visitPaint';
 import { useMapFeatureState } from './regionMap/useMapFeatureState';
 import { openingView, useMapInteractions } from './regionMap/useMapInteractions';
 import { useMapStart, useOpenedOn } from './regionMap/openingPlace';
@@ -119,7 +121,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
   const { isOnPlace, openedOn, noteLoad } = useOpenedOn(builtOn, selectedRegion);
 
   // How the reader's visits paint the view's regions (only views of regions)
-  const { visitStates } = useVisitedRegions(
+  const { visitStates, visitedRegions } = useVisitedRegions(
     isCustomWorldView ? selectedWorldView?.id : undefined
   );
 
@@ -128,6 +130,8 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
 
   const viewingParentId = divisionLevel(selectedDivision);
   const viewingRegionId = regionLevel(selectedRegion);
+  const visitPaint = useMemo(() => visitPaints(visitedRegions, visitStates), [visitedRegions, visitStates]);
+  const elsewhere = useMemo(() => countedElsewhere(visitedRegions, visitPaint, viewingRegionId), [visitedRegions, visitPaint, viewingRegionId]);
 
   // Exploration params for outline paint styling
   const exploringParams: ExploringParams | undefined = isExploring
@@ -142,7 +146,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
 
   // The catalogue's own points, drawn while no region is selected (#910).
   const world = useWorldLayer();
-  const { tileUrl, islandTileUrl, rootRegionsBorderUrl, contextLayers } = useTileUrls(
+  const { leafUrl, tileUrl, islandTileUrl, rootRegionsBorderUrl, contextLayers } = useTileUrls(
     viewingRegionId,
     viewingParentId,
     regionBreadcrumbs.length > 0 ? regionBreadcrumbs : undefined,
@@ -154,7 +158,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
     mapLoaded,
     isCustomWorldView,
     isExploring,
-    visitStates,
+    visitPaint,
     sourceLayerName,
     tileUrl,
     viewingRegionId,
@@ -432,6 +436,8 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
             />
           </Source>
         )}
+
+        {leafUrl && elsewhere.length > 0 && <CountedRegions url={leafUrl} ids={elsewhere} shown={!isExploring} colours={colours} />}
 
         {/* Island boundaries vector tile source (for hull regions) */}
         {islandTileUrl && isCustomWorldView && (
