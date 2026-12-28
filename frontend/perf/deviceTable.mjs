@@ -89,12 +89,13 @@ function differenceCells({ format }, [before, after]) {
   return [`${signOf(difference)}${format(Math.abs(difference))}`, standApart(before, after) ? 'apart' : 'overlap'];
 }
 
-function signOf(difference) {
+export function signOf(difference) {
   if (difference === 0) return '';
   return difference > 0 ? '+' : '-';
 }
 
-function alignTable(rows) {
+/** Rows of cells, the header first, as a Markdown table whose columns stand under each other. */
+export function alignTable(rows) {
   const widths = rows[0].map((_, column) => Math.max(...rows.map((row) => row[column].length)));
   const line = (cells) => `| ${cells.map((cell, column) => cell.padEnd(widths[column])).join(' | ')} |`;
   const [header, ...body] = rows;
