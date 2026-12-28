@@ -26,6 +26,7 @@ import { KIND_COLOR, rowQuestionWord, type QueueRow, type RowKind } from './queu
 import { dayOf, dayLabel, dateShort } from './feed/rowDate';
 import { COUNT_SX } from './feed/FilterChip';
 import { QueueLine } from './feed/QueueLine';
+import { questionWordColor } from './feed/questionWordColor';
 import type { RowSelection } from './selection/useRowSelection';
 
 /** The selection header's height in pixels: the offset the sticky group headings pin under. */
@@ -116,7 +117,8 @@ function tickedLabel(allMatching: boolean, ticked: number, loaded: number, total
 }
 
 /**
- * The colour a row's own left border and question word draw in — `KIND_COLOR[row.kind]`,
+ * The colour a row's own left border draws in, and its question word starts from
+ * (`questionWordColor`) — `KIND_COLOR[row.kind]`,
  * except a `waiting` row grouping an arrival, which reads as the arrival's own green so a
  * band of them stands out from the blue of a held change (`rowQuestionWord`'s own rule,
  * mirrored here because the border needs the same answer).
@@ -321,7 +323,7 @@ export function ReviewQueueList({
                     display: 'flex',
                     // Pinned under the selection header, not behind it.
                     top: SELECTION_HEADER_HEIGHT,
-                    color: heading.color ?? 'text.secondary',
+                    color: heading.color ? questionWordColor(heading.color) : 'text.secondary',
                   }}
                 >
                   <span>{heading.label}</span>
@@ -354,7 +356,7 @@ export function ReviewQueueList({
                     <>
                       {row.placeKind}
                       {' · '}
-                      <Box component="span" sx={{ fontWeight: 700, color }}>{word}</Box>
+                      <Box component="span" sx={{ fontWeight: 700, color: questionWordColor(color) }}>{word}</Box>
                       {row.specific ? `: ${row.specific}` : null}
                     </>
                   )}

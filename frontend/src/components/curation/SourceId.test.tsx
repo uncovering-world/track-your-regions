@@ -96,4 +96,11 @@ describe('SourceId', () => {
     expect(screen.getByText('manual-12')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Copy manual-12' })).toBeInTheDocument();
   });
+
+  it.each(['manual-12', 'Q637248'])('has room to press the copy of %s, on a line no taller for it', (id) => {
+    render(<SourceId id={id} kind="Art Museums" />);
+
+    // A `Stack` with `spacing` alone takes its children's margins off.
+    expect(getComputedStyle(screen.getByRole('button', { name: `Copy ${id}` }))).toMatchObject({ padding: '6px', marginTop: '-4px', marginBottom: '-4px' });
+  });
 });
