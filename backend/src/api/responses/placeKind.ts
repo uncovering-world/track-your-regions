@@ -23,7 +23,7 @@ export const PlaceKind = z.strictObject({
   fame: z.number().nullable().optional().describe(
     'How well known the place is: its readers a year, Wikivoyage editions and Wikipedia editions, multiplied. It'
     + ' orders the places of one kind and means nothing beside another kind\'s. A region\'s list carries it'
-    + ' and orders a kind\'s group by it; null where the kind measures none, or where the place has not been'
+    + ' and orders a kind\'s group by it; null where the kind declares no crowding rule, or where the place has not been'
     + ' measured yet.',
   ),
   place_name: z.string().optional().describe(

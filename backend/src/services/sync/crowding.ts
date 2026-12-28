@@ -3,8 +3,9 @@
  * shown unless ten places of the same kind and type within 10 km of it,
  * holding no work a reader is shown, are better known, and a place holding
  * such a work always is (ADR-0173). This is the run's after-step half of it. It measures how well
- * known every membership of a kind that declares the rule is, from the
- * workbench's three signals, and writes that to the serving side
+ * known every membership with an item is, whether or not its kind declares the
+ * rule, since the search orders by it too (#3759), from the workbench's three
+ * signals, and writes that to the serving side
  * (`membership_fame`), then asks the schema to score and recount the whole
  * catalogue (`refresh_crowding()`). Between runs the schema recounts around a
  * place whenever its candidacy or what it holds changes
@@ -18,7 +19,7 @@
  */
 
 import { pool } from '../../db/index.js';
-import { KINDS, MEMBERSHIPS } from '../../db/membership.js';
+import { MEMBERSHIPS } from '../../db/membership.js';
 import { latestSubset, entitiesAreHeld } from '../dumps/wikidata/subsetTables.js';
 import { readershipYear, readWorks } from '../dumps/readership/workReadership.js';
 import { guideEditions, latestUsage } from '../dumps/wikivoyage/usageTables.js';
@@ -43,15 +44,24 @@ export function measurableSql(alias: string): string {
   return `${alias}.external_id ~ '^Q[1-9][0-9]*$'`;
 }
 
-/** Measure every membership the rule reads, then score and recount the catalogue. */
-export async function refreshCrowding(): Promise<CrowdingRefresh> {
-  const members = await pool.query<{ id: number; qid: string }>(
-    `SELECT m.id, m.external_id AS qid
+/**
+ * Every membership with an item, whatever its kind: the item a source knows
+ * the place by, or, where its own id is another list's (a World Heritage
+ * site's number), the items the record names.
+ */
+export async function measuredMemberships(): Promise<Array<{ id: number; qids: string[] }>> {
+  const members = await pool.query<{ id: number; qids: string[] }>(
+    `SELECT m.id, CASE WHEN ${measurableSql('m')} THEN ARRAY[m.external_id::text] ELSE m.wikidata_items::text[] END AS qids
        FROM ${MEMBERSHIPS} m
-       JOIN ${KINDS} k ON k.id = m.kind_id AND k.crowding_limit IS NOT NULL
-      WHERE ${measurableSql('m')}`,
+      WHERE ${measurableSql('m')} OR cardinality(m.wikidata_items) > 0`,
   );
-  const qids = [...new Set(members.rows.map(row => row.qid))];
+  return members.rows;
+}
+
+/** Measure every membership with an item, then score the kinds that declare the rule and recount the catalogue. */
+export async function refreshCrowding(): Promise<CrowdingRefresh> {
+  const members = await measuredMemberships();
+  const qids = [...new Set(members.flatMap(row => row.qids))];
   const year = await readershipYear();
   const subset = (await latestSubset()) && (await entitiesAreHeld());
   const usage = await latestUsage();
@@ -69,9 +79,10 @@ export async function refreshCrowding(): Promise<CrowdingRefresh> {
   // measured last; a membership measured for the first time then counts zero,
   // and its signal's read date stays null, so the place run never takes that
   // zero for a reading (`places/worldMemory.ts`, ADR-0175 decision 6).
-  const ids = members.rows.map(row => row.id);
+  const ids = members.map(row => row.id);
   const read = (signal: Map<string, number> | null) =>
-    members.rows.map(row => (signal ? signal.get(row.qid) ?? 0 : null));
+    // A site of two items is as well known as the better known of them.
+    members.map(row => (signal ? Math.max(...row.qids.map(qid => signal.get(qid) ?? 0)) : null));
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
@@ -90,7 +101,7 @@ export async function refreshCrowding(): Promise<CrowdingRefresh> {
               guides_read_at = EXCLUDED.guides_read_at, measured_at = EXCLUDED.measured_at`,
       [ids, read(readers), read(guides), read(editions)],
     );
-    // A membership whose kind no longer declares the rule, or whose item went.
+    // A membership whose item went.
     await client.query('DELETE FROM membership_fame WHERE membership_id <> ALL($1::int[])', [ids]);
     const refreshed = await client.query<{ crowded: number }>('SELECT refresh_crowding() AS crowded');
     await client.query('COMMIT');

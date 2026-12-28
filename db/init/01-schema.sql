@@ -5549,7 +5549,7 @@ CREATE TABLE IF NOT EXISTS membership_fame (
     score REAL CHECK (score >= 0 AND score <= 1),
     measured_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-COMMENT ON TABLE membership_fame IS 'How well known a membership''s place is, for a kind that declares crowding_limit (ADR-0172): the readership year''s readers, the Wikivoyage editions that use its item and its Wikipedia editions, read from the workbench by the run''s after-step, so no reader touches the workbench.';
+COMMENT ON TABLE membership_fame IS 'How well known a membership''s place is, wherever an item says which place it is (ADR-0172, #3759: the search orders by its readers): the readership year''s readers, the Wikivoyage editions that use its item and its Wikipedia editions, read from the workbench by the run''s after-step, so no reader touches the workbench.';
 COMMENT ON COLUMN membership_fame.score IS 'The mean of three percentiles among the candidates of the same kind and type worldwide, set by refresh_crowding(): readers a year, whether a Wikivoyage edition uses the item (a presence, not a count, ADR-0177), and Wikipedia editions. Null for a membership that is no candidate (refused, its place lost, it or its place not standing today, or of a type its kind exempts, ADR-0179), or one measured since the last refresh.';
 
 -- When each signal was last read, so the zero a membership is given before

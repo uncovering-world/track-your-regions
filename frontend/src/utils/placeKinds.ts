@@ -185,7 +185,7 @@ interface WithFame {
 
 /**
  * How well known a row is in the kind it is listed under (`knownSql`), or null
- * where the kind measures none or the place has not been measured yet.
+ * where the kind declares no crowding rule or the place has not been measured yet.
  */
 function fameIn(row: WithFame): number | null {
   return row.kinds?.find(kind => kind.kind_id === row.kind_id)?.fame ?? null;
@@ -194,7 +194,7 @@ function fameIn(row: WithFame): number | null {
 /**
  * A group's places, the best known first (the maintainer, 2026-11-01): Rome's
  * places of worship open on St Peter's and the Pantheon, not on an abbey whose
- * name comes first. A kind that measures no fame keeps the list's own order,
+ * name comes first. A kind that declares no crowding rule keeps the list's own order,
  * by name, and a place not measured yet follows those that are. Stable, so
  * equals keep the list's order too.
  */

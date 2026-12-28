@@ -792,7 +792,7 @@ describe('searchExperiences region context', () => {
     // indented, and a pattern spelling that indentation out is both brittle and
     // the shape the lint reads as super-linear.
     const outerOrder = sql.slice(sql.indexOf('FROM matches m')).replace(/\s+/g, ' ');
-    expect(outerOrder).toContain('ORDER BY m.name_contains DESC, m.relevance DESC');
+    expect(outerOrder).toContain('ORDER BY name_is DESC, name_contains DESC, readers DESC NULLS LAST, relevance DESC');
   });
 });
 

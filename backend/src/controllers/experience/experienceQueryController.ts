@@ -24,7 +24,7 @@ import {
 import { placementsOnDaysSql } from '../../db/pastPositions.js';
 import { readerPositionSql } from '../../db/placePins.js';
 import {
-  descriptionAdaptedSql, descriptionSourceSql, KINDS, MEMBERSHIPS, noLongerSql, placeKindsSql, placeListedTodaySql,
+  descriptionAdaptedSql, descriptionSourceSql, FAME, KINDS, MEMBERSHIPS, noLongerSql, placeKindsSql, placeListedTodaySql,
   placeNoLongerSql, placeOfferedSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
 } from '../../db/membership.js';
 import { parseBbox, type Bbox } from '../../db/bboxEnvelopes.js';
@@ -459,6 +459,11 @@ export async function listKinds(): Promise<ExperienceKinds> {
   }));
 }
 
+/** Whether either name of a place, the shown one or its article's title, contains the query. */
+const NAME_CONTAINS = '(e.name ILIKE $2 OR COALESCE(e.article_name ILIKE $2, false))';
+/** The search's order, over the columns of its `matches`: stated once, since the statement asks it twice. */
+const SEARCH_ORDER = 'name_is DESC, name_contains DESC, readers DESC NULLS LAST, relevance DESC, id';
+
 /**
  * Search experiences by name: the shown one, and the title of the place's
  * English article
@@ -518,7 +523,14 @@ export async function searchExperiences(
         -- Named rather than repeated: the order is stated twice — once here,
         -- once outside, since a join does not carry a CTE's order — and two
         -- spellings of one rule are two things to keep in step.
-        (e.name ILIKE $2 OR COALESCE(e.article_name ILIKE $2, false)) as name_contains
+        ${NAME_CONTAINS} as name_contains,
+        (lower(e.name) = lower($1) OR COALESCE(lower(e.article_name) = lower($1), false)) as name_is,
+        -- How well known a place whose name contains the query is: a year's readers of its Wikipedia
+        -- articles, as the last run counted them, by whichever kind counted the most. Null where nobody
+        -- could count them, and for a name that is only similar (#3759).
+        CASE WHEN ${NAME_CONTAINS} THEN
+          (SELECT max(f.readers) FROM ${MEMBERSHIPS} fm JOIN ${FAME} f ON f.membership_id = fm.id
+            WHERE fm.experience_id = e.id AND f.readers_read_at IS NOT NULL) END AS readers
       FROM experiences e
       ${rowKindJoinSql('e', 'em', 'ek', TODAY)}
       -- The name matches are alternatives to each other, not to the
@@ -527,10 +539,11 @@ export async function searchExperiences(
       -- what a kind's section holds, marked.
       WHERE (e.name ILIKE $2 OR e.name % $1 OR e.article_name ILIKE $2 OR e.article_name % $1)
         AND (${placeListedTodaySql()} OR ${placeNoLongerSql('e', TODAY)})
-      -- A name that contains the query outranks one the trigram index merely
-      -- thought similar; name_contains is never null, so DESC puts those
-      -- first exactly as the CASE it replaces did.
-      ORDER BY name_contains DESC, relevance DESC
+      -- A name that is the query, then one that contains it, each the better
+      -- known first: "blue mosque" is Istanbul's before Kabul's, whose name is
+      -- shorter. A name the trigram index merely thought similar comes last
+      -- and by its likeness, since fame says nothing about a typing error.
+      ORDER BY ${SEARCH_ORDER}
       LIMIT $3
     )
     SELECT
@@ -568,7 +581,7 @@ export async function searchExperiences(
       ${readerRegionsJsonSql('m.id')} as regions
     FROM matches m
     -- A join does not carry the CTE's order.
-    ORDER BY m.name_contains DESC, m.relevance DESC
+    ORDER BY ${SEARCH_ORDER}
   `, [query, `%${query}%`, limit]);
 
   return {
