@@ -24,27 +24,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseEnv } from 'node:util';
 import lighthouse from 'lighthouse';
-import { pageFunctions } from 'lighthouse/core/lib/page-functions.js';
 import { launch } from 'chrome-launcher';
 import { withoutUnservedBasemap } from '../tests/unservedBasemap.mjs';
 import { gotRateLimited, gotSuccessfulRequestMatching, pageExpectations } from './assertions.mjs';
 import { orderOfRound, readOptions } from './deviceOptions.mjs';
 import { configFor, describeProfile, isAsFastAs, methodOf, slowdownFor } from './deviceProfiles.mjs';
-import { measuresOf, renderTable, spreadOf } from './deviceTable.mjs';
+import { measuresOf, renderTable } from './deviceTable.mjs';
+import { indexOnceAsFastAs, measureHost } from './hostSpeed.mjs';
 import { assertProductionBuild, describe, pathOf, placeholders, resetOutputDir, slugOf } from './pages.mjs';
-import { evaluateInTab } from './tab.mjs';
+import { stackPort } from './stackPort.mjs';
 import { offersWebGL } from './webgl.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-
-/** The dev stack's port as compose reads it from the root `.env`, which may map it anywhere. */
-function stackPort() {
-  const file = path.resolve(here, '..', '..', '.env');
-  const port = fs.existsSync(file) ? parseEnv(fs.readFileSync(file, 'utf8')).FRONTEND_PORT : undefined;
-  return port ? { FRONTEND_PORT: port } : {};
-}
 
 const budgets = JSON.parse(fs.readFileSync(path.join(here, 'lighthouse-budgets.local.json'), 'utf8'));
 const options = readOptions(process.argv.slice(2));
@@ -75,9 +67,7 @@ try {
   if (!(await offersWebGL(chrome.port))) {
     throw new Error('This Chrome offers no WebGL, so no page would draw its map (docs/tech/performance.md § The local run: the developer\'s own data)');
   }
-  // The first reading is of code the browser has not compiled yet.
-  await readBenchmarkIndex();
-  const hostIndex = await medianBenchmarkIndex();
+  const hostIndex = await measureHost(chrome.port);
   log(`This machine: benchmarkIndex ${hostIndex}`);
   for (const profile of options.profiles) {
     log(`\n${describeProfile(profile, options.method)}`);
@@ -104,7 +94,7 @@ if (missed.length > 0) {
  * still that fast.
  */
 async function measureRound(profile, { page, expects }, round, hostIndex) {
-  const now = await indexOnceAsFastAs(hostIndex);
+  const now = await indexOnceAsFastAs(chrome.port, hostIndex);
   if (!isAsFastAs(hostIndex, now)) {
     miss(`${profile.name} ${page} run ${round}: the machine is busy (benchmarkIndex ${now}, ${hostIndex} at the start)`);
     return;
@@ -166,27 +156,6 @@ function problemOf(lhr, expects) {
   if (gotRateLimited(lhr)) return 'the backend turned a request away for asking too often (429)';
   const fragment = expects.find((expected) => !gotSuccessfulRequestMatching(lhr, expected));
   return fragment === undefined ? undefined : `no successful request for "${fragment}"`;
-}
-
-function readBenchmarkIndex() {
-  return evaluateInTab(chrome.port, `(${pageFunctions.computeBenchmarkIndex.toString()})()`);
-}
-
-/** Lighthouse's own benchmark three times, a second each: one reading can meet another process's work. */
-async function medianBenchmarkIndex() {
-  const readings = [];
-  for (let i = 0; i < 3; i += 1) readings.push(await readBenchmarkIndex());
-  return spreadOf(readings).median;
-}
-
-/** Reads the speed again for up to a minute, until other work leaves the machine as fast as it was. */
-async function indexOnceAsFastAs(hostIndex) {
-  let now = await medianBenchmarkIndex();
-  for (let tries = 0; tries < 4 && !isAsFastAs(hostIndex, now); tries += 1) {
-    await new Promise((resolve) => { setTimeout(resolve, 10_000); });
-    now = await medianBenchmarkIndex();
-  }
-  return now;
 }
 
 function printTables() {

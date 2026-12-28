@@ -24,17 +24,10 @@ export function readOptions(argv) {
   if (!METHODS.includes(values.method)) {
     throw new Error(`--method is ${METHODS.join(' or ')}, got "${values.method}"`);
   }
-  const runs = values.runs === undefined ? undefined : Number(values.runs);
-  if (runs !== undefined && !(Number.isInteger(runs) && runs > 0)) {
-    throw new Error(`--runs is a whole number of runs, got "${values.runs}"`);
-  }
-  if (values.old !== undefined && values.new === undefined) {
-    throw new Error('--old needs --new, the address of the version it is compared with');
-  }
   return {
     profiles: chooseProfiles(values.profiles),
     pages: values.page,
-    runs,
+    runs: values.runs === undefined ? undefined : readRuns(values.runs),
     method: values.method,
     sides: readSides(values),
     env: {
@@ -45,7 +38,17 @@ export function readOptions(argv) {
   };
 }
 
-function readSides(values) {
+export function readRuns(text) {
+  const runs = Number(text);
+  if (!Number.isInteger(runs) || runs < 1) throw new Error(`--runs is a whole number of runs, got "${text}"`);
+  return runs;
+}
+
+/** The versions `--old` and `--new` name, the old one first; undefined where neither is given. */
+export function readSides(values) {
+  if (values.old !== undefined && values.new === undefined) {
+    throw new Error('--old needs --new, the address of the version it is compared with');
+  }
   if (values.new === undefined) return undefined;
   const fresh = { name: 'new', address: readAddress('--new', values.new) };
   return values.old === undefined ? [fresh] : [{ name: 'old', address: readAddress('--old', values.old) }, fresh];
