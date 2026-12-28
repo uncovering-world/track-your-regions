@@ -45,7 +45,8 @@ export type AnswerableKind =
   | 'time-proposals'
   | 'hand-placements'
   | 'series-questions'
-  | 'border-asks';
+  | 'border-asks'
+  | 'unplaced-works';
 
 export interface AnswerWords {
   /** What the row proposes, as the bar's expansion states it. */
@@ -189,6 +190,11 @@ export const ANSWER_WORDS: Record<AnswerableKind, AnswerWords> = {
     accept: 'Answer them on each card',
     reject: 'Answer them on each card',
   },
+  'unplaced-works': {
+    proposes: 'say where a famous work is shown',
+    accept: 'Answer them on each card',
+    reject: 'Answer them on each card',
+  },
 };
 
 /** The plural noun the bar counts a kind by. */
@@ -213,6 +219,7 @@ export const KIND_NOUN: Record<AnswerableKind, [string, string]> = {
   'hand-placements': ['place placed by hand in a changed region', 'places placed by hand in a changed region'],
   'series-questions': ['place that may be a group of places', 'places that may be groups of places'],
   'border-asks': ['place near a border', 'places near a border'],
+  'unplaced-works': ['famous work', 'famous works'],
 };
 
 /**

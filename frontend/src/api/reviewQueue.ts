@@ -9,11 +9,11 @@
 
 import type {
   ReviewAnswer, ReviewAnswerResult, ReviewQueue, ReviewQueueMap, ReviewQueueMapNames, ReviewRegionSearchResults,
-  RunSetAside,
+  RunSetAside, UnplacedWorkAnswerBody, UnplacedWorkAnswered, WorkVenueCandidates,
 } from './client.generated';
 import {
   deleteExperiencesReviewSetAsideBySyncLogId, getExperiencesReviewQueue, getExperiencesReviewQueueMap,
-  getExperiencesReviewQueueMapNames, getExperiencesReviewRegionsSearch, postExperiencesReviewAnswer, putExperiencesReviewSetAsideBySyncLogId,
+  getExperiencesReviewQueueMapNames, getExperiencesReviewUnplacedWorksVenues, postExperiencesReviewUnplacedWorksByItemAnswer, getExperiencesReviewRegionsSearch, postExperiencesReviewAnswer, putExperiencesReviewSetAsideBySyncLogId,
   type GetExperiencesReviewQueueMapParams, type ReviewAnswerBodyReasonCode, type ReviewAnswerBodyRowsItem,
 } from './client.generated';
 import type { ReviewAddress } from '../utils/appUrl';
@@ -26,7 +26,7 @@ export type {
   PendingWork, PlaceNear,
   ProposedField, QueueFacets, QueueMapPlace, QueueMapQuestion, RegionCrossing, QueueKind, QueueOrderEntry, RefusedPoint,
   RefusedWork, ReviewAnswer, ReviewAnswerDid, ReviewAnswerResult, ReviewQueue, ReviewQueueItem, ReviewQueueMap,
-  ReviewRegionSearchResult, ReviewRegionSearchResults, RunSetAside, WaitingSub, WithdrawnPoint,
+  ReviewRegionSearchResult, ReviewRegionSearchResults, RunSetAside, UnplacedWorkCard, WaitingSub, WithdrawnPoint,
 } from './client.generated';
 
 /**
@@ -158,4 +158,17 @@ export async function answerReviewRows(
   reason?: BatchReason,
 ): Promise<ReviewAnswerResult> {
   return postExperiencesReviewAnswer({ rows, answer, ...reason });
+}
+
+/** One place a name finds on Wikidata, and the catalogue's place it is, where it holds one (#1751). */
+export type WorkVenue = WorkVenueCandidates['candidates'][number];
+
+/** The places a name, a Wikidata id or a link finds, for where a famous work is shown (#1751). */
+export async function searchWorkVenues(query: string): Promise<WorkVenue[]> {
+  return (await getExperiencesReviewUnplacedWorksVenues({ q: query })).candidates;
+}
+
+/** A curator's answer to where a famous work is shown, by the work's Wikidata item (ADR-0345). */
+export async function answerUnplacedWork(item: string, body: UnplacedWorkAnswerBody): Promise<UnplacedWorkAnswered> {
+  return postExperiencesReviewUnplacedWorksByItemAnswer(item, body);
 }

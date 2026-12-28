@@ -312,7 +312,7 @@ describe('review address', () => {
         'approximate-points': 'approximate-points:10', 'approximate-unhinted': 'approximate-unhinted:11',
         'find-sites': 'find-sites:12', 'held-periods': 'held-periods:939', 'time-proposals': 'time-proposals:13575',
         'hand-placements': 'hand-placements:4412', 'series-questions': 'series-questions:13534',
-        'border-asks': 'border-asks:37657',
+        'border-asks': 'border-asks:37657', 'unplaced-works': 'unplaced-works:-5',
       };
       for (const row of Object.values(rows)) {
         expect(parseReviewUrl(`?row=${row}`).row).toBe(row);

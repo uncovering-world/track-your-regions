@@ -146,6 +146,12 @@ const KIND_OPTIONS: Array<{ key: string; label: string; short: string; swatch: s
     short: 'which side of the border?',
     swatch: KIND_COLOR['border-asks'],
   },
+  {
+    key: 'unplaced-works',
+    label: 'Famous works: where are they shown?',
+    short: 'where is it shown?',
+    swatch: KIND_COLOR['unplaced-works'],
+  },
 ];
 
 /** What the question chip says once a kind is picked: its short word, never the API's. */

@@ -49,6 +49,7 @@ export const KIND_COLOR: Record<RowKind | 'arrival' | 'contents', string> = {
   'hand-placements': '#0277BD',
   'series-questions': '#2E7D32',
   'border-asks': '#00838F',
+  'unplaced-works': '#6A1B9A',
 };
 
 /** The question word a row prints in bold, ahead of its specific text. */
@@ -73,6 +74,7 @@ export const KIND_SHORT: Record<RowKind | 'arrival' | 'contents', string> = {
   'hand-placements': 'which region?',
   'series-questions': 'a group of places?',
   'border-asks': 'which side of the border?',
+  'unplaced-works': 'where is it shown?',
 };
 
 /** Jev's reading a visit question was raised on (#1770), as a row says it in a few words. */

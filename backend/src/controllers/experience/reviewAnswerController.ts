@@ -29,6 +29,7 @@ import { pool } from '../../db/index.js';
 import type { reviewAnswerBodySchema } from '../../types/index.js';
 import { answeredSourceId, resolveEverySourceScope, resolveExperienceScope } from './experienceScope.js';
 import { componentItemsScope } from './componentItemController.js';
+import { unplacedWorkInScope } from './unplacedWorkPredicates.js';
 import { mergeProposalsScope, type AdmittedPairs } from './mergeProposalController.js';
 import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
 import {
@@ -56,6 +57,7 @@ async function scopeOfRow(
 ): Promise<{ permitted: boolean; logRegionId: number | null; sourceIds?: number[]; pairs?: AdmittedPairs }> {
   if (row.kind === 'sources') return resolveEverySourceScope(userId, userRole, row.id);
   if (row.kind === 'component-items') return componentItemsScope(userId, userRole, row.id);
+  if (row.kind === 'unplaced-works') return { permitted: await unplacedWorkInScope(userId, userRole, row.id), logRegionId: null };
   if (row.kind === 'merge-proposals') return mergeProposalsScope(userId, userRole, row.id);
   // The membership the row's writer answers: the named one, or for a waiting or
   // refused row the one its arm picks unnamed (`reviewAnswerDispatch.ts`); a row
@@ -87,7 +89,8 @@ export async function answerReviewRows(
   // One answer over a selection of many is one batch: each of its acts names it (#863).
   const batchId = distinct.length > 1 ? randomUUID() : undefined;
   const found = await pool.query(
-    `SELECT id, name FROM experiences WHERE id = ANY($1::int[])`,
+    `SELECT id, name FROM experiences WHERE id = ANY($1::int[])
+     UNION ALL SELECT -w.id, w.name FROM unplaced_works w WHERE -w.id = ANY($1::int[])`,
     [distinct.map(r => r.id)],
   );
   const objects = new Map<number, { name: string }>(

@@ -3,6 +3,9 @@ import { pool } from './index.js';
 import { writeUnplacedWorks, type UnplacedWork } from './unplacedWorkWriter.js';
 import { fetchStandingAlone } from '../services/sync/museum/unplacedWorks.js';
 import type { SparqlFn } from '../services/sync/wikidataQueries.js';
+import { unplacedWorksKeysSql } from '../controllers/experience/unplacedWorkPredicates.js';
+import { queryUnplacedWorks } from '../controllers/experience/unplacedWorks.js';
+import { UnplacedWorkCard } from '../api/responses/unplacedWork.js';
 
 /** The famous works a run places nowhere (`28-unplaced-works.sql`, #1751), against PostgreSQL. The items and both sources are the fixture's own: a write takes back every row of its source. */
 
@@ -19,8 +22,12 @@ const SOURCES = ['Unplaced works test, museums', 'Unplaced works test, other'];
 let MUSEUMS = 0;
 let OTHER = 0;
 
+const LIBRARY = 939710;
+
 async function clear(): Promise<void> {
   await pool.query("DELETE FROM unplaced_works WHERE item LIKE 'Q9397000%'");
+  await pool.query("DELETE FROM treasures WHERE external_id LIKE 'Q9397000%'");
+  await pool.query('DELETE FROM experiences WHERE id = $1', [LIBRARY]);
   await pool.query("DELETE FROM wikidata_claims WHERE subject LIKE 'Q9397000%'");
   await pool.query("DELETE FROM wikidata_entities WHERE id LIKE 'Q9397000%'");
 }
@@ -84,5 +91,61 @@ describe('fetchStandingAlone on our copy of Wikidata', () => {
     await claim(statue, 'P31', 0, 'Q5', null);
     const door = Object.assign(async () => [], { reader: 'subset' }) as unknown as SparqlFn;
     expect([...await fetchStandingAlone(door, [placed, noValue, person, statue])].sort()).toEqual([placed, person]);
+  });
+});
+
+describe('which works are asked about', () => {
+  const asked = async () => (await pool.query<{ id: number; name: string }>(
+    `SELECT k.id, k.name FROM (${unplacedWorksKeysSql(1, true)}) k(kind, rank, id, name, source_ids, run_id, asked_at, subs)
+      WHERE k.name = ANY($1) ORDER BY k.id`, [[KELLS.name, POLLOCK.name]])).rows;
+  const library = (item: string | null) => pool.query(
+    `WITH place AS (INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Library', ST_SetSRID(ST_MakePoint(-6.2567, 53.3439), 4326)) RETURNING id)
+     INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state)
+     SELECT place.id, s.kind_id, s.id, COALESCE($2, 'Q939700009'), 'auto' FROM place, experience_sources s WHERE s.name = 'Public art'`,
+    [LIBRARY, item]);
+
+  beforeEach(() => writeUnplacedWorks(pool, MUSEUMS, null, [KELLS, POLLOCK]));
+
+  it('lists the best known first, under a number no place has', async () => {
+    const rows = await asked();
+    expect(rows.map(row => row.name)).toEqual([KELLS.name, POLLOCK.name]);
+    expect(rows.every(row => row.id < 0)).toBe(true);
+  });
+
+  it('asks nothing about a work another run links to a place, or one that is a place itself', async () => {
+    await library(POLLOCK.item);
+    expect((await asked()).map(row => row.name)).toEqual([KELLS.name]);
+    await pool.query(
+      `WITH work AS (INSERT INTO treasures (external_id, name, treasure_type) VALUES ($1, $2, 'manuscript') RETURNING id)
+       INSERT INTO experience_treasures (experience_id, treasure_id) SELECT $3, id FROM work`, [KELLS.item, KELLS.name, LIBRARY]);
+    expect(await asked()).toEqual([]);
+
+    // A link a run withdrew, or a curator refused, shows the work nowhere: it is asked about again.
+    const mark = (set: string) => pool.query(`UPDATE experience_treasures SET ${set} WHERE experience_id = $1`, [LIBRARY]);
+    await mark('missing_since = NOW()');
+    expect((await asked()).map(row => row.name)).toEqual([KELLS.name]);
+    await mark('missing_since = NULL');
+    expect(await asked()).toEqual([]);
+    await mark("refused_at = NOW(), curation_state = 'pending'");
+    expect((await asked()).map(row => row.name)).toEqual([KELLS.name]);
+  });
+
+  it('asks an answered work no more, and a run that stops reading it leaves the answer', async () => {
+    await pool.query("UPDATE unplaced_works SET answer = 'nowhere', answered_at = NOW() WHERE item = $1", [POLLOCK.item]);
+    expect((await asked()).map(row => row.name)).toEqual([KELLS.name]);
+    expect(await writeUnplacedWorks(pool, MUSEUMS, null, [])).toEqual({ asked: 0, withdrawn: 1 });
+    expect((await rows()).map(row => row.item)).toEqual([POLLOCK.item]);
+  });
+
+  it('reads the card by the number the queue lists, and none for a work answered meanwhile', async () => {
+    const [kells, pollock] = await asked();
+    const cards = await queryUnplacedWorks([kells.id, pollock.id]);
+    expect(cards.map(card => UnplacedWorkCard.parse(card))).toMatchObject([
+      { id: kells.id, item: KELLS.item, wikipedias: 53, statedAt: KELLS.statedAt, imageUrl: KELLS.imageUrl, imageCredit: KELLS.imageCredit },
+      { id: pollock.id, makers: ['Jackson Pollock'], imageUrl: null, imageCredit: null },
+    ]);
+    await pool.query("UPDATE unplaced_works SET answer = 'nowhere', answered_at = NOW() WHERE item = $1", [POLLOCK.item]);
+    expect((await queryUnplacedWorks([kells.id, pollock.id])).map(card => card.name)).toEqual([KELLS.name]);
   });
 });

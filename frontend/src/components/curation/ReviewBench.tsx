@@ -36,6 +36,7 @@ import { NamedPlace } from '../shared/PlaceTitle';
 
 // Its own chunk, loaded when a border ask comes up: the review page's chunk stays within its budget.
 const BorderAskCard = lazyChunk(() => import('./BorderAskCard').then(m => ({ default: m.BorderAskCard })));
+const UnplacedWorkCard = lazyChunk(() => import('./UnplacedWorkCard').then(m => ({ default: m.UnplacedWorkCard })));
 const SeriesQuestionCard = lazyChunk(() => import('./SeriesQuestionCard').then(m => ({ default: m.SeriesQuestionCard })));
 
 /**
@@ -69,6 +70,7 @@ const KIND_NOTE: Record<RowKind, string> = {
   'hand-placements': '',
   'series-questions': '',
   'border-asks': '',
+  'unplaced-works': '',
 };
 
 /** The note above a kind whose source stopped listing a place other sources still list (#1264). */
@@ -193,6 +195,9 @@ function BenchCard({ row, onDone, onSkip }: { row: QueueRow; onDone: (message?: 
       {row.kind === 'border-asks' && row.item && (
         <ChunkBoundary><BorderAskCard item={row.item} onDone={onDone} onSkip={onSkip} /></ChunkBoundary>
       )}
+      {row.kind === 'unplaced-works' && row.work && (
+        <ChunkBoundary><UnplacedWorkCard work={row.work} onDone={onDone} onSkip={onSkip} /></ChunkBoundary>
+      )}
       {(row.kind === 'approximate-points' || row.kind === 'approximate-unhinted') && row.item && (
         <ApproximatePointsCard item={row.item} onDone={onDone} />
       )}
@@ -203,7 +208,7 @@ function BenchCard({ row, onDone, onSkip }: { row: QueueRow; onDone: (message?: 
       {/* A row whose payload is missing is a bug in the row builder rather than a state a
           curator can be in — but silence here would read as "nothing to decide", which is
           the one answer this screen must never give by accident. */}
-      {!row.item && !row.sections && (
+      {!row.item && !row.sections && !row.work && (
         <Alert severity="warning">
           This question could not be opened. Reload the page. If it still does not open, the
           queue and the screen disagree about what <NamedPlace name={row.name} /> is asking.

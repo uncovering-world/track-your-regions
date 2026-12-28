@@ -45,6 +45,7 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_merges WHERE survivor_id = ANY($1::int[])', [PLACES]);
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [PLACES]);
   await pool.query('DELETE FROM treasures WHERE external_id = $1', [WORK]);
+  await pool.query('DELETE FROM unplaced_works WHERE item = $1', [WORK]);
   await pool.query('DELETE FROM world_views WHERE name = $1', [VIEW]);
   await pool.query('DELETE FROM data_assertion_acceptances WHERE assertion_id = $1', [CHECK]);
   await pool.query('DELETE FROM dump_builds WHERE dump = $1', [PLANET]);
@@ -176,6 +177,10 @@ beforeEach(async () => {
   await pool.query(
     `INSERT INTO region_changes (world_view_id, region_name, kind, act, decided_by, decided_at) VALUES ($2, 'Berlin', 'redrawn', 'deleted', $1, NOW())`,
     [leaver, view],
+  );
+  await pool.query(
+    `INSERT INTO unplaced_works (item, source_id, name, work_type, sitelinks_count, answer, answered_by, answered_at)
+     VALUES ($2, 2, 'A work', 'painting', 30, 'nowhere', $1, NOW())`, [leaver, WORK],
   );
   await pool.query(
     `INSERT INTO region_image_overlays (region_id, image, image_type, image_name, image_width, image_height, corners, opacity, updated_by)

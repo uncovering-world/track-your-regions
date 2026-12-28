@@ -123,6 +123,16 @@ describe('the search for whom a place commemorates', () => {
     ] });
   });
 
+  it('shows a pasted item with no English label under a label it has', async () => {
+    reply({ entities: { Q469785: { labels: { ru: { value: 'Кузьма Минин' } }, descriptions: {}, sitelinks: {} } } });
+
+    expect((await ask('https://www.wikidata.org/wiki/Q469785')).body).toEqual({ candidates: [
+      { item: 'Q469785', label: 'Кузьма Минин', description: null, articleUrl: null },
+    ] });
+    // Its labels are asked for in every language.
+    expect(new URL(fetchMock.mock.calls[0][0] as string).searchParams.has('languages')).toBe(false);
+  });
+
   it('asks nothing more where the name finds nobody', async () => {
     reply({ search: [] });
 

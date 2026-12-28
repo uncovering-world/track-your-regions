@@ -38,6 +38,7 @@ import { queryHeldPeriods } from './heldPeriods.js';
 import { queryHandPlacements } from './handPlacements.js';
 import { queryTimeProposals } from './timeProposals.js';
 import { querySeriesQuestions } from './seriesQuestions.js';
+import { queryUnplacedWorks } from './unplacedWorks.js';
 import { queryBorderAsks } from './borderAsks.js';
 import { queryFindSites } from './reviewQueueFindSites.js';
 import { queryApproximatePoints } from './reviewQueueApproximatePoints.js';
@@ -111,7 +112,9 @@ function linkedRow(row: string | undefined): QueueFilters['row'] {
   if (row === undefined) return undefined;
   const [kind, id] = row.split(':');
   const n = Number(id);
-  return (QUEUE_KINDS as readonly string[]).includes(kind) && n >= 1 && n <= PG_INTEGER_MAX
+  // A question about no place is numbered below zero (`unplacedWorksKeysSql`), every other above it.
+  const known = kind === 'unplaced-works' ? -n : n;
+  return (QUEUE_KINDS as readonly string[]).includes(kind) && known >= 1 && known <= PG_INTEGER_MAX
     ? { kind: kind as QueueKind, id: n }
     : undefined;
 }
@@ -684,12 +687,13 @@ export async function getReviewQueue(
   const [
     missing, refused, conflicts, sources, componentItems, mergeProposals, pinQuestions, visitQuestions,
     approximatePoints, approximateUnhinted, findSites, heldPeriods, timeProposals, handPlacements, seriesQuestions,
-    borderAsks, arrivals, held, contents, withdrawn,
+    borderAsks, arrivals, held, contents, withdrawn, unplacedWorks,
   ] = await Promise.all([
     missingRead, refusedRead, conflictsRead, sourcesRead, componentItemsRead, mergeProposalsRead,
     pinQuestionsRead, visitQuestionsRead, approximatePointsRead, approximateUnhintedRead, findSitesRead,
     heldPeriodsRead, timeProposalsRead, handPlacementsRead, seriesQuestionsRead, borderAsksRead, arrivalsRead, heldRead,
-    contentsRead, withdrawnRead,
+    // A famous work no place is known to show (#1751): about no place, so no card of one.
+    contentsRead, withdrawnRead, queryUnplacedWorks(idsOf('unplaced-works')),
   ]);
 
   const keptOutPage = paged(keptOut.rows);
@@ -717,6 +721,7 @@ export async function getReviewQueue(
     handPlacements: cards(handPlacements, isAdmin),
     seriesQuestions: cards(seriesQuestions, isAdmin),
     borderAsks: cards(borderAsks, isAdmin),
+    unplacedWorks,
     approximatePoints: cards(approximatePoints, isAdmin),
     approximateUnhinted: cards(approximateUnhinted, isAdmin),
     findSites: cards(findSites, isAdmin),

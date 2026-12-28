@@ -351,7 +351,7 @@ const REVIEW_KIND_WORDS = new Set<string>([
  * never find.
  */
 const REVIEW_ROW_KINDS: ReadonlySet<string> = new Set(ROW_KINDS);
-const REVIEW_ROW = /^([a-z-]+):(\d+)$/;
+const REVIEW_ROW = /^([a-z-]+):(-?\d+)$/;
 
 /**
  * A crowded city's group as the address names it: its leaf region (`none` for
@@ -413,7 +413,9 @@ function readRow(raw: string | null): string | null {
   const match = REVIEW_ROW.exec(raw);
   if (!match || !REVIEW_ROW_KINDS.has(match[1])) return null;
   const id = Number(match[2]);
-  return Number.isSafeInteger(id) && id > 0 ? raw : null;
+  // A famous work no museum shows is no place (#1751), and its question is numbered below zero.
+  const inRange = match[1] === 'unplaced-works' ? id < 0 : id > 0;
+  return Number.isSafeInteger(id) && inRange ? raw : null;
 }
 
 /**

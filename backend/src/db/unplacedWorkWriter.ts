@@ -22,15 +22,20 @@ export interface UnplacedWork {
   statedAt: string[];
 }
 
+/** The answers a curator gives (`unplaced_works.answer`); "Not sure" writes nothing. */
+export type UnplacedWorkAnswer = 'shown_at' | 'not_one_object' | 'nowhere';
+
 /** The widths `unplaced_works` stores a type and a name at. */
 const TYPE_WIDTH = 50;
 const NAME_WIDTH = 500;
 
 /**
  * Write the works a run of `sourceId` places nowhere: a new one is asked from
- * now, one asked before is read again and keeps its date. Takes back the rows
- * of this source the run no longer reads, but, `onSubset`, for the items our
- * copy of Wikidata does not hold: the run could not read those. Answers how many it asked anew and
+ * now, one asked before is read again and keeps its date. Takes back the
+ * unanswered rows of this source the run no longer reads, but, `onSubset`, for
+ * the items our copy of Wikidata does not hold: the run could not read those.
+ * The least known is written first: the queue lists the works of one run by
+ * their ids, the last first. Answers how many it asked anew and
  * how many it took back.
  */
 export async function writeUnplacedWorks(
@@ -41,6 +46,7 @@ export async function writeUnplacedWorks(
      SELECT r.item, $2, r.name, r.type, r.makers, r.image_url, r.image_credit, r.sitelinks, r.stated_at, $3
        FROM jsonb_to_recordset($1::jsonb) AS r(
          item text, name text, type text, makers text[], image_url text, image_credit jsonb, sitelinks int, stated_at text[])
+      ORDER BY r.sitelinks
      ON CONFLICT (item) DO UPDATE
         SET name = EXCLUDED.name, work_type = EXCLUDED.work_type, makers = EXCLUDED.makers, image_url = EXCLUDED.image_url,
             image_credit = EXCLUDED.image_credit, sitelinks_count = EXCLUDED.sitelinks_count, stated_at = EXCLUDED.stated_at, read_at = NOW()
@@ -53,9 +59,17 @@ export async function writeUnplacedWorks(
     }))), sourceId, syncLogId],
   );
   const withdrawn = await client.query(
-    `DELETE FROM unplaced_works WHERE source_id = $1 AND NOT item = ANY($2::text[])
+    `DELETE FROM unplaced_works WHERE source_id = $1 AND answer IS NULL AND NOT item = ANY($2::text[])
         AND (NOT $3::boolean OR EXISTS (SELECT 1 FROM wikidata_entities w WHERE w.id = unplaced_works.item))`,
     [sourceId, works.map(work => work.item), onSubset],
   );
   return { asked: written.rows.filter(row => row.asked).length, withdrawn: withdrawn.rowCount ?? 0 };
+}
+
+/** Keep a curator's answer to the question, which the caller has locked and found open. */
+export async function answerUnplacedWork(
+  client: PoolClient, id: number, answer: UnplacedWorkAnswer, curatorId: number,
+): Promise<void> {
+  await client.query(
+    'UPDATE unplaced_works SET answer = $2, answered_by = $3, answered_at = NOW() WHERE id = $1', [id, answer, curatorId]);
 }

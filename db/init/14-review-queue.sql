@@ -123,6 +123,9 @@ CREATE TRIGGER trg_review_queue_dirty AFTER INSERT OR UPDATE OR DELETE OR TRUNCA
 DROP TRIGGER IF EXISTS trg_review_queue_dirty ON membership_crowding;
 CREATE TRIGGER trg_review_queue_dirty AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON membership_crowding
     FOR EACH STATEMENT EXECUTE FUNCTION review_queue_marks_dirty();
+DROP TRIGGER IF EXISTS trg_review_queue_dirty ON place_identifiers;
+CREATE TRIGGER trg_review_queue_dirty AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON place_identifiers
+    FOR EACH STATEMENT EXECUTE FUNCTION review_queue_marks_dirty();
 DROP TRIGGER IF EXISTS trg_review_queue_dirty ON record_period_questions;
 CREATE TRIGGER trg_review_queue_dirty AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON record_period_questions
     FOR EACH STATEMENT EXECUTE FUNCTION review_queue_marks_dirty();

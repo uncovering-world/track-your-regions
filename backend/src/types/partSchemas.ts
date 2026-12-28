@@ -138,3 +138,17 @@ export const certificationBodySchema = z.strictObject({
   certified: z.boolean(),
   members: z.array(bodyRowIdSchema).min(2).max(2000),
 });
+
+/** What a curator types for the place that shows a work: its name, its Wikidata id or a link to it (#1751). */
+export const workVenueQuerySchema = z.object({ q: z.string().trim().min(2).max(200) });
+
+/** A famous work nobody places, by its Wikidata item (#1751). */
+export const unplacedWorkParamsSchema = z.object({ item: wikidataItemSchema });
+
+/** A curator's answer to where it is shown (ADR-0345). */
+export const unplacedWorkAnswerSchema = z.strictObject({
+  answer: z.enum(['shown_at', 'not_one_object', 'nowhere']),
+  venue: wikidataItemSchema.optional().describe('For shown_at only, and required there: the Wikidata item of the place that shows it.'),
+}).refine((body) => (body.answer === 'shown_at') === (body.venue !== undefined), {
+  message: 'The place is named where the work is shown at one, and only there',
+});

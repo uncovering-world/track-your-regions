@@ -1099,7 +1099,7 @@ backend's port included:
   each with its reason, in `EXCLUDED`. `scripts/api-contract.test.mjs` fails on a name the document
   no longer has.
 - **No generated request reaches a service outside the stack** (#2428). A GET route that calls one
-  (`OUTSIDE`: the geocode reads, the picture and website reads, the image proxy, the AI status) is
+  (`OUTSIDE`: the geocode reads, the Wikidata searches, the picture and website reads, the image proxy, the AI status) is
   left out of the four runs and read in a run of its own, once, with fixed values a Schemathesis
   configuration file sets (`outsideConfig`): a real place, the Brandenburg Gate at its point, or the
   fixture's place and point. It runs with valid data only, one request a second, and waits 30 s,

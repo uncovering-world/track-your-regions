@@ -35,6 +35,8 @@ export const SUBJECT_CANDIDATES = 8;
 const SUBJECT_SEARCH_TIMEOUT_MS = 10000;
 /** A Wikidata item's id, the only kind of entity a subject is. */
 const ITEM = /^Q[1-9]\d*$/;
+/** What a curator pastes for one item: its id, or a link to its page. */
+const PASTED_ITEM = /^(?:https?:\/\/(?:www\.|m\.)?wikidata\.org\/(?:wiki|entity)\/)?(Q[1-9]\d{0,11})(?:[?#].*)?$/i;
 
 /** A text of either answer; that it is one is tested where it is read (`textOf`). */
 const text = z.object({ value: z.unknown().optional() }).optional();
@@ -50,7 +52,7 @@ type SearchHit = z.output<typeof searchHitSchema>;
 
 /** One entity of `wbgetentities`, as far as it is read. */
 const itemFactsSchema = z.object({
-  labels: wikiMap(z.object({ en: text }).optional()),
+  labels: wikiMap(z.record(z.string(), text).optional()),
   descriptions: wikiMap(z.object({ en: text }).optional()),
   sitelinks: wikiMap(z.object({ enwiki: z.object({ title: z.unknown().optional() }).optional() }).optional()),
 });
@@ -81,12 +83,15 @@ async function searchItems(name: string, signal: AbortSignal): Promise<Array<Sea
     .slice(0, SUBJECT_CANDIDATES);
 }
 
-/** The English label, description and English Wikipedia sitelink of each item, by its id. */
-async function factsOf(items: readonly string[], signal: AbortSignal): Promise<Record<string, ItemFacts>> {
+/**
+ * The English label, description and English Wikipedia sitelink of each item, by its id;
+ * `everyLanguage` reads its labels in all of them, for an item no search has named.
+ */
+async function factsOf(items: readonly string[], signal: AbortSignal, everyLanguage = false): Promise<Record<string, ItemFacts>> {
   if (items.length === 0) return {};
   const data = await askWikidata({
     action: 'wbgetentities', ids: items.join('|'),
-    props: 'sitelinks|labels|descriptions', languages: 'en', sitefilter: 'enwiki',
+    props: 'sitelinks|labels|descriptions', ...(everyLanguage ? {} : { languages: 'en' }), sitefilter: 'enwiki',
   }, signal, factsAnswerSchema);
   return data.entities ?? {};
 }
@@ -107,6 +112,27 @@ export function candidateOf(hit: SearchHit & { id: string }, facts: ItemFacts | 
 }
 
 /**
+ * The Wikidata items a name finds, best match first, each with its English
+ * label, description and article, for a curator who names one: whom a place
+ * commemorates, or the place a famous work is shown at (#1751). A Wikidata id,
+ * or a link that holds one, finds that item.
+ */
+export async function wikidataItemsNamed(q: string): Promise<CommemorationCandidate[]> {
+  const signal = AbortSignal.timeout(SUBJECT_SEARCH_TIMEOUT_MS);
+  const pasted = PASTED_ITEM.exec(q.trim())?.[1].toUpperCase();
+  const hits = pasted ? [{ id: pasted }] : await searchItems(q, signal);
+  const facts = await factsOf(hits.map((hit) => hit.id), signal, pasted !== undefined);
+  // An item with no English name is still the one the curator pasted: its name for every language, else its first.
+  const named = (id: string) => {
+    const labels = facts[id]?.labels ?? {};
+    return (labels.mul ?? Object.values(labels)[0])?.value;
+  };
+  return hits
+    .map((hit) => candidateOf(pasted ? { ...hit, label: named(hit.id) } : hit, facts[hit.id]))
+    .filter((candidate): candidate is CommemorationCandidate => candidate !== null);
+}
+
+/**
  * GET /api/experiences/commemorates/search?q=
  * The Wikidata items a name finds, for a curator's list of whom a place
  * commemorates. 502 where Wikidata does not answer within the deadline.
@@ -114,15 +140,8 @@ export function candidateOf(hit: SearchHit & { id: string }, facts: ItemFacts | 
 export async function searchCommemorationSubjects(
   { query: { q } }: { query: z.output<typeof commemorationSearchQuerySchema> },
 ): Promise<CommemorationCandidates> {
-  const signal = AbortSignal.timeout(SUBJECT_SEARCH_TIMEOUT_MS);
   try {
-    const hits = await searchItems(q, signal);
-    const facts = await factsOf(hits.map((hit) => hit.id), signal);
-    return {
-      candidates: hits
-        .map((hit) => candidateOf(hit, facts[hit.id]))
-        .filter((candidate): candidate is CommemorationCandidate => candidate !== null),
-    };
+    return { candidates: await wikidataItemsNamed(q) };
   } catch (error) {
     console.error('Commemorated subject search error:', error);
     throw failure('Wikidata search failed', 502);

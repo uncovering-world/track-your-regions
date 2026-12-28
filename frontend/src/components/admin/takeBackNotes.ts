@@ -67,6 +67,7 @@ const NOTES: Record<CurationLogAction, string | null | ((d: Details) => string)>
   identifier_settled: onCard('Identifiers'),
   find_site_answered: onCard('Finds from this place'),
   portrait_changed: "Change it back on the place's card: Curate, then Change portrait.",
+  work_placed: NONE,
   work_edited: "Change it back in the museum's list of works, on the work's own picture.",
 
   // Whether it is listed, and whether it stands.
