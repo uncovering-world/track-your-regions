@@ -94,6 +94,7 @@ export function objectContextSelectSql(alias = 'e'): string {
           ${alias}.metadata->>'website' AS website_url,
           ${alias}.metadata->>'unescoUrl' AS unesco_url,
           ${alias}.metadata->>'wikipediaUrl' AS wikipedia_url,
+          ${alias}.article_name,
           -- What the object is, in a line: its subtitle, Wikidata's line
           -- ("museum in Saint Petersburg, Russia" for the Hermitage), else its
           -- description (UNESCO's paragraph, a curator's text). The card's

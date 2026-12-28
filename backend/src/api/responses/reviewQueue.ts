@@ -547,6 +547,7 @@ export const ReviewQueueItem = z.strictObject({
   website_url: z.string().nullable().optional(),
   unesco_url: z.string().nullable().optional().describe("UNESCO's page about a World Heritage site, apart from the site's own website (#1538)."),
   wikipedia_url: z.string().nullable().optional(),
+  article_name: z.string().nullable().optional().describe('The title of its English Wikipedia article, offered as one more name where the card asks about the name (#3476).'),
   object_description: z.string().nullable().optional().describe("What the object is, in a line: its subtitle (Wikidata's line) where it has one, else its description (UNESCO's paragraph, a curator's text) (#1780)."),
   object_description_source: DescriptionSource.optional(),
   object_description_adapted: z.boolean().optional(),

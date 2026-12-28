@@ -103,6 +103,12 @@ export function ExperienceSearchResults({ results, worldViewId, onSelect }: Expe
             }
             secondary={
               <>
+                {/* The name that was typed, where the one above is another (#3476): why the row is here. */}
+                {result.also_called && (
+                  <Typography variant="caption" color="text.secondary" display="block">
+                    Also called {result.also_called}
+                  </Typography>
+                )}
                 <Typography variant="caption" color="text.secondary" noWrap display="block">
                   {context(result, region)}
                 </Typography>

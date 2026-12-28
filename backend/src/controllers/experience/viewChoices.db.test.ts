@@ -1,6 +1,8 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { openViewFieldsSql } from '../../db/sourceViews.js';
+import { editExperienceBodySchema } from '../../types/index.js';
+import { editExperience } from './curationEditController.js';
 import { chooseViewsUnderLock, keepingChoices } from './viewChoiceController.js';
 import { querySources } from './reviewQueueSources.js';
 
@@ -278,6 +280,21 @@ describe('two sources that describe one place differently (#1246)', () => {
     expect(await open()).toEqual([]);
 
     await pool.query(`UPDATE source_records SET admission = 'refused' WHERE id = $1`, [third]);
+    expect(await open()).toEqual([]);
+  });
+
+  it("names the place by its article's title and settles the question with a choice of no source (#3476)", async () => {
+    // What the card sends: the curator's own name first, then every choice with none for the name.
+    await editExperience({
+      params: { id: RILA }, body: editExperienceBodySchema.parse({ name: 'Rila monastery complex' }),
+      caller: { id: curatorId, role: 'admin' } as Express.User,
+    });
+    expect(await open()).toEqual(['name', 'imageUrl']);
+    await chooseViewsUnderLock(RILA, curatorId, null, [
+      { field: 'name', membershipId: null }, { field: 'imageUrl', membershipId: wikidataView },
+    ], await sources());
+
+    expect(await place()).toMatchObject({ name: 'Rila monastery complex', image_url: WIKIDATA_PICTURE });
     expect(await open()).toEqual([]);
   });
 });

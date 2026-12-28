@@ -28,7 +28,8 @@ import { footLine, proposedOf, rowsByField } from './fieldRowWords';
 import { askedSince } from './askedSince';
 import { ROWLESS_PROPOSAL, rowsFor } from './factRows';
 import { fieldLabel } from './fieldMeaning';
-import { CHANGE_ANSWERS, listingSaid, SAID } from './selection/answerWords';
+import { useNamedAnswer } from './useNamedAnswer';
+import { CHANGE_ANSWERS, listingSaid, namedSaid, SAID } from './selection/answerWords';
 import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import type { SourceMembership } from '@tyr/shared/lifecycle';
@@ -191,6 +192,12 @@ export function ConflictCard({ item, onDone }: { item: ReviewQueueItem; onDone: 
     said: settles(fields) ? SAID.keptCurrent : undefined,
     outcome: data => refusalOutcomeFor(item, data),
   });
+  const named = useNamedAnswer(item.id, onDone);
+  const useName = (name: string) => answer.press({
+    send: () => named(name, () => declineSourceValue(item.id, ['name'], item.sync_log_id ?? 0)),
+    said: settles(['name']) ? namedSaid(name) : undefined,
+    outcome: () => namedSaid(name),
+  });
   const { busy } = answer;
 
   // A World Heritage fact a curator corrected asks its own question (#2648).
@@ -232,6 +239,8 @@ export function ConflictCard({ item, onDone }: { item: ReviewQueueItem; onDone: 
             busy={busy}
             onKeep={field => keep([field])}
             onTake={field => use([field])}
+            articleName={item.article_name}
+            onUseName={useName}
           />
         )}
 

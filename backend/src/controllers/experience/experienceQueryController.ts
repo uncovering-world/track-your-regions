@@ -134,6 +134,7 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       -- -- which they can be only while no reader-facing read returns them.
       -- Where it is, by placement: what a curator's place line says (ADR-0232 decision 5).
       ${placeLeafRegionNamesSql('e.id')} AS leaf_region_names,
+      e.article_name,
       e.image_url,
       e.metadata,
       ${websitesSql('e')} AS websites,
@@ -459,7 +460,8 @@ export async function listKinds(): Promise<ExperienceKinds> {
 }
 
 /**
- * Search experiences with full-text search
+ * Search experiences by name: the shown one, and the title of the place's
+ * English article
  * GET /api/experiences/search
  *
  * Answers about the whole catalogue, and says of each answer where it can be
@@ -497,7 +499,11 @@ export async function searchExperiences(
         e.metadata->'imageCredit' as image_credit,
         ${lifecycleSelectSql('e')},
         ${readerPositionSql('e')},
-        similarity(e.name, $1) as relevance,
+        greatest(similarity(e.name, $1), similarity(e.article_name, $1)) as relevance,
+        -- The second name, where it is what answers the query (#3476): the row says it, or a reader who typed
+        -- "Sagrada Família" sees no reason for the Basilica and Expiatory Church of the Holy Family.
+        CASE WHEN NOT e.name ILIKE $2 AND (e.article_name ILIKE $2 OR NOT e.name % $1)
+             THEN e.article_name END AS also_called,
         -- In a crowded city's tail (ADR-0172): found, never counted, so the
         -- answer says so rather than leading to a list that does not hold it.
         ${placeListedTodaySql('e')} AND NOT ${placeShownSql('e', TODAY)} AS in_tail,
@@ -512,14 +518,14 @@ export async function searchExperiences(
         -- Named rather than repeated: the order is stated twice — once here,
         -- once outside, since a join does not carry a CTE's order — and two
         -- spellings of one rule are two things to keep in step.
-        (e.name ILIKE $2) as name_contains
+        (e.name ILIKE $2 OR COALESCE(e.article_name ILIKE $2, false)) as name_contains
       FROM experiences e
       ${rowKindJoinSql('e', 'em', 'ek', TODAY)}
-      -- The two name matches are alternatives to each other, not to the
+      -- The name matches are alternatives to each other, not to the
       -- lifecycle filter: without the brackets, OR would re-admit every
       -- object whose name happens to match by trigram. Today's catalogue, and
       -- what a kind's section holds, marked.
-      WHERE (e.name ILIKE $2 OR e.name % $1)
+      WHERE (e.name ILIKE $2 OR e.name % $1 OR e.article_name ILIKE $2 OR e.article_name % $1)
         AND (${placeListedTodaySql()} OR ${placeNoLongerSql('e', TODAY)})
       -- A name that contains the query outranks one the trigram index merely
       -- thought similar; name_contains is never null, so DESC puts those
@@ -552,6 +558,7 @@ export async function searchExperiences(
       m.latitude,
       m.focus,
       m.relevance,
+      m.also_called,
       m.in_tail,
       m.no_longer,
       -- Where this object can be opened. Published world views only: an
