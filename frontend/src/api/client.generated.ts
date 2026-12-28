@@ -5570,6 +5570,14 @@ export interface ExperienceLocationDetail {
   refused: boolean;
   /** When a World Heritage site's part joined the List, off its line of UNESCO's list in this site (#3560). Null where it holds no such line, where the line or the site is no longer listed, where the year is not known, and on any other pin. */
   joined_list: JoinedList | null;
+  /** A part's dates, as its card's dates line writes them. Absent where it holds none, and on any other pin. */
+  time?: PlaceTime;
+  /**
+     * Beside `time`: the kinds the part is offered in, which its dates line is worded by.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  kind_ids?: number[];
 }
 
 /**

@@ -16,7 +16,7 @@ import { usePastYear } from './pastYear';
 
 interface DatesLineProps {
   /** The place as its own read answers it, or undefined while that read is on its way. */
-  details: Pick<ExperienceDetail, 'time' | 'kinds'> | undefined;
+  details: (Pick<ExperienceDetail, 'time'> & { kinds: readonly { kind_id: number; kind_name: string }[] }) | undefined;
   mb?: number;
 }
 

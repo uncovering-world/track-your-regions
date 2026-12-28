@@ -127,49 +127,6 @@ export const JoinedList = z.strictObject({
 });
 export type JoinedList = z.infer<typeof JoinedList>;
 
-// The keys the region feed leaves out to stay light, which the object's own
-// read serves for the card of the object and of one of its places (#1271, #657).
-export const ExperienceLocationDetail = ExperienceLocation.extend({
-  curated_fields: z.array(z.string()).describe(
-    'The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected.',
-  ),
-  wikipedia_url: z.string().nullable().describe(
-    "A part's own Wikipedia article (English, else the one in another language the chooser keeps, #1964), read off its Wikidata item (#1963). Never the whole's. Null where the"
-    + ' part holds none and on any other pin.',
-  ),
-  website: z.string().nullable().describe(
-    "A part's own official website, read off its Wikidata item (#3650). Never the whole's, which its own read gives."
-    + ' Null where the part holds none and on any other pin.',
-  ),
-  websites: Websites.optional(),
-  region_path: z.string().nullable().describe(
-    'The leaf region the place lies in, with its ancestors, in the world view of the region asked about, such as'
-    + ' `Europe > France > Paris`. The card shows it for a place outside that region. Null where no region was asked'
-    + ' about, or the place lies in no region of its world view.',
-  ),
-  description: z.string().nullable().describe(
-    "A part's short description, its subtitle: a World Heritage component's Wikidata description (#1270). Null on"
-    + ' any other pin.',
-  ),
-  wikidata_item: z.string().nullable().describe(
-    'The Wikidata item a component is, where one is known (#1269), such as `Q3477679`; its card links to it (#1271).',
-  ),
-  is_part: z.boolean().describe("Whether the pin is a part's, which shows its own picture and description."),
-  unread: z.boolean().describe(
-    'Whether the pin is a part a reader is not shown yet, on the read of a curator in scope (ADR-0025): its card says'
-    + ' it waits for review. Always false on a reader\'s read.',
-  ),
-  refused: z.boolean().describe(
-    'Whether that unread part is one a curator turned down (#859): publishing does not show it, asking about it again'
-    + " does first. Always false on a reader's read.",
-  ),
-  joined_list: JoinedList.nullable().describe(
-    "When a World Heritage site's part joined the List, off its line of UNESCO's list in this site (#3560). Null where it"
-    + ' holds no such line, where the line or the site is no longer listed, where the year is not known, and on any other pin.',
-  ),
-}).describe("One pin as its object's own read serves it.");
-export type ExperienceLocationDetail = z.infer<typeof ExperienceLocationDetail>;
-
 export const FocusBbox = z.tuple([z.number(), z.number(), z.number(), z.number()])
   .describe(
     'The frame a camera fits, [west, south, east, north], measured by `geometry_focus()`.'
@@ -227,25 +184,6 @@ export const DrawnGround = PlaceGround.extend({
   geometry: GroundShape,
 }).describe('A place\'s ground with its outline or line, as one place\'s own read carries it.');
 export type DrawnGround = z.infer<typeof DrawnGround>;
-
-export const ExperienceLocationsResponse = z.strictObject({
-  experienceId: z.number().int(),
-  experienceName: z.string(),
-  locations: z.array(ExperienceLocationDetail).describe(
-    "The object's own pin and its places' pins, in the list's order of references, then by name.",
-  ),
-  totalLocations: z.number().int(),
-  regionId: z.number().int().nullable().describe('The region `in_region` was asked about, or null where none was named.'),
-  ground: DrawnGround.optional().describe(
-    'The outline or line the object stands on in place of a coordinate, where it does: a crowded-out place\'s card'
-    + ' is read here rather than in its region\'s batch.',
-  ),
-  partGrounds: z.record(z.string(), DrawnGround).optional().describe(
-    'The outline of each of the object\'s places that stands on its own ground (ADR-0242), keyed by the id of the'
-    + ' place, as `groundsByExperience` is: a serial site\'s parts, each drawn as itself on a crowded-out card.',
-  ),
-}).describe("Where a reader finds an object: its pin and its places'.");
-export type ExperienceLocationsResponse = z.infer<typeof ExperienceLocationsResponse>;
 
 export const RegionExperienceLocationsResponse = z.strictObject({
   locationsByExperience: z.record(z.string(), z.array(RegionExperienceLocation))
@@ -561,6 +499,70 @@ export const PlaceTime = z.strictObject({
   ),
 }).describe("A place's dates as its card's dates line writes them (#2649). Every list empty where it holds no period.");
 export type PlaceTime = z.infer<typeof PlaceTime>;
+
+// The keys the region feed leaves out to stay light, which the object's own
+// read serves for the card of the object and of one of its places (#1271, #657).
+export const ExperienceLocationDetail = ExperienceLocation.extend({
+  curated_fields: z.array(z.string()).describe(
+    'The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected.',
+  ),
+  wikipedia_url: z.string().nullable().describe(
+    "A part's own Wikipedia article (English, else the one in another language the chooser keeps, #1964), read off its Wikidata item (#1963). Never the whole's. Null where the"
+    + ' part holds none and on any other pin.',
+  ),
+  website: z.string().nullable().describe(
+    "A part's own official website, read off its Wikidata item (#3650). Never the whole's, which its own read gives."
+    + ' Null where the part holds none and on any other pin.',
+  ),
+  websites: Websites.optional(),
+  region_path: z.string().nullable().describe(
+    'The leaf region the place lies in, with its ancestors, in the world view of the region asked about, such as'
+    + ' `Europe > France > Paris`. The card shows it for a place outside that region. Null where no region was asked'
+    + ' about, or the place lies in no region of its world view.',
+  ),
+  description: z.string().nullable().describe(
+    "A part's short description, its subtitle: a World Heritage component's Wikidata description (#1270). Null on"
+    + ' any other pin.',
+  ),
+  wikidata_item: z.string().nullable().describe(
+    'The Wikidata item a component is, where one is known (#1269), such as `Q3477679`; its card links to it (#1271).',
+  ),
+  is_part: z.boolean().describe("Whether the pin is a part's, which shows its own picture and description."),
+  unread: z.boolean().describe(
+    'Whether the pin is a part a reader is not shown yet, on the read of a curator in scope (ADR-0025): its card says'
+    + ' it waits for review. Always false on a reader\'s read.',
+  ),
+  refused: z.boolean().describe(
+    'Whether that unread part is one a curator turned down (#859): publishing does not show it, asking about it again'
+    + " does first. Always false on a reader's read.",
+  ),
+  joined_list: JoinedList.nullable().describe(
+    "When a World Heritage site's part joined the List, off its line of UNESCO's list in this site (#3560). Null where it"
+    + ' holds no such line, where the line or the site is no longer listed, where the year is not known, and on any other pin.',
+  ),
+  time: PlaceTime.optional().describe("A part's dates, as its card's dates line writes them. Absent where it holds none, and on any other pin."),
+  kind_ids: z.array(z.number().int()).optional().describe('Beside `time`: the kinds the part is offered in, which its dates line is worded by.'),
+}).describe("One pin as its object's own read serves it.");
+export type ExperienceLocationDetail = z.infer<typeof ExperienceLocationDetail>;
+
+export const ExperienceLocationsResponse = z.strictObject({
+  experienceId: z.number().int(),
+  experienceName: z.string(),
+  locations: z.array(ExperienceLocationDetail).describe(
+    "The object's own pin and its places' pins, in the list's order of references, then by name.",
+  ),
+  totalLocations: z.number().int(),
+  regionId: z.number().int().nullable().describe('The region `in_region` was asked about, or null where none was named.'),
+  ground: DrawnGround.optional().describe(
+    'The outline or line the object stands on in place of a coordinate, where it does: a crowded-out place\'s card'
+    + ' is read here rather than in its region\'s batch.',
+  ),
+  partGrounds: z.record(z.string(), DrawnGround).optional().describe(
+    'The outline of each of the object\'s places that stands on its own ground (ADR-0242), keyed by the id of the'
+    + ' place, as `groundsByExperience` is: a serial site\'s parts, each drawn as itself on a crowded-out card.',
+  ),
+}).describe("Where a reader finds an object: its pin and its places'.");
+export type ExperienceLocationsResponse = z.infer<typeof ExperienceLocationsResponse>;
 
 export const ExperienceDetail = z.strictObject({
   id: z.number().int(),

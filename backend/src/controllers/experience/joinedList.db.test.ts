@@ -114,6 +114,17 @@ describe("a part's card says when it joined the World Heritage List (#3560)", ()
     expect(await cardSays('Gracehill')).toEqual({ year: 2015, with_site: true });
   });
 
+  it("sends a part's own dates with its site's places, and none on a part that holds none (#3737)", async () => {
+    const { id } = await lineOf('Gracehill');
+    await pool.query("INSERT INTO place_periods (experience_id, says, ordinal, from_year, source_id) VALUES ($1, 'stood', 1, 1765, $2)", [id, UNESCO_SOURCE_ID]);
+    const { locations } = await getExperienceLocations({ params: { id: SITE }, query: {}, caller: undefined });
+    const timeOf = (name: string) => locations.find(pin => pin.name === name)?.time;
+    expect(timeOf('Gracehill')?.stood.map(period => period.from?.year)).toEqual([1765]);
+    expect(timeOf('Gracehill')).toEqual((await getExperience({ params: { id }, caller: undefined })).time);
+    expect(timeOf('Christiansfeld')).toBeUndefined();
+    expect(locations.map(pin => pin.kind_ids).filter(Boolean)).toEqual([[]]);
+  });
+
   it('says nothing where no source knows the year', async () => {
     await pool.query('UPDATE record_listings SET from_year = NULL, from_basis = NULL WHERE record_id = $1', [(await lineOf('Gracehill')).record]);
     expect(await cardSays('Gracehill')).toBeNull();

@@ -33801,6 +33801,19 @@
               }
             ],
             "description": "When a World Heritage site's part joined the List, off its line of UNESCO's list in this site (#3560). Null where it holds no such line, where the line or the site is no longer listed, where the year is not known, and on any other pin."
+          },
+          "time": {
+            "description": "A part's dates, as its card's dates line writes them. Absent where it holds none, and on any other pin.",
+            "$ref": "#/components/schemas/PlaceTime"
+          },
+          "kind_ids": {
+            "description": "Beside `time`: the kinds the part is offered in, which its dates line is worded by.",
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
           }
         },
         "required": [

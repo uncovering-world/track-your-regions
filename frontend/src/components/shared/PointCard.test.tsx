@@ -37,6 +37,7 @@ vi.mock('./PlaceSidesOnCard', () => ({
   ),
 }));
 
+import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import { PointCard } from './PointCard';
 import { fetchExperienceLocations } from '../../api/experiences';
 
@@ -121,6 +122,37 @@ describe('PointCard', () => {
     expect(await screen.findByRole('link', { name: 'UNESCO page' })).toBeInTheDocument();
     expect(screen.queryByText(/Inscribed/)).not.toBeInTheDocument();
     expect(details.asked).toEqual([418]);
+  });
+
+  it("writes the part's own dates, and nothing where it holds none (#3737)", async () => {
+    const built = { from: { year: 1954, month: null, day: null, span: null, circa: false, opening: false }, ended: false, until: null, ending: null };
+    mockedLocations.mockResolvedValue({
+      experienceId: 418, experienceName: SITE.name, totalLocations: 2, regionId: null,
+      locations: [{ ...RIESI, time: { stood: [built], sited: [], used: [], founded: null, ruined: [], secular: [], kinds: [] } }, SPITZ],
+    });
+    renderCard(8189);
+    expect(await screen.findByText('Built in 1954.')).toBeInTheDocument();
+    cleanup();
+    renderCard(8192);
+    await screen.findByRole('heading', { name: 'Spitz' });
+    expect(screen.queryByText(/Built in/)).not.toBeInTheDocument();
+  });
+
+  it("leaves out another kind's end of the building on a famous person's place (ADR-0293 decision 8)", async () => {
+    const until = { year: 1944, month: null, day: null, span: null, circa: false };
+    const gone = { from: null, ended: true, until, ending: 'destroyed' };
+    const time = { stood: [], sited: [], used: [], founded: null, ruined: [], secular: [], kinds: [{ kind_id: 6, periods: [gone] }] };
+    const asked = (kinds: number[]) => mockedLocations.mockResolvedValue({
+      experienceId: 418, experienceName: SITE.name, totalLocations: 1, regionId: null, locations: [{ ...RIESI, time, kind_ids: kinds }],
+    });
+    asked([6]);
+    renderCard(8189);
+    expect(await screen.findByText(/Destroyed in 1944/)).toBeInTheDocument();
+    cleanup();
+    asked([6, FAMOUS_PEOPLES_PLACES_KIND_ID]);
+    renderCard(8189);
+    await screen.findByRole('heading', { name: 'Riesi' });
+    expect(screen.queryByText(/Destroyed/)).not.toBeInTheDocument();
   });
 
   it('takes the focus on its name where it is asked to, and only then', async () => {

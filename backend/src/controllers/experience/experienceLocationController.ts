@@ -12,6 +12,7 @@ import {
   type ExperienceLocation,
   type ExperienceLocationDetail,
   type ExperienceLocationsResponse,
+  type PlaceTime,
   type RegionExperienceLocation,
   type RegionExperienceLocationsResponse,
   type RegionGroundsResponse,
@@ -23,13 +24,14 @@ import {
   type PlacePinArm,
 } from '../../db/placePins.js';
 import { websitesSql } from '../../db/websiteWriter.js';
-import { MEMBERSHIPS, componentRecordSql } from '../../db/membership.js';
+import { MEMBERSHIPS, componentRecordSql, membershipOfferedSql } from '../../db/membership.js';
 import { readableByIdSql } from '../../db/readerPredicates.js';
 import { notRejectedInSql } from './experienceRegionQuery.js';
 import { maySeeUnreadExperience, seesRejectedIn } from './experienceScope.js';
 import { listedCreditOf, toSixDecimals } from './experienceAnswerRows.js';
 import { drawnGroundsOf, groundShapesInView, groundsOf } from './placeGrounds.js';
 import { joinedListsOf } from './partListingDates.js';
+import { placeTimeOf, placeTimeSql, type StoredTime } from './placeTime.js';
 import { regionPinDrawnSql, regionPlacesWith } from './regionPlaces.js';
 import { badRequest, notFound } from '../../middleware/errorHandler.js';
 import { parseBbox } from '../../db/bboxEnvelopes.js';
@@ -231,6 +233,20 @@ export async function getRegionExperienceLocations(
 // One object's pins
 // =============================================================================
 
+/** The dates of each of the places `ids` that holds any, by place, and the kinds they are worded by: few of a site's hundreds of parts do. */
+async function datesOf(ids: readonly number[]): Promise<Map<number, { time: PlaceTime; kind_ids: number[] }>> {
+  if (ids.length === 0) return new Map();
+  const { rows } = await pool.query<{ id: number; time: StoredTime; kind_ids: number[] }>(
+    `SELECT e.id, ${placeTimeSql('e')} AS time,
+            ARRAY(SELECT m.kind_id FROM ${MEMBERSHIPS} m WHERE m.experience_id = e.id AND m.kind_id IS NOT NULL AND ${membershipOfferedSql('m')}
+                   ORDER BY m.kind_id) AS kind_ids
+       FROM experiences e
+      WHERE e.id = ANY($1::int[]) AND EXISTS (SELECT 1 FROM place_periods held WHERE held.experience_id = e.id)`,
+    [ids],
+  );
+  return new Map(rows.map(row => [row.id, { time: placeTimeOf(row.time), kind_ids: row.kind_ids }]));
+}
+
 /**
  * Where a reader finds one object: its pin and its places'
  * GET /api/experiences/:id/locations
@@ -296,9 +312,12 @@ export async function getExperienceLocations(
     regionId ? [experienceId, regionId] : [experienceId],
   );
 
-  const joined = result.rows.some(row => row.is_part) ? await joinedListsOf(pool, experienceId) : null;
+  const partIds = result.rows.filter(row => row.is_part).map(row => row.id);
+  const joined = partIds.length > 0 ? await joinedListsOf(pool, experienceId) : null;
+  const dates = await datesOf(partIds);
   const locations: ExperienceLocationDetail[] = result.rows.map(row => ({
     ...locationOf(row),
+    ...dates.get(row.id),
     curated_fields: row.curated_fields,
     wikipedia_url: row.wikipedia_url ?? null,
     website: row.website,
