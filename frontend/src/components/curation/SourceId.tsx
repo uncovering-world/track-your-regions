@@ -91,7 +91,7 @@ export function SourceId({ id, kind, sourcePage, named = false }: {
     // Nothing names this id — a curator-created row's own, say — so the chip is the
     // id, selectable as text, and the copy beside it.
     return (
-      <Stack direction="row" alignItems="center" spacing={0.25}>
+      <Stack direction="row" alignItems="center" spacing={0.25} useFlexGap>
         <Tooltip title={`How ${kind} knows this object — quote it when reporting a row.`} describeChild>
           <Typography variant="caption" color="text.secondary" sx={{ textDecoration: 'underline dotted' }}>
             {id}
@@ -107,7 +107,7 @@ export function SourceId({ id, kind, sourcePage, named = false }: {
   // `aria-label`, so the link would be announced as a sentence about the kind
   // rather than as the id it shows, and the copy button's own name would be lost.
   return (
-    <Stack direction="row" alignItems="center" spacing={0.25}>
+    <Stack direction="row" alignItems="center" spacing={0.25} useFlexGap>
       <Tooltip title={`How ${kind} knows this object. Opens it at ${site}.`} describeChild>
         {/* `rel` on every outbound link, as `CardHead` does: this opens somebody
             else's site, and `noopener` is what keeps that page from reaching back. */}

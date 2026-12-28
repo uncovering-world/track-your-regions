@@ -43,7 +43,7 @@ export function CopyButton({ text, label, tooltip, compact = false, className }:
   label: string;
   /** What the tooltip says before anything was copied; the label when absent. */
   tooltip?: string;
-  /** The 12 px icon a caption-sized row asks for. */
+  /** The 12 px icon a caption-sized row asks for, pressed in a square of 24 px (WCAG 2.5.8) that does not make the row taller. */
   compact?: boolean;
   className?: string;
 }) {
@@ -78,7 +78,7 @@ export function CopyButton({ text, label, tooltip, compact = false, className }:
     <>
       <Tooltip title={title} describeChild>
         <IconButton size="small" className={className} aria-label={label} onClick={copy}
-          sx={compact ? { p: 0.25 } : undefined}>
+          sx={compact ? { p: 0.75, my: -0.5 } : undefined}>
           {icon}
         </IconButton>
       </Tooltip>
