@@ -1,7 +1,7 @@
 name: Ground
 
 # The relief under the traveller's map is drawn by a script from open data
-# (martin/ground/, ADR-0315). Its two files are 58 MB and are not kept in the
+# (martin/ground/, ADR-0315). Its two files are large and are not kept in the
 # repository: this draws them when the recipe changes and publishes them as a
 # release named after that recipe, and Martin's stack fetches them from there.
 # A release that is there already is only compared with ground.sha256.
@@ -33,7 +33,7 @@ jobs:
   ground:
     name: Ground
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 330
     outputs:
       name: ${{ steps.release.outputs.name }}
       drawn: ${{ steps.drawn.outputs.drawn }}
