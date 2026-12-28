@@ -2,13 +2,17 @@
 
     python martin/ground/draw.py <folder with the sources> <folder for the tiles>
 
-It writes light.mbtiles and dark.mbtiles, 512-pixel WebP tiles from zoom 0 to 6, which Martin serves
+It writes light.mbtiles and dark.mbtiles, 512-pixel WebP tiles from zoom 0 to 7, which Martin serves
 as /ground-light and /ground-dark. `build.sh` beside it fetches the sources and runs it, and
 `.github/workflows/ground.yml` runs that and publishes the two files when this folder changes.
 
-The sources: the heights are ETOPO 2022's ice surface at 30 arc-seconds (NOAA, CC0), the land, the
-lakes and the rivers Natural Earth's at 1:10m (public domain). The first run also leaves halved copies
-of the heights beside them, so a tile of the whole world is not read from all of them.
+The sources: the heights are ETOPO 2022's ice surface at 15 arc-seconds (NOAA, CC0) in 288 squares of
+15 degrees, the land, the lakes and the rivers Natural Earth's at 1:10m (public domain). The first run
+also leaves halved copies of the heights beside them, so a tile of the whole world is not read from all
+of them.
+
+From zoom 6 the picture holds the land, the lakes and the sea and no line between them: the coasts, the
+lakes' edges and the rivers are lines of their own there, which `martin/names/` writes.
 """
 
 import io
@@ -18,6 +22,7 @@ import sqlite3
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -25,8 +30,12 @@ import shapefile
 import tifffile
 from PIL import Image, ImageDraw
 
-HEIGHTS = "ETOPO_2022_v1_30s_N90W180_surface.tif"
-TOP_ZOOM = 6
+#: One square of the heights, by the latitude of its north and the longitude of its west.
+HEIGHTS = "ETOPO_2022_v1_15s_{}{:02d}{}{:03d}_surface.tif"
+SQUARE = 3600
+TOP_ZOOM = 7
+#: From this zoom on the water's edges and the rivers are the map's own lines and not in the picture.
+LINES_FROM = 6
 SIZE = 512
 #: Pixels drawn past a tile's edge, so the light falls on it as on its neighbour.
 MARGIN = 3
@@ -132,7 +141,7 @@ PALETTES = {
 }
 
 #: Natural Earth's rank of the smallest river drawn at each zoom.
-SMALLEST_RIVER = (-1, -1, 1, 3, 5, 7, 8)
+SMALLEST_RIVER = (-1, -1, 1, 3, 5, 7)
 
 
 @dataclass(frozen=True)
@@ -193,22 +202,61 @@ def latitude(y: Array | float) -> Array:
     return np.degrees(np.arctan(np.sinh(math.pi * (1 - 2 * np.asarray(y)))))
 
 
+class Squares:
+    """The heights at their own size, read a square of 15 degrees at a time."""
+
+    shape = (12 * SQUARE, 24 * SQUARE)
+
+    def __init__(self, sources: Path) -> None:
+        self.sources = sources
+        self.square = lru_cache(maxsize=4)(self._read)
+
+    def _read(self, down: int, across: int) -> Array:
+        north, west = 90 - 15 * down, 15 * across - 180
+        name = HEIGHTS.format("N" if north >= 0 else "S", abs(north), "E" if west >= 0 else "W", abs(west))
+        return np.asarray(tifffile.imread(self.sources / name), np.float32)
+
+    def patch(self, rows: Array, columns: Array) -> Array:
+        """The heights where the rows and the columns cross."""
+        out = np.empty((len(rows), len(columns)), np.float32)
+        for down in np.unique(rows // SQUARE):
+            here = rows // SQUARE == down
+            for across in np.unique(columns // SQUARE):
+                there = columns // SQUARE == across
+                square = self.square(int(down), int(across))
+                out[np.ix_(here, there)] = square[np.ix_(rows[here] % SQUARE, columns[there] % SQUARE)]
+        return out
+
+
+class Halved:
+    """The heights at a half of their size, a quarter and so on, from a file of their own."""
+
+    def __init__(self, path: Path) -> None:
+        self.heights = np.load(path, mmap_mode="r")
+        self.shape = self.heights.shape
+
+    def patch(self, rows: Array, columns: Array) -> Array:
+        """The heights where the rows and the columns cross."""
+        first = rows.min()
+        return np.asarray(self.heights[first : rows.max() + 1])[np.ix_(rows - first, columns)]
+
+
 def halved(sources: Path) -> list[Path]:
-    """The heights at their own size and at each half of it, written once."""
-    paths = [sources / f"heights-{level}.npy" for level in range(6)]
+    """The heights at each half of their size, written once."""
+    paths = [sources / f"halved-{level}.npy" for level in range(6)]
     if not paths[-1].exists():
-        tifffile.imread(sources / HEIGHTS, out=str(sources / "heights.raw"))
-        heights: Array = np.memmap(sources / "heights.raw", dtype=np.float32, mode="r", shape=(21600, 43200))
-        for path in paths:
-            if path != paths[0]:
-                rows, columns = heights.shape
-                smaller = np.empty((rows // 2, columns // 2), np.float32)
-                for start in range(0, rows // 2, 512):
-                    band = np.asarray(heights[2 * start : 2 * (start + 512)])
-                    smaller[start : start + 512] = band.reshape(-1, 2, columns // 2, 2).mean((1, 3))
-                heights = smaller
-            np.save(path, heights)
-        (sources / "heights.raw").unlink()
+        squares = Squares(sources)
+        half = SQUARE // 2
+        smaller = np.empty((12 * half, 24 * half), np.float32)
+        for down in range(12):
+            for across in range(24):
+                place = np.s_[down * half : (down + 1) * half, across * half : (across + 1) * half]
+                smaller[place] = squares.square(down, across).reshape(half, 2, half, 2).mean((1, 3))
+        np.save(paths[0], smaller)
+        for path in paths[1:]:
+            rows, columns = smaller.shape
+            smaller = smaller.reshape(rows // 2, 2, columns // 2, 2).mean((1, 3))
+            np.save(path, smaller)
     return paths
 
 
@@ -216,7 +264,7 @@ class Drawer:
     """The sources, open in one process."""
 
     def __init__(self, sources: Path) -> None:
-        self.heights = [np.load(path, mmap_mode="r") for path in halved(sources)]
+        self.heights: list[Squares | Halved] = [Squares(sources), *map(Halved, halved(sources))]
         self.land = read(sources / "ne_10m_land") + read(sources / "ne_10m_minor_islands")
         self.lakes = read(sources / "ne_10m_lakes")
         self.rivers = read(sources / "ne_10m_rivers_lake_centerlines", skip="Lake")
@@ -232,17 +280,11 @@ class Drawer:
         row = (90 - lat) / 180 * rows - 0.5
         left = np.floor(column).astype(int)
         top = np.clip(np.floor(row).astype(int), 0, rows - 2)
-        band = np.asarray(heights[top.min() : top.max() + 2], np.float32)
-        top_in_band = top - top.min()
         across = (column - left)[None, :]
         down = (row - top)[:, None]
-        upper = (
-            band[top_in_band][:, left % columns] * (1 - across) + band[top_in_band][:, (left + 1) % columns] * across
-        )
-        lower = (
-            band[top_in_band + 1][:, left % columns] * (1 - across)
-            + band[top_in_band + 1][:, (left + 1) % columns] * across
-        )
+        west, east = left % columns, (left + 1) % columns
+        upper = heights.patch(top, west) * (1 - across) + heights.patch(top, east) * across
+        lower = heights.patch(top + 1, west) * (1 - across) + heights.patch(top + 1, east) * across
         under = upper * (1 - down) + lower * down
         near = np.clip((np.abs(lat) - POLE_FROM) / (LAST_LATITUDE - POLE_FROM), 0, 1)[:, None]
         return under * (1 - near) + np.where(lat > 0, *POLES)[:, None] * near, lat
@@ -253,10 +295,11 @@ class Drawer:
         light = lit(heights, lat, tile)
         land = filled(self.land, tile, smallest=0.8)
         lakes = filled(self.lakes, tile, smallest=6 if tile.z < 5 else 3) if tile.z > 1 else np.zeros_like(land)
-        rivers = drawn(self.rivers, tile) * (1 - lakes) * (0.55 + 0.05 * tile.z)
+        has_lines = tile.z < LINES_FROM
+        rivers = drawn(self.rivers, tile) * (1 - lakes) * (0.55 + 0.05 * tile.z) if has_lines else np.zeros_like(land)
         ice = iced(heights, lat, tile)
         water = np.gradient(1 - land * (1 - lakes))
-        coast = np.clip(np.hypot(*water) * 1.5, 0, 1) * min(1, 0.45 + tile.z * 0.1)
+        coast = np.clip(np.hypot(*water) * 1.5, 0, 1) * min(1, 0.45 + tile.z * 0.1) * has_lines
         tiles = {}
         for theme, ink in PALETTES.items():
             ground = ramp(np.maximum(heights, ink.land[0][0]), ink.land)
