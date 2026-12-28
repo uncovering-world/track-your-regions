@@ -16,10 +16,11 @@ import {
 } from '@mui/material';
 import { NavigationControl, Source, Layer, type MapRef } from 'react-map-gl/maplibre';
 import { getChildrenRegionGeometry } from '../../api/admin/worldViewImport';
-import { COVERAGE_MAP_STYLE } from './GapAnalysis';
 import { ShapeCreditLine } from './ShapeCreditLine';
 import type { ShapeCredit } from '../../api/admin/worldViewImport';
 import { frameGeoJson } from '../../utils/mapUtils';
+import { BASEMAP_ATTRIBUTION_CONTROL } from '../../constants/mapStyles';
+import { BASEMAP_STYLE } from '../../utils/basemap';
 
 const CHILD_COLORS = ['#3388ff', '#33aa55', '#9955cc', '#cc7733', '#5599dd', '#aa3366', '#55bb88', '#8866cc', '#dd5555', '#44bbaa', '#7766bb', '#bb8844'];
 
@@ -113,7 +114,8 @@ function CoverageRightPanel({ data, fitToAll }: {
         ref={mapRef}
         initialViewState={{ longitude: 0, latitude: 0, zoom: 1 }}
         style={{ width: '100%', flex: 1, minHeight: showColored ? 280 : 350 }}
-        mapStyle={COVERAGE_MAP_STYLE}
+        mapStyle={BASEMAP_STYLE}
+        attributionControl={BASEMAP_ATTRIBUTION_CONTROL}
         onLoad={() => fitToAll(mapRef)}
       >
         <NavigationControl position="top-right" showCompass={false} />
@@ -202,7 +204,8 @@ export function CoverageCompareDialog({ data, onClose, onAnalyzeGaps }: {
                   ref={leftMapRef}
                   initialViewState={{ longitude: 0, latitude: 0, zoom: 1 }}
                   style={{ width: '100%', flex: 1, minHeight: 350 }}
-                  mapStyle={COVERAGE_MAP_STYLE}
+                  mapStyle={BASEMAP_STYLE}
+                  attributionControl={BASEMAP_ATTRIBUTION_CONTROL}
                   onLoad={() => fitToAll(leftMapRef)}
                 >
                   <NavigationControl position="top-right" showCompass={false} />

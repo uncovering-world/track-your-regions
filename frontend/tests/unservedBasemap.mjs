@@ -3,20 +3,19 @@
  * (#2351).
  *
  * The smoke lane and the Lighthouse lane load the product's maps in headless
- * Chrome, and the maps draw OpenStreetMap's standard tiles (`OSM_RASTER_SOURCE`,
- * `src/constants/mapStyles.ts`) or, near, OpenFreeMap's (`AtlasStreets`,
- * `src/components/regionMap/AtlasLayers.tsx`).
- * OpenFreeMap serves the public for free, which no test run should lean on, and the OSMF tile usage policy
- * (https://operations.osmfoundation.org/policies/tiles/) does not allow
- * headless bots that pan or zoom. So no lane asks those servers: Chrome is told
- * the hosts do not resolve, and a tile request fails on the machine with
- * `net::ERR_NAME_NOT_RESOLVED` before anything is sent. Everything else a page
+ * Chrome, and the maps draw on OpenFreeMap's style (`BASEMAP_STYLE_URL`,
+ * `src/constants/mapStyles.ts`) or, near, its streets (`AtlasStreets`,
+ * `src/components/regionMap/AtlasLayers.tsx`). OpenFreeMap serves the public
+ * for free, which no test run should lean on. So no lane asks it: Chrome is told
+ * the host does not resolve, and a request fails on the machine with
+ * `net::ERR_NAME_NOT_RESOLVED` before anything is sent. The maps are then drawn
+ * on a plain ground (`src/utils/basemap.ts`). Everything else a page
  * loads is fetched as a reader fetches it, the regions' own vector tiles from
- * Martin among it; the map draws them over an empty background.
+ * Martin among it.
  */
 
-/** The hosts no headless run asks: the public tile servers. */
-export const UNSERVED_BASEMAP_HOSTS = ['tile.openstreetmap.org', 'tiles.openfreemap.org'];
+/** The hosts no headless run asks: the public tile server. */
+export const UNSERVED_BASEMAP_HOSTS = ['tiles.openfreemap.org'];
 
 /** The Chrome switch that keeps those hosts from resolving. */
 const notFound = (host) => 'MAP ' + host + ' ~NOTFOUND';

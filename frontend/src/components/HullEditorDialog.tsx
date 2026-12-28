@@ -14,7 +14,8 @@ import {
 } from '@mui/material';
 import { Source, Layer, NavigationControl, type MapRef } from 'react-map-gl/maplibre';
 import { GuardedMap as MapGL } from './shared/GuardedMap';
-import { MAP_STYLE, OSM_ATTRIBUTION_CONTROL } from '../constants/mapStyles';
+import { BASEMAP_ATTRIBUTION_CONTROL } from '../constants/mapStyles';
+import { BASEMAP_STYLE } from '../utils/basemap';
 import { frameGeoJson, smartFitBounds } from '../utils/mapUtils';
 import {
   fetchRegionGeometry,
@@ -218,8 +219,8 @@ export function HullEditorDialog({
             ref={mapRef}
             initialViewState={{ longitude: 0, latitude: 20, zoom: 2 }}
             style={{ width: '100%', height: '100%' }}
-            mapStyle={MAP_STYLE}
-            attributionControl={OSM_ATTRIBUTION_CONTROL}
+            mapStyle={BASEMAP_STYLE}
+            attributionControl={BASEMAP_ATTRIBUTION_CONTROL}
             onLoad={() => setMapLoaded(true)}
             dragRotate={false}
           >

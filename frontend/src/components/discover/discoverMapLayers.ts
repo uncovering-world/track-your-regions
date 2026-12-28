@@ -18,6 +18,7 @@ import * as maplibregl from 'maplibre-gl';
 import {
   SCENE_SOURCES, SCENE_MARKER_ORDER, SCENE_OVERLAY_ORDER, EMPTY_FC,
 } from '../experienceMarkers/scene';
+import { LABEL_FONT } from '../../constants/mapStyles';
 import { GROUND_ORDER, GROUND_PROMOTE_ID, SOURCE_GROUND } from '../experienceMarkers/groundLayers';
 import { POINTER_LAYERS } from '../experienceMarkers/markerUnderPointer';
 
@@ -130,7 +131,7 @@ export function addDiscoverMapLayers(map: maplibregl.Map): void {
     layout: {
       'text-field': ['get', 'point_count_abbreviated'],
       'text-size': 11,
-      'text-font': ['Open Sans Bold'],
+      'text-font': LABEL_FONT,
     },
     paint: { 'text-color': '#ffffff' },
   });

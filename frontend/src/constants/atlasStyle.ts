@@ -6,7 +6,7 @@
 import type { ExpressionSpecification, LayerSpecification, SkySpecification, StyleSpecification, SymbolLayerSpecification } from 'maplibre-gl';
 import { MAP, type MapTokens } from '../theme/tokens';
 import { MARTIN_URL } from '../api/fetchUtils';
-import { MAPLIBRE_ATTRIBUTION, OSM_ATTRIBUTION } from './mapStyles';
+import { MAPLIBRE_ATTRIBUTION, OPENFREEMAP_ATTRIBUTION } from './mapStyles';
 
 /** The faces the map is lettered in; MapLibre reads the weight and the slant off the first name. */
 export const LAND_FACE = ['Atlas Serif Regular', 'Atlas Serif', 'Georgia', 'serif'];
@@ -30,11 +30,8 @@ export const PINS_SLOT = 'pins-slot';
 /** The source the streets are drawn from (`AtlasStreets`), which only a map brought near asks for. */
 export const STREETS = 'streets';
 
-export const STREETS_ATTRIBUTION =
-  `<a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">© OpenMapTiles</a> ${OSM_ATTRIBUTION}`;
-
 /** The corner's credits from the first frame, so it does not widen as the sources load (#2364). */
-export const ATLAS_ATTRIBUTION_CONTROL = { compact: false, customAttribution: [MAPLIBRE_ATTRIBUTION, STREETS_ATTRIBUTION] };
+export const ATLAS_ATTRIBUTION_CONTROL = { compact: false, customAttribution: [MAPLIBRE_ATTRIBUTION, OPENFREEMAP_ATTRIBUTION] };
 
 const zoomed = (...stops: [number, number | ExpressionSpecification][]): ExpressionSpecification =>
   ['interpolate', ['linear'], ['zoom'], ...stops.flat()] as ExpressionSpecification;

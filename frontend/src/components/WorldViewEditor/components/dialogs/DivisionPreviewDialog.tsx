@@ -23,8 +23,9 @@ import { extractImageUrl, toThumbnailUrl } from '../../../../utils/imageUrl';
 import { RegionMapPicture } from '../../../admin/RegionMapPicture';
 import { ShapeCreditLine } from '../../../admin/ShapeCreditLine';
 import type { ShapeCredit } from '../../../../api/admin/worldViewImport';
+import { BASEMAP_ATTRIBUTION_CONTROL } from '../../../../constants/mapStyles';
+import { BASEMAP_STYLE } from '../../../../utils/basemap';
 
-const MAP_STYLE = 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
 const CHILD_COLORS = ['#3388ff', '#33aa55', '#9955cc', '#cc7733', '#5599dd', '#aa3366', '#55bb88', '#8866cc', '#dd5555', '#44bbaa', '#7766bb', '#bb8844'];
 
 interface PreviewDivision {
@@ -170,7 +171,8 @@ function DivisionsMapPanel({ mapRef, geometry, aiSuggestedIds, aiRejectedIds, ai
       ref={mapRef}
       initialViewState={{ longitude: 0, latitude: 0, zoom: 1 }}
       style={{ width: '100%', height: '100%' }}
-      mapStyle={MAP_STYLE}
+      mapStyle={BASEMAP_STYLE}
+      attributionControl={BASEMAP_ATTRIBUTION_CONTROL}
       onLoad={() => frameGeoJson(mapRef.current, geoData, { padding: 40, duration: 0 })}
     >
       <NavigationControl position="top-right" showCompass={false} />
@@ -251,7 +253,8 @@ function ChildrenMapPanel({ childRegions, loading, geometry }: {
           ref={mapRef}
           initialViewState={{ longitude: 0, latitude: 0, zoom: 1 }}
           style={{ width: '100%', height: '100%' }}
-          mapStyle={MAP_STYLE}
+          mapStyle={BASEMAP_STYLE}
+          attributionControl={BASEMAP_ATTRIBUTION_CONTROL}
           interactiveLayerIds={interactiveIds}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
@@ -434,7 +437,8 @@ export function DivisionPreviewDialog({
                 unavailableDetail="The transfer can still be confirmed — this map only previews which divisions move where."
                 initialViewState={{ longitude: 0, latitude: 0, zoom: 1 }}
                 style={{ width: '100%', height: '100%' }}
-                mapStyle={MAP_STYLE}
+                mapStyle={BASEMAP_STYLE}
+                attributionControl={BASEMAP_ATTRIBUTION_CONTROL}
                 onLoad={() => frameGeoJson(transferMapRef.current, transferData.all, { padding: 40, duration: 0 })}
               >
                 <NavigationControl position="top-right" />
@@ -532,7 +536,8 @@ export function DivisionPreviewDialog({
                 initialViewState={{ longitude: 0, latitude: 0, zoom: 1 }}
                 onLoad={() => frameGeoJson(pointsMapRef.current, markerPointsData, { padding: 40, duration: 0, maxZoom: 8 })}
                 style={{ width: '100%', height: '100%' }}
-                mapStyle={MAP_STYLE}
+                mapStyle={BASEMAP_STYLE}
+                attributionControl={BASEMAP_ATTRIBUTION_CONTROL}
               >
                 <NavigationControl position="top-right" />
                 <Source id="marker-points" type="geojson" data={markerPointsData}>

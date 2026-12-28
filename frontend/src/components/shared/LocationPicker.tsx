@@ -34,7 +34,8 @@ import { parseCoordinates, formatCoordinates } from '../../utils/coordinateParse
 import { searchPlaces, aiGeocode, type PlaceResult } from '../../api/geocode';
 import { isWebGLAvailable } from '../../utils/webgl';
 import { MapUnavailable } from './MapUnavailable';
-import { OSM_ATTRIBUTION_CONTROL, OSM_RASTER_SOURCE } from '../../constants/mapStyles';
+import { BASEMAP_ATTRIBUTION_CONTROL } from '../../constants/mapStyles';
+import { BASEMAP_STYLE } from '../../utils/basemap';
 
 type Mode = 'map' | 'search' | 'coords' | 'ai';
 
@@ -64,12 +65,6 @@ const MODES: { key: Mode; label: string; icon: React.ReactNode }[] = [
   { key: 'coords', label: 'Coordinates', icon: <EditIcon fontSize="small" /> },
   { key: 'ai', label: 'AI', icon: <AutoFixHighIcon fontSize="small" /> },
 ];
-
-const MAP_STYLE: maplibregl.StyleSpecification = {
-  version: 8,
-  sources: { osm: OSM_RASTER_SOURCE },
-  layers: [{ id: 'osm-tiles', type: 'raster', source: 'osm' }],
-};
 
 function sameCoords(a: { lat: number; lng: number } | null, b: { lat: number; lng: number } | null): boolean {
   return a !== null && b !== null && a.lat === b.lat && a.lng === b.lng;
@@ -188,11 +183,11 @@ export function LocationPicker({
 
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
-      style: MAP_STYLE,
+      style: BASEMAP_STYLE,
       center: value ? [value.lng, value.lat] : [0, 20],
       zoom: value ? initialZoom : 1.5,
-      // The tiles' credit, shown in full rather than behind a button (#2350).
-      attributionControl: { ...OSM_ATTRIBUTION_CONTROL, compact: false },
+      // The basemap's credit, shown in full rather than behind a button (#2350).
+      attributionControl: { ...BASEMAP_ATTRIBUTION_CONTROL, compact: false },
     });
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');

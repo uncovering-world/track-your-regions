@@ -28,14 +28,8 @@ import { plural } from '../../utils/plural';
 import { frameGeoJson } from '../../utils/mapUtils';
 import type { DrawnSiblingRegion } from './CvMatchMap';
 import { queryKeys } from '../../api/queryKeys';
-
-/**
- * The basemap every map of the import screen's coverage draws on, shared with
- * `CoverageCompareDialog.tsx` rather than copied into it: the dialogs that
- * reach back are their own files, so importing this one's rows is not
- * circular (#933).
- */
-export const COVERAGE_MAP_STYLE = 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
+import { BASEMAP_ATTRIBUTION_CONTROL, LABEL_FONT } from '../../constants/mapStyles';
+import { BASEMAP_STYLE } from '../../utils/basemap';
 
 /** Shadow create_region row — rendered as a synthetic child in the flat list */
 export function ShadowCreateRow({ shadow, depth, onApproveShadow, onRejectShadow, isMutating }: {
@@ -388,7 +382,8 @@ export function GapContextMap({ gapDivisions, siblingRegions, worldViewId, highl
         ref={mapRef}
         initialViewState={{ longitude: 0, latitude: 0, zoom: 1 }}
         style={{ width: '100%', height: '100%' }}
-        mapStyle={COVERAGE_MAP_STYLE}
+        mapStyle={BASEMAP_STYLE}
+        attributionControl={BASEMAP_ATTRIBUTION_CONTROL}
         onLoad={fitMap}
         interactiveLayerIds={interactiveIds}
         onClick={handleClick}
@@ -427,7 +422,7 @@ export function GapContextMap({ gapDivisions, siblingRegions, worldViewId, highl
                 'text-field': ['get', 'name'],
                 'text-size': 11,
                 'text-allow-overlap': false,
-                'text-font': ['Open Sans Semibold'],
+                'text-font': LABEL_FONT,
               }}
               paint={{
                 'text-color': '#333',

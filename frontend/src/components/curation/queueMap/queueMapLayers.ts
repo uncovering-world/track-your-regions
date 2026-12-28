@@ -15,6 +15,7 @@ import type { FilterSpecification } from 'maplibre-gl';
 import {
   heatmapLayer, markerLayer, MARKER_FADE_IN, MARKER_FADE_START,
 } from '../../experienceMarkers/layers';
+import { LABEL_FONT } from '../../../constants/mapStyles';
 import { sceneHighlightRingLayer, sceneMarkerLayer } from '../../experienceMarkers/scene';
 
 type CircleLayerProps = Extract<LayerProps, { type: 'circle' }>;
@@ -70,7 +71,7 @@ export const questionBadgeTextLayer: SymbolLayerProps = {
   layout: {
     'text-field': ['to-string', ['get', 'count']],
     'text-size': 9,
-    'text-font': ['Open Sans Bold'],
+    'text-font': LABEL_FONT,
     'text-offset': [0.88, -0.88],
     'text-anchor': 'center',
     'text-allow-overlap': true,

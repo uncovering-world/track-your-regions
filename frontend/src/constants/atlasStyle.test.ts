@@ -1,7 +1,7 @@
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec';
 import { describe, expect, it } from 'vitest';
-import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, HEAT_SLOT, NAMES_SLOT, nearNames, PINS_SLOT, PLACES_SLOT, STREETS, STREETS_ATTRIBUTION, STREETS_FROM, STREETS_SLOT, streetLayers } from './atlasStyle';
-import { MAPLIBRE_ATTRIBUTION, OSM_ATTRIBUTION } from './mapStyles';
+import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, HEAT_SLOT, NAMES_SLOT, nearNames, PINS_SLOT, PLACES_SLOT, STREETS, STREETS_FROM, STREETS_SLOT, streetLayers } from './atlasStyle';
+import { MAPLIBRE_ATTRIBUTION, OPENFREEMAP_ATTRIBUTION } from './mapStyles';
 
 describe.each(['light', 'dark'] as const)("the traveller's map in the %s theme (ADR-0315)", (mode) => {
   const style = ATLAS_MAP_STYLES[mode];
@@ -35,13 +35,7 @@ describe.each(['light', 'dark'] as const)("the traveller's map in the %s theme (
 });
 
 describe('the credits of the traveller\'s map', () => {
-  it('name OpenStreetMap, whose data the streets are, and who draws and serves them', () => {
-    expect(STREETS_ATTRIBUTION).toContain(OSM_ATTRIBUTION);
-    expect(STREETS_ATTRIBUTION).toContain('OpenMapTiles');
-    expect(STREETS_ATTRIBUTION).toContain('OpenFreeMap');
-  });
-
   it("are in the corner from the map's creation (#2364)", () => {
-    expect(ATLAS_ATTRIBUTION_CONTROL).toEqual({ compact: false, customAttribution: [MAPLIBRE_ATTRIBUTION, STREETS_ATTRIBUTION] });
+    expect(ATLAS_ATTRIBUTION_CONTROL).toEqual({ compact: false, customAttribution: [MAPLIBRE_ATTRIBUTION, OPENFREEMAP_ATTRIBUTION] });
   });
 });

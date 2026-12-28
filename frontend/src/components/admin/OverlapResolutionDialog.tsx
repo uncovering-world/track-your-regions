@@ -41,8 +41,8 @@ import type { GeoJSONGeometry } from '../../types';
 import { frameGeoJson } from '../../utils/mapUtils';
 import { toThumbnailUrl } from '../../utils/imageUrl';
 import { RegionMapPicture } from './RegionMapPicture';
-
-const MAP_STYLE = 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
+import { BASEMAP_ATTRIBUTION_CONTROL } from '../../constants/mapStyles';
+import { BASEMAP_STYLE } from '../../utils/basemap';
 
 const CHILD_COLORS = [
   '#3388ff', '#33aa55', '#9955cc', '#cc7733', '#5599dd',
@@ -493,7 +493,8 @@ export function OverlapResolutionDialog({
                 <MapGL
                   ref={mapRef}
                   style={{ width: '100%', height: '100%' }}
-                  mapStyle={MAP_STYLE}
+                  mapStyle={BASEMAP_STYLE}
+                  attributionControl={BASEMAP_ATTRIBUTION_CONTROL}
                   initialViewState={{ longitude: 0, latitude: 30, zoom: 2 }}
                 >
                   <NavigationControl position="top-right" />
