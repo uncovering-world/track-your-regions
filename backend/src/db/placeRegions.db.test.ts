@@ -226,6 +226,29 @@ describe("a place's regions (ADR-0197)", () => {
     expect(await listed(LEAF_B)).toEqual([]);
   });
 
+  it("keeps a site where its record puts it once a curator adds it to the region next door, and after", async () => {
+    // None of its parts is read yet, so only its own record's point says where it is.
+    await unlisted(PART_A);
+    await pool.query(
+      `UPDATE ${MEMBERSHIPS} SET reported_location = ST_SetSRID(ST_MakePoint(10.0, 50.0), 4326) WHERE experience_id = $1`, [SITE],
+    );
+    const before = await rows(SITE);
+    expect(before).toEqual(expect.arrayContaining(offered(ROOT, LEAF_A)));
+    expect(await listed(LEAF_A)).toContain(SITE);
+
+    await pool.query(
+      `INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'manual')
+       ON CONFLICT (experience_id, region_id) DO UPDATE SET assignment_type = 'manual', listing = 'offered'`, [SITE, LEAF_B],
+    );
+    expect(await rows(SITE)).toEqual(expect.arrayContaining([...offered(ROOT, LEAF_A), [LEAF_B, 'offered', 'manual']]));
+    expect(await listed(LEAF_A)).toContain(SITE);
+    expect(await listed(LEAF_B)).toContain(SITE);
+
+    await pool.query("DELETE FROM experience_regions WHERE experience_id = $1 AND assignment_type = 'manual'", [SITE]);
+    expect(await rows(SITE)).toEqual(before);
+    expect(await listed(LEAF_A)).toContain(SITE);
+  });
+
   it("lists a part for curators only once its record is turned down or withdrawn, or it is gone, and keeps it where its coordinate is", async () => {
     // Its record says whether a reader is shown the part; where the part is
     // is its own coordinate's, which none of these moves (ADR-0232 decision 5).

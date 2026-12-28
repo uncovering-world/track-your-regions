@@ -285,10 +285,10 @@ describe('what a placement asked about goes on listing (ADR-0219 decision 7)', (
     // Senegambia leaves West Africa, and so does what the Administrative placement lists there.
     await reparent(V.SENEGAMBIA, V.AFRICA);
     expect(await regionIds(THIEBOUDIENNE, VOYAGE)).toEqual([V.AFRICA, V.SENEGAMBIA]);
-    // That placement withdrawn, the one asked about still lists the dish where it did.
+    // That placement withdrawn, the one asked about still lists the dish where it did, and so the region above.
     await withdraw(THIEBOUDIENNE, A.SENEGAL);
     expect(await regionIds(THIEBOUDIENNE, ADMIN)).toEqual([A.AFRICA, A.SENEGAL]);
-    expect(await regionIds(THIEBOUDIENNE, VOYAGE)).toEqual([V.SENEGAMBIA]);
+    expect(await regionIds(THIEBOUDIENNE, VOYAGE)).toEqual([V.AFRICA, V.SENEGAMBIA]);
   });
 
   it('lists what two placements did when both go into one region, until the one question left is answered', async () => {

@@ -240,13 +240,15 @@ describe('a region closed as an entity', () => {
       'SELECT region_id, offered_region_ids IS NOT NULL AS asked FROM experience_regions WHERE experience_id = $1 ORDER BY region_id',
       [MONASTERY],
     )).rows;
-    expect(await rows()).toEqual([{ region_id: r.Artsakh, asked: false }, { region_id: other.Karabakh, asked: false }]);
+    // The region above lists it by the same placement while Artsakh is not closed.
+    const above = { region_id: r.Caucasus, asked: false };
+    expect(await rows()).toEqual([above, { region_id: r.Artsakh, asked: false }, { region_id: other.Karabakh, asked: false }]);
 
     await setPeriod(r.Artsakh, null, ARTSAKH_ENDED);
     expect(await rows()).toEqual([{ region_id: r.Artsakh, asked: true }, { region_id: other.Karabakh, asked: false }]);
 
     await setPeriod(r.Artsakh, null, null);
-    expect(await rows()).toEqual([{ region_id: r.Artsakh, asked: false }, { region_id: other.Karabakh, asked: false }]);
+    expect(await rows()).toEqual([above, { region_id: r.Artsakh, asked: false }, { region_id: other.Karabakh, asked: false }]);
     expect((await pool.query(
       'SELECT former_region_name, former_change_id FROM experience_regions WHERE region_id = $1', [r.Artsakh],
     )).rows).toEqual([{ former_region_name: null, former_change_id: null }]);

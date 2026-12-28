@@ -450,7 +450,7 @@ describe('the regions a near-places card names (#3263)', () => {
     await tallinnRegions();
     // The tower counts in the square's block alone, and the church is not in the block.
     await pool.query('DELETE FROM experience_regions WHERE experience_id = $1', [OLAF_TOWER]);
-    await pool.query("INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'manual')", [OLAF_TOWER, BLOCK]);
+    await pool.query("INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'auto')", [OLAF_TOWER, BLOCK]);
     const split = (await group()).merge_group!;
     expect([split.commonRegion, split.everyCommonRegion]).toEqual([null, null]);
     expect(split.places.find(place => place.id === OLAF_TOWER)!.regionNames).toEqual(['Town Hall Square block']);

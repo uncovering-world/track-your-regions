@@ -228,9 +228,9 @@ function PlacementQuestion({ item, placement, answering, settles, refusal, onSen
     answering.press({
       send: () => answerHandPlacement(item.id, body),
       said: settles ? saidWords(picked, placement) : undefined,
-      // Left out, a place its own location puts in the region is still found there.
+      // Left out, a place is still found there where its own location or a placement in a region under it puts it.
       outcome: (answered) => (picked.answer === 'leave_out' && answered.regionId !== null
-        ? `Its own location keeps ${placeInSentence(item.name)} in ${placement.regionName}.`
+        ? `${placement.regionName} still lists ${placeInSentence(item.name)}, by its location or by a placement in a region inside it.`
         : undefined),
       // Answered elsewhere, or its region changed: the queue is read again, so
       // the card shows where it is now rather than offering the same answer.

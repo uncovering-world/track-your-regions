@@ -713,8 +713,8 @@ export async function retireRegions(
   // there, the first moved: the plain move first, so whether it is asked
   // about never hangs on the order the regions were read in (by id, above).
   moves.sort((a, b) => Number(b.plain) - Number(a.plain) || a.regionId - b.regionId);
-  // The keys of the places moved, and of those another view's hand placement
-  // lists in a region deleted, whose row there the cascade takes: before the
+  // The keys of the places moved, and of those a hand placement in a region under it
+  // or in another view lists in a region deleted, whose row there the cascade takes: before the
   // first of their rows is written, as every writer of them does (db/locks.ts).
   const places = [...new Set(gone.rows.flatMap((row) => [...row.placed, ...row.listed]))].sort((a, b) => a - b);
   if (places.length > 0) await tx.query('SELECT lock_place_regions($1::int[])', [places]);

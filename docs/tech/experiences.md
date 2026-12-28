@@ -10382,9 +10382,10 @@ holding all of them, one per branch, or none. Measured on dev: the Wikivoyage Tu
 Administrative Toscana hold each other at 1.0000, matched to the region or to its provinces, and
 the Administrative Mali holds 0.9998 of the import's Mali, which left Bamako out. A region drawn by
 hand that holds no division is held by none, so a record placed there is listed in its own view
-only. Each row holds what it alone lists, the covering regions and those above them
+only. In its own view a placement lists the place in every region above its region too: a cellar put
+in Chianti is in Italy's list. Each row holds what it alone lists in the other views, the covering regions and those above them
 (`listed_region_ids`, `hand_placement_listings()`), and the place's `named` rows are what its rows
-hold together, less a region that is gone or closed. A placement is refused on a region with neither bricks nor an outline
+hold together with the regions above their own, less a region that is gone or closed. A placement is refused on a region with neither bricks nor an outline
 (`region_placeable()`): Casamance, under a Wikivoyage Senegal that holds the division, holds
 neither, and a record placed there would be on no ground.
 
@@ -10421,8 +10422,8 @@ a curator who may answer it, by its region or the place's scope, in a world view
 names only such views, and refuses the answer of a curator who is not an admin once the view is
 hidden; a move asks for the curator's scope on the region picked too; the batch
 answers refuse the kind. Left out, a place whose own ground, or its leaves' for a whole, lies in the
-region is still found there by that ground where readers find it there, not refused, and the answer
-says so. A curator's placement, a redraw and a merge take the region
+region is still found there by that ground where readers find it there, not refused. So is one another hand
+placement puts in a region under it. The answer says so. A curator's placement, a redraw and a merge take the region
 before the place's keys, the order
 an edit takes them in, so an edit deleting it either moves the new row or finds none. A place merge
 that moves a manual row, or its undo, lists both places again: the row takes its list with it, asked
@@ -10442,6 +10443,9 @@ list elsewhere (`places_listed_around()`), and lists those alone:
 - the ones whose own region shares a division with the ground that moved, listed there before or not:
   a record placed in the Administrative Toscana, once the Wikivoyage Tuscany is brought back by an
   undo;
+- the ones placed in a region that moved, closed or opened, or in one under it, whether it holds a
+  division or not, since the regions above it list them too: a cellar placed in Chianti, once Chianti is
+  moved from Tuscany to Umbria;
 - of those asked about, which follow no edit, the ones that list a region that closed, opened or came
   back, since a region gone or closed gives no row meanwhile.
 
@@ -10486,13 +10490,14 @@ states the rule, one basis per row; a place a merge folded into another is place
 | `line` | every leaf holding at least 1% of its line (`experiences.path`, the line view it shows, read from the OpenStreetMap layer for the places Bridges & engineering marvels admits and the streets and promenades Squares & streets admits, ADR-0212, ADR-0235, ADR-0240), and every leaf its ends lie on, an end on no leaf in its nearest leaf within 25 km when no other lies within 1.5 times that distance (`place_line_end_regions()`, basis `nearest` for such an end) | the Øresund Bridge in Hovedstaden and Skåne, the Channel Tunnel in England and Hauts-de-France, Itaipu in Paraná as well as Alto Paraná; Confederation Bridge, under 1 % of whose line lies on land, in New Brunswick, where one end lies, and in Prince Edward Island, 20 m off whose coast the other ends |
 | `nearest` | for a place with a pin that none of its coordinate, outline or line puts in a region of the view, the leaf nearest its ground within 25 km, when no other leaf lies within 1.5 times that distance: its coordinate, its own outline and its line, each cut into pieces of at most 256 vertices and measured against the leaves' pieces, never a point a source reports for it (ADR-0252) | a coordinate of the Island of Gorée off Dakar, the Golden Gate Bridge in California, a reef's outline 10 km off a coast in the coast's leaf, an outline in a hole of the layer in the leaf around it; not the Øresund Bridge's coordinate, 3.1 km from Copenhagen and 4.5 km from Skåne (its line places it), nor Malpelo, 355 km from the nearest leaf |
 | `record` | for a record of shape none, which has no pin (a serial site whose parts are not read yet, a work cast more than once), the leaves holding the points its kind records report (`reported_location`) | Wudang, once its own point goes |
-| `named` | for a place a curator placed by hand in a region of another world view, the covering region of that region in this view and every region above it (`hand_placement_listings()`, below) | Thieboudienne, placed in the Wikivoyage Senegal, in the Administrative Senegal and Africa |
+| `named` | for a place a curator placed by hand in a region of another world view, the covering region of that region in this view and every region above it (`hand_placement_listings()`, below); in the view of the placement itself, every region above the region it names | Thieboudienne, placed in the Wikivoyage Senegal, in the Administrative Senegal and Africa |
 
 `refresh_place_regions()` reads the table and still reads no geometry. The `point`, `area`, `line`
 and `nearest` rows of a place and of its leaves are its rows, listed as their holders are (a whole
 is in the Wadden Sea's five regions because its parts are); the `record` rows join only in a world
-view where nothing else offers the place to a reader, and are offered there, the place's other rows
-becoming `scope`. A reader's list still composes a record the reader is offered, so a site whose
+view where no ground of the place, its own or a leaf's, offers it to a reader, and are offered there,
+the place's other rows becoming `scope`. A `named` row offers the place and puts no `record` row aside:
+a site its record puts in one region and a curator in the next is listed in both. A reader's list still composes a record the reader is offered, so a site whose
 record waits is listed nowhere. `nearest` asks whether the place's other bases placed it, in the
 same statement, and the Archaeology site door names a site whose outline it re-traced among what
 moved. A bridge's line is written after each build of the

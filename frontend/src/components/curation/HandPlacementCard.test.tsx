@@ -130,6 +130,15 @@ describe('a hand placement an admin moved', () => {
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(20871, { regionId: 812, answer: 'leave_out' }));
   });
 
+  it('says that a region still lists a place left out of it', async () => {
+    mockedAnswer.mockResolvedValue({ experienceId: 20871, regionId: 812 });
+    const onDone = show([THIEBOUDIENNE]);
+    fireEvent.click(screen.getByRole('button', { name: 'Leave it out' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save: leave it out' }));
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith(
+      'Senegambia still lists Thieboudienne, by its location or by a placement in a region inside it.'));
+  });
+
   it('tints only the division it gained when two share a name', () => {
     const nowHolds = { names: ['Victoria', 'Victoria'], ids: [51, 52], total: 2, added: [52] };
     show([{ ...THIEBOUDIENNE, hand_placement: { ...placement, nowHolds } } as unknown as ReviewQueueItem]);
