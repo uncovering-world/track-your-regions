@@ -100,6 +100,15 @@ describe('a hand placement in every other view (basis named)', () => {
     expect(await regionIds(CHIANTI_WINE, ADMIN)).toEqual([]);
   });
 
+  it('lists it in the regions above Chianti too: whoever opens Italy finds the cellar', async () => {
+    await place(CHIANTI_WINE, V.CHIANTI);
+    expect(await regionIds(CHIANTI_WINE, VOYAGE)).toEqual([V.ITALY, V.TUSCANY, V.CHIANTI]);
+
+    // Moved under Italy itself, Chianti takes its cellar out of Tuscany's list.
+    await reparent(V.CHIANTI, V.ITALY);
+    expect(await regionIds(CHIANTI_WINE, VOYAGE)).toEqual([V.ITALY, V.CHIANTI]);
+  });
+
   it('refuses a placement on a region with no division and no outline, and writes nothing', async () => {
     await expect(place(THIEBOUDIENNE, V.CASAMANCE)).rejects.toMatchObject({
       statusCode: 409, message: 'Casamance holds no division and no outline yet. Choose a region that holds one.',
@@ -212,6 +221,25 @@ describe('a region edit moves the hand placement on the region it deletes (ADR-0
     });
     expect((await rowsIn(THIEBOUDIENNE, VOYAGE)).filter(([, type]) => type === 'manual')).toEqual([]);
     expect(await regionIds(THIEBOUDIENNE, ADMIN)).toEqual([]);
+  });
+
+  it('says a place left out of Tuscany is still found there while it stands in Chianti by hand', async () => {
+    await place(CHIANTI_WINE, V.CHIANTI);
+    await place(CHIANTI_WINE, V.TUSCANY);
+    await pool.query(
+      `UPDATE experience_regions SET former_region_name = 'Siena', offered_region_ids = $3
+        WHERE experience_id = $1 AND region_id = $2`, [CHIANTI_WINE, V.TUSCANY, [V.ITALY]],
+    );
+    // A place readers are shown: only then is it found anywhere by them.
+    await pool.query(
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+       SELECT $1, s.kind_id, s.id, 'Q8232', 'verified', NOW() FROM experience_sources s WHERE s.kind_id IS NOT NULL AND s.id_scheme = 'wikidata' ORDER BY s.id LIMIT 1`,
+      [CHIANTI_WINE],
+    );
+    expect(await answerHandPlacement({
+      params: { id: CHIANTI_WINE }, body: { regionId: V.TUSCANY, answer: 'leave_out' }, caller,
+    })).toEqual({ experienceId: CHIANTI_WINE, regionId: V.TUSCANY });
+    expect(await regionIds(CHIANTI_WINE, VOYAGE)).toEqual([V.ITALY, V.TUSCANY, V.CHIANTI]);
   });
 
   it('asks about a placement in a hand-drawn region when an admin redraws it, keeping the region', async () => {

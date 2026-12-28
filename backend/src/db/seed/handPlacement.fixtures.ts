@@ -113,7 +113,8 @@ export async function seed(): Promise<void> {
 
 /**
  * Whatever a spec wrote, its commits left every hand placement listing what
- * the trees as they stand give it, and every place where its placements list it.
+ * the trees as they stand give it, and every place where its placements list it
+ * and in the regions above them.
  */
 export async function expectListedAsRuled(): Promise<void> {
   const placed = await pool.query<{ id: number }>(
@@ -125,9 +126,17 @@ export async function expectListedAsRuled(): Promise<void> {
   [placed.rows.map((row) => row.id)]);
   for (const row of ruled.rows) expect(row.held).toEqual(row.region_ids);
   const pairs = `SELECT er.experience_id, r.id FROM experience_regions er JOIN regions r ON r.id = ANY(er.listed_region_ids) AND NOT r.ended
-                  WHERE er.experience_id = ANY($1::int[])`;
+                  WHERE er.experience_id = ANY($1::int[])
+                 UNION
+                 SELECT er.experience_id, above.id
+                   FROM experience_regions er JOIN regions own ON own.id = er.region_id AND NOT own.ended
+                  CROSS JOIN LATERAL (
+                    WITH RECURSIVE up AS (
+                      SELECT own.parent_region_id AS id UNION SELECT r.parent_region_id FROM up JOIN regions r ON r.id = up.id)
+                    SELECT up.id FROM up JOIN regions r ON r.id = up.id AND NOT r.ended) above
+                  WHERE er.assignment_type = 'manual' AND er.experience_id = ANY($1::int[])`;
   const named = "SELECT experience_id, region_id FROM experience_shape_regions WHERE basis = 'named' AND experience_id = ANY($1::int[])";
-  expect((await pool.query(`(${pairs} EXCEPT ${named}) UNION ALL (${named} EXCEPT ${pairs})`, [PLACES])).rows).toEqual([]);
+  expect((await pool.query(`((${pairs}) EXCEPT ${named}) UNION ALL (${named} EXCEPT (${pairs}))`, [PLACES])).rows).toEqual([]);
 }
 
 /** The cards an admin is shown: every asked row. */

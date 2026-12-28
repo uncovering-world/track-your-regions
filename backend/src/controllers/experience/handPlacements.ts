@@ -270,18 +270,23 @@ export async function answerHandPlacement(
     // Left out, a place whose own ground lies in the region is still found there
     // by that ground, as every place is: the answer says where readers find it.
     // Its ground is its own or its leaves' (`place_region_holders()`), as its
-    // rows are. A row readers are not shown, a pair a curator refused, or one
-    // another view's hand placement gives, is not where readers find it by its ground.
+    // rows are. It is found there too by another placement in a region under it. A row readers are
+    // not shown, a pair a curator refused, or one another view's hand placement gives, is not.
     if (leftOut) {
       await client.query('SELECT settle_place_ground()');
       const ground = await client.query<{ region_id: number }>(`
+        WITH RECURSIVE branch (id) AS (
+          SELECT $2::int UNION SELECT r.id FROM branch JOIN regions r ON r.parent_region_id = branch.id AND NOT r.ended)
         SELECT er.region_id FROM experience_regions er
           JOIN experiences e ON e.id = er.experience_id
          WHERE er.experience_id = $1 AND er.region_id = $2 AND ${readerRegionMembershipSql('er')}
            AND ${notRejectedInSql('SELECT $2::int', 'e')}
            AND EXISTS (SELECT 1 FROM place_region_holders(ARRAY[$1::int]) h
                          JOIN experience_shape_regions esr ON esr.experience_id = h.member_id
-                        WHERE esr.region_id = er.region_id AND esr.basis <> 'named')
+                        WHERE esr.region_id = er.region_id
+                          AND (esr.basis <> 'named' OR EXISTS (
+                            SELECT 1 FROM experience_regions placed JOIN branch ON branch.id = placed.region_id
+                             WHERE placed.experience_id = esr.experience_id AND placed.assignment_type = 'manual')))
       `, [experienceId, body.regionId]);
       now = ground.rows[0]?.region_id ?? null;
     }

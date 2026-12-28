@@ -285,8 +285,10 @@ DROP FUNCTION IF EXISTS hand_placed_over(integer[], integer);
 --   divisions, branches: holds ground these divisions, or the branches of these regions as they stand,
 --     hold some of, itself or in a region under it, whether the place was listed there or not: a kora
 --     maker placed in the Administrative Africa, once the Wikivoyage Mali is back under Africa.
--- One asked about follows no edit, and is read again only where a region it lists closed, opened or came
--- back by an undo (branches): a region closed or gone gives it no row meanwhile.
+--   branches: is in one of these or under it, since the regions above it list its place too: Chianti, which
+--     holds no division, once it is moved from Tuscany to Umbria.
+-- What one asked about lists in the other views follows no edit, and is read again only where a region it
+-- lists closed, opened or came back by an undo (branches): a region closed or gone gives it no row meanwhile.
 CREATE OR REPLACE FUNCTION places_listed_around(holders integer[], divisions integer[], branches integer[])
 RETURNS integer[]
 LANGUAGE sql STABLE AS $$
@@ -306,12 +308,14 @@ LANGUAGE sql STABLE AS $$
     (WITH reached AS (SELECT o.id FROM over o UNION SELECT u.id FROM under u)
      SELECT m.region_id FROM region_members m JOIN reached ON reached.id = m.division_id)
     UNION
-    SELECT r.parent_region_id FROM around a JOIN regions r ON r.id = a.id WHERE r.parent_region_id IS NOT NULL)
+    SELECT r.parent_region_id FROM around a JOIN regions r ON r.id = a.id WHERE r.parent_region_id IS NOT NULL),
+  below (id) AS (
+    SELECT unnest(branches) UNION SELECT r.id FROM below b JOIN regions r ON r.parent_region_id = b.id)
   SELECT ARRAY(
     SELECT er.experience_id FROM experience_regions er
      WHERE er.assignment_type = 'manual'
-       AND CASE WHEN er.offered_region_ids IS NULL THEN er.region_id IN (SELECT a.id FROM around a)
-                ELSE er.listed_region_ids && branches END
+       AND (er.region_id IN (SELECT a.id FROM around a UNION SELECT b.id FROM below b)
+            OR er.offered_region_ids IS NOT NULL AND er.listed_region_ids && branches)
      GROUP BY er.experience_id ORDER BY er.experience_id)
 $$;
 COMMENT ON FUNCTION places_listed_around(integer[], integer[], integer[]) IS 'The places whose hand placements an edit of region trees may list elsewhere: placed in or above a region that gained or lost ground, or on ground that moved (ADR-0219 decision 7, #3351).';
@@ -320,7 +324,8 @@ COMMENT ON FUNCTION places_listed_around(integer[], integer[], integer[]) IS 'Th
 -- row names) lists on its row (hand_placement_listings()), then the places' basis named rows of
 -- experience_shape_regions from what their rows list, writing only what differs, then their
 -- experience_regions rows (refresh_place_regions()), under their region keys. Returns how many named
--- rows it wrote or removed. A listed region that is gone or closed gives no row, and gives it again once
+-- rows it wrote or removed. In its own view a placement lists the place in every region above its own too: a
+-- place put in Tuscany is in Italy's list. A listed region that is gone or closed gives no row, and gives it again once
 -- an undo has put the region back under its id.
 CREATE OR REPLACE FUNCTION refresh_place_named_regions(places integer[]) RETURNS integer
 LANGUAGE plpgsql AS $$
@@ -335,10 +340,20 @@ BEGIN
   UPDATE experience_regions er SET listed_region_ids = l.region_ids
     FROM hand_placement_listings(affected) l
    WHERE er.id = l.placement_id AND er.listed_region_ids IS DISTINCT FROM l.region_ids;
-  WITH expected AS MATERIALIZED (
-    SELECT DISTINCT er.experience_id, r.id AS region_id
+  WITH RECURSIVE above (experience_id, region_id) AS (
+    SELECT er.experience_id, r.parent_region_id
+      FROM experience_regions er JOIN regions r ON r.id = er.region_id AND NOT r.ended
+     WHERE er.assignment_type = 'manual' AND er.experience_id = ANY(affected)
+       AND r.parent_region_id IS NOT NULL
+    UNION
+    SELECT a.experience_id, r.parent_region_id
+      FROM above a JOIN regions r ON r.id = a.region_id WHERE r.parent_region_id IS NOT NULL),
+  expected AS MATERIALIZED (
+    SELECT er.experience_id, r.id AS region_id
       FROM experience_regions er JOIN regions r ON r.id = ANY(er.listed_region_ids) AND NOT r.ended
-     WHERE er.assignment_type = 'manual' AND er.experience_id = ANY(affected)),
+     WHERE er.assignment_type = 'manual' AND er.experience_id = ANY(affected)
+    UNION
+    SELECT a.experience_id, a.region_id FROM above a JOIN regions r ON r.id = a.region_id AND NOT r.ended),
   removed AS (
     DELETE FROM experience_shape_regions esr
      WHERE esr.basis = 'named' AND esr.experience_id = ANY(affected)

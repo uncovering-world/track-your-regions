@@ -176,13 +176,13 @@ describe("a place's country, read under a point of view from where it is placed 
   });
 
   it('reads a region only while it is a leaf: Ladakh, once Aksai Chin is moved under it, answers nothing of its own', async () => {
-    // A curator files Aksai Chin under Ladakh, as India does; Ladakh's row from GADM stays until the pass runs again.
+    // A curator files Aksai Chin under Ladakh, as India does, and the lake is listed in Ladakh too.
     const ladakh = await region('Ladakh', await region('India', null));
     await attribute('gadm', ladakh, { key: 'IN' });
     await pool.query('UPDATE regions SET parent_region_id = $1 WHERE id = $2', [ladakh, leaves.aksaiChin]);
-    await pool.query(
-      `INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'manual')`, [PLACES.aksaiChinLake, ladakh],
-    );
+    expect((await pool.query(
+      'SELECT 1 FROM experience_regions WHERE experience_id = $1 AND region_id = $2', [PLACES.aksaiChinLake, ladakh],
+    )).rowCount).toBe(1);
     expect(await countriesOf(PLACES.aksaiChinLake)).toEqual([{ key: 'CN', basis: null }]);
   });
 });

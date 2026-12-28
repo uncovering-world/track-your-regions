@@ -70,7 +70,8 @@ CREATE INDEX IF NOT EXISTS idx_experience_regions_asking
 -- it (ADR-0207, ADR-0232 decision 5): point, the regions holding its coordinate; area, the leaves its
 -- own outline lies in; line, the leaves its line crosses or its ends lie on; nearest, the leaf nearest
 -- ground no leaf holds, a coordinate, an outline, a line or a line's end; record, the leaves of a record of shape none's kind records' points; named, the
--- regions of every other view a curator's hand placement lists the place in (ADR-0219 decision 7).
+-- regions a curator's hand placement lists the place in: those above its own, and the covering ones of
+-- every other view with those above them (ADR-0219 decision 7).
 -- No basis reads a country a source names (ADR-0252): a record with ground is tied to regions by its
 -- ground alone.
 -- Written by refresh_place_shape_regions(), which placement calls, since each basis reads geometry,
@@ -85,7 +86,7 @@ CREATE TABLE IF NOT EXISTS experience_shape_regions (
         CONSTRAINT experience_shape_regions_basis_check CHECK (basis IN ('point', 'area', 'line', 'nearest', 'record', 'named')),
     CONSTRAINT experience_shape_regions_pkey PRIMARY KEY (experience_id, region_id, basis)
 );
-COMMENT ON TABLE experience_shape_regions IS 'The regions a place''s coordinate, outline, line, nearest leaf or kind records'' points put it in, with the regions above (ADR-0207, ADR-0232 decision 5, ADR-0252), and those a hand placement lists it in in every other view (named, ADR-0219 decision 7): written by refresh_place_shape_regions() and refresh_place_named_regions(), read by refresh_place_regions().';
+COMMENT ON TABLE experience_shape_regions IS 'The regions a place''s coordinate, outline, line, nearest leaf or kind records'' points put it in, with the regions above (ADR-0207, ADR-0232 decision 5, ADR-0252), and those a hand placement lists it in: the regions above its own, and the covering regions of every other view (named, ADR-0219 decision 7): written by refresh_place_shape_regions() and refresh_place_named_regions(), read by refresh_place_regions().';
 CREATE INDEX IF NOT EXISTS idx_experience_shape_regions_region ON experience_shape_regions USING btree (region_id);
 
 -- Class (c): which regions of a world view hold each point, a geometry test over many points in one
@@ -528,13 +529,14 @@ COMMENT ON FUNCTION place_region_holders(integer[]) IS 'The places whose ground 
 -- holder's ground gives (place_region_holders), listed as offered where a holder a reader may be
 -- shown gives it. Where nothing offers the place to a reader in a world view, the leaves of its kind
 -- records' points do (a serial site none of whose parts is read yet), and readers find it there
--- whenever they are shown the place at all.
+-- whenever they are shown the place at all. A hand placement (named) replaces none of those.
 CREATE OR REPLACE FUNCTION place_regions_expected(places integer[], world_view integer DEFAULT NULL)
 RETURNS TABLE (experience_id integer, region_id integer, listing text)
 LANGUAGE sql STABLE AS $$
   WITH holders AS MATERIALIZED (SELECT h.place_id, h.member_id, h.visible FROM place_region_holders(places) h),
   placed AS MATERIALIZED (
-    SELECT h.place_id, esr.region_id, r.world_view_id, bool_or(h.visible) AS visible
+    SELECT h.place_id, esr.region_id, r.world_view_id,
+           bool_or(h.visible) AS visible, bool_or(h.visible AND esr.basis <> 'named') AS by_ground
       FROM holders h
       JOIN experience_shape_regions esr ON esr.experience_id = h.member_id AND esr.basis <> 'record'
                                        AND (esr.basis <> 'named' OR h.member_id = h.place_id)
@@ -549,11 +551,10 @@ LANGUAGE sql STABLE AS $$
   recorded AS MATERIALIZED (
     SELECT esr.experience_id AS place_id, esr.region_id, r.world_view_id
       FROM experience_shape_regions esr JOIN regions r ON r.id = esr.region_id
-     WHERE esr.experience_id = ANY(places) AND esr.basis = 'record'
-       AND (world_view IS NULL OR r.world_view_id = world_view)
+     WHERE esr.experience_id = ANY(places) AND esr.basis = 'record' AND (world_view IS NULL OR r.world_view_id = world_view)
        AND NOT EXISTS (SELECT 1 FROM placed
                         WHERE placed.place_id = esr.experience_id
-                          AND placed.world_view_id = r.world_view_id AND placed.visible))
+                          AND placed.world_view_id = r.world_view_id AND placed.by_ground))
   SELECT COALESCE(placed.place_id, recorded.place_id), COALESCE(placed.region_id, recorded.region_id),
          CASE WHEN placed.visible OR recorded.place_id IS NOT NULL THEN 'offered'
               WHEN seen.any_visible
