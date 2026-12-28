@@ -54,7 +54,8 @@ tie. No line where there is no issue. -->
 
 ### Answers
 
-- **Looked at in the running app:** <!-- what, and what was seen -->
+- **Looked at in the running app:** <!-- what, and what was seen. With pictures above: what design:design-critique and
+  design:accessibility-review changed, or why one was not run -->
 - **Not checked:** <!-- what, and what will show it -->
 - **Different from the issue:** <!-- where, and why -->
 - **Decided without asking:** <!-- each choice that could have gone another way -->

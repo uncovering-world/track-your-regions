@@ -81,6 +81,10 @@ const PICTURE = /!\[[^\]]*\]\([^)]+\)|<(?:img|video)\b[^>]*\bsrc=|^ *https:\/\/g
 /** The two ways to owe no picture, each with its reason after it. */
 const NO_PICTURE = /\b(?:nothing on (?:the )?screen changes|no pictures? yet)\b\W*\p{L}+\W+\p{L}+/iu;
 
+/** The answer that tells how a screen was checked, and the skills it names, run or not (`docs/tech/development-guide.md` § The screen is checked before the pull request). */
+const LOOKED = 'Looked at in the running app';
+const SCREEN_SKILLS = ['design-critique', 'accessibility-review'];
+
 /** A picture and a link's address hold no words of the text. */
 const read = text => text
   .replace(/!\[[^\]]*\]\([^)]*\)|<img\b[^>]*>|<video\b[^>]*>/g, '')
@@ -155,6 +159,15 @@ function screenFindings(sections, owed) {
   return shown.body === '' || PICTURE.test(shown.body) || NO_PICTURE.test(shown.body) ? [] : [`for a person: "${SCREENSHOTS}" shows nothing: ${instead}`];
 }
 
+/** A shown screen was checked with the design skills, or the answer says of each why not. */
+function checkFindings(person, folded) {
+  const shown = sectionsOf(person).find(({ name }) => name === SCREENSHOTS);
+  const answer = questionsOf(insideFold(folded ?? '')).get(LOOKED);
+  if (!answer || !PICTURE.test(shown?.body ?? '')) return [];
+  const unnamed = SCREEN_SKILLS.filter(skill => !answer.includes(skill)).map(skill => `design:${skill}`);
+  return unnamed.length === 0 ? [] : [`folded: "${LOOKED}" does not name ${unnamed.join(' and ')}: say what it changed on the screen in the pictures, or why it was not run (docs/tech/development-guide.md § The screen is checked before the pull request)`];
+}
+
 function personFindings(person, wanted, owed) {
   const text = read(person);
   const count = text.replace(HEADING, '').split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length;
@@ -212,6 +225,7 @@ export function findingsOf(text, title, template, owed = []) {
     ...(source.includes('<!--') ? ['a comment of the template is still there'] : []),
     ...personFindings(person, form.person, owed),
     ...foldedFindings(folded, form, owed),
+    ...checkFindings(person, folded),
   ];
 }
 
