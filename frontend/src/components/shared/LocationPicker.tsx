@@ -221,13 +221,6 @@ export function LocationPicker({
     // Resize after dialog animation settles (MUI Dialog has a CSS transition)
     const resizeTimer = setTimeout(() => map.resize(), 300);
 
-    // Place initial marker if value exists
-    if (value) {
-      map.on('load', () => {
-        updateMarker(value);
-      });
-    }
-
     return () => {
       clearTimeout(resizeTimer);
       if (markerRef.current) {
@@ -240,20 +233,14 @@ export function LocationPicker({
   // eslint-disable-next-line react-hooks/exhaustive-deps -- map init/cleanup is mount-only; later effects sync marker/value changes
   }, []);
 
-  // Sync marker with value changes
+  // The pin and the camera follow the value, the first one included. Neither waits for the map's
+  // `load`: it fires once, after the first tiles, so a value set while later ones load would be lost.
   useEffect(() => {
     if (!mapRef.current) return;
 
     if (value) {
-      const doUpdate = () => {
-        updateMarker(value);
-        mapRef.current?.flyTo({ center: [value.lng, value.lat], zoom: Math.max(mapRef.current.getZoom(), 4) });
-      };
-      if (mapRef.current.loaded()) {
-        doUpdate();
-      } else {
-        mapRef.current.on('load', doUpdate);
-      }
+      updateMarker(value);
+      mapRef.current.flyTo({ center: [value.lng, value.lat], zoom: Math.max(mapRef.current.getZoom(), 4) });
     } else if (markerRef.current) {
       markerRef.current.remove();
       markerRef.current = null;
