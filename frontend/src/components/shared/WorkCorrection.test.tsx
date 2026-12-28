@@ -24,7 +24,8 @@ vi.mock('../../api/curation', () => ({
   editWork: vi.fn(),
 }));
 
-import { WorkCorrection, correctionOutcome, refusals } from './WorkCorrection';
+import { WorkCorrection, correctionOutcome } from './WorkCorrection';
+import { refusals } from './WorkFields';
 import type { WorkToCorrect } from './workToCorrect';
 import { editWork } from '../../api/curation';
 import { chosenDay, NOTHING_TYPED } from './DayChoice';
@@ -407,7 +408,7 @@ describe('WorkCorrection', () => {
 
     // The date alone would otherwise be a saveable change, and the emptied
     // title would go out of the body without a word about it.
-    expect(screen.getByText('A work has a name — this one cannot be left empty.')).toBeTruthy();
+    expect(screen.getByText('A work needs a title.')).toBeTruthy();
     expect(save()).toBeDisabled();
   });
 
