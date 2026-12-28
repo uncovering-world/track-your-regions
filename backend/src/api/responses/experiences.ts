@@ -220,6 +220,12 @@ export const ExperienceRegionRef = z.strictObject({
 }).describe('A region an object can be opened at, in a world view the caller may see.');
 export type ExperienceRegionRef = z.infer<typeof ExperienceRegionRef>;
 
+export const PlacedRegion = ExperienceRegionRef.extend({
+  parent_region_id: z.number().int().nullable()
+    .describe('The region above it, itself among these unless a curator rejected the place from it. Null at the top of its world view.'),
+}).describe('A region a place lies in, with the one above it, so a reader is told of the smallest.');
+export type PlacedRegion = z.infer<typeof PlacedRegion>;
+
 const placeKinds = z.array(PlaceKind)
   .describe('Every kind the place is offered in, in display order (#1245). Empty where none is offered to this caller.');
 
@@ -661,8 +667,8 @@ export const ExperienceDetail = z.strictObject({
   kinds: placeKinds,
   source_name: z.string(),
   source_description: z.string().nullable(),
-  regions: z.array(ExperienceRegionRef)
-    .describe('The regions whose own lists hold the object, in the world views the caller may see.'),
+  regions: z.array(PlacedRegion)
+    .describe('The regions whose own lists hold the object, at every level, in the world views the caller may see.'),
   part_of: z.strictObject({
     id: z.number().int(),
     name: z.string(),

@@ -7,7 +7,7 @@
 import type { z } from 'zod/v4';
 import type {
   ExperienceDetail, ExperienceKinds, ExperienceSearch, ExperiencesByRegionResponse, NotYetExperience, RegionExperienceCounts,
-  ExperienceRegionRef,
+  PlacedRegion,
 } from '../../api/responses/experiences.js';
 import { pool } from '../../db/index.js';
 import { placeSubjectLines } from '../../db/subjectWriter.js';
@@ -41,7 +41,7 @@ import { placeTimeSql } from './placeTime.js';
 import { shownAddressSql } from './shownAddress.js';
 import { regionTailCountsQuery } from './experienceTailQuery.js';
 import { maySeeUnreadExperience, seesRejectedIn } from './experienceScope.js';
-import { readerRegionsJsonSql } from './readerRegions.js';
+import { placementNotRejectedSql, readerRegionsJsonSql } from './readerRegions.js';
 import { withDangerFields } from './experienceDanger.js';
 import {
   experienceDetailOf, experienceOf, noLongerOf, notYetOf, searchResultOf, withoutCard,
@@ -249,8 +249,8 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
   if (result.rows.length === 0) return null;
 
   // Get assigned regions, filtered to world views visible to this caller.
-  const regionsResult = await pool.query<ExperienceRegionRef>(`
-    SELECT r.id, r.name, r.world_view_id, wv.name as world_view_name
+  const regionsResult = await pool.query<PlacedRegion>(`
+    SELECT r.id, r.name, r.world_view_id, wv.name as world_view_name, r.parent_region_id
     FROM experience_regions er
     JOIN regions r ON er.region_id = r.id
     JOIN world_views wv ON r.world_view_id = wv.id
@@ -258,13 +258,15 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       AND wv.is_active = true
       AND ($2::boolean OR wv.is_public = true)
       -- Named to a reader only where a point they may see put the object there
-      -- (#521). This list is a claim a reader acts on — Discover's detail panel
-      -- offers each region as somewhere to go — so it has to name the regions
-      -- whose own lists will hold the object, the rows marked offered.
-      -- Relaxed on the same boolean as the row itself, and for the ADR's own
+      -- (#521) and no curator turned the pair down. This list is a claim a
+      -- reader acts on — the open place offers each region as somewhere to go
+      -- (#3691) — so it has to name the regions whose own lists will hold the
+      -- object. A pair turned down is named to nobody. The other half is
+      -- relaxed on the same boolean as the row itself, and for the ADR's own
       -- reason: a curator reading a queue item has to be shown where publishing
       -- will put it, which is the one thing an unrelaxed list could never say.
       AND ($3::boolean OR ${readerRegionMembershipSql()})
+      AND ${placementNotRejectedSql()}
     ORDER BY wv.name, r.name
   `, [id, isAdmin, maySeeUnread]);
 

@@ -4710,6 +4710,26 @@ export const PlaceShape = {
 } as const;
 
 /**
+ * A region a place lies in, with the one above it, so a reader is told of the smallest.
+ */
+export interface PlacedRegion {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  world_view_id: number;
+  world_view_name: string;
+  /** The region above it, itself among these unless a curator rejected the place from it. Null at the top of its world view. */
+  parent_region_id: number | null;
+}
+
+/**
  * A decade, century or millennium stated by one of its years.
  */
 export type PlaceTimeStoodItemFromSpan = typeof PlaceTimeStoodItemFromSpan[keyof typeof PlaceTimeStoodItemFromSpan] | null;
@@ -5457,8 +5477,8 @@ export interface ExperienceDetail {
   source_name: string;
   /** @nullable */
   source_description: string | null;
-  /** The regions whose own lists hold the object, in the world views the caller may see. */
-  regions: ExperienceRegionRef[];
+  /** The regions whose own lists hold the object, at every level, in the world views the caller may see. */
+  regions: PlacedRegion[];
   /** The site this place is a part of (ADR-0100): the Temple of Karnak of Ancient Thebes. A part with no kind of its own is shown under its whole's kind. */
   part_of: ExperienceDetailPartOf;
   /** Whether the place has a pin of its own (ADR-0218 decision 5). On a whole, a tick on that pin is a visit on the whole itself, as on an area its parts made, so its card offers no separate "visited, not sure which part" (#2120). A serial site shown by its parts has none. */

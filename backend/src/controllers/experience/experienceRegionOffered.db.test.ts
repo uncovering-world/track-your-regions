@@ -1,7 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { getRegionExperienceLocations } from './experienceLocationController.js';
-import { getExperiencesByRegion } from './experienceQueryController.js';
+import { getExperience, getExperiencesByRegion } from './experienceQueryController.js';
 import { experiencesByRegionQuerySchema } from '../../types/index.js';
 
 /**
@@ -104,5 +104,17 @@ describe('a region\'s points and a place a curator rejected from it (#3658)', ()
 
     expect(await pointsOf()).toBe(0);
     expect(await pointsOf({ id: 1, role: 'admin' } as Express.User)).toBe(1);
+  });
+
+  it('names nobody the region on the place, which is no way to open it (#3691)', async () => {
+    const regionsOf = async (caller?: Express.User) =>
+      (await getExperience({ params: { id: PLACE }, caller })).regions.map(region => region.id);
+
+    await pool.query(`UPDATE source_records SET admission = 'admitted', admission_code = NULL WHERE experience_id = $1 AND source_id = $2`, [PLACE, artSource]);
+    expect(await regionsOf()).toContain(regionId);
+
+    await pool.query('INSERT INTO experience_rejections (experience_id, region_id) VALUES ($1, $2)', [PLACE, regionId]);
+    expect(await regionsOf()).not.toContain(regionId);
+    expect(await regionsOf({ id: 1, role: 'admin' } as Express.User)).not.toContain(regionId);
   });
 });

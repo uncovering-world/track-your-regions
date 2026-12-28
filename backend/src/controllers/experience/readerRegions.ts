@@ -14,10 +14,19 @@
  * Published world views only, because the reads that send this carry no
  * session or answer the same to everyone: "visible" can mean nothing else on
  * such a route. The by-id read's `regions[]` is caller-shaped and stays its
- * own query.
+ * own query, which leaves out a rejected pair by the same
+ * `placementNotRejectedSql`.
  */
 
 import { readerRegionMembershipSql } from '../../db/readerPredicates.js';
+
+/** Whether no curator turned the placement `er` (an `experience_regions` row) down. */
+export function placementNotRejectedSql(): string {
+  return `NOT EXISTS (
+            SELECT 1 FROM experience_rejections rej
+            WHERE rej.experience_id = er.experience_id
+              AND rej.region_id = er.region_id)`;
+}
 
 /**
  * The regions that name the object `experienceIdExpr` to a reader, as a JSON
@@ -62,11 +71,7 @@ export function readerRegionsJsonSql(experienceIdExpr: string): string {
           -- through the join below. Without this the row would be a link to a
           -- region whose own list answers without the card, and the address
           -- would quietly drop the /e/ segment on arrival: the dead click
-          -- ADR-0042 says a row never gives. The by-id read carries the same
-          -- gap and it is informational there; here the array is the click.
-          AND NOT EXISTS (
-            SELECT 1 FROM experience_rejections rej
-            WHERE rej.experience_id = er.experience_id
-              AND rej.region_id = er.region_id)
+          -- ADR-0042 says a row never gives.
+          AND ${placementNotRejectedSql()}
       ), '[]'::json)`;
 }
