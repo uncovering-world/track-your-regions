@@ -13,7 +13,7 @@ export const LAND_FACE = ['Atlas Serif Regular', 'Atlas Serif', 'Georgia', 'seri
 export const WATER_FACE = ['Atlas Serif Italic', 'Atlas Serif', 'Georgia', 'serif'];
 
 /** The deepest zoom the relief is drawn for, and where the streets take over from it. */
-const RELIEF_TO = 6;
+const RELIEF_TO = 7;
 export const STREETS_FROM = 8;
 
 /**
