@@ -151,7 +151,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0067](0067-accepting-a-refusal-keeps-it-and-a-batch-answer-pins-nothing.md) | Accepting a refusal keeps it, and a batch answer pins nothing | Accepted — its consequence on the 119 batch pins narrowed by [0096](0096-the-unread-batchs-pins-are-released-once-read.md); decision 2 narrowed by [0097](0097-a-cards-put-back-pins-only-when-the-curator-remembers-it.md); decisions 2 and 3 narrowed by [0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md) | 2026-09-24 |
 | [0068](0068-a-member-change-invalidates-its-region-in-the-database.md) | A member change invalidates its region in the database | Accepted | 2026-09-25 |
 | [0069](0069-a-catalogue-tables-writers-are-a-closed-list-and-a-locked-write-takes-the-lock.md) | A catalogue table's writers are a closed list, and a locked write takes the lock | Accepted | 2026-09-25 |
-| [0070](0070-the-database-refuses-a-curation-state-move-the-gate-does-not-allow.md) | The database refuses a curation-state move the gate does not allow | Accepted — narrowed by [0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md) | 2026-09-26 |
+| [0070](0070-the-database-refuses-a-curation-state-move-the-gate-does-not-allow.md) | The database refuses a curation-state move the gate does not allow | Accepted — narrowed by [0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md) and [0349](0349-taking-back-a-placed-work-returns-its-link-to-waiting.md) | 2026-09-26 |
 | [0071](0071-a-route-is-declared-once-and-its-middleware-follows-from-the-declaration.md) | A route is declared once, and its middleware follows from the declaration | Accepted — decision 2 narrowed by [0296](0296-a-route-reads-its-own-body-and-a-requests-reads-have-a-time-limit.md) | 2026-09-26 |
 | [0072](0072-the-openapi-document-is-generated-from-the-route-declarations-and-linted.md) | The OpenAPI document is generated from the route declarations, and linted | Accepted | 2026-09-27 |
 | [0073](0073-the-web-client-is-generated-from-the-openapi-document-by-orval.md) | The web client is generated from the OpenAPI document by Orval | Accepted — decisions 4 and 5 narrowed by ADR-0074 | 2026-09-27 |
@@ -425,6 +425,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0346](0346-the-relief-is-drawn-a-zoom-nearer-and-the-waters-edges-are-lines.md) | The relief is drawn a zoom nearer from finer heights, and the water's edges are lines | Accepted | 2026-12-28 |
 | [0347](0347-a-famous-series-that-stands-nowhere-brings-its-versions-to-their-museums.md) | A famous series that stands nowhere brings its versions to their museums | Accepted | 2026-12-28 |
 | [0348](0348-the-database-specs-run-in-a-ci-job-of-their-own.md) | The database specs run in a CI job of their own | Accepted | 2026-12-28 |
+| [0349](0349-taking-back-a-placed-work-returns-its-link-to-waiting.md) | Taking back a placed work returns its link to waiting | Accepted | 2026-12-28 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

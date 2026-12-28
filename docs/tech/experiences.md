@@ -14991,6 +14991,14 @@ Only an admin or a curator of every region, or of the source that collected it, 
   (`placeWorkByHand`, `workWriter.ts`), with the placement's evidence `curator`, and logs
   `work_placed` on the place. No run writes over that placement (`treasureWriter.ts`) or takes it
   away (`linkWithdrawal.ts`), so a run that offers the work nowhere leaves it on the wall.
+- **Taken back** (#3741) from the act's row in the place's history or the admin's trail, by the
+  request that puts back an edit (`POST /:id/curation-log/:logId/take-back`, `workTakeOff.ts`). The
+  curator's placement goes and the link is as the act's row says it was (`details.was`): with the
+  placement, the refusal, the state and the periods it had, save periods changed since the act,
+  which stay. One that nothing else places is marked missing, never deleted. The question is asked
+  again, and the act is logged as `work_taken_off` under the region of the act it takes back, so
+  whoever reads the one in a history reads the other. A second press, or an older act on the same
+  work, is refused (409).
 
 **Pinned answers** (#1369) — every admission pin in the caller's scope, read by
 `GET /api/experiences/review/pins` (`admissionPinController.ts`, `listAdmissionPins`) and shown in
@@ -16350,8 +16358,10 @@ apart without a reader having to infer it from which columns moved.
     why.
   - A trigger, `guard_curation_state_move()`, refuses every other move with `check_violation`,
     whatever writer tries it. That includes the set-based publications, decays and refusals.
-  - The two moves nothing makes are what it exists for: `verified` → `pending` would take a
-    published row off every screen, and `pending` → `auto` would publish one nobody has passed.
+  - Two moves are what it exists for: `verified` → `pending` would take a published row off every
+    screen, and `pending` → `auto` would publish one nobody has passed. Nothing makes the second. A
+    work's link alone makes the first, where a curator takes back the act that passed it
+    ([ADR-0349](../decisions/0349-taking-back-a-placed-work-returns-its-link-to-waiting.md)).
   - `curationMoves.db.test.ts` walks every pair on every table against the list on the database
     lane.
 - `curated_fields` on `experiences` protects edited fields during sync upserts
