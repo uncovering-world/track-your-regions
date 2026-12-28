@@ -18,6 +18,8 @@ describe('syncer-look setup', () => {
     expect(() => parseSetup(setup({ stand: { name: 'a; b', checkout: '/srv/tyr' } }))).toThrow(/STACK_NAME/);
     expect(() => parseSetup(setup({ locks: ['heavy.lock'] }))).toThrow(/locks/);
     expect(() => parseSetup(setup({ limits: 'limits' }))).toThrow(/limits/);
+    expect(() => parseSetup(setup({ limits: '/run/limits', plan: 'plan.json' }))).toThrow(/plan/);
+    expect(() => parseSetup(setup({ plan: '/srv/plan.json' }))).toThrow(/beside limits/);
   });
 
   it('writes a script bash can parse, whatever the paths hold', () => {

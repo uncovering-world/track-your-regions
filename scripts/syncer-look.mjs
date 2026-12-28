@@ -2,8 +2,8 @@
 /**
  * One look over everything the coordinating session watches (`/syncer look`):
  * main's CI, what each open pull request asks for, what the sessions spent of
- * the account's limits, whether a sweep of the issues is owed, the heavy locks, the machine and what runs on the dev
- * stack. It reads and prints; it changes nothing.
+ * the account's limits, whether the plan for them is to be reviewed, whether a sweep of the issues is owed, the
+ * heavy locks, the machine and what runs on the dev stack. It reads and prints; it changes nothing.
  *
  *   node scripts/syncer-look.mjs [--setup <file>]
  *
@@ -24,6 +24,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { sweepDue } from './issues-sweep.mjs';
+import { reviewReport } from './limit-forecast.mjs';
 import { assess, readArgs, waitingFor } from './pr-watch.mjs';
 import { limitsReport } from './session-spend.mjs';
 
@@ -41,7 +42,7 @@ export function parseSetup(text) {
   } catch (error) {
     throw new Error(`setup.json is not JSON: ${error.message}`);
   }
-  const { stand, locks = [], limits = null } = setup ?? {};
+  const { stand, locks = [], limits = null, plan = null } = setup ?? {};
   if (typeof stand?.checkout !== 'string' || !stand.checkout.startsWith('/')) {
     throw new Error('setup.json: stand.checkout must be an absolute path');
   }
@@ -51,9 +52,11 @@ export function parseSetup(text) {
     throw new Error('setup.json: locks must be a list of absolute paths');
   }
   if (limits !== null && (typeof limits !== 'string' || !limits.startsWith('/'))) throw new Error('setup.json: limits must be an absolute path or absent');
+  if (plan !== null && (typeof plan !== 'string' || !plan.startsWith('/'))) throw new Error('setup.json: plan must be an absolute path or absent');
+  if (plan && !limits) throw new Error('setup.json: a plan is of use only beside limits');
   const name = stand.name ?? 'tyr-ng';
   if (!/^[a-z0-9][a-z0-9_-]*$/.test(name)) throw new Error('setup.json: stand.name must be the STACK_NAME of its compose project');
-  return { ssh: stand.ssh ?? null, checkout: stand.checkout, name, locks, limits };
+  return { ssh: stand.ssh ?? null, checkout: stand.checkout, name, locks, limits, plan };
 }
 
 // A single quote inside single quotes: close, an escaped one, open again.
@@ -163,6 +166,7 @@ async function main(args) {
     ['pull requests', pullRequests()],
     // Said without a setup too: only the account's own figure needs one.
     ['limits', setup.then((s) => s.limits, () => null).then((folder) => limitsReport(folder))],
+    ['forecast', setup.then((s) => (s.plan ? reviewReport({ limits: s.limits, planFile: s.plan }) : 'none: setup.json names no "plan"'))],
     ['sweep of the issues', sweepDue()],
     ['dev stack', setup.then(stand)],
   ];
