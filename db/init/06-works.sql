@@ -24,7 +24,7 @@
 -- and the finds of a site.
 CREATE TABLE IF NOT EXISTS treasures (
     id serial CONSTRAINT treasures_pkey PRIMARY KEY,
-    -- the work's Wikidata item: 'Q12418'
+    -- the work's Wikidata item: 'Q12418'; 'curator-<user>-<time>' for one a curator typed in (#3741)
     external_id varchar(255) NOT NULL CONSTRAINT treasures_external_id_key UNIQUE,
     name varchar(500) NOT NULL,
     -- The Wikidata class the work was collected under, as a label: 'painting', 'woodblock print',

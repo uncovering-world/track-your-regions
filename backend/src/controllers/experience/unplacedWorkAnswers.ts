@@ -5,23 +5,20 @@
  * work: they close the question, and it is not asked again.
  */
 
-import { LINK_PERIODS_FIELD } from '@tyr/shared/lifetime';
 import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { UnplacedWorkAnswered, WorkVenueCandidates } from '../../api/responses/unplacedWork.js';
-import { logCurationAct } from '../../db/curationLogWriter.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { inTransaction, pool } from '../../db/index.js';
-import { hereBy, linkViewOf } from '../../db/linkPeriodsWriter.js';
 import { KINDS, MEMBERSHIPS, membershipOfferedSql } from '../../db/membership.js';
 import { answerUnplacedWork } from '../../db/unplacedWorkWriter.js';
 import { curatorUnrestrictedScopeExists } from '../../middleware/auth.js';
 import { failure } from '../../middleware/errorHandler.js';
 import type { unplacedWorkAnswerSchema, unplacedWorkParamsSchema, workVenueQuerySchema } from '../../types/partSchemas.js';
 import { wikidataItemsNamed } from './commemorationSearch.js';
-import { recordHeldAnswers } from './heldDecisions.js';
 import { unplacedWorkOpenSql } from './unplacedWorkPredicates.js';
-import { placeWorkByHand, type WorkToPlace } from './workWriter.js';
+import { hangWork } from './workPlacement.js';
+import type { WorkToPlace } from './workWriter.js';
 
 /** A question under its lock: the work it asks about, and the run that first asked. */
 type Question = WorkToPlace & { id: number; syncLogId: number | null; sourceId: number };
@@ -100,18 +97,9 @@ export async function answerUnplacedWorkRoute({ params: { item }, body, caller }
 
     await answerUnplacedWork(client, work.id, body.answer, caller.id);
     if (!venue || !held) return { item, answer: body.answer, placeId: null, placeName: null };
-    const { workId, linkId, left, before } = await placeWorkByHand(client, held.lock, venue.membership_id, work, caller.id);
-    // The source still says the work left: the curator has just answered that, so its next run does not ask it.
-    // The run compares its own reading, which another source's or a curator's periods on the link may differ from.
-    if (left.length > 0) {
-      const read = await linkViewOf(client, linkId, work.sourceId);
-      await recordHeldAnswers(client, venue.place_id, caller.id, 'refused',
-        [{ row: { kind: 'treasures', ref: item, name: work.name, field: LINK_PERIODS_FIELD }, value: hereBy(read) ? left : read }], work.syncLogId);
-    }
-    await logCurationAct(client, {
-      experienceId: venue.place_id, curatorId: caller.id, action: 'work_placed',
-      membership: { id: venue.membership_id, kindId: venue.kind_id },
-      details: { workId, item, name: work.name, was: before },
+    await hangWork(client, work, {
+      lock: held.lock, membership: { id: venue.membership_id, kindId: venue.kind_id }, curatorId: caller.id,
+      source: { id: work.sourceId, syncLogId: work.syncLogId },
     });
     return { item, answer: body.answer, placeId: venue.place_id, placeName: venue.name };
   });

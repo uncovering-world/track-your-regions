@@ -111,6 +111,9 @@ export function candidateOf(hit: SearchHit & { id: string }, facts: ItemFacts | 
   return { item: hit.id, label, description, articleUrl: title ? articleUrl(title) : null };
 }
 
+/** The item whose id, or a link that holds it, was typed; null for a name. */
+export const pastedItem = (q: string): string | null => PASTED_ITEM.exec(q.trim())?.[1].toUpperCase() ?? null;
+
 /**
  * The Wikidata items a name finds, best match first, each with its English
  * label, description and article, for a curator who names one: whom a place
@@ -119,9 +122,9 @@ export function candidateOf(hit: SearchHit & { id: string }, facts: ItemFacts | 
  */
 export async function wikidataItemsNamed(q: string): Promise<CommemorationCandidate[]> {
   const signal = AbortSignal.timeout(SUBJECT_SEARCH_TIMEOUT_MS);
-  const pasted = PASTED_ITEM.exec(q.trim())?.[1].toUpperCase();
+  const pasted = pastedItem(q);
   const hits = pasted ? [{ id: pasted }] : await searchItems(q, signal);
-  const facts = await factsOf(hits.map((hit) => hit.id), signal, pasted !== undefined);
+  const facts = await factsOf(hits.map((hit) => hit.id), signal, pasted !== null);
   // An item with no English name is still the one the curator pasted: its name for every language, else its first.
   const named = (id: string) => {
     const labels = facts[id]?.labels ?? {};

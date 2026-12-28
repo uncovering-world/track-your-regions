@@ -40,6 +40,7 @@ import type { LockedExperience } from '../../db/experienceWriter.js';
 import { heldLinkPeriodsOf, hereBy, writeLinkPeriods, type HeldLinkPeriods, type LinkPeriod } from '../../db/linkPeriodsWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import { placedLinkSql } from '../../db/readerPredicates.js';
+import { ICONIC_SITELINKS } from '../../services/sync/museum/tier1.js';
 import { MADE_COLUMNS, madeBinds, madeJsonSql, madeParams } from '../../db/workColumns.js';
 import { jsonEquals } from '@tyr/shared/equality';
 import type { CurationState } from '@tyr/shared/lifecycle';
@@ -516,7 +517,7 @@ export async function copyLinksFor(
   return copies;
 }
 
-/** A work as a question about it holds it (`unplaced_works`, #1751). */
+/** A work as a question about it holds it (`unplaced_works`, #1751), or as a curator adds it (#3741). */
 export interface WorkToPlace {
   item: string;
   name: string;
@@ -525,6 +526,11 @@ export interface WorkToPlace {
   imageUrl: string | null;
   imageCredit: unknown;
   sitelinks: number;
+  attributedMakers?: string[];
+  made?: MadeDate | null;
+  wikipediaUrl?: string | null;
+  /** The fields the curator wrote, which no run writes over. */
+  curatedFields?: string[];
 }
 
 /** A link as it stood before a curator placed the work there, kept in the act's row so the act can be taken back (#3741). */
@@ -561,23 +567,29 @@ async function linkBefore(client: PoolClient, lock: LockedExperience, item: stri
 
 /**
  * Write a work where a curator says it is shown (ADR-0345): the work where the
- * catalogue does not hold it yet, its link to the venue, and the curator's
+ * catalogue does not hold it yet, a highlight at the line a run draws it at, its link to the venue, and the curator's
  * placement on it, which no run writes over or takes away. A person said it,
  * so readers see it at once. A work its source knows as gone from there is
  * here again: the periods it left keep, and one with no known start follows
- * them. Answers the work's id, its link's, those periods as `left`, none for a work
+ * them. Answers the work's id, whether this `made` it, its link's id, those periods as `left`, none for a work
  * that was not gone, and what the link was `before`, which `takeWorkOff` puts back.
  */
 export async function placeWorkByHand(
   client: PoolClient, lock: LockedExperience, membershipId: number, work: WorkToPlace, curatorId: number,
-): Promise<{ workId: number; linkId: number; left: readonly LinkPeriod[]; before: LinkBefore | null }> {
+): Promise<{ workId: number; made: boolean; linkId: number; left: readonly LinkPeriod[]; before: LinkBefore | null }> {
   const before = await linkBefore(client, lock, work.item, membershipId);
-  await client.query(
-    `INSERT INTO treasures (external_id, name, treasure_type, artists, image_url, sitelinks_count, is_iconic, metadata, curation_state)
-     VALUES ($1, $2, $3, $4, $5, $6, true, CASE WHEN $7::jsonb IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('imageCredit', $7::jsonb) END, 'verified')
-     ON CONFLICT (external_id) DO UPDATE SET curation_state = CASE WHEN treasures.curation_state = 'pending' THEN 'verified' ELSE treasures.curation_state END`,
+  const { rows: [{ made }] } = await client.query<{ made: boolean }>(
+    `INSERT INTO treasures (external_id, name, treasure_type, artists, image_url, sitelinks_count, is_iconic, metadata, curation_state,
+                            attributed_artists, wikipedia_url, curated_fields, ${MADE_COLUMNS.join(', ')})
+     VALUES ($1, $2, $3, $4, $5, $6, $6 >= ${ICONIC_SITELINKS},
+             CASE WHEN $7::jsonb IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('imageCredit', $7::jsonb) END, 'verified',
+             $8, $9, $10, ${madeBinds(11).join(', ')})
+     ON CONFLICT (external_id) DO UPDATE SET curation_state = CASE WHEN treasures.curation_state = 'pending' THEN 'verified' ELSE treasures.curation_state END
+     -- A row the conflict arm updated carries this transaction in xmax; an inserted one carries nothing.
+     RETURNING xmax = 0 AS made`,
     [work.item, work.name, work.type, work.makers, work.imageUrl, work.sitelinks,
-      work.imageCredit === null ? null : JSON.stringify(work.imageCredit)],
+      work.imageCredit === null ? null : JSON.stringify(work.imageCredit),
+      work.attributedMakers ?? [], work.wikipediaUrl ?? null, work.curatedFields ?? [], ...madeParams(work.made ?? null)],
   );
   const { rows: [link] } = await client.query<{ id: number; treasure_id: number }>(
     `INSERT INTO experience_treasures (experience_id, treasure_id, curation_state)
@@ -595,10 +607,10 @@ export async function placeWorkByHand(
   );
   const held = (await heldLinkPeriodsOf(client, [link.id])).get(link.id);
   const periods = held?.periods ?? [];
-  if (!held || hereBy(periods)) return { workId: link.treasure_id, linkId: link.id, left: [], before };
+  if (!held || hereBy(periods)) return { workId: link.treasure_id, made, linkId: link.id, left: [], before };
   await writeLinkPeriods(client, lock, link.id, [...periods, HERE_AGAIN],
     { sourceId: CURATOR_SOURCE_ID, decidedBy: curatorId });
-  return { workId: link.treasure_id, linkId: link.id, left: periods, before: before && { ...before, periods: held } };
+  return { workId: link.treasure_id, made, linkId: link.id, left: periods, before: before && { ...before, periods: held } };
 }
 
 /**
