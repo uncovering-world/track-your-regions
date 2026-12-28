@@ -177,14 +177,15 @@ malformed values.
 |----------|------|-------------|
 | `/ground-light/{z}/{x}/{y}` | `ground/light.mbtiles` | Relief, sea depths, lakes and rivers for the light theme |
 | `/ground-dark/{z}/{x}/{y}` | `ground/dark.mbtiles` | The same for the dark theme |
-| `/ground-names/{z}/{x}/{y}` | `ground/names.mbtiles` | Names of seas, rivers, lakes, mountains and deserts, as vector tiles |
+| `/ground-names/{z}/{x}/{y}` | `ground/names.mbtiles` | Names of seas, rivers, lakes, mountains and deserts, and from zoom 5 the coasts, the lakes' edges and the rivers, as vector tiles |
 
-The relief is 512-pixel WebP tiles, zooms 0 to 6, and the names are vector tiles, zooms 0 to 7; MapLibre
-draws the last of them larger beyond that (ADR-0315). They hold public data only: ETOPO 2022 (NOAA, CC0) and Natural Earth (public domain).
+The relief is 512-pixel WebP tiles, and the names are vector tiles, both of zooms 0 to 7; MapLibre
+draws the last of them larger beyond that (ADR-0315). From zoom 6 the relief holds no line, since the
+water's edges and the rivers are lines of the names' file there (ADR-0346). They hold public data only: ETOPO 2022 (NOAA, CC0) and Natural Earth (public domain).
 
 The names are made in `names/`, in the same way and by the same workflow, in a minute: `build.sh` takes
 Natural Earth's outlines (`names.py`), finds the line each name lies on (`spots.mts`, by the backend's own
-`nameSpots`) and writes the tiles. Their release is named after the file itself, and a new one is
+`nameSpots`) and writes the tiles, with the water's lines. Their release is named after the file itself, and a new one is
 published only when the names differ from those in use (`names.py same`).
 
 The files of the relief are 58 MB and are not in the repository, which holds how they are made, in `ground/`:

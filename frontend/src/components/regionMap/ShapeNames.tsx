@@ -1,13 +1,14 @@
 /**
  * The names of the water and of the shapes of the land: seas and rivers in the slant and the blue an
  * atlas keeps for water, mountains, deserts and plains in the same slant and a brown of their own.
+ * With them come the water's edges and the rivers, as lines, where the relief is drawn larger than it was made.
  */
 
 import { Layer, Source } from 'react-map-gl/maplibre';
-import type { ExpressionSpecification, SymbolLayerSpecification } from 'maplibre-gl';
+import type { ExpressionSpecification, LineLayerSpecification, SymbolLayerSpecification } from 'maplibre-gl';
 import { useTheme } from '@mui/material/styles';
 import { MARTIN_URL } from '../../api/fetchUtils';
-import { NAMES_SLOT, STREETS_FROM, WATER_FACE } from '../../constants/atlasStyle';
+import { HEAT_SLOT, NAMES_SLOT, STREETS_FROM, WATER_FACE } from '../../constants/atlasStyle';
 import { MAP } from '../../theme/tokens';
 import { type Middle, cos, sin, useMiddle } from './middle';
 import { useNameFont } from './nameFont';
@@ -51,6 +52,28 @@ export function shapeNames(mode: keyof typeof MAP, [lng, lat]: Middle): SymbolLa
   };
 }
 
+/** A raster is shown from half a zoom before its own, and the picture of zoom 6 holds no line (`LINES_FROM` in `draw.py`). */
+const LINES_FROM = 5.5;
+/** Past the streets' first zoom these lines give way to the streets' own water, once that has had time to come. */
+const LINES_TO = STREETS_FROM + 0.6;
+
+/** The coasts, the lakes' edges and the rivers from where the picture leaves them out to where the streets bring theirs. */
+export function waterLines(mode: keyof typeof MAP): LineLayerSpecification[] {
+  const c = MAP[mode];
+  const of = { type: 'line' as const, source: 'shape-names', 'source-layer': 'lines', minzoom: LINES_FROM, maxzoom: LINES_TO };
+  const leaving = (strength: number) => ['interpolate', ['linear'], ['zoom'], STREETS_FROM, strength, LINES_TO, 0] as ExpressionSpecification;
+  const wide = (great: number, middling: number, small: number) => ['step', ['get', 'rank'], great, 3, middling, 6, small];
+  return [
+    { id: 'river-lines', ...of, filter: ['==', ['get', 'kind'], 'river'], layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': c.river, 'line-opacity': leaving(0.9),
+        'line-width': ['interpolate', ['linear'], ['zoom'], LINES_FROM, wide(1.9, 1.3, 0.7), STREETS_FROM, wide(1.6, 1.2, 0.9)] as unknown as ExpressionSpecification,
+      } },
+    { id: 'shore-lines', ...of, filter: ['!=', ['get', 'kind'], 'river'], layout: { 'line-join': 'round' },
+      paint: { 'line-color': c.shore, 'line-opacity': leaving(0.8), 'line-width': 1 } },
+  ];
+}
+
 /** One letter of each file these names are written with, which asks for the file: the second holds the few they have past plain Latin. */
 const LETTERS = 'Aā';
 
@@ -58,10 +81,11 @@ const LETTERS = 'Aā';
 export function ShapeNames() {
   const { mode } = useTheme().palette;
   const middle = useMiddle();
-  if (!useNameFont(LETTERS, 'italic 400 48px "Atlas Serif"')) return null;
+  const canWrite = useNameFont(LETTERS, 'italic 400 48px "Atlas Serif"');
   return (
     <Source id="shape-names" type="vector" tiles={[`${MARTIN_URL}/ground-names/{z}/{x}/{y}`]} maxzoom={NAMES_TO}>
-      <Layer {...shapeNames(mode, middle)} beforeId={NAMES_SLOT} />
+      {waterLines(mode).map(layer => <Layer key={layer.id} {...layer} beforeId={HEAT_SLOT} />)}
+      {canWrite && <Layer {...shapeNames(mode, middle)} beforeId={NAMES_SLOT} />}
     </Source>
   );
 }
