@@ -144,7 +144,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0060](0060-the-site-pool-has-a-second-entrance-the-map.md) | The site pool has a second entrance, what the map calls a dig, and one rule judges both | Accepted — decisions 2 and 3 narrowed by [0098](0098-a-place-the-map-shows-in-use-is-refused-on-the-maps-entrance.md); decision 1 narrowed by [0101](0101-bulk-reads-come-from-public-dumps-and-wikidata-is-kept-as-a-wide-subset.md) and [0134](0134-openstreetmap-is-read-from-a-layer-cut-from-the-planet-and-a-miss-the-layer-cannot-vouch-for-is-asked-live.md) | 2026-09-15 |
 | [0061](0061-the-catalogues-world-map-is-a-read-of-the-api-not-a-tile-source.md) | The catalogue's world map is a read of the API, not a tile source | Accepted | 2026-09-16 |
 | [0062](0062-a-gate-runs-only-when-its-inputs-changed.md) | A gate runs when, and only when, the inputs it checks have changed | Accepted — decisions 3 and 4 narrowed by [0092](0092-a-gate-reads-its-own-side-and-its-own-settings.md) | 2026-09-20 |
-| [0063](0063-sql-whose-correctness-is-a-row-set-is-tested-on-postgres.md) | SQL whose correctness is a row set is tested on PostgreSQL | Accepted | 2026-09-21 |
+| [0063](0063-sql-whose-correctness-is-a-row-set-is-tested-on-postgres.md) | SQL whose correctness is a row set is tested on PostgreSQL | Accepted — decision 4 narrowed by [0348](0348-the-database-specs-run-in-a-ci-job-of-their-own.md) | 2026-09-21 |
 | [0064](0064-row-types-are-generated-from-the-schema-and-queries-stay-sql.md) | Row types are generated from the schema, and queries stay SQL | Accepted | 2026-09-21 |
 | [0065](0065-a-rule-both-sides-apply-lives-in-one-package-both-import.md) | A rule both sides apply lives in one package both import | Accepted | 2026-09-21 |
 | [0066](0066-an-endpoints-answer-is-a-backend-schema-and-the-clients-type-is-generated-from-it.md) | An endpoint's answer is a backend schema, and the client's type is generated from it | Accepted — decisions 3 and 7 narrowed by ADR-0073 | 2026-09-22 |
@@ -424,6 +424,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0345](0345-a-famous-work-no-source-places-is-asked-about-on-a-card-of-its-own.md) | A famous work no source places is asked about on a card of its own | Accepted — decision 2 narrowed by [0347](0347-a-famous-series-that-stands-nowhere-brings-its-versions-to-their-museums.md) | 2026-12-28 |
 | [0346](0346-the-relief-is-drawn-a-zoom-nearer-and-the-waters-edges-are-lines.md) | The relief is drawn a zoom nearer from finer heights, and the water's edges are lines | Accepted | 2026-12-28 |
 | [0347](0347-a-famous-series-that-stands-nowhere-brings-its-versions-to-their-museums.md) | A famous series that stands nowhere brings its versions to their museums | Accepted | 2026-12-28 |
+| [0348](0348-the-database-specs-run-in-a-ci-job-of-their-own.md) | The database specs run in a CI job of their own | Accepted | 2026-12-28 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

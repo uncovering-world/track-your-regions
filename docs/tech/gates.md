@@ -154,7 +154,7 @@ machine and finds nothing CI would not. So:
   a head that is merely behind main needs no rebase of its own. Every job of the
   run reads only the map, so the queue's run asks the same lanes a pull
   request's would. The queue waits on the contexts the ruleset on `main`
-  requires: `Lint & Type Check`, `Security Scan`, `Unit Tests`, `E2E Smoke`,
+  requires: `Lint & Type Check`, `Security Scan`, `Unit Tests`, `E2E Smoke`, `Database Specs`,
   `Performance (Lighthouse)`, `Build`, `SQL Database Checks`,
   `Python Tests (cv-python + GADM loader)` and `Trivy Image Scan (cv-python)`;
   a lane the map skips reports as skipped, which counts as passed. The
@@ -597,7 +597,7 @@ by hand. The first spec is what makes sure the file is placed at all.
 | `security:image` | scan | `python`, `docker`, `db-image`; reads `scripts/scan-image.sh` | `npm run security:image` | trivy | never: Trivy reads a vulnerability database and a base image that move under the same tree |
 | `build` | stack | `backend`, `web`, `shared` | `npm run build && npm --prefix frontend run size` | build | never: run by hand |
 | `test:e2e:smoke` | stack | `backend`, `web`, `shared`, `database`, `tiles`, `runners`, `compose` | `npm run test:e2e:smoke` | smoke | never: run by hand |
-| `test:db` | stack | `backend`, `shared`, `database`, `runners`, `compose` | `npm run test:db` | smoke | never: run by hand |
+| `test:db` | stack | `backend`, `shared`, `database`, `runners`, `compose` | `npm run test:db` | db-specs | never: run by hand |
 | `test:api` | stack | `backend`, `shared`, `database`, `runners`, `compose` | `npm run test:api` | api-contract | never: run by hand |
 | `perf` | stack | `backend`, `web`, `shared`, `database`, `tiles`, `runners`, `compose` | `npm run perf:local` | perf | never: run by hand |
 | `sql:db` | stack | `sql-target`, `sql-gates`, `schema`; reads `backend/package-lock.json` | `npm run sql:db` | sql-db | never: run by hand |
@@ -707,8 +707,8 @@ Three things about that line are load-bearing.
   the same required check (ADR-0062 decision 2).
 
 **Every job that pulls or builds through Docker Hub logs in first** (`Lint & Type Check`, `Security
-Scan`, `Trivy Image Scan`, `E2E Smoke`, `SQL Database Checks`, each part of `API Contract`,
-`Performance (Lighthouse)`;
+Scan`, `Trivy Image Scan`, `E2E Smoke`, `Database Specs`, `SQL Database Checks`, each part of
+`API Contract`, `Performance (Lighthouse)`;
 `docker/login-action`, pinned by commit). Anonymous pulls count against a budget every GitHub-hosted runner behind one address
 shares, and on 2026-10-09 a busy hour drew `toomanyrequests` on `redocly/cli`, `lycheeverse/lychee`,
 `semgrep/semgrep` and the test stack's `node:22-alpine` in one afternoon, failing four jobs on a
@@ -756,18 +756,12 @@ cv-python-only change asks for no build at all. It also writes what each image h
 CycloneDX, and keeps the files as the run's `sbom` artifact (`npm run security:sbom` by hand,
 #3014).
 
-The `e2e-smoke` job runs two lanes on one stack. The smoke step keeps the
-stack up when it is done (`TEST_REPORT_KEEP_ENV=1`), and the step after it
-runs `npm run test:db` — the database-backed backend specs (#522; which specs
-those are is `docs/tech/development-guide.md` § Tests that need a database) —
-against that same stack and takes it down. The database step reads
-`job_test_db`, a key of its own in the shape of the `Semgrep SAST (Node)` and
-`Semgrep SAST (Python)` steps. It holds only when `job_smoke` does, since the
-lane reads a subset of what the smoke gate reads; what `scripts/gates.test.mjs`
-pins is that containment — a smoke gate narrowed to fewer inputs than `test:db`
-reads would leave the step inside a skipped job, reporting Success with nothing
-run. The `api-contract` job runs `npm run test:api`, the API contract lane
-(§ The API contract), on a stack of its own, beside the smoke job rather than
+The `e2e-smoke` job runs the smoke lane alone. The `db-specs` job runs
+`npm run test:db`, the database-backed backend specs (#522; which specs those are
+is `docs/tech/development-guide.md` § Tests that need a database), on a stack of its
+own beside it, and reads `job_db_specs`, a job-level key as `job_smoke` is (#3784;
+§ The job graph says why they were separated). The `api-contract` job runs
+`npm run test:api`, the API contract lane (§ The API contract), on a stack of its own, beside the smoke job rather than
 as a step after its lanes (#2219): it reads `job_api_contract`, a job-level key
 as `job_smoke` is, and the lane's own script stands the stack up, seeds it and
 takes it down (§ The job graph says what the split bought). The job is a matrix
@@ -971,6 +965,15 @@ minutes for the shared part and 9 to 10 for each curator shard, under the 15 to 
 more runner-minutes than one job. Two shards would have cost two runner-minutes less, and left the
 heavier one at about 14 minutes, a route or two from Lighthouse. A curator route adds about half a
 minute to its shard, and a part that passes Lighthouse is the sign to cut it once more.
+
+**The database specs in a job of their own — 2026-12-28** (#3784, ADR-0348). They were a step of `E2E Smoke`,
+after its lane and on its stack, and had grown from about 3 minutes on 2026-11-01 to between 11 and
+20 over 18 passing queue runs read on 2026-12-28, where the smoke step took 4 to 6. On run 52335772571
+a checkout of 5 min 27 s on a slow network put the job past its 30 minutes: it was cancelled with
+every spec that had run passing, and the merge queue threw the pull request out. The specs now run in
+`db-specs`, beside the smoke job, for about 2 minutes more of a second stack's start. They stay one
+job on one database: the specs share it and so run file after file, and a matrix of parts could not be
+a required check (§ Before merging).
 
 The OpenAPI document (`packages/shared/src/openapi.generated.json`, ADR-0072) is what a native
 client is generated from, so a change to it can break a client that was built against the

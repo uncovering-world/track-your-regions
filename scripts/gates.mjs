@@ -542,9 +542,9 @@ export const GATES = [
   { id: 'test:e2e:smoke', tier: 'stack', inputs: ['backend', 'web', 'shared', 'database', 'tiles', 'runners', 'compose'], command: ['npm', 'run', 'test:e2e:smoke'], job: 'smoke', setup: 'docker' },
   // The database-backed backend specs (#522): the ones that need a real
   // Postgres, by the criterion in docs/tech/development-guide.md § Tests that
-  // need a database. They run inside the same isolated stack the smoke lane
-  // stands up, so they hang off that job and share its inputs.
-  { id: 'test:db', tier: 'stack', inputs: ['backend', 'shared', 'database', 'runners', 'compose'], command: ['npm', 'run', 'test:db'], job: 'smoke', setup: 'docker', local: [LISTS_LOCAL] },
+  // need a database. A job of its own (#3784), standing up a stack of its own
+  // beside the smoke job.
+  { id: 'test:db', tier: 'stack', inputs: ['backend', 'shared', 'database', 'runners', 'compose'], command: ['npm', 'run', 'test:db'], job: 'db-specs', setup: 'docker', local: [LISTS_LOCAL] },
   // The API contract lane (#1091): Schemathesis against a test stack's
   // backend, as each of the fixture's accounts, reads only. A job of its own
   // (#2219), standing up a stack of its own beside the smoke job rather than
@@ -813,15 +813,9 @@ export function githubOutputs(decision) {
     job_security_python: hasGate('security:py:semgrep'),
     job_trivy: hasJob('trivy'),
     job_smoke: hasJob('smoke'),
-    // The database lane is a step of the smoke job, in the same shape as the
-    // two Semgrep steps: the job-level key starts the job, this one says the
-    // step has something to read. The gate reads a subset of what the smoke
-    // gate reads, so it cannot be true while `job_smoke` is false — and
-    // gates.test.mjs pins that, since a smoke gate narrowed on its own would
-    // strand the step in a skipped job that reports Success.
-    job_test_db: hasGate('test:db'),
-    // The API contract lane is a job of its own (#2219), so its key is a
-    // job-level one, as the smoke lane's is.
+    // The database lane is a job of its own (#3784), and so is the API contract
+    // lane (#2219): their keys are job-level ones, as the smoke lane's is.
+    job_db_specs: hasJob('db-specs'),
     job_api_contract: hasJob('api-contract'),
     job_perf: hasJob('perf'),
     job_sql_db: hasJob('sql-db'),
