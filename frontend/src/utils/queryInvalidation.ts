@@ -68,7 +68,8 @@ export function invalidateExperiences(
     // `experience-contents` holds them for five minutes (`staleTime: 300000`), so
     // without these a curator who published twelve paintings is told they are
     // visible and then shown the list from before on the object's own screens.
-    queryClient.invalidateQueries({ queryKey: queryKeys.experience.locations(opts.experienceId) });
+    // Every object's points and not its own alone: a part's card reads the part off its whole's.
+    queryClient.invalidateQueries({ queryKey: queryKeys.experience.locationsAll });
     queryClient.invalidateQueries({ queryKey: queryKeys.experience.contents(opts.experienceId) });
     // The region batch holds the same points, keyed by region instead of by
     // object — and the curation queue that publishes them is not region-scoped,

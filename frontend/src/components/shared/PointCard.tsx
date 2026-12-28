@@ -13,7 +13,7 @@
  * gives it, shown as it is (the product decision on #1271); links to its
  * Wikidata item, to its own article where a run stored one (#1963), named by
  * its language where it is not English (#1964), and to the object's own page;
- * when it joined the World Heritage List (#3560); and whether the visitor has
+ * when it joined the World Heritage List (#3560); its dates, "Built in 1954."; and whether the visitor has
  * been there. The way back is to the object, and
  * the steps go through the object's parts in the source's order.
  *
@@ -41,6 +41,7 @@ import { useReadingLanguages } from '../../hooks/useReadingLanguages';
 import { safeHref } from '../../utils/safeHref';
 import { readerWebsite, websiteWords } from '../../utils/websites';
 import { CopyNameButton } from './CopyButton';
+import { DatesLine } from './DatesLine';
 import { InscribedLine } from './InscribedLine';
 import { OpenInMapsLink } from './OpenInMapsLink';
 import { LazyTripsSection, LazyVisitDateLine } from './lazyVisitTrips';
@@ -266,6 +267,10 @@ export function PointCard({
           {parts.length > 1 ? ` · ${parts.length} places` : ''}
         </Typography>
         <InscribedLine details={point} mb={0} />
+        {/* Each kind has its own word in the line, so its name is not sent with a part. */}
+        {point.time && (
+          <DatesLine details={{ time: point.time, kinds: (point.kind_ids ?? []).map(id => ({ kind_id: id, kind_name: '' })) }} mb={0} />
+        )}
 
         {point.description && <Typography variant="body2">{point.description}</Typography>}
 

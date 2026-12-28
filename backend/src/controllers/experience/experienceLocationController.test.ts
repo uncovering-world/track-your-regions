@@ -114,9 +114,9 @@ describe('the pins a reader is shown', () => {
     const read = makeRes();
     await answerRoute(placeRead, { params: { id: '42' }, query: {} } as never, read as never);
     const [row] = JSON.parse(JSON.stringify(read.json.mock.calls[0][0])).locations;
-    // A pin whose website stands at one address leaves `websites` out (#1799).
+    // A pin whose website stands at one address leaves `websites` out (#1799), and one of no part its dates.
     expect(Object.keys(row).sort())
-      .toEqual(Object.keys(ExperienceLocationDetail.shape).filter(key => key !== 'websites').sort());
+      .toEqual(Object.keys(ExperienceLocationDetail.shape).filter(key => !['websites', 'time', 'kind_ids'].includes(key)).sort());
     for (const key of POINT_KEYS) expect(row).not.toHaveProperty(key);
 
     const batch = makeRes();
