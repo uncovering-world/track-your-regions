@@ -25,6 +25,7 @@ function useNearLetters(map: MapRef | undefined): string {
   useEffect(() => {
     if (!map) return undefined;
     const all = () => setLetters(NEAR_LETTERS);
+    const move = (event: object) => { if (!('isReckoned' in event)) all(); };
     if (map.isMoving()) {
       all();
       return undefined;
@@ -37,10 +38,10 @@ function useNearLetters(map: MapRef | undefined): string {
     };
     read();
     map.on('sourcedata', read);
-    map.once('movestart', all);
+    map.on('movestart', move);
     return () => {
       map.off('sourcedata', read);
-      map.off('movestart', all);
+      map.off('movestart', move);
     };
   }, [map]);
   return letters;

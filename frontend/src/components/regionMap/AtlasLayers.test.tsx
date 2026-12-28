@@ -3,9 +3,10 @@ import { act, render } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { NAMES_SLOT, nearNames, STREETS, STREETS_FROM, STREETS_SLOT, streetLayers } from '../../constants/atlasStyle';
 import { AtlasStreets } from './AtlasLayers';
+import { RECKONED } from './useMapInteractions';
 
 const under = new Map<string, string | undefined>();
-const camera = vi.hoisted(() => ({ zoom: 12, moving: false, names: [] as string[], heard: new Map<string, () => void>() }));
+const camera = vi.hoisted(() => ({ zoom: 12, moving: false, names: [] as string[], heard: new Map<string, (event: object) => void>() }));
 const asked = vi.hoisted(() => [] as string[]);
 const sources = vi.hoisted(() => new Set<string>());
 const redrawn = vi.hoisted(() => vi.fn());
@@ -13,8 +14,8 @@ const MAP = vi.hoisted(() => ({
   getZoom: () => camera.zoom, isMoving: () => camera.moving, getSource: () => ({}), isSourceLoaded: () => true,
   querySourceFeatures: (_source: string, { sourceLayer }: { sourceLayer: string }) =>
     (sourceLayer === 'place' ? camera.names.map(name => ({ properties: { 'name:latin': name } })) : []),
-  on: (event: string, go: () => void) => { camera.heard.set(event, go); },
-  once: (event: string, go: () => void) => { camera.heard.set(event, go); },
+  on: (event: string, go: (event: object) => void) => { camera.heard.set(event, go); },
+  once: (event: string, go: (event: object) => void) => { camera.heard.set(event, go); },
   off: () => undefined,
   getMap: () => ({ getGlyphs: () => null, setGlyphs: redrawn }),
 }));
@@ -51,10 +52,18 @@ describe('the files the names are written with', () => {
     render(<AtlasStreets />);
     expect(asked.at(-1)).toBe('Chamberí');
     expect(redrawn).not.toHaveBeenCalled();
-    act(() => camera.heard.get('movestart')?.());
+    act(() => camera.heard.get('movestart')?.({}));
     expect(asked.at(-1)).toMatch(/Ł/);
     // A tile may have come before the files, and its letters are kept in another face until drawn anew.
     expect(redrawn).toHaveBeenCalledOnce();
+  });
+
+  it('are not asked for by a step the map takes to reckon a frame, nor missed at the move after it', () => {
+    render(<AtlasStreets />);
+    act(() => camera.heard.get('movestart')?.(RECKONED));
+    expect(asked.at(-1)).toBe('Chamberí');
+    act(() => camera.heard.get('movestart')?.({}));
+    expect(asked.at(-1)).toMatch(/Ł/);
   });
 
   it('are asked for whole on a map that is on its way', () => {

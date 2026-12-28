@@ -79,16 +79,31 @@ export function openingView(area: HTMLElement | null, box: FocusBbox | null | un
   return { bounds, fitBoundsOptions: { padding: { top: high, bottom: high, left: room, right: room }, maxZoom: closest ?? maxZoom }, padding };
 }
 
+/** On the events of a step `regionView` takes: the map has not moved for whoever looks at it. */
+export const RECKONED = { isReckoned: true } as const;
+
 /**
  * The view a region is framed in, for a map built on a place of it, which goes there once the place is
  * closed. A region with no box, which only lists places, is seen on the whole world.
+ *
+ * On the globe a fit is reckoned from where the map stands: from a street of Madrid, Europe came out too
+ * near and too low, its south cut off. So the map steps out to the world, fits the region twice, as a map
+ * opened on it does, and steps back, all before a frame is drawn. The steps are told from the reader's
+ * moves by `RECKONED`, which their events carry.
  */
 export function regionView(map: maplibregl.Map, box: FocusBbox | null | undefined) {
   const world = { center: new maplibregl.LngLat(WORLD_MIDDLE.longitude, WORLD_MIDDLE.latitude), zoom: wholeWorldZoom(map.getContainer(), map.getPadding().bottom) };
   if (!box) return world;
   const { bounds, maxZoom } = boxToFrame(box);
-  const view = map.cameraForBounds(bounds, { padding: framePadding(map, 60), maxZoom });
-  return view?.center && view.zoom !== undefined ? { center: maplibregl.LngLat.convert(view.center), zoom: view.zoom } : world;
+  const here = { center: map.getCenter(), zoom: map.getZoom() };
+  let from: { center: maplibregl.LngLat; zoom: number } = world;
+  for (let fits = 0; fits < 2; fits++) {
+    map.jumpTo(from, RECKONED);
+    const view = map.cameraForBounds(bounds, { padding: framePadding(map, 60), maxZoom });
+    if (view?.center && view.zoom !== undefined) from = { center: maplibregl.LngLat.convert(view.center), zoom: view.zoom };
+  }
+  map.jumpTo(here, RECKONED);
+  return from;
 }
 
 interface ClickMeta {
