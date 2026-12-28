@@ -1,7 +1,7 @@
 # ADR-0315: The traveller's map is a relief globe of our own, and streets come in near
 
 **Date:** 2026-12-24
-**Status:** Accepted
+**Status:** Accepted — its last sentence, on the tools of a curator and an administrator, replaced by [0343](0343-every-other-map-lies-on-one-basemap-a-deployment-may-choose.md)
 
 ---
 

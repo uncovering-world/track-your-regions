@@ -393,7 +393,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0312](0312-a-places-address-is-one-line-shown-as-the-order-of-its-sources-gives-it.md) | A place's address is one line, shown as the order of its sources gives it | Accepted | 2026-12-24 |
 | [0313](0313-a-famous-persons-portrait-is-their-picture-in-wikidata-held-once-for-all-their-places.md) | A famous person's portrait is their picture in Wikidata, held once for all their places | Accepted — decision 5, and what decision 3 says of taking a portrait away, narrowed by [0316](0316-a-curator-chooses-a-persons-portrait-for-all-their-places-and-no-run-changes-it.md) | 2026-12-24 |
 | [0314](0314-a-travellers-screen-is-the-map-and-one-still-panel-and-green-says-only-i-was-here.md) | A traveller's screen is the map and one still panel, and green says only "I was here" | Accepted — decision 7 replaced by [0324](0324-the-interface-is-set-in-alegreya-sans-and-titles-in-charis.md), the faded street tiles in decision 5 by [0315](0315-the-travellers-map-is-a-relief-globe-of-our-own-and-streets-come-in-near.md), the heat's colour in decision 4 by [0333](0333-the-heat-is-stepped-and-madder.md) | 2026-12-24 |
-| [0315](0315-the-travellers-map-is-a-relief-globe-of-our-own-and-streets-come-in-near.md) | The traveller's map is a relief globe of our own, and streets come in near | Accepted | 2026-12-24 |
+| [0315](0315-the-travellers-map-is-a-relief-globe-of-our-own-and-streets-come-in-near.md) | The traveller's map is a relief globe of our own, and streets come in near | Accepted — its last sentence, on the tools of a curator and an administrator, replaced by [0343](0343-every-other-map-lies-on-one-basemap-a-deployment-may-choose.md) | 2026-12-24 |
 | [0316](0316-a-curator-chooses-a-persons-portrait-for-all-their-places-and-no-run-changes-it.md) | A curator chooses a person's portrait for all their places, and no run changes it | Accepted | 2026-12-24 |
 | [0317](0317-a-house-is-given-to-a-person-only-where-its-article-means-them-and-no-namesake.md) | A house is given to a person only where its article means them and no namesake | Accepted | 2026-12-24 |
 | [0318](0318-a-place-of-worships-type-follows-its-rule-without-a-curator.md) | A place of worship's type follows its rule without a curator | Accepted | 2026-12-24 |
@@ -416,6 +416,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0337](0337-a-famous-persons-place-takes-a-photo-that-names-them-in-full.md) | A famous person's place takes a photo that names them in full | Accepted | 2026-12-27 |
 | [0338](0338-a-visit-that-names-no-part-says-some-of-its-places.md) | A visit that names no part says "Some of 182 places", and the way to name them stays | Accepted | 2026-12-27 |
 | [0339](0339-a-find-archaeologys-own-rule-refuses-leaves-a-museum-the-run-no-longer-admits.md) | A find Archaeology's own rule refuses leaves a museum the run no longer admits | Accepted | 2026-12-27 |
+| [0343](0343-every-other-map-lies-on-one-basemap-a-deployment-may-choose.md) | Every other map lies on one basemap, OpenFreeMap's unless a deployment chooses its own | Accepted | 2026-12-28 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
