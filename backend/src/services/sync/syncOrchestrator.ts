@@ -44,6 +44,7 @@ import { countingLiveRequests, liveRequestsOfRun, logLiveRequests } from '../liv
 import { refreshRobotsForRun } from '../robots/robotsSignals.js';
 import type { LifetimeView } from './lifetimeWrites.js';
 import { readLifetimes } from './places/lifetime.js';
+import { followCuratorWorks } from './museum/curatorWorks.js';
 import { ruinsTaggedInLayer } from './osm/ruinsTagged.js';
 import { wikidataReadDay, wikidataRunDoor } from './subset/runDoor.js';
 import { SPARQL_WAIT_BUDGET_MS, WaitBudget, wikidataDoor } from './wikidataUtils.js';
@@ -91,6 +92,12 @@ function initSyncProgress(dryRun: boolean): SyncProgress {
   };
 }
 
+/** The source's own door to Wikidata: the subset where the admin switched it there, else the live service. */
+const doorFor = <T>(config: SyncServiceConfig<T>, progress: SyncProgress) => wikidataRunDoor(config.sourceId, progress, () => {
+  const door = wikidataDoor(progress, new WaitBudget(SPARQL_WAIT_BUDGET_MS), config.logPrefix);
+  return (query) => door(query);
+});
+
 /**
  * Each item's place's lifetime as the source sees it (#1719), read through the
  * source's own door to Wikidata, the subset or the live service, in one pass
@@ -110,10 +117,7 @@ async function runLifetimes<T>(config: SyncServiceConfig<T>, items: T[], progres
   const empty = items.filter((item) => lifetimeItem(item) === null).map((item) => [config.getItemId(item), { place: {} }] as const);
   try {
     progress.statusMessage = 'Reading when each place began and ended...';
-    const sparql = await wikidataRunDoor(config.sourceId, progress, () => {
-      const door = wikidataDoor(progress, new WaitBudget(SPARQL_WAIT_BUDGET_MS), config.logPrefix);
-      return (query) => door(query);
-    });
+    const sparql = await doorFor(config, progress);
     return new Map([...empty, ...await readLifetimes(sparql, asked, config.lifetimeReading, ruinsTaggedInLayer)]);
   } catch (error) {
     console.error('%s Could not read the places\' lifetimes; their records keep what they hold:', config.logPrefix, error);
@@ -210,6 +214,18 @@ async function runAfterItems<T>(
     console.error('%s The run\'s after-items step failed:', config.logPrefix, error);
   });
   if (answered) recordAfterItemsOutcomes(answered, progress, errorDetails, changes);
+}
+
+/** What Wikidata corrects of the works a curator hung on this source's records (#3741), on every source's run. */
+async function runCuratorWorks<T>(
+  config: SyncServiceConfig<T>, progress: SyncProgress, context: SyncRunContext, errorDetails: ErrorDetail[], changes: ChangeRecord[],
+): Promise<void> {
+  const answered = await followCuratorWorks({ id: config.sourceId, logPrefix: config.logPrefix }, () => doorFor(config, progress), progress, context)
+    .catch((error: unknown) => {
+      console.error('%s The works a curator added could not be read again:', config.logPrefix, error);
+      return [];
+    });
+  recordAfterItemsOutcomes(answered, progress, errorDetails, changes);
 }
 
 /**
@@ -371,6 +387,7 @@ async function runSource<T>(
     // `cancelSync` refuses once there is no item left to interrupt.
     if (progress.cancel) throw new Error('Sync cancelled');
     await runAfterItems(config, progress, context, errorDetails, changes);
+    await runCuratorWorks(config, progress, context, errorDetails, changes);
 
     skipped.detection = await detectMissing(
       config, progress, previousActiveCount, seenCount, changes, [...seenExternalIds, ...unread],

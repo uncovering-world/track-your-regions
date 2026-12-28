@@ -15,10 +15,10 @@ const holding = (...ids: number[]) => {
 beforeEach(() => { query.mockReset(); });
 
 describe('the items the Wikidata copy keeps because a run asks about them (ADR-0300 decision 5)', () => {
-  it('are the listed people and what the articles link, each once', async () => {
-    query.mockResolvedValue({ rows: [{ item: 'Q5588' }, { item: 'Q99' }] });
+  it('are the listed people, what the articles link and the works a curator placed, each once', async () => {
+    query.mockResolvedValueOnce({ rows: [{ item: 'Q5588' }, { item: 'Q99' }] }).mockResolvedValueOnce({ rows: [{ item: 'Q99' }, { item: 'Q106' }] });
     const note = vi.fn();
-    expect(await itemsAsked(note)).toEqual([7327, 5588, 99]);
+    expect(await itemsAsked(note)).toEqual([7327, 5588, 99, 106]);
     expect(note).not.toHaveBeenCalled();
   });
 

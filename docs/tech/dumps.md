@@ -747,7 +747,8 @@ which reads the file twice through `readDump`, each pass verified:
    pass still verifies the file.
 
    **Items asked about** (`askedItems.ts`, ADR-0300 decision 5) are kept besides, though no rule reaches
-   them: everybody on the lists of famous people, and the items the articles about houses link and name
+   them: everybody on the lists of famous people, the works a curator placed by hand, and the items the
+   articles about houses link and name
    (`house_article_links`, [below](#the-articles-about-houses)). A run of Famous people's houses asks this copy
    whether such an item is a person, and where the listed people were born, lived, worked and died. They are added after the first pass and are no part of its kept
    result, so a new build of the articles costs the next Wikidata build no scan. A build cut in its second

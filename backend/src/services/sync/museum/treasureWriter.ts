@@ -12,7 +12,7 @@ import type { PoolClient } from 'pg';
 import { inTransaction, pool } from '../../../db/index.js';
 import { creditToWrite, type ImageCredit, type StoredCredit } from '../imageCredit.js';
 import { retirePassAfterNewContent } from '../curationDecay.js';
-import { proposeHeldParts, type WriteRun } from '../heldProposalPointer.js';
+import { proposeHeldParts, settlePartialRead, type WriteRun } from '../heldProposalPointer.js';
 import { keptValues } from '../heldValues.js';
 import { keptOfWork, makersToWrite, workChanges, type WorkMakers } from '../contentsChangeSet.js';
 import { tidyLabel } from '@tyr/shared/labels';
@@ -551,6 +551,31 @@ export async function upsertVenueTreasures(
   // delta and the table from disagreeing: a held withdrawal is absent here
   // because the mark passed it over, and the link is still on show.
   return { added, withdrawn, returned, changed: proposed };
+}
+
+/**
+ * Write what a source says now of works the catalogue holds and no run places
+ * (`curatorWorks.ts`), at the place whose card carries what the gate holds of
+ * them. Their links, periods and placements are not read or written. Answers
+ * what the run changed or proposes.
+ */
+export async function rewriteStoredWorks(
+  experienceId: number, works: readonly ProcessedContent[], credits: TreasureCredits, source: Pick<TreasureWriteRun, 'sourceId' | 'syncLogId'>,
+): Promise<ContentItemChange[]> {
+  const run: TreasureWriteRun = { ...source, withdrawalSkippedReason: 'no link is read' };
+  const changed: ContentItemChange[] = [];
+  for (const offered of works) {
+    const artwork = withShowablePicture(withTidyNames(offered));
+    const { change } = await writeWork(artwork, creditPatch(artwork, credits.fetched, credits.stored), {
+      experienceId, run, passes: false, iconicEnter: ICONIC_SITELINKS, iconicStay: ICONIC_RELEASE,
+    });
+    if (change) changed.push(change);
+  }
+  let asked = changed;
+  await underMuseumLock(experienceId, async (client) => {
+    asked = await settlePartialRead(client, experienceId, source, works.map((work) => work.externalId), changed);
+  });
+  return asked;
 }
 
 /** Whether the work keeps `column` as it has it (`keptOfWork`, bound as `$13`). */
