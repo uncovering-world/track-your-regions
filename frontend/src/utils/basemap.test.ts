@@ -29,8 +29,9 @@ async function page() {
   addProtocol.mockClear();
   const module = await import('./basemap');
   const [scheme, load] = addProtocol.mock.calls[0];
-  const open = async (abort = new AbortController()) => (await load({ url: module.BASEMAP_STYLE }, abort)).data as StyleSpecification;
-  return { ...module, scheme, open };
+  const open = async (abort = new AbortController(), url = module.BASEMAP_STYLE) => (await load({ url }, abort)).data as StyleSpecification;
+  const openNamed = () => open(undefined, module.BASEMAP_NAMING_BUILDINGS);
+  return { ...module, scheme, open, openNamed };
 }
 
 beforeEach(() => {
@@ -103,5 +104,33 @@ describe('the basemap\'s style', () => {
     const opened = open(abort);
     abort.abort();
     await expect(opened).rejects.toMatchObject({ name: 'AbortError' });
+  });
+});
+
+describe('the basemap on which a point is judged', () => {
+  const streets = { id: 'streets', type: 'symbol', source: 'openmaptiles', 'source-layer': 'transportation_name' };
+  const withLayers = (...layers: unknown[]) => ({ ...POSITRON, layers: [...POSITRON.layers, ...layers] });
+  const ids = (style: StyleSpecification) => style.layers.map(l => l.id);
+
+  it('names the buildings under the streets\' names, and leaves the other maps without them', async () => {
+    fetched.mockResolvedValue(answer(withLayers(streets)));
+    const { open, openNamed } = await page();
+    const named = await openNamed();
+    expect(ids(named)).toEqual(['background', 'building-names', 'streets']);
+    expect(named.layers[1]).toMatchObject({ source: 'openmaptiles', 'source-layer': 'poi' });
+    expect(ids(await open())).toEqual(['background', 'streets']);
+  });
+
+  it.each([
+    ['names them itself', withLayers(streets, { id: 'own', type: 'symbol', source: 'openmaptiles', 'source-layer': 'poi' })],
+    ['is of tiles that may not hold them', POSITRON],
+  ])('stays as it came where the style %s', async (_why, style) => {
+    fetched.mockResolvedValue(answer(style));
+    expect(ids(await (await page()).openNamed())).toEqual(ids(style as StyleSpecification));
+  });
+
+  it('is the plain ground where the server does not answer', async () => {
+    fetched.mockRejectedValue(new TypeError('Failed to fetch'));
+    expect(await (await page()).openNamed()).toEqual(PLAIN_MAP_STYLE);
   });
 });

@@ -300,6 +300,8 @@ address and credit, and a map takes it as two props:
 - `BASEMAP_STYLE` is an address of our own scheme, answered by `utils/basemap.ts`. Given the real address,
   MapLibre has no style at all when the server is down: no layer can be added and `load` never fires. Ours
   always answers, with a plain ground at worst, so `load` fires and a `Source` or a `Layer` is drawn.
+- **`BASEMAP_NAMING_BUILDINGS`** is the same basemap with the names of churches, museums and shops, for a map
+  on which a curator judges a point. Positron leaves them out.
 - **The style arrives after the map exists.** Add layers on `load`, or as react-map-gl children. A DOM
   marker and the camera need no style: do not make them wait for `load`, which fires once and only after
   the first tiles, nor ask `map.loaded()`, which is false again whenever a tile is on its way.

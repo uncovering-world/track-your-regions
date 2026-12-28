@@ -35,7 +35,7 @@ import { searchPlaces, aiGeocode, type PlaceResult } from '../../api/geocode';
 import { isWebGLAvailable } from '../../utils/webgl';
 import { MapUnavailable } from './MapUnavailable';
 import { BASEMAP_ATTRIBUTION_CONTROL } from '../../constants/mapStyles';
-import { BASEMAP_STYLE } from '../../utils/basemap';
+import { BASEMAP_NAMING_BUILDINGS } from '../../utils/basemap';
 
 type Mode = 'map' | 'search' | 'coords' | 'ai';
 
@@ -183,7 +183,7 @@ export function LocationPicker({
 
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
-      style: BASEMAP_STYLE,
+      style: BASEMAP_NAMING_BUILDINGS,
       center: value ? [value.lng, value.lat] : [0, 20],
       zoom: value ? initialZoom : 1.5,
       // The basemap's credit, shown in full rather than behind a button (#2350).
