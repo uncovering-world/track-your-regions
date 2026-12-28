@@ -87,13 +87,17 @@ export function nearNames(mode: keyof typeof MAP): SymbolLayerSpecification[] {
   const of = { type: 'symbol' as const, source: STREETS };
   const name: ExpressionSpecification = ['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name']];
   const halo = { 'text-halo-color': c.halo, 'text-halo-width': 1.1, 'text-halo-blur': 0.5 };
+  const lakes = { ...of, 'source-layer': 'water_name', filter: ['==', ['geometry-type'], 'Point'] as ExpressionSpecification, paint: { 'text-color': c.water } };
+  const lakeName = { 'text-field': name, 'text-font': WATER_FACE, 'text-letter-spacing': 0.06, 'text-max-width': 7 };
   return [
+    { id: 'pond-names', ...lakes, minzoom: 15.5, layout: { ...lakeName, 'text-size': 11 } },
     { id: 'river-names', ...of, 'source-layer': 'waterway', filter: oneOf('class', 'river'), minzoom: 9,
       layout: { 'symbol-placement': 'line', 'text-field': name, 'text-font': WATER_FACE, 'text-size': 13, 'text-letter-spacing': 0.1, 'symbol-spacing': 420 },
       paint: { 'text-color': c.water, ...halo } },
-    { id: 'lake-names', ...of, 'source-layer': 'water_name', filter: ['==', ['geometry-type'], 'Point'], minzoom: 9,
-      layout: { 'text-field': name, 'text-font': WATER_FACE, 'text-size': 13, 'text-letter-spacing': 0.06, 'text-max-width': 7 },
-      paint: { 'text-color': c.water } },
+    // From zoom 14 the tiles name every fountain and pond as they name a lake, with nothing to tell them
+    // apart: ten round the Prado. So a water is named while the tiles choose it by its size, and all of
+    // them again only among the streets, small and after every other name.
+    { id: 'lake-names', ...lakes, minzoom: 9, maxzoom: 14, layout: { ...lakeName, 'text-size': 13 } },
     { id: 'street-names', ...of, 'source-layer': 'transportation_name', minzoom: 15,
       layout: { 'symbol-placement': 'line', 'text-field': ['coalesce', ['get', 'name:latin'], ['get', 'name']], 'text-font': ['Alegreya Sans Medium', 'Alegreya Sans', 'sans-serif'], 'text-size': 12, 'symbol-spacing': 380 },
       paint: { 'text-color': c.border, ...halo, 'text-halo-color': c.road } },

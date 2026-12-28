@@ -24,6 +24,15 @@ describe.each(['light', 'dark'] as const)("the traveller's map in the %s theme (
     expect(order.indexOf('parks')).toBeGreaterThan(order.indexOf('towns'));
   });
 
+  it('names no fountain or pond before the streets are close, then small and after every other name', () => {
+    const names = nearNames(mode);
+    const waters = names.filter(layer => layer['source-layer'] === 'water_name');
+    expect(waters.map(({ id, minzoom, maxzoom }) => ({ id, minzoom, maxzoom }))).toEqual([
+      { id: 'pond-names', minzoom: 15.5, maxzoom: undefined }, { id: 'lake-names', minzoom: 9, maxzoom: 14 },
+    ]);
+    expect(names[0].id).toBe('pond-names');
+  });
+
   it('keeps the relief until the streets have come in, so no zoom shows neither', () => {
     const relief = style.layers.find(({ id }) => id === 'relief')!;
     expect(relief.maxzoom).toBeGreaterThan(STREETS_FROM + 1);
