@@ -77,6 +77,19 @@ describe('contentsOf', () => {
     expect(vi.mocked(otherLanguageArticles)).toHaveBeenLastCalledWith(['Q98502']);
   });
 
+  it("gives an item's English website where the first it states is in another language (#3754)", async () => {
+    const website = (value: string, language: string) => ({
+      rank: 'normal', mainsnak: { datavalue: { value } }, qualifiers: { P407: [{ datavalue: { value: { id: language } } }] },
+    });
+    vi.mocked(askWikipediaOnce).mockResolvedValue({
+      entities: { Q10257: { claims: { P856: [
+        website('https://www.eurotunnel.com/fr/', 'Q150'), website('https://www.leshuttle.com/uk-en', 'Q1860'),
+      ] } } },
+    } as never);
+
+    expect((await contentsOf(['Q10257'], hooks())).get('Q10257')?.website).toBe('https://www.leshuttle.com/uk-en');
+  });
+
   it('gives an item with no English article the one in another language the chooser keeps (#1964)', async () => {
     // Fujisan's 1418-006, the Fuji Sengen-jinja Shrine, links a Japanese article alone.
     const shrine = 'https://ja.wikipedia.org/wiki/%E6%9D%B1%E5%8F%A3%E6%9C%AC%E5%AE%AE%E5%86%A8%E5%A3%AB%E6%B5%85%E9%96%93%E7%A5%9E%E7%A4%BE';

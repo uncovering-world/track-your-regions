@@ -4396,7 +4396,10 @@ path needs.
   `GET /:id/locations`) or it is read as a place (`PlaceLinks`): Casa Batlló's own site, on a part of the
   Works of Antoni Gaudí. A part with none links the site's website there. The rule is the one the kinds read it by, declared once (`officialWebsiteOf`,
   `subset/values.ts`): of the best-ranked statements the first that is not a page of the World
-  Heritage Centre, one with an end time only where all of them have ended. The query service states no order among an item's addresses, and Casa Batlló's item
+  Heritage Centre, one with an end time only where all of them have ended. Where that first one says it
+  is in another language (P407) and another says it is in English, the English one is taken (#3754): the
+  Channel Tunnel's are French, Dutch and English, in that order. A first address that says no language
+  stands, since the English one beside it may be another website, as at Chepstow Castle. The query service states no order among an item's addresses, and Casa Batlló's item
   states nine, one a language, so the run reads them in the statements' order from the local Wikidata
   subset (`withWebsites`, `subsetWebsites`), as the kinds do, and a curator's named item is read from
   Wikidata's API, which keeps the order too (`contentsOf`). An item the subset does not keep, and every

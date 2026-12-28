@@ -87,31 +87,46 @@ export function pictureOf(statements: CompactStatement[] | undefined): string | 
   return picturesOf(statements).reduce<string | null>((kept, url) => preferredPicture(kept, url), null);
 }
 
-/** One `P856` address of an item, null where the statement holds none, and whether it carries an end time. */
-export interface StatedWebsite { url: string | null; ended: boolean }
+/** One `P856` address of an item, null where the statement holds none, whether it carries an end time, and the languages it says it is in (`P407`). */
+export interface StatedWebsite { url: string | null; ended: boolean; languages: readonly string[] }
+
+/** English as a statement names it: the language, and its American, British, Canadian and Australian forms. */
+const ENGLISH: ReadonlySet<string> = new Set(['Q1860', 'Q7976', 'Q7979', 'Q44676', 'Q44679']);
 
 /**
- * The official websites among an item's best-ranked `P856` addresses, in the
- * order given: all but the World Heritage Centre's, whose page about a site is
- * never the place's own website. One with an end time counts only where all of
- * them have ended: the Nixon Library's old address (Q1754354) has, and gives way
- * to the one that still stands. The one rule every reader of a website
- * applies, whichever way it reads the item.
+ * The official websites among an item's best-ranked `P856` addresses, the one
+ * a reader takes where nothing is held yet in front and the rest in the order
+ * given: all but the World Heritage Centre's, whose page about a site is never
+ * the place's own website. One with an end time counts only where all of them
+ * have ended: the Nixon Library's old address (Q1754354) has, and gives way to
+ * the one that still stands. The one rule every reader of a website applies,
+ * whichever way it reads the item.
+ *
+ * The one in front is the first given, unless that says it is in another
+ * language and one of the rest says it is in English: the Channel Tunnel's
+ * (Q10257) are French, Dutch and English, in that order. A first address that
+ * says no language stays in front: Chepstow Castle's is its own page, and the
+ * English one after it is the page of the museum in the town.
  */
 function officialWebsitesOf(addresses: readonly StatedWebsite[]): string[] {
   const official = addresses.filter(({ url }) => url && !isWorldHeritageCentreUrl(url));
   const standing = official.filter(({ ended }) => !ended);
-  return (standing.length ? standing : official).map(({ url }) => url!);
+  const counted = standing.length ? standing : official;
+  const english = counted[0]?.languages.length
+    ? counted.find(({ languages }) => languages.some(language => ENGLISH.has(language))) : undefined;
+  return (english ? [english, ...counted.filter(address => address !== english)] : counted).map(({ url }) => url!);
 }
 
-/** The one of them a reader takes where nothing is held yet: the first; null where there is none. */
+/** The one of them a reader takes where nothing is held yet: the one in front; null where there is none. */
 export function officialWebsiteOf(addresses: readonly StatedWebsite[]): string | null {
   return officialWebsitesOf(addresses)[0] ?? null;
 }
 
-/** Every official website an item of the subset states at its best rank (`P856`), in the statements' order. */
+/** Every official website an item of the subset states at its best rank (`P856`), as `officialWebsitesOf` orders them. */
 export function websitesOf(statements: CompactStatement[] | undefined): string[] {
-  return officialWebsitesOf(bestStatements(statements).map(statement => ({ url: textOf(statement.value), ended: hasEnded(statement) })));
+  return officialWebsitesOf(bestStatements(statements).map(statement => ({
+    url: textOf(statement.value), ended: hasEnded(statement), languages: qualifierItemsOf(statement, ['P407']),
+  })));
 }
 
 /** The official website an item of the subset states (`P856`), as `officialWebsiteOf` chooses it. */

@@ -74,6 +74,26 @@ describe('values spelled as the live service spells them (#1459)', () => {
     expect(websitesOf([ended])).toEqual([ended.value]);
   });
 
+  it('takes the English website where the first says it is in another language, and else the first (#3754)', () => {
+    const at = (value: string, ...languages: string[]) => ({ id: value, value, ...(languages.length && { qualifiers: { P407: languages } }) });
+    // The Channel Tunnel's addresses (Q10257): the English one it had has ended.
+    const ended = { id: 'p', value: 'https://www.eurotunnel.com/uk', qualifiers: { P407: ['Q1860'], P582: ['2024-05-08'] } };
+    const french = at('https://www.eurotunnel.com/fr/', 'Q150');
+    const english = at('https://www.leshuttle.com/uk-en', 'Q1860');
+    expect(websiteOf([ended, french, english])).toBe(english.value);
+    expect(websitesOf([ended, french, english])).toEqual([english.value, french.value]);
+    expect(websiteOf([ended, french])).toBe(french.value);
+
+    const british = at('https://castle.example/', 'Q7979');
+    expect(websiteOf([british, english])).toBe(british.value);
+    const bilingual = at('https://castle.example/both', 'Q150', 'Q1860');
+    expect(websiteOf([bilingual, english])).toBe(bilingual.value);
+
+    // Chepstow Castle's own page says no language; the English one is a museum's.
+    const own = at('https://cadw.gov.wales/visit/places-to-visit/chepstow-castle');
+    expect(websiteOf([own, english])).toBe(own.value);
+  });
+
   it('reads an end time of no value as no end, as WDQS writes it with no pq: triple', () => {
     const open = { id: 'e', value: 'Q19675', qualifiers: { P582: [{ novalue: true }] } };
     const unknownEnd = { id: 'f', value: 'Q19675', qualifiers: { P582: [{ somevalue: true }] } };
