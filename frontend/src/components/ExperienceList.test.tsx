@@ -6,7 +6,7 @@
 
 import { useMemo, useState } from 'react';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { Experience } from '../api/experiences';
 import { queryKeys } from '../api/queryKeys';
@@ -42,13 +42,14 @@ const VIENNA = [
 ];
 
 const reader = vi.hoisted(() => ({
-  noLonger: null as object | null, signedIn: true, curates: false, ticked: new Set<number>(), opensOn: null as number | null, seen: [] as number[], retry: null as (() => void) | null, mark: vi.fn(), open: vi.fn(), pins: {} as Record<number, unknown[]>, tickPin: vi.fn(), openPoint: vi.fn(), flyTo: vi.fn(), showView: vi.fn(),
+  noLonger: null as object | null, signedIn: true, curates: false, total: null as number | null, ticked: new Set<number>(), opensOn: null as number | null, seen: [] as number[], retry: null as (() => void) | null, mark: vi.fn(), open: vi.fn(), pins: {} as Record<number, unknown[]>, tickPin: vi.fn(), counts: vi.fn(), openPoint: vi.fn(), flyTo: vi.fn(), showView: vi.fn(),
   close: (() => {}) as () => void, moveMap: (() => {}) as (view: MapView) => void,
 }));
 let context: Record<string, unknown> = {};
+vi.mock('../api/experiences', async (importOriginal) => ({ ...(await importOriginal<object>()), fetchExperienceRegionCounts: reader.counts }));
 vi.mock('../hooks/useExperienceContext', () => ({ useExperienceContext: () => context }));
 vi.mock('../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: reader.signedIn, isCurator: reader.curates, user: null }) }));
-vi.mock('../hooks/useNavigation', () => ({ useNavigation: () => ({ selectedRegion: { id: REGION, name: 'Vienna' } }) }));
+vi.mock('../hooks/useNavigation', () => ({ useNavigation: () => ({ selectedRegion: { id: REGION, name: 'Vienna', worldViewId: 2, parentRegionId: 9 } }) }));
 vi.mock('../hooks/useVisitedExperiences', () => ({
   useVisitedExperiences: () => ({
     visitedStatusOf: (id: number) => (reader.ticked.has(id) ? 'visited' : 'not_visited'), progressOf: () => undefined,
@@ -79,12 +80,14 @@ beforeEach(() => {
   reader.noLonger = null;
   reader.signedIn = true;
   reader.curates = false;
+  reader.total = null;
   reader.ticked.clear();
   reader.opensOn = null;
   reader.retry = null;
   reader.pins = {};
   reader.tickPin.mockClear();
   reader.openPoint.mockClear();
+  reader.counts.mockReset();
   reader.mark.mockClear();
   reader.open.mockClear();
 });
@@ -93,7 +96,7 @@ const nothing = () => {};
 /** A kind none of Vienna's places here is of. */
 const ARCHAEOLOGY = 905;
 const STILL = {
-  experiences: VIENNA, experiencesLoading: false, curatesRegion: true, regionId: REGION,
+  experiences: VIENNA, totalExperiences: VIENNA.length, allKindsCut: false, experiencesLoading: false, curatesRegion: true, regionId: REGION,
   noLonger: { rows: [], open: new Set(), toggle: nothing }, triggerFlyTo: reader.flyTo, tailPoints: {}, tailGrounds: {},
   tail: { counts: [], open: new Set(), places: new Map(), failed: new Set(), toggle: nothing },
   portraits: {
@@ -115,7 +118,7 @@ function Vienna({ experiences, viewBounds, kindId }: { experiences: Experience[]
   reader.close = () => setSelected(null);
   reader.moveMap = setView;
   context = {
-    ...STILL, noLonger: reader.noLonger ?? STILL.noLonger, retryExperiences: reader.retry, experiences, getExperienceById: (id: number) => experiences.find(each => each.id === id), viewBounds: view, showView: reader.showView, openPoint: reader.openPoint, selectedExperienceId: selected, kindTypeIndex: index, kindNarrowings: narrowings, placeFilter: filter,
+    ...STILL, noLonger: reader.noLonger ?? STILL.noLonger, retryExperiences: reader.retry, experiences, totalExperiences: reader.total ?? experiences.length, allKindsCut: reader.total !== null, getExperienceById: (id: number) => experiences.find(each => each.id === id), viewBounds: view, showView: reader.showView, openPoint: reader.openPoint, selectedExperienceId: selected, kindTypeIndex: index, kindNarrowings: narrowings, placeFilter: filter,
     setSelectedExperienceId: (id: number) => { reader.open(id); setSelected(id); },
     setPlaceFilter: (to: Partial<PlaceFilter>) => setFilter(held => ({ ...held, ...to })),
     narrowKind: (name: string, to: Narrowing) => setChosen(held => new Map(held).set(name, to)),
@@ -154,6 +157,19 @@ describe('the places of a region', () => {
     expect(screen.getByRole('menuitemcheckbox', { name: /All kinds/ })).not.toBeChecked();
     fireEvent.click(screen.getByRole('menuitemcheckbox', { name: /All kinds/ }));
     expect(listed()).toHaveLength(5);
+  });
+
+  it('counts each kind as the region holds it where the list ends early, asked only once the menu opens', async () => {
+    reader.total = 9888;
+    reader.counts.mockResolvedValue([{ region_id: REGION, kind_counts: { 2: 68, 4: 4176, 11: 1923 } }]);
+    show();
+    expect(reader.counts).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'All kinds' }));
+    const rows = () => within(screen.getByRole('menu')).getAllByRole('menuitemcheckbox').map(row => row.textContent);
+    // Until they are read, no number rather than how many of a kind the list happens to hold.
+    expect(rows()).toEqual(['All kinds9,888', 'Art Museums', 'Places of worship', "Famous people's places"]);
+    await waitFor(() => expect(rows()).toEqual(['All kinds9,888', 'Art Museums68', 'Places of worship4,176', "Famous people's places1,923"]));
+    expect(reader.counts).toHaveBeenCalledWith(2, 9);
   });
 
   it('offers the people known worldwide with every kind on screen, and not with a kind that is not here', () => {

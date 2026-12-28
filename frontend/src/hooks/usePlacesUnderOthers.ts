@@ -21,3 +21,11 @@ export function usePlacesUnderOthers() {
     countIn: useCallback((kindId: number, by?: ReadonlyMap<string, Narrowing>) => under(kindId, by).size, [under]),
   };
 }
+
+/** How many places the region has: a curator's answer also carries those a curator refused, which are none of them, and a part is counted in its whole (#3268). */
+export function usePlacesHere(): number {
+  const { experiences, totalExperiences, allKindsCut } = useExperienceContext();
+  const { under } = usePlacesUnderOthers();
+  // A region whose list is cut knows only some of its parts, so its total leaves out none.
+  return totalExperiences - (allKindsCut ? 0 : under.size) - experiences.filter(place => place.is_rejected).length;
+}

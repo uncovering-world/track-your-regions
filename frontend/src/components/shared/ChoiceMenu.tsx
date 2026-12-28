@@ -16,6 +16,8 @@ interface ChoiceMenuProps {
   /** What is chosen now, or what the menu holds. */
   label: string;
   options: MenuOption[];
+  /** Told as the menu opens: for a number that is read only then. */
+  onOpen?: () => void;
   /** Drawn in place of the label, which is then only read out: for a row with no room for the word. */
   icon?: ReactNode;
   /** One more thing to do or to choose, set apart under the others. */
@@ -25,7 +27,7 @@ interface ChoiceMenuProps {
 }
 
 /** A button that says what is chosen, over a menu of the choices with how many each holds. */
-export function ChoiceMenu({ label, icon, options, last, sx }: ChoiceMenuProps) {
+export function ChoiceMenu({ label, icon, options, onOpen, last, sx }: ChoiceMenuProps) {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const item = ({ key, label: words, count, on, pick }: MenuOption) => (
     <MenuItem key={key} selected={on} role={on === undefined ? 'menuitem' : 'menuitemcheckbox'} aria-checked={on} onClick={() => { setAnchor(null); pick(); }}>
@@ -44,7 +46,7 @@ export function ChoiceMenu({ label, icon, options, last, sx }: ChoiceMenuProps) 
         title={icon ? label : undefined}
         aria-haspopup="menu"
         aria-expanded={anchor !== null}
-        onClick={event => setAnchor(event.currentTarget)}
+        onClick={event => { setAnchor(event.currentTarget); onOpen?.(); }}
         sx={[icon ? { minWidth: 0, px: 1 } : {}, ...(Array.isArray(sx) ? sx : [sx])]}
       >
         {icon ?? label}
