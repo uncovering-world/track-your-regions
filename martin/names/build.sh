@@ -1,5 +1,5 @@
 #!/bin/sh
-# Work out the names of the water and the land's shapes anew, in about a minute.
+# Work out the names of the water and the land's shapes, and the water's lines, anew, in about a minute.
 #
 #   martin/names/build.sh <a folder for the sources, 40 MB> <a folder for the tiles>
 #
