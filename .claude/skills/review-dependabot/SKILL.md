@@ -207,6 +207,12 @@ gh pr diff <number>
 
 Look at what files changed (typically `package.json` and `package-lock.json`). Note if any other files changed — that's unusual for Dependabot and warrants attention.
 
+**A pull request that moves actions** (`.github/workflows/` alone, the monthly group) is read differently, and §§ 2c and 2d do not apply. No review bot reads it, since it changes the reviewers' own workflows. For each action it moves:
+
+- the new hash is the commit of the version the comment names: `gh api repos/<owner>/<action>/commits/<version> --jq .sha`;
+- the owner is the one it was, and the release notes name no input that is gone and that a workflow here still passes (`grep -rn "<action>@" .github/workflows`);
+- a file besides the workflows is unusual.
+
 #### c. Check how the package is used in the codebase
 
 Search for imports/requires of the package:
