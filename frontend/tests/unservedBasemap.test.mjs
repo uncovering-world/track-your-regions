@@ -1,12 +1,13 @@
 /**
  * No headless run asks a public tile server (#2351): every host outside the
- * maps are drawn from is one Chrome is told does not resolve, and both lanes
- * launch Chrome with that switch.
+ * maps are drawn from is one Chrome is told does not resolve, and every lane
+ * launches Chrome with that switch.
  */
 import { describe, expect, it } from 'vitest';
 import { BASEMAP_STYLE_URL } from '../src/constants/mapStyles';
 import atlasLayers from '../src/components/regionMap/AtlasLayers.tsx?raw';
 import playwrightConfig from '../playwright.config';
+import devicesRunner from '../perf/devices.mjs?raw';
 import lighthouseRunner from '../perf/lighthouse.mjs?raw';
 import {
   NO_UNSERVED_BASEMAP_FLAG, UNSERVED_BASEMAP_HOSTS, withoutUnservedBasemap,
@@ -34,8 +35,8 @@ describe('the basemap no headless run asks', () => {
     }
   });
 
-  it('is on the Lighthouse runner\'s browser', () => {
-    // The runner launches Chrome at import, so its launch is read rather than run.
-    expect(lighthouseRunner).toMatch(/chromeFlags: withoutUnservedBasemap\(budgets\.chromeFlags/);
+  it.each([['Lighthouse', lighthouseRunner], ['devices', devicesRunner]])('is on the %s runner\'s browser', (_name, runner) => {
+    // A runner launches Chrome at import, so its launch is read rather than run.
+    expect(runner).toMatch(/chromeFlags: withoutUnservedBasemap\(budgets\.chromeFlags/);
   });
 });

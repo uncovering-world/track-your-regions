@@ -24,6 +24,7 @@ ratchets instead of aspiring.
 | Lighthouse | LCP, TBT, CLS, TTI, the performance score, and transfer size per resource type, on the map view, Discover, a region's page and an open card, against the **production build** served compressed inside the isolated test stack | `frontend/perf/lighthouse-budgets.json` | CI **Performance (Lighthouse)** job; locally `npm run perf` |
 | Backend latency | p50/p95/max of the hot read endpoints — the by-region experience reads, search and the Martin tile functions — and the bytes each one puts on the wire, in the encoding it puts them there in | — (a measurement, recorded here) | locally `npm run perf:api` against a stack holding the real catalogue — owed on a change to what the probe's reads reach: a module their import closure holds, the schema or the tiles (`npm run gates -- run stack` marks it `run here`; `docs/tech/gates.md` § The tiers lists what that is) |
 | Local run | all three, on the dev stack's production build and its real catalogue: the map view and Discover of the world view the database exposes, and a region's page and an open card in it | `frontend/perf/lighthouse-budgets.local.json` | locally `npm run perf:local` — owed on a change to a module a visitor's first load imports (the entry's imports, lazy ones included, short of the curator's and admin's screens) or to the build's configuration (`npm run gates -- run stack` marks it `run here`; `docs/tech/gates.md` § The tiers) |
+| Played devices | LCP, TBT, TTI, CLS and the bytes of the local run's pages, as on a fast desktop, an inexpensive phone and an inexpensive laptop | — (its figures warn; no gate asks for it) | by hand, `npm run perf:devices` (§ A slow phone and a slow laptop, played) |
 
 Both CI jobs are gates in the map, on the product's input classes (`backend`,
 `web`, `shared`, and for the Lighthouse lane the database, the tiles, the runner
@@ -93,11 +94,10 @@ reading a number:
   first run against real data. `vite preview` still answers
   `Cache-Control: no-cache`, which Lighthouse notes under its diagnostics;
   it is not asserted, and a real host sets its own headers.
-- **Desktop preset.** The product is a desktop map today (native apps are
-  #1182); the mobile preset's 4× CPU slowdown and slow-4G network on a
-  2.8 MB bundle would produce numbers that describe a device the product
-  does not yet address. A mobile matrix is a one-entry change to the
-  budgets file when that changes.
+- **Desktop preset.** Both lanes that judge a change, this one and
+  `perf:local`, measure a fast desktop, and every budget is that desktop's. A
+  phone and a slow laptop are measured by a command of their own, whose
+  figures only warn (§ A slow phone and a slow laptop, played).
 
 The budget syntax is Lighthouse CI's (`"<key>": ["<level>", { <threshold> }]`),
 evaluated by `frontend/perf/assertions.mjs`, so anyone who has read a
@@ -318,6 +318,112 @@ npm run perf:api -- --api http://localhost:3091           # then the same with 3
 
 No catalogue run may be on the database meanwhile (`experience_sync_logs`, `status = 'running'`):
 it loads one side more than the other.
+
+## A slow phone and a slow laptop, played
+
+`npm run perf:devices` (`frontend/perf/devices.mjs`) measures the local run's
+four pages on three profiles, one after another in one browser:
+
+| Profile | Processor | Connection | Where the numbers come from |
+|---|---|---|---|
+| `desktop` | the machine's own, not slowed | 10 Mbps, 40 ms | Lighthouse's desktop preset, as in both lanes |
+| `phone` | `benchmarkIndex` 264 | slow 4G: 1.6 Mbps down, 750 kbps up, 150 ms | the index Chrome's DevTools calibrates its low-tier phone to, a Moto G Power of 2022 ([`CalibrationController.ts`](https://github.com/ChromeDevTools/devtools-frontend/blob/main/front_end/panels/mobile_throttling/CalibrationController.ts)); the screen and the connection of Lighthouse's mobile preset ([its throttling document](https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md)) |
+| `laptop` | `benchmarkIndex` 1000 | 9 Mbps down, 3 up, 100 ms | the lower end of Lighthouse's *Low-End Desktop* class, 1000–1500 (the same document); the connection three users of four do no worse than ([The Performance Inequality Gap, 2026](https://infrequently.org/2025/11/performance-inequality-gap-2026/)) |
+
+The dev stack's frontend has to be in its production shape already
+(`npm run dev:frontend:preview`): the command switches nothing and refuses
+the dev server.
+
+```bash
+npm run perf:devices                                             # every page on every profile, 3 runs each
+npm run perf:devices -- --profiles phone --page /wv/2 --runs 5   # one page as the phone
+npm run perf:devices -- --old http://localhost:5182 --new http://localhost:5181   # two versions
+```
+
+`--world-view`, `--region` and `--experience` name another database's pages,
+as for `perf:local`. The tables are printed, and every run's report and
+`runs.json` are in `frontend/lighthouse-report/devices/`.
+
+**Every run stands for the same device, whichever machine it is made on.** A
+fixed slowdown is relative to the machine: Lighthouse's own 4× makes a
+different phone of each. So the slowdown is worked out from
+the machine's speed. At its start the runner takes Lighthouse's benchmark
+three times and divides the middle reading by the device's index: a
+machine of 3 470 is slowed 13.14× to be the phone, one of 2 400 9.09×. Both
+fall inside the range [Lighthouse's calculator](https://lighthouse-cpu-throttling-calculator.vercel.app/)
+gives for its phone. A machine slower than the device can't play it, and the
+runner says so instead of measuring. The slowdown is one for the whole command:
+worked out again for each run, it went from 7.17× to 16.08× in one set of five,
+which is five different phones. Before each round the speed is read again. When
+it is more than 15 % off, other work holds the machine: the runner waits up to a
+minute, and then names the round as not measured. `benchmarkIndex` and the slowdown stand
+in the table beside each page's figures: the index is the one Lighthouse
+measured in the runs themselves.
+
+**The slowdown is applied in one of two ways**, `--method`:
+
+- `devtools`, the default: the browser slows the page while it loads. Chrome
+  holds up the page's main thread alone. Its workers, which parse the tiles, and
+  the process that draws the map run at the machine's own speed.
+- `simulate`, the lanes' way: the page loads at full speed, and Lighthouse works
+  out how long it would have taken.
+
+The `desktop` profile is always `simulate`, so its figures are the page lane's.
+
+Both ways were run on the dev stack's catalogue in the night to 2026-12-29, five
+runs a page, on b84ee6187 with the measuring machine otherwise idle:
+
+| Page, device | LCP, `devtools` | LCP, `simulate` | TBT, `devtools` | TBT, `simulate` |
+|---|---|---|---|---|
+| World, phone | 5.9 s (5.8–6.0) | 5.1 s (5.1–5.1) | 4.3 s (4.1–4.8) | 34.9 s (33.2–35.1) |
+| Europe, phone | 9.7 s (9.3–9.7) | 8.1 s (7.9–8.1) | 5.1 s (5.0–5.1) | 26.5 s (23.4–28.1) |
+| World, laptop | 1.7 s (1.7–1.8) | 1.5 s (1.5–1.6) | 4.6 s (4.4–4.6) | 14.8 s (14.3–16.3) |
+| Europe, laptop | 4.0 s (3.9–4.0) | 3.1 s (3.0–3.2) | 3.8 s (3.7–3.9) | 11.8 s (11.2–12.2) |
+
+They agree on the main content within a third. On the blocking time they do not:
+`simulate` multiplies the wait for a map drawn in software by the slowdown, and
+two equal versions of Europe on the phone, five runs each, came out 1.7 s apart
+with runs from 24.5 to 32.2 s. A change of less than about 8 s can't be seen
+there, while the five runs of `devtools` lie within 0.1 s of each other. That is
+why `devtools` is the default. Its own pair of equal versions is not measured yet.
+
+**Two versions of a page** are two addresses that both serve a production
+build. Serve both the same way, since a proxy in front of one side alone would
+be measured as its slowness:
+
+```bash
+npm run dev:frontend:branch:built                    # in the branch's checkout: its build on 5181
+BRANCH_PORT=5182 npm run dev:frontend:branch:built   # in a worktree of main: main's build on 5182
+```
+
+The two take turns, and the one that went first goes second in the next round.
+The table gives each
+version's median with its lowest and highest run, the difference, and one word:
+*apart* when every run of one version is above every run of the other, *overlap*
+when they mix. With three runs a side, two equal versions still come out *apart*
+on one line in ten, and with five on one in 126, so a difference to act on is
+measured with `--runs 5`.
+
+**What decides and what warns.** The budgets of the two lanes decide, and
+nothing about them depends on this command. All its figures warn. A median over
+the value published as good for a visitor is marked `(!)`: 2.5 s to the main
+content and 0.1 of jumps ([web.dev](https://web.dev/articles/defining-core-web-vitals-thresholds)),
+200 ms without an answer while loading ([web.dev](https://web.dev/articles/tbt)).
+The command fails only when something it was asked for was not measured. Limits
+for these profiles are #3718's.
+
+**What it does not say:**
+
+- **How far a played device is from a real one.** Not checked against a real
+  phone yet (#3717).
+- **What the map costs on a device's graphics chip.** The browser draws in
+  software, on the processor, as in both lanes, and a phone and a laptop have
+  a chip that takes this work over. `simulate` multiplies the time the page
+  waits for that drawing by the slowdown as well, so the blocking time of a
+  page with a map is probably too high there. By how much can't be told
+  without a browser that uses a chip. Two versions that draw the same map can
+  be compared. A version that draws more on the map can't be judged here.
+- **Memory, heat and a battery saver**, which slow a real phone further.
 
 ## Baseline
 
@@ -741,7 +847,7 @@ Chrome with an integrated chip (Radeon 890M), on the dev stack's data the same d
 
 The lane draws in software, so its lines for the map's pages are set from this
 map's own figures and watch for the next growth. Whether the map is quick enough is
-judged with a chip (#3692). A slow laptop and a real phone are not measured yet (#3717).
+judged with a chip (#3692). A real phone is not measured yet (#3717).
 #3718 judges these lines again, with what makes the pages heavy.
 
 ### A region's header paints before its map starts — 2026-12-14
@@ -1757,8 +1863,8 @@ The rule:
   baselines in the table above were measured with Lighthouse 13.4.1 driving
   the Chromium of `mcr.microsoft.com/playwright:v1.58.2-jammy`.
 - **No run fetches the basemap** (#2351). OpenFreeMap serves everybody for
-  free, which no test run should lean on, so the Lighthouse
-  runner, in CI and in `perf:local`, launches Chrome with its host
+  free, which no test run should lean on, so every headless
+  runner launches Chrome with its host
   unresolvable (`withoutUnservedBasemap`, `frontend/tests/unservedBasemap.mjs`),
   as the Playwright specs do. A request fails on the machine with
   `net::ERR_NAME_NOT_RESOLVED` and brings no bytes, and the maps draw the
@@ -1864,7 +1970,9 @@ What the lane does not measure, by design or not yet:
 - **Field data.** Everything here is lab data on one machine class; there
   is no real-user monitoring, and there is no production host to attach
   one to (#585).
-- **Mobile.** Desktop preset only, see above.
+- **A real phone or laptop.** The slow devices are played by a browser and
+  have not been checked against a real one yet, and no lane that judges a
+  change measures them (§ A slow phone and a slow laptop, played).
 - **A loaded region, in CI.** The fixture is three experiences; the lane
   sees the shell. The local run sees the real catalogue on one machine;
   #647 brings production-like data to CI (a scaled fixture on pull

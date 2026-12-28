@@ -1251,6 +1251,8 @@ stack's, or 5174, the isolated test stack's — and `BRANCH_API`, `BRANCH_MARTIN
 name another backend, tile server and origin (`frontend/vite.branch.config.ts`).
 It reads and writes the stack's database like the stack's own frontend: look, do not answer, on a
 branch whose writes are not merged. Stop the server and the tunnel once the screenshots are taken.
+`npm run dev:frontend:branch:built` serves the branch's production build at the same address, which is
+what its speed is measured on (`docs/tech/performance.md` § A slow phone and a slow laptop, played).
 
 A branch whose frontend reads a field or a shape that only its own backend sends cannot be looked at
 against the stack's backend, which serves main: the screen fails or draws nothing. Such a branch is
@@ -1611,6 +1613,7 @@ npm run perf:size      # build the frontend, check the entry chunk and each name
 npm run perf           # Lighthouse against the production build on the isolated test stack (the fixture)
 npm run perf:api       # p50/p95 of the hot read endpoints against a running stack (a measurement, not a gate)
 npm run perf:local     # all of the above on the dev stack and its real catalogue - owed on a change to what the browser loads
+npm run perf:devices   # the same pages as on an inexpensive phone and laptop, played; two versions with --old and --new. Its figures only warn
 ```
 
 **A visitor downloads the shell, not the whole application** (#643). The
