@@ -28,7 +28,7 @@ import {
   type ResetPasswordInput,
 } from '../api/auth';
 import {
-  getAccessToken as getGlobalAccessToken, getHeldAccount, setAccessToken as setGlobalAccessToken, refreshSession, renewed,
+  getAccessToken as getGlobalAccessToken, getHeldAccount, setAccessToken as setGlobalAccessToken, readToEnd, refreshSession, renewed,
   setHeldAccount, setRefreshSuccessListener,
 } from '../api/fetchUtils';
 import { queryKeys } from '../api/queryKeys';
@@ -362,6 +362,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (response.status === 401) {
       const refreshed = await silentRefresh();
       if (refreshed) {
+        void readToEnd(response);
         headers.set('Authorization', `Bearer ${accessToken}`);
         response = await fetch(url, { ...options, headers });
       }

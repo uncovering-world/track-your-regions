@@ -43,16 +43,19 @@ function Tab() {
 }
 
 let refresh: () => unknown;
+/** The body of a call's own 401, where it is read only to end the request. */
+const dropped = vi.fn(async () => new ArrayBuffer(0));
 beforeEach(() => {
   // The first silent refresh finds no session; later ones answer as the case says.
   refresh = () => ({ ok: false, status: 401, json: async () => ({}) });
   vi.stubGlobal('fetch', vi.fn(async (url: string) => (String(url).endsWith('/api/auth/refresh')
     ? refresh()
-    : { ok: false, status: 401, json: async () => ({ error: 'Invalid or expired token' }) })));
+    : { ok: false, status: 401, json: async () => ({ error: 'Invalid or expired token' }), arrayBuffer: dropped })));
 });
 
 afterEach(() => {
   setAccessToken(null);
+  dropped.mockClear();
   vi.unstubAllGlobals();
 });
 
@@ -106,5 +109,10 @@ describe('a failed silent refresh (#2506)', () => {
     await signedInThenRefreshed(() => ({ ok: true, status: 200, json: async () => traveller(7, 'renewed') }));
     expect(auth.user?.id).toBe(7);
     expect(getAccessToken()).toBe(token(7, 'renewed'));
+  });
+
+  it("renewed inside the hook's own fetch: the 401 before the retry is read to its end", async () => {
+    await signedInThenRefreshed(() => ({ ok: true, status: 200, json: async () => traveller(7, 'renewed') }), 'authFetch');
+    expect(dropped).toHaveBeenCalledOnce();
   });
 });

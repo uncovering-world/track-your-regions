@@ -68,6 +68,19 @@ async function oneTabAtATime<T>(renew: () => Promise<T>): Promise<T> {
 }
 
 /**
+ * Reads an answer nobody needs to its end. A request ends for the browser only
+ * once its body is read: left unread, it holds a connection to the server open.
+ * Never waited for, and a body that fails to arrive changes nothing.
+ */
+export async function readToEnd(response: Response): Promise<void> {
+  try {
+    await response.arrayBuffer();
+  } catch {
+    // The status was the answer; the body only had to stop.
+  }
+}
+
+/**
  * Centralized token refresh — deduplicates concurrent calls across the entire app,
  * and takes its turn among the browser's tabs (`oneTabAtATime`).
  * Both apiFetch and useAuth must use this to prevent token rotation race conditions
@@ -91,6 +104,7 @@ export async function refreshSession(): Promise<SessionStarted | RefreshFailed> 
         onRefreshSuccess?.(data);
         return data;
       }
+      void readToEnd(response);
       return { failed: response.status === 401 ? 'refused' : 'unreachable' };
     } catch {
       return { failed: 'unreachable' };
@@ -342,11 +356,15 @@ async function authFetchParsed<T>(url: string, options: RequestInit | undefined,
     // A refused refresh ends the session: the app leaves the signed-in state.
     // An unreachable one says nothing of it, so the traveller stays signed in
     // and the call says why nothing was done (#2506).
-    if (result.failed === 'unreachable') throw new ApiError(SESSION_UNREACHABLE, 503, undefined, 'SESSION_UNREACHABLE');
+    if (result.failed === 'unreachable') {
+      void readToEnd(response);
+      throw new ApiError(SESSION_UNREACHABLE, 503, undefined, 'SESSION_UNREACHABLE');
+    }
     window.dispatchEvent(new CustomEvent('auth:session-expired'));
     return parseJsonResponse<T>(response, noContent);
   }
 
+  void readToEnd(response);
   refuseAnotherAccount(madeAs);
   const retryResponse = await fetch(url, { ...options, headers: buildJsonHeaders(options) });
   return parseJsonResponse<T>(retryResponse, noContent);
