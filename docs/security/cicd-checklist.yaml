@@ -10,13 +10,15 @@
 #
 # The repository's settings are not files, so a row that rests on one says how it was read.
 # R is repos/uncovering-world/track-your-regions; every read below is `gh api`.
+# An audit reads each again, and brings SECURITY.md § The outside services that reach the
+# repository into step with it: the apps, the webhooks, the secrets and their dates.
 
 meta:
   standard: "OWASP Top 10 CI/CD Security Risks"
   edition: "CICD-SEC-1 to CICD-SEC-10, as of 2025-11-03"
   url: "https://owasp.org/www-project-top-10-ci-cd-security-risks/"
   last_audit: "2026-12-22"
-  result: "28 rows: 13 pass, 11 partial, 3 fail, 1 n/a. Every partial and fail names its issue: #2898, #2901 or #3385, which this audit filed."
+  result: "28 rows: 20 pass, 6 partial, 1 fail, 1 n/a. Every partial and fail names its issue: #2898, #2901 or #3385. Rows of #3385 read again on 2026-12-28."
 
 items:
 
@@ -58,14 +60,14 @@ items:
       notes: "Two lockfiles and martin/ground/requirements.txt name every library with its hashes, and every install refuses one they do not name (ADR-0297). pip-audit is a gate."
     updates:
       status: pass
-      notes: "Dependabot's alerts and security updates are on (R: security_and_analysis, R/automated-security-fixes), so a hole in an npm or pip package opens a pull request by itself. Its version updates cover one action alone, anthropics/claude-code-action (.github/dependabot.yml); what it leaves out is under actions below. Claude Code, which the two review workflows download as a binary from downloads.claude.ai, is one named version held to a committed SHA-256 and moves by hand (#3357)."
+      notes: "Dependabot's alerts and security updates are on (R: security_and_analysis, R/automated-security-fixes), so a hole in an npm or pip package opens a pull request by itself. Its version updates cover every action, in one grouped pull request a month (.github/dependabot.yml), which neither review workflow reviews since it changes them: it is read by /review-dependabot. Claude Code, which the two review workflows download as a binary from downloads.claude.ai, is one named version held to a committed SHA-256 and moves by hand (#3357)."
     install_scripts:
       status: pass
       notes: "Off in the three npm trees that hold a package with one (.npmrc), and `security:deps` stops a package that gains one (ADR-0297). pip installs wheels alone, which run nothing."
     actions:
       status: partial
       issue: "#3385"
-      notes: "Pinned by commit: docker/login-action, anthropics/claude-code-action. On a tag that can be moved: GitHub's own checkout, setup-node, setup-python, cache and upload-artifact. Any action may be used (R/actions/permissions: allowed_actions all, sha_pinning_required false)."
+      notes: "Every action is pinned by commit, GitHub's own among them, and a comment names its version. Left for the maintainer: the repository's settings still allow any action and one that is not pinned (R/actions/permissions: allowed_actions all, sha_pinning_required false)."
     images:
       status: pass
       notes: "Each scanner and linter a gate runs in Docker is pinned by digest. The bases of the images the stack builds are row D13_supply_chain of container-checklist.yaml."
@@ -101,35 +103,29 @@ items:
       status: pass
       notes: "gitleaks is a gate over every tracked file (ADR-0108); GitHub's secret scanning and push protection are on, with no open alert."
     unused:
-      status: fail
-      issue: "#3385"
-      notes: "SEMGREP_APP_TOKEN, set in December 2023, is read by no workflow since the one that used it was removed: Semgrep runs from a pinned image and needs no login."
+      status: pass
+      notes: "Every secret is read by a workflow: CLAUDE_CODE_OAUTH_TOKEN, DOCKERHUB_TOKEN and DOCKERHUB_USER, in the Actions and the Dependabot stores (R/actions/secrets, R/dependabot/secrets). SEMGREP_APP_TOKEN, which nothing read, was removed on 2026-12-28."
     rotation:
-      status: partial
-      issue: "#3385"
-      notes: "CLAUDE_CODE_OAUTH_TOKEN is from May 2026 and DOCKERHUB_TOKEN from October 2026 (R/actions/secrets, dates alone). No rule says when either is replaced."
+      status: pass
+      notes: "Each token is replaced within a year of its date, and at once when it may have leaked (SECURITY.md § The outside services that reach the repository, which holds the dates). The next is CLAUDE_CODE_OAUTH_TOKEN, by May 2027."
 
   SEC07_configuration:
     desc: "The systems of the pipeline are configured on purpose, and the settings are looked at again"
     settings:
-      status: partial
-      issue: "#3385"
-      notes: "The settings that decide a row are read in this file. Left from earlier experiments: two disabled rulesets, an environment called copilot that nothing deploys to, and a workflow GitHub lists as active whose file is not on main (Probe concurrency)."
+      status: pass
+      notes: "The settings that decide a row are read in this file, and /security-audit cicd reads them again. The two disabled rulesets and the empty copilot environment were removed on 2026-12-28. GitHub still lists a workflow called Probe concurrency; its file is on no branch, so nothing can start it."
     code_scanning:
-      status: partial
-      issue: "#3385"
-      notes: "CodeQL's default setup reads the workflows, the TypeScript and the Python on every pull request and weekly on main (R/code-scanning/default-setup), with no open alert. It is not one of the nine required checks, so a merge waits for it only because docs/tech/gates.md § Before merging says so."
+      status: pass
+      notes: "CodeQL's default setup reads the workflows, the TypeScript and the Python on every pull request and weekly on main (R/code-scanning/default-setup), with no open alert. It is not a required check on purpose: the default setup does not run on a merge group (on 2026-12-28 the last 100 merge-group runs were all CI's), so the queue would wait for a check that never comes. A session merges only when every check on the pull request's head is green, CodeQL's among them (docs/tech/gates.md § Before merging)."
 
   SEC08_third_parties:
     desc: "Every outside service that reaches the repository is known, used, and holds what it needs"
     apps:
-      status: partial
-      issue: "#3385"
-      notes: "Four apps are installed on every repository of the organisation: Claude (reviews), CodeRabbit (reviews), DCO (the sign-off check) and ChatGPT Codex. The reviewers' part is agentic-checklist.yaml's; nothing says who else is asked before an app is added."
+      status: pass
+      notes: "Four apps are installed: Claude, CodeRabbit, DCO and ChatGPT Codex. What each is for and may do is in SECURITY.md § The outside services that reach the repository. The organisation has one member, its owner, so nobody else can add one."
     webhooks:
-      status: fail
-      issue: "#3385"
-      notes: "One webhook, set in November 2023, still sends every push and pull request to Snyk, which no document of the project names as used."
+      status: pass
+      notes: "None (R/hooks). The one that sent every push to Snyk was removed on 2026-12-28."
 
   SEC09_artifact_integrity:
     desc: "What is built is what is run, and it can be proved"
@@ -144,6 +140,5 @@ items:
   SEC10_logging:
     desc: "What happens in the pipeline is recorded, and somebody would notice"
     logs:
-      status: partial
-      issue: "#3385"
-      notes: "GitHub keeps each run's log for seven days (R/actions/permissions/artifact-and-log-retention) and the organisation's audit log for 180. The merge queue leaves a check run on every commit. A failed run on main is noticed because a session watches for it: GitHub mails the account that started the run, and nobody else."
+      status: pass
+      notes: "GitHub keeps each run's log for seven days (R/actions/permissions/artifact-and-log-retention) and the organisation's audit log for 180. The merge queue leaves a check run on every commit. A failed run on main is noticed by the session that keeps the dev stack, which looks at main's runs (.claude/skills/syncer/SKILL.md), and GitHub mails the account that started the run."

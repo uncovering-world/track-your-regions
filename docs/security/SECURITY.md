@@ -192,7 +192,7 @@ settings through the public `GET /api/site`, which answers those four and no oth
     - **Comments it weighs.** Replies and round dispositions count only from the PR's author, an account whose effective permission is write or above, or a named review bot.
     - **Tools and audit.** Its tools are its four commands in `--allowedTools`, the inline comment tool and the action's read tools, with the raw `gh pr`, `gh issue` and `gh api` forms denied, under `--permission-mode default`, which refuses a call no rule covers rather than put it to the classifier of auto mode, the action's default (#2897). Secrets are scrubbed from its subprocesses (`CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`), on a best-effort basis, as the action states it, and each command runs in a bubblewrap sandbox with a PID namespace of its own; the job installs bubblewrap and socat for it, since the action installs them only for `allowed_non_write_users`, and the job starts the sandbox once before the model runs, so a review whose sandbox cannot start fails rather than run with no Bash command at all. Every run lists the tools it reached for when the action wrote its execution log, which it writes on a best-effort basis, and says so when it did not. A run that reviewed nothing fails.
   - **The Dependabot reviewer** (`.github/workflows/claude-dependabot.yml`) runs only on PRs authored by `dependabot[bot]` (`allowed_bots`). It reads the release notes in the PR body, which the upstream project writes, as data, and it may only comment. Its job token holds `contents: read`, `pull-requests: read`, `actions: read` and `id-token: write`. Its App token's contents permission is narrowed to read as the reviewer's is, and that it only comments is held by its tool allowlist: the inline comment tool and `review-pr`, the same command the reviewer's job writes, written by its own step from main's copy of the workflow, which views, diffs and comments on that pull request alone and lets no `--jq` expression that names the environment reach gh (#2917). The raw `gh pr`, `gh issue` and `gh api` forms are denied, under `--permission-mode default`, so Edit and Write, which no rule names, are refused rather than allowed by tag mode's default. It lists the tools it reached for as the reviewer does. A Dependabot pull request that moves this workflow's pinned action is not reviewed, since the token exchange refuses a changed workflow, and its run warns so. Merging a dependency stays a person's act (`/review-dependabot`).
-  - **Both workflows** pin `anthropics/claude-code-action` by commit, and Dependabot's `github-actions` updates move the pin (`.github/dependabot.yml`, which lists that action alone). While the pinned release installs a Claude Code older than the model needs, each job downloads one named version from Anthropic's release bucket, checks its SHA-256 and hands it to the action (`path_to_claude_code_executable`); that version and its checksum move by hand, in a reviewed pull request (#3357).
+  - **Both workflows** pin `anthropics/claude-code-action` by commit, as every workflow pins every action, and Dependabot moves the pins in one grouped pull request a month (`.github/dependabot.yml`). While the pinned release installs a Claude Code older than the model needs, each job downloads one named version from Anthropic's release bucket, checks its SHA-256 and hands it to the action (`path_to_claude_code_executable`); that version and its checksum move by hand, in a reviewed pull request (#3357).
     - A run is stopped by cancelling it.
     - The agent is stopped by disabling the workflow (`gh workflow disable`).
     - It is stopped for good by revoking `CLAUDE_CODE_OAUTH_TOKEN` in both the Actions and the Dependabot secret stores, and by suspending the Claude GitHub App's installation.
@@ -203,6 +203,28 @@ settings through the public `GET /api/site`, which answers those four and no oth
     - memory writes are unreviewed (#2902);
     - sessions run unsandboxed on the host (#2903).
   - **CodeRabbit** (`coderabbitai[bot]`) is a third-party reviewer configured outside the repository. Its comments are a reviewer's comments, verified against the code before they are acted on (`/pr-create` § 8).
+
+### The outside services that reach the repository
+
+Read from GitHub on 2026-12-28. There is no webhook and no deploy key. The organisation has one member, its
+owner, who alone can add an app, a webhook or a secret; whoever adds one adds its line here in the same week.
+`/security-audit cicd` reads the settings again and corrects this list.
+
+| App | What it is for | What it may write |
+|---|---|---|
+| Claude | Reviews pull requests (`claude-review.yml`, `claude-dependabot.yml`) | Code, workflows, runs, issues, pull requests, discussions, checks, hooks, new repositories. The two workflows narrow its token to reading code (above) |
+| CodeRabbit | The second review of a pull request | Code, workflows, issues, pull requests, checks, commit statuses |
+| ChatGPT Codex | Codex's own work on the repository, started from ChatGPT | Code, workflows, runs, issues, pull requests |
+| DCO | The check that every commit is signed off | Checks |
+
+| Secret | What reads it | Set | Replaced by |
+|---|---|---|---|
+| `CLAUDE_CODE_OAUTH_TOKEN` | The two review workflows | May 2026 | May 2027 |
+| `DOCKERHUB_TOKEN`, with `DOCKERHUB_USER` | CI, to pull images past Docker Hub's anonymous limit | October 2026 | October 2027 |
+
+Both are kept twice, in the Actions and the Dependabot secret stores, and are replaced in both. **A token is
+replaced within a year of the day it was set**, and at once when it may have been read by somebody else, when
+the service that issued it says so, or when what reads it changes. One that nothing reads any more is removed.
 
 ## Current Security Stack
 
