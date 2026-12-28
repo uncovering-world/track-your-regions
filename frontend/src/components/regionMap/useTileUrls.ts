@@ -82,6 +82,10 @@ export function useTileUrls(
     return `${MARTIN_URL}/tile_region_islands/{z}/{x}/{y}?${scope}${parentParam}&_v=${tileVersion}`;
   }, [isCustomWorldView, selectedWorldViewId, waiting, viewingRegionId, tileVersion]);
 
+  // The smallest regions, for the visited ones the open level draws no shape for.
+  const leafUrl = isCustomWorldView && selectedWorldViewId && !waiting
+    ? `${MARTIN_URL}/tile_world_view_all_leaf_regions/{z}/{x}/{y}?world_view_id=${selectedWorldViewId}&_v=${tileVersion}` : null;
+
   // Root regions border overlay URL (only at root level for hover highlighting)
   const rootRegionsBorderUrl = useMemo(() => {
     if (!isCustomWorldView || !selectedWorldViewId || waiting) return null;
@@ -128,5 +132,5 @@ export function useTileUrls(
     return layers;
   }, [isCustomWorldView, selectedWorldViewId, breadcrumbs, hasSubregions, tileVersion]);
 
-  return { tileUrl, islandTileUrl, rootRegionsBorderUrl, contextLayers };
+  return { leafUrl, tileUrl, islandTileUrl, rootRegionsBorderUrl, contextLayers };
 }

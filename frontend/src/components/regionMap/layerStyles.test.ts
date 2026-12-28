@@ -110,7 +110,7 @@ describe('regionFillPaint', () => {
     const expr = JSON.stringify(paint!['fill-opacity']);
     expect(expr).toContain('["==",["feature-state","visited"],"counted"]');
     expect(expr).toContain('["==",["feature-state","visited"],"somewhere"]');
-    expect(JSON.stringify(paint!['fill-color'])).toContain('["any",["==",["feature-state","visited"],"counted"],["==",["feature-state","visited"],"somewhere"]],' + JSON.stringify(MAP.light.been));
+    expect(JSON.stringify(paint!['fill-color'])).toContain('["any",["==",["feature-state","visited"],"counted"],["==",["feature-state","visited"],"somewhere"],["==",["feature-state","visited"],"holds"]],' + JSON.stringify(MAP.light.been));
   });
 
   it('uses -1 as fallback selectedId when undefined', () => {

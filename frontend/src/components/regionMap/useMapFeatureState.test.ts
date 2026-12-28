@@ -52,7 +52,7 @@ function renderState(
   map: ReturnType<typeof makeMap>['map'],
   mapLoaded = true,
   tileUrl: string | null = 'http://martin.test/tiles/{z}/{x}/{y}',
-  visitStates?: Map<number, RegionVisitHow>,
+  visitPaint?: Map<number, RegionVisitHow>,
 ) {
   hoverActions = null;
   const mapRef = { current: { getMap: () => map } as unknown as MapRef };
@@ -63,14 +63,14 @@ function renderState(
         mapLoaded,
         isCustomWorldView: true,
         isExploring: false,
-        visitStates: states,
+        visitPaint: states,
         sourceLayerName: 'regions',
         tileUrl: url,
         viewingRegionId: 'all-leaf',
         contextLayerCount: 0,
       }),
     {
-      initialProps: { url: tileUrl, states: visitStates } as { url: string | null; states?: Map<number, RegionVisitHow> },
+      initialProps: { url: tileUrl, states: visitPaint } as { url: string | null; states?: Map<number, RegionVisitHow> },
       // The hover arrives from the region hover store's subscription now, so
       // the hook needs the provider even where a test never hovers anything.
       wrapper: ({ children }: { children: ReactNode }) =>
