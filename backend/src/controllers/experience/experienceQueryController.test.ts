@@ -428,7 +428,8 @@ describe('lifecycle visibility across the read paths', () => {
         // The tail's count reads the places the list leaves out (ADR-0172),
         // which are offered and not shown; a kind's section, the memberships
         // its rule holds (`noLongerSql`, offered among them).
-        const tail = /FROM membership_crowding c\s+JOIN/.test(sql);
+        // So does the count of the region's works, which hang in a crowded-out museum all the same.
+        const tail = /FROM membership_crowding c\s+JOIN/.test(sql) || sql.includes('experience_treasures held');
         const section = sql.includes(noLongerSql('sm', TODAY));
         const place = tail ? placeOfferedSql('e') : placeFragment(shows, name);
         if (section) expect(sql).toContain(membershipAdmittedSql('sm'));

@@ -3432,6 +3432,12 @@ export interface PastRegionListResponse {
      * @maximum 9007199254740991
      */
   offset: number;
+  /**
+     * How many works the places of the region show today; only where the whole list is asked for from its start.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  worksTotal?: number;
   /** Only for a curator or admin: whether their scope reaches this region, which its own actions (add a place, put a refused one back) need (#613). */
   curatesRegion?: boolean;
   /** Each kind's section of what a list kept outside the catalogue listed only after the year read, by kind and then name: Machu Picchu under Peru's World Heritage Sites as of 1980. */
@@ -4206,6 +4212,12 @@ export interface ExperiencesByRegionResponse {
      * @maximum 9007199254740991
      */
   offset: number;
+  /**
+     * How many works the places of the region show today; only where the whole list is asked for from its start.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  worksTotal?: number;
   /** Only for a curator or admin: whether their scope reaches this region, which its own actions (add a place, put a refused one back) need (#613). */
   curatesRegion?: boolean;
 }
@@ -6057,6 +6069,7 @@ export interface RegionWork {
   image_credit: ImageCredit | null;
   image_shape?: ImageShape;
   wikipedia_url: WorkArticle | null;
+  is_iconic: boolean;
   /** The region's places that show it, by name, never empty: The Great Wave in Vienna is at the MAK. A museum outside the region that shows it too is not named here. */
   shown_at: RegionWorkShownAtItem[];
 }
@@ -6080,7 +6093,7 @@ export interface RegionWorkVenue {
 }
 
 /**
- * A page of the works a region's places show, the best known first.
+ * A page of the works a region's places show: the famous ones first, the best known of each first.
  */
 export interface RegionWorksResponse {
   works: RegionWork[];
@@ -6090,6 +6103,12 @@ export interface RegionWorksResponse {
      * @maximum 9007199254740991
      */
   total: number;
+  /**
+     * How many of those are famous (`is_iconic`); they come first.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  famous: number;
   /** Every place of the region that shows a work, the richest first, whatever was asked of the works. */
   venues: RegionWorkVenue[];
 }
@@ -20349,7 +20368,7 @@ export const getGetExperiencesByRegionByRegionIdWorksUrl = (regionId: number,
 
 /**
  * A signed-in caller may get a different answer.
- * @summary List the works a region's places show, subregions included, the best known first
+ * @summary List the works a region's places show, subregions included, the famous first and the best known of each
  */
 export const getExperiencesByRegionByRegionIdWorks = async (regionId: number,
     params?: GetExperiencesByRegionByRegionIdWorksParams, options?: Parameters<typeof apiFetch>[1]): Promise<RegionWorksResponse> => {

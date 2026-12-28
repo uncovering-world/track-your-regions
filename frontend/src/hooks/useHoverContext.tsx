@@ -94,6 +94,8 @@ export interface HoverState {
   /** For an object with several places: which one, so the ring lands on it. */
   hoveredLocationId: number | null;
   hoverSource: 'marker' | 'list' | null;
+  /** Places marked together, none of them the one hovered: those that show the work pointed at. */
+  hoveredTogether: readonly number[];
   hoverPreview: HoverPreview | null;
 }
 
@@ -107,13 +109,18 @@ interface HoverContextType {
   store: HoverStore;
   setHoveredFromMarker: (experienceId: number | null, locationId?: number | null) => void;
   setHoveredFromList: (experienceId: number | null, locationId?: number | null) => void;
+  /** Marks several places at once: no one of them is meant, so none shows its card. */
+  setHoveredTogether: (experienceIds: readonly number[]) => void;
   setHoverPreview: (preview: HoverPreview | null) => void;
 }
+
+const NOTHING: readonly number[] = [];
 
 const EMPTY_HOVER: HoverState = {
   hoveredExperienceId: null,
   hoveredLocationId: null,
   hoverSource: null,
+  hoveredTogether: NOTHING,
   hoverPreview: null,
 };
 
@@ -144,6 +151,7 @@ export function HoverProvider({ children }: { children: ReactNode }) {
         hoveredExperienceId: experienceId,
         hoveredLocationId: locationId,
         hoverSource: experienceId ? source : null,
+        hoveredTogether: NOTHING,
         // Leaving an object takes its card with it; the marker path sets a new
         // preview of its own in the same gesture.
         hoverPreview: experienceId ? prev.hoverPreview : null,
@@ -152,6 +160,7 @@ export function HoverProvider({ children }: { children: ReactNode }) {
         next.hoveredExperienceId === prev.hoveredExperienceId
         && next.hoveredLocationId === prev.hoveredLocationId
         && next.hoverSource === prev.hoverSource
+        && next.hoveredTogether === prev.hoveredTogether
         && next.hoverPreview === prev.hoverPreview
       ) return;
       emit(next);
@@ -167,6 +176,9 @@ export function HoverProvider({ children }: { children: ReactNode }) {
       },
       setHoveredFromMarker: (experienceId, locationId = null) => setHovered('marker', experienceId, locationId),
       setHoveredFromList: (experienceId, locationId = null) => setHovered('list', experienceId, locationId),
+      setHoveredTogether: (experienceIds) => {
+        if (stateRef.current.hoveredTogether !== experienceIds) emit({ ...EMPTY_HOVER, hoverSource: 'list', hoveredTogether: experienceIds });
+      },
       setHoverPreview: (preview) => {
         const prev = stateRef.current;
         if (prev.hoverPreview === preview) return;
@@ -209,7 +221,7 @@ export function useHoverSelector<T>(selector: (state: HoverState) => T): T {
  * *What* is hovered — the object, the place, and where the hover came from —
  * for the two things that answer a hover outside of a render. Called once on
  * subscribing, so a hover already standing is not missed, and then only when
- * that triple actually changes.
+ * one of those actually changes.
  *
  * The narrowing is not an optimisation. `ExperienceMarkers` answers a hover by
  * writing the preview card's contents, so a subscriber woken by *any* change
@@ -229,6 +241,7 @@ export function subscribeToHoverTarget(
       next.hoveredExperienceId === seen.hoveredExperienceId
       && next.hoveredLocationId === seen.hoveredLocationId
       && next.hoverSource === seen.hoverSource
+      && next.hoveredTogether === seen.hoveredTogether
     ) return;
     seen = next;
     listener(next);

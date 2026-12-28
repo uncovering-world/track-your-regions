@@ -45,6 +45,8 @@ interface ExperienceContextType {
   /** Whether the caller may curate the region itself — add to it, see what it rejected (#613). */
   curatesRegion: boolean;
   totalExperiences: number;
+  /** How many works the region's places show; unknown until its list has come. */
+  worksTotal: number | undefined;
   /** Where the list the reader asked for ends before the region does and the map shows more than it holds: how much of it is here. */
   listCut: { shown: number; total: number; zoomReads: boolean; kindChosen: boolean; retry: (() => void) | null } | null;
   /** The list the reader asked for holds fewer places than there are. */
@@ -389,6 +391,7 @@ export function ExperienceProvider({ regionId, isExploring, listsWorks = false, 
     retryExperiences,
     curatesRegion: data?.curatesRegion ?? false,
     totalExperiences: data?.total || 0,
+    worksTotal: data?.worksTotal,
     listCut,
     regionCut,
     allKindsCut,

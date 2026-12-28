@@ -454,6 +454,23 @@ describe('what the box of holdings is called', () => {
     expect(screen.getByRole('region', { name: 'Notable works' })).toBeInTheDocument();
   });
 
+  it('counts the famous of all it lists, not of those the traveller saw', () => {
+    const works = [work({ id: 1, is_iconic: true }), work({ id: 2, name: 'Code of Hammurabi', is_iconic: true }), work({ id: 3, name: 'A bowl' })];
+    const { unmount } = renderList(works);
+    expect(screen.getByText('3 in all, 2 of them famous')).toBeInTheDocument();
+    unmount();
+
+    signedIn = true;
+    viewed.add(3);
+    try {
+      renderList(works);
+      expect(screen.getByText('You saw 1 of 3. Famous: 2')).toBeInTheDocument();
+    } finally {
+      signedIn = false;
+      viewed.clear();
+    }
+  });
+
   it('says works where no kind came with the row', () => {
     renderList();
 

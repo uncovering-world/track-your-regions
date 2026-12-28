@@ -238,7 +238,7 @@ export async function fetchRegionTail(
   return { ...tail, experiences: tail.experiences.map(withFilePage) } as RegionTailResponse;
 }
 
-/** A page of the works a region's places show, subregions included, the best known first. */
+/** A page of the works a region's places show, subregions included, the famous first and the best known of each. */
 export async function fetchRegionWorks(
   regionId: number, { venueId, search, offset }: { venueId: number | null; search: string; offset: number },
 ) {

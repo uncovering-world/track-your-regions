@@ -1,4 +1,4 @@
-import { createContext, Fragment, use, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { createContext, Fragment, use, useEffect, useRef, useState, type DOMAttributes, type ReactNode, type RefObject } from 'react';
 import { Box, ButtonBase } from '@mui/material';
 import type { ImageCredit } from '../../api/experiences';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
@@ -62,18 +62,23 @@ export function PictureWall<T extends { id: number; image_shape?: number }>({ wo
   );
 }
 
+/** What an element answers when it is pointed at, by the pointer or the keyboard. */
+export type Pointed = Pick<DOMAttributes<HTMLElement>, 'onMouseEnter' | 'onMouseLeave' | 'onFocus' | 'onBlur'>;
+
 /**
  * One work of the wall: its picture whole, and its words. A picture longer or taller than any frame
  * stands whole in it, with room left beside it: a work is never trimmed. One that does not arrive
  * takes its credit with it (#557).
  */
-export function WallTile({ work, credit, height, onOpen, corner, children }: {
+export function WallTile({ work, credit, height, onOpen, pointed, corner, children }: {
   /** One whose picture `mayDraw` passes. */
   work: { image_url: string | null; image_shape?: number };
   credit: ImageCredit | null;
   height: number;
   /** Opens the work, as a press on the picture. The words under it hold the way in for the keyboard and a screen reader. */
   onOpen: () => void;
+  /** Told when the pointer or the keyboard comes to the work and leaves it. */
+  pointed?: Pointed;
   /** What stands in the picture's corner; told whether there is a picture under it. */
   corner?: (onPicture: boolean) => ReactNode;
   children: ReactNode;
@@ -85,10 +90,10 @@ export function WallTile({ work, credit, height, onOpen, corner, children }: {
   const url = extractImageUrl(work.image_url) ?? '';
   const mark = corner?.(!failed);
   return (
-    <Box sx={inRow(shape, height)}>
+    <Box sx={inRow(shape, height)} {...pointed}>
       <Box sx={{ position: 'relative', aspectRatio: shape, mb: 0.75, borderRadius: 1, overflow: 'hidden', bgcolor: 'background.shade100' }}>
         {!failed && (
-          <ButtonBase tabIndex={-1} aria-hidden onClick={onOpen} sx={{ display: 'block', width: '100%', height: '100%', cursor: 'zoom-in' }}>
+          <ButtonBase tabIndex={-1} aria-hidden onClick={onOpen} sx={{ display: 'block', width: '100%', height: '100%' }}>
             <Box
               component="img"
               src={asks ? toThumbnailUrl(url, keptWidth(width)) : undefined}

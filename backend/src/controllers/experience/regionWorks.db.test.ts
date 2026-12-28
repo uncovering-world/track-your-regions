@@ -1,7 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { regionWorksQuerySchema } from '../../types/regionWorksSchema.js';
-import { getRegionWorks } from './regionWorksController.js';
+import { getRegionWorks, regionWorksTotal } from './regionWorksController.js';
 
 /**
  * The works of a region, against PostgreSQL: two museums a reader may be sent
@@ -75,7 +75,7 @@ afterAll(async () => {
 });
 
 describe("a region's works", () => {
-  it('lists each work a reader can see once, the best known first, with the places that show it', async () => {
+  it('lists each work a reader can see once, with the places that show it', async () => {
     const answer = await read();
     expect(answer.works.map(each => [each.name, each.shown_at.map(venue => venue.id)])).toEqual([
       ['The Great Wave', [FIRST, SECOND]],
@@ -83,6 +83,15 @@ describe("a region's works", () => {
     ]);
     expect(answer.total).toBe(2);
     expect(answer.venues.map(venue => [venue.id, venue.works])).toEqual([[FIRST, 2], [SECOND, 1]]);
+  });
+
+  it('puts the famous works first and says how many there are, of all and of those asked for', async () => {
+    await work('find', 'A famous find few read of', 'Nobody', 3, [SECOND]);
+    await pool.query('UPDATE treasures SET is_iconic = true WHERE external_id = $1', [WORK('find')]);
+    const answer = await read();
+    expect(answer.works.map(each => each.name)).toEqual(['A famous find few read of', 'The Great Wave', 'The Kiss']);
+    expect([answer.total, answer.famous, await regionWorksTotal(regionId)]).toEqual([3, 1, 3]);
+    expect((await read({ venueId: String(FIRST) })).famous).toBe(0);
   });
 
   it('keeps every place on offer while one of them is asked for', async () => {

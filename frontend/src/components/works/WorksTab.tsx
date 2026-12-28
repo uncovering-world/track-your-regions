@@ -4,6 +4,7 @@ import type { RegionWork } from '../../api/experiences';
 import { useAuth } from '../../hooks/useAuth';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useExperienceContext } from '../../hooks/useExperienceContext';
+import { useHoverActions } from '../../hooks/useHoverContext';
 import { useRegionWorks } from '../../hooks/useRegionWorks';
 import { useViewedTreasures, useVisitWritePending } from '../../hooks/useVisitedExperiences';
 import { LazyWorkDialog } from '../ExperienceList/LazyWorkDialog';
@@ -15,8 +16,8 @@ import { mayDraw, PictureWall } from '../shared/PictureWall';
 import { WorkSearch } from '../shared/WorkSearch';
 
 /**
- * The works a traveller can see in the region, from every place that shows one (ADR-0314): the best
- * known first, by their pictures, each with the place it is in. The map draws those places.
+ * The works a traveller can see in the region, from every place that shows one (ADR-0314): the famous
+ * ones first, by their pictures, each with the place it is in. The map draws those places.
  */
 export function WorksTab() {
   const { regionId, setSelectedExperienceId, experiencesLoading, getExperienceById } = useExperienceContext();
@@ -29,7 +30,7 @@ export function WorksTab() {
   const venueId = chosen.regionId === regionId ? chosen.venueId : null;
   const search = useDebouncedValue(typed.trim(), 250);
   const read = useRegionWorks(regionId, { venueId, search });
-  const { works, total, venues } = read;
+  const { works, total, famous, venues } = read;
   const [openId, setOpenId] = useState<number | null>(null);
   const [asks, setAsks] = useState<{ work: RegionWork; at: HTMLElement } | null>(null);
 
@@ -43,8 +44,8 @@ export function WorksTab() {
   }, [viewedIds, unmarkViewed, markViewed]);
   const of = (work: RegionWork) => ({ work, seen: viewedIds.has(work.id), canTick: isAuthenticated, waits, onTick: tick });
 
-  const pictured = useMemo(() => works.filter(work => mayDraw(work.image_url)), [works]);
-  const ordered = useMemo(() => [...pictured, ...works.filter(work => !mayDraw(work.image_url))], [pictured, works]);
+  const parts = useMemo(() => partsOf(works, famous, total), [works, famous, total]);
+  const ordered = useMemo(() => parts.flatMap(part => [...part.pictured, ...part.named]), [parts]);
   const opened = ordered.find(work => work.id === openId);
   // The next page is read a little before the last work on hand is reached, so the row of works goes on.
   const { hasNextPage, isFetchingNextPage, fetchNextPage } = read;
@@ -53,6 +54,7 @@ export function WorksTab() {
     if (hasNextPage && !isFetchingNextPage && ordered.findIndex(work => work.id === id) >= ordered.length - 6) void fetchNextPage();
   }, [ordered, hasNextPage, isFetchingNextPage, fetchNextPage]);
   const open = useCallback((work: RegionWork) => show(work.id), [show]);
+  const point = usePlacesOfAWork();
   // The map draws from the region's list, which can end early and leaves out what a crowded city crowds out.
   const offMap = experiencesLoading ? 0 : venues.filter(venue => getExperienceById(venue.id) === undefined).length;
   const venueName = venues.find(venue => venue.id === venueId)?.name;
@@ -88,16 +90,21 @@ export function WorksTab() {
       </Box>
       <Box ref={scrollRef} sx={{ flex: 1, minHeight: 0, overflowY: 'auto', px: { xs: 2, sm: 3 }, pb: 3 }}>
         <Box sx={{ mb: 1.5, color: 'text.secondary' }}>
-          <Typography aria-live="polite">{countWords(total)}</Typography>
+          <Typography aria-live="polite">{countWords(total, famous, venueId !== null || search !== '')}</Typography>
           {offMap > 0 && <Typography variant="body2">{offMapWords(offMap, venues.length)}</Typography>}
         </Box>
-        <PictureWall works={pictured} opensLarge>
-          {(work, height) => (
-            <WorkTile {...of(work)} onOpen={open} height={height}><ShownAt work={work} onPlace={setSelectedExperienceId} onMany={open} /></WorkTile>
-          )}
-        </PictureWall>
-        {ordered.slice(pictured.length).map(work => (
-          <WorkRow key={work.id} {...of(work)} onOpen={open}><ShownAt work={work} onPlace={setSelectedExperienceId} onMany={open} /></WorkRow>
+        {parts.map(({ heading, pictured, named }, at) => (
+          <Box component="section" key={heading ?? 'all'} aria-label={heading} sx={{ mt: at === 0 ? 0 : 2 }}>
+            {heading && <Typography variant="h6" component="h3" sx={{ mb: 1 }}>{heading}</Typography>}
+            <PictureWall works={pictured} opensLarge={at === 0}>
+              {(work, height) => (
+                <WorkTile {...of(work)} onOpen={open} onPoint={point} height={height}><ShownAt work={work} onPlace={setSelectedExperienceId} onMany={open} /></WorkTile>
+              )}
+            </PictureWall>
+            {named.map(work => (
+              <WorkRow key={work.id} {...of(work)} onOpen={open} onPoint={point}><ShownAt work={work} onPlace={setSelectedExperienceId} onMany={open} /></WorkRow>
+            ))}
+          </Box>
         ))}
         {hasNextPage && (
           <Button variant="outlined" color="inherit" fullWidth sx={{ mt: 2 }} disabled={isFetchingNextPage} onClick={() => void fetchNextPage()}>
@@ -137,9 +144,36 @@ export function WorksTab() {
   );
 }
 
-function countWords(total: number): string {
+/** Over the whole of a region's works the tab and the headings have already said how many. */
+function countWords(total: number, famous: number, narrowed: boolean): string | null {
   if (total === 0) return 'No work here is called that.';
-  return total === 1 ? '1 work' : `${total.toLocaleString()} works, the best known first`;
+  if (total === 1) return '1 work';
+  if (famous > 0 && famous < total) return narrowed ? `${total.toLocaleString()} works` : null;
+  return `${total.toLocaleString()} works, the best known first`;
+}
+
+interface WorksPart { heading?: string; pictured: RegionWork[]; named: RegionWork[] }
+
+/** The famous works, then the rest, each headed by how many there are; one part and no heading where all are of a sort. */
+function partsOf(works: readonly RegionWork[], famous: number, total: number): WorksPart[] {
+  const part = (of: readonly RegionWork[], heading?: string): WorksPart =>
+    ({ heading, pictured: of.filter(work => mayDraw(work.image_url)), named: of.filter(work => !mayDraw(work.image_url)) });
+  if (famous === 0 || famous === total) return [part(works)];
+  const rest = works.filter(work => !work.is_iconic);
+  return [
+    part(works.filter(work => work.is_iconic), `Famous works (${famous.toLocaleString()})`),
+    ...(rest.length > 0 ? [part(rest, `More works (${(total - famous).toLocaleString()})`)] : []),
+  ];
+}
+
+/** Marks on the map the places that show the work pointed at, one as its row in the list of places does. */
+function usePlacesOfAWork(): (work: RegionWork | null) => void {
+  const { setHoveredFromList, setHoveredTogether } = useHoverActions();
+  useEffect(() => () => setHoveredFromList(null), [setHoveredFromList]);
+  return useCallback(work => {
+    if (work !== null && work.shown_at.length > 1) setHoveredTogether(work.shown_at.map(place => place.id));
+    else setHoveredFromList(work?.shown_at[0].id ?? null);
+  }, [setHoveredFromList, setHoveredTogether]);
 }
 
 const offMapWords = (missing: number, all: number): string =>
@@ -149,11 +183,14 @@ const PlaceButton = ({ name, onClick }: { name: string; onClick: () => void }) =
   <Link component="button" type="button" color="inherit" onClick={onClick} sx={{ font: 'inherit', textAlign: 'left', verticalAlign: 'baseline', textDecorationColor: 'color-mix(in srgb, currentColor 40%, transparent)', '&:hover': { textDecorationColor: 'currentColor' } }}>{name}</Link>
 );
 
-/** The place that shows a work, as the way to it; how many do, where it is more than one. */
+/**
+ * The place that shows a work, as the way to it; how many do, where it is more than one. 24 pixels tall, the least
+ * a press may be asked to hit (WCAG 2.2, 2.5.8): the work's own button stands right above it.
+ */
 function ShownAt({ work, onPlace, onMany }: { work: RegionWork; onPlace: (id: number) => void; onMany: (work: RegionWork) => void }) {
   const [first, ...others] = work.shown_at;
   return (
-    <Box sx={{ typography: 'caption', lineHeight: 1.35 }}>
+    <Box sx={{ typography: 'caption', lineHeight: 1.35, '& > button': { display: 'block', minHeight: 24 } }}>
       {others.length === 0
         ? <PlaceButton name={first.name} onClick={() => onPlace(first.id)} />
         : <PlaceButton name={`In ${work.shown_at.length} places here`} onClick={() => onMany(work)} />}

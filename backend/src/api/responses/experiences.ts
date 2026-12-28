@@ -424,6 +424,8 @@ export const ExperiencesByRegionResponse = z.strictObject({
   ),
   limit: z.number().int(),
   offset: z.number().int(),
+  worksTotal: z.number().int().optional()
+    .describe('How many works the places of the region show today; only where the whole list is asked for from its start.'),
   curatesRegion: z.boolean().optional()
     .describe('Only for a curator or admin: whether their scope reaches this region, which its own actions (add a place, put a refused one back) need (#613).'),
 }).describe("A page of a region's objects.");

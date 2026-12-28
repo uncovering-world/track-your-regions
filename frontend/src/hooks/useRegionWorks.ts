@@ -20,7 +20,7 @@ const pages = (regionId: number | null, asked: WorksAsked) => infiniteQueryOptio
   staleTime: STALE_MS,
 });
 
-/** A region's works, page by page, the best known first: `works` holds the pages read so far. */
+/** A region's works, page by page, the famous ones first: `works` holds the pages read so far. */
 export function useRegionWorks(regionId: number | null, asked: WorksAsked) {
   // Another search narrows the wall in place rather than emptying it first; another region's works never stand in.
   const { data, ...read } = useInfiniteQuery({
@@ -28,7 +28,7 @@ export function useRegionWorks(regionId: number | null, asked: WorksAsked) {
     placeholderData: (held, of) => (of?.queryKey[2] === regionId ? held : undefined),
   });
   const works = useMemo(() => data?.pages.flatMap(page => page.works) ?? [], [data]);
-  return { ...read, works, total: data?.pages[0].total ?? 0, venues: data?.pages[0].venues ?? [] };
+  return { ...read, works, total: data?.pages[0].total ?? 0, famous: data?.pages[0].famous ?? 0, venues: data?.pages[0].venues ?? [] };
 }
 
 const NONE: ReadonlySet<number> = new Set();

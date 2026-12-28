@@ -6,8 +6,8 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { RegionWork } from '../../api/experiences';
 
-const { read, openPlace, markViewed, unmarkViewed, reader } = vi.hoisted(() => ({
-  read: vi.fn(), openPlace: vi.fn(), markViewed: vi.fn(), unmarkViewed: vi.fn(),
+const { read, point, pointTogether, openPlace, markViewed, unmarkViewed, reader } = vi.hoisted(() => ({
+  read: vi.fn(), point: vi.fn(), pointTogether: vi.fn(), openPlace: vi.fn(), markViewed: vi.fn(), unmarkViewed: vi.fn(),
   reader: { signedIn: true, seen: new Set<number>(), regionId: 2459, unlisted: new Set<number>() },
 }));
 vi.mock('../../api/experiences', () => ({ fetchRegionWorks: read }));
@@ -17,6 +17,7 @@ vi.mock('../../hooks/useExperienceContext', () => ({
     getExperienceById: (id: number) => (reader.unlisted.has(id) ? undefined : { id }),
   }),
 }));
+vi.mock('../../hooks/useHoverContext', () => ({ useHoverActions: () => ({ setHoveredFromList: point, setHoveredTogether: pointTogether }) }));
 vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: reader.signedIn }) }));
 vi.mock('../../hooks/useVisitedExperiences', () => ({
   useViewedTreasures: () => ({ viewedIds: reader.seen, markViewed, unmarkViewed }), useVisitWritePending: () => false,
@@ -28,14 +29,14 @@ import { WorksTab } from './WorksTab';
 const BELVEDERE = { id: 10, name: 'Belvedere' };
 const MAK = { id: 11, name: 'MAK' };
 const work = (id: number, name: string, maker: string, shownAt: RegionWork['shown_at'], pictured = true): RegionWork => ({
-  id, name, treasure_type: 'painting', artists: [maker], attributed_artists: [], artists_curated: false, made: null, image_credit: null, wikipedia_url: null,
+  id, name, treasure_type: 'painting', artists: [maker], attributed_artists: [], artists_curated: false, made: null, image_credit: null, wikipedia_url: null, is_iconic: false,
   image_url: pictured ? `http://commons.wikimedia.org/wiki/Special:FilePath/${id}.jpg` : null, shown_at: shownAt,
 });
 const WAVE = work(1, 'The Great Wave', 'Hokusai', [BELVEDERE, MAK]);
 const LOST = work(2, 'A drawing', 'Nobody', [MAK], false);
 const KISS = work(3, 'The Kiss', 'Gustav Klimt', [BELVEDERE]);
 const VENUES = [{ ...BELVEDERE, works: 2 }, { ...MAK, works: 2 }];
-const answer = (works: RegionWork[], total = works.length) => ({ works, total, venues: VENUES });
+const answer = (works: RegionWork[], total = works.length, famous = 0) => ({ works, total, famous, venues: VENUES });
 
 let client: QueryClient;
 function Reads({ children }: { children: ReactNode }) {
@@ -43,7 +44,7 @@ function Reads({ children }: { children: ReactNode }) {
 }
 const draw = async () => {
   render(<Reads><WorksTab /></Reads>);
-  await screen.findByText(/best known first/);
+  await screen.findByText('The Kiss');
 };
 
 beforeEach(() => {
@@ -61,6 +62,28 @@ describe('WorksTab', () => {
     expect(names).toEqual(['1', '3', '2']);
     fireEvent.click(screen.getByRole('button', { name: 'Belvedere' }));
     expect(openPlace).toHaveBeenCalledWith(10);
+  });
+
+  it('heads the famous works and the rest with how many there are of each', async () => {
+    read.mockResolvedValue(answer([{ ...KISS, is_iconic: true }, WAVE, LOST], 51, 14));
+    await draw();
+    expect(within(screen.getByRole('region', { name: 'Famous works (14)' })).getByText('The Kiss')).toBeInTheDocument();
+    expect(within(screen.getByRole('region', { name: 'More works (37)' })).getByText('A drawing')).toBeInTheDocument();
+  });
+
+  it('promises no larger picture over one that opens the work', async () => {
+    await draw();
+    for (const press of document.querySelectorAll('button:has(> img)')) expect(getComputedStyle(press).cursor).toBe('pointer');
+  });
+
+  it('marks on the map the place that shows the work pointed at, every one where several do', async () => {
+    await draw();
+    fireEvent.mouseEnter(screen.getByText('The Kiss'));
+    expect(point).toHaveBeenLastCalledWith(10);
+    fireEvent.mouseLeave(screen.getByText('The Kiss'));
+    expect(point).toHaveBeenLastCalledWith(null);
+    fireEvent.mouseEnter(screen.getByText('The Great Wave'));
+    expect(pointTogether).toHaveBeenLastCalledWith([10, 11]);
   });
 
   it('ticks a work at the one place that shows it', async () => {
@@ -147,7 +170,7 @@ describe('WorksTab', () => {
   });
 
   it('says so where the region shows no work, and offers another try where the read failed', async () => {
-    read.mockResolvedValueOnce({ works: [], total: 0, venues: [] });
+    read.mockResolvedValueOnce({ works: [], total: 0, famous: 0, venues: [] });
     const { unmount } = render(<Reads><WorksTab /></Reads>);
     expect(await screen.findByText('No works are listed here yet.')).toBeInTheDocument();
     unmount();

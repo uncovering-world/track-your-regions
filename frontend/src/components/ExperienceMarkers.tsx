@@ -63,6 +63,7 @@ import { HEAT_SLOT } from '../constants/atlasStyle';
 import { buildHighlightData, buildMarkerFeatures, groundPinPlace } from './experienceMarkers/scene';
 import { bestFirst } from './ExperienceList/wallRows';
 import { sceneMarkerLayer } from './experienceMarkers/scene';
+import type { MarkerData } from './experienceMarkers/buildMarkers';
 import { leadingPins } from './experienceMarkers/leadingPins';
 import { afterTheFrame, canBeTold, type OpenedOn, useWayBack, zoomToTellApart } from './experienceMarkers/useTakeToPlace';
 import { useMarkerInteractions } from './experienceMarkers/useMarkerInteractions';
@@ -85,6 +86,11 @@ import { pointPicture } from '../utils/pointPicture';
 import { subtitleOf } from './shared/lifeWords';
 import { marksOfRow } from './shared/OpeningMarks';
 
+/** A ring round each pin. One that stands for its ground is ringed only while it is drawn (#2772). */
+const ringsOf = (pins: readonly Pick<MarkerData, 'longitude' | 'latitude' | 'ground'>[]) => buildPointsHoverData(pins.map(pin => ({
+  coordinates: [pin.longitude, pin.latitude] as [number, number],
+  untilZoom: pin.ground?.geometry ? pin.ground.shape_min_zoom : undefined,
+})));
 
 function tryHoverSpecificLocation(
   expId: number,
@@ -481,12 +487,16 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
     });
     // Straight onto the object's own points: with the source unclustered there is
     // no aggregate standing in for them and nothing to resolve asynchronously.
-    // A pin standing for its ground is ringed only while it is drawn (#2772).
-    setHoverData(buildPointsHoverData(objectMarkers.map(m => ({
-      coordinates: [m.longitude, m.latitude] as [number, number],
-      untilZoom: m.ground?.geometry ? m.ground.shape_min_zoom : undefined,
-    }))));
+    setHoverData(ringsOf(objectMarkers));
   }, [getExperienceById, setHoverPreview, shownPlacesFor, setHoverData]);
+
+  // The places that show the work pointed at: ringed together, with no card, since no one of them is meant.
+  const markTogether = useCallback((ids: readonly number[]) => {
+    const map = mapRefLatest.current?.getMap();
+    if (map) markHoveredGround(map, ids.filter(id => groundsRef.current[id]?.geometry != null));
+    setHoverPreview(null);
+    setHoverData(ringsOf(markersRef.current.filter(pin => ids.some(id => pin.experienceIds.includes(id)))));
+  }, [setHoverPreview, setHoverData]);
 
   // Drive list → map hover, straight from the store. Subscribed rather than
   // depended on: the values change on every mouse move across the list, and
@@ -498,15 +508,17 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
   // `subscribeToHoverTarget`. Subscribed again when the grounds change, which
   // draws a row still hovered once more over an outline that just arrived.
   useEffect(() => subscribeToHoverTarget(hoverStore, (
-    { hoveredExperienceId, hoveredLocationId, hoverSource },
+    { hoveredExperienceId, hoveredLocationId, hoverSource, hoveredTogether },
   ) => {
-    if (hoverSource === 'list') {
+    if (hoveredTogether.length > 0) {
+      markTogether(hoveredTogether);
+    } else if (hoverSource === 'list') {
       updateHoverFromList(hoveredExperienceId, hoveredLocationId);
     }
     if (hoverSource === null && hoveredExperienceId === null) {
       updateHoverFromList(null, null);
     }
-  }), [hoverStore, updateHoverFromList, groundsByExperience]);
+  }), [hoverStore, updateHoverFromList, markTogether, groundsByExperience]);
 
   // No auto-fit on a marker click. Framing every place of the object clicked is
   // the whole content of that click only while an object is one dot: "show me

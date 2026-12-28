@@ -42,7 +42,7 @@ interface MapPanelProps {
 export function MapPanel({ tab, onTab }: MapPanelProps) {
   const { selectedRegion, selectedDivision } = useNavigation();
   const { address } = useAppAddress();
-  const { selectedExperienceId } = useExperienceContext();
+  const { selectedExperienceId, worksTotal } = useExperienceContext();
   const placesHere = usePlacesHere();
   const id = useId();
   // The address names a region that has not arrived: its place is held, not the whole world's list shown.
@@ -69,7 +69,7 @@ export function MapPanel({ tab, onTab }: MapPanelProps) {
                 tabs={[
                   { value: 'regions', label: 'Regions' },
                   { value: 'places', label: placesHere > 0 ? `Places (${placesHere.toLocaleString()})` : 'Places' },
-                  { value: 'works', label: 'Works' },
+                  { value: 'works', label: worksTotal === undefined ? 'Works' : `Works (${worksTotal.toLocaleString()})` },
                 ]}
                 value={tab}
                 onChange={onTab}

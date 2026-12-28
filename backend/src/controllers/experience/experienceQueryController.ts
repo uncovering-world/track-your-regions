@@ -35,6 +35,7 @@ import { claimedSql } from '../../db/claims.js';
 import { inscribedYearSql } from '../../db/inscription.js';
 import { countedMembershipSql, countedMembershipsSql, kindCountSql } from './experienceCounts.js';
 import { buildRegionQueries } from './experienceRegionQuery.js';
+import { regionWorksTotal } from './regionWorksController.js';
 import { noLongerMarkSql, noLongerQuery } from './noLongerSection.js';
 import { marksOf, marksOfPlace, partTimesOfPlace, withMarks } from './closureMarks.js';
 import { placeTimeSql } from './placeTime.js';
@@ -392,13 +393,15 @@ export async function readRegionList({ regionId, includeChildren, limit, offset,
     const place = experienceOf(withDangerFields(row) as ExperienceListRow);
     return cards !== undefined && row.standing > cards ? withoutCard(place) : place;
   });
-  const [countResult, tailCounts, noLonger, marks, portraits, notYet] = await Promise.all([
+  const saysWorks = kindId === undefined && bbox === undefined && offset === 0;
+  const [countResult, tailCounts, noLonger, marks, portraits, notYet, worksTotal] = await Promise.all([
     pool.query(countQuery, countParams),
     pool.query<{ kind_id: number; type: string | null; count: number }>(regionTailCountsQuery(includeChildren), [regionId]),
     pool.query(section.query, section.params),
     marksOf(result.rows.map((row: { id: number }) => row.id), { year }),
     listedPortraits(experiences),
     notYetSection ? pool.query(notYetSection.query, notYetSection.params) : undefined,
+    saysWorks ? regionWorksTotal(regionId) : undefined,
   ]);
 
   // Get region info
@@ -421,6 +424,7 @@ export async function readRegionList({ regionId, includeChildren, limit, offset,
     ...portraits,
     limit,
     offset,
+    ...(worksTotal === undefined ? {} : { worksTotal }),
     ...(curateAs ? { curatesRegion: Boolean(showRejected) } : {}),
   };
   return { list, notYet: (notYet?.rows ?? []).map(row => notYetOf(withDangerFields(row) as NotYetRow)) };
