@@ -34721,6 +34721,9 @@
               }
             ]
           },
+          "image_shape": {
+            "$ref": "#/components/schemas/ImageShape"
+          },
           "is_iconic": {
             "type": "boolean"
           },
@@ -43125,6 +43128,9 @@
                 "type": "null"
               }
             ]
+          },
+          "image_shape": {
+            "$ref": "#/components/schemas/ImageShape"
           },
           "is_iconic": {
             "type": "boolean"
@@ -56001,6 +56007,9 @@
                 "type": "null"
               }
             ]
+          },
+          "image_shape": {
+            "$ref": "#/components/schemas/ImageShape"
           },
           "is_iconic": {
             "type": "boolean"

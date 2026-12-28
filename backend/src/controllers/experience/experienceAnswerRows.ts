@@ -553,6 +553,7 @@ export interface TreasureRow {
   sitelinks_count: number;
   is_iconic: boolean;
   image_credit: ImageCredit | null;
+  image_shape?: number | null;
   /** Where it was dug up, as `findSpotJsonSql` builds it. */
   found_at: { qid: string; label: string } | null;
   found_at_site: LinkedPlace | null;
@@ -582,6 +583,7 @@ export function treasureOf(row: TreasureRow): ExperienceTreasure {
     made: row.made,
     image_url: row.image_url,
     image_credit: creditOf(row.image_credit),
+    ...(row.image_shape ? { image_shape: row.image_shape } : {}),
     is_iconic: row.is_iconic,
     found_at: row.found_at,
     found_at_site: row.found_at_site,
@@ -604,6 +606,7 @@ export interface SiteFindRow {
   is_iconic: boolean;
   sitelinks_count: number;
   image_credit: ImageCredit | null;
+  image_shape?: number | null;
   shown_at: LinkedPlace[];
   relation: SiteFind['relation'];
 }
@@ -617,6 +620,7 @@ export function siteFindOf(row: SiteFindRow): SiteFind {
     made: row.made,
     image_url: row.image_url,
     image_credit: creditOf(row.image_credit),
+    ...(row.image_shape ? { image_shape: row.image_shape } : {}),
     is_iconic: row.is_iconic,
     sitelinks_count: row.sitelinks_count,
     shown_at: row.shown_at,

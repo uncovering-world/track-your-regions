@@ -121,6 +121,21 @@ describe('the finds on view of a site', () => {
     expect(await countOn(DIG)).toBe(list.total);
   });
 
+  it('says the shape of a find\'s picture where it is known, on the site\'s page and the museum\'s (#3689)', async () => {
+    const [url, unread] = ['mask', 'cup'].map((name) => `http://commons.wikimedia.org/wiki/Special:FilePath/Q9560-${name}.jpg`);
+    await pool.query('INSERT INTO picture_shapes (image_url, width, height) VALUES ($1, 600, 800) ON CONFLICT DO NOTHING', [url]);
+    await pool.query('UPDATE treasures SET image_url = $2 WHERE external_id = $1', [WORKS.onView, url]);
+    await pool.query('UPDATE treasures SET image_url = $2 WHERE external_id = $1', [WORKS.elsewhere, unread]);
+    try {
+      expect((await getSiteFinds({ params: { id: DIG } })).finds[0].image_shape).toBe(0.75);
+      const held = (await getExperienceTreasures({ params: { id: SHOWN }, caller: undefined })).treasures;
+      expect(held.find((work) => work.external_id === WORKS.onView)?.image_shape).toBe(0.75);
+      expect(held.find((work) => work.external_id === WORKS.elsewhere)).not.toHaveProperty('image_shape');
+    } finally {
+      await pool.query('DELETE FROM picture_shapes WHERE image_url = $1', [url]);
+    }
+  });
+
   it('stays one answer when the museum a reader could go to no longer stands', async () => {
     await pool.query(`INSERT INTO place_periods (experience_id, says, ordinal, ended, source_id, decided_at) VALUES ($1, 'stood', 1, true, 11, NOW())`, [SHOWN]);
 

@@ -815,6 +815,7 @@ export const ExperienceTreasure = z.strictObject({
   made: MadeDate.nullable(),
   image_url: z.string().nullable(),
   image_credit: ImageCredit.nullable(),
+  image_shape: ImageShape,
   is_iconic: z.boolean(),
   found_at: z.strictObject({ qid: z.string(), label: z.string() }).nullable()
     .describe('Where the object was dug up, for the kind whose works are finds (ADR-0058).'),
@@ -869,6 +870,7 @@ export const SiteFind = z.strictObject({
   made: MadeDate.nullable(),
   image_url: z.string().nullable(),
   image_credit: ImageCredit.nullable(),
+  image_shape: ImageShape,
   is_iconic: z.boolean(),
   sitelinks_count: z.number().int(),
   shown_at: z.array(LinkedPlace).describe('One entry per building, never empty: a find nobody can go and see is not listed.'),

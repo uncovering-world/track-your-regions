@@ -5815,6 +5815,7 @@ export interface ExperienceTreasure {
   /** @nullable */
   image_url: string | null;
   image_credit: ImageCredit | null;
+  image_shape?: ImageShape;
   is_iconic: boolean;
   /** Where the object was dug up, for the kind whose works are finds (ADR-0058). */
   found_at: ExperienceTreasureFoundAt;
@@ -5931,6 +5932,7 @@ export interface NoLongerWork {
   /** @nullable */
   image_url: string | null;
   image_credit: ImageCredit | null;
+  image_shape?: ImageShape;
   is_iconic: boolean;
   /** Where the object was dug up, for the kind whose works are finds (ADR-0058). */
   found_at: NoLongerWorkFoundAt;
@@ -6003,6 +6005,7 @@ export interface SiteFind {
   /** @nullable */
   image_url: string | null;
   image_credit: ImageCredit | null;
+  image_shape?: ImageShape;
   is_iconic: boolean;
   /**
      * @minimum -9007199254740991
