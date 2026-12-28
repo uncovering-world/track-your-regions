@@ -48,8 +48,8 @@ export interface FixtureWork {
   artists?: string[];
   year?: number;
   /** `venue: UNKNOWN` is a statement whose value is Wikidata's *unknown value* (#868). */
-  /** `ended` is a statement carrying an end time (`pq:P582`): a venue the work left (#2622). */
-  statements: { property: 'P195' | 'P276'; venue: string; rank?: 'preferred' | 'normal'; ended?: boolean }[];
+  /** `ended` is a statement carrying an end time (`pq:P582`): a venue the work left (#2622); `until` is the year it says. */
+  statements: { property: 'P195' | 'P276'; venue: string; rank?: 'preferred' | 'normal'; ended?: boolean; until?: number }[];
   /**
    * Every `P31` the item carries, as the venue-side by-id question answers
    * (#890); `cls` alone where absent. A class no museum root reaches keeps the
@@ -549,6 +549,10 @@ function statementRows(qids: string[]): SparqlBinding[] {
         venue: s.venue === UNKNOWN ? { value: UNKNOWN_VALUE } : uri(s.venue),
         rank: { value: `${RANK}${s.rank === 'preferred' ? 'Preferred' : 'Normal'}Rank` },
         ...(s.ended ? { ended: { value: '_:unknown' } } : {}),
+        ...(s.until ? {
+          st: { value: `http://www.wikidata.org/entity/statement/${qid}-${s.venue}` },
+          ended: { value: `${s.until}-01-01T00:00:00Z` }, until: { value: `${s.until}-01-01T00:00:00Z` }, untilPrecision: { value: '9' },
+        } : {}),
       });
     }
   }

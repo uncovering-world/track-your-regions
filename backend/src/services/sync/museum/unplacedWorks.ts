@@ -8,7 +8,8 @@
  * (Madurodam and the Louisiana are collected as sculpture gardens), and a
  * person is no work (Erasmo of Narni, whose item is typed as his statue too).
  * Left out too is a work traced to a museum that the art test then refuses: a museum shows
- * it, only not one of ours.
+ * it, only not one of ours. And a painting series one of whose versions stands in a museum: *The Card
+ * Players* is five paintings, and their own items say where each hangs (ADR-0347 decision 2, `seriesVersions.ts`).
  * Whether another kind's run links the work, and whether the item is a place
  * of the catalogue, is asked where the questions are read.
  */

@@ -20,6 +20,11 @@
  * 5. At each venue of the series that holds a version, its versions replace it.
  *    A venue that holds none keeps the series, and a version anywhere else is
  *    not added.
+ * 6. A series at the fame line that stands nowhere itself brings its versions
+ *    to the museums that hold them: *The Card Players* is five paintings, and
+ *    the Courtauld, the Orsay and the Metropolitan each show their own. Nobody
+ *    is asked where such a series is shown, unless its versions stand nowhere
+ *    either (ADR-0347 decision 2, `unplacedWorks.ts`).
  *
  * Admission is settled before the swap and reads the series alone: what the
  * world knows is the series, so it is what a museum is admitted for.
@@ -30,7 +35,10 @@
  * readership door that opened for the series (`doorOver`).
  */
 
+import { EDITORIAL_OUT } from './artTest.js';
 import { placeArtwork } from './placement.js';
+import { ICONIC_SITELINKS } from './tier1.js';
+import { placedWhateverAdmits } from './unwrittenVenues.js';
 import { extendVenueGraph, makeResolver, survivorOf } from './venueGraph.js';
 import { fetchSeriesVersions } from './seriesVersionQueries.js';
 import { fetchWorksByIds, type WorkDetails } from './venueSideQueries.js';
@@ -67,6 +75,8 @@ export interface SwapInput {
   placedAt: Placements;
   /** The venues the source holds a record of, where the run writes works too (#3236). */
   recorded: ReadonlySet<string>;
+  /** The museums the run admits. */
+  admitted: ReadonlySet<string>;
 }
 
 export interface SeriesSwap extends Pick<WorksCollection, 'pool' | 'statements' | 'resolver' | 'afterFolds'> {
@@ -74,6 +84,8 @@ export interface SeriesSwap extends Pick<WorksCollection, 'pool' | 'statements' 
   placedAt: Placements;
   /** The versions the pool did not hold, by id. */
   added: ReadonlySet<string>;
+  /** Of those, the versions that stand in a series' place (rule 5). */
+  inPlace: ReadonlySet<string>;
   /** The series a version stands for at a venue, by the version's id; empty for any other work. */
   versionOf: (work: string, venue: string) => string[];
   /** Whether a version stands for the series at a venue. */
@@ -82,16 +94,28 @@ export interface SeriesSwap extends Pick<WorksCollection, 'pool' | 'statements' 
   replaced: string[];
   /** The series each version stands for, at whichever venue. */
   seriesOf: ReadonlyMap<string, readonly string[]>;
+  /** Where the versions of each series that stands nowhere itself are (rule 6), by the series' id. */
+  broughtTo: Placements;
 }
 
 const carries = (work: PoolWork, classes: ReadonlySet<string>): boolean =>
   (work.classes ?? []).some((cls) => classes.has(cls.qid));
 
+/** Whether a pool work is a series of versions (rule 1). */
+const isSeries = (work: PoolWork, collection: WorksCollection): boolean =>
+  carries(work, new Set([PAINTING_SERIES])) && !carries(work, PANEL_CLASSES) && !carries(work, collection.editionClasses);
+
+/** The famous series no venue holds as a whole (rule 6). */
+function seriesNowhere({ collection }: SwapInput): string[] {
+  return [...collection.pool.values()].filter((work) => work.sitelinks >= ICONIC_SITELINKS && isSeries(work, collection)
+    && !collection.afterFolds[work.qid]?.length && !collection.unseen[work.qid]).map((work) => work.qid);
+}
+
 /** Each series the rule reads, with the venues the run writes it at (rules 1 and 2). */
 function seriesInSeveralVenues({ collection, current, placedAt, recorded }: SwapInput): Map<string, string[]> {
   const series = new Map<string, string[]>();
   for (const [qid, work] of collection.pool) {
-    if (!carries(work, new Set([PAINTING_SERIES])) || carries(work, PANEL_CLASSES) || carries(work, collection.editionClasses)) continue;
+    if (!isSeries(work, collection)) continue;
     const venues = unique([...current[qid] ?? [], ...(placedAt[qid] ?? []).filter((venue) => recorded.has(venue))]);
     if (venues.length > 1) series.set(qid, venues);
   }
@@ -159,15 +183,27 @@ function swapped(placements: Placements, swaps: ReturnType<typeof swapsOf>, adde
   return out;
 }
 
+/** The placements with each version the pool did not hold put where it is, of the venues that count. */
+function brought(placements: Placements, versions: readonly string[], placed: Placements, counts: (venue: string) => boolean): Placements {
+  const out = { ...placements };
+  for (const version of versions) {
+    const venues = unique([...out[version] ?? [], ...(placed[version] ?? []).filter(counts)]);
+    if (venues.length) out[version] = venues;
+  }
+  return out;
+}
+
 /** Put each series' versions in its place at the museums that hold them. Admission is settled before it is called. */
 export async function swapSeriesForVersions(
   run: QueryRunner, input: SwapInput, opts: WorksCollectorOptions,
 ): Promise<SeriesSwap> {
   const { collection, current, placedAt } = input;
   const series = seriesInSeveralVenues(input);
-  if (series.size > 0) run.phase(`Reading the versions of ${series.size} painting series held at several places...`);
+  const nowhere = seriesNowhere(input);
+  const asked = [...series.keys(), ...nowhere];
+  if (asked.length > 0) run.phase(`Reading the versions of ${asked.length} painting series...`);
   const versions = new Map<string, string[]>();
-  for (const batch of chunk([...series.keys()], BATCH)) {
+  for (const batch of chunk(asked, BATCH)) {
     await run.step();
     for (const [qid, found] of await fetchSeriesVersions(run.sparql, batch)) versions.set(qid, found);
   }
@@ -182,9 +218,12 @@ export async function swapSeriesForVersions(
   };
   const swaps = swapsOf(series, versions, at);
 
+  const carried = nowhere.map((qid) => ({ series: qid, versions: (versions.get(qid) ?? []).filter((version) => at(version).length > 0) }))
+    .filter((one) => one.versions.length > 0);
+
   const seriesOf = new Map<string, string[]>();
-  for (const swap of swaps) {
-    for (const version of swap.versions) seriesOf.set(version, unique([...seriesOf.get(version) ?? [], swap.series]));
+  for (const one of [...swaps, ...carried]) {
+    for (const version of one.versions) seriesOf.set(version, unique([...seriesOf.get(version) ?? [], one.series]));
   }
   const added = new Set([...seriesOf.keys()].filter((qid) => !pool.has(qid)));
   const outPool = new Map(pool);
@@ -206,19 +245,27 @@ export async function swapSeriesForVersions(
     const shown = swap.versions.map(named).join(', ');
     console.log(`${opts.logPrefix}   ${venueName(swap.venue)} shows ${shown} in place of ${named(swap.series)}`);
   }
+  console.log(`${opts.logPrefix} Famous painting series that stand nowhere: ${nowhere.length}, ${carried.length} of them with versions that do`);
+  for (const { series: qid, versions: held } of carried) {
+    const where = held.map((version) => [version, 'at', at(version).map(venueName).join(', ')].join(' '));
+    console.log(`${opts.logPrefix}   ${named(qid)}: ${where.join('; ')}`);
+  }
+  const carriedIn = unique(carried.flatMap((one) => one.versions)).filter((version) => added.has(version));
   const replacedAt = (qid: string, venue: string) => swaps.some((swap) => swap.series === qid && swap.venue === venue);
   return {
     pool: outPool,
     statements,
     resolver: read.resolver,
     afterFolds,
-    current: swapped(current, swaps, added),
-    placedAt: swapped(placedAt, swaps, added),
+    current: brought(swapped(current, swaps, added), carriedIn, read.placed, (venue) => input.admitted.has(venue)),
+    placedAt: brought(swapped(placedAt, swaps, added), carriedIn, placedWhateverAdmits(carriedIn, read.placed, EDITORIAL_OUT), () => true),
     added,
+    inPlace: new Set(swaps.flatMap((swap) => swap.versions).filter((version) => added.has(version))),
     versionOf: (work, venue) => swaps.filter((swap) => swap.venue === venue && swap.versions.includes(work)).map((swap) => swap.series),
     replacedAt,
     replaced: [...series].filter(([qid, venues]) => venues.every((venue) => replacedAt(qid, venue))).map(([qid]) => qid),
     seriesOf,
+    broughtTo: Object.fromEntries(carried.map((one) => [one.series, unique(one.versions.flatMap((version) => [...at(version)]))])),
   };
 }
 
@@ -234,13 +281,14 @@ export function doorOver(door: ReadershipDoor | null, seriesOf: SeriesSwap['seri
 }
 
 /**
- * The works' times with no departure of a version the swap added. It is at a
- * museum only in the series' place: where it left, the series stands or another
+ * The works' times with no departure of a version that stands in a series'
+ * place (`inPlace`). It is at a museum only there: where it left, the series stands or another
  * version does, and a *Daubigny's Garden* gone from the Kunstmuseum Basel
- * beside the series the museum still shows would read as two answers.
+ * beside the series the museum still shows would read as two answers. A version
+ * of a series that stands nowhere left as any other work does.
  */
-export function timesOver(times: LinkTimes, added: ReadonlySet<string>): LinkTimes {
-  return { at: times.at, left: (work) => (added.has(work) ? new Map() : times.left(work)) };
+export function timesOver(times: LinkTimes, inPlace: ReadonlySet<string>): LinkTimes {
+  return { at: times.at, left: (work) => (inPlace.has(work) ? new Map() : times.left(work)) };
 }
 
 /**

@@ -421,8 +421,9 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0342](0342-a-long-list-comes-without-what-its-rows-are-drawn-with.md) | A long list comes without what its rows are drawn with, which is read as the list comes to them | Accepted | 2026-12-28 |
 | [0343](0343-every-other-map-lies-on-one-basemap-a-deployment-may-choose.md) | Every other map lies on one basemap, OpenFreeMap's unless a deployment chooses its own | Accepted | 2026-12-28 |
 | [0344](0344-a-value-a-curator-refused-does-not-follow-its-record-into-a-place-of-its-own.md) | A value a curator refused does not follow its record into a place of its own | Accepted | 2026-12-28 |
-| [0345](0345-a-famous-work-no-source-places-is-asked-about-on-a-card-of-its-own.md) | A famous work no source places is asked about on a card of its own | Accepted | 2026-12-28 |
+| [0345](0345-a-famous-work-no-source-places-is-asked-about-on-a-card-of-its-own.md) | A famous work no source places is asked about on a card of its own | Accepted — decision 2 narrowed by [0347](0347-a-famous-series-that-stands-nowhere-brings-its-versions-to-their-museums.md) | 2026-12-28 |
 | [0346](0346-the-relief-is-drawn-a-zoom-nearer-and-the-waters-edges-are-lines.md) | The relief is drawn a zoom nearer from finer heights, and the water's edges are lines | Accepted | 2026-12-28 |
+| [0347](0347-a-famous-series-that-stands-nowhere-brings-its-versions-to-their-museums.md) | A famous series that stands nowhere brings its versions to their museums | Accepted | 2026-12-28 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
