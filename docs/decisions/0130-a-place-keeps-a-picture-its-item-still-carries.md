@@ -1,7 +1,7 @@
 # ADR-0130: A place keeps a picture its item still carries
 
 **Date:** 2026-10-21
-**Status:** Accepted
+**Status:** Accepted — extended by [ADR-0341](0341-a-run-keeps-the-value-accepted-before-while-its-item-states-it-as-equally-good.md) to every fact an item states several times, by one rule in `heldValues.ts`
 **Issue:** [#1778](https://github.com/uncovering-world/track-your-regions/issues/1778)
 **Narrows:** [ADR-0085](0085-one-wikidata-item-is-one-reading-whichever-source-reads-it.md) decision 1
 
