@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { CompactStatement } from '../../dumps/wikidata/compactEntity.js';
-import { portraitOf } from './portraitChoice.js';
+import { portraitOf, portraitsOf } from './portraitChoice.js';
 
 type Rank = CompactStatement['rank'];
 /** The images of one item in its own order, a file or a file with its rank. */
@@ -52,6 +52,15 @@ describe('portraitOf (ADR-0313)', () => {
     'Robert Graves 1929.jpg', 'Arms crossed.jpg', 'Householder.jpg',
   ])('reads whole words only, so an ordinary portrait is one: %s', (file) => {
     expect(chosen(file, 'Another.jpg')).toBe(file);
+  });
+
+  it('names every one as good as the first: of its rank, and faces beside a face or likenesses beside a likeness', () => {
+    const every = (...files: Parameters<typeof images>) => portraitsOf(images(...files)).map(({ statement }) => Number(statement.at(-1)));
+    expect(every('A.jpg', 'His statue.jpg', 'His grave.jpg', 'B.jpg')).toEqual([0, 3]);
+    expect(every('A.jpg', ['B.jpg', 'preferred'], ['His statue.jpg', 'preferred'], ['C.jpg', 'preferred'])).toEqual([1, 3]);
+    expect(every(['His statue.jpg', 'preferred'], 'A.jpg', 'B.jpg')).toEqual([1, 2]);
+    expect(every('His statue.jpg', 'His bust.jpg')).toEqual([0, 1]);
+    expect(every('His grave.jpg')).toEqual([]);
   });
 
   it('passes over what is deprecated, unknown, no picture or without a statement to name', () => {
