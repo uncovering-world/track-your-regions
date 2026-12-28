@@ -110,6 +110,7 @@ export function useTakeBack({ placeId: shown, regionId = null }: { placeId?: num
     }
     // A work's take-back shows at every museum that holds the work, as its correction does.
     if (act.of === 'edit' || act.of === 'work') queryClient.invalidateQueries({ queryKey: queryKeys.experience.contentsAll });
+    if (act.of === 'work') queryClient.invalidateQueries({ queryKey: queryKeys.experience.workToAddAll(placeId) });
     // A series answer's parts are gone from the place, and a place kept out, rejected or dropped is
     // back on its lists and its map. A place the answer above does not know of is read for every act.
     if (REACHES_LISTS.has(act.of) || shown === undefined) {

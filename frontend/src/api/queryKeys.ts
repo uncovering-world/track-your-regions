@@ -90,6 +90,10 @@ export const queryKeys = {
     contentsAll: ['experience-contents'] as const,
     contents: (id: Id) => ['experience-contents', id] as const,
     siteFinds: (id: Id) => ['site-finds', id] as const,
+    /** A curator's search for a work to add to the place, and what Wikidata says of one (#3741). */
+    workToAddAll: (id: Id) => ['work-to-add', id] as const,
+    workSearch: (id: Id, words: string) => ['work-to-add', id, 'search', words] as const,
+    workItemFacts: (id: Id, item: string) => ['work-to-add', id, 'item', item] as const,
     /** The finds a site's curator is asked about, and those linked to it (#2242). */
     findSiteLinks: (id: Id) => ['site-finds', id, 'links'] as const,
     /** The finds named like a curator's words that may be linked to the site by hand (#2242). */
