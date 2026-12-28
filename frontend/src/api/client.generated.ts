@@ -13207,7 +13207,7 @@ export type WorkCandidatesItems = ({
  * The works a name finds, for a curator who adds one to a place (#3741).
  */
 export interface WorkCandidates {
-  /** The works the catalogue holds by that name, the best known first. */
+  /** The works the catalogue holds by that name, those Wikidata found too first, then the best known. */
   held: WorkCandidatesHeldItem[];
   /** What the name finds on Wikidata and the catalogue does not hold as a work; null where Wikidata did not answer. */
   items: WorkCandidatesItems;
