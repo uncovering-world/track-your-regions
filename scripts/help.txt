@@ -74,6 +74,7 @@ Performance:
   perf:size                Build the frontend and check the bundle-size budget (size-limit)
   perf:api                 Latency probe (p50/p95) of the hot read endpoints against a running stack
   perf:local               Everything this machine can measure on its own data: size + Lighthouse on the dev stack in production shape + the probe (the slow tier)
+  perf:devices             The same pages as on a fast desktop, an inexpensive phone and an inexpensive laptop, the last two played by the browser; --old URL --new URL compares two versions. Figures warn, never fail
 
 Logs (follow mode):
   logs                     All services

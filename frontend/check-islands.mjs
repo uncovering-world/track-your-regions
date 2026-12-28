@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
+import { NO_UNSERVED_BASEMAP_FLAG } from './tests/unservedBasemap.mjs';
 
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, args: [NO_UNSERVED_BASEMAP_FLAG] });
 const page = await browser.newPage();
 await page.setViewportSize({ width: 1400, height: 900 });
 

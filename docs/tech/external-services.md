@@ -394,7 +394,7 @@ What holds for both:
   streets. The ground is the relief up to about zoom 10.5, where it has faded out, and the plain colour of
   land past it. Every other map is drawn on a plain pale ground with its own shapes, pins and
   labels, after five seconds at most.
-- *Headless runs:* none asks it. The smoke and Lighthouse lanes, and `perf:local`, launch Chrome with
+- *Headless runs:* none asks it. Every one launches its Chrome with
   the host unresolvable (`frontend/tests/unservedBasemap.mjs`, #2351), so a request fails on the machine.
 - *Complies.*
 

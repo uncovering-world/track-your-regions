@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  evaluateAssertions, gotSuccessfulRequestMatching, hasFailures, pageExpectations, validateAssertions,
+  evaluateAssertions, gotRateLimited, gotSuccessfulRequestMatching, hasFailures, pageExpectations, validateAssertions,
 } from './assertions.mjs';
 
 const URL = 'http://frontend:5173/wv/9001';
@@ -273,5 +273,15 @@ describe('requests-except', () => {
     const [missing] = evaluateAssertions({ audits: {} }, { 'requests-except:openfreemap.org:size': ['error', { maxNumericValue: 1 }] }, URL);
     expect(missing.passed).toBe(false);
     expect(missing.message).toMatch(/network-requests not in report/);
+  });
+});
+
+describe('gotRateLimited', () => {
+  const answered = (...codes) => ({ audits: { 'network-requests': { details: { items: codes.map((statusCode) => ({ statusCode })) } } } });
+
+  it('tells a page the backend turned away from one a visitor merely may not read all of', () => {
+    expect(gotRateLimited(answered(200, 429))).toBe(true);
+    expect(gotRateLimited(answered(200, 401, 404, -1))).toBe(false);
+    expect(gotRateLimited({})).toBe(false);
   });
 });

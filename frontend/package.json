@@ -18,6 +18,7 @@
     "test:e2e:full": "node ../scripts/test-report.mjs e2e-full",
     "size": "size-limit",
     "lighthouse": "node perf/lighthouse.mjs",
+    "lighthouse:devices": "node perf/devices.mjs",
     "knip": "knip --include files,dependencies,unlisted",
     "knip:full": "knip",
     "api:client": "node scripts/api-client.mjs",
