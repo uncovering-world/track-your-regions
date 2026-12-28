@@ -1092,7 +1092,8 @@ not count: where Archaeology has filled the Louvre's antiquities before Art Muse
 paintings, as the grouped order runs them, both first fills pass, and the order the two run in
 does not change the answer. A work arriving where a reader
 already sees works of the same source is still held, as is one painting a later Art Museums run
-adds. A link a curator refused at the museum is already there and
+adds, except a version that takes the place of a series on show there (ADR-0340, § Art Museums).
+A link a curator refused at the museum is already there and
 keeps its state, since the insert is `DO NOTHING` on an existing link, so the refused work stays
 out while the others pass. A museum whose arrival in the source's kind nobody has passed yet
 keeps that source's works `pending`, and a curator's yes to the arrival publishes them with it: a
@@ -5404,6 +5405,33 @@ painting. See [ADR-0023](../decisions/0023-works-first-museum-selection.md).
   sweep's generic reason; a museum admitted anyway lost a work, not its place, and is not
   reported. The run's log names each unseen work with its reason and the venue its statements
   still remember, up to the same cap the placement diff uses
+- **A museum that holds one version of a painting series shows the version, not the series**
+  (#1733, ADR-0225 decision 26, `seriesVersions.ts`). A version the artist made again is a work of
+  its own: MoMA shows *Dance (I)*, 1909, and the Hermitage *Dance II*, 1910, each with its own name,
+  year, makers and picture. The rule reads a pool work typed `painting series` that the run writes
+  at two venues or more, the ones it admits and the ones its source holds a record of together. A
+  panel form (a triptych, a polyptych, a diptych, an altarpiece) is one object split between
+  museums, and an edition is one work wherever it hangs, so neither is read: the Melun Diptych and
+  *The Great Wave* stay as they are. Its versions are the works it names as parts (`P527`) and
+  those that name it as their whole (`P361`), at best rank (`fetchSeriesVersions`, with a twin in
+  the subset). Each is placed by its own statements, on the path a pool work takes, so an ended
+  statement places nothing and a lost version is nowhere. At each venue of the series that holds a
+  version, its versions replace it. A venue that holds none keeps the series, and a version anywhere
+  else is not added: the Van Gogh Museum keeps *Sunflowers*, whose version there Wikidata does not
+  name.
+  Admission does not move: the tier, the art test and the venue-side read run over the series, and
+  the museum's `admittedFor` names it. A version's fame is the larger of its own Wikipedia editions
+  and the series', since the articles about the series are about its versions, and its Iconic badge
+  follows, by the line or by the readership door that opened for the series. The swap is no loss: the
+  placement diff leaves it out, and the works floor counts the series as the run's own decision
+  (`PipelineResult.replaced`).
+  Where readers see the series at the museum, its version is shown at once and no curator is asked
+  ([ADR-0340](../decisions/0340-a-version-of-a-series-readers-see-is-shown-at-once.md),
+  `seriesOnShowHere`): the work and its link are written `auto`, and the series' link is withdrawn
+  in the same run. Where the series there waits, was refused or is off the wall, the version meets
+  the gate as any new work does. The series' link stays on show while no version of it is readable
+  there (`LinkReconciliation.versions`): a curator refused the version at the museum, or its work
+  was stored `pending` before. A tick on the series stays on the series
 - An entity counts as a venue only if it passes a test: a museum-like class under `wdt:P279*` of
   `museum` (Q33506) or of a house museum class (`MUSEUM_CLASS_ROOTS` in `venueTest.ts`),
   coordinates of its own (`P625`), not dissolved (`P576`), and not on a

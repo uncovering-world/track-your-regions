@@ -85,7 +85,7 @@ function runOf(sourceId: number, items: readonly string[], { site, casts }: Opti
     const { label, lat, lon } = HOUSES.find(house => house.item === item)!;
     return { qid: item, label, description: null, lat, lon, imageUrl: null, itemPictures: [], sitelinks: 30, articleUrl: null, website: null, classes: [] };
   });
-  const collected = { fetched: items.length, filtered: [], refusedContents: [], unwritten: [], placedToday: [], diff: { moved: [], gained: [], lost: [], dropped: [] } };
+  const collected = { fetched: items.length, filtered: [], refusedContents: [], unwritten: [], placedToday: [], replaced: [], diff: { moved: [], gained: [], lost: [], dropped: [] } };
   if (sourceId === ART_MUSEUMS_SOURCE_ID) {
     vi.mocked(collectTier1Museums).mockResolvedValue({
       ...collected, items: places.map(place => ({ qid: place.qid, label: place.label, artworks: [], details: { ...place, museumQid: place.qid, museumLabel: place.label } })),

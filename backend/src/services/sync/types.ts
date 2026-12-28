@@ -446,6 +446,12 @@ export interface ProcessedContent {
    */
   placedBy?: 'shelf' | 'venue_side';
   /**
+   * The series the work stands for at this place, by their items
+   * (`museum/seriesVersions.ts`, #1733): *Dance (I)* at MoMA, where the series
+   * *Dance* was written. Absent on every other work.
+   */
+  versionOf?: readonly string[];
+  /**
    * The Wikipedia article the work links (#1608, #2717): English where it has
    * one, else the one most read
    * (`museum/workArticles.ts`). **Absent** where the run did not ask, and the

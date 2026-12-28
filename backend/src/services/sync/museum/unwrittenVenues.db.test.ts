@@ -147,7 +147,7 @@ async function run(
   vi.mocked(wikidataRunDoor).mockResolvedValue(sparql);
   vi.mocked(unreadOnSubset).mockResolvedValue(unread.map((venue) => ({ externalId: qidOf(venue), name: venue })));
   vi.mocked(collectTier1Museums).mockResolvedValue({
-    fetched: 4, filtered: [], refusedContents: [], diff: { moved: [], gained: [], lost: [], dropped: [] }, ...collected,
+    fetched: 4, filtered: [], refusedContents: [], diff: { moved: [], gained: [], lost: [], dropped: [] }, replaced: [], ...collected,
   });
   const log = (await pool.query<{ id: number }>(
     `INSERT INTO experience_sync_logs (source_id, status, started_at, mode) VALUES ($1, 'running', NOW(), 'live') RETURNING id`,

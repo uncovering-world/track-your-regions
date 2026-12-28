@@ -5,6 +5,7 @@ import {
   fetchVenueStatements,
 } from '../museum/queries.js';
 import { fetchVenueHoldings, fetchWorksByIds } from '../museum/venueSideQueries.js';
+import { fetchSeriesVersions } from '../museum/seriesVersionQueries.js';
 import { closedForGood } from './museum.js';
 import { subsetOnlyDoor } from './reader.js';
 
@@ -151,6 +152,23 @@ const monaLisaRow = {
 };
 
 describe('Art Museums read from the subset (#1460)', () => {
+  it('names the versions of a series from either side, at best rank (#1733)', async () => {
+    const [dance, danceI, danceII, outranked, wrong, bedroom] = ['Q164517', 'Q19883545', 'Q21244925', 'Q100000041', 'Q100000042', 'Q724377'];
+    // Dance names Dance (I), which names it back, and Dance II names Dance alone.
+    await pool.query(
+      `INSERT INTO wikidata_claims (subject, property, statement_id, rank, value_item, value, qualifiers) VALUES
+         ($1, 'P527', 'S1', 0, $2, NULL, NULL), ($2, 'P361', 'S2', 0, $1, NULL, NULL), ($3, 'P361', 'S3', 0, $1, NULL, NULL),
+         ($4, 'P361', 'S4', 0, $1, NULL, NULL), ($4, 'P361', 'S5', 1, $6, NULL, NULL),
+         ($5, 'P361', 'S6', -1, $1, NULL, NULL), ($1, 'P527', 'S7', 0, NULL, '{"somevalue": true}', NULL)`,
+      [dance, danceI, danceII, outranked, wrong, bedroom],
+    );
+    try {
+      expect(await fetchSeriesVersions(door, [dance, bedroom, MONA_LISA])).toEqual(new Map([[dance, [danceI, danceII]], [bedroom, [outranked]]]));
+    } finally {
+      await pool.query("DELETE FROM wikidata_claims WHERE statement_id = ANY('{S1,S2,S3,S4,S5,S6,S7}')");
+    }
+  });
+
   it('marks a maker held by attribution, and leaves out one whose attribution was taken back (ADR-0320)', async () => {
     const creator = (qualifiers: Record<string, string[]>) => JSON.stringify([statement('M7', LEONARDO, { qualifiers })]);
     const read = async (creators: string) => {

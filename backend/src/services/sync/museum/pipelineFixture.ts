@@ -37,7 +37,7 @@ interface FixtureEntity {
   dissolved?: string;
 }
 
-interface FixtureWork {
+export interface FixtureWork {
   label: string;
   sitelinks: number;
   /** The narrow class it answers a `VALUES ?cls` batch under, with the label that batch returns. */
@@ -56,6 +56,9 @@ interface FixtureWork {
    * work out of the pool, which is what makes it a venue-side object at all.
    */
   classes?: { qid: string; label: string }[];
+  /** The items it names as its parts (`P527`), and as its whole (`P361`): a painting series and its versions (#1733). */
+  parts?: string[];
+  partOf?: string[];
 }
 
 /** The venue of a statement whose value is unknown. */
@@ -637,6 +640,13 @@ export function makeSparql() {
       return wikipediaEditionsRows(query, (q) => WORKS[q]?.sitelinks ?? ENTITIES[q]?.sitelinks ?? 10);
     }
     const qids = askedFor(query);
+    // The versions of a painting series (#1733), named from either side.
+    if (query.includes('VALUES ?series')) {
+      return Object.entries(WORKS).flatMap(([qid, w]) => [
+        ...(qids.includes(qid) ? w.parts ?? [] : []).map((version) => ({ series: uri(qid), version: uri(version) })),
+        ...(w.partOf ?? []).filter((whole) => qids.includes(whole)).map((whole) => ({ series: uri(whole), version: uri(qid) })),
+      ]);
+    }
     // The lost tree, asked whole (#868). No other tree is asked this way here: the museum
     // classes are injected, and the artwork classes walk hop by hop below.
     if (query.includes(`wdt:P279* wd:${LOST_ARTWORK}`)) return LOST_TREE.map((c) => ({ c: uri(c) }));
@@ -656,7 +666,9 @@ export function makeSparql() {
     if (query.includes('VALUES ?cls')) {
       return Object.entries(WORKS)
         .filter(([, w]) => qids.includes(w.cls))
-        .flatMap(([qid, w]) => poolRows(qid, w, w.clsLabel));
+        // A row for each asked class it carries, its own first.
+        .flatMap(([qid, w]) => [{ qid: w.cls, label: w.clsLabel }, ...(w.classes ?? []).filter((c) => c.qid !== w.cls && qids.includes(c.qid))]
+          .flatMap((c) => poolRows(qid, { ...w, cls: c.qid }, c.label)));
     }
     if (query.includes('?w wdt:P31 wd:')) {
       const band = bandOf(query);

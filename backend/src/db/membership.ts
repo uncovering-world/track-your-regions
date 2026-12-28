@@ -529,8 +529,8 @@ export function claimsFacingSql(experience: string, source: string): string {
  * a later run adds to a place already published is still asked. Under a gated
  * source a membership is `auto` from its first run only by ADR-0228, since the
  * gate writes every other arrival `pending` and no move leads from there to
- * `auto`. A museum's first works pass beside it (`treasureWriter.ts`,
- * ADR-0230). `experience`, `source` and `run` are SQL expressions; a run with
+ * `auto`. A museum's first works pass beside it, and a version of a series on
+ * show there (`treasureWriter.ts`, ADR-0230, ADR-0340). `experience`, `source` and `run` are SQL expressions; a run with
  * no log (`run` null) passes nothing.
  */
 export function contentArrivesHeldSql(experience: string, source: string, run: string): string {

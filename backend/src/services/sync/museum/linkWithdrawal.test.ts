@@ -202,7 +202,7 @@ describe('the mark', () => {
     // observed missing once, and restamping it would churn the table.
     expect(sql).toContain('et.missing_since IS NULL');
     expect(sql).toContain('NOT (et.treasure_id = ANY($2::int[]))');
-    expect(params).toEqual([EXPERIENCE_ID, [900, 901], ['Q12418'], SOURCE_ID]);
+    expect(params).toEqual([EXPERIENCE_ID, [900, 901], ['Q12418'], SOURCE_ID, [], []]);
   });
 
   it('takes away only the run\'s own placement, and marks a link only once none is left', async () => {
