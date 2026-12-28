@@ -253,6 +253,33 @@ describe('the grounds a region sends', () => {
     expect((await drawnGroundsOf([ORESUND]))[ORESUND].geometry.coordinates).toEqual([[[12.8794, 55.5641], [12.7493, 55.5718]]]);
   });
 
+  it('sends an outline without its teeth, its corners, its courtyard and its narrow parts where they stood (#3738)', async () => {
+    // Metres east and north of the square's south-west corner.
+    const [west, south] = [51.676, 32.656];
+    const east = 111320 * Math.cos((32.657 * Math.PI) / 180);
+    const block = '(100 100, 0 100, 0 0, 40 0, 40 3, 43 3, 43 0, 100 0, 100 50, 103 50, 103 53, 100 53, 100 100), (40 40, 40 60, 60 60, 60 40, 40 40)';
+    const colonnade = '(0 200, 200 200, 200 204, 0 204, 0 200)';
+    const lane = '(300 0, 400 0, 400 45, 460 45, 460 55, 400 55, 400 100, 300 100, 300 0)';
+    await pool.query(
+      `UPDATE record_geometries SET geom = ST_SetSRID(ST_Affine(ST_GeomFromText('MULTIPOLYGON((${block}), (${colonnade}), (${lane}))'),
+         ${1 / east}, 0, 0, ${1 / 111320}, ${west}, ${south}), 4326)
+        WHERE experience_id = $1 AND role = 'outline'`,
+      [SQUARE],
+    );
+    const { geometry } = (await drawnGroundsOf([SQUARE]))[SQUARE];
+    const corners = (geometry.coordinates as number[][][][]).map(piece => piece.map(ring => new Set(
+      ring.map(([lon, lat]) => `${Math.round((lon - west) * east)} ${Math.round((lat - south) * 111320)}`))));
+
+    const [first, second, third] = corners;
+    expect(corners).toHaveLength(3);
+    // The 3 m doorway and the 3 m buttress go; every right angle and the courtyard stay.
+    expect(first).toEqual([new Set(['0 0', '100 0', '100 100', '0 100']), new Set(['40 40', '40 60', '60 60', '60 40'])]);
+    // A colonnade 4 m deep is a place's part and no tooth, and so is the lane off a square.
+    expect(second).toEqual([new Set(['0 200', '200 200', '200 204', '0 204'])]);
+    expect(third[0]).toContain('460 45');
+    expect(third[0]).toContain('460 55');
+  });
+
   it('answers only for the places asked', async () => {
     expect(Object.keys(await groundsOf([ORESUND]))).toEqual([String(ORESUND)]);
     expect(Object.keys(await drawnGroundsOf([ORESUND]))).toEqual([String(ORESUND)]);
