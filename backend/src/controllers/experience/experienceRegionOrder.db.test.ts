@@ -1,7 +1,8 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { getExperiencesByRegion } from './experienceQueryController.js';
-import { experiencesByRegionQuerySchema } from '../../types/index.js';
+import { getPlaceCards } from './placeCardsController.js';
+import { experiencesByRegionQuerySchema, placeCardsQuerySchema } from '../../types/index.js';
 
 /**
  * What a region's list keeps where it is cut, against PostgreSQL: the best known of each kind in
@@ -85,6 +86,35 @@ describe("a region's list, cut", () => {
   it('sends what a page holds by name', async () => {
     const { experiences } = await listed({});
     expect(experiences.map(({ id }) => id)).toEqual([CHAPEL, BARTHOLOMEW, EIFFEL, MAST, SAGRADA]);
+  });
+
+  it('sends the card of the best known with a picture only, and gives the others by their ids', async () => {
+    const PHOTO = 'http://commons.wikimedia.org/wiki/Special:FilePath/Mast.jpg';
+    await pool.query(
+      `UPDATE experiences SET subtitle = 'mast in North Dakota', image_url = $2, metadata = '{"imageCredit": {"author": "A. Photographer", "license": "CC0"}}' WHERE id = $1`,
+      [MAST, PHOTO],
+    );
+    await pool.query('UPDATE experiences SET image_url = $2 WHERE id = $1', [BARTHOLOMEW, PHOTO]);
+    const { experiences } = await listed({ cards: '1' });
+    // The list opens on the photographed, so the two better known without a picture take no card's place.
+    expect(experiences.find(({ id }) => id === BARTHOLOMEW)).toMatchObject({ image_url: PHOTO });
+    expect(experiences.filter(({ has_picture }) => has_picture).map(({ id }) => id)).toEqual([MAST]);
+    const mast = experiences.find(({ id }) => id === MAST)!;
+    expect(mast).toMatchObject({ has_picture: true, name: 'KVLY-TV mast (fixture)' });
+    expect(mast).not.toHaveProperty('subtitle');
+    expect(mast).not.toHaveProperty('image_url');
+    // A place without a picture is a line of words, and is sent whole: nothing under it moves later.
+    expect(experiences.find(({ id }) => id === CHAPEL)).toMatchObject({ subtitle: null, image_url: null, image_credit: null });
+
+    const { cards } = await getPlaceCards({ query: placeCardsQuerySchema.parse({ ids: `${MAST},${CHAPEL}` }) });
+    expect(cards.find(({ id }) => id === MAST)).toMatchObject({ subtitle: 'mast in North Dakota', image_url: PHOTO, image_credit: { author: 'A. Photographer' } });
+    expect(cards.find(({ id }) => id === CHAPEL)).toEqual({ id: CHAPEL, subtitle: null, image_url: null, image_credit: null });
+  });
+
+  it('gives no card of a place no reader is shown', async () => {
+    await pool.query("UPDATE source_records SET admission = 'refused' WHERE experience_id = $1", [MAST]);
+    const { cards } = await getPlaceCards({ query: placeCardsQuerySchema.parse({ ids: `${MAST},${EIFFEL}` }) });
+    expect(cards.map(({ id }) => id)).toEqual([EIFFEL]);
   });
 
   it('says how well known each is, and nothing of one nobody measured', async () => {

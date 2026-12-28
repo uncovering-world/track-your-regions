@@ -14,6 +14,7 @@ import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { TEXT_SOURCES } from '@tyr/shared/textCredits';
 import { DATE_SPANS, LINK_ENDINGS, LISTING_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
 import { ImageCredit, ListedImageCredit } from './imageCredit.js';
+import { PlaceLine } from './placeCards.js';
 import {
   AttributedArtists, CommemoratedSubject, InscriptionTyped, ListedPersonPortrait, MarkedLife, PersonKnownWorldwide, PersonPortrait, PlaceMaker, PortraitChoice,
 } from './placePeople.js';
@@ -277,18 +278,19 @@ export type ConditionMark = z.infer<typeof ConditionMark>;
 export const Experience = z.strictObject({
   id: z.number().int(),
   name: z.string(),
-  subtitle: z.string().nullable().describe(
-    'One line under the name that says what the place is, such as Wikidata\'s "museum in Saint Petersburg, Russia"'
-    + ' (#1795). Null where no source gave one.',
-  ),
+  subtitle: PlaceLine.optional(),
   type: z.string().nullable().describe(
     'The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null'
     + ' on a museum, whose kind has no types (ADR-0045).',
   ),
   kind_id: z.number().int().describe("The kind, off the row's membership (#819): what a colour and a group are decided by."),
-  image_url: z.string().nullable(),
-  image_credit: ListedImageCredit.nullable()
+  image_url: z.string().nullable().optional(),
+  image_credit: ListedImageCredit.nullable().optional()
     .describe('Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043).'),
+  has_picture: z.boolean().optional().describe(
+    'Only on a row a list with `cards` sent without its card: the place has a picture. Its `image_url` and'
+    + ' `image_credit` are then absent, and so is a `subtitle` the row can wait for, and `GET /cards` gives them (#3718).',
+  ),
   in_danger: z.boolean(),
   danger_since: z.number().int().nullable()
     .describe('The year the site was listed in danger. Null where the listing carries no year.'),
