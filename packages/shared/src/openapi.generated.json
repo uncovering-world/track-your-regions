@@ -7625,7 +7625,8 @@
                 "ruin_changed",
                 "worship_changed",
                 "portrait_changed",
-                "work_placed"
+                "work_placed",
+                "work_taken_off"
               ]
             }
           },
@@ -7823,7 +7824,8 @@
                 "ruin_changed",
                 "worship_changed",
                 "portrait_changed",
-                "work_placed"
+                "work_placed",
+                "work_taken_off"
               ]
             }
           },
@@ -19644,7 +19646,7 @@
     "/api/experiences/{id}/curation-log/{logId}/take-back": {
       "post": {
         "operationId": "postExperiencesByIdCurationLogByLogIdTakeBack",
-        "summary": "Put back the old values of one edit in an experience's history, refused where one has changed since",
+        "summary": "Put back the old values of one edit in an experience's history, or take off a work placed there, refused where it has changed since",
         "tags": [
           "experiences"
         ],
@@ -28690,7 +28692,8 @@
               "ruin_changed",
               "worship_changed",
               "portrait_changed",
-              "work_placed"
+              "work_placed",
+              "work_taken_off"
             ]
           },
           "region_id": {
@@ -29036,7 +29039,8 @@
               "ruin_changed",
               "worship_changed",
               "portrait_changed",
-              "work_placed"
+              "work_placed",
+              "work_taken_off"
             ]
           },
           "created_at": {
@@ -32599,7 +32603,7 @@
           "stands"
         ],
         "additionalProperties": false,
-        "description": "A curator's edit taken back (#958): every field it changed holds its old value, and the pin it had before the edit."
+        "description": "A curator's edit taken back (#958): every field it changed holds its old value, and the pin it had before the edit. Or a work a curator placed, off the place again (#3741)."
       },
       "EditWorkBody": {
         "type": "object",

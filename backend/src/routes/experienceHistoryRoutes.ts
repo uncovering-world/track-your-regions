@@ -25,7 +25,7 @@ export const experienceHistoryRoutes = [
   defineRoute({
     method: 'post', path: '/:id/curation-log/:logId/take-back', access: 'curator', cache: 'no-store',
     limiter: authenticatedLimiter,
-    summary: "Put back the old values of one edit in an experience's history, refused where one has changed since",
+    summary: "Put back the old values of one edit in an experience's history, or take off a work placed there, refused where it has changed since",
     params: curationLogRowParamsSchema,
     response: EditTakenBack,
     handler: takeBackEdit,

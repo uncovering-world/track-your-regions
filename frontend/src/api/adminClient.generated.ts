@@ -2381,6 +2381,7 @@ export const CuratorActivityEntryAction = {
   worship_changed: 'worship_changed',
   portrait_changed: 'portrait_changed',
   work_placed: 'work_placed',
+  work_taken_off: 'work_taken_off',
 } as const;
 
 /**
@@ -6625,6 +6626,7 @@ export const GetAdminCuratorsByUserIdActivityAction = {
   worship_changed: 'worship_changed',
   portrait_changed: 'portrait_changed',
   work_placed: 'work_placed',
+  work_taken_off: 'work_taken_off',
 } as const;
 
 export type GetAdminCuratorsByUserIdActivityWithWords = typeof GetAdminCuratorsByUserIdActivityWithWords[keyof typeof GetAdminCuratorsByUserIdActivityWithWords];
@@ -6733,6 +6735,7 @@ export const GetAdminCurationActivityAction = {
   worship_changed: 'worship_changed',
   portrait_changed: 'portrait_changed',
   work_placed: 'work_placed',
+  work_taken_off: 'work_taken_off',
 } as const;
 
 export type GetAdminCurationActivityWithWords = typeof GetAdminCurationActivityWithWords[keyof typeof GetAdminCurationActivityWithWords];

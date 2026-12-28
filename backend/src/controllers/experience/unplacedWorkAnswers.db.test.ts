@@ -11,6 +11,7 @@ import { writeUnplacedWorks } from '../../db/unplacedWorkWriter.js';
 import { readPreviousPlacements } from '../../services/sync/museumSyncService.js';
 import { reconcileLinks } from '../../services/sync/museum/linkWithdrawal.js';
 import { writeLinkTimes } from '../../services/sync/museum/linkPeriodWrites.js';
+import { takeBackEdit } from './editTakeBackController.js';
 import { answerUnplacedWorkRoute } from './unplacedWorkAnswers.js';
 
 /** A source of the art museums' kind of its own: writing questions takes back every other one of their source. */
@@ -43,6 +44,14 @@ const link = async () => (await pool.query(
   `SELECT t.name, t.is_iconic, t.metadata->'imageCredit'->>'license' AS license, et.curation_state, et.missing_since, p.evidence
      FROM treasures t JOIN experience_treasures et ON et.treasure_id = t.id
      LEFT JOIN experience_treasure_placements p ON p.link_id = et.id WHERE t.external_id = $1`, [KELLS])).rows;
+
+/** Take back the newest act that placed the work, from its row of the library's history. */
+const takeOff = async (logId?: number, caller = admin) => takeBackEdit({
+  params: { id: LIBRARY, logId: logId ?? (await pool.query<{ id: number }>(
+    `SELECT id FROM experience_curation_log WHERE experience_id = $1 AND action = 'work_placed' ORDER BY id DESC LIMIT 1`, [LIBRARY])).rows[0].id },
+  caller,
+});
+const question = async () => (await pool.query('SELECT answer, answered_by FROM unplaced_works WHERE item = $1', [KELLS])).rows;
 
 beforeAll(async () => {
   await clear();
@@ -163,5 +172,86 @@ describe('where a famous work is shown', () => {
     await expect(answer({ answer: 'shown_at', venue: LIBRARY_ITEM }, regional)).rejects.toThrow('no longer asked about');
     expect(await link()).toEqual([]);
     expect((await pool.query('SELECT answer FROM unplaced_works WHERE item = $1', [KELLS])).rows).toEqual([{ answer: null }]);
+  });
+});
+
+describe('a work taken off the place a curator named', () => {
+  it('leaves the wall, keeps its row, and is asked about again', async () => {
+    await answer({ answer: 'shown_at', venue: LIBRARY_ITEM });
+    expect(await takeOff()).toEqual({ success: true, experienceId: LIBRARY, stands: [] });
+    expect(await link()).toMatchObject([{ missing_since: expect.any(Date), evidence: null }]);
+    expect(await question()).toEqual([{ answer: null, answered_by: null }]);
+    const { rows } = await pool.query(
+      'SELECT action, curator_id, details->>\'name\' AS name FROM experience_curation_log WHERE experience_id = $1 ORDER BY id DESC LIMIT 1', [LIBRARY]);
+    expect(rows).toEqual([{ action: 'work_taken_off', curator_id: admin.id, name: 'Book of Kells' }]);
+    // The question is open, so it can be answered the same way once more.
+    await answer({ answer: 'shown_at', venue: LIBRARY_ITEM });
+    expect(await link()).toMatchObject([{ missing_since: null, evidence: 'curator' }]);
+  });
+
+  it('is not taken off twice, nor by an act another one came after', async () => {
+    await answer({ answer: 'shown_at', venue: LIBRARY_ITEM });
+    const { rows: [first] } = await pool.query<{ id: number }>(
+      `SELECT id FROM experience_curation_log WHERE experience_id = $1 AND action = 'work_placed'`, [LIBRARY]);
+    await takeOff(first.id);
+    await expect(takeOff(first.id)).rejects.toThrow('already taken back');
+    await answer({ answer: 'shown_at', venue: LIBRARY_ITEM });
+    await expect(takeOff(first.id)).rejects.toThrow('already taken back');
+    expect(await link()).toMatchObject([{ missing_since: null, evidence: 'curator' }]);
+  });
+
+  it('is logged under the region of the act, so whoever reads the one reads the other', async () => {
+    await answer({ answer: 'shown_at', venue: LIBRARY_ITEM });
+    const { rows: [{ view, region }] } = await pool.query<{ view: number; region: number }>(
+      `WITH made AS (INSERT INTO world_views (name, is_default) VALUES ($1, false) RETURNING id)
+       INSERT INTO regions (world_view_id, name, parent_region_id) SELECT id, 'Leinster', NULL FROM made RETURNING world_view_id AS view, id AS region`, [SOURCE]);
+    await pool.query("UPDATE experience_curation_log SET region_id = $2 WHERE experience_id = $1 AND action = 'work_placed'", [LIBRARY, region]);
+    await takeOff();
+    const { rows } = await pool.query("SELECT region_id FROM experience_curation_log WHERE experience_id = $1 AND action = 'work_taken_off'", [LIBRARY]);
+    await pool.query('DELETE FROM world_views WHERE id = $1', [view]);
+    expect(rows).toEqual([{ region_id: region }]);
+  });
+
+  it('is refused to a curator who does not cover the place', async () => {
+    await answer({ answer: 'shown_at', venue: LIBRARY_ITEM });
+    await expect(takeOff(undefined, regional)).rejects.toThrow('do not have curator permissions');
+    expect(await link()).toMatchObject([{ missing_since: null, evidence: 'curator' }]);
+  });
+
+  it('stands where its source had it before: gone in 1953, or turned down by a curator', async () => {
+    await pool.query(
+      `WITH work AS (INSERT INTO treasures (external_id, name, treasure_type) VALUES ($1, 'Book of Kells', 'manuscript') RETURNING id),
+            hung AS (INSERT INTO experience_treasures (experience_id, treasure_id, curation_state, refused_at) SELECT $2, id, 'pending', '2026-11-02' FROM work RETURNING id),
+            placed AS (INSERT INTO experience_treasure_placements (link_id, membership_id, evidence)
+                       SELECT hung.id, r.id, 'statement' FROM hung, source_records r WHERE r.experience_id = $2)
+       INSERT INTO experience_treasure_periods (link_id, ordinal, source_id, ended, until_year) SELECT id, 1, $3, true, 1953 FROM hung`,
+      [KELLS, LIBRARY, MUSEUMS]);
+    const stands = async () => (await pool.query(
+      `SELECT et.curation_state, et.here_today, et.missing_since, et.refused_at::date::text AS refused, pl.evidence, p.ordinal, p.until_year, p.source_id, p.decided_by
+         FROM experience_treasures et JOIN experience_treasure_periods p ON p.link_id = et.id
+         JOIN experience_treasure_placements pl ON pl.link_id = et.id WHERE et.experience_id = $1`, [LIBRARY])).rows;
+    const before = await stands();
+    expect(before).toMatchObject([{ curation_state: 'pending', here_today: false, refused: '2026-11-02', evidence: 'statement', until_year: 1953 }]);
+    await answer({ answer: 'shown_at', venue: LIBRARY_ITEM });
+    expect(await stands()).toHaveLength(2);
+    await takeOff();
+    expect(await stands()).toEqual(before);
+  });
+
+  it('keeps the periods somebody changed after the act', async () => {
+    await pool.query(
+      `WITH work AS (INSERT INTO treasures (external_id, name, treasure_type) VALUES ($1, 'Book of Kells', 'manuscript') RETURNING id),
+            hung AS (INSERT INTO experience_treasures (experience_id, treasure_id) SELECT $2, id FROM work RETURNING id)
+       INSERT INTO experience_treasure_periods (link_id, ordinal, source_id, ended, until_year) SELECT id, 1, $3, true, 1953 FROM hung`,
+      [KELLS, LIBRARY, MUSEUMS]);
+    await answer({ answer: 'shown_at', venue: LIBRARY_ITEM });
+    await pool.query(
+      `UPDATE experience_treasure_periods SET until_year = 1961 WHERE ordinal = 1
+          AND link_id IN (SELECT id FROM experience_treasures WHERE experience_id = $1)`, [LIBRARY]);
+    await takeOff();
+    const { rows } = await pool.query(
+      `SELECT p.ordinal, p.until_year FROM experience_treasure_periods p JOIN experience_treasures et ON et.id = p.link_id
+        WHERE et.experience_id = $1 ORDER BY p.ordinal`, [LIBRARY]);
+    expect(rows).toEqual([{ ordinal: 1, until_year: 1961 }, { ordinal: 2, until_year: null }]);
   });
 });

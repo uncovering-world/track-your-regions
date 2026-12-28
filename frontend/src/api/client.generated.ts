@@ -14035,6 +14035,7 @@ export const CurationLogEntryAction = {
   worship_changed: 'worship_changed',
   portrait_changed: 'portrait_changed',
   work_placed: 'work_placed',
+  work_taken_off: 'work_taken_off',
 } as const;
 
 /**
@@ -14146,7 +14147,7 @@ export type EditTakenBackStandsItem = {
 };
 
 /**
- * A curator's edit taken back (#958): every field it changed holds its old value, and the pin it had before the edit.
+ * A curator's edit taken back (#958): every field it changed holds its old value, and the pin it had before the edit. Or a work a curator placed, off the place again (#3741).
  */
 export interface EditTakenBack {
   success: true;
@@ -23417,7 +23418,7 @@ export const getPostExperiencesByIdCurationLogByLogIdTakeBackUrl = (id: number,
 
 /**
  * Requires a curator or an admin.
- * @summary Put back the old values of one edit in an experience's history, refused where one has changed since
+ * @summary Put back the old values of one edit in an experience's history, or take off a work placed there, refused where it has changed since
  */
 export const postExperiencesByIdCurationLogByLogIdTakeBack = async (id: number,
     logId: number, options?: Parameters<typeof apiFetch>[1]): Promise<EditTakenBack> => {

@@ -72,6 +72,7 @@ export const CURATION_LOG_ACTIONS = [
   'worship_changed',
   'portrait_changed',
   'work_placed',
+  'work_taken_off',
 ] as const;
 
 /** One act of the curation log. */

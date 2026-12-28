@@ -49,6 +49,8 @@ export type CurationMove = readonly [from: CurationState, to: CurationState];
  *   the curator's pass on the place decays (`retirePassAfterNewContent`).
  * - `auto` → `pending`: a curator refuses a link whose work is unread; the link
  *   takes the state its refusal means (`refused_at`, ADR-0053).
+ * - `verified` → `pending`, on a link alone: a curator takes back the act that
+ *   passed it, and it waits as it did before (ADR-0349).
  *
  * Every other move is refused, and a row is created in whatever state its
  * writer inserts it with: the gate is on the move, not on the insert.
@@ -56,6 +58,6 @@ export type CurationMove = readonly [from: CurationState, to: CurationState];
 export const CURATION_MOVES = {
   source_records: [['pending', 'verified'], ['auto', 'verified'], ['verified', 'auto']],
   treasures: [['pending', 'verified']],
-  experience_treasures: [['pending', 'verified'], ['auto', 'pending']],
+  experience_treasures: [['pending', 'verified'], ['auto', 'pending'], ['verified', 'pending']],
 } as const satisfies Record<string, readonly CurationMove[]>;
 export type CuratedTable = keyof typeof CURATION_MOVES;

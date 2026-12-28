@@ -100,7 +100,7 @@ export async function answerUnplacedWorkRoute({ params: { item }, body, caller }
 
     await answerUnplacedWork(client, work.id, body.answer, caller.id);
     if (!venue || !held) return { item, answer: body.answer, placeId: null, placeName: null };
-    const { workId, linkId, left } = await placeWorkByHand(client, held.lock, venue.membership_id, work, caller.id);
+    const { workId, linkId, left, before } = await placeWorkByHand(client, held.lock, venue.membership_id, work, caller.id);
     // The source still says the work left: the curator has just answered that, so its next run does not ask it.
     // The run compares its own reading, which another source's or a curator's periods on the link may differ from.
     if (left.length > 0) {
@@ -111,7 +111,7 @@ export async function answerUnplacedWorkRoute({ params: { item }, body, caller }
     await logCurationAct(client, {
       experienceId: venue.place_id, curatorId: caller.id, action: 'work_placed',
       membership: { id: venue.membership_id, kindId: venue.kind_id },
-      details: { workId, item, name: work.name },
+      details: { workId, item, name: work.name, was: before },
     });
     return { item, answer: body.answer, placeId: venue.place_id, placeName: venue.name };
   });

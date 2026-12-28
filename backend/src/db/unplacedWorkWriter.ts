@@ -73,3 +73,9 @@ export async function answerUnplacedWork(
   await client.query(
     'UPDATE unplaced_works SET answer = $2, answered_by = $3, answered_at = NOW() WHERE id = $1', [id, answer, curatorId]);
 }
+
+/** Ask again where the work `item` is shown, once the place a curator named for it is taken back (#3741). */
+export async function askUnplacedWorkAgain(client: PoolClient, item: string): Promise<void> {
+  await client.query(
+    `UPDATE unplaced_works SET answer = NULL, answered_by = NULL, answered_at = NULL WHERE item = $1 AND answer = 'shown_at'`, [item]);
+}
