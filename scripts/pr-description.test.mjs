@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { LISTS, MOST_WORDS, findingsOf, formOf, owedByRanking, owedByRule, partsOf } from './pr-description.mjs';
+import { LISTS, MOST_WORDS, findingsOf, formOf, owedByRanking, owedByRule, owedByScreen, partsOf } from './pr-description.mjs';
 
 /** A template of the real one's shape. The real one is read by the script alone, so a question dropped there breaks no spec. */
 const TEMPLATE = `<!-- Who the part above the fold is for. -->
@@ -266,5 +266,33 @@ describe('the title', () => {
   it('follows the same rule', () => {
     expect(found({}, 'Read areaFaultsSql for #2811')).toEqual(['title: a bare number, "#2811"', 'title: a name from the code, "areaFaultsSql"']);
     expect(findingsOf(description(), undefined, TEMPLATE)).toEqual(['no title given (--title)']);
+  });
+});
+
+describe('the pictures of a branch that touches the web app', () => {
+  const owed = owedByScreen(['frontend/src/components/Card.test.tsx', 'frontend/src/components/Card.tsx', 'frontend/index.html']);
+  const showing = lines => findingsOf(description({ person: PERSON.replace('## Who will notice', `## Screenshots\n\n${lines}\n\n## Who will notice`) }), TITLE, TEMPLATE, owed);
+
+  it('are owed by what a screen is drawn from, and by nothing else', () => {
+    expect(owed.map(({ because }) => because)).toEqual(['the branch changes frontend/src/components/Card.tsx and 1 more']);
+    expect(owedByScreen(['frontend/src/test/render.tsx', 'frontend/src/api/client.generated.ts', 'frontend/src/a.test.ts', 'frontend/src/components/cardFixtures.tsx', 'frontend/src/components/cardMocks.ts', 'frontend/vite.config.ts', 'backend/src/index.ts'])).toEqual([]);
+  });
+
+  it('are asked for where the section is not there', () => {
+    expect(findingsOf(description(), TITLE, TEMPLATE, owed)).toEqual([expect.stringMatching(/^for a person: no section "Screenshots", which is owed: the branch changes frontend\/src\/components\/Card\.tsx/)]);
+  });
+
+  it.each([
+    ['a picture', '![The card](./after.png)'],
+    ['a picture in a table', '| Before | After |\n|---|---|\n| ![Before](a.png) | ![After](b.png) |'],
+    ['a recording GitHub draws from its address', 'The drag:\n\nhttps://github.com/user-attachments/assets/0278caae'],
+    ['a screen left as it was, and why', 'Nothing on screen changes: the list asks for its rows in one request.'],
+    ['a picture that cannot be taken now, and why', 'No picture yet: the test server is being measured.'],
+  ])('are answered by %s', (_, lines) => {
+    expect(showing(lines)).toEqual([]);
+  });
+
+  it.each([['words alone', 'The card is wider now.'], ['no reason', 'Nothing on screen changes.'], ['a promise without a reason', 'No picture yet.']])('are not answered by %s', (_, lines) => {
+    expect(showing(lines)).toEqual([expect.stringMatching(/"Screenshots" shows nothing/)]);
   });
 });

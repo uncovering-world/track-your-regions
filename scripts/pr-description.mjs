@@ -9,7 +9,7 @@
  *   node scripts/pr-description.mjs <file> --person            # the part for a person alone, for a fresh reader
  *
  * The sections and the questions are read from `.github/PULL_REQUEST_TEMPLATE.md`; the one list
- * kept here is of the sections a description may leave out (`OPTIONAL`), one of which the branch's own
+ * kept here is of the sections a description may leave out (`OPTIONAL`), some of which the branch's own
  * files can ask for (`owedByBranch`). The sentence rules are
  * the screen text's (`packages/shared/lint/screenText.mjs`). `/pr-create` runs it; no check on
  * GitHub does, so a contribution by hand is not held up by it.
@@ -31,8 +31,11 @@ export const MOST_WORDS = 200;
 /** What a change of a rule did to what the catalogue holds of the lists (ADR-0308), and a change of the lists to the order built from them (ADR-0307). */
 export const LISTS = 'What it did to the lists';
 
+/** What the web app looks like, shown (`docs/tech/development-guide.md` § Screenshots in a pull request). */
+export const SCREENSHOTS = 'Screenshots';
+
 /** The sections a description may leave out: where no screen changes, no list moved, and nothing follows the merge. */
-const OPTIONAL = new Set(['Screenshots', LISTS, 'After the merge']);
+const OPTIONAL = new Set([SCREENSHOTS, LISTS, 'After the merge']);
 
 /**
  * The two occasions the section on the lists is written for, each by the question it opens with and the
@@ -72,6 +75,11 @@ const drawn = text => text.split('<!--').map((piece, i) => {
 
 /** What the form is read from: a block of code stands as one word of code. */
 const withoutBlocks = text => text.replace(FENCED, '`code`');
+
+/** A picture or a recording: GitHub draws the bare address of an attached one. */
+const PICTURE = /!\[[^\]]*\]\([^)]+\)|<(?:img|video)\b[^>]*\bsrc=|^ *https:\/\/github\.com\/user-attachments\/assets\/\S+ *$/m;
+/** The two ways to owe no picture, each with its reason after it. */
+const NO_PICTURE = /\b(?:nothing on (?:the )?screen changes|no pictures? yet)\b\W*\p{L}+\W+\p{L}+/iu;
 
 /** A picture and a link's address hold no words of the text. */
 const read = text => text
@@ -137,11 +145,21 @@ function sectionFindings(sections, wanted, where) {
   return findings;
 }
 
-function personFindings(person, wanted) {
+/** What a branch that touches the web app's screens has to show, or to say instead. */
+function screenFindings(sections, owed) {
+  const due = owed.find(({ section }) => section === SCREENSHOTS);
+  if (!due) return [];
+  const shown = sections.find(({ name }) => name === SCREENSHOTS);
+  const instead = 'pictures, or "Nothing on screen changes" and why, or "No picture yet" and why';
+  if (!shown) return [`for a person: no section "${SCREENSHOTS}", which is owed: ${due.because}: ${instead}`];
+  return shown.body === '' || PICTURE.test(shown.body) || NO_PICTURE.test(shown.body) ? [] : [`for a person: "${SCREENSHOTS}" shows nothing: ${instead}`];
+}
+
+function personFindings(person, wanted, owed) {
   const text = read(person);
   const count = text.replace(HEADING, '').split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length;
   // A picture alone fills its section, so the sections are read before the pictures are taken out.
-  const findings = sectionFindings(sectionsOf(person), wanted, 'for a person');
+  const findings = [...sectionFindings(sectionsOf(person), wanted, 'for a person'), ...screenFindings(sectionsOf(person), owed)];
   if (count > MOST_WORDS) findings.push(`for a person: ${count} words; at most ${MOST_WORDS}, about a minute`);
   findings.push(...namesIn(text, 'for a person'));
   for (const block of text.replace(HEADING, '\n').split(/\n\s*\n|\n(?=\s*(?:[-*]|\d+\.) )/)) {
@@ -168,7 +186,7 @@ function foldedFindings(folded, form, owed) {
   if (/^<details\b[^>]*\bopen\b/i.test(folded)) findings.push('folded: the section stands open');
   if (!/<\/summary>\s*\n\s*\n/i.test(folded)) findings.push('folded: no blank line after the summary, so its Markdown is not drawn');
   const written = headings(inside);
-  for (const { section, because } of owed) if (!written.includes(section)) findings.push(`folded: no section "${section}", which is owed: ${because}`);
+  for (const { section, because } of owed) if (form.folded.includes(section) && !written.includes(section)) findings.push(`folded: no section "${section}", which is owed: ${because}`);
   const answers = questionsOf(inside);
   const ofLists = askedOfLists(answers, owed);
   // A section left out leaves its questions out.
@@ -192,7 +210,7 @@ export function findingsOf(text, title, template, owed = []) {
   return [
     ...(title === undefined ? ['no title given (--title)'] : [...namesIn(title, 'title'), ...breaches(title).map(([, what]) => `title: ${what}`)]),
     ...(source.includes('<!--') ? ['a comment of the template is still there'] : []),
-    ...personFindings(person, form.person),
+    ...personFindings(person, form.person, owed),
     ...foldedFindings(folded, form, owed),
   ];
 }
@@ -213,6 +231,18 @@ export function owedByRule(changed, read) {
   return [{ section: LISTS, opens: 'Compared', because: `a run or a reader's list goes through ${first}${more}: compare the lists (/lists-compare), or say what shows that no row moves` }];
 }
 
+/** The web app's files, without what no screen is drawn from: specs, their helpers and the generated clients. */
+const isScreen = path => /^frontend\/(?:src\/|public\/|index\.html$)/.test(path)
+  && !/^frontend\/src\/test\/|(?:\.test|Fixtures|Mocks)\.[jt]sx?$|\.generated\.ts$/.test(path);
+
+/** What the files it changed ask of a branch: a branch that leaves every screen as it was says so in the section. */
+export function owedByScreen(changed) {
+  const [first, ...rest] = changed.filter(isScreen);
+  if (first === undefined) return [];
+  const more = rest.length === 0 ? '' : ` and ${rest.length} more`;
+  return [{ section: SCREENSHOTS, because: `the branch changes ${first}${more}` }];
+}
+
 const git = (...args) => execFileSync('git', args, { cwd: new URL('..', import.meta.url), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 
 /** Where the branch left `base`; a checkout that does not know it is told what to give, not shown a stack. */
@@ -229,7 +259,7 @@ function owedByBranch(base) {
   const from = leftAt(base);
   const at = ref => (git('ls-tree', '--name-only', ref, '--', RANKING_FILE).trim() === '' ? '' : git('show', `${ref}:${RANKING_FILE}`));
   const changed = git('diff', '--name-only', from, 'HEAD').split('\n').filter(Boolean);
-  return [...owedByRule(changed), ...owedByRanking(at(from), at('HEAD'))];
+  return [...owedByScreen(changed), ...owedByRule(changed), ...owedByRanking(at(from), at('HEAD'))];
 }
 
 function main(args) {

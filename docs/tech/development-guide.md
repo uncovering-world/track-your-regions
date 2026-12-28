@@ -1322,7 +1322,8 @@ and a tick are no answers. What a hook or CI checks is not asked.
 
 - `node scripts/pr-description.mjs <file> --title "<title>"` checks what a script can: the sections and the
   answers are there, the first part keeps its length and names nothing from the code. It compares the branch with `origin/main`
-  (`--base` names another) and asks for *What it did to the lists* where a kind moved or a rule may have changed. A contribution by hand
+  (`--base` names another) and asks for *What it did to the lists* where a kind moved or a rule may have changed, and for *Screenshots*
+  where a file a screen is drawn from changed. A contribution by hand
   is not held up by it, since no check on GitHub runs it.
 - The agent `plain-reader`, which has read nothing of the project, reads the part for a person. It says what
   changes and for whom, and lists every word it did not understand. The text is rewritten until the first is
@@ -1450,7 +1451,7 @@ and what they changed.
 |---|---|
 | Files under `frontend/src/` or `frontend/public/`, or `frontend/index.html`, and a screen looks, reads or behaves differently | *Screenshots* with pictures |
 | The same files, and every screen stays as it was (a hook moved, a type, a query key) | *Screenshots* with one line: "Nothing on screen changes", and why |
-| There only specs, `frontend/src/test/` or the generated clients | no section |
+| There only specs, the `Fixtures` and `Mocks` files beside them, `frontend/src/test/` or the generated clients | no section |
 | Nothing there, but a screen draws something else: a tile function, a sentence the backend sends as it stands | *Screenshots* with pictures |
 | Only data that a later run writes | no section |
 
@@ -1503,7 +1504,7 @@ gh pr create … --body-file <scratch>/pr.md --attach <scratch>/before.png --att
 gh pr edit <n> --body-file <scratch>/pr.md --attach <scratch>/after.png    # a later round changed the screen
 ```
 
-With an older `gh`, open the pull request without them, say so under *Screenshots*, and drag the files into
+With an older `gh`, open the pull request without them, write "No picture yet:" and why under *Screenshots*, and drag the files into
 the description on GitHub's page.
 
 A later round that changes the screen renews its pictures in the same wave. A picture that no longer shows
