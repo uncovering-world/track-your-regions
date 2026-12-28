@@ -24,7 +24,6 @@ let refused = new Set<string>();
 
 vi.mock('../utils/imagePreload', () => ({
   cardImageUrl: (raw: string | null | undefined) => (raw ? `thumb:${raw}` : ''),
-  isImagePreloaded: (url: string) => preloaded.has(url),
   isImageSettled: (url: string) => preloaded.has(url) || refused.has(url),
   preloadImage: () => new Promise<boolean>((resolve) => { preloadResolvers.push(resolve); }),
 }));

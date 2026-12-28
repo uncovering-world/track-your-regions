@@ -47,13 +47,19 @@ export function preloadCardImage(rawImageUrl: string | null | undefined): void {
   if (url) void preloadImage(url);
 }
 
-const loaded = new Set<string>();
+const loaded = new Map<string, PictureSize>();
 const failed = new Set<string>();
 const inFlight = new Map<string, Promise<boolean>>();
 
-/** True when this url's bytes are already here, so a card can size its box now. */
-export function isImagePreloaded(url: string): boolean {
-  return loaded.has(url);
+/** How wide and how high a picture is, in its own pixels. */
+export interface PictureSize { width: number; height: number }
+
+/**
+ * The size of a picture whose bytes are already here, so a card can give it its room now. The room is still
+ * needed: an `img` drawn from the cache has no height until the browser has decoded it, a frame or more later.
+ */
+export function preloadedSize(url: string): PictureSize | undefined {
+  return loaded.get(url);
 }
 
 /**
@@ -86,7 +92,7 @@ export function preloadImage(url: string): Promise<boolean> {
   const request = new Promise<boolean>((resolve) => {
     const probe = new Image();
     probe.onload = () => {
-      loaded.add(url);
+      loaded.set(url, { width: probe.naturalWidth, height: probe.naturalHeight });
       inFlight.delete(url);
       resolve(true);
     };
