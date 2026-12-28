@@ -19,6 +19,7 @@ import {
 } from '../../api/experiences';
 import { queryKeys } from '../../api/queryKeys';
 import { HoverProvider } from '../../hooks/useHoverContext';
+import { preloadCardImage } from '../../utils/imagePreload';
 import { PlacePage } from './PlacePage';
 
 // The card's "See it in 2009" flies through Map mode's context, which these cards are rendered without.
@@ -145,6 +146,22 @@ describe("an open card's own reads (#657)", () => {
       expect(screen.queryByRole('img', { name: SITE_ROW.name })).toBeNull();
     } finally {
       vi.useRealTimers();
+    }
+  });
+
+  it('keeps the room of a picture that came ahead of the page until the browser has drawn it, no higher than the picture is (#3692)', async () => {
+    const probes: { onload: () => void; naturalWidth: number; naturalHeight: number }[] = [];
+    vi.stubGlobal('Image', class { onload = () => {}; naturalWidth = 960; naturalHeight = 320; constructor() { probes.push(this); } });
+    try {
+      preloadCardImage('http://commons.wikimedia.org/wiki/Special:FilePath/Came_ahead.jpg');
+      await act(async () => { probes[0].onload(); });
+      card(answeredClient(), undefined, false, { ...SITE_ROW, image_shape: 1.5, image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Came_ahead.jpg' });
+      const picture = await screen.findByRole('img', { name: SITE_ROW.name });
+      expect(picture.closest('[data-picture-room]')).toHaveStyle({ aspectRatio: '3', width: '960px' });
+      fireEvent.load(picture);
+      expect(document.querySelector('[data-picture-room]')).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
     }
   });
 

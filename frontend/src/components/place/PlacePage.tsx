@@ -15,7 +15,7 @@ import {
   Skeleton,
 } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
-import { cardImageUrl, isImagePreloaded, isImageSettled } from '../../utils/imagePreload';
+import { cardImageUrl, isImageSettled, preloadedSize, type PictureSize } from '../../utils/imagePreload';
 import { useExperienceCardReady } from '../../hooks/useExperienceCardReady';
 import { inDangerLabel } from '../../utils/dangerLabel';
 import { useAuth } from '../../hooks/useAuth';
@@ -406,10 +406,20 @@ const PICTURE_HEIGHT = 420;
 /** The shape a picture's room takes where nobody has read its own. */
 const UNREAD = 4 / 3;
 
+/** The room of a picture not drawn yet: its own where its bytes are here, else by the shape the catalogue holds. */
+function pictureRoom(size: PictureSize | undefined, held: number | undefined) {
+  if (size && size.width > 0 && size.height > 0) {
+    const shape = size.width / size.height;
+    return { aspectRatio: shape, width: Math.min(size.height, PICTURE_HEIGHT) * shape };
+  }
+  const shape = held ?? UNREAD;
+  return { aspectRatio: shape, width: PICTURE_HEIGHT * shape };
+}
+
 /**
- * The place's picture at its own shape, with whose it is under it. A page opened before the picture
- * has come, on a slow line, keeps its room, so what is read under it does not move when it does
- * (#3718); a picture that never comes gives the room back.
+ * The place's picture at its own shape, with whose it is under it. Its room is kept until it is drawn, whether
+ * the page opened before it had come, on a slow line, or has it from the cache, so what is read under it does
+ * not move (#3718, #3692); a picture that never comes gives the room back.
  */
 function PlacePicture({ place, name, waits }: { place: Experience; name: string; waits: boolean }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
@@ -419,13 +429,14 @@ function PlacePicture({ place, name, waits }: { place: Experience; name: string;
   const isComing = waits && Boolean(place.has_picture);
   // Whose the picture is came after its room: the credit's line stays, for a picture that asks for none too.
   const [keepsCreditLine] = useState(!url);
-  const isHere = Boolean(url) && (drawnUrl === url || isImagePreloaded(url));
-  const isRefused = Boolean(url) && (failedUrl === url || (!isHere && isImageSettled(url)));
+  const isDrawn = Boolean(url) && drawnUrl === url;
+  const size = preloadedSize(url);
+  const isRefused = Boolean(url) && (failedUrl === url || (!isDrawn && !size && isImageSettled(url)));
   if (isRefused || (!url && !isComing)) return null;
-  const shape = place.image_shape ?? UNREAD;
+  const room = pictureRoom(size, place.image_shape);
   return (
     <Box component="figure" sx={{ m: 0, mb: 2 }}>
-      <Box data-picture-room={isHere ? undefined : ''} sx={isHere ? undefined : { aspectRatio: shape, width: PICTURE_HEIGHT * shape, maxWidth: '100%', borderRadius: 1, bgcolor: 'action.hover' }}>
+      <Box data-picture-room={isDrawn ? undefined : ''} sx={isDrawn ? undefined : { ...room, maxWidth: '100%', borderRadius: 1, bgcolor: size ? undefined : 'action.hover' }}>
         {url && (
           <Box
             component="img"
