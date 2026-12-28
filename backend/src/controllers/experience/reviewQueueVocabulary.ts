@@ -13,7 +13,7 @@
 export const QUEUE_KINDS = [
   'conflict', 'sources', 'waiting', 'withdrawn', 'refused', 'missing', 'component-items', 'merge-proposals',
   'pin-question', 'visit-question', 'approximate-points', 'approximate-unhinted', 'find-sites', 'held-periods',
-  'time-proposals', 'hand-placements', 'series-questions', 'border-asks',
+  'time-proposals', 'hand-placements', 'series-questions', 'border-asks', 'unplaced-works',
 ] as const;
 export type QueueKind = (typeof QUEUE_KINDS)[number];
 

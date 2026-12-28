@@ -51,6 +51,7 @@ const KIND_HEADING: Record<RowKind, string> = {
   'hand-placements': 'Places placed by hand in a region an admin changed',
   'series-questions': 'Places Wikidata describes as made of other places',
   'border-asks': 'Places whose point lies near a border: which side are they on?',
+  'unplaced-works': 'Famous works no museum is known to show',
 };
 
 /** A group's heading a transition in `rows` opens — never computed for a row that continues its predecessor's group. */

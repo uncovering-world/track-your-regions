@@ -233,6 +233,15 @@ export async function heldLinkPeriodsOf(
   return held;
 }
 
+/** A source's own view of a link's periods, as its last run wrote it (`writeLinkView`): empty where it read none. */
+export async function linkViewOf(client: Pick<PoolClient, 'query'>, linkId: number, sourceId: number): Promise<LinkPeriod[]> {
+  const { rows } = await client.query<PeriodRow>(
+    `SELECT link_id, ${COLUMN_LIST} FROM experience_treasure_period_views WHERE link_id = $1 AND source_id = $2 ORDER BY ordinal`,
+    [linkId, sourceId],
+  );
+  return rows.map(periodOfRow);
+}
+
 /** One end of a period as the change set filed it, or null where it holds none. */
 function filedDate(value: unknown): SourcedDate | null {
   if (typeof value !== 'object' || value === null) return null;

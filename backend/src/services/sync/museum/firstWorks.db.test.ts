@@ -128,6 +128,18 @@ describe("a source's first works at a museum (#2720, ADR-0230; #2733, ADR-0231)"
     expect(FIRST_FIVE.map(work => after[work.name])).toEqual(FIRST_FIVE.map(() => shown));
   });
 
+  it('pass where the only work shown is one a curator placed there (#1751)', async () => {
+    await louvre('verified');
+    await run([SIXTH]);
+    await pool.query(`UPDATE experience_treasure_placements p SET evidence = 'curator' FROM experience_treasures et
+                       WHERE et.id = p.link_id AND et.experience_id = $1`, [LOUVRE]);
+
+    await run(FIRST_FIVE);
+
+    const after = await links();
+    expect(FIRST_FIVE.map(work => after[work.name])).toEqual(FIRST_FIVE.map(() => shown));
+  });
+
   it('keep out a work a curator refused here, while the others pass', async () => {
     await louvre('verified');
     // The link as a curator's refusal leaves it: unread, and turned down here.

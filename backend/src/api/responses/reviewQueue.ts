@@ -22,6 +22,7 @@ import { z } from 'zod/v4';
 import { LISTING_ENDINGS, PERIOD_SAYS } from '@tyr/shared/lifetime';
 import { HandPlacement } from './handPlacement.js';
 import { SeriesQuestion } from './seriesQuestion.js';
+import { UnplacedWorkCard } from './unplacedWork.js';
 import { BorderAsk } from './borderAsk.js';
 import { MergeGroup } from './mergeGroup.js';
 import { PastSite, Period } from './periods.js';
@@ -753,6 +754,7 @@ export const ReviewQueue = z.strictObject({
   handPlacements: z.array(ReviewQueueItem).describe('Hand placements whose region an edit of a world view changed, asked where they go (#2652).'),
   seriesQuestions: z.array(ReviewQueueItem).describe('Places the series check asks about: one place, or a group of places (#2126).'),
   borderAsks: z.array(ReviewQueueItem).describe('Point places near another leaf of the base-layer world view, asked which side they are on (#2999).'),
+  unplacedWorks: z.array(UnplacedWorkCard).describe('Famous works no place is known to show, each asked where it is shown (#1751). About no place, so they carry none of the facts of the cards beside them.'),
   approximatePoints: z.array(ReviewQueueItem).describe('Serial sites whose components the World Heritage list placed only roughly (#1853).'),
   approximateUnhinted: z.array(ReviewQueueItem).describe('Serial sites with a component the World Heritage list placed only roughly and nothing says where else it may stand (#1903): kept or placed by hand.'),
   findSites: z.array(ReviewQueueItem).describe('Sites a run proposed finds for, from the finds\' own points, that no curator has answered (#2304).'),

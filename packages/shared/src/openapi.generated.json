@@ -7624,7 +7624,8 @@
                 "past_position_changed",
                 "ruin_changed",
                 "worship_changed",
-                "portrait_changed"
+                "portrait_changed",
+                "work_placed"
               ]
             }
           },
@@ -7821,7 +7822,8 @@
                 "past_position_changed",
                 "ruin_changed",
                 "worship_changed",
-                "portrait_changed"
+                "portrait_changed",
+                "work_placed"
               ]
             }
           },
@@ -14964,7 +14966,7 @@
             "schema": {
               "type": "string",
               "maxLength": 60,
-              "pattern": "^[a-z]+(-[a-z]+)*:\\d+$"
+              "pattern": "^[a-z]+(-[a-z]+)*:-?\\d+$"
             }
           },
           {
@@ -18809,6 +18811,115 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PartItemSet"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/review/unplaced-works/venues": {
+      "get": {
+        "operationId": "getExperiencesReviewUnplacedWorksVenues",
+        "summary": "Find the place that shows a famous work on Wikidata, by its name, id or link, and whether the catalogue holds it",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 200
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkVenueCandidates"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/review/unplaced-works/{item}/answer": {
+      "post": {
+        "operationId": "postExperiencesReviewUnplacedWorksByItemAnswer",
+        "summary": "Answer where a famous work no place is known to show can be seen, naming the place, or that it is nowhere to be seen or no single object",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "item",
+            "schema": {
+              "type": "string",
+              "pattern": "^Q[1-9]\\d{0,11}$"
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnplacedWorkAnswerBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnplacedWorkAnswered"
                 }
               }
             }
@@ -28484,7 +28595,8 @@
               "past_position_changed",
               "ruin_changed",
               "worship_changed",
-              "portrait_changed"
+              "portrait_changed",
+              "work_placed"
             ]
           },
           "region_id": {
@@ -28829,7 +28941,8 @@
               "past_position_changed",
               "ruin_changed",
               "worship_changed",
-              "portrait_changed"
+              "portrait_changed",
+              "work_placed"
             ]
           },
           "created_at": {
@@ -50262,6 +50375,7 @@
                     "hand-placements",
                     "series-questions",
                     "border-asks",
+                    "unplaced-works",
                     "arrival",
                     "held",
                     "contents"
@@ -50481,7 +50595,8 @@
           "time-proposals",
           "hand-placements",
           "series-questions",
-          "border-asks"
+          "border-asks",
+          "unplaced-works"
         ],
         "description": "The class of an open question, which a batch answer names a row by."
       },
@@ -53199,13 +53314,15 @@
                     "time-proposals",
                     "hand-placements",
                     "series-questions",
-                    "border-asks"
+                    "border-asks",
+                    "unplaced-works"
                   ]
                 },
                 "id": {
                   "type": "integer",
-                  "exclusiveMinimum": 0,
-                  "maximum": 2147483647
+                  "minimum": -2147483647,
+                  "maximum": 2147483647,
+                  "description": "The place asked about, or, below zero, the row of a question about a work no place shows."
                 },
                 "runId": {
                   "anyOf": [
@@ -53603,6 +53720,13 @@
             },
             "description": "Point places near another leaf of the base-layer world view, asked which side they are on (#2999)."
           },
+          "unplacedWorks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UnplacedWorkCard"
+            },
+            "description": "Famous works no place is known to show, each asked where it is shown (#1751). About no place, so they carry none of the facts of the cards beside them."
+          },
           "approximatePoints": {
             "type": "array",
             "items": {
@@ -53785,6 +53909,7 @@
           "handPlacements",
           "seriesQuestions",
           "borderAsks",
+          "unplacedWorks",
           "approximatePoints",
           "approximateUnhinted",
           "findSites",
@@ -59288,6 +59413,152 @@
         "additionalProperties": false,
         "description": "Divisions previewed together, each drawn on its own."
       },
+      "UnplacedWorkAnswerBody": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string",
+            "enum": [
+              "shown_at",
+              "not_one_object",
+              "nowhere"
+            ]
+          },
+          "venue": {
+            "description": "For shown_at only, and required there: the Wikidata item of the place that shows it.",
+            "type": "string",
+            "pattern": "^Q[1-9]\\d{0,11}$"
+          }
+        },
+        "required": [
+          "answer"
+        ],
+        "additionalProperties": false
+      },
+      "UnplacedWorkAnswered": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string",
+            "enum": [
+              "shown_at",
+              "not_one_object",
+              "nowhere"
+            ]
+          },
+          "placeId": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The place the work hangs at now; null for the answers that place it nowhere."
+          },
+          "placeName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "item",
+          "answer",
+          "placeId",
+          "placeName"
+        ],
+        "additionalProperties": false,
+        "description": "Where a famous work is shown, answered (#1751)."
+      },
+      "UnplacedWorkCard": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The question's number in the queue's `order`: below zero, since it is about no place."
+          },
+          "item": {
+            "type": "string",
+            "description": "The work's Wikidata item: \"Q204221\", the Book of Kells."
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "What the work is: \"illuminated manuscript\"."
+          },
+          "makers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "imageUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "imageCredit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageCredit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "wikipedias": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "How many Wikipedias have an article about it."
+          },
+          "statedAt": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Where Wikidata says it is, by name; empty where it says nothing."
+          },
+          "sourceName": {
+            "type": "string",
+            "description": "The source whose run collected it."
+          },
+          "askedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "id",
+          "item",
+          "name",
+          "type",
+          "makers",
+          "imageUrl",
+          "imageCredit",
+          "wikipedias",
+          "statedAt",
+          "sourceName",
+          "askedAt"
+        ],
+        "additionalProperties": false,
+        "description": "A famous work the catalogue knows no place for: where is it shown? (#1751)."
+      },
       "UnrefuseContentsResult": {
         "type": "object",
         "properties": {
@@ -61089,6 +61360,64 @@
         ],
         "additionalProperties": false,
         "description": "A museum that hangs a work, as a curator correcting the work is told of it."
+      },
+      "WorkVenueCandidates": {
+        "type": "object",
+        "properties": {
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "description": "The Wikidata item: \"Q2570077\", the Grand Egyptian Museum."
+                },
+                "label": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "placeId": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The offered catalogue place the item names; null where the catalogue holds none."
+                },
+                "placeName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "item",
+                "label",
+                "description",
+                "placeId",
+                "placeName"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "candidates"
+        ],
+        "additionalProperties": false,
+        "description": "The places a name finds on Wikidata, each with whether the catalogue holds it (#1751)."
       },
       "WorldPointsResponse": {
         "type": "object",

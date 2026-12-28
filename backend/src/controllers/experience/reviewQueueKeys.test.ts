@@ -33,6 +33,7 @@ import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
 import { handPlacementAskedSql, handPlacementScopeSql } from './handPlacements.js';
 import { seriesQuestionOpenSql } from './seriesQuestionPredicates.js';
+import { unplacedWorkOpenSql } from './unplacedWorkPredicates.js';
 import { borderAskOpenSql } from './borderAskPredicates.js';
 
 /** The declared routes these specs answer through (ADR-0071). */
@@ -248,15 +249,27 @@ describe('queryQueueKeys', () => {
     expect(KIND_RANK['series-questions']).toBe(KIND_RANK['border-asks'] - 1);
   });
 
-  it('files the points near a border last of all, open ones under the place they are answered under, undated (#2999)', async () => {
+  it('files the points near a border after every other question about a place, open ones under the place they are answered under, undated (#2999)', async () => {
     await queryQueueKeys(base);
     const [sql] = lastCall();
-    const asks = between(sql, "SELECT 'border-asks'", ', searched AS (');
+    const asks = between(sql, "SELECT 'border-asks'", "SELECT 'unplaced-works'");
     expect(asks).toContain(`'border-asks', ${KIND_RANK['border-asks']}, e.id, e.name, array_agg(DISTINCT m.source_id), NULL,`);
     expect(asks).toContain(borderAskOpenSql('e'));
     expect(asks).toContain(`m.experience_id = ${answeringPlaceOfSql('e.id')}`);
     expect(asks).toContain(membershipOfferedSql('m'));
-    expect(Math.max(...Object.values(KIND_RANK))).toBe(KIND_RANK['border-asks']);
+    const { 'unplaced-works': works, ...aboutPlaces } = KIND_RANK;
+    expect(Math.max(...Object.values(aboutPlaces))).toBe(KIND_RANK['border-asks']);
+    expect(works).toBeGreaterThan(KIND_RANK['border-asks']);
+  });
+
+  it('asks where a famous work is shown last of all, under a number no place has, by the source alone (#1751)', async () => {
+    await queryQueueKeys(base);
+    const [sql] = lastCall();
+    const works = between(sql, "SELECT 'unplaced-works'", ', searched AS (');
+    expect(works).toContain('-m.id');
+    expect(works).toContain(unplacedWorkOpenSql('m'));
+    // The regions a curator holds decide nothing: a work lies in none.
+    expect(works).not.toContain('curator_scoped_regions');
   });
 
   it('dates a site\'s candidate items by the newest proposal and files them under no run (#1272)', async () => {

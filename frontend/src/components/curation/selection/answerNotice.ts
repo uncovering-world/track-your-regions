@@ -118,6 +118,8 @@ const ACT: Record<Kind, (answer: ReviewAnswer, rows: Rows) => string> = {
   'series-questions': (answer, rows) => `${plural(rows.length, 'place')} ${answer === 'accept' ? 'answered' : 'kept as one place'}`,
   // Which side of a border is answered on the card, one place at a time (#2999): the server refuses both.
   'border-asks': (_answer, rows) => `${plural(rows.length, 'place')} answered`,
+  // Where a famous work is shown is answered on its card (#1751): the server refuses both.
+  'unplaced-works': (_answer, rows) => `${plural(rows.length, 'work')} answered`,
   missing: (answer, rows) => missingAct(answer, rows.length),
   // A withdrawn row is answered point by point, and a point that moved under
   // the batch refuses on its own while the row still counts as answered — so

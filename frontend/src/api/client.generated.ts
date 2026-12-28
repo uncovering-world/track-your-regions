@@ -9009,6 +9009,39 @@ export interface ReviewQueueItem {
 }
 
 /**
+ * A famous work the catalogue knows no place for: where is it shown? (#1751).
+ */
+export interface UnplacedWorkCard {
+  /**
+     * The question's number in the queue's `order`: below zero, since it is about no place.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  /** The work's Wikidata item: "Q204221", the Book of Kells. */
+  item: string;
+  name: string;
+  /** What the work is: "illuminated manuscript". */
+  type: string;
+  makers: string[];
+  /** @nullable */
+  imageUrl: string | null;
+  imageCredit: ImageCredit | null;
+  /**
+     * How many Wikipedias have an article about it.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  wikipedias: number;
+  /** Where Wikidata says it is, by name; empty where it says nothing. */
+  statedAt: string[];
+  /** The source whose run collected it. */
+  sourceName: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
+  askedAt: string;
+}
+
+/**
  * The class of an open question, which a batch answer names a row by.
  */
 export type QueueKind = typeof QueueKind[keyof typeof QueueKind];
@@ -9033,6 +9066,7 @@ export const QueueKind = {
   'hand-placements': 'hand-placements',
   'series-questions': 'series-questions',
   'border-asks': 'border-asks',
+  'unplaced-works': 'unplaced-works',
 } as const;
 
 /**
@@ -9086,6 +9120,7 @@ export const QueueFacetsKindItemKind = {
   'hand-placements': 'hand-placements',
   'series-questions': 'series-questions',
   'border-asks': 'border-asks',
+  'unplaced-works': 'unplaced-works',
   arrival: 'arrival',
   held: 'held',
   contents: 'contents',
@@ -9223,6 +9258,8 @@ export interface ReviewQueue {
   seriesQuestions: ReviewQueueItem[];
   /** Point places near another leaf of the base-layer world view, asked which side they are on (#2999). */
   borderAsks: ReviewQueueItem[];
+  /** Famous works no place is known to show, each asked where it is shown (#1751). About no place, so they carry none of the facts of the cards beside them. */
+  unplacedWorks: UnplacedWorkCard[];
   /** Serial sites whose components the World Heritage list placed only roughly (#1853). */
   approximatePoints: ReviewQueueItem[];
   /** Serial sites with a component the World Heritage list placed only roughly and nothing says where else it may stand (#1903): kept or placed by hand. */
@@ -9351,13 +9388,15 @@ export const ReviewAnswerBodyRowsItemKind = {
   'hand-placements': 'hand-placements',
   'series-questions': 'series-questions',
   'border-asks': 'border-asks',
+  'unplaced-works': 'unplaced-works',
 } as const;
 
 export type ReviewAnswerBodyRowsItem = {
   kind: ReviewAnswerBodyRowsItemKind;
   /**
+     * The place asked about, or, below zero, the row of a question about a work no place shows.
+     * @minimum -2147483647
      * @maximum 2147483647
-     * @exclusiveMinimum 0
      */
   id: number;
   runId?: number | null;
@@ -12956,6 +12995,64 @@ export interface PartItemReleaseBody {
   shown: string | null;
 }
 
+export type WorkVenueCandidatesCandidatesItem = {
+  /** The Wikidata item: "Q2570077", the Grand Egyptian Museum. */
+  item: string;
+  label: string;
+  /** @nullable */
+  description: string | null;
+  /** The offered catalogue place the item names; null where the catalogue holds none. */
+  placeId: number | null;
+  /** @nullable */
+  placeName: string | null;
+};
+
+/**
+ * The places a name finds on Wikidata, each with whether the catalogue holds it (#1751).
+ */
+export interface WorkVenueCandidates {
+  candidates: WorkVenueCandidatesCandidatesItem[];
+}
+
+export type UnplacedWorkAnswerBodyAnswer = typeof UnplacedWorkAnswerBodyAnswer[keyof typeof UnplacedWorkAnswerBodyAnswer];
+
+
+export const UnplacedWorkAnswerBodyAnswer = {
+  shown_at: 'shown_at',
+  not_one_object: 'not_one_object',
+  nowhere: 'nowhere',
+} as const;
+
+export interface UnplacedWorkAnswerBody {
+  answer: UnplacedWorkAnswerBodyAnswer;
+  /**
+     * For shown_at only, and required there: the Wikidata item of the place that shows it.
+     * @pattern ^Q[1-9]\d{0,11}$
+     */
+  venue?: string;
+}
+
+export type UnplacedWorkAnsweredAnswer = typeof UnplacedWorkAnsweredAnswer[keyof typeof UnplacedWorkAnsweredAnswer];
+
+
+export const UnplacedWorkAnsweredAnswer = {
+  shown_at: 'shown_at',
+  not_one_object: 'not_one_object',
+  nowhere: 'nowhere',
+} as const;
+
+/**
+ * Where a famous work is shown, answered (#1751).
+ */
+export interface UnplacedWorkAnswered {
+  item: string;
+  answer: UnplacedWorkAnsweredAnswer;
+  /** The place the work hangs at now; null for the answers that place it nowhere. */
+  placeId: number | null;
+  /** @nullable */
+  placeName: string | null;
+}
+
 export type ViewSuggestionsSuggestionsItemField = typeof ViewSuggestionsSuggestionsItemField[keyof typeof ViewSuggestionsSuggestionsItemField];
 
 
@@ -13846,6 +13943,7 @@ export const CurationLogEntryAction = {
   ruin_changed: 'ruin_changed',
   worship_changed: 'worship_changed',
   portrait_changed: 'portrait_changed',
+  work_placed: 'work_placed',
 } as const;
 
 /**
@@ -15854,7 +15952,7 @@ export type GetExperiencesReviewQueueParams = {
   cursor?: string;
   /**
    * @maxLength 60
-   * @pattern ^[a-z]+(-[a-z]+)*:\d+$
+   * @pattern ^[a-z]+(-[a-z]+)*:-?\d+$
    */
   row?: string;
   /** @maxLength 200 */
@@ -16038,6 +16136,14 @@ export const GetExperiencesByIdPartCandidatesRole = {
 export type GetExperiencesByIdPartItemsByRecordIdPreviewParams = {
   /** @pattern ^Q[1-9]\d{0,11}$ */
   item: string;
+};
+
+export type GetExperiencesReviewUnplacedWorksVenuesParams = {
+  /**
+   * @minLength 2
+   * @maxLength 200
+   */
+  q: string;
 };
 
 export type GetExperiencesReviewArticleLeadsParams = {
@@ -22750,6 +22856,78 @@ return apiFetch<PartItemSet>(getPostExperiencesByIdPartItemsByRecordIdReleaseUrl
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(partItemReleaseBody)
+  }
+);}
+
+
+
+export const getGetExperiencesReviewUnplacedWorksVenuesUrl = (params: GetExperiencesReviewUnplacedWorksVenuesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/experiences/review/unplaced-works/venues?${stringifiedParams}` : `/api/experiences/review/unplaced-works/venues`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Find the place that shows a famous work on Wikidata, by its name, id or link, and whether the catalogue holds it
+ */
+export const getExperiencesReviewUnplacedWorksVenues = async (params: GetExperiencesReviewUnplacedWorksVenuesParams, options?: Parameters<typeof apiFetch>[1]): Promise<WorkVenueCandidates> => {
+
+  return apiFetch<WorkVenueCandidates>(getGetExperiencesReviewUnplacedWorksVenuesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getPostExperiencesReviewUnplacedWorksByItemAnswerUrl = (item: string,) => {
+
+
+
+
+  return `/api/experiences/review/unplaced-works/${encodeURIComponent(String(item))}/answer`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Answer where a famous work no place is known to show can be seen, naming the place, or that it is nowhere to be seen or no single object
+ */
+export const postExperiencesReviewUnplacedWorksByItemAnswer = async (item: string,
+    unplacedWorkAnswerBody: UnplacedWorkAnswerBody, options?: Parameters<typeof apiFetch>[1]): Promise<UnplacedWorkAnswered> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<UnplacedWorkAnswered>(getPostExperiencesReviewUnplacedWorksByItemAnswerUrl(item),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(unplacedWorkAnswerBody)
   }
 );}
 

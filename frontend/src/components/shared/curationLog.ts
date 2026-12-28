@@ -172,6 +172,8 @@ export const ACTION_LABELS: Record<CurationLogAction, { label: string; color: st
   worship_changed: { label: 'Not in worship changed', color: BLUE },
   // The portrait of a person whose life the place was part of, which changes at each of their places (ADR-0316).
   portrait_changed: { label: 'Portrait changed', color: BLUE },
+  // A famous work no source places, which a curator said is shown here (#1751).
+  work_placed: { label: 'Work added', color: GREEN },
   // A run that refuses a place it had let in, which asks the curator again (#2650).
   admission_changed: { label: 'Taken out by a run', color: AMBER },
   // A published place taken out of one kind from its own card, with no
@@ -703,6 +705,7 @@ const PLACE_ACT_DETAILS: Record<string, (d: Record<string, unknown>, entry: Cura
   ruin_changed: d => formatConditionChanged('Ruin', d),
   worship_changed: d => formatConditionChanged('Span not in worship', d),
   portrait_changed: d => formatPortraitChanged(d),
+  work_placed: d => (typeof d.name === 'string' ? `${d.name} is shown here` : null),
   kept_out: d => formatKeptOut(d),
   kind_added: (d, entry) => formatKindAdded(d, entry.kind_id ?? null),
   find_site_answered: d => formatFindSiteAnswered(d),

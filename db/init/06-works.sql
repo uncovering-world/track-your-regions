@@ -128,7 +128,8 @@ CREATE INDEX IF NOT EXISTS idx_experience_treasures_offered ON experience_treasu
 -- class of find names), English Wikipedia's collection shelf where Wikidata places the work nowhere
 -- ('shelf', ADR-0166: the Discobolus in the Museo Nazionale Romano), or another kind that refused it
 -- as held here ('hand_over', ADR-0102: Bernini's Ecstasy of Saint Teresa, which Public art refused as
--- held in the Cornaro chapel), with that kind's source. A work shelved at one museum and stated at
+-- held in the Cornaro chapel), with that kind's source; or a curator said where it is shown
+-- ('curator', ADR-0345: no run writes over such a one or takes it away). A work shelved at one museum and stated at
 -- another reads right at each. Writer: services/sync/museum/treasureWriter.ts, with
 -- services/sync/museum/linkWithdrawal.ts taking a run's own away, and a merge or a separation moving
 -- them (controllers/experience/workWriter.ts, controllers/experience/membershipSeparation.ts).
@@ -139,13 +140,17 @@ CREATE TABLE IF NOT EXISTS experience_treasure_placements (
     membership_id integer NOT NULL
         CONSTRAINT experience_treasure_placements_membership_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
     evidence varchar(12) NOT NULL
-        CONSTRAINT experience_treasure_placements_evidence_check CHECK (evidence IN ('statement', 'venue_side', 'shelf', 'hand_over')),
+        CONSTRAINT experience_treasure_placements_evidence_check CHECK (evidence IN ('statement', 'venue_side', 'shelf', 'hand_over', 'curator')),
     handed_by_source_id integer
         CONSTRAINT experience_treasure_placements_handed_by_source_id_fkey REFERENCES experience_sources(id),
     created_at timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT experience_treasure_placements_pkey PRIMARY KEY (link_id, membership_id),
     CONSTRAINT experience_treasure_placements_hand_over CHECK ((evidence = 'hand_over') = (handed_by_source_id IS NOT NULL))
 );
+-- CREATE TABLE IF NOT EXISTS leaves a table that exists as it is, so a word added to the list is applied here.
+ALTER TABLE experience_treasure_placements DROP CONSTRAINT IF EXISTS experience_treasure_placements_evidence_check;
+ALTER TABLE experience_treasure_placements ADD CONSTRAINT experience_treasure_placements_evidence_check
+    CHECK (evidence IN ('statement', 'venue_side', 'shelf', 'hand_over', 'curator'));
 CREATE INDEX IF NOT EXISTS idx_experience_treasure_placements_membership ON experience_treasure_placements (membership_id);
 
 -- Where a find came from when its Wikidata item names no place of discovery (#2242): a link from a

@@ -81,6 +81,7 @@ import { handPlacementScopeSql, handPlacementsKeysSql } from './handPlacements.j
 import { timeProposalsKeysSql } from './timeProposalPredicates.js';
 import { seriesQuestionsKeysSql } from './seriesQuestionPredicates.js';
 import { borderAsksKeysSql } from './borderAskPredicates.js';
+import { unplacedWorksKeysSql } from './unplacedWorkPredicates.js';
 import { placeViewSourcesSql } from '../../db/sourceViews.js';
 import { KEPT_KEYS, freshAdminKeys } from './reviewQueueKept.js';
 import { isReadOnlyPreview } from '../../config/previewMode.js';
@@ -106,13 +107,14 @@ import { isReadOnlyPreview } from '../../config/previewMode.js';
  * whether a place is one place or a group of places (#2126): readers see it as
  * one place with one pin until a curator answers. Last of all, a point near a
  * border (#2999): readers find it where its point lies meanwhile, which is
- * right for most of them.
+ * right for most of them. After all of them, a famous work no place is known to
+ * show (#1751): readers see nothing of it until a curator names the place.
  */
 export const KIND_RANK: Record<QueueKind, number> = {
   conflict: 1, sources: 2, waiting: 3, withdrawn: 4, refused: 5, missing: 6, 'component-items': 7,
   'merge-proposals': 8, 'pin-question': 9, 'visit-question': 10, 'approximate-points': 11, 'approximate-unhinted': 12,
   'find-sites': 13, 'held-periods': 14, 'time-proposals': 15, 'hand-placements': 16,
-  'series-questions': 17, 'border-asks': 18,
+  'series-questions': 17, 'border-asks': 18, 'unplaced-works': 19,
 };
 
 // The words a `kind` chip may carry, and the only ones, are `QUEUE_KINDS` and
@@ -983,7 +985,8 @@ function liveKeysSql(isAdmin: boolean, bind: (value: unknown) => string): string
     UNION ALL${timeProposalsKeysSql(KIND_RANK['time-proposals'], membershipScopeFilter)}
     UNION ALL${handPlacementsKeysSql(KIND_RANK['hand-placements'], handPlacementScopeSql(isAdmin))}
     UNION ALL${seriesQuestionsKeysSql(KIND_RANK['series-questions'], membershipScopeFilter)}
-    UNION ALL${borderAsksKeysSql(KIND_RANK['border-asks'], membershipScopeFilter)}`;
+    UNION ALL${borderAsksKeysSql(KIND_RANK['border-asks'], membershipScopeFilter)}
+    UNION ALL${unplacedWorksKeysSql(KIND_RANK['unplaced-works'], isAdmin)}`;
 }
 
 /** The statement that selects every open question's keys as an admin sees them, with its values. */

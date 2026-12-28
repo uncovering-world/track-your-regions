@@ -155,9 +155,10 @@ export async function readPreviousPlacements(sourceId: number): Promise<Record<s
         -- The source's own placement (#1536): a work another kind placed at the
         -- same venue is that kind's to see again, not this run's. A link no
         -- membership places is the run's as well, the scope the withdrawal arm
-        -- marks in (linkWithdrawal.ts).
+        -- marks in (linkWithdrawal.ts). A curator's placement is no run's to see
+        -- again: the run placed the work nowhere, which is why it was asked (#1751).
         AND (EXISTS (SELECT 1 FROM experience_treasure_placements p
-                      WHERE p.link_id = et.id AND p.membership_id = sm.id)
+                      WHERE p.link_id = et.id AND p.membership_id = sm.id AND p.evidence <> 'curator')
              OR NOT EXISTS (SELECT 1 FROM experience_treasure_placements p WHERE p.link_id = et.id))`,
     [sourceId],
   );

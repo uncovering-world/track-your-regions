@@ -3,9 +3,10 @@
 -- A row is a question about the work, "Where is this shown?", and not a work of the catalogue: the
 -- work becomes a row of treasures only when it is placed.
 --
--- A run writes what it read, again on every run, and takes back the rows it no longer reads, but
--- for one it could not read: the writer says which. A row may name a work another
--- kind's run links to a place, or an item that is a place itself.
+-- A run writes what it read, again on every run, and takes back the unanswered rows it no longer
+-- reads, but for one it could not read: the writer says which. An answered row stays, so its question
+-- is not asked again. Whether a row is asked is decided where it is read (unplacedWorkOpenSql): not
+-- while a place shows the work today, and not while the item is a place itself.
 -- Writer: backend/src/db/unplacedWorkWriter.ts, for the Art Museums run.
 CREATE TABLE IF NOT EXISTS unplaced_works (
     id             serial CONSTRAINT unplaced_works_pkey PRIMARY KEY,
@@ -25,7 +26,17 @@ CREATE TABLE IF NOT EXISTS unplaced_works (
     asked_at       timestamptz NOT NULL DEFAULT now(),
     read_at        timestamptz NOT NULL DEFAULT now(),
     -- the run that first asked
-    sync_log_id    integer CONSTRAINT unplaced_works_sync_log_id_fkey REFERENCES experience_sync_logs(id) ON DELETE SET NULL
+    sync_log_id    integer CONSTRAINT unplaced_works_sync_log_id_fkey REFERENCES experience_sync_logs(id) ON DELETE SET NULL,
+    -- what a curator said: it is shown at a place; it is not one object ('Sunflowers', a series); a
+    -- visitor can see it nowhere, as in a private collection. NULL is a question nobody has answered
+    answer         varchar(20) CONSTRAINT unplaced_works_answer_check CHECK (answer IN ('shown_at', 'not_one_object', 'nowhere')),
+    answered_by    integer CONSTRAINT unplaced_works_answered_by_fkey REFERENCES users(id) ON DELETE SET NULL,
+    answered_at    timestamptz,
+    CONSTRAINT unplaced_works_answered_check CHECK ((answer IS NULL) = (answered_at IS NULL))
 );
 CREATE INDEX IF NOT EXISTS idx_unplaced_works_sync_log ON unplaced_works (sync_log_id);
 CREATE INDEX IF NOT EXISTS idx_unplaced_works_source ON unplaced_works (source_id);
+-- The review queue reads this table: a write marks its kept keys stale (14-review-queue.sql).
+DROP TRIGGER IF EXISTS trg_review_queue_dirty ON unplaced_works;
+CREATE TRIGGER trg_review_queue_dirty AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON unplaced_works
+    FOR EACH STATEMENT EXECUTE FUNCTION review_queue_marks_dirty();

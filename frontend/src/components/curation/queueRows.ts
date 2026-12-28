@@ -11,7 +11,7 @@
  * skipped rather than thrown on, and logged once so a real gap is not silent.
  */
 
-import type { QueueOrderEntry, ReviewQueue, ReviewQueueItem } from '../../api/reviewQueue';
+import type { QueueOrderEntry, ReviewQueue, ReviewQueueItem, UnplacedWorkCard as UnplacedWork } from '../../api/reviewQueue';
 import { groupGated } from './WaitingToPublish';
 import { sectionsKinds, type GatedGroup } from './gatedGroup';
 import type { RowKind } from './queueRowTypes';
@@ -47,6 +47,8 @@ export interface QueueRow {
    * kinds a run asked about as offering a place with nothing to see (#1770); `item` is the first.
    */
   items?: ReviewQueueItem[];
+  /** An `unplaced-works` row's work, which is no place (#1751): the row's `id` is below zero, so no place's. */
+  work?: UnplacedWork;
   /** A `waiting` row's questions, a section per kind that asks about the place (#1264). */
   sections?: GatedGroup[];
 }
@@ -70,6 +72,7 @@ const QUESTION: Record<RowKind, string> = {
   'hand-placements': 'its region was changed by an admin',
   'series-questions': 'one place, or a group of places',
   'border-asks': 'its point lies near a border',
+  'unplaced-works': 'no museum is known to show it',
 };
 
 /** The server's word for a question kind, mapped to this file's own — only `conflict` differs. */
@@ -92,6 +95,7 @@ const ROW_KIND: Record<QueueOrderEntry['kind'], RowKind> = {
   'hand-placements': 'hand-placements',
   'series-questions': 'series-questions',
   'border-asks': 'border-asks',
+  'unplaced-works': 'unplaced-works',
 };
 
 /**
@@ -103,7 +107,7 @@ export function serverRowOf(key: string | null): string | null {
   if (key === null) return null;
   const [kind, id] = key.split(':');
   const server = (Object.keys(ROW_KIND) as Array<QueueOrderEntry['kind']>).find(k => ROW_KIND[k] === kind);
-  return server && /^\d+$/.test(id ?? '') ? `${server}:${id}` : null;
+  return server && /^-?\d+$/.test(id ?? '') ? `${server}:${id}` : null;
 }
 
 /**
@@ -144,13 +148,30 @@ function waitingRow(entry: QueueOrderEntry, sections: GatedGroup[]): QueueRow {
   };
 }
 
+/** A famous work no place is known to show: its head names the work, and what it is where a place's row has its kind. */
+function workRow(entry: QueueOrderEntry, work: UnplacedWork): QueueRow {
+  return {
+    key: `unplaced-works:${entry.id}`,
+    kind: 'unplaced-works',
+    id: entry.id,
+    name: work.name,
+    placeKind: work.type,
+    question: QUESTION['unplaced-works'],
+    askedAt: entry.askedAt,
+    runId: entry.runId,
+    specific: '',
+    subs: entry.subs,
+    work,
+  };
+}
+
 /** The kinds whose card answers every item of the place at once, so the row carries them all. */
 const GROUPED: ReadonlySet<RowKind> = new Set<RowKind>([
   'refused', 'missing', 'pin-question', 'visit-question', 'held-periods', 'time-proposals',
   'hand-placements',
 ]);
 
-function itemRow(kind: Exclude<RowKind, 'waiting'>, entry: QueueOrderEntry, items: ReviewQueueItem[]): QueueRow {
+function itemRow(kind: Exclude<RowKind, 'waiting' | 'unplaced-works'>, entry: QueueOrderEntry, items: ReviewQueueItem[]): QueueRow {
   const [item] = items;
   return {
     key: `${kind}:${entry.id}`,
@@ -190,7 +211,8 @@ function byPlace(items: ReviewQueueItem[] | undefined): Map<number, ReviewQueueI
 export function queueRows(data: ReviewQueue | undefined): QueueRow[] {
   if (!data) return [];
   const sectionsById = groupGated(data.arrivals ?? [], data.held ?? [], data.contents ?? []);
-  const itemsByKind: Record<Exclude<RowKind, 'waiting'>, Map<number, ReviewQueueItem[]>> = {
+  const works = new Map((data.unplacedWorks ?? []).map(work => [work.id, work]));
+  const itemsByKind: Record<Exclude<RowKind, 'waiting' | 'unplaced-works'>, Map<number, ReviewQueueItem[]>> = {
     conflicts: byPlace(data.conflicts),
     sources: byPlace(data.sources),
     withdrawn: byPlace(data.withdrawn),
@@ -217,6 +239,12 @@ export function queueRows(data: ReviewQueue | undefined): QueueRow[] {
       const sections = sectionsById.get(entry.id);
       if (!sections) { warnSkipped(entry); continue; }
       rows.push(waitingRow(entry, sections));
+      continue;
+    }
+    if (kind === 'unplaced-works') {
+      const work = works.get(entry.id);
+      if (!work) { warnSkipped(entry); continue; }
+      rows.push(workRow(entry, work));
       continue;
     }
     const items = itemsByKind[kind].get(entry.id);

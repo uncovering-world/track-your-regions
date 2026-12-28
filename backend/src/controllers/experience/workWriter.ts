@@ -37,6 +37,8 @@
 
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
+import { heldLinkPeriodsOf, hereBy, writeLinkPeriods, type LinkPeriod } from '../../db/linkPeriodsWriter.js';
+import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import { placedLinkSql } from '../../db/readerPredicates.js';
 import { MADE_COLUMNS, madeBinds, madeJsonSql, madeParams } from '../../db/workColumns.js';
 import type { MadeDate } from '@tyr/shared/lifetime';
@@ -510,4 +512,55 @@ export async function copyLinksFor(
     copies.push({ from: id, to: copy });
   }
   return copies;
+}
+
+/** A work as a question about it holds it (`unplaced_works`, #1751). */
+export interface WorkToPlace {
+  item: string;
+  name: string;
+  type: string;
+  makers: string[];
+  imageUrl: string | null;
+  imageCredit: unknown;
+  sitelinks: number;
+}
+
+/**
+ * Write a work where a curator says it is shown (ADR-0345): the work where the
+ * catalogue does not hold it yet, its link to the venue, and the curator's
+ * placement on it, which no run writes over or takes away. A person said it,
+ * so readers see it at once. A work its source knows as gone from there is
+ * here again: the periods it left keep, and one with no known start follows
+ * them. Answers the work's id, its link's, and those periods as `left`, none for a work
+ * that was not gone.
+ */
+export async function placeWorkByHand(
+  client: PoolClient, lock: LockedExperience, membershipId: number, work: WorkToPlace, curatorId: number,
+): Promise<{ workId: number; linkId: number; left: readonly LinkPeriod[] }> {
+  await client.query(
+    `INSERT INTO treasures (external_id, name, treasure_type, artists, image_url, sitelinks_count, is_iconic, metadata, curation_state)
+     VALUES ($1, $2, $3, $4, $5, $6, true, CASE WHEN $7::jsonb IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('imageCredit', $7::jsonb) END, 'verified')
+     ON CONFLICT (external_id) DO UPDATE SET curation_state = CASE WHEN treasures.curation_state = 'pending' THEN 'verified' ELSE treasures.curation_state END`,
+    [work.item, work.name, work.type, work.makers, work.imageUrl, work.sitelinks,
+      work.imageCredit === null ? null : JSON.stringify(work.imageCredit)],
+  );
+  const { rows: [link] } = await client.query<{ id: number; treasure_id: number }>(
+    `INSERT INTO experience_treasures (experience_id, treasure_id, curation_state)
+     SELECT $1, t.id, 'verified' FROM treasures t WHERE t.external_id = $2
+     ON CONFLICT (experience_id, treasure_id) DO UPDATE
+        SET missing_since = NULL, refused_at = NULL,
+            curation_state = CASE WHEN experience_treasures.curation_state = 'pending' THEN 'verified' ELSE experience_treasures.curation_state END
+     RETURNING id, treasure_id`,
+    [lock.id, work.item],
+  );
+  await client.query(
+    `INSERT INTO experience_treasure_placements (link_id, membership_id, evidence) VALUES ($1, $2, 'curator')
+     ON CONFLICT (link_id, membership_id) DO UPDATE SET evidence = 'curator', handed_by_source_id = NULL`,
+    [link.id, membershipId],
+  );
+  const periods = (await heldLinkPeriodsOf(client, [link.id])).get(link.id)?.periods ?? [];
+  if (hereBy(periods)) return { workId: link.treasure_id, linkId: link.id, left: [] };
+  await writeLinkPeriods(client, lock, link.id, [...periods, { from: null, ended: false, until: null, ending: null }],
+    { sourceId: CURATOR_SOURCE_ID, decidedBy: curatorId });
+  return { workId: link.treasure_id, linkId: link.id, left: periods };
 }

@@ -7,7 +7,7 @@ import { z } from 'zod/v4';
 import { IDENTIFIER_SCHEMES, IDENTIFIER_WORDS, SOURCE_ID_SHAPES, isIdentifier } from '@tyr/shared/identifiers';
 import { MAPS_APPS, MAX_READING_LANGUAGES, READING_LANGUAGE } from '@tyr/shared/preferences';
 import { booleanStringSchema } from './booleanString.js';
-import { bodyRowIdSchema, rowIdSchema } from './rowId.js';
+import { bodyRowIdSchema, PG_INTEGER_MAX, rowIdSchema } from './rowId.js';
 import { VIEW_FIELDS } from '../db/sourceViews.js';
 import { parseBbox } from '../db/bboxEnvelopes.js';
 import { CHECK_VALUES, COLUMN_WIDTHS } from '../db/schema.generated.js';
@@ -689,8 +689,9 @@ export const reviewQueueQuerySchema = z.object({
   // The question a link names, `kind:id` in the answer's own words
   // (`waiting:126`, `conflict:2`): with no cursor, the first page opens one key
   // before it (#843). A kind it does not know or an id out of int4 is dropped
-  // by the controller, as a filter word is.
-  row: z.string().max(60).regex(/^[a-z]+(-[a-z]+)*:\d+$/).optional(),
+  // by the controller, as a filter word is. A question about no place is numbered
+  // below zero (`unplacedWorksKeysSql`).
+  row: z.string().max(60).regex(/^[a-z]+(-[a-z]+)*:-?\d+$/).optional(),
   // Where a list opened at a row began (`paging.from` of the page that answered it):
   // the first page read again from that key, inclusive, so answering the linked row
   // leaves the list where it was. A cursor wins over it, and it over a row.
@@ -868,10 +869,10 @@ export const crowdingAnswersBodySchema = z.object({
 export const reviewAnswerBodySchema = z.object({
   rows: z.array(z.object({
     kind: z.enum(QUEUE_KINDS),
-    id: bodyRowIdSchema,
+    id: z.number().int().min(-PG_INTEGER_MAX).max(PG_INTEGER_MAX).describe('The place asked about, or, below zero, the row of a question about a work no place shows.'),
     runId: bodyRowIdSchema.nullable().optional(),
     membershipId: answeredMembershipSchema,
-  })).min(1).max(100),
+  }).refine(row => row.id !== 0 && (row.id < 0) === (row.kind === 'unplaced-works'), { message: 'A work is asked about below zero, a place above', path: ['id'] })).min(1).max(100),
   answer: z.enum(['accept', 'reject', 'lost']),
   reasonCode: z.enum(reasonsOf(REFUSAL_REASON_CODES, GONE_REASON_CODES)).optional()
     .describe('Why the arrivals a rejection turns away were turned away, or why the places a lost answer reaches are gone; an arrival rejected, or a place recorded as lost, without one is refused.'),

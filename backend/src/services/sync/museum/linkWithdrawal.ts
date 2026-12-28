@@ -234,6 +234,8 @@ async function mark(
         USING candidate c
         WHERE pl.link_id = c.id
           AND pl.membership_id = ${runMembershipSql('$4')}
+          -- A curator's word on where a work is shown is no run's to take away (ADR-0345), so the link stays.
+          AND pl.evidence <> 'curator'
        RETURNING pl.link_id, pl.membership_id
      )
      -- The statement's snapshot still holds the placements the CTE deleted, so

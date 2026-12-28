@@ -74,7 +74,8 @@ const workArrivesHeldSql = (experience: string, source: string, run: string, pas
  * arrival is unread, keeps that source's works waiting on the arrival, and a
  * curator's no to it keeps them out. Another source's works on show do not
  * count either: the Louvre's antiquities, which Archaeology placed minutes
- * before, do not make Art Museums' first paintings a second batch. A work
+ * before, do not make Art Museums' first paintings a second batch. Nor does a
+ * work a curator placed there under this source (#1751). A work
  * arriving where this source's works are already shown is held as before, and
  * a link a curator refused here is already there and stays as it is. Read
  * once, before the first work is written, so the museum's second work does not
@@ -90,7 +91,7 @@ async function firstWorksHere(experienceId: number, sourceId: number): Promise<b
                WHERE et.experience_id = e.id AND ${linkedForReaderSql('e', 'et')} AND ${publishedContentSql('t')}
                  AND EXISTS (SELECT 1 FROM experience_treasure_placements p
                                JOIN ${MEMBERSHIPS} pm ON pm.id = p.membership_id
-                              WHERE p.link_id = et.id AND pm.source_id = $2)) AS first
+                              WHERE p.link_id = et.id AND pm.source_id = $2 AND p.evidence <> 'curator')) AS first
        FROM experiences e WHERE e.id = $1`,
     [experienceId, sourceId],
   );
@@ -723,6 +724,8 @@ async function writeLink(
          JOIN ${MEMBERSHIPS} m ON m.experience_id = $1 AND m.source_id = $3
        ON CONFLICT (link_id, membership_id) DO UPDATE
          SET evidence = EXCLUDED.evidence, handed_by_source_id = EXCLUDED.handed_by_source_id
+       -- Where a curator said the work is shown stays the curator's word (ADR-0345).
+       WHERE experience_treasure_placements.evidence <> 'curator'
      )
      -- Whether the link is new to readers this run, for the gate over its periods (#2622):
      -- inserted, or hidden by a mark until now. Whether a reader sees it is read under the lock.

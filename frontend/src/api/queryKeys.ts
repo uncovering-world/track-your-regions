@@ -202,6 +202,8 @@ export const queryKeys = {
     reviewRegionSearch: (query: string) => ['curation', 'reviewRegionSearch', query] as const,
     /** The people and events a name finds on Wikidata, for whom a place commemorates (#2144). */
     commemorationSearch: (query: string) => ['curation', 'commemorationSearch', query] as const,
+    /** The places a name finds on Wikidata, for where a famous work is shown (#1751). */
+    workVenueSearch: (query: string) => ['curation', 'workVenueSearch', query] as const,
     /** The admission pins in scope (#1369): every one, or one place's. What a hand-back invalidates. */
     admissionPinsAll: ['curation', 'admissionPins'] as const,
     admissionPins: (experienceId: Id | null) => ['curation', 'admissionPins', experienceId] as const,

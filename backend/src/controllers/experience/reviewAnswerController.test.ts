@@ -62,6 +62,7 @@ import { missingOpenSql, refusedOpenSql, withdrawnPartRecordOpenSql } from './re
 import { arrivalWaitingSql, contentsWaitingSql, heldWaitingSql } from './waitingCounts.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
+import { reviewAnswerBodySchema } from '../../types/index.js';
 
 /** The declared routes these specs answer through (ADR-0071). */
 const postReviewAnswer = routeAt(experienceCurationRoutes, '/review/answer', 'post');
@@ -116,7 +117,9 @@ function poolAnswers({
   lines = [] as Array<Record<string, unknown>>,
 } = {}) {
   mockedQuery.mockImplementation(async (sql: string) => {
-    if (sql.includes('FROM experiences WHERE id = ANY')) return { rows: names };
+    if (sql.includes('FROM experiences WHERE id = ANY')) {
+      return { rows: names.filter(({ id }) => id > 0 || sql.includes('FROM unplaced_works')) };
+    }
     if (sql.includes(arrivalWaitingSql())) return { rows: [subs] };
     if (sql.includes(refusedOpenSql('m'))) return { rows: refusedOpen ? [{ '?column?': 1 }] : [] };
     if (sql.includes(missingOpenSql('e'))) return { rows: missing ? [missing] : [] };
@@ -165,6 +168,21 @@ describe('the dispatch table', () => {
     poolAnswers({ subs: { arrival: false, held: true, contents: true } });
     await answerRoute(postReviewAnswer, req([{ kind: 'waiting', id: 5, runId: 105 }], 'accept'), makeRes() as never);
     expect(mockedPublish).toHaveBeenCalledWith(5, 7, 12, { expectedSyncLogId: 105 }, undefined, { batchId: undefined });
+  });
+
+  it('refuses a work no place shows by its own name, and answers the rows beside it (#1751)', async () => {
+    const body = { rows: [{ kind: 'unplaced-works', id: -9 }, { kind: 'waiting', id: 5, runId: 105 }], answer: 'accept' };
+    expect(reviewAnswerBodySchema.safeParse(body).success).toBe(true);
+    for (const [kind, id] of [['unplaced-works', 9], ['waiting', -5], ['waiting', 0], ['unplaced-works', 0]]) {
+      expect(reviewAnswerBodySchema.safeParse({ rows: [{ kind, id }], answer: 'accept' }).success, `${kind} ${id}`).toBe(false);
+    }
+    poolAnswers({ names: [{ id: 5, name: 'Chartres Cathedral', source_id: 4 }, { id: -9, name: 'Book of Kells', source_id: 0 }] });
+    const res = makeRes();
+    await answerRoute(postReviewAnswer, { ...(req(body.rows, 'accept') as object), user: { id: 1, role: 'admin' } } as never, res as never);
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
+      answered: [expect.objectContaining({ id: 5 })],
+      refused: [{ kind: 'unplaced-works', id: -9, name: 'Book of Kells', error: 'Where a work is shown is answered on its card, one work at a time' }],
+    }));
   });
 
   it('names the batch on every publish one answer over a selection of many makes (#863, #2650)', async () => {
