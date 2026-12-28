@@ -170,3 +170,42 @@ export async function clearPartsProposal(
     [experienceId, sourceId],
   );
 }
+
+/**
+ * Settle what a run holds of a place of which it read only the works `refs`
+ * (`rewriteStoredWorks`), and answer what it asks. The place points at one run,
+ * so where an earlier one still asks about something this run did not read, a
+ * field of the place or another part, that question stands and what is held here
+ * waits for a later run. Else the place is pointed at this run, or at none where
+ * it holds nothing. What this very run asked there before is its own and stays.
+ *
+ * The earlier question stands as a whole: a work read again whose own part of it
+ * is over waits with the rest, and is asked afresh by the run after the answer.
+ */
+export async function settlePartialRead(
+  client: PoolClient,
+  experienceId: number,
+  run: { sourceId: number; syncLogId: number | null },
+  refs: readonly string[],
+  changed: ContentItemChange[],
+): Promise<ContentItemChange[]> {
+  const { rows: [at] } = await client.query<{ own: boolean; others: boolean }>(
+    `SELECT m.pending_change_sync_log_id = $3::int AS own,
+            EXISTS (SELECT 1 FROM experience_sync_changes ch
+                     WHERE ch.experience_id = m.experience_id AND ch.sync_log_id = m.pending_change_sync_log_id
+                       AND (${hasChangeFieldSql('ch', 'cf.held OR cf.curated_conflict')}
+                            OR EXISTS (SELECT 1 FROM part_proposals(ch.contents) asked
+                                        WHERE NOT (split_part(asked.key, ':', 1) = 'treasures' AND split_part(asked.key, ':', 2) = ANY($4::text[]))))) AS others
+       FROM ${MEMBERSHIPS} m
+      WHERE m.experience_id = $1 AND m.source_id = $2 AND m.pending_change_sync_log_id IS NOT NULL`,
+    [experienceId, run.sourceId, run.syncLogId, refs],
+  );
+  if (at && !at.own && at.others) {
+    return changed
+      .map(entry => ({ ...entry, fields: entry.fields.filter(field => !field.held) }))
+      .filter(entry => entry.fields.length > 0);
+  }
+  if (changed.some(entry => entry.fields.some(field => field.held))) return proposeHeldParts(client, experienceId, run, changed);
+  if (at && !at.own) await clearPartsProposal(client, experienceId, run.sourceId);
+  return changed;
+}

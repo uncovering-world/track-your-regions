@@ -301,6 +301,47 @@ describe('orchestrateSync changeset recording', () => {
     expect(updateSyncLog).toHaveBeenCalledWith(42, 'success', expect.objectContaining({ held: 1 }), undefined);
   });
 
+  it('puts what the after-items step changed on the row the place has already (#3741)', async () => {
+    const changed = [{
+      item: { name: 'Rahotep', ref: 'Q106224142' },
+      fields: [{ field: 'name', old: 'Rahotep', new: 'Rahotep and Nofret', significance: 'minor' as const, curatedConflict: false, held: true }],
+    }];
+    const read = processed('updated');
+    read.contents = { treasures: { added: [{ name: 'Narmer Palette', ref: 'Q219831' }], withdrawn: [], returned: [], changed: [] } };
+    const config = makeConfig({
+      processItem: vi.fn().mockResolvedValueOnce(read).mockResolvedValue(processed('unchanged')),
+      afterItems: vi.fn().mockResolvedValue([
+        { experienceId: read.experienceId, externalId: 'Q201219', nameSnapshot: 'Egyptian Museum',
+          contents: { treasures: { added: [], withdrawn: [], returned: [], changed } } },
+      ]),
+    });
+
+    await orchestrateSync(config, 1);
+
+    const recorded = (recordSyncChanges as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    expect(recorded).toEqual([expect.objectContaining({
+      experienceId: read.experienceId, changeType: 'held',
+      contents: { treasures: { added: [{ name: 'Narmer Palette', ref: 'Q219831' }], withdrawn: [], returned: [], changed } },
+    })]);
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success', expect.objectContaining({ held: 1 }), undefined);
+  });
+
+  it("says a later step's failure on the row the place has, which keeps what it asks (#3741)", async () => {
+    const read = processed('updated');
+    const config = makeConfig({
+      processItem: vi.fn().mockResolvedValueOnce(read).mockResolvedValue(processed('unchanged')),
+      afterItems: vi.fn().mockResolvedValue([
+        { experienceId: read.experienceId, externalId: 'Q201219', nameSnapshot: 'Egyptian Museum', error: 'deadlock' },
+      ]),
+    });
+
+    await orchestrateSync(config, 1);
+
+    const recorded = (recordSyncChanges as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    expect(recorded).toEqual([expect.objectContaining({ experienceId: read.experienceId, changeType: 'updated', error: 'deadlock' })]);
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'partial', expect.objectContaining({ errors: 1 }), expect.anything());
+  });
+
   it('counts a place the after-items step failed to write as a failed item, and the run is no success (#3236)', async () => {
     const config = makeConfig({
       processItem: vi.fn().mockResolvedValue(processed('unchanged')),

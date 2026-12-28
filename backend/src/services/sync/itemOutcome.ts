@@ -211,6 +211,74 @@ export function recordItemOutcome<T>(
   });
 }
 
+/** Both deltas as one, kind by kind. */
+function joinedContents(was: ContentsByKind, now: ContentsByKind): ContentsByKind {
+  const joined: ContentsByKind = { ...was };
+  for (const kind of Object.keys(now) as Array<keyof ContentsByKind>) {
+    const [a, b] = [was[kind], now[kind]!];
+    joined[kind] = a ? {
+      added: [...a.added, ...b.added], withdrawn: [...a.withdrawn, ...b.withdrawn],
+      returned: [...a.returned, ...b.returned], changed: [...a.changed, ...b.changed],
+    } : b;
+  }
+  return joined;
+}
+
+/** Whether a step's answer needs no row of its own: nothing moved, or it joined the place's row. A failure needs one. */
+function filed(entry: AfterItemsOutcome, progress: SyncProgress, changes: ChangeRecord[]): boolean {
+  if ('error' in entry) return false;
+  const contents = recordedContents(entry.contents);
+  return contents === null || joinedRow(entry.experienceId, contents, progress, changes);
+}
+
+/** Rows that say a place was read, which what a later step changed of its contents joins. */
+const READ_ROWS: ReadonlySet<ChangeRecord['changeType']> = new Set(['created', 'updated', 'conflict', 'held', 'contents', 'returned']);
+
+/** The row the run has for the place already, where it read it. */
+const readRow = (experienceId: number, changes: readonly ChangeRecord[]): ChangeRecord | undefined =>
+  changes.find((change) => change.experienceId === experienceId && READ_ROWS.has(change.changeType));
+
+/**
+ * Put `contents` on the row the run has for the place already, and answer
+ * whether there was one: a card reads one row of a place and a run, so a second
+ * would hide the first or be hidden by it.
+ */
+function joinedRow(experienceId: number, contents: ContentsByKind, progress: SyncProgress, changes: ChangeRecord[]): boolean {
+  const row = readRow(experienceId, changes);
+  if (!row) return false;
+  row.contents = joinedContents(row.contents ?? {}, contents);
+  if (contentsHeld(contents) && row.changeType !== 'created' && row.changeType !== 'held') {
+    row.changeType = 'held';
+    progress.held++;
+  }
+  return true;
+}
+
+/** A place a later step failed to write: on its row where the run has one, which a row after it would hide, else a row of its own. */
+function recordStepFailure(
+  entry: Extract<AfterItemsOutcome, { error: string }>, progress: SyncProgress, errorDetails: ErrorDetail[], changes: ChangeRecord[],
+): void {
+  progress.errors++;
+  errorDetails.push({ externalId: entry.externalId, error: entry.error });
+  if (progress.logId === null) return;
+  const row = readRow(entry.experienceId, changes);
+  if (row) {
+    row.error = entry.error;
+    return;
+  }
+  changes.push({
+    syncLogId: progress.logId,
+    experienceId: entry.experienceId,
+    externalId: entry.externalId,
+    nameSnapshot: entry.nameSnapshot,
+    changeType: 'failed',
+    changedFields: null,
+    contents: null,
+    significance: null,
+    error: entry.error,
+  });
+}
+
 /**
  * What a run's `afterItems` step answered of places it did not process as
  * items (#3236), folded in as an item's would be. A place whose contents moved
@@ -219,27 +287,16 @@ export function recordItemOutcome<T>(
  * (`contentsHeld`), so the admin history's held filter finds it and the
  * counter agrees with the rows. A place whose contents did not move is not
  * recorded. A place the step failed to write counts as a failed item: an
- * error of the run, its message among the error details, a `failed` row.
+ * error of the run, its message among the error details, and on the place's row
+ * where the run has one, since a later `failed` row would hide what that row asks;
+ * a `failed` row where it has none.
  */
 export function recordAfterItemsOutcomes(
   entries: readonly AfterItemsOutcome[], progress: SyncProgress, errorDetails: ErrorDetail[], changes: ChangeRecord[],
 ): void {
-  for (const entry of entries) {
+  for (const entry of entries.filter((each) => !filed(each, progress, changes))) {
     if ('error' in entry) {
-      progress.errors++;
-      errorDetails.push({ externalId: entry.externalId, error: entry.error });
-      if (progress.logId === null) continue;
-      changes.push({
-        syncLogId: progress.logId,
-        experienceId: entry.experienceId,
-        externalId: entry.externalId,
-        nameSnapshot: entry.nameSnapshot,
-        changeType: 'failed',
-        changedFields: null,
-        contents: null,
-        significance: null,
-        error: entry.error,
-      });
+      recordStepFailure(entry, progress, errorDetails, changes);
       continue;
     }
     const contents = recordedContents(entry.contents);

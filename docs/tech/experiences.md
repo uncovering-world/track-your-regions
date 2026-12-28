@@ -15014,6 +15014,16 @@ the log's `work_placed`, what a run may not do to it and how it is taken back ar
 - **Typed in.** Its `external_id` is `curator-<user>-<time>`, its type *artwork*, and every field sent is claimed.
 - **Held already.** The work is linked as it is: one row, whichever places show it.
 - **The kind it is placed under** is one of the place's that shows works already, else the one browsed first.
+- **What Wikidata corrects later.** Until Wikidata places such a work, no run offers it. So every run
+  ends by reading the works a curator hung on its source's records that no run places and that it has not
+  just written itself (`followCuratorWorks`, `museum/curatorWorks.ts`), through the source's own door,
+  50 a question, and nothing is asked where there are none. The local Wikidata copy keeps these items
+  from its next build on (`itemsAsked`); until then the log names those not answered for. They are written
+  through the gate every work goes through (`rewriteStoredWorks`): a claimed field stays, a curated
+  source's change waits for a curator goes when Wikidata takes it back, and is not asked while
+  an earlier run's question about another part of the place is open (`settlePartialRead`); the type, the link and
+  its placement are not touched. What changed joins the run's row of the place
+  (`recordAfterItemsOutcomes`).
 
 **Pinned answers** (#1369) — every admission pin in the caller's scope, read by
 `GET /api/experiences/review/pins` (`admissionPinController.ts`, `listAdmissionPins`) and shown in

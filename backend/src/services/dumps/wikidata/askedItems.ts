@@ -1,9 +1,11 @@
 /**
  * The items the subset keeps because a run asks about them, though no rule of
  * its scope reaches them (ADR-0300 decision 5): everybody on the lists of famous
- * people, and what the articles about houses link and name, which says whether a
+ * people, the works a curator placed by hand, and what the articles about houses link and name, which says whether a
  * house was somebody's home. Greta Holm has no coordinate, and no building names
- * her as its architect; the article about her house links her.
+ * her as its architect; the article about her house links her. The statues of
+ * Rahotep and Nofret were added to their museum by hand because Wikidata says
+ * nowhere that they stand there, so no kept place reaches them (#3741).
  *
  * They are added to what the first pass kept, never written into it: they change
  * with the lists and with each build of the articles, and the first pass is four
@@ -28,7 +30,11 @@ const numberOf = (item: string): number => Number(item.slice(1));
 export async function itemsAsked(onNote?: (note: string) => void): Promise<number[]> {
   const { rows } = await pool.query<Pick<HouseArticleLinksRow, 'item'>>('SELECT DISTINCT item FROM house_article_links');
   if (rows.length === 0) onNote?.('no articles about houses are kept, so the people they link are not looked for: build this copy again after theirs');
-  return [...new Set([...readFamousPeople().keys(), ...rows.map(({ item }) => item)])].map(numberOf);
+  const { rows: placed } = await pool.query<{ item: string }>(
+    `SELECT DISTINCT t.external_id AS item FROM treasures t
+       JOIN experience_treasures et ON et.treasure_id = t.id JOIN experience_treasure_placements p ON p.link_id = et.id
+      WHERE p.evidence = 'curator' AND t.external_id ~ '^Q[1-9][0-9]*$'`);
+  return [...new Set([...readFamousPeople().keys(), ...rows.map(({ item }) => item), ...placed.map(({ item }) => item)])].map(numberOf);
 }
 
 /** What was added to the scope: how many items no rule had kept, some of which the dump may not hold, and which, as one value. */
