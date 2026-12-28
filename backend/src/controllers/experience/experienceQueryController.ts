@@ -318,7 +318,7 @@ export async function getExperiencesByRegion(
   // Today's read has no section of what is not yet listed: what a list will
   // name after today is not known.
   const { list } = await readRegionList({
-    regionId, includeChildren: q.includeChildren !== 'false', limit, offset, caller, kindId: q.kindId,
+    regionId, limit, offset, caller, kindId: q.kindId,
     bbox: parseBbox(q.bbox) ?? undefined, cards: q.cards,
   });
   return list;
@@ -341,9 +341,8 @@ export async function getExperiencesByRegion(
  * With `cards`, only so many of the places carry what their row is drawn with
  * (`withoutCard`); a section's few rows always do.
  */
-export async function readRegionList({ regionId, includeChildren, limit, offset, caller, year, kindId, bbox, cards }: {
+export async function readRegionList({ regionId, limit, offset, caller, year, kindId, bbox, cards }: {
   regionId: number;
-  includeChildren: boolean;
   limit: number;
   offset: number;
   caller: Express.User | undefined;
@@ -359,12 +358,12 @@ export async function readRegionList({ regionId, includeChildren, limit, offset,
 
   const curateAs = userRole === 'admin' || userRole === 'curator' ? userRole : undefined;
   const { query, countQuery, params, countParams } = buildRegionQueries({
-    regionId, includeChildren, showRejected, limit, offset, userId, curateAs, year, kindId, bbox,
+    regionId, showRejected, limit, offset, userId, curateAs, year, kindId, bbox,
   });
-  const section = noLongerQuery({ regionId, includeChildren, userId, curateAs, read: { section: 'no-longer', year }, kindId });
+  const section = noLongerQuery({ regionId, userId, curateAs, read: { section: 'no-longer', year }, kindId });
   const notYetSection = year === undefined
     ? undefined
-    : noLongerQuery({ regionId, includeChildren, userId, curateAs, read: { section: 'not-yet', year }, kindId });
+    : noLongerQuery({ regionId, userId, curateAs, read: { section: 'not-yet', year }, kindId });
 
   const result = await pool.query(query, params);
   // Counted rather than measured: `result.rows.length` is the size of the
@@ -396,7 +395,7 @@ export async function readRegionList({ regionId, includeChildren, limit, offset,
   const saysWorks = kindId === undefined && bbox === undefined && offset === 0;
   const [countResult, tailCounts, noLonger, marks, portraits, notYet, worksTotal] = await Promise.all([
     pool.query(countQuery, countParams),
-    pool.query<{ kind_id: number; type: string | null; count: number }>(regionTailCountsQuery(includeChildren), [regionId]),
+    pool.query<{ kind_id: number; type: string | null; count: number }>(regionTailCountsQuery(), [regionId]),
     pool.query(section.query, section.params),
     marksOf(result.rows.map((row: { id: number }) => row.id), { year }),
     listedPortraits(experiences),

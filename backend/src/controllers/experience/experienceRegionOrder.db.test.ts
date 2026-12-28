@@ -76,11 +76,9 @@ const listed = (query: Record<string, string>) => getExperiencesByRegion({
 
 describe("a region's list, cut", () => {
   it('keeps the best known of all, not the first of the alphabet nor of a type', async () => {
-    for (const includeChildren of ['true', 'false']) {
-      const { experiences, total } = await listed({ includeChildren, limit: '2' });
-      expect(experiences.map(({ id }) => id).sort()).toEqual([SAGRADA, EIFFEL]);
-      expect(total).toBe(5);
-    }
+    const { experiences, total } = await listed({ limit: '2' });
+    expect(experiences.map(({ id }) => id).sort()).toEqual([SAGRADA, EIFFEL]);
+    expect(total).toBe(5);
   });
 
   it('gives the rest on the pages after it, the unmeasured last', async () => {

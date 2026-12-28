@@ -11,12 +11,9 @@
 
 import { z } from 'zod/v4';
 import { parseBbox } from '../db/bboxEnvelopes.js';
-import { booleanStringSchema } from './booleanString.js';
 import { BBOX_PATTERN } from './queryPatterns.js';
 
 export const regionGroundsQuerySchema = z.object({
-  // Over the places the points read answers for, with the same default.
-  includeChildren: booleanStringSchema.default('true'),
   bbox: z.string().max(100)
     .refine(value => parseBbox(value) !== null,
       { message: 'bbox must be four numbers: west,south,east,north' })

@@ -174,7 +174,7 @@ export async function fetchExperiencesByRegion(
   },
 ): Promise<ExperiencesByRegionResponse> {
   const { box, ...asked } = options;
-  const list = await getExperiencesByRegionByRegionId(regionId, { includeChildren: 'false', ...asked, bbox: box && bboxOf(box) });
+  const list = await getExperiencesByRegionByRegionId(regionId, { ...asked, bbox: box && bboxOf(box) });
   return {
     ...list, experiences: list.experiences.map(withFilePage), noLonger: list.noLonger.map(withFilePage), ...heldPortraits(list),
   } as ExperiencesByRegionResponse;
@@ -199,7 +199,7 @@ export async function fetchPlaceCards(ids: readonly number[]): Promise<PlaceCard
 export async function fetchPastRegionList(
   regionId: number, options: { limit: number; kindId?: number }, year: number,
 ): Promise<PastRegionListResponse> {
-  const list = await postUsersMePastListsRegionsByRegionId(regionId, { year, includeChildren: false, ...options });
+  const list = await postUsersMePastListsRegionsByRegionId(regionId, { year, ...options });
   // A place that moved since is drawn where it stood then (#2893), in the list and in its sections.
   return {
     ...list,
@@ -219,7 +219,6 @@ export async function fetchPastRegionList(
  */
 export async function fetchRegionTail(regionId: number, kindId: number | null): Promise<RegionTailResponse> {
   const tail = await getExperiencesByRegionByRegionIdTail(regionId, {
-    includeChildren: 'false',
     kindId: kindId ?? undefined,
     limit: WHOLE_REGION_LIMIT,
   });
@@ -236,7 +235,7 @@ export async function fetchRegionWorks(
 /** The current view's tail counts and matching ids, without reading any cards. */
 export async function fetchRegionTailCounts(regionId: number, { box, zoom }: GroundsQuery) {
   return getExperiencesByRegionByRegionIdTailCounts(regionId, {
-    includeChildren: 'false', zoom,
+    zoom,
     bbox: bboxOf(box),
   });
 }
@@ -300,7 +299,7 @@ export async function fetchRegionExperienceLocations(regionId: number): Promise<
   // failed for every experience in the region at once, and each row rendered the
   // absence as `0/N in region` — the count comes from this response while the
   // total falls back to `experience.location_count`.
-  const batch = await getExperiencesByRegionByRegionIdLocations(regionId, { includeChildren: 'false' });
+  const batch = await getExperiencesByRegionByRegionIdLocations(regionId);
   const locationsByExperience: Record<string, ListedRegionLocation[]> = {};
   for (const [id, pins] of Object.entries(batch.locationsByExperience)) locationsByExperience[id] = pins.map(withFilePage);
   return { ...batch, locationsByExperience } as RegionExperienceLocationsResponse;
@@ -325,7 +324,6 @@ export async function fetchRegionGrounds(
   { box, zoom }: GroundsQuery,
 ): Promise<RegionGroundsResponse> {
   return getExperiencesByRegionByRegionIdGrounds(regionId, {
-    includeChildren: 'false',
     bbox: bboxOf(box),
     zoom,
   });

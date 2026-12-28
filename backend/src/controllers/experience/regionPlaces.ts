@@ -1,6 +1,6 @@
 /**
- * The places a region's map draws: the places the region's list holds, with
- * descendants or without, by the membership the list asks (#521), each at its
+ * The places a region's map draws: the places the region's list holds,
+ * by the membership the list asks (#521), each at its
  * pin or its leaves' pins (`placePins.ts`). One statement for the two reads
  * of a region's map, its pins (`getRegionExperienceLocations`) and the
  * outlines and lines in view (`groundShapesInView`, ADR-0241), so a place is
@@ -17,34 +17,18 @@ import { TODAY } from '../../db/readDays.js';
 /**
  * The `WITH` that opens a region's map read: `region_places`, the places the
  * region lists, asked once for both arms of the pins (ADR-0100) rather than
- * once per arm, and with descendants `descendant_regions`, the region and every
- * region below it. A read appends its own CTEs after it with a comma.
+ * once per arm. A region's rows hold the places of every region under it too.
+ * A read appends its own CTEs after it with a comma.
  */
-export function regionPlacesWith(includeChildren: boolean): string {
-  if (includeChildren) {
-    return `
-      WITH RECURSIVE descendant_regions AS (
-        SELECT id FROM regions WHERE id = $1
-        UNION ALL
-        SELECT r.id FROM regions r
-        JOIN descendant_regions dr ON r.parent_region_id = dr.id
-      ),
+export const REGION_PLACES_WITH = `
       -- The same membership the list uses (#521): this batch answers for the
       -- rows the list is showing, so the two ask the question the same way or
       -- the feed starts carrying an object the list dropped.
-      region_places AS MATERIALIZED (
-        SELECT DISTINCT er.experience_id FROM experience_regions er
-        WHERE er.region_id IN (SELECT id FROM descendant_regions)
-          AND ${readerRegionMembershipSql()}
-      )`;
-  }
-  return `
       WITH region_places AS MATERIALIZED (
         SELECT er.experience_id FROM experience_regions er
         WHERE er.region_id = $1
           AND ${readerRegionMembershipSql()}
       )`;
-}
 
 /**
  * Whether the pin of an arm of `PLACE_PIN_ARMS` is one the region's map draws

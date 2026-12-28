@@ -287,7 +287,7 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
          SELECT experience_id, $2, 'manual' FROM source_records WHERE source_id = $1 AND external_id = $3`, [LIFE_MARKERS, region.id, refOf(KAFKA_HOME)],
       );
       const { experiences } = await getExperiencesByRegion({
-        params: { regionId: region.id }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
+        params: { regionId: region.id }, query: experiencesByRegionQuerySchema.parse({}), caller: undefined,
       });
       expect(experiences).toMatchObject([
         { subtitle: null, marked_lives: [{ qid: 'Q905', label: 'Franz Kafka', acts: ['lived'], near: false, from_year: 1916, until_year: 1917 }],
@@ -303,7 +303,7 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
         [LIFE_MARKERS, refOf(KAFKA_HOME)],
       );
       const { experiences: [museum] } = await getExperiencesByRegion({
-        params: { regionId: region.id }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
+        params: { regionId: region.id }, query: experiencesByRegionQuerySchema.parse({}), caller: undefined,
       });
       expect(museum).toMatchObject({ kind_name: 'Archaeology', marked_lives: [{ qid: 'Q905', acts: ['lived'] }], person_known_worldwide: true });
     } finally {

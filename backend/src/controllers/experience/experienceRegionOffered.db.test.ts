@@ -62,7 +62,7 @@ afterAll(async () => {
 async function listed(): Promise<Array<{ id: number; kinds: Array<{ kind_name: string }> }>> {
   const response = await getExperiencesByRegion({
     params: { regionId },
-    query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }),
+    query: experiencesByRegionQuerySchema.parse({}),
     caller: undefined,
   });
   return response.experiences
@@ -92,7 +92,7 @@ describe("a region's list and the place no membership offers (#1275)", () => {
 
 describe('a region\'s points and a place a curator rejected from it (#3658)', () => {
   const pointsOf = async (caller?: Express.User) => {
-    const { locationsByExperience } = await getRegionExperienceLocations({ params: { regionId }, query: { includeChildren: 'false' }, caller });
+    const { locationsByExperience } = await getRegionExperienceLocations({ params: { regionId }, caller });
     return locationsByExperience[PLACE]?.length ?? 0;
   };
 

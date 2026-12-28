@@ -11,7 +11,7 @@ import { getVisitedIds } from '../controllers/experience/experienceVisitControll
 import { markPlacesVisited } from '../controllers/experience/placesVisitController.js';
 import { getWorldPoints } from '../controllers/experience/worldPointsController.js';
 import {
-  experienceLocationsQuerySchema, experiencesByRegionQuerySchema, regionLocationsQuerySchema, worldPointsQuerySchema,
+  experienceLocationsQuerySchema, experiencesByRegionQuerySchema, worldPointsQuerySchema,
 } from '../types/index.js';
 
 /**
@@ -93,7 +93,7 @@ const admin = { id: 1, role: 'admin' } as Express.User;
 /** The region batch's pins under `region`, as [pin's place, the object, own_pin] per object, in the read's order. */
 async function batch(region = ROOT): Promise<Record<number, Array<[number, number, boolean]>>> {
   const { locationsByExperience } = await getRegionExperienceLocations({
-    params: { regionId: region }, query: regionLocationsQuerySchema.parse({}),
+    params: { regionId: region },
   });
   return Object.fromEntries(PLACES.filter(id => locationsByExperience[id])
     .map(id => [id, locationsByExperience[id].map(l => [l.id, l.experience_id, l.own_pin === true] as [number, number, boolean])]));
@@ -198,7 +198,7 @@ describe('a place is one pin, and a whole its leaves\' (ADR-0232 decision 3)', (
     expect((await batch())[MUSEUM]).toHaveLength(1);
     expect((await markers()).filter(([id]) => id === MUSEUM)).toEqual([[MUSEUM, MUSEUM]]);
     const list = await getExperiencesByRegion({
-      params: { regionId: MADRID }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
+      params: { regionId: MADRID }, query: experiencesByRegionQuerySchema.parse({}), caller: undefined,
     });
     expect(list.experiences.find(e => e.id === MUSEUM)).toMatchObject({ location_count: 1, longitude: -3.6921, latitude: 40.4138 });
   });
@@ -256,7 +256,7 @@ describe('a place is one pin, and a whole its leaves\' (ADR-0232 decision 3)', (
     });
     expect(own.locations.map(l => [l.id, l.in_region])).toEqual([[CATHEDRAL, false], [ALCAZAR, true], [ARCHIVO, false]]);
     const { locationsByExperience } = await getRegionExperienceLocations({
-      params: { regionId: SOUTH }, query: regionLocationsQuerySchema.parse({}),
+      params: { regionId: SOUTH },
     });
     expect(locationsByExperience[SEVILLE]?.map(l => [l.id, l.in_region]))
       .toEqual([[CATHEDRAL, false], [ALCAZAR, true], [ARCHIVO, false]]);

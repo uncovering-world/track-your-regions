@@ -32,11 +32,11 @@ import { listedCreditOf, toSixDecimals } from './experienceAnswerRows.js';
 import { drawnGroundsOf, groundShapesInView, groundsOf } from './placeGrounds.js';
 import { joinedListsOf } from './partListingDates.js';
 import { placeTimeOf, placeTimeSql, type StoredTime } from './placeTime.js';
-import { regionPinDrawnSql, regionPlacesWith } from './regionPlaces.js';
+import { REGION_PLACES_WITH, regionPinDrawnSql } from './regionPlaces.js';
 import { badRequest, notFound } from '../../middleware/errorHandler.js';
 import { parseBbox } from '../../db/bboxEnvelopes.js';
 import type {
-  experienceLocationsQuerySchema, idParamSchema, regionIdParamSchema, regionLocationsQuerySchema,
+  experienceLocationsQuerySchema, idParamSchema, regionIdParamSchema,
 } from '../../types/index.js';
 import type { regionGroundsQuerySchema } from '../../types/regionGroundsSchema.js';
 
@@ -180,29 +180,24 @@ const PIN_ORDER = 'external_ref, name, id';
  * the map's markers and the list to avoid a read per object.
  */
 export async function getRegionExperienceLocations(
-  { params: { regionId }, query: q, caller }: {
+  { params: { regionId }, caller }: {
     params: z.output<typeof regionIdParamSchema>;
-    query: z.output<typeof regionLocationsQuerySchema>;
     caller?: Express.User;
   },
 ): Promise<RegionExperienceLocationsResponse> {
-  const includeChildren = q.includeChildren !== 'false';
   // Follows the list and its sections: the pins for the rows the list is
   // showing, and for the places of each kind's section (ADR-0217 decision 7).
-  // `in_region` asks of the same regions the places were read from.
-  const askedRegions = includeChildren ? 'IN (SELECT id FROM descendant_regions)' : '= $1';
   // A place a curator rejected from the region is no reader's: the map would
   // count it in the heat though the list leaves it out (#3658).
-  const regionsRead = includeChildren ? 'SELECT id FROM descendant_regions' : '$1';
-  const rejected = await seesRejectedIn(caller, regionId) ? '' : `AND ${notRejectedInSql(regionsRead)}`;
+  const rejected = await seesRejectedIn(caller, regionId) ? '' : `AND ${notRejectedInSql('$1')}`;
 
   // What draws, keys and hovers a pin, and nothing only a card reads: its
   // card reads the rest from the object's own read (#657).
   const query = `
-      ${regionPlacesWith(includeChildren)}
+      ${REGION_PLACES_WITH}
       ${overPlacePins(arm => `
       SELECT
-        ${pinColumnsSql(arm, askedRegions)}
+        ${pinColumnsSql(arm, '= $1')}
       FROM ${arm.from}
       WHERE ${regionPinDrawnSql(arm)}
         ${rejected}
@@ -370,7 +365,7 @@ export async function getRegionGrounds(
   if (!box) throw badRequest('bbox must be four numbers: west,south,east,north');
   return {
     shapesByExperience: await groundShapesInView({
-      regionId, includeChildren: q.includeChildren !== 'false', box, zoom: q.zoom,
+      regionId, box, zoom: q.zoom,
       withRejected: await seesRejectedIn(caller, regionId),
     }),
   };

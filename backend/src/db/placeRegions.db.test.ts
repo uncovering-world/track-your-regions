@@ -11,7 +11,7 @@ import { getExperienceRegionCounts, getExperiencesByRegion } from '../controller
 import { getRegionExperienceLocations } from '../controllers/experience/experienceLocationController.js';
 import { unplacedAssertions } from '../controllers/admin/dataAssertions/unplacedAssertions.js';
 import {
-  experienceRegionCountsQuerySchema, experiencesByRegionQuerySchema, regionLocationsQuerySchema,
+  experienceRegionCountsQuerySchema, experiencesByRegionQuerySchema,
 } from '../types/index.js';
 
 /**
@@ -134,7 +134,7 @@ const offered = (...regions: number[]) => regions.map(region => [region, 'offere
 async function listed(regionId: number): Promise<number[]> {
   const response = await getExperiencesByRegion({
     params: { regionId },
-    query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }),
+    query: experiencesByRegionQuerySchema.parse({}),
     caller: undefined,
   });
   return response.experiences.map(row => row.id).filter(id => PLACES.includes(id)).sort();
@@ -193,7 +193,7 @@ describe("a place's regions (ADR-0197)", () => {
 
     expect(await listed(LEAF_A)).toEqual([MUSEUM, SITE]);
     const { locationsByExperience } = await getRegionExperienceLocations({
-      params: { regionId: LEAF_A }, query: regionLocationsQuerySchema.parse({ includeChildren: 'false' }),
+      params: { regionId: LEAF_A },
     });
     // A pin is its place's: the site shows the part's.
     expect(locationsByExperience[SITE]?.map(l => l.id)).toEqual([PART_A]);
@@ -313,10 +313,10 @@ describe("a place's regions (ADR-0197)", () => {
 
     const shownIn = async (regionId: number) => {
       const list = await getExperiencesByRegion({
-        params: { regionId }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
+        params: { regionId }, query: experiencesByRegionQuerySchema.parse({}), caller: undefined,
       });
       const { locationsByExperience } = await getRegionExperienceLocations({
-        params: { regionId }, query: regionLocationsQuerySchema.parse({ includeChildren: 'false' }),
+        params: { regionId },
       });
       return {
         count: list.experiences.find(row => row.id === FRONTIER)?.location_count ?? null,

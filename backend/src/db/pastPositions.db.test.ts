@@ -50,8 +50,8 @@ async function writeSites(sites: SourcedPeriod[]): Promise<string | null> {
 }
 
 /** The fixture's place in a region's list as of `year`, or today's, and the site its row draws it at. */
-async function listed(regionId: number, year?: number, includeChildren = false) {
-  const { list } = await readRegionList({ regionId, includeChildren, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year });
+async function listed(regionId: number, year?: number) {
+  const { list } = await readRegionList({ regionId, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year });
   const row = list.experiences.find((experience) => experience.id === ARCH);
   return { in: !!row, stoodAt: row?.stood_at ?? null, total: list.total };
 }
@@ -115,9 +115,8 @@ describe('the Arch of Neutrality, moved 7 km south in 2010 (#2893)', () => {
     expect(await counted(2005)).toEqual({ centre: 1, south: 0 });
   });
 
-  it('is in the city as of 2005 once, read with its parts, at its old site', async () => {
-    expect(await listed(city, 2005, true)).toMatchObject({ in: true, stoodAt: { latitude: OLD_SITE.lat, longitude: OLD_SITE.lon } });
-    expect((await listed(city, 2005)).in).toBe(true);
+  it('is in the city as of 2005 once, at its old site', async () => {
+    expect(await listed(city, 2005)).toMatchObject({ in: true, stoodAt: { latitude: OLD_SITE.lat, longitude: OLD_SITE.lon } });
   });
 
   it('stands in the south as of 2015 and today, at its site today, as if it had never moved', async () => {

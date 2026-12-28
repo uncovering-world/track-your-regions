@@ -8,7 +8,7 @@ import { markVisited, unmarkVisited } from '../controllers/experience/experience
 import { getWorldPoints } from '../controllers/experience/worldPointsController.js';
 import { unplacedAssertions } from '../controllers/admin/dataAssertions/unplacedAssertions.js';
 import {
-  experienceLocationsQuerySchema, experiencesByRegionQuerySchema, regionLocationsQuerySchema, worldPointsQuerySchema,
+  experienceLocationsQuerySchema, experiencesByRegionQuerySchema, worldPointsQuerySchema,
 } from '../types/index.js';
 
 /**
@@ -86,7 +86,7 @@ const offered = (...regions: number[]) => regions.map(region => [region, 'offere
 /** The region batch's pins of each fixture place under the root, as [pin's place, own_pin] in id order. */
 async function batch(): Promise<Record<number, Array<[number, boolean]>>> {
   const { locationsByExperience } = await getRegionExperienceLocations({
-    params: { regionId: ROOT }, query: regionLocationsQuerySchema.parse({}),
+    params: { regionId: ROOT },
   });
   return Object.fromEntries(PLACES.filter(id => locationsByExperience[id])
     .map(id => [id, locationsByExperience[id].map(l => [l.id, l.own_pin === true] as [number, boolean]).sort((a, b) => a[0] - b[0])]));
@@ -125,7 +125,7 @@ describe('a nested whole is shown and placed by its leaves (ADR-0211)', () => {
     // would give the mountain no region at all.
     expect(await rows(MOUNTAIN)).toEqual(offered(ROOT, LEAF_A, LEAF_B));
     const listedInB = await getExperiencesByRegion({
-      params: { regionId: LEAF_B }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
+      params: { regionId: LEAF_B }, query: experiencesByRegionQuerySchema.parse({}), caller: undefined,
     });
     expect(listedInB.experiences.map(row => row.id)).toContain(MOUNTAIN);
   });

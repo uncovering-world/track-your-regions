@@ -84,7 +84,7 @@ const inKind = (row: Named, kindId: number) => row.kinds.find(kind => kind.kind_
 describe("the name of a place in Famous people's places", () => {
   it("is on the kind's entry of a region's list and of the place's own read, and the place keeps its name", async () => {
     const { experiences } = await getExperiencesByRegion({
-      params: { regionId }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
+      params: { regionId }, query: experiencesByRegionQuerySchema.parse({}), caller: undefined,
     });
     expect(Object.fromEntries(experiences.map(row => [row.id, inKind(row, 11)]))).toEqual(EXPECTED);
     const manor = experiences.find(row => row.id === P.manor)!;

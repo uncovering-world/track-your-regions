@@ -73,6 +73,8 @@ beforeEach(async () => {
     `INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $3, 'manual'), ($2, $4, 'manual')`,
     [UFFIZI, COLOSSEUM, TUSCANY, ITALY],
   );
+  // Italy lists what is put in Tuscany.
+  await pool.query('SELECT refresh_place_named_regions($1::int[])', [[UFFIZI, COLOSSEUM]]);
 });
 
 afterAll(async () => {
@@ -91,7 +93,7 @@ async function assign(scope: { region?: number; source?: number }): Promise<void
 async function read(regionId: number, caller: Express.User | undefined) {
   const response = await getExperiencesByRegion({
     params: { regionId },
-    query: experiencesByRegionQuerySchema.parse({ includeChildren: 'true' }),
+    query: experiencesByRegionQuerySchema.parse({}),
     caller,
   });
   const rows = response.experiences.filter(row => row.id === UFFIZI || row.id === COLOSSEUM);

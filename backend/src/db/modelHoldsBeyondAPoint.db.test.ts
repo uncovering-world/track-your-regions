@@ -167,7 +167,7 @@ const periods = (id: number, says: 'stood' | 'held', list: SourcedPeriod[], sour
 /** The fixture's places a region's own list offers a reader, today or as of `year`, with each one's kinds. */
 async function listed(regionId: number, year?: number): Promise<{ list: Record<number, string[]>; noLonger: number[] }> {
   const { list } = await readRegionList({
-    regionId, includeChildren: false, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
+    regionId, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
   });
   const ours = list.experiences.filter(row => PLACES.includes(row.id));
   return {

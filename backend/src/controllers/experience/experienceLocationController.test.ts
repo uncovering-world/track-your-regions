@@ -171,11 +171,9 @@ describe('the pins a reader is shown', () => {
     // Via Appia's sections, 1708-001 before 1708-002, whatever order the arms read them in.
     await answerRoute(placeRead, { params: { id: '42' }, query: {} } as never, makeRes() as never);
     expect(pinRead()).toMatch(/ORDER BY external_ref, name, id\s*$/);
-    for (const query of [{}, { includeChildren: 'false' }]) {
-      mockedQuery.mockClear();
-      await answerRoute(regionRead, { params: { regionId: '7' }, query } as never, makeRes() as never);
-      expect(pinRead()).toMatch(/ORDER BY experience_id, external_ref, name, id\s*$/);
-    }
+    mockedQuery.mockClear();
+    await answerRoute(regionRead, { params: { regionId: '7' }, query: {} } as never, makeRes() as never);
+    expect(pinRead()).toMatch(/ORDER BY experience_id, external_ref, name, id\s*$/);
   });
 
   it("carries how roughly a source placed each place (#1912) on the object read and the batch, its claims on the object read alone", async () => {
@@ -189,15 +187,13 @@ describe('the pins a reader is shown', () => {
     for (const pin of ['e', 'lf']) expect(pinRead()).toContain(`${pinRoughSql(pin)} AS approximate`);
     expect(res.json.mock.calls[0][0].locations[0]).toMatchObject({ curated_fields: ['name'], approximate: 'whole-minute' });
 
-    for (const query of [{}, { includeChildren: 'false' }]) {
-      mockedQuery.mockClear();
-      res = makeRes();
-      await answerRoute(regionRead, { params: { regionId: '7' }, query } as never, res as never);
-      for (const pin of ['e', 'lf']) expect(pinRead()).toContain(`${pinRoughSql(pin)} AS approximate`);
-      const [pin] = res.json.mock.calls[0][0].locationsByExperience[42];
-      expect(pin).toMatchObject({ approximate: 'whole-minute' });
-      expect(pin).not.toHaveProperty('curated_fields');
-    }
+    mockedQuery.mockClear();
+    res = makeRes();
+    await answerRoute(regionRead, { params: { regionId: '7' }, query: {} } as never, res as never);
+    for (const pin of ['e', 'lf']) expect(pinRead()).toContain(`${pinRoughSql(pin)} AS approximate`);
+    const [pin] = res.json.mock.calls[0][0].locationsByExperience[42];
+    expect(pin).toMatchObject({ approximate: 'whole-minute' });
+    expect(pin).not.toHaveProperty('curated_fields');
   });
 
   it("writes a place's region path on the object read only where a region is asked about (#657)", async () => {
@@ -210,11 +206,9 @@ describe('the pins a reader is shown', () => {
     await answerRoute(placeRead, { params: { id: '42' }, query: {} } as never, makeRes() as never);
     expect(pinRead()).toContain('NULL::text AS region_path');
     // The batch draws pins and asks no path of any of them.
-    for (const query of [{}, { includeChildren: 'false' }]) {
-      mockedQuery.mockClear();
-      await answerRoute(regionRead, { params: { regionId: '7' }, query } as never, makeRes() as never);
-      expect(pinRead()).not.toContain('region_path');
-    }
+    mockedQuery.mockClear();
+    await answerRoute(regionRead, { params: { regionId: '7' }, query: {} } as never, makeRes() as never);
+    expect(pinRead()).not.toContain('region_path');
   });
 
   it("sends own_pin only on a place's own pin, as the last key (#2534)", async () => {
@@ -230,17 +224,15 @@ describe('the pins a reader is shown', () => {
   });
 
   it('draws a pin in a region only for a place the list shows, a leaf only while a reader is shown it', async () => {
-    for (const query of [{}, { includeChildren: 'false' }]) {
-      mockedQuery.mockClear();
-      await answerRoute(regionRead, { params: { regionId: '7' }, query } as never, makeRes() as never);
-      const sql = pinRead();
-      // The rows the list shows (#521), and a pin only while its place is shown.
-      expect(sql).toMatch(/e\.id IN \(SELECT experience_id FROM region_places\)/);
-      expect(sql).toContain(placeShownSql('e', TODAY));
-      // The whole's leaves a reader is shown, as its "k of N" counts them, with no relaxation.
-      expect(sql).toContain('wl.offered AND lf.pin IS NOT NULL');
-      expect(sql).not.toMatch(/::boolean/);
-    }
+    mockedQuery.mockClear();
+    await answerRoute(regionRead, { params: { regionId: '7' }, query: {} } as never, makeRes() as never);
+    const sql = pinRead();
+    // The rows the list shows (#521), and a pin only while its place is shown.
+    expect(sql).toMatch(/e\.id IN \(SELECT experience_id FROM region_places\)/);
+    expect(sql).toContain(placeShownSql('e', TODAY));
+    // The whole's leaves a reader is shown, as its "k of N" counts them, with no relaxation.
+    expect(sql).toContain('wl.offered AND lf.pin IS NOT NULL');
+    expect(sql).not.toMatch(/::boolean/);
   });
 
   it('asks the grounds of the places it answers for, and sends them beside their pins without their outline (#2652, ADR-0241)', async () => {
@@ -281,13 +273,13 @@ describe('the pins a reader is shown', () => {
     const res = makeRes();
     await answerRoute(route, { params: { regionId: '6737' }, query: { bbox: '12.9,52.3,13.2,52.5', zoom: '12' } } as never, res as never);
     expect(groundShapesInView).toHaveBeenLastCalledWith({
-      regionId: 6737, includeChildren: true, box: { west: 12.9, south: 52.3, east: 13.2, north: 52.5 }, zoom: 12, withRejected: false,
+      regionId: 6737, box: { west: 12.9, south: 52.3, east: 13.2, north: 52.5 }, zoom: 12, withRejected: false,
     });
     expect(res.json.mock.calls[0][0]).toEqual({ shapesByExperience: { 559: parks } });
 
-    await answerRoute(route, { params: { regionId: '6737' }, query: { bbox: '170,-20,-170,-10', zoom: '5', includeChildren: 'false' } } as never, makeRes() as never);
+    await answerRoute(route, { params: { regionId: '6737' }, query: { bbox: '170,-20,-170,-10', zoom: '5' } } as never, makeRes() as never);
     expect(groundShapesInView).toHaveBeenLastCalledWith({
-      regionId: 6737, includeChildren: false, box: { west: 170, south: -20, east: -170, north: -10 }, zoom: 5, withRejected: false,
+      regionId: 6737, box: { west: 170, south: -20, east: -170, north: -10 }, zoom: 5, withRejected: false,
     });
   });
 

@@ -20,10 +20,9 @@ import { buildRegionQueries, notRejectedInSql } from './experienceRegionQuery.js
  * the subquery now spans the line offering `missing_since` and the line
  * gating `curation_state`, so pinning either alone would let the other drift.
  */
-function locationCountSql(includeChildren: boolean): string {
+function locationCountSql(): string {
   const { query } = buildRegionQueries({
     regionId: 7,
-    includeChildren,
     showRejected: false,
    
     limit: 20,
@@ -38,18 +37,16 @@ describe('location_count', () => {
   it('counts the pins a reader is shown: the place\'s own, and its offered leaves\'', () => {
     // A place is one pin whatever number of sources placed it (ADR-0232
     // decision 3): the Prado counts 1, and Seville's site its three components.
-    for (const includeChildren of [true, false]) {
-      const sql = locationCountSql(includeChildren);
-      expect(sql).toContain('lc_pin_own.pin IS NOT NULL');
-      expect(sql).toContain('lc_pin_wl.offered AND lc_pin_leaf.pin IS NOT NULL');
-    }
+    const sql = locationCountSql();
+    expect(sql).toContain('lc_pin_own.pin IS NOT NULL');
+    expect(sql).toContain('lc_pin_wl.offered AND lc_pin_leaf.pin IS NOT NULL');
   });
 
   it('counts the same for every caller, with no curator relaxation', () => {
     // A region list has no "show me the unread ones too" toggle (ADR-0025):
     // the count reads the same for every caller, while `/:id/locations` is
     // relaxed for a curator whose scope reaches the place.
-    expect(locationCountSql(true)).not.toMatch(/::boolean/);
+    expect(locationCountSql()).not.toMatch(/::boolean/);
   });
 });
 
@@ -59,25 +56,9 @@ describe('location_count', () => {
  * for its Pietà counts it.
  */
 describe('treasure_count', () => {
-  it('counts the treasures a place offers, in a region that includes its children', () => {
+  it('counts the treasures a place offers', () => {
     const { query } = buildRegionQueries({
       regionId: 7,
-      includeChildren: true,
-      showRejected: false,
-     
-      limit: 20,
-      offset: 0,
-    });
-    expect(query).toContain('(SELECT COUNT(*)::int FROM experience_treasures et');
-    expect(query).toContain('JOIN treasures t ON t.id = et.treasure_id');
-    expect(query).toContain('et.missing_since IS NULL');
-    expect(query).toContain(') as treasure_count');
-  });
-
-  it('counts them the same way when the region does not include its children', () => {
-    const { query } = buildRegionQueries({
-      regionId: 7,
-      includeChildren: false,
       showRejected: false,
      
       limit: 20,
@@ -99,35 +80,19 @@ describe('treasure_count', () => {
  */
 describe('person_known_worldwide (ADR-0277)', () => {
   it('is read off the place\'s record in Famous people\'s places, while it admits the place, whatever kind the row is under', () => {
-    for (const includeChildren of [true, false]) {
-      const { query, countQuery } = buildRegionQueries({ regionId: 7, includeChildren, showRejected: false, limit: 20, offset: 0 });
-      expect(query).toContain(
-        `lm.kind_id = 11 AND ${membershipAdmittedSql('lm')}
+    const { query, countQuery } = buildRegionQueries({ regionId: 7, showRejected: false, limit: 20, offset: 0 });
+    expect(query).toContain(
+      `lm.kind_id = 11 AND ${membershipAdmittedSql('lm')}
               AND lm.admission_code = 'famous-life' AND lm.admission_evidence->>'list' = 'world') AS person_known_worldwide`,
-      );
-      expect(countQuery).not.toContain('famous-life');
-    }
+    );
+    expect(countQuery).not.toContain('famous-life');
   });
 });
 
 describe('the count statements carry no per-object columns', () => {
-  it('has no location_count or treasure_count, with children included', () => {
+  it('has no location_count or treasure_count', () => {
     const { countQuery } = buildRegionQueries({
       regionId: 7,
-      includeChildren: true,
-      showRejected: false,
-     
-      limit: 20,
-      offset: 0,
-    });
-    expect(countQuery).not.toContain('location_count');
-    expect(countQuery).not.toContain('treasure_count');
-  });
-
-  it('has no location_count or treasure_count, without children', () => {
-    const { countQuery } = buildRegionQueries({
-      regionId: 7,
-      includeChildren: false,
       showRejected: false,
      
       limit: 20,
@@ -143,18 +108,18 @@ describe('the type a row is shown with', () => {
     // The type within a kind is the membership's (ADR-0084), read off the
     // row's own membership join.
     const { query } = buildRegionQueries({
-      regionId: 7, includeChildren: true, showRejected: false, limit: 20, offset: 0,
+      regionId: 7, showRejected: false, limit: 20, offset: 0,
     });
     expect(query).toContain('m.type,');
   });
 });
 
-describe('a region read with its children (#1766)', () => {
-  const base = { regionId: 7, includeChildren: true, limit: 20, offset: 0 };
+describe('a region\'s read (#1766)', () => {
+  const base = { regionId: 7, limit: 20, offset: 0 };
   const collapse = (sql: string) => sql.replace(/\s+/g, ' ');
 
   it('deduplicates the places by id before it reads their columns', () => {
-    // A place joins once per descendant region and once per rejection.
+    // A place joins once per region row and once per rejection.
     // Grouping those joined rows with every selected column in the sort key
     // spilled the sort to disk for Europe, so the grouping holds ids only, and
     // the wide columns are joined to the grouped ids.
@@ -187,11 +152,9 @@ describe('a region read with its children (#1766)', () => {
     expect(curator).not.toContain('experience_rejections');
   });
 
-  it('orders the places by how they stand, whatever their kind, with children and without', () => {
-    for (const includeChildren of [true, false]) {
-      const { query } = buildRegionQueries({ ...base, includeChildren, showRejected: false });
-      expect(query).toContain('ORDER BY p.rank\n      LIMIT');
-    }
+  it('orders the places by how they stand, whatever their kind', () => {
+    const { query } = buildRegionQueries({ ...base, showRejected: false });
+    expect(query).toContain('ORDER BY p.rank\n      LIMIT');
   });
 });
 
@@ -199,27 +162,21 @@ describe('whether the caller may curate each row (#613)', () => {
   const base = { regionId: 7, showRejected: true, limit: 20, offset: 0 };
 
   it('says yes to every row for an admin, without asking the assignments', () => {
-    for (const includeChildren of [true, false]) {
-      const { query } = buildRegionQueries({ ...base, includeChildren, userId: 3, curateAs: 'admin' });
-      expect(query).toContain('TRUE AS can_curate');
-      expect(query).not.toContain('ca_up');
-    }
+    const { query } = buildRegionQueries({ ...base, userId: 3, curateAs: 'admin' });
+    expect(query).toContain('TRUE AS can_curate');
+    expect(query).not.toContain('ca_up');
   });
 
   it("asks a curator's assignments of each row, with the caller bound as $4", () => {
-    for (const includeChildren of [true, false]) {
-      const { query, params } = buildRegionQueries({ ...base, includeChildren, userId: 3, curateAs: 'curator' });
-      expect(query).toMatch(/ca_up\.user_id = \$4 AND ca_up\.scope_type = 'region'[\s\S]*\) AS can_curate/);
-      expect(query).toContain('ca.user_id = $4');
-      expect(params[3]).toBe(3);
-    }
+    const { query, params } = buildRegionQueries({ ...base, userId: 3, curateAs: 'curator' });
+    expect(query).toMatch(/ca_up\.user_id = \$4 AND ca_up\.scope_type = 'region'[\s\S]*\) AS can_curate/);
+    expect(query).toContain('ca.user_id = $4');
+    expect(params[3]).toBe(3);
   });
 
   it('carries no answer for a caller who curates nothing', () => {
-    for (const includeChildren of [true, false]) {
-      const { query } = buildRegionQueries({ ...base, showRejected: false, includeChildren, userId: 3 });
-      expect(query).not.toContain('can_curate');
-    }
+    const { query } = buildRegionQueries({ ...base, showRejected: false, userId: 3 });
+    expect(query).not.toContain('can_curate');
   });
 });
 
@@ -228,19 +185,17 @@ describe('one kind\'s list (#3410)', () => {
   const collapse = (sql: string) => sql.replace(/\s+/g, ' ');
 
   it('asks the kind in the list and its count, before the limit, bound last in each', () => {
-    for (const includeChildren of [true, false]) {
-      const plain = buildRegionQueries({ ...kind, includeChildren });
-      expect(plain.params).toEqual([7, 5000, 0, 1]);
-      expect(plain.countParams).toEqual([7, 1]);
-      expect(collapse(plain.query)).toContain(collapse(placeShownInKindSql('e', '$4', TODAY)));
-      expect(collapse(plain.countQuery)).toContain(collapse(placeShownInKindSql('e', '$2', TODAY)));
-      expect(plain.query.indexOf('km.kind_id = $4')).toBeLessThan(plain.query.indexOf('LIMIT $2'));
-    }
+    const plain = buildRegionQueries(kind);
+    expect(plain.params).toEqual([7, 5000, 0, 1]);
+    expect(plain.countParams).toEqual([7, 1]);
+    expect(collapse(plain.query)).toContain(collapse(placeShownInKindSql('e', '$4', TODAY)));
+    expect(collapse(plain.countQuery)).toContain(collapse(placeShownInKindSql('e', '$2', TODAY)));
+    expect(plain.query.indexOf('km.kind_id = $4')).toBeLessThan(plain.query.indexOf('LIMIT $2'));
   });
 
   it('binds after the reader and the year, whose places keep theirs', () => {
     const { query, countQuery, params, countParams } = buildRegionQueries({
-      ...kind, includeChildren: true, userId: 3, year: 1980,
+      ...kind, userId: 3, year: 1980,
     });
     expect(params).toEqual([7, 5000, 0, 3, 1980, 1]);
     expect(countParams).toEqual([7, 1980, 1]);
@@ -249,7 +204,7 @@ describe('one kind\'s list (#3410)', () => {
   });
 
   it('asks no kind of a list of every kind', () => {
-    const { query, countQuery, params, countParams } = buildRegionQueries({ ...kind, kindId: undefined, includeChildren: true });
+    const { query, countQuery, params, countParams } = buildRegionQueries({ ...kind, kindId: undefined });
     expect(params).toEqual([7, 5000, 0]);
     expect(countParams).toEqual([7]);
     expect(query + countQuery).not.toMatch(/km\.kind_id = \$/);
@@ -257,7 +212,7 @@ describe('one kind\'s list (#3410)', () => {
 });
 
 describe('the places in one view (#3658)', () => {
-  const view = { regionId: 7, includeChildren: false, showRejected: false, limit: 5000, offset: 0, bbox: { west: 26, south: 45, east: 31, north: 49 } };
+  const view = { regionId: 7, showRejected: false, limit: 5000, offset: 0, bbox: { west: 26, south: 45, east: 31, north: 49 } };
 
   it('asks the box in the list, before its limit, and in its count, bound last in each', () => {
     const { query, countQuery, params, countParams } = buildRegionQueries({ ...view, userId: 3, year: 1980, kindId: 1 });

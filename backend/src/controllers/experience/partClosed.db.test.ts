@@ -83,7 +83,7 @@ const openFor = (part: string | null, fromMonth: number, untilMonth: number, shi
 const held = async (id = PYRAMID) => getPlaceClosures({ params: at(id), caller: admin() });
 const card = async () => getExperience({ params: at(PYRAMID), caller: undefined });
 const row = async () => (await getExperiencesByRegion({
-  params: { regionId }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
+  params: { regionId }, query: experiencesByRegionQuerySchema.parse({}), caller: undefined,
 })).experiences.find((one) => one.id === PYRAMID);
 const logged = async () => (await pool.query<{ action: string; reason_code: string; details: Record<string, unknown> }>(
   'SELECT action, reason_code, details FROM experience_curation_log WHERE experience_id = $1 ORDER BY id', [PYRAMID],

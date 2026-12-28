@@ -155,11 +155,11 @@ describe('the locations batch follows what the list is showing', () => {
     setAccessToken(null);
   });
 
-  it('asks for the region alone', async () => {
+  it('asks for the region, and for nothing else', async () => {
     await fetchRegionExperienceLocations(6737);
 
     expect(fetchSpy).toHaveBeenCalledTimes(1);
-    expect(String(fetchSpy.mock.calls[0][0])).toContain('includeChildren=false');
+    expect(String(fetchSpy.mock.calls[0][0])).toMatch(/\/by-region\/6737\/locations$/);
   });
 });
 

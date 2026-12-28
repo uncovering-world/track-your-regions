@@ -1,8 +1,7 @@
 /**
  * A region's tail: the places a crowded city crowds out of its list (ADR-0172,
  * #2201), read on their own, never mixed into the list. Two statements over
- * the same set the list reads, a region and its subregions where the caller
- * asks for them, less what a curator rejected from the region:
+ * the same set the list reads, less what a curator rejected from the region:
  *
  * - how many each kind and type crowds out, which the region's list answers
  *   beside its rows, so the list can offer "37 shadowed churches";
@@ -24,16 +23,8 @@ import type { Bbox } from '../../db/bboxEnvelopes.js';
 import { tailInViewSql } from './experienceTailView.js';
 import { notRejectedInSql, rowColumnsSql } from './experienceRegionQuery.js';
 
-/** The region, or the region and every region under it, as `scope_regions`. */
-function regionScopeSql(includeChildren: boolean): string {
-  return includeChildren
-    ? `scope_regions AS (
-        SELECT id FROM regions WHERE id = $1
-        UNION ALL
-        SELECT r.id FROM regions r JOIN scope_regions s ON r.parent_region_id = s.id
-      )`
-    : 'scope_regions AS (SELECT $1::int AS id)';
-}
+/** The region read, as `scope_regions`: its rows hold the places of every region under it too. */
+const SCOPE_REGIONS = 'scope_regions AS (SELECT $1::int AS id)';
 
 /**
  * The places of the region a reader may be shown there, before crowding: in
@@ -50,9 +41,9 @@ const placeInRegionSql = `${placedInReaderRegionsSql('SELECT id FROM scope_regio
  * How many places each kind and type crowds out of the region's list: one row
  * per kind and type with any. `$1` is the region.
  */
-export function regionTailCountsQuery(includeChildren: boolean, box?: Bbox): string {
+export function regionTailCountsQuery(box?: Bbox): string {
   return `
-    WITH RECURSIVE ${regionScopeSql(includeChildren)}
+    WITH ${SCOPE_REGIONS}
     SELECT m.kind_id, m.type, COUNT(DISTINCT e.id)::int AS count${box ? ', array_agg(DISTINCT e.id) AS ids' : ''}
       FROM ${CROWDING} c
       JOIN ${MEMBERSHIPS} m ON m.id = c.membership_id
@@ -72,20 +63,19 @@ export function regionTailCountsQuery(includeChildren: boolean, box?: Bbox): str
  */
 export function buildRegionTailQueries(opts: {
   regionId: number;
-  includeChildren: boolean;
   kindId: number | null;
   limit: number;
   offset: number;
   userId?: number;
   curateAs?: 'admin' | 'curator';
 }): { query: string; countQuery: string; params: Array<number | null>; countParams: Array<number | null> } {
-  const { regionId, includeChildren, kindId, limit, offset, userId, curateAs } = opts;
+  const { regionId, kindId, limit, offset, userId, curateAs } = opts;
   let canCurateSelect = '';
   if (curateAs === 'admin') canCurateSelect = ', TRUE AS can_curate';
   else if (curateAs === 'curator' && userId) canCurateSelect = `, ${canCurateExperienceSql('$4')} AS can_curate`;
   const kindParam = userId ? '$5' : '$4';
   const query = `
-    WITH RECURSIVE ${regionScopeSql(includeChildren)},${tailPlacesSql(kindParam)}
+    WITH ${SCOPE_REGIONS},${tailPlacesSql(kindParam)}
     ${rowColumnsSql(userId ? '$4' : 'NULL', '', canCurateSelect, true, TODAY)}
       FROM places p
       JOIN experiences e ON e.id = p.id
@@ -104,7 +94,7 @@ export function buildRegionTailQueries(opts: {
      ORDER BY k.display_priority, m.kind_id, f.score DESC NULLS LAST, e.name, e.id
      LIMIT $2 OFFSET $3`;
   const countQuery = `
-    WITH RECURSIVE ${regionScopeSql(includeChildren)},${tailPlacesSql('$2')}
+    WITH ${SCOPE_REGIONS},${tailPlacesSql('$2')}
     SELECT COUNT(*)::int AS total FROM places`;
   const params: Array<number | null> = userId ? [regionId, limit, offset, userId, kindId] : [regionId, limit, offset, kindId];
   return { query, countQuery, params, countParams: [regionId, kindId] };

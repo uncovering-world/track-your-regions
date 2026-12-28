@@ -2618,7 +2618,6 @@ export interface PastRegionListBody {
      * @maximum 9007199254740991
      */
   year: number;
-  includeChildren?: boolean;
   /**
      * One kind's places, their count and its sections; every kind's where absent.
      * @maximum 2147483647
@@ -15996,7 +15995,6 @@ export type GetExperiencesRegionCountsParams = {
 };
 
 export type GetExperiencesByRegionByRegionIdParams = {
-  includeChildren?: GetExperiencesByRegionByRegionIdIncludeChildren;
   /**
    * One kind's places, their count and its section; every kind's where absent.
    * @maximum 2147483647
@@ -16027,14 +16025,6 @@ export type GetExperiencesByRegionByRegionIdParams = {
   cards?: number;
 };
 
-export type GetExperiencesByRegionByRegionIdIncludeChildren = typeof GetExperiencesByRegionByRegionIdIncludeChildren[keyof typeof GetExperiencesByRegionByRegionIdIncludeChildren];
-
-
-export const GetExperiencesByRegionByRegionIdIncludeChildren = {
-  true: 'true',
-  false: 'false',
-} as const;
-
 export type GetExperiencesCardsParams = {
   /**
    * @maxLength 1100
@@ -16043,20 +16033,7 @@ export type GetExperiencesCardsParams = {
   ids: string;
 };
 
-export type GetExperiencesByRegionByRegionIdLocationsParams = {
-  includeChildren?: GetExperiencesByRegionByRegionIdLocationsIncludeChildren;
-};
-
-export type GetExperiencesByRegionByRegionIdLocationsIncludeChildren = typeof GetExperiencesByRegionByRegionIdLocationsIncludeChildren[keyof typeof GetExperiencesByRegionByRegionIdLocationsIncludeChildren];
-
-
-export const GetExperiencesByRegionByRegionIdLocationsIncludeChildren = {
-  true: 'true',
-  false: 'false',
-} as const;
-
 export type GetExperiencesByRegionByRegionIdGroundsParams = {
-  includeChildren?: GetExperiencesByRegionByRegionIdGroundsIncludeChildren;
   /**
    * @maxLength 100
    * @pattern ^-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?$
@@ -16068,14 +16045,6 @@ export type GetExperiencesByRegionByRegionIdGroundsParams = {
    */
   zoom: number;
 };
-
-export type GetExperiencesByRegionByRegionIdGroundsIncludeChildren = typeof GetExperiencesByRegionByRegionIdGroundsIncludeChildren[keyof typeof GetExperiencesByRegionByRegionIdGroundsIncludeChildren];
-
-
-export const GetExperiencesByRegionByRegionIdGroundsIncludeChildren = {
-  true: 'true',
-  false: 'false',
-} as const;
 
 export type GetExperiencesByIdLocationsParams = {
   /**
@@ -16094,7 +16063,6 @@ export type GetExperiencesByIdPictureParams = {
 };
 
 export type GetExperiencesByRegionByRegionIdTailParams = {
-  includeChildren?: GetExperiencesByRegionByRegionIdTailIncludeChildren;
   /**
    * @maximum 2147483647
    * @exclusiveMinimum 0
@@ -16111,14 +16079,6 @@ export type GetExperiencesByRegionByRegionIdTailParams = {
    */
   offset?: number;
 };
-
-export type GetExperiencesByRegionByRegionIdTailIncludeChildren = typeof GetExperiencesByRegionByRegionIdTailIncludeChildren[keyof typeof GetExperiencesByRegionByRegionIdTailIncludeChildren];
-
-
-export const GetExperiencesByRegionByRegionIdTailIncludeChildren = {
-  true: 'true',
-  false: 'false',
-} as const;
 
 export type GetExperiencesByRegionByRegionIdWorksParams = {
   /**
@@ -16147,7 +16107,6 @@ export type GetExperiencesByRegionByRegionIdWorksParams = {
 };
 
 export type GetExperiencesByRegionByRegionIdTailCountsParams = {
-  includeChildren?: GetExperiencesByRegionByRegionIdTailCountsIncludeChildren;
   /**
    * @maxLength 100
    * @pattern ^-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?$
@@ -16159,14 +16118,6 @@ export type GetExperiencesByRegionByRegionIdTailCountsParams = {
    */
   zoom: number;
 };
-
-export type GetExperiencesByRegionByRegionIdTailCountsIncludeChildren = typeof GetExperiencesByRegionByRegionIdTailCountsIncludeChildren[keyof typeof GetExperiencesByRegionByRegionIdTailCountsIncludeChildren];
-
-
-export const GetExperiencesByRegionByRegionIdTailCountsIncludeChildren = {
-  true: 'true',
-  false: 'false',
-} as const;
 
 export type GetExperiencesCommemoratesSearchParams = {
   /**
@@ -20202,7 +20153,7 @@ export const getGetExperiencesByRegionByRegionIdUrl = (regionId: number,
 
 /**
  * A signed-in caller may get a different answer.
- * @summary List a region's experiences, subregions included by default; curators in scope see rejected ones
+ * @summary List a region's experiences; curators in scope see rejected ones
  */
 export const getExperiencesByRegionByRegionId = async (regionId: number,
     params?: GetExperiencesByRegionByRegionIdParams, options?: Parameters<typeof apiFetch>[1]): Promise<ExperiencesByRegionResponse> => {
@@ -20249,30 +20200,21 @@ export const getExperiencesCards = async (params: GetExperiencesCardsParams, opt
 
 
 
-export const getGetExperiencesByRegionByRegionIdLocationsUrl = (regionId: number,
-    params?: GetExperiencesByRegionByRegionIdLocationsParams,) => {
-  const normalizedParams = new URLSearchParams();
+export const getGetExperiencesByRegionByRegionIdLocationsUrl = (regionId: number,) => {
 
-  Object.entries(params || {}).forEach(([key, value]) => {
 
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value))
-    }
-  });
 
-  const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0 ? `/api/experiences/by-region/${encodeURIComponent(String(regionId))}/locations?${stringifiedParams}` : `/api/experiences/by-region/${encodeURIComponent(String(regionId))}/locations`
+  return `/api/experiences/by-region/${encodeURIComponent(String(regionId))}/locations`
 }
 
 /**
  * A signed-in caller may get a different answer.
- * @summary List the pins of every experience in a region and of its places, subregions included by default
+ * @summary List the pins of every experience in a region and of its places
  */
-export const getExperiencesByRegionByRegionIdLocations = async (regionId: number,
-    params?: GetExperiencesByRegionByRegionIdLocationsParams, options?: Parameters<typeof apiFetch>[1]): Promise<RegionExperienceLocationsResponse> => {
+export const getExperiencesByRegionByRegionIdLocations = async (regionId: number, options?: Parameters<typeof apiFetch>[1]): Promise<RegionExperienceLocationsResponse> => {
 
-  return apiFetch<RegionExperienceLocationsResponse>(getGetExperiencesByRegionByRegionIdLocationsUrl(regionId,params),
+  return apiFetch<RegionExperienceLocationsResponse>(getGetExperiencesByRegionByRegionIdLocationsUrl(regionId),
   {
     ...options,
     method: 'GET'
@@ -20301,7 +20243,7 @@ export const getGetExperiencesByRegionByRegionIdGroundsUrl = (regionId: number,
 
 /**
  * A signed-in caller may get a different answer.
- * @summary List the outlines and lines of a region's experiences drawn at a zoom within a box, subregions included by default
+ * @summary List the outlines and lines of a region's experiences drawn at a zoom within a box
  */
 export const getExperiencesByRegionByRegionIdGrounds = async (regionId: number,
     params: GetExperiencesByRegionByRegionIdGroundsParams, options?: Parameters<typeof apiFetch>[1]): Promise<RegionGroundsResponse> => {
