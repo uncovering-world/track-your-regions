@@ -33351,9 +33351,9 @@
           "regions": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ExperienceRegionRef"
+              "$ref": "#/components/schemas/PlacedRegion"
             },
-            "description": "The regions whose own lists hold the object, in the world views the caller may see."
+            "description": "The regions whose own lists hold the object, at every level, in the world views the caller may see."
           },
           "part_of": {
             "anyOf": [
@@ -49239,6 +49239,49 @@
         ],
         "additionalProperties": false,
         "description": "A place's dates as its card's dates line writes them (#2649). Every list empty where it holds no period."
+      },
+      "PlacedRegion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string"
+          },
+          "world_view_id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "world_view_name": {
+            "type": "string"
+          },
+          "parent_region_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The region above it, itself among these unless a curator rejected the place from it. Null at the top of its world view."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "world_view_id",
+          "world_view_name",
+          "parent_region_id"
+        ],
+        "additionalProperties": false,
+        "description": "A region a place lies in, with the one above it, so a reader is told of the smallest."
       },
       "PlacementCount": {
         "type": "object",

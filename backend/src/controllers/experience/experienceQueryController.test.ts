@@ -117,8 +117,8 @@ function answerEveryRead() {
   });
 }
 
-const HIDDEN_WV_REGION = { id: 10, name: 'Daegu', world_view_id: 5, world_view_name: 'Administrative' };
-const PUBLIC_WV_REGION = { id: 20, name: 'Gyeongju', world_view_id: 1, world_view_name: 'GADM' };
+const HIDDEN_WV_REGION = { id: 10, name: 'Daegu', parent_region_id: null, world_view_id: 5, world_view_name: 'Administrative' };
+const PUBLIC_WV_REGION = { id: 20, name: 'Gyeongju', parent_region_id: null, world_view_id: 1, world_view_name: 'GADM' };
 
 /**
  * Queues the two `pool.query` resolutions `getExperience` consumes in order:
@@ -657,7 +657,7 @@ describe('region membership a reader can see', () => {
   });
 
   it('names a region to a reader only where a point they may see put the object there', async () => {
-    // `getExperience`'s `regions[]` is what Discover's detail panel offers as
+    // `getExperience`'s `regions[]` is what the open place offers as
     // somewhere to go, so it has to name the regions whose own lists hold the
     // object. Relaxed on the same boolean as the row itself: a curator reading
     // a queue item has to be shown where publishing will put it.
@@ -666,7 +666,7 @@ describe('region membership a reader can see', () => {
     await answerRoute(routeAt(experienceReadRoutes, '/:id'), { params: { id: '281' } } as never, makeRes() as never);
 
     const [sql, params] = mockedQuery.mock.calls[1] as [string, unknown[]];
-    expect(sql).toMatch(/\(\$3::boolean OR er\.listing = 'offered'\)/);
+    expect(sql).toMatch(/\(\$3::boolean OR er\.listing = 'offered'\)\s*AND NOT EXISTS \(\s*SELECT 1 FROM experience_rejections rej/);
     expect(params[2]).toBe(false);
   });
 });

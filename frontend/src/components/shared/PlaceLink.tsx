@@ -39,7 +39,6 @@ export function PlaceLink({ place }: { place: LinkedPlace }) {
       component="button"
       type="button"
       variant="inherit"
-      underline="hover"
       // The row a link sits on may itself be a control (a card's row opens on
       // click); the link answers for its own press and nothing above it.
       onClick={(event) => {

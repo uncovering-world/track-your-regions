@@ -14,7 +14,7 @@ import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { MadeDate } from '@tyr/shared/lifetime';
 import { commonsFilePage } from '@tyr/shared/pictures';
 import type {
-  Experience, ExperienceDetail, JoinedList, NoLongerExperience, NoLongerMark, NotYetExperience, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure,
+  Experience, ExperienceDetail, JoinedList, NoLongerExperience, NoLongerMark, NotYetExperience, ExperienceRegionRef, PlacedRegion, ExperienceSearchResult, ExperienceTreasure,
   LinkedPlace, PlaceFocus, SiteFind, WorkLeft, WorkVenue,
 } from '../../api/responses/experiences.js';
 import type { WebsiteAddress } from '../../api/responses/website.js';
@@ -401,7 +401,7 @@ export interface ExperienceDetailRow extends PlacePosition, AddressRow {
 }
 
 export function experienceDetailOf(
-  row: ExperienceDetailRow, regions: ExperienceRegionRef[], marks: PlaceMarks = NO_MARKS,
+  row: ExperienceDetailRow, regions: PlacedRegion[], marks: PlaceMarks = NO_MARKS,
   lines: HeldLines = {}, makers: readonly Maker[] = [], notWithin: ReadonlySet<number> = new Set(),
   joinedList: JoinedList | null = null,
   partTimes: PartTimes = NO_PART_TIMES,

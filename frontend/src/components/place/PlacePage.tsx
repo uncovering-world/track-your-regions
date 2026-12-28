@@ -42,6 +42,7 @@ import { useSeeInYear } from '../ExperienceList/useSeeInYear';
 import { InscribedLine } from '../shared/InscribedLine';
 import { MakersList } from '../shared/MakersList';
 import { OpeningMarksLine } from '../shared/OpeningMarks';
+import { OtherRegionsLine } from '../shared/OtherRegionsLine';
 import { PartOfLine } from '../shared/PartOfLine';
 import { LiesWithinLines } from '../shared/LiesWithinLines';
 import { PlaceLinks } from '../shared/PlaceLinks';
@@ -295,6 +296,8 @@ export function PlacePage({
       )}
 
       <AddressLine place={experience} details={details} />
+      {/* A whole's list of places says it for each of them. */}
+      {!listsPlaces && <OtherRegionsLine place={experience} regions={details?.regions} />}
 
       {/* When it stood, and when it opened and closed as what its kind holds (#2649). */}
       <OpeningMarksLine row={experience} details={details} />
