@@ -62,6 +62,8 @@ const MAPLIBRE = /node_modules[\\/]maplibre-gl[\\/]/;
 const STYLESHEET = /\.css(\?|$)/;
 /** The map screen's map, a chunk of its own beside the shell (`MainDisplay`). */
 const REGION_MAP = /[\\/]components[\\/]RegionMapVT\.tsx$/;
+/** The page of an open place, code of its own that is fetched once a region is open (`placePageAhead`). */
+const OPEN_PLACE = /[\\/]place[\\/]OpenPlace\.tsx$/;
 /**
  * What is imported file by file: this app's own modules, the icons and the
  * map's React bindings. A package read through its index is left out, since the
@@ -75,28 +77,36 @@ interface ModuleGraph {
 }
 
 /**
- * Whether the map screen's map and another lazy screen both import the module,
- * by static imports: a walk up its importers to the modules a page asks for by
- * themselves.
+ * The modules a page asks for by themselves, the entry and the lazy screens,
+ * that import this one by static imports: a walk up its importers.
  */
-function sharedWithTheMap(id: string, graph: ModuleGraph): boolean {
+function askedForBy(id: string, graph: ModuleGraph): { module: string; isEntry: boolean }[] {
   const seen = new Set([id]);
   const waiting = [id];
-  let map = false;
-  let another = false;
+  const found: { module: string; isEntry: boolean }[] = [];
   for (const module of waiting) {
     const info = graph.getModuleInfo(module);
     if (!info) continue;
-    if (REGION_MAP.test(module)) map = true;
-    else if (info.isEntry || info.dynamicImporters.length > 0) another = true;
-    if (map && another) return true;
+    if (info.isEntry || info.dynamicImporters.length > 0) found.push({ module, isEntry: info.isEntry });
     for (const importer of info.importers) {
       if (seen.has(importer)) continue;
       seen.add(importer);
       waiting.push(importer);
     }
   }
-  return false;
+  return found;
+}
+
+/** Whether the map screen's map and another screen, the shell included, both import the module. */
+function sharedWithTheMap(id: string, graph: ModuleGraph): boolean {
+  const by = askedForBy(id, graph);
+  return by.length > 1 && by.some(one => REGION_MAP.test(one.module));
+}
+
+/** Whether an open place and another lazy screen both import the module, and the shell does not: what the shell needs is loaded with it. */
+function sharedWithAPlace(id: string, graph: ModuleGraph): boolean {
+  const by = askedForBy(id, graph);
+  return by.length > 1 && by.some(one => OPEN_PLACE.test(one.module)) && !by.some(one => one.isEntry);
 }
 
 export default defineConfig({
@@ -164,6 +174,10 @@ export default defineConfig({
             // open, and Discover draws a map too: left automatic, their common
             // modules are eight small files, a request each on both (#3658).
             { debugName: 'map-shared', name: (id, graph) => (sharedWithTheMap(id, graph) ? 'map-shared' : null), priority: 1, test: id => ONE_BY_ONE.test(id) && !STYLESHEET.test(id) },
+            // The same for the page of an open place, whose cards and credits the
+            // works' window, Discover and the curator's screens use too: left
+            // automatic, a region's page asks for a small file per shared module.
+            { debugName: 'place-shared', name: (id, graph) => (sharedWithAPlace(id, graph) ? 'place-shared' : null), priority: 1, includeDependenciesRecursively: false, test: id => ONE_BY_ONE.test(id) && !STYLESHEET.test(id) },
             // The icons only lazy screens share: a few hundred bytes each, and
             // left automatic a file and a request each.
             { name: 'icons', test: ICON, minShareCount: 2, priority: 0 },

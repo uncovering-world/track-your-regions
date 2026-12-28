@@ -11,6 +11,7 @@ import { HierarchySwitcher } from './HierarchySwitcher';
 import { ListTabs } from './ListTabs';
 import { PanelBar } from './PanelBar';
 import { PlacesTab } from './PlacesTab';
+import { usePlacePageAhead } from './place/placePageAhead';
 import { PlaceView } from './place/PlaceView';
 import { RegionVisitButton } from './RegionVisitButton';
 import { RegionList } from './RegionList';
@@ -42,6 +43,8 @@ export function MapPanel({ tab, onTab }: MapPanelProps) {
   // The address names a region that has not arrived: its place is held, not the whole world's list shown.
   const awaited = !selectedRegion && address?.regionId != null;
   const list = tab === 'places' ? <PlacesTab /> : <Box sx={{ px: 1, pt: 1, ...FILL }}><RegionList /></Box>;
+
+  usePlacePageAhead(address?.regionId != null, address?.experienceId != null);
 
   const placeIsOpen = selectedRegion !== null && selectedExperienceId !== null;
   return (
