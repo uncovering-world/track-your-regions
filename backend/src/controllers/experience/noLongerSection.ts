@@ -107,13 +107,12 @@ export type SectionRead = { section: 'no-longer'; year?: number } | { section: '
  */
 export function noLongerQuery(opts: {
   regionId: number;
-  includeChildren: boolean;
   userId?: number;
   curateAs?: 'admin' | 'curator';
   read?: SectionRead;
   kindId?: number;
 }): { query: string; params: number[] } {
-  const { regionId, includeChildren, userId, curateAs, read = { section: 'no-longer' }, kindId } = opts;
+  const { regionId, userId, curateAs, read = { section: 'no-longer' }, kindId } = opts;
   let canCurateSelect = '';
   if (curateAs === 'admin') canCurateSelect = ', TRUE AS can_curate';
   else if (curateAs === 'curator' && userId) canCurateSelect = `, ${canCurateExperienceSql('$2')} AS can_curate`;
@@ -121,19 +120,11 @@ export function noLongerQuery(opts: {
   const days = read.year === undefined ? TODAY : yearDaysSql(`$${params.length + 1}`);
   if (read.year !== undefined) params.push(read.year);
   const ofKind = kindId === undefined ? '' : `AND sm.kind_id = $${params.push(kindId)}`;
-  const regions = includeChildren ? 'SELECT id FROM descendant_regions' : 'SELECT $1::int';
-  const descendants = includeChildren
-    ? `WITH RECURSIVE descendant_regions AS (
-        SELECT id FROM regions WHERE id = $1
-        UNION ALL
-        SELECT r.id FROM regions r JOIN descendant_regions dr ON r.parent_region_id = dr.id
-      )`
-    : '';
+  const regions = 'SELECT $1::int';
   // As of a past year a place that moved is where it stood then (#2893), as the list and its counts place it.
   const placed = days === TODAY ? 'experience_regions'
     : placementsOnDaysSql(regions, '(SELECT world_view_id FROM regions WHERE id = $1)', days, { everyPart: true });
   const query = `
-      ${descendants}
       ${rowColumnsSql('NULL', '', canCurateSelect, true, days)},
         ${sectionMarkSql(read.section, days)}
       FROM (

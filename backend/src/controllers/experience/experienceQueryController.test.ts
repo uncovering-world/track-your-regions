@@ -522,23 +522,11 @@ describe('lifecycle visibility across the read paths', () => {
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ total: 0, noLonger: [] }));
   });
 
-  it('binds the reader on $4, which is where both branches leave room', async () => {
+  it('binds the reader on $4', async () => {
     await answerRoute(routeAt(experienceReadRoutes, '/by-region/:regionId'), 
       { params: { regionId: '1' }, query: {}, user: { id: 9, role: 'user' } } as never,
       makeRes() as never);
 
-    const [sql, params] = mockedQuery.mock.calls[0] as [string, unknown[]];
-    expect(sql).toContain('v.user_id = $4');
-    expect(params[3]).toBe(9);
-  });
-
-  it('binds the reader on $4 in the other branch too', async () => {
-    await answerRoute(routeAt(experienceReadRoutes, '/by-region/:regionId'), 
-      { params: { regionId: '1' }, query: { includeChildren: 'false' }, user: { id: 9, role: 'user' } } as never,
-      makeRes() as never);
-
-    // Two branches build the statements; one being right proves nothing about
-    // the other, and they bind independently
     const [sql, params] = mockedQuery.mock.calls[0] as [string, unknown[]];
     expect(sql).toContain('v.user_id = $4');
     expect(params[3]).toBe(9);
@@ -604,13 +592,6 @@ describe('region membership a reader can see', () => {
       statements: 2,
       run: () => answerRoute(routeAt(experienceReadRoutes, '/by-region/:regionId'), 
         { params: { regionId: '1' }, query: {}, user: undefined } as never, makeRes() as never),
-    },
-    {
-      name: 'a region list without its children',
-      statements: 2,
-      run: () => answerRoute(routeAt(experienceReadRoutes, '/by-region/:regionId'), 
-        { params: { regionId: '1' }, query: { includeChildren: 'false' }, user: undefined } as never,
-        makeRes() as never),
     },
     {
       // One, and deliberately: `getExperienceRegionCounts` also sends a second

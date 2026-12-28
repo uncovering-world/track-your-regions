@@ -87,7 +87,7 @@ async function closed(from: SourcedDate | null, until: SourcedDate | null): Prom
 async function listed() {
   const response = await getExperiencesByRegion({
     params: { regionId },
-    query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }),
+    query: experiencesByRegionQuerySchema.parse({}),
     caller: undefined,
   });
   return { row: response.experiences.find(r => r.id === PLACE), total: response.total };

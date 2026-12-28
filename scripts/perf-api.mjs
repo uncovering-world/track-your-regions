@@ -103,11 +103,11 @@ const AGENTS = {
 const BACKEND_TARGETS = [
   {
     name: 'experiences by region (whole region, as the map reads it)',
-    url: `${API}/api/experiences/by-region/${REGION}?includeChildren=false&limit=5000`,
+    url: `${API}/api/experiences/by-region/${REGION}?limit=5000`,
   },
   {
     name: 'experience locations by region',
-    url: `${API}/api/experiences/by-region/${REGION}/locations?includeChildren=false`,
+    url: `${API}/api/experiences/by-region/${REGION}/locations`,
   },
   {
     name: 'experience counts per region',

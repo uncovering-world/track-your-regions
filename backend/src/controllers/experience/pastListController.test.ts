@@ -60,7 +60,7 @@ describe('the reads as of a past year', () => {
 
   it('bind the year as a parameter of every statement that reads it, never in the statement', async () => {
     await getPastRegionList({
-      params: { regionId: 7385 }, body: { year: 1987, includeChildren: true, limit: 100, offset: 0 }, caller: TRAVELLER,
+      params: { regionId: 7385 }, body: { year: 1987, limit: 100, offset: 0 }, caller: TRAVELLER,
     });
     await getPastRegionCounts({ body: { year: 1987, worldViewId: 5 } });
 

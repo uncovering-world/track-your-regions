@@ -13534,7 +13534,7 @@
     "/api/experiences/by-region/{regionId}": {
       "get": {
         "operationId": "getExperiencesByRegionByRegionId",
-        "summary": "List a region's experiences, subregions included by default; curators in scope see rejected ones",
+        "summary": "List a region's experiences; curators in scope see rejected ones",
         "tags": [
           "experiences"
         ],
@@ -13556,18 +13556,6 @@
               "maximum": 2147483647
             },
             "required": true
-          },
-          {
-            "in": "query",
-            "name": "includeChildren",
-            "schema": {
-              "default": "true",
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
-            }
           },
           {
             "in": "query",
@@ -13695,7 +13683,7 @@
     "/api/experiences/by-region/{regionId}/locations": {
       "get": {
         "operationId": "getExperiencesByRegionByRegionIdLocations",
-        "summary": "List the pins of every experience in a region and of its places, subregions included by default",
+        "summary": "List the pins of every experience in a region and of its places",
         "tags": [
           "experiences"
         ],
@@ -13717,18 +13705,6 @@
               "maximum": 2147483647
             },
             "required": true
-          },
-          {
-            "in": "query",
-            "name": "includeChildren",
-            "schema": {
-              "default": "true",
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
-            }
           }
         ],
         "responses": {
@@ -13758,7 +13734,7 @@
     "/api/experiences/by-region/{regionId}/grounds": {
       "get": {
         "operationId": "getExperiencesByRegionByRegionIdGrounds",
-        "summary": "List the outlines and lines of a region's experiences drawn at a zoom within a box, subregions included by default",
+        "summary": "List the outlines and lines of a region's experiences drawn at a zoom within a box",
         "tags": [
           "experiences"
         ],
@@ -13780,18 +13756,6 @@
               "maximum": 2147483647
             },
             "required": true
-          },
-          {
-            "in": "query",
-            "name": "includeChildren",
-            "schema": {
-              "default": "true",
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
-            }
           },
           {
             "in": "query",
@@ -14127,18 +14091,6 @@
           },
           {
             "in": "query",
-            "name": "includeChildren",
-            "schema": {
-              "default": "true",
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
-            }
-          },
-          {
-            "in": "query",
             "name": "kindId",
             "schema": {
               "type": "integer",
@@ -14310,18 +14262,6 @@
               "maximum": 2147483647
             },
             "required": true
-          },
-          {
-            "in": "query",
-            "name": "includeChildren",
-            "schema": {
-              "default": "true",
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
-            }
           },
           {
             "in": "query",
@@ -45869,10 +45809,6 @@
             "minimum": 1900,
             "maximum": 9007199254740991,
             "description": "The year the catalogue is read as of, from 1900 to this year."
-          },
-          "includeChildren": {
-            "default": true,
-            "type": "boolean"
           },
           "kindId": {
             "description": "One kind's places, their count and its sections; every kind's where absent.",

@@ -134,7 +134,7 @@ beforeEach(async () => {
 
   // The step's own check: both places listed in Luxor, neither a part yet.
   const listed = (await getExperiencesByRegion({
-    params: { regionId: LEAF }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
+    params: { regionId: LEAF }, query: experiencesByRegionQuerySchema.parse({}), caller: undefined,
   })).experiences.map(row => row.id).sort();
   expect(listed).toEqual(PLACES);
   expect(await parts()).toEqual([]);
@@ -185,7 +185,7 @@ const READERS: Reader[] = [
   {
     name: 'the region list (getExperiencesByRegion)',
     read: async placeId => (await getExperiencesByRegion({
-      params: { regionId: LEAF }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
+      params: { regionId: LEAF }, query: experiencesByRegionQuerySchema.parse({}), caller: undefined,
     })).experiences.find(row => row.id === placeId) ?? null,
     // Its row names the site it is read under (#3268), as its card does.
     kindsOf: answer => answer && without(answer, 'part_of'),

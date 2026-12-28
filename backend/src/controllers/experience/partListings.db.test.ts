@@ -57,9 +57,9 @@ const recordOf = async (name: string): Promise<number> => (await pool.query<{ id
   'SELECT id FROM source_records WHERE whole_id = $1 AND reported_name = $2', [SITE, name])).rows[0].id;
 
 /** Where the site is in the region's answer as of `year`: its list, or the section of what is not yet listed, with its mark. */
-async function read(regionId: number, year: number, includeChildren = false) {
+async function read(regionId: number, year: number) {
   const { list, notYet } = await readRegionList({
-    regionId, includeChildren, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
+    regionId, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
   });
   const later = notYet.find(row => row.id === SITE)?.not_yet;
   return {
@@ -149,11 +149,9 @@ describe('a serial site in the lists of a past year', () => {
   beforeEach(() => runList([CHRISTIANSFELD, GRACEHILL, HERRNHUT], { later: [2024] }));
 
   it('is listed as of 2015 where its part was, and not yet in the countries it was extended to in 2024', async () => {
-    for (const includeChildren of [false, true]) {
-      expect(await read(region.denmark, 2015, includeChildren)).toMatchObject({ listed: true, total: 1, later: null });
-      expect(await read(region.uk, 2015, includeChildren)).toMatchObject({ listed: false, total: 0, later: { year: 2024, extension: true } });
-      expect(await read(region.europe, 2015, includeChildren)).toMatchObject({ listed: true, total: 1, later: null });
-    }
+    expect(await read(region.denmark, 2015)).toMatchObject({ listed: true, total: 1, later: null });
+    expect(await read(region.uk, 2015)).toMatchObject({ listed: false, total: 0, later: { year: 2024, extension: true } });
+    expect(await read(region.europe, 2015)).toMatchObject({ listed: true, total: 1, later: null });
     expect(await read(region.uk, 2024)).toMatchObject({ listed: true, total: 1, later: null });
     expect(await read(region.uk, 2014)).toMatchObject({ listed: false, later: { year: 2015, extension: false } });
   });

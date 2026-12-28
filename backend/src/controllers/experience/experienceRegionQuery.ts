@@ -211,7 +211,7 @@ function bindView(box: Bbox, ...statements: (number | string)[][]): string[] {
 }
 
 /**
- * Where a region read with its subregions finds the region's places: today
+ * Where a region's read finds its places: today
  * the placements joined to the places; as of a past year the region's rows
  * read first and held (`region_rows`), since the dated question is a subquery
  * per membership the planner cannot estimate, and left to it, it walked every
@@ -234,14 +234,8 @@ function placementsSql(listDays: ReadDays, membershipFilter: string): { cte: str
 /** The world view of the region bound as `$1`, which every region read binds first. */
 const REGION_WORLD_VIEW = '(SELECT world_view_id FROM regions WHERE id = $1)';
 
-/** The regions a read is over, as `read_regions`: the region itself, or it and every region under it. */
-const readRegionsSql = (includeChildren: boolean): string => (includeChildren
-  ? `read_regions AS (
-        SELECT id FROM regions WHERE id = $1
-        UNION ALL
-        SELECT r.id FROM regions r JOIN read_regions rr ON r.parent_region_id = rr.id
-      )`
-  : 'read_regions AS (SELECT $1::int AS id)');
+/** The region a read is over, as `read_regions`: its rows hold the places of every region under it too. */
+const READ_REGIONS = 'read_regions AS (SELECT $1::int AS id)';
 
 /**
  * The `places` with how each stands, as `standing (id, rank)`: the best known first, whatever its
@@ -277,7 +271,6 @@ const standingSql = (days: ReadDays, showRejected: boolean, kind?: string): stri
  */
 export function buildRegionQueries(opts: {
   regionId: number;
-  includeChildren: boolean;
   showRejected: boolean;
   limit: number;
   offset: number;
@@ -291,7 +284,7 @@ export function buildRegionQueries(opts: {
   /** The view whose places are read, as a map zoomed into a region too large for one list asks (#3658); the whole region's where absent. */
   bbox?: Bbox;
 }): { query: string; countQuery: string; params: (number | string)[]; countParams: (number | string)[] } {
-  const { regionId, includeChildren, showRejected, limit, offset, userId, curateAs, year, kindId, bbox } = opts;
+  const { regionId, showRejected, limit, offset, userId, curateAs, year, kindId, bbox } = opts;
   // Per row, whether the caller may curate the place itself (#613): the rule
   // the server's own check applies on every write, computed here only so the
   // UI offers nothing a write would refuse. The caller is `$4` in both branches.
@@ -351,7 +344,7 @@ export function buildRegionQueries(opts: {
   // work_mem, and the sort went to disk (#1766).
   const placements = placementsSql(listDays, membershipFilter);
   const query = `
-      WITH RECURSIVE ${readRegionsSql(includeChildren)},
+      WITH ${READ_REGIONS},
       ${placements.cte}
       places AS (
         SELECT e.id${rejectionAggregate}
@@ -383,7 +376,7 @@ export function buildRegionQueries(opts: {
   // waiting for a curator (#2283). `placedInReaderRegionsSql` is the
   // membership the list joins, asked of the place.
   const countQuery = `
-      WITH RECURSIVE ${readRegionsSql(includeChildren)}
+      WITH ${READ_REGIONS}
       SELECT
         ${countedPlacesSql('e')} FILTER (WHERE ${countedPredicate})::int AS total
       FROM experiences e

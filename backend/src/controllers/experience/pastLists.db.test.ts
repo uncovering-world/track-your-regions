@@ -123,7 +123,7 @@ interface Read {
 /** The region's list and its sections as of `year`, or today's, narrowed to the fixture's places. */
 async function read(year?: number): Promise<Read> {
   const { list, notYet } = await readRegionList({
-    regionId: region.id, includeChildren: false, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
+    regionId: region.id, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
   });
   const ours = (rows: Array<{ id: number }>) => rows.filter(row => row.id in NAMES).map(row => NAMES[row.id]).sort();
   return { list: ours(list.experiences), noLonger: ours(list.noLonger), notYet: ours(notYet), total: list.total };
@@ -216,7 +216,7 @@ describe("a region's list as of a past year", () => {
 
   it('reads one kind as the whole list shows it, its count and its sections with it, in every year read (#3410)', async () => {
     const whole = (year?: number, kindId?: number, limit = WHOLE_REGION_LIMIT) => readRegionList({
-      regionId: region.id, includeChildren: true, limit, offset: 0, caller: undefined, year, kindId,
+      regionId: region.id, limit, offset: 0, caller: undefined, year, kindId,
     });
     for (const year of [1960, 1980, 2015, 2022, undefined]) {
       const every = await whole(year);
@@ -240,7 +240,7 @@ describe("a region's list as of a past year", () => {
     // Listed in 2015: Liverpool, Machu Picchu and Sydney are World Heritage; the Arch and others sort among them.
     const { kindId } = await sourceOf('UNESCO World Heritage Sites');
     const read2015 = async (limit: number) => (await readRegionList({
-      regionId: region.id, includeChildren: false, limit, offset: 0, caller: undefined, year: 2015, kindId,
+      regionId: region.id, limit, offset: 0, caller: undefined, year: 2015, kindId,
     })).list;
     const every = await read2015(WHOLE_REGION_LIMIT);
     const cut = await read2015(2);
@@ -252,7 +252,7 @@ describe("a region's list as of a past year", () => {
   it("counts on the tree what the region's list holds, kind by kind, in every year read", async () => {
     for (const year of [1960, 1980, 2015, 2022, undefined]) {
       const { list } = await readRegionList({
-        regionId: region.id, includeChildren: false, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
+        regionId: region.id, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
       });
       const listedByKind: Record<number, number> = {};
       for (const row of list.experiences) listedByKind[row.kind_id] = (listedByKind[row.kind_id] ?? 0) + 1;
@@ -282,7 +282,7 @@ describe('a place that is in no list for another reason than its dates (#3352)',
   /** Every row the region answers as of `year`, or today: its list and each section of it. */
   const rows = async (year?: number) => {
     const { list, notYet } = await readRegionList({
-      regionId: region.id, includeChildren: false, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
+      regionId: region.id, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
     });
     return [...list.experiences, ...list.noLonger, ...notYet].map(row => row.id);
   };
@@ -335,7 +335,7 @@ describe("a place's marks on a list as of a past year (#3254, ADR-0274 decision 
       ], { sourceId: worship.id, decidedBy: null });
     });
     const rowOf = async (year?: number) => (await readRegionList({
-      regionId: region.id, includeChildren: false, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
+      regionId: region.id, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
     })).list.experiences.find(row => row.id === HAGIA);
     expect((await rowOf(1950))?.secular?.since).toMatchObject({ year: 1935 });
     const today = await rowOf();
@@ -355,7 +355,7 @@ describe("a place's marks on a list as of a past year (#3254, ADR-0274 decision 
     });
     return async (year?: number) => {
       const { list } = await readRegionList({
-        regionId: region.id, includeChildren: false, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
+        regionId: region.id, limit: WHOLE_REGION_LIMIT, offset: 0, caller: undefined, year,
       });
       const row = [...list.experiences, ...list.noLonger].find(one => one.id === id);
       expect(row).toBeDefined();

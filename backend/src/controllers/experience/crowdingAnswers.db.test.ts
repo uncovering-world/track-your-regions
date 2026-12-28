@@ -218,7 +218,7 @@ const pin = async (name: string, value: 'list' | 'shadow' | null): Promise<void>
 
 describe('the folded tail counts the map view', () => {
   const counts = (bbox: string, zoom = 12) => getRegionTailCounts({
-    params: { regionId: BERLIN }, query: { includeChildren: 'false', bbox, zoom },
+    params: { regionId: BERLIN }, query: { bbox, zoom },
   });
 
   it('counts only published shadowed places inside the box, before reading any tail cards', async () => {

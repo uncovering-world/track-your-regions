@@ -150,7 +150,6 @@ import {
   experienceLocationsQuerySchema,
   experiencePictureQuerySchema,
   worldPointsQuerySchema,
-  regionLocationsQuerySchema,
   idParamSchema,
   sourceIdParamSchema,
   kindOfPlaceParamSchema,
@@ -269,7 +268,7 @@ export const experienceReadRoutes = [
   // Experiences by region (`optional`: a curator sees rejected items marked)
   defineRoute({
     method: 'get', path: '/by-region/:regionId', access: 'optional', cache: 'revalidate', limiter: publicReadLimiter,
-    summary: 'List a region\'s experiences, subregions included by default; curators in scope see rejected ones',
+    summary: 'List a region\'s experiences; curators in scope see rejected ones',
     params: regionIdParamSchema,
     query: experiencesByRegionQuerySchema,
     scope: ({ params }) => ({ regionId: params.regionId }),
@@ -288,9 +287,8 @@ export const experienceReadRoutes = [
   // All locations for all experiences in a region (batch, eliminates N+1)
   defineRoute({
     method: 'get', path: '/by-region/:regionId/locations', access: 'optional', cache: 'revalidate', limiter: publicReadLimiter,
-    summary: 'List the pins of every experience in a region and of its places, subregions included by default',
+    summary: 'List the pins of every experience in a region and of its places',
     params: regionIdParamSchema,
-    query: regionLocationsQuerySchema,
     scope: ({ params }) => ({ regionId: params.regionId }),
     response: RegionExperienceLocationsResponse,
     handler: getRegionExperienceLocations,
@@ -300,7 +298,7 @@ export const experienceReadRoutes = [
   // not carry every outline it holds.
   defineRoute({
     method: 'get', path: '/by-region/:regionId/grounds', access: 'optional', cache: 'revalidate', limiter: groundsInViewLimiter,
-    summary: 'List the outlines and lines of a region\'s experiences drawn at a zoom within a box, subregions included by default',
+    summary: 'List the outlines and lines of a region\'s experiences drawn at a zoom within a box',
     params: regionIdParamSchema,
     query: regionGroundsQuerySchema,
     scope: ({ params }) => ({ regionId: params.regionId }),

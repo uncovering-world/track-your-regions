@@ -15,7 +15,7 @@ import { queryComponentItems } from '../controllers/experience/reviewQueueCompon
 import { getWorldPoints } from '../controllers/experience/worldPointsController.js';
 import { assignExperiencesToRegions } from '../services/sync/regionAssignmentService.js';
 import {
-  experienceLocationsQuerySchema, experienceSearchQuerySchema, experiencesByRegionQuerySchema, regionLocationsQuerySchema,
+  experienceLocationsQuerySchema, experienceSearchQuerySchema, experiencesByRegionQuerySchema,
   worldPointsQuerySchema,
 } from '../types/index.js';
 
@@ -151,7 +151,7 @@ function withFilePage<P extends { image_url?: string | null; image_credit?: unkn
 describe('a whole is read through its parts (ADR-0100)', () => {
   it('draws the part on the map under the site, and the part alone nowhere', async () => {
     const { locationsByExperience } = await getRegionExperienceLocations({
-      params: { regionId }, query: regionLocationsQuerySchema.parse({}),
+      params: { regionId },
     });
     expect(locationsByExperience[SITE]?.map(l => l.id)).toEqual([KARNAK]);
     expect(locationsByExperience[KARNAK]).toBeUndefined();
@@ -163,7 +163,7 @@ describe('a whole is read through its parts (ADR-0100)', () => {
 
   it("lists the site and not its part in the region's list, and asks about the part by its record on the curator's card", async () => {
     const list = await getExperiencesByRegion({
-      params: { regionId }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
+      params: { regionId }, query: experiencesByRegionQuerySchema.parse({}), caller: undefined,
     });
     expect(list.experiences.find(e => e.id === SITE)?.location_count).toBe(1);
     expect(list.experiences.find(e => e.id === KARNAK)).toBeUndefined();
@@ -228,7 +228,7 @@ describe('a whole is read through its parts (ADR-0100)', () => {
     // The site's row is written again from the part's ground alone (ADR-0197).
     await pool.query('SELECT refresh_place_regions(ARRAY[$1::int])', [SITE]);
     const list = await getExperiencesByRegion({
-      params: { regionId }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
+      params: { regionId }, query: experiencesByRegionQuerySchema.parse({}), caller: undefined,
     });
     expect(list.experiences.map(e => e.id)).toContain(SITE);
   });
@@ -307,7 +307,7 @@ describe('a whole is read through its parts (ADR-0100)', () => {
     expect((await pool.query('SELECT 1 FROM experience_regions WHERE experience_id = $1 AND region_id = $2',
       [KARNAK, KARNAK_REGION])).rowCount).toBe(1);
     const list = await getExperiencesByRegion({
-      params: { regionId: KARNAK_REGION }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }),
+      params: { regionId: KARNAK_REGION }, query: experiencesByRegionQuerySchema.parse({}),
       caller: undefined,
     });
     expect(list.experiences.map(e => e.id)).toEqual([SITE]);
@@ -419,14 +419,12 @@ describe("a part a curator's word made (#2531)", () => {
     });
     expect([...own.keys()].sort()).toEqual([KARNAK, TOWER]);
 
-    for (const query of [{}, { includeChildren: 'false' }]) {
-      const { locationsByExperience } = await getRegionExperienceLocations({
-        params: { regionId }, query: regionLocationsQuerySchema.parse(query),
-      });
-      expect(withFilePage(locationsByExperience[SITE]?.find(l => l.id === TOWER))).toMatchObject({
-        name: 'Tower of the site (parts fixture)', image_url: TOWER_PICTURE, image_credit: TOWER_CREDIT,
-      });
-    }
+    const { locationsByExperience } = await getRegionExperienceLocations({
+      params: { regionId },
+    });
+    expect(withFilePage(locationsByExperience[SITE]?.find(l => l.id === TOWER))).toMatchObject({
+      name: 'Tower of the site (parts fixture)', image_url: TOWER_PICTURE, image_credit: TOWER_CREDIT,
+    });
     const world = await getWorldPoints({ query: worldPointsQuerySchema.parse({ detail: 'markers' }) });
     expect(world.name?.[(world.placeId ?? []).indexOf(TOWER)]).toBe('Tower of the site (parts fixture)');
   });
@@ -449,18 +447,16 @@ describe("a part's picture (#1946)", () => {
   const CHURCH_CREDIT = { author: 'E.3', license: 'CC0', detailsUrl: 'https://commons.wikimedia.org/wiki/File:Karnak_fixture.jpg' };
   const MONTAGE = 'http://commons.wikimedia.org/wiki/Special:FilePath/Thebes%20fixture.png';
 
-  /** The pin's picture and credit on the object's own read and on both shapes of the region batch. */
+  /** The pin's picture and credit on the object's own read and on the region's pins. */
   async function picturesOf(placeId: number): Promise<unknown[]> {
     const own = await getExperienceLocations({
       params: { id: SITE }, query: experienceLocationsQuerySchema.parse({}), caller: undefined,
     });
     const reads: Array<{ image_url?: string | null; image_credit?: unknown } | undefined> = [own.locations.find(l => l.id === placeId)];
-    for (const query of [{}, { includeChildren: 'false' }]) {
-      const { locationsByExperience } = await getRegionExperienceLocations({
-        params: { regionId }, query: regionLocationsQuerySchema.parse(query),
-      });
-      reads.push(withFilePage(locationsByExperience[SITE]?.find(l => l.id === placeId)));
-    }
+    const { locationsByExperience } = await getRegionExperienceLocations({
+      params: { regionId },
+    });
+    reads.push(withFilePage(locationsByExperience[SITE]?.find(l => l.id === placeId)));
     return reads.map(l => ({ image_url: l?.image_url, image_credit: l?.image_credit }));
   }
 
@@ -479,7 +475,7 @@ describe("a part's picture (#1946)", () => {
     // The site's own picture is no pin's: the web says it is the whole site's.
     await pool.query('UPDATE experiences SET image_url = $2 WHERE id = $1', [SITE, MONTAGE]);
 
-    expect(await picturesOf(KARNAK)).toEqual(Array(3).fill({ image_url: CHURCH, image_credit: CHURCH_CREDIT }));
+    expect(await picturesOf(KARNAK)).toEqual(Array(2).fill({ image_url: CHURCH, image_credit: CHURCH_CREDIT }));
     expect(JSON.stringify(await picturesOf(KARNAK))).not.toContain(MONTAGE);
   });
 
@@ -489,7 +485,7 @@ describe("a part's picture (#1946)", () => {
       [KARNAK, CHURCH, JSON.stringify(CHURCH_CREDIT)],
     );
 
-    expect(await picturesOf(KARNAK)).toEqual(Array(3).fill({ image_url: CHURCH, image_credit: CHURCH_CREDIT }));
+    expect(await picturesOf(KARNAK)).toEqual(Array(2).fill({ image_url: CHURCH, image_credit: CHURCH_CREDIT }));
   });
 });
 
@@ -514,12 +510,10 @@ describe("a part's own article (#1963)", () => {
     await pool.query(`UPDATE experiences SET metadata = COALESCE(metadata, '{}'::jsonb) || jsonb_build_object('wikipediaUrl', $2::text) WHERE id = $1`, [KARNAK, PLACE_ARTICLE]);
     expect(await articlesOf(KARNAK)).toEqual(Array(2).fill(PLACE_ARTICLE));
     // The region batch draws the pin and leaves the article to the card's own read (#657).
-    for (const query of [{}, { includeChildren: 'false' }]) {
-      const { locationsByExperience } = await getRegionExperienceLocations({
-        params: { regionId }, query: regionLocationsQuerySchema.parse(query),
-      });
-      expect(locationsByExperience[SITE]?.find(l => l.id === KARNAK)).not.toHaveProperty('wikipedia_url');
-    }
+    const { locationsByExperience } = await getRegionExperienceLocations({
+      params: { regionId },
+    });
+    expect(locationsByExperience[SITE]?.find(l => l.id === KARNAK)).not.toHaveProperty('wikipedia_url');
   });
 });
 
@@ -635,7 +629,7 @@ describe('a whole is framed by its places, and stands at none of them (#2122)', 
     const reads = [card, search.results.find(r => r.id === SITE)];
     if (!withList) return reads;
     const list = await getExperiencesByRegion({
-      params: { regionId }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
+      params: { regionId }, query: experiencesByRegionQuerySchema.parse({}), caller: undefined,
     });
     return [...reads, list.experiences.find(e => e.id === SITE)];
   }
@@ -679,7 +673,7 @@ describe('a whole is framed by its places, and stands at none of them (#2122)', 
       [KARNAK, KARNAK_ITEM],
     );
     const list = await getExperiencesByRegion({
-      params: { regionId }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
+      params: { regionId }, query: experiencesByRegionQuerySchema.parse({}), caller: undefined,
     });
     const karnak = list.experiences.find(e => e.id === KARNAK);
     expect(karnak).toMatchObject({ longitude: 32.6573, latitude: 25.7188 });

@@ -13,12 +13,12 @@ import { notRejectedInSql } from './experienceRegionQuery.js';
 import { buildRegionTailQueries, regionTailCountsQuery } from './experienceTailQuery.js';
 
 const tail = (over: Partial<Parameters<typeof buildRegionTailQueries>[0]> = {}) =>
-  buildRegionTailQueries({ regionId: 6967, includeChildren: true, kindId: 4, limit: 100, offset: 0, ...over });
+  buildRegionTailQueries({ regionId: 6967, kindId: 4, limit: 100, offset: 0, ...over });
 
 describe('the tail of a crowded city', () => {
   it('reads the region\'s offered places a crowded membership names, as the list places them', () => {
     const { query, countQuery } = tail();
-    for (const sql of [query, countQuery, regionTailCountsQuery(true)]) {
+    for (const sql of [query, countQuery, regionTailCountsQuery()]) {
       expect(sql).toContain(placeOfferedSql());
       expect(sql).toContain(placedInReaderRegionsSql('SELECT id FROM scope_regions'));
       expect(sql).toContain(notRejectedInSql('SELECT id FROM scope_regions'));
@@ -46,8 +46,7 @@ describe('the tail of a crowded city', () => {
     expect(reader.countQuery).toContain('$2::int IS NULL OR tm.kind_id = $2');
   });
 
-  it('reads the region alone where the caller leaves its subregions out', () => {
-    expect(tail({ includeChildren: false }).query).toContain('scope_regions AS (SELECT $1::int AS id)');
-    expect(tail().query).toContain('JOIN scope_regions s ON r.parent_region_id = s.id');
+  it('reads the region alone, whose rows hold the places of the regions under it', () => {
+    expect(tail().query).toContain('scope_regions AS (SELECT $1::int AS id)');
   });
 });

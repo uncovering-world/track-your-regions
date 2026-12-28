@@ -21,7 +21,7 @@ import { bboxIntersectsSql, type Bbox } from '../../db/bboxEnvelopes.js';
 import { overPlacePins } from '../../db/placePins.js';
 import { standsOnGroundSql } from '../../db/readerPredicates.js';
 import { notRejectedInSql } from './experienceRegionQuery.js';
-import { regionPinDrawnSql, regionPlacesWith } from './regionPlaces.js';
+import { REGION_PLACES_WITH, regionPinDrawnSql } from './regionPlaces.js';
 import { toSixDecimals } from './experienceAnswerRows.js';
 
 interface GroundRow {
@@ -224,7 +224,6 @@ export async function drawnGroundsOf(placeIds: readonly number[]): Promise<Recor
 /** What the map asks of a region's grounds: its places, the box it looks at and the whole zoom it draws at. */
 export interface GroundsInView {
   regionId: number;
-  includeChildren: boolean;
   box: Bbox;
   zoom: number;
   /** Whether what a curator rejected from the region is there too, as the points read decides it (`seesRejectedIn`). */
@@ -245,12 +244,11 @@ export interface GroundsInView {
  * across the antimeridian (`bboxIntersectsSql`).
  */
 export async function groundShapesInView(
-  { regionId, includeChildren, box, zoom, withRejected }: GroundsInView,
+  { regionId, box, zoom, withRejected }: GroundsInView,
 ): Promise<Record<string, GroundShape>> {
-  const regionsRead = includeChildren ? 'SELECT id FROM descendant_regions' : '$1';
-  const rejected = withRejected ? '' : `AND ${notRejectedInSql(regionsRead)}`;
+  const rejected = withRejected ? '' : `AND ${notRejectedInSql('$1')}`;
   const { rows } = await pool.query<{ id: number; geometry: GroundShape }>(
-    `${regionPlacesWith(includeChildren)},
+    `${REGION_PLACES_WITH},
       -- The places drawn as their ground at this zoom, asked as the pins the
       -- map draws, on both arms (ADR-0100): a place's own, and a whole's places.
       drawn_here AS MATERIALIZED (

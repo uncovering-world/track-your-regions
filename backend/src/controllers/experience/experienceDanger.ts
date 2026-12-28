@@ -2,8 +2,8 @@
  * What a list read says about a site being in danger: whether a stay on the
  * List of World Heritage in Danger covers the days the list is read on, and
  * since what year (`db/inscription.ts`, #2648, #3352). The badge needs both. One place, because more
- * than one select list asks it: the by-region list and its `includeChildren`
- * twin, and the review queue's object context.
+ * than one select list asks it: the by-region list, and the review
+ * queue's object context.
  */
 
 import { dangerSinceSql, inDangerSql } from '../../db/inscription.js';

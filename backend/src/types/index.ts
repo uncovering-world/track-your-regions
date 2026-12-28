@@ -275,11 +275,6 @@ export const experiencePictureQuerySchema = z.object({
   placeId: rowIdSchema.optional(),
 });
 
-export const regionLocationsQuerySchema = z.object({
-  // Follows the list: markers for the rows it is showing and its sections'.
-  includeChildren: booleanStringSchema.default('true'),
-});
-
 // Curation schemas: the region acts and the reasons are `curatorActSchemas.ts`'s.
 
 /** `GET /api/experiences/commemorates/search`: the name a curator typed, for the items Wikidata finds by it (#2144). */

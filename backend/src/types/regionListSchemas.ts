@@ -7,12 +7,10 @@
 import { z } from 'zod/v4';
 import { PLACE_CARDS_MAX, WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import { parseBbox } from '../db/bboxEnvelopes.js';
-import { booleanStringSchema } from './booleanString.js';
 import { BBOX_PATTERN } from './queryPatterns.js';
 import { bodyRowIdSchema, rowIdSchema } from './rowId.js';
 
 export const experiencesByRegionQuerySchema = z.object({
-  includeChildren: booleanStringSchema.default('true'),
   // One kind's places, its count and its section, or every kind's where absent.
   kindId: rowIdSchema.optional()
     .describe('One kind\'s places, their count and its section; every kind\'s where absent.'),
@@ -46,7 +44,6 @@ export const placeCardsQuerySchema = z.object({
 });
 
 export const regionTailQuerySchema = z.object({
-  includeChildren: booleanStringSchema.default('true'),
   // One kind's tail, or every kind's where absent.
   kindId: rowIdSchema.optional(),
   limit: z.coerce.number().int().min(1).max(WHOLE_REGION_LIMIT).default(100),

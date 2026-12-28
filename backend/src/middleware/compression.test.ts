@@ -31,7 +31,7 @@ describe('shouldCompress', () => {
   it('compresses a JSON read - the shape the map depends on', () => {
     expect(
       shouldCompress(
-        makeReq('/api/experiences/by-region/6737?includeChildren=true'),
+        makeReq('/api/experiences/by-region/6737'),
         makeRes('application/json; charset=utf-8'),
       ),
     ).toBe(true);

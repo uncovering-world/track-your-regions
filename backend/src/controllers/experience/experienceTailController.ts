@@ -29,7 +29,7 @@ export async function getRegionTailCounts(
   const box = parseBbox(query.bbox);
   if (!box) throw badRequest('bbox must be four numbers: west,south,east,north');
   const { rows } = await pool.query<{ kind_id: number; type: string | null; count: number; ids: number[] }>(
-    regionTailCountsQuery(query.includeChildren !== 'false', box),
+    regionTailCountsQuery(box),
     [regionId, box.west, box.south, box.east, box.north, query.zoom],
   );
   return {
@@ -49,7 +49,6 @@ export async function getRegionTail(
   const curateAs = caller?.role === 'admin' || caller?.role === 'curator' ? caller.role : undefined;
   const { query, countQuery, params, countParams } = buildRegionTailQueries({
     regionId,
-    includeChildren: q.includeChildren !== 'false',
     kindId: q.kindId ?? null,
     limit,
     offset,

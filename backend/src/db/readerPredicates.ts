@@ -316,7 +316,7 @@ export function readerRegionMembershipSql(membershipAlias = 'er'): string {
 
 /**
  * The place `experienceAlias` is in one of the regions `regionsSql` selects
- * (`SELECT id FROM descendant_regions`), by `readerRegionMembershipSql`: the
+ * (`SELECT id FROM read_regions`), by `readerRegionMembershipSql`: the
  * membership asked of the place, once, for a read that counts or groups places
  * rather than listing region rows.
  *

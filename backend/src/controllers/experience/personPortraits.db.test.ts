@@ -225,7 +225,7 @@ describe('the portraits a run brings up to date (ADR-0313)', () => {
 });
 
 describe('the portraits a reader is sent (ADR-0313)', () => {
-  const list = async (year?: number) => (await readRegionList({ regionId, includeChildren: true, limit: 100, offset: 0, caller: undefined, year })).list;
+  const list = async (year?: number) => (await readRegionList({ regionId, limit: 100, offset: 0, caller: undefined, year })).list;
   const card = (id: number) => getExperience({ params: { id }, caller: undefined });
 
   it('come with the region\'s list once a person, without the file page a reader derives, and on no row', async () => {
@@ -323,7 +323,7 @@ describe('a curator\'s choice of a portrait (ADR-0316)', () => {
     await refresh();
     expect(await row()).toEqual({ image_url: null, image_credit: null, statement: null, chosen_by_curator: true, chosen_at_id: P.alone });
     expect(await person(P.shared)).not.toHaveProperty('portrait');
-    const { list } = await readRegionList({ regionId, includeChildren: true, limit: 100, offset: 0, caller: undefined });
+    const { list } = await readRegionList({ regionId, limit: 100, offset: 0, caller: undefined });
     expect(Object.keys(list.portraits ?? {})).toEqual([KAFKA]);
   });
 

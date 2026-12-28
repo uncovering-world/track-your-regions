@@ -25,15 +25,11 @@ import { regionWorkOf, type RegionWorkRow } from './experienceAnswerRows.js';
 import { notRejectedInSql } from './experienceRegionQuery.js';
 
 /**
- * The region `$1` with every region under it, its places that show a work
- * (`venues`), and which work each shows (`shown`).
+ * The region `$1`, whose rows hold the places of every region under it too,
+ * its places that show a work (`venues`), and which work each shows (`shown`).
  */
 const SHOWN_SQL = `
-  WITH RECURSIVE scope_regions AS (
-    SELECT id FROM regions WHERE id = $1
-    UNION ALL
-    SELECT r.id FROM regions r JOIN scope_regions s ON r.parent_region_id = s.id
-  ),
+  WITH scope_regions AS (SELECT $1::int AS id),
   venues AS MATERIALIZED (
     SELECT e.id, e.name
       FROM experiences e
