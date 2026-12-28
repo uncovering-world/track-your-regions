@@ -14,8 +14,8 @@ import {
   createManualExperienceBodySchema,
   editExperienceBodySchema,
   correctPlaceBodySchema,
-  editWorkBodySchema,
 } from './index.js';
+import { editWorkBodySchema } from './workSchemas.js';
 
 const manual = (name: string) => createManualExperienceBodySchema.safeParse({
   name, longitude: 2.1744, latitude: 41.4036, regionId: 1, kindId: 1, reasonCode: 'missing-from-rule',

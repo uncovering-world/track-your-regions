@@ -186,7 +186,6 @@ import {
   lifecycleStateBodySchema,
   placeStateBodySchema,
   correctPlaceBodySchema,
-  editWorkBodySchema,
   workEditParamsSchema,
   takeBackPointItemBodySchema,
   componentRecordParamsSchema,
@@ -209,6 +208,7 @@ import {
   findSiteLinkAnswerBodySchema,
   findSiteCandidatesQuerySchema,
 } from '../types/index.js';
+import { editWorkBodySchema } from '../types/workSchemas.js';
 import { regionGroundsQuerySchema } from '../types/regionGroundsSchema.js';
 
 // =============================================================================
