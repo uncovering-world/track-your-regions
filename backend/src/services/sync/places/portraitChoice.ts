@@ -28,29 +28,35 @@ const A_LIKENESS = ['statue', 'bust', 'monument', 'monumento', 'memorial', 'stam
 const wordsOf = (file: string): string => ` ${file.toLowerCase().split(/[^\p{L}\p{M}]+/u).join(' ')} `;
 const names = (file: string, things: readonly string[]): boolean => things.some(thing => wordsOf(file).includes(` ${thing} `));
 
-/** The statements a portrait may be taken from: the preferred, then the normal, each in the item's own order, and never a deprecated one. */
-const byRank = (statements: readonly CompactStatement[]): CompactStatement[] => [
-  ...statements.filter(({ rank }) => rank === 'preferred'),
-  ...statements.filter(({ rank }) => rank === undefined),
-];
-
 /**
- * A person's portrait among the images their item states, or null: the first
- * whose file is named for no other thing, by rank and then by the item's own
- * order, and else the first likeness. So a face of a lower rank goes before a
- * statue of the best one.
+ * The images a portrait may be taken from, the preferred statements' before the
+ * normal ones', each rank in the item's own order and never a deprecated one: no
+ * other thing's, and none no page can draw, as a PDF or a film.
  */
-export function portraitOf(statements: readonly CompactStatement[]): PortraitChoice | null {
-  let likeness: PortraitChoice | null = null;
-  for (const { id, value } of byRank(statements)) {
+function picturesByRank(statements: readonly CompactStatement[]): Array<Array<PortraitChoice & { file: string }>> {
+  return (['preferred', undefined] as const).map(rank => statements.filter(statement => statement.rank === rank).flatMap(({ id, value }) => {
     const file = textOf(value);
     const statement = statementId(id);
-    if (file === null || statement === null || names(file, NOT_THE_PERSON)) continue;
+    if (file === null || statement === null || names(file, NOT_THE_PERSON)) return [];
     const imageUrl = commonsPictureUrl(file);
-    // A P18 may name a PDF or a film, which no page can draw.
-    if (!isCommonsPictureUrl(imageUrl)) continue;
-    if (!names(file, A_LIKENESS)) return { imageUrl, statement };
-    likeness ??= { imageUrl, statement };
-  }
-  return likeness;
+    return isCommonsPictureUrl(imageUrl) ? [{ file, imageUrl, statement }] : [];
+  }));
 }
+
+/**
+ * A person's portraits among the images their item states, equally good ones and
+ * none better (`heldValues.ts`), in the item's order: those of the best rank
+ * whose files are named for no other thing, and where no rank has one, the
+ * likenesses of the best rank that has any. So a face of a lower rank goes
+ * before a statue of the best one.
+ */
+export function portraitsOf(statements: readonly CompactStatement[]): PortraitChoice[] {
+  const ranks = picturesByRank(statements);
+  const isLikeness = ({ file }: { file: string }) => names(file, A_LIKENESS);
+  const best = ranks.map(pictures => pictures.filter(picture => !isLikeness(picture))).find(faces => faces.length > 0)
+    ?? ranks.find(pictures => pictures.length > 0) ?? [];
+  return best.map(({ imageUrl, statement }) => ({ imageUrl, statement }));
+}
+
+/** The portrait taken of a person who has none yet: the first of `portraitsOf`, or null. */
+export const portraitOf = (statements: readonly CompactStatement[]): PortraitChoice | null => portraitsOf(statements)[0] ?? null;

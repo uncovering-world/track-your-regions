@@ -145,6 +145,19 @@ describe('the portraits a run brings up to date (ADR-0313)', () => {
     ]);
   });
 
+  it('keeps the portrait held while the item states it as equally good, with its credit, and follows once it does not (ADR-0341)', async () => {
+    commonsSays({ 'Kafka.jpg': by('Atelier Jacobi', 'Kafka.jpg') });
+    await refresh();
+    commonsSays({});
+    await holds(KAFKA, 'Kafka_1906.jpg', 'Kafka.jpg');
+    await refresh();
+    expect((await portraits())[1]).toMatchObject({ image_url: at('Kafka.jpg'), image_credit: by('Atelier Jacobi', 'Kafka.jpg'), statement: `${KAFKA}$1` });
+    expect(commons.mock.lastCall![0]).toContain(at('Kafka.jpg'));
+    await holds(KAFKA, 'Kafka_1906.jpg');
+    await refresh();
+    expect((await pictures())[KAFKA]).toBe(at('Kafka_1906.jpg'));
+  });
+
   it('keeps the credit it holds while Commons is silent', async () => {
     commonsSays({ 'Kafka.jpg': by('Atelier Jacobi', 'Kafka.jpg') });
     await refresh();

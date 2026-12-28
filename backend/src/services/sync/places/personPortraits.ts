@@ -24,9 +24,10 @@ import type { PersonPortraitsRow } from '../../../db/schema.generated.js';
 import type { CompactStatement } from '../../dumps/wikidata/compactEntity.js';
 import { creditForSave, creditsForRun } from '../commonsCredits.js';
 import { creditToWrite, type ImageCredit } from '../imageCredit.js';
+import { heldOrPicked } from '../heldValues.js';
 import type { SyncRunContext } from '../syncContract.js';
 import type { SyncProgress } from '../types.js';
-import { portraitOf, type PortraitChoice } from './portraitChoice.js';
+import { portraitsOf, type PortraitChoice } from './portraitChoice.js';
 
 /**
  * Everybody a place names as whose life it was part of, which is whom a card
@@ -50,16 +51,17 @@ async function heldPortraits(): Promise<Map<string, HeldPortrait>> {
 }
 
 /**
- * The portrait the copy of Wikidata states of each person, null where it
- * states none, and no entry for a person it does not hold. Read off the
+ * The portraits the copy of Wikidata states of each person, equally good ones
+ * and the one to take first (`portraitsOf`), none where it states none, and no
+ * entry for a person it does not hold. Read off the
  * entities and not their claims' table, which keeps no order of an item's
  * statements and does not tell a person with no picture from one not held.
  */
-async function portraitsStated(people: readonly string[]): Promise<Map<string, PortraitChoice | null>> {
+async function portraitsStated(people: readonly string[]): Promise<Map<string, PortraitChoice[]>> {
   const { rows } = await pool.query<{ id: string; pictures: CompactStatement[] | null }>(
     "SELECT id, entity->'claims'->'P18' AS pictures FROM wikidata_entities WHERE id = ANY($1::text[])", [people],
   );
-  return new Map(rows.map(({ id, pictures }) => [id, portraitOf(pictures ?? [])]));
+  return new Map(rows.map(({ id, pictures }) => [id, portraitsOf(pictures ?? [])]));
 }
 
 /** The credit of a portrait: the one just read, the one held for the same file, or the file's own page. */
@@ -71,12 +73,12 @@ function creditOfPortrait(imageUrl: string, read: ImageCredit | undefined, held:
 
 /**
  * The portrait the copy of Wikidata states of one person, for a curator who
- * gives theirs back to the runs: read at once and not with the next run, and
+ * gives theirs back to the runs: picked anew, read at once and not with the next run, and
  * nothing is asked of Wikidata. Null where the copy states none or does not
  * hold the person.
  */
 export async function portraitStatedOf(item: string): Promise<PersonPortrait | null> {
-  const stated = (await portraitsStated([item])).get(item);
+  const [stated] = (await portraitsStated([item])).get(item) ?? [];
   if (!stated) return null;
   return { item, image_url: stated.imageUrl, statement: stated.statement, image_credit: await creditForSave(stated.imageUrl) };
 }
@@ -86,7 +88,11 @@ export async function refreshPortraits(progress: SyncProgress, { dryRun }: Pick<
   if (dryRun) return;
   const people = await peopleOfPlaces();
   const held = await heldPortraits();
-  const stated = await portraitsStated(people);
+  // The portrait held stays while the item states it as equally good (ADR-0341).
+  const stated = new Map([...await portraitsStated(people)].map(([item, portraits]) => {
+    const before = held.get(item);
+    return [item, heldOrPicked('portrait', portraits[0] ?? null, portraits, before && { imageUrl: before.image_url })] as const;
+  }));
   const credits = await creditsForRun([...stated.values()].map(portrait => portrait?.imageUrl), progress);
   const written = await writePortraits(pool, [...stated].flatMap(([item, portrait]) => (portrait ? [{
     item, image_url: portrait.imageUrl, statement: portrait.statement,
