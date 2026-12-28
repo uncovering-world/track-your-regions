@@ -23,10 +23,12 @@ export function useIdsInView(
 ): ReadonlySet<number> | null {
   // Asked as the map asks it (`useGroundsInView`): once the view has settled,
   // and held while it covers the view, so the two ask one question and a
-  // fling's several views ask nothing of either in between.
+  // fling's several views ask nothing of either in between. A view widened to
+  // far islands asks for what the map shows of it: the places out there are
+  // asked at their pins.
   const [groundsQuery, setGroundsQuery] = useState<GroundsQuery | null>(null);
   useEffect(() => {
-    const timer = setTimeout(() => setGroundsQuery(held => (view ? questionForView(held, view.zoom, view) : null)), GROUNDS_SETTLE_MS);
+    const timer = setTimeout(() => setGroundsQuery(held => (view ? questionForView(held, view.zoom, view.shown ?? view) : null)), GROUNDS_SETTLE_MS);
     return () => clearTimeout(timer);
   }, [view]);
   const shapes = useGroundShapes(regionId, groundsQuery);

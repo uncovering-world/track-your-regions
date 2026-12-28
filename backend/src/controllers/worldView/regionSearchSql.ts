@@ -34,6 +34,7 @@ export interface RegionSearchRowBase {
   color: string | null;
   uses_hull: boolean | null;
   focus_bbox: unknown;
+  land_bbox: unknown;
   anchor_point: unknown;
   has_subregions: boolean;
   path: string;
@@ -120,6 +121,7 @@ export async function runRegionSearch<Row extends RegionSearchRowBase>(
           r.color,
           r.uses_hull,
           r.focus_bbox,
+          r.land_bbox,
           r.anchor_point,
           r.world_view_id,
           (
@@ -145,6 +147,9 @@ export async function runRegionSearch<Row extends RegionSearchRowBase>(
         CASE WHEN focus_bbox IS NOT NULL
           THEN json_build_array(focus_bbox[1], focus_bbox[2], focus_bbox[3], focus_bbox[4])
         END as focus_bbox,
+        CASE WHEN land_bbox IS NOT NULL
+          THEN json_build_array(land_bbox[1], land_bbox[2], land_bbox[3], land_bbox[4])
+        END as land_bbox,
         CASE WHEN anchor_point IS NOT NULL
           THEN json_build_array(ST_X(anchor_point), ST_Y(anchor_point))
         END as anchor_point,

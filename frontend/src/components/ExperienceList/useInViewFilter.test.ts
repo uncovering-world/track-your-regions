@@ -57,6 +57,22 @@ describe('useInViewFilter', () => {
     }
   });
 
+  it('lists the places of a widened view, and asks for the outlines of what the map shows', () => {
+    vi.useFakeTimers();
+    try {
+      render(PRAGUE);
+      act(() => { vi.advanceTimersByTime(150); });
+      const ofTheMap = asked.queries.at(-1);
+      expect(ofTheMap).toBeTruthy();
+      const rendered = render({ ...PRAGUE, west: 2, south: 48, east: 17, shown: PRAGUE });
+      expect(listed(rendered)).toEqual([1, 2, 3, 4]);
+      act(() => { vi.advanceTimersByTime(150); });
+      expect(asked.queries.at(-1)).toEqual(ofTheMap);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('looks for a name in the whole region, wherever the map stands', () => {
     const rendered = render(PRAGUE);
     rendered.rerender({ bounds: PRAGUE, regionId: 7, selected: null, isNamed: true });

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { canonicalViewBounds, pointInView, type ViewBounds } from './viewBounds';
+import { canonicalViewBounds, pointInView, viewWithFarIslands, type ViewBounds } from './viewBounds';
 
 /** Prague at street zoom, the view #553 was reported from. */
 const PRAGUE: ViewBounds = { west: 14.35, south: 50.05, east: 14.50, north: 50.11 };
@@ -82,5 +82,46 @@ describe('pointInView', () => {
     // list has to hold its row.
     expect(pointInView(PRAGUE.west, PRAGUE.south, PRAGUE)).toBe(true);
     expect(pointInView(PRAGUE.east, PRAGUE.north, PRAGUE)).toBe(true);
+  });
+});
+
+describe('the view a list answers for a region opened on its main land', () => {
+  /** Portugal: its mainland, and the whole of it with Madeira and the Azores. */
+  const PORTUGAL = { landBbox: [-9.55, 36.96, -6.19, 42.15] as const, focusBbox: [-31.27, 32.4, -6.19, 42.15] as const };
+  const ANGRA = [-27.22, 38.66] as const;
+  const opened = { west: -11.5, south: 36.5, east: -4.2, north: 42.6, zoom: 6 };
+
+  it('holds the far islands while the map shows all of the main land', () => {
+    expect(pointInView(...ANGRA, opened)).toBe(false);
+    const listed = viewWithFarIslands(opened, PORTUGAL)!;
+    expect(pointInView(...ANGRA, listed)).toBe(true);
+    // What the map shows past the region's own box stays in it.
+    expect(pointInView(-4.5, 42.5, listed)).toBe(true);
+    expect(listed.zoom).toBe(6);
+  });
+
+  it('holds them on another copy of the world too', () => {
+    const copy = { ...opened, west: opened.west - 360, east: opened.east - 360 };
+    const listed = viewWithFarIslands(copy, PORTUGAL)!;
+    expect(listed.west).toBeCloseTo(-31.27);
+    expect(pointInView(...ANGRA, listed)).toBe(true);
+  });
+
+  it("is the map's own once the map shows a part of that land, or none", () => {
+    const azores = { ...opened, west: -31.5, east: -24.5, south: 36.5, north: 40 };
+    for (const view of [{ ...opened, west: -9 }, { ...opened, north: 40 }, azores]) {
+      expect(viewWithFarIslands(view, PORTUGAL)).toBe(view);
+    }
+  });
+
+  it("is the map's own while the map shows the far islands as well", () => {
+    const all = { ...opened, west: -35, south: 30, east: 0, north: 45 };
+    expect(viewWithFarIslands(all, PORTUGAL)).toBe(all);
+  });
+
+  it("is the map's own for a region that opens whole", () => {
+    expect(viewWithFarIslands(opened, { focusBbox: PORTUGAL.focusBbox })).toBe(opened);
+    expect(viewWithFarIslands(opened, null)).toBe(opened);
+    expect(viewWithFarIslands(null, PORTUGAL)).toBeNull();
   });
 });

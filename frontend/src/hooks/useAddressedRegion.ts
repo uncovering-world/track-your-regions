@@ -62,6 +62,7 @@ function completeSelectionFromAncestor(selected: Region, ancestor: Region): Part
 
   if (!selected.focusBbox && ancestor.focusBbox) {
     patch.focusBbox = ancestor.focusBbox;
+    patch.landBbox = ancestor.landBbox;
     patch.anchorPoint = ancestor.anchorPoint;
     patch.hasSubregions = ancestor.hasSubregions;
   }

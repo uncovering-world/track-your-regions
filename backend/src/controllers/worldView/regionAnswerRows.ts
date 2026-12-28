@@ -18,6 +18,9 @@ const FOCUS_SQL = `
   CASE WHEN cg.focus_bbox IS NOT NULL
     THEN json_build_array(cg.focus_bbox[1], cg.focus_bbox[2], cg.focus_bbox[3], cg.focus_bbox[4])
   END AS focus_bbox,
+  CASE WHEN cg.land_bbox IS NOT NULL
+    THEN json_build_array(cg.land_bbox[1], cg.land_bbox[2], cg.land_bbox[3], cg.land_bbox[4])
+  END AS land_bbox,
   CASE WHEN cg.anchor_point IS NOT NULL
     THEN json_build_array(ST_X(cg.anchor_point), ST_Y(cg.anchor_point))
   END AS anchor_point`;
@@ -48,6 +51,7 @@ export type RegionRow = Pick<
 > & Pick<RegionImportStateRow, 'source_url' | 'region_map_url'> & {
   closing_recorded_at: Date | null;
   focus_bbox: FocusBbox | null;
+  land_bbox: FocusBbox | null;
   anchor_point: AnchorPoint | null;
   has_subregions: boolean;
   has_hull_children: boolean;
@@ -66,6 +70,7 @@ export function regionOf(row: RegionRow): Region {
     isCustomBoundary: row.is_custom_boundary ?? false,
     usesHull: row.uses_hull ?? false,
     focusBbox: row.focus_bbox,
+    ...(row.land_bbox && { landBbox: row.land_bbox }),
     anchorPoint: row.anchor_point,
     hasSubregions: row.has_subregions,
     hasHullChildren: row.has_hull_children,
@@ -84,6 +89,7 @@ export function regionOf(row: RegionRow): Region {
 /** One answer of the search, as its final SELECT lists it. */
 export type RegionSearchRow = Pick<RegionsRow, 'id' | 'name' | 'description' | 'parent_region_id' | 'color' | 'uses_hull'> & {
   focus_bbox: FocusBbox | null;
+  land_bbox: FocusBbox | null;
   anchor_point: AnchorPoint | null;
   has_subregions: boolean;
   path: string;
@@ -99,6 +105,7 @@ export function regionSearchResultOf(row: RegionSearchRow): RegionSearchResult {
     color: row.color,
     usesHull: row.uses_hull ?? false,
     focusBbox: row.focus_bbox,
+    ...(row.land_bbox && { landBbox: row.land_bbox }),
     anchorPoint: row.anchor_point,
     hasSubregions: row.has_subregions,
     path: row.path,

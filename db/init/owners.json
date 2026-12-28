@@ -880,6 +880,12 @@
    "kind": "local derivation"
   },
   {
+   "trigger": "trg_regions_land_bbox",
+   "table": "regions",
+   "function": "regions_main_land",
+   "kind": "local derivation"
+  },
+  {
    "trigger": "trg_regions_tile_version_fine",
    "table": "regions",
    "function": "bump_region_tile_version",
