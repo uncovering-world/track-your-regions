@@ -639,8 +639,8 @@ When adding a new endpoint:
 ### MapLibre Gotchas
 
 **Fonts and symbols:**
-- Symbol layers with broken glyph URLs silently stall the entire GeoJSON source rendering pipeline.
-- Glyph server: `fonts.openmaptiles.org` — supports `Open Sans Regular/Bold/Semibold` only (NOT Noto Sans).
+- A label over the basemap takes `LABEL_FONT` (`constants/mapStyles.ts`): the basemap's server has Noto Sans in Regular, Bold and Italic only.
+- A map takes `BASEMAP_STYLE` and `BASEMAP_ATTRIBUTION_CONTROL`, never a tile host of its own (`docs/tech/maplibre-patterns.md` § The basemap and our own layers over it).
 
 **Overlapping interactive layers — prefer main tiles:**
 - When multiple interactive layers overlap at the same point (e.g., ancestor context layers behind main children tiles), `event.features` returns features from ALL layers — and the first element is NOT guaranteed to be from the topmost visible layer.

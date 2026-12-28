@@ -63,17 +63,21 @@ module of the web and of `packages/shared`, the document and the stylesheets, an
 - an entry of either list that nothing in the sources backs any more.
 
 A host the sources do not spell stands in the spec's `LED_TO` with the line that leads there: the
-redirect of a sized Commons picture, the hosts a CARTO style names, the two sign-in pages, and a
+redirect of a sized Commons picture, the two sign-in pages, and a
 Google account's picture. No test can see a redirect change, so whoever changes such a line opens a
 page and reads the browser's network log.
 
-Two more hosts hear from a browser only when a load fails. Wikimedia and Cloudflare, which serves
-OpenMapTiles' letters, answer with the headers `Report-To` and `NEL` (Network Error Logging), and a
+Two more hosts hear from a browser only when a load fails. Wikimedia and Cloudflare, which delivers
+OpenFreeMap's maps, answer with the headers `Report-To` and `NEL` (Network Error Logging), and a
 browser that supports them then sends its report to `intake-logging.wikimedia.org` or
 `a.nel.cloudflare.com`. They were seen on 2026-12-22 in the answers to `curl -sIL` for a sized Commons
-picture, at each of its redirects, and for a glyph file of `fonts.openmaptiles.org`; the OpenStreetMap
-tile's answer had neither header. The page says this in a sentence under the table, since nothing is
-fetched from either host.
+picture, at each of its redirects, and on 2026-12-28 for OpenFreeMap's style. The page says this in a
+sentence under the table, since nothing is fetched from either host.
+
+A deployment that draws its maps on a basemap of its own choosing (`BASEMAP_STYLE_URL`, ADR-0343) has the
+host of that address added to the table by `chosenBasemap`, unless it is the site itself. A style can lead
+to further hosts for its tiles and letters, which the page cannot know: an operator whose style does adds
+them to the list.
 
 ## The line at the end of every page
 

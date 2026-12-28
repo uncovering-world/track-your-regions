@@ -286,22 +286,39 @@ The `useTileUrls.test.ts` has a "Source key uniqueness" test suite that verifies
 
 ## Glyph and font gotchas
 
-### Unreliable glyph servers
+### The basemap and our own layers over it
 
-`demotiles.maplibre.org/font/` — most font ranges 404. Use `fonts.openmaptiles.org/{fontstack}/{range}.pbf` instead.
+Every map but the traveller's (`constants/atlasStyle.ts`) and the satellite view lies on one basemap,
+OpenFreeMap's Positron unless the deployment names another (ADR-0343). `constants/mapStyles.ts` holds its
+address and credit, and a map takes it as two props:
 
-### Available fonts
+```tsx
+<GuardedMap mapStyle={BASEMAP_STYLE} attributionControl={BASEMAP_ATTRIBUTION_CONTROL} … />
+```
 
-Only these work on `fonts.openmaptiles.org`:
-- `Open Sans Regular`
-- `Open Sans Bold`
-- `Open Sans Semibold`
+- **No map names a tile host or a style address itself** (`mapStyles.test.ts`).
+- `BASEMAP_STYLE` is an address of our own scheme, answered by `utils/basemap.ts`. Given the real address,
+  MapLibre has no style at all when the server is down: no layer can be added and `load` never fires. Ours
+  always answers, with a plain ground at worst, so `load` fires and a `Source` or a `Layer` is drawn.
+- **The style arrives after the map exists.** Add layers on `load`, or as react-map-gl children. A DOM
+  marker and the camera need no style: do not make them wait for `load`, which fires once and only after
+  the first tiles, nor ask `map.loaded()`, which is false again whenever a tile is on its way.
+- **The basemap has layers of its own**, `water`, `building` and `background` among them. A layer of ours
+  takes an id of its own, and `queryRenderedFeatures` names its layers, or it answers with streets.
+- A map whose shapes streets would only confuse is drawn on `PLAIN_MAP_STYLE` (the colour matching of an
+  import).
 
-Noto Sans variants are NOT available and will silently break symbol layers.
+### Label fonts
 
-### Silent rendering stall
+A label over the basemap takes `LABEL_FONT` (`constants/mapStyles.ts`), Noto Sans Bold. OpenFreeMap serves
+Noto Sans in Regular, Bold and Italic; Open Sans answers 404. Where a style names no `glyphs`, or a file of
+letters fails, MapLibre draws them from the reader's own fonts, in the weight the first name says.
 
-If a symbol layer references a font that doesn't exist on the glyph server, MapLibre does not show an error. Instead, the **entire GeoJSON source rendering pipeline stalls** — tiles load but no features render (`usedCount=0` in debug). This is extremely hard to diagnose. Always verify font names against the available list above.
+### Letters that never arrive
+
+A symbol layer waits for its letters, and a tile is drawn only once all its layers are ready. A glyph server
+that fails costs a request and the letters are drawn locally; one that accepts the request and never answers
+holds back every layer of that GeoJSON source, with no error.
 
 ## Paint expression priority
 
@@ -346,8 +363,8 @@ This creates a clear "focus funnel" — the selected region is most prominent, i
 ### The problem
 
 MapLibre draws **every** map through WebGL. That includes the surfaces whose
-tiles are plain raster PNG — `MAP_STYLE` is an OSM raster source, and Discover
-builds its own raster style inline — so "our tiles are raster" buys nothing.
+tiles are plain raster images, the satellite view's among them, so "our tiles
+are raster" buys nothing.
 When no context can be created, `Map._setupPainter` **throws**:
 
 ```js
@@ -441,8 +458,8 @@ the very state we now render on purpose.
 ### What this is not
 
 A fallback renderer. Issue #477 tracks that, and it is a larger question than it
-looks: the basemaps are already raster, so what would have to change is the
-painting engine, not the data — and `RegionMapVT`'s data-driven paint, LOD
+looks: what would have to change is the
+painting engine, not only the data — and `RegionMapVT`'s data-driven paint, LOD
 levels, heatmap shader and `feature-state` hover have no raster equivalent.
 
 ## The tile worker is a URL the bundler has to emit
@@ -462,7 +479,7 @@ shows it.
 ### The consequence
 
 The worker dies on its first `import`, and every vector source waits on it for
-good. Raster tiles need no worker, so the map paints the world's coastlines
+good. Raster tiles need no worker, so the map paints the ground
 and not one region, mounts a canvas, clears the WebGL guard, fires no error
 in the main thread (the failed import is inside the worker), and reads as a
 loaded page to every timing in the performance lane. On the first
