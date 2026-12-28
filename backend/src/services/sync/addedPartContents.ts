@@ -34,12 +34,13 @@ import { heldSubset } from '../dumps/wikidata/subsetTables.js';
 import { chosenArticles, heldArticles } from './articleChoice.js';
 import { creditsForRun } from './commonsCredits.js';
 import { decide, type ContentDecision } from './componentContentWriter.js';
+import { keptValues, type StatedValues } from './heldValues.js';
 import { creditToWrite, type ImageCredit } from './imageCredit.js';
 import { writeLifetime, type LifetimeView } from './lifetimeWrites.js';
 import { readLifetimes } from './places/lifetime.js';
 import { entitiesOf, termsOf } from './subset/entities.js';
 import { subsetRunner } from './subset/reader.js';
-import { pictureOf, websiteOf } from './subset/values.js';
+import { pictureOf, picturesOf, websiteOf, websitesOf } from './subset/values.js';
 import type { SyncProgress } from './types.js';
 
 /** A place in the set, and what it shows of what its item may give. */
@@ -57,6 +58,8 @@ interface ItemGives {
   subtitle: string | null;
   article: string | null;
   website: string | null;
+  /** Every value the item states as equally good as the ones here, by fact (`heldValues.ts`). */
+  stated: StatedValues;
   lifetime: LifetimeView | undefined;
 }
 
@@ -98,13 +101,15 @@ async function readItems(items: string[], progress: SyncProgress): Promise<Map<s
   const credits = await creditsForRun(pictures.values(), progress);
   const address = (url: string | null | undefined) => (url && isStorableHttpUrl(url) ? url : null);
   return new Map(kept.map(item => {
+    const { claims } = entities.get(item)!.entity;
     const image = pictures.get(item) ?? null;
     return [item, {
       image,
       credit: (image && credits.get(image)) || null,
       subtitle: terms.get(item)?.description ?? null,
       article: address(articles.get(item)),
-      website: address(websiteOf(entities.get(item)!.entity.claims?.P856)),
+      website: address(websiteOf(claims?.P856)),
+      stated: { imageUrl: picturesOf(claims?.P18), website: websitesOf(claims?.P856) },
       lifetime: lifetimes.get(item),
     }];
   }));
@@ -118,14 +123,28 @@ function creditOf(part: AddedPart, gives: ItemGives): ImageCredit | null {
   return creditToWrite(gives.credit ?? undefined, stored, gives.image).imageCredit ?? null;
 }
 
+/** What the item gives the place, as the place keeps it: the picture and the website it shows stay while the item states them as equally good (ADR-0341). */
+function keptOf(part: AddedPart, gives: ItemGives): ItemGives {
+  const kept = keptValues(
+    { imageUrl: gives.image, website: gives.website }, gives.stated,
+    { imageUrl: part.old_image, imageCredit: part.old_credit, website: part.old_website },
+  );
+  return {
+    ...gives,
+    ...(kept.imageUrl ? { image: kept.imageUrl, credit: part.old_credit } : {}),
+    ...(kept.website ? { website: kept.website } : {}),
+  };
+}
+
 /** Write what the item gives the place `id`, read again under its lock. Answers whether anything the place shows changed. */
-function writePart(id: number, item: string, gives: ItemGives): Promise<boolean> {
+function writePart(id: number, item: string, read: ItemGives): Promise<boolean> {
   return inTransaction(async client => {
     const locked = await lockExperience(client, id);
     if (!locked) return false;
     // A curator's claim, another item or a source's record may have come since the set was read.
     const { rows: [part] } = await client.query<AddedPart>(ADDED_PARTS, [[id]]);
     if (!part || part.item !== item) return false;
+    const gives = keptOf(part, read);
     const { changes, write } = decide({
       ...part, would: null, gated_visible: false,
       new_image: gives.image, new_credit: creditOf(part, gives), new_subtitle: gives.subtitle,

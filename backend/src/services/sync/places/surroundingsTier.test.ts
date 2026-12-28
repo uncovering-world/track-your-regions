@@ -21,7 +21,7 @@ import type { PoolEntity } from '../publicArt/queries.js';
 const TOWER = 'Q12518';
 const CHURCH = 'Q16970';
 const entity = (qid: string, label: string, sitelinks: number): PoolEntity => ({
-  qid, label, description: null, lat: 44.49, lon: 11.35, onEarth: true, imageUrl: null, itemPictures: [],
+  qid, label, description: null, lat: 44.49, lon: 11.35, onEarth: true, imageUrl: null, stated: {},
   sitelinks, articleUrl: null, website: null,
 });
 const kind = { name: 'towers', trees: vi.fn(), poolClasses: vi.fn(), readsContainers: false };

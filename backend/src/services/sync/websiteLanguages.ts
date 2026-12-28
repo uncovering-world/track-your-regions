@@ -33,7 +33,7 @@ import { lockWebsites, replaceWebsites, type PlaceWebsite } from '../../db/websi
 import { isStorableHttpUrl } from '../../types/urlSafety.js';
 import type { CompactStatement } from '../dumps/wikidata/compactEntity.js';
 import { heldSubset } from '../dumps/wikidata/subsetTables.js';
-import { bestStatements, qualifierItemsOf, textOf } from './subset/values.js';
+import { bestStatements, qualifierItemsOf, textOf, websitesOf } from './subset/values.js';
 
 const { url: URL_WIDTH, languages: CODE_WIDTH } = COLUMN_WIDTHS.experience_websites;
 
@@ -53,12 +53,13 @@ interface StatedWebsites {
   stated: CompactStatement[];
 }
 
-/** The addresses of an item that say a language, in its order, each once with all its languages. */
+/** The official addresses of an item (`websitesOf`, so none that has ended beside one that stands) that say a language, in its order, each once with all its languages. */
 function addressesInLanguages(stated: CompactStatement[], codes: ReadonlyMap<string, string>): Map<string, string[]> {
   const found = new Map<string, string[]>();
+  const official = new Set(websitesOf(stated));
   for (const statement of bestStatements(stated)) {
     const url = textOf(statement.value);
-    if (!url || !isKeepable(url)) continue;
+    if (!url || !official.has(url) || !isKeepable(url)) continue;
     const languages = qualifierItemsOf(statement, ['P407']).flatMap(item => codes.get(item) ?? []);
     if (languages.length) found.set(url, [...new Set([...(found.get(url) ?? []), ...languages])]);
   }

@@ -13,7 +13,7 @@ import { shownIfAccepted, type Reading } from '../../db/shownReading.js';
 import { acceptedOnRun } from './acceptedOnRun.js';
 import type { ChangeSetResult, RefusedValues } from './changeSet.js';
 import type { ExperienceUpsertParams } from './experienceUpsert.js';
-import { asThePlaceWouldShow, reportedArticle, reportedReading, reportedWebsite, withItsAcceptedPicture } from './sourceView.js';
+import { asThePlaceWouldShow, reportedArticle, reportedReading, reportedWebsite, withItsAcceptedValues } from './sourceView.js';
 
 type Row = Record<string, unknown>;
 
@@ -33,11 +33,13 @@ function heldBy(stored: Row): Reading {
 
 const claimsOn = (stored: Row | null): string[] => (stored?.curated_fields as string[] | null | undefined) ?? [];
 
-/** The run's record as it reads its item: the picture accepted before, while the item carries it (`withItsAcceptedPicture`). */
+/** The run's record as it reads its item: what was accepted of it before, while the item states it as equally good (`withItsAcceptedValues`). */
 export function asItsSourceReads(params: ExperienceUpsertParams, stored: Row | null): ExperienceUpsertParams {
   if (stored === null) return params;
-  const accepted = { imageUrl: textOf(stored, 'accepted_image_url'), imageCredit: stored.accepted_image_credit ?? null };
-  return withItsAcceptedPicture(params, accepted, claimsOn(stored));
+  const accepted = {
+    imageUrl: textOf(stored, 'accepted_image_url'), imageCredit: stored.accepted_image_credit ?? null, website: textOf(stored, 'accepted_website'),
+  };
+  return withItsAcceptedValues(params, accepted, claimsOn(stored));
 }
 
 /**

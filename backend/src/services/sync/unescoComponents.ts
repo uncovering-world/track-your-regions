@@ -187,6 +187,7 @@ async function recordResolution(
       subtitle: one.description,
       articleUrl: one.article,
       websiteUrl: one.website,
+      stated: one.stated,
     })), run);
     recorded.changed = [...taken.changed, ...written, ...await fillChosenItemWebsites(experienceId)];
   } catch (error) {

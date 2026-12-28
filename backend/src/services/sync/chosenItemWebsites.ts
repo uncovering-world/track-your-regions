@@ -39,7 +39,7 @@ const ASKED = `
    ORDER BY rec.id`;
 
 /** What the subset states of `items`. A read that fails costs the run these websites alone, as `withWebsites` holds it. */
-async function read(items: string[]): Promise<Map<string, string | null>> {
+async function read(items: string[]): Promise<Map<string, string[]>> {
   try {
     return await subsetWebsites(items);
   } catch (error) {
@@ -54,7 +54,7 @@ export async function fillChosenItemWebsites(experienceId: number): Promise<Cont
   if (asked.length === 0) return [];
   const websites = await read([...new Set(asked.map(({ item }) => item))]);
   const usable = (item: string): string | null => {
-    const url = websites.get(item);
+    const [url] = websites.get(item) ?? [];
     return url && isStorableHttpUrl(url) ? url : null;
   };
   if (!asked.some(({ item }) => usable(item))) return [];

@@ -26,7 +26,7 @@ const REFUSED = 'Q99098742';
 
 const work = (qid: string, label: string, lon: number): WikidataLandmark => ({
   qid, label, description: 'sculpture', lat: 50, lon,
-  imageUrl: null, itemPictures: [], sitelinks: 30, type: 'sculpture',
+  imageUrl: null, stated: {}, sitelinks: 30, type: 'sculpture',
   classes: ['Q860861'], artwork: true, articleUrl: null, website: null,
 });
 

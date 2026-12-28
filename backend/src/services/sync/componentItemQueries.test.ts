@@ -36,7 +36,14 @@ describe('contentsOf', () => {
             P856: [
               { rank: 'normal', mainsnak: { datavalue: { value: 'https://an-older-address.example/' } } },
               { rank: 'preferred', mainsnak: { datavalue: { value: 'http://whc.unesco.org/en/list/906' } } },
-              { rank: 'preferred', mainsnak: { datavalue: { value: 'https://castra.example/ro' } } },
+              {
+                rank: 'preferred', mainsnak: { datavalue: { value: 'https://castra.example/ended' } },
+                qualifiers: { P582: [{ snaktype: 'value' }] },
+              },
+              {
+                rank: 'preferred', mainsnak: { datavalue: { value: 'https://castra.example/ro' } },
+                qualifiers: { P582: [{ snaktype: 'novalue' }] },
+              },
               { rank: 'preferred', mainsnak: { datavalue: { value: 'https://castra.example/' } } },
             ],
           },
@@ -59,7 +66,7 @@ describe('contentsOf', () => {
       description: 'Roman fort in Cluj County, Romania',
       // The title as an article address, parentheses kept as MediaWiki writes them.
       article: 'https://en.wikipedia.org/wiki/Castra_of_Bologa_(Cluj)',
-      // The first stated of the best-ranked ones, the World Heritage Centre's page being none.
+      // The first stated of the best-ranked ones, the World Heritage Centre's page being none and an ended address giving way.
       website: 'https://castra.example/ro',
       label: 'Castra of Bologa',
       point: { lon: 23.0, lat: 46.9 },

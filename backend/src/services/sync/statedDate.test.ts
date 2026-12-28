@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { dateOfStatement, madeDateOf, type StatedDate } from './statedDate.js';
+import { dateOfStatement, madeDateOf, madeDatesOf, type StatedDate } from './statedDate.js';
 import { statedDateOf, type InceptionBounds, type StatedTime } from './subset/standing.js';
 
 /** A stated time as the subset or the query service hands it. */
@@ -50,6 +50,7 @@ describe('madeDateOf', () => {
   it('takes the first inception a date can hold, and none where nothing can', () => {
     expect(madeDateOf([null, stated(2300, 9), stated(1830, 9)], NOW)).toMatchObject({ year: 1830 });
     expect(madeDateOf([], NOW)).toBeNull();
+    expect(madeDatesOf([null, stated(1877, 9), stated(2300, 9), stated(1879, 9)], NOW).map(({ year }) => year)).toEqual([1877, 1879]);
   });
 
   it('reads a date after AD 1000 stated coarser than a century as its year, an entry error', () => {

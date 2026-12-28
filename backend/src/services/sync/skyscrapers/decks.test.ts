@@ -62,7 +62,7 @@ describe('mapsADeck', () => {
 });
 
 const landmark = (qid: string, label: string): WikidataLandmark => ({
-  qid, label, description: null, lat: 40.75, lon: -73.98, imageUrl: null, itemPictures: [], sitelinks: 60, type: 'skyscraper',
+  qid, label, description: null, lat: 40.75, lon: -73.98, imageUrl: null, stated: {}, sitelinks: 60, type: 'skyscraper',
   classes: ['Q11303'], artwork: false, articleUrl: null, website: null,
 });
 

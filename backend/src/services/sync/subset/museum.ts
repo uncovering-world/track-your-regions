@@ -23,10 +23,10 @@ import { namedTermsOf } from './names.js';
 import { subsetClassTree } from './kit.js';
 import {
   articleUrl, bestStatements, hasEnded, isNoValue, itemOf, itemsOf, natureOf, pictureOf, picturesOf, standingStatements,
-  websiteOf, wktOf,
+  websiteOf, websitesOf, wktOf,
 } from './values.js';
 import { JULIAN_CALENDAR, statedDateOf, statedTime } from './standing.js';
-import { madeDateOf, type StatedDate } from '../statedDate.js';
+import { madeDatesOf, type StatedDate } from '../statedDate.js';
 import { statementTimeOf } from '../museum/linkPeriods.js';
 import { creatorsOfStatements, type WorkCreators } from '../museum/workCreators.js';
 
@@ -57,13 +57,15 @@ function poolWork(id: string, kept: Kept, terms: Map<string, Terms>, type: { lab
   const { claims } = kept.entity;
   const label = terms.get(id)?.label;
   if (!label) return null;
+  const made = madeDatesOf(bestStatements(claims.P571).map(statedDateOf));
   return {
     qid: id,
     label,
     sitelinks: kept.sitelinks,
     imageUrl: pictureOf(claims.P18),
     ...creatorsOf(claims.P170, terms),
-    made: madeDateOf(bestStatements(claims.P571).map(statedDateOf)),
+    made: made[0] ?? null,
+    stated: { imageUrl: picturesOf(claims.P18), made },
     type: type.label,
     typeQid: type.qid,
   };
@@ -211,7 +213,7 @@ export async function subsetEntityDetails(qids: string[]): Promise<Map<string, E
       lat: at?.lat ?? null,
       lon: at?.lon ?? null,
       imageUrl: pictureOf(claims.P18),
-      itemPictures: picturesOf(claims.P18),
+      stated: { imageUrl: picturesOf(claims.P18), website: websitesOf(claims.P856) },
       website: websiteOf(claims.P856),
       articleUrl: entity.sitelinks.enwiki ? articleUrl(entity.sitelinks.enwiki) : null,
       sitelinks,

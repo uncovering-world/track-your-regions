@@ -35,7 +35,7 @@ const museum = (qid: string, label: string, lat: number, lon: number, work: Proc
   artworks: [work],
   details: {
     museumQid: qid, museumLabel: label, description: null, lat, lon,
-    imageUrl: null, itemPictures: [], website: null, articleUrl: null,
+    imageUrl: null, stated: {}, website: null, articleUrl: null,
   },
 });
 

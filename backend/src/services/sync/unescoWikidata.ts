@@ -30,6 +30,7 @@
 import { numbersNotBelieved } from './componentNumbers.js';
 import { nameMatch, nameWords } from './nameMatch.js';
 import { parseWktPoint, sayWait, sparqlQuery, type SparqlBinding, type WaitBudget } from './wikidataUtils.js';
+import type { StatedValues } from './heldValues.js';
 import type { SyncProgress } from './types.js';
 
 const LOG_PREFIX = '[UNESCO Sync]';
@@ -181,11 +182,11 @@ export interface WorldHeritageIndex {
   /** `otherArticles` are the places' holdings, kept unread because no subset was held. */
   otherArticlesUnread?: true;
   /**
-   * The official website of each component's item the local subset keeps, null
-   * where it states none (`withWebsites`, #3650). An item with no entry was not
+   * The official websites of each component's item the local subset keeps, the
+   * one a reader takes first, none where it states none (`withWebsites`, #3650). An item with no entry was not
    * read, and its part keeps the website it holds.
    */
-  websites?: ReadonlyMap<string, string | null>;
+  websites?: ReadonlyMap<string, readonly string[]>;
 }
 
 /**
@@ -732,6 +733,8 @@ export interface ComponentContent extends LineKey {
   article: string | null;
   /** The item's official website (#3650): null where it states none but the World Heritage Centre's page, undefined where it was not read. */
   website: string | null | undefined;
+  /** Every value the item states as equally good as the ones here, by fact (`heldValues.ts`). */
+  stated: StatedValues;
 }
 
 /**
@@ -740,7 +743,8 @@ export interface ComponentContent extends LineKey {
  * chooser kept for the item (`otherArticles`, #1964). The
  * item a reference resolved to (`resolveComponents`), read off the same index.
  * One picture per item, the first by its Commons URL (`MIN(?img)`), which is
- * ADR-0085's rule for a value Wikidata states several times at one rank. Only
+ * ADR-0085's rule for a value Wikidata states several times at one rank, and
+ * the others beside it for the part that holds one of them (`stated`). Only
  * a resolved component is given contents (`resolvedComponents`). Where its item
  * states no picture, description, article or website, the part loses what an earlier
  * item gave it, because a source positively said so. A reference that resolved
@@ -756,13 +760,15 @@ export function componentContents(
   }
   return items.map(({ item, ...line }) => {
     const candidate = byItem.get(item);
+    const websites = index.websites?.get(item);
     return {
       ...line,
       item,
       image: candidate?.image ?? null,
       description: candidate?.description ?? null,
       article: candidate?.article ?? index.otherArticles?.get(item) ?? null,
-      website: index.websites?.get(item),
+      website: websites && (websites[0] ?? null),
+      stated: { imageUrl: candidate?.images ?? [], website: websites },
     };
   });
 }

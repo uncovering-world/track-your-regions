@@ -15,7 +15,7 @@ import { z } from 'zod/v4';
 import { wikiEnvelopeSchema, wikiMap } from '../actionApiAnswer.js';
 import { ANSWER_MEGABYTES } from '../outsideAnswer.js';
 import { otherLanguageArticles } from './articleChoice.js';
-import { articleUrl, officialWebsiteOf } from './subset/values.js';
+import { articleUrl, officialWebsiteOf, type StatedWebsite } from './subset/values.js';
 import { askWikipediaOnce } from './wikipediaCategories.js';
 import { delay, SPARQL_DELAY_MS, WIKIDATA_USER_AGENT, type SourceWait, type WaitBudget } from './wikidataUtils.js';
 
@@ -121,6 +121,7 @@ export interface ItemContent {
 const statementsSchema = z.array(z.object({
   rank: z.string().optional(),
   mainsnak: z.object({ datavalue: z.object({ value: z.unknown().optional() }).optional() }).optional(),
+  qualifiers: wikiMap(z.object({ P582: z.array(z.object({ snaktype: z.string().optional() })).optional() }).optional()),
 })).optional();
 
 const entityContentsSchema = z.object({
@@ -149,12 +150,15 @@ export function commonsFilePath(name: string): string {
   return `http://commons.wikimedia.org/wiki/Special:FilePath/${encoded}`;
 }
 
-/** The values of the statements `wdt:` reads: the preferred ones where there are any, else the normal ones. */
-function bestValues(statements: z.output<typeof statementsSchema>): unknown[] {
+/** The addresses of the statements `wdt:` reads: the preferred ones where there are any, else the normal ones. An end time of no value is no end. */
+function websitesStated(statements: z.output<typeof statementsSchema>): StatedWebsite[] {
   const all = statements ?? [];
   const preferred = all.filter(claim => claim.rank === 'preferred');
   return (preferred.length > 0 ? preferred : all.filter(claim => claim.rank !== 'deprecated'))
-    .map(claim => claim.mainsnak?.datavalue?.value);
+    .map(({ mainsnak, qualifiers }) => {
+      const url = mainsnak?.datavalue?.value;
+      return { url: typeof url === 'string' ? url : null, ended: (qualifiers?.P582 ?? []).some(({ snaktype }) => snaktype !== 'novalue') };
+    });
 }
 
 /** What one item gives a part, as `wbgetentities` states it. */
@@ -174,7 +178,7 @@ function contentOf(entity: Entity): ItemContent {
     image: pictures[0] ?? null,
     description: entity.descriptions?.en?.value ?? null,
     article: title ? articleUrl(title) : null,
-    website: officialWebsiteOf(bestValues(entity.claims?.P856).filter(url => typeof url === 'string')),
+    website: officialWebsiteOf(websitesStated(entity.claims?.P856)),
     label: entity.labels?.en?.value ?? entity.labels?.mul?.value ?? null,
     point: at ? { lon: at.longitude as number, lat: at.latitude as number } : null,
   };

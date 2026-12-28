@@ -55,7 +55,7 @@ function withAdmissionPool(
   const facts = new Map(share.facts);
   for (const { qid, label, sitelinks, classes } of rows) {
     pool.set(qid, {
-      qid, label, description: null, lat: 43.77, lon: 11.25, onEarth: true, imageUrl: null, itemPictures: [],
+      qid, label, description: null, lat: 43.77, lon: 11.25, onEarth: true, imageUrl: null, stated: {},
       sitelinks, articleUrl: null, website: null,
     });
     facts.set(qid, { ...emptyFacts(), classes });

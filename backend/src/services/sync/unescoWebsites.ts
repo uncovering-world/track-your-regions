@@ -8,7 +8,7 @@ import { subsetWebsites } from './subset/websites.js';
 import { componentItemsOf, type WorldHeritageIndex } from './unescoWikidata.js';
 
 /**
- * The index with the website of each component's item the subset keeps
+ * The index with the websites of each component's item the subset keeps
  * (`websites`). A read that fails costs the run the websites alone: the parts
  * keep the ones they hold, and everything else Wikidata answered stands.
  */

@@ -231,7 +231,7 @@ describe("a component's own picture and subtitle, on its part (ADR-0156)", () =>
     const [RIESI_ITEM, PORT_ITEM, BOURG_ITEM, SEE_ITEM] = ['Q93650001', 'Q93650002', 'Q93650003', 'Q93650004'];
     const url = 'https://riesi.example/';
     vi.mocked(subsetWebsites).mockResolvedValue(new Map([
-      [RIESI_ITEM, url], [PORT_ITEM, 'https://port.example/'], [BOURG_ITEM, 'https://bourg.example/'], [SEE_ITEM, 'javascript:alert(1)'],
+      [RIESI_ITEM, [url]], [PORT_ITEM, ['https://port.example/']], [BOURG_ITEM, ['https://bourg.example/']], [SEE_ITEM, ['javascript:alert(1)']],
     ]));
     const hold = (ref: string, item: string, chosen: boolean) => pool.query(
       `UPDATE source_records SET wikidata_items = ARRAY[$3], curated_fields = CASE WHEN $4 THEN '{wikidata_items}'::varchar[] ELSE '{}' END
@@ -255,9 +255,31 @@ describe("a component's own picture and subtitle, on its part (ADR-0156)", () =>
     expect(await fillChosenItemWebsites(PILES)).toEqual([]);
     await hold('9987-016', BOURG_ITEM, false);
     // The next run finds it read, and a changed item is not written over it.
-    vi.mocked(subsetWebsites).mockResolvedValue(new Map([[RIESI_ITEM, 'https://other.example/']]));
+    vi.mocked(subsetWebsites).mockResolvedValue(new Map([[RIESI_ITEM, ['https://other.example/']]]));
     expect(await fillChosenItemWebsites(PILES)).toEqual([]);
     expect(await websites()).toEqual(filled);
+  });
+
+  it('keeps the picture and the website accepted of the item while the item states them as equally good, and holds the change once it does not (ADR-0341)', async () => {
+    const run = { syncLogId: null, sourceId };
+    const [held, first] = ['B_held', 'A_first'].map(name => `https://commons.wikimedia.org/wiki/Special:FilePath/${name}.jpg`);
+    const [heldSite, firstSite] = ['https://riesi.example/en/', 'https://riesi.example/'];
+    const credit = { author: 'Whoever took the held one', license: 'CC BY-SA 4.0', licenseUrl: null, detailsUrl: null };
+    const gives = (imageUrl: string, websiteUrl: string, stated?: { imageUrl: string[]; website: string[] }) => ({
+      ref: '9987-061', imageUrl, imageCredit: imageUrl === held ? credit : null, subtitle: null, articleUrl: null, websiteUrl, stated,
+    });
+    const shown = async () => ({ image: (await stored())[3].image_url, credit: (await stored())[3].credit, website: (await websites())['9987-061'] });
+    await writeComponentContents(PILES, [gives(held, heldSite)], run);
+    const before = await shown();
+    expect(before).toEqual({ image: held, credit, website: [heldSite, heldSite, heldSite] });
+
+    expect(await writeComponentContents(PILES, [gives(first, firstSite, { imageUrl: [first, held], website: [firstSite, heldSite] })], run)).toEqual([]);
+    expect(await shown()).toEqual(before);
+
+    const [changed] = await writeComponentContents(PILES, [gives(first, firstSite, { imageUrl: [first], website: [firstSite] })], run);
+    expect(changed.fields).toEqual(expect.arrayContaining([
+      expect.objectContaining({ field: 'image_url', old: held, new: first }), expect.objectContaining({ field: 'metadata.website', old: heldSite, new: firstSite }),
+    ]));
   });
 
   it("gives a part its item's official website: an empty one filled, a shown one held, a claimed one kept (#3650)", async () => {

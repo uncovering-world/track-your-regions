@@ -377,6 +377,7 @@ export function toContent(work: PoolWork): ProcessedContent {
     ...(work.attributedCreators ? { attributedArtists: work.attributedCreators } : {}),
     made: work.made,
     imageUrl: work.imageUrl,
+    stated: work.stated,
     sitelinksCount: work.sitelinks,
     ...(work.handedBy ? { handedBy: work.handedBy } : {}),
     ...(work.placedBy !== undefined ? { placedBy: work.placedBy } : {}),

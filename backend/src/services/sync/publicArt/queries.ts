@@ -42,6 +42,7 @@ import { subsetCastGroupIds } from '../subset/castGroups.js';
 import { castKey, namingPart } from './castNaming.js';
 import { castPattern } from './castGroups.js';
 import { creatorRoleOf, makersOfStatements, type MakerStatement } from '../places/makers.js';
+import type { StatedValues } from '../heldValues.js';
 
 /**
  * The floor of the shared pool, in Wikipedia editions, that every kind of the
@@ -121,8 +122,8 @@ export interface PoolEntity {
    */
   onEarth: boolean;
   imageUrl: string | null;
-  /** Every picture the item carries at its best rank, `imageUrl` among them (#1778). */
-  itemPictures: readonly string[];
+  /** Every value the item states as equally good as the ones here, by fact (`heldValues.ts`). */
+  stated: StatedValues;
   sitelinks: number;
   articleUrl: string | null;
   website: string | null;
@@ -263,7 +264,7 @@ function parsePool(rows: SparqlBinding[], options: { placeless?: boolean } = {})
       lon: null,
       onEarth: true,
       imageUrl: null,
-      itemPictures: [],
+      stated: {},
       sitelinks: parseInt(row.sl?.value || '0', 10),
       articleUrl: row.article?.value || null,
       website: row.site?.value || null,

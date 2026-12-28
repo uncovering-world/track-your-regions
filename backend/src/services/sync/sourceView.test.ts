@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Maker } from '@tyr/shared/makers';
 import type { Reading, ShownReading } from '../../db/shownReading.js';
-import { asThePlaceWouldShow, reportedArticle, withItsAcceptedPicture, type ViewRecord } from './sourceView.js';
+import { asThePlaceWouldShow, reportedArticle, withItsAcceptedValues, type ViewRecord } from './sourceView.js';
 
 /**
  * The run's half of what a place shows (ADR-0287): the record the diff, the gate
@@ -92,24 +92,26 @@ describe('reportedArticle', () => {
   });
 });
 
-describe('the picture accepted of an item (ADR-0130)', () => {
-  const FIRST = `${COMMONS}A.jpg`;
-  const accepted = { imageUrl: `${COMMONS}B.jpg`, imageCredit: { artist: 'Photographer of B' } };
-  const reading = (itemPictures?: string[]): ViewRecord => ({ ...RECORD, imageUrl: FIRST, itemPictures });
+describe('what is accepted of an item already (ADR-0341)', () => {
+  const [FIRST, OTHER_SITE] = [`${COMMONS}A.jpg`, 'https://www.domeoftherock.example/en/'];
+  const accepted = { imageUrl: `${COMMONS}B.jpg`, imageCredit: { artist: 'Photographer of B' }, website: OTHER_SITE };
+  const reading = (stated?: ViewRecord['stated']): ViewRecord => ({ ...RECORD, imageUrl: FIRST, stated });
+  const BOTH = { imageUrl: [FIRST, accepted.imageUrl], website: [WEBSITE, OTHER_SITE] };
 
-  it("is the one reported while it is one of the item's pictures, with the credit it was accepted under", () => {
-    const read = withItsAcceptedPicture(reading([FIRST, accepted.imageUrl]), accepted, []);
-    expect(read).toMatchObject({ imageUrl: accepted.imageUrl, metadata: { imageCredit: accepted.imageCredit, wikipediaUrl: ARTICLE } });
+  it('is reported while the item states it, the picture with the credit it was accepted under', () => {
+    const read = withItsAcceptedValues(reading(BOTH), accepted, []);
+    expect(read).toMatchObject({ imageUrl: accepted.imageUrl, metadata: { imageCredit: accepted.imageCredit, wikipediaUrl: ARTICLE, website: OTHER_SITE } });
   });
 
   it('gives way once it left the item, which is a real change on Wikidata', () => {
-    expect(withItsAcceptedPicture(reading([FIRST]), accepted, []).imageUrl).toBe(FIRST);
-    expect(withItsAcceptedPicture(reading(), accepted, []).imageUrl).toBe(FIRST);
-    expect(withItsAcceptedPicture(reading([FIRST]), { imageUrl: null, imageCredit: null }, []).imageUrl).toBe(FIRST);
+    const own = { imageUrl: FIRST, metadata: { website: WEBSITE, imageCredit: RECORD.metadata.imageCredit } };
+    expect(withItsAcceptedValues(reading({ imageUrl: [FIRST], website: [WEBSITE] }), accepted, [])).toMatchObject(own);
+    expect(withItsAcceptedValues(reading(), accepted, [])).toMatchObject(own);
+    expect(withItsAcceptedValues(reading(BOTH), { imageUrl: null, imageCredit: null, website: null }, [])).toMatchObject(own);
   });
 
   it("leaves the credit of a curator's own picture", () => {
-    const read = withItsAcceptedPicture(reading([FIRST, accepted.imageUrl]), accepted, ['image_url']);
+    const read = withItsAcceptedValues(reading(BOTH), accepted, ['image_url']);
     expect(read.metadata.imageCredit).toEqual(RECORD.metadata.imageCredit);
   });
 });

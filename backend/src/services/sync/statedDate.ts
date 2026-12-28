@@ -129,10 +129,12 @@ function rangeOf(stated: StatedDate, latestYear: number): MadeDate | null {
  * nobody dates.
  */
 export function madeDateOf(inceptions: readonly (StatedDate | null)[], now: Date = new Date()): MadeDate | null {
+  return madeDatesOf(inceptions, now)[0] ?? null;
+}
+
+/** The date of each of a work's best-rank inceptions a date can hold, in their order, each read as `madeDateOf` reads the first. */
+export function madeDatesOf(inceptions: readonly (StatedDate | null)[], now: Date = new Date()): MadeDate[] {
   const latestYear = latestDayOnEarth(now).year;
-  for (const stated of inceptions) {
-    const date = stated && (rangeOf(stated, latestYear) ?? dateOfStatement(stated, latestYear, EARLIEST_MADE_YEAR));
-    if (date) return date;
-  }
-  return null;
+  return inceptions.flatMap(stated =>
+    (stated && (rangeOf(stated, latestYear) ?? dateOfStatement(stated, latestYear, EARLIEST_MADE_YEAR))) ?? []);
 }

@@ -54,7 +54,7 @@ describe('indexOfWhatIsStored', () => {
     expect(mockedQuery.mock.calls[0][0]).toContain('sm.reported_image_url AS image_url');
     // The accepted picture is another picture of the item, as an answered run
     // sends it, so the run keeps the fossil rather than swapping in the lake
-    // (`withItsAcceptedPicture`).
+    // (`withItsAcceptedValues`).
     expect(picture?.itemPictures).toEqual([fossil, lake].sort());
     // And the lake keeps the credit the view recorded for it.
     expect(credits.get(lake)).toEqual(lakeCredit);

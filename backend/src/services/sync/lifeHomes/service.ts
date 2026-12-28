@@ -314,7 +314,7 @@ async function writeHome(state: RunState, home: WrittenHome, context: SyncRunCon
     lon: facts.lon,
     lat: facts.lat,
     imageUrl,
-    itemPictures: facts.itemPictures,
+    stated: facts.stated,
     admissionWhy: homeAdmittedFor(home),
     metadata: {
       wikidataQid: item,

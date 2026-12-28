@@ -16,6 +16,7 @@ import { MAKERS_FIELD, type Maker } from '@tyr/shared/makers';
 import { LOCATION_UNCHANGED_METERS, distanceMeters } from '@tyr/shared/moves';
 import type { Reading, ShownReading } from '../../db/shownReading.js';
 import { SHOWN_FIELDS, type ShownField } from '../../db/sourceViews.js';
+import { keptValues, type StatedValues } from './heldValues.js';
 import { sameMakers } from './makerWrites.js';
 
 /**
@@ -33,8 +34,8 @@ export interface ViewRecord {
   metadata: Record<string, unknown>;
   /** Absent from a source that reads no makers. */
   makers?: Maker[];
-  /** Every picture the item carries at its best rank, as `commonsPictureUrl` writes them (#1778). */
-  itemPictures?: readonly string[];
+  /** Every value the item states as equally good as the ones here, by fact (`heldValues.ts`). */
+  stated?: StatedValues;
 }
 
 /** The claim that holds each shown field on the place. */
@@ -84,27 +85,20 @@ function withKey(metadata: Record<string, unknown>, key: string, value: unknown)
 }
 
 /**
- * The run's record reporting the picture already accepted of its item, with the
- * credit it was accepted under, while the item still carries it among its
- * best-ranked pictures (ADR-0130).
- *
- * An item often carries several pictures at one rank, and every reader keeps the first
- * by URL (`preferredPicture`, ADR-0085). A source that took another of them, under an
- * earlier rule, would otherwise be asked about on every run, one valid picture of the
- * item for another: the Art Institute of Chicago held one of its item's two pictures,
- * and Art Museums proposed the other from run 158 to 177. A picture that left the item
- * is a real change on Wikidata and is still proposed. A claimed picture's credit is the
- * curator's photograph's, and stays.
+ * The run's record reporting what is already accepted of its item while the
+ * item states it as equally good (`heldValues.ts`, ADR-0341): the picture with
+ * the credit it was accepted under, the website. A claimed picture's credit is
+ * the curator's photograph's, and stays.
  */
-export function withItsAcceptedPicture<T extends ViewRecord>(
-  params: T, accepted: Pick<Reading, 'imageUrl' | 'imageCredit'>, curatedFields: readonly string[],
+export function withItsAcceptedValues<T extends ViewRecord>(
+  params: T, accepted: Pick<Reading, 'imageUrl' | 'imageCredit' | 'website'>, curatedFields: readonly string[],
 ): T {
-  if (accepted.imageUrl === null || accepted.imageUrl === params.imageUrl
-    || !(params.itemPictures ?? []).includes(accepted.imageUrl)) return params;
-  return {
-    ...params, imageUrl: accepted.imageUrl,
-    metadata: curatedFields.includes(CLAIM_OF.imageUrl) ? params.metadata : withKey(params.metadata, 'imageCredit', accepted.imageCredit),
-  };
+  const kept = keptValues({ imageUrl: params.imageUrl, website: reportedWebsite(params) }, params.stated, accepted);
+  let { metadata } = params;
+  if (kept.website) metadata = withKey(metadata, 'website', kept.website);
+  if (!kept.imageUrl) return { ...params, metadata };
+  if (!curatedFields.includes(CLAIM_OF.imageUrl)) metadata = withKey(metadata, 'imageCredit', kept.imageCredit);
+  return { ...params, imageUrl: kept.imageUrl, metadata };
 }
 
 /** A reading's coordinate. */

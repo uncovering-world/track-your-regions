@@ -33,7 +33,7 @@ const trees: TowerTrees = {
   named: { publicClock: none, buildingComplex: none, plainTower: none, worship: none, archaeologicalSite: none, worshipParts: none, seaFort: none },
 };
 const entity = (qid: string, label: string, sitelinks: number): PoolEntity => ({
-  qid, label, description: null, lat: 44.49, lon: 11.35, onEarth: true, imageUrl: null, itemPictures: [],
+  qid, label, description: null, lat: 44.49, lon: 11.35, onEarth: true, imageUrl: null, stated: {},
   sitelinks, articleUrl: null, website: null,
 });
 
