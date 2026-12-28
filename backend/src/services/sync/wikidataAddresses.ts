@@ -16,7 +16,7 @@ import { pool } from '../../db/index.js';
 import { WORLD_HERITAGE_KIND_ID } from '../../db/inscription.js';
 import { membershipAdmittedInKindSql } from '../../db/membership.js';
 import { ADDRESSED_SOURCES, ARCHAEOLOGY_SOURCE_ID, PUBLIC_ART_SOURCES } from './passes.js';
-import { addressTally, heldAddresses, writeSaidAddress, type Said } from './recordAddresses.js';
+import { addressTally, heldAddresses, heldLinesOf, writeSaidAddress, type Said } from './recordAddresses.js';
 import { subsetAddresses, type PlacedItem } from './subset/addresses.js';
 import { wikidataReadDay } from './subset/runDoor.js';
 import type { SyncProgress } from './types.js';
@@ -75,7 +75,7 @@ export async function fromWikidata(sourceId: number, placed: readonly PlacedItem
   // An item the run writes for the first time has no record of its kind to say so yet.
   const ofTheRun = PUBLIC_ART_SOURCES.includes(sourceId);
   const streetAlone = new Set(placed.map(({ item }) => item).filter(item => ofTheRun || places.get(item)?.streetAlone));
-  const read = await subsetAddresses(placed, streetAlone);
+  const read = await subsetAddresses(placed, streetAlone, await heldLinesOf(sourceId, placed.map(({ item }) => item)));
   return new Map([...read].map(([item, { line }]) => [item, line && { ...line, readFrom: item, readAt }]));
 }
 
