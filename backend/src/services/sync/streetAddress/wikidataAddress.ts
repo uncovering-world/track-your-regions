@@ -6,14 +6,16 @@
  *
  * Never a deprecated statement or one that ended, and preferred ones first. Of
  * several addresses alike in rank, one in a language the place's own town is
- * named in there comes first, then one in any language but English, then the lowest statement id, so
- * that a run answers what the last one did. That is the town's own name as
- * Wikidata states it (P1705, P1448), never the languages of a country (#1905).
+ * named in there comes first, then one in any language but English. Of those
+ * equally good the line given before stands (`heldValues.ts`, ADR-0341), else
+ * the lowest statement id's. A town is named there as Wikidata states its own
+ * name (P1705, P1448), never by the languages of a country (#1905).
  * The next is asked where one names no street, or is in letters the town does
  * not write its own name in.
  */
 
 import type { CompactStatement, CompactValue } from '../../dumps/wikidata/compactEntity.js';
+import { heldOrPicked } from '../heldValues.js';
 import { addressLine, type AddressLine } from '../lifeMarkers/addressLine.js';
 import { foldName, plainName, statedLine, type AddressedPlace, type RefusedAs } from './statedLine.js';
 
@@ -63,9 +65,14 @@ const isMonolingual = (value: CompactValue): value is { text: string; language: 
 /** Whether the statement says the address was the place's until a day: Stalinplatz in Vienna, until 1956. */
 const hasEnded = ({ qualifiers }: CompactStatement): boolean => Boolean(qualifiers?.P582);
 
-const byRankThen = <T extends CompactStatement>(statements: readonly T[], weight: (statement: T) => number): T[] =>
-  statements.filter(({ rank }) => rank !== 'deprecated').sort((a, b) =>
-    Number(b.rank === 'preferred') - Number(a.rank === 'preferred') || weight(a) - weight(b) || (a.id < b.id ? -1 : 1));
+type Weight = (statement: CompactStatement) => number;
+
+/** Which of two statements a rank or a weight sets before the other; zero for two equally good ones. */
+const better = (a: CompactStatement, b: CompactStatement, weight: Weight): number =>
+  Number(b.rank === 'preferred') - Number(a.rank === 'preferred') || weight(a) - weight(b);
+
+const byRankThen = <T extends CompactStatement>(statements: readonly T[], weight: Weight): T[] =>
+  statements.filter(({ rank }) => rank !== 'deprecated').sort((a, b) => better(a, b, weight) || (a.id < b.id ? -1 : 1));
 
 /**
  * Of the names stated of a place by one property, those it goes by today: the preferred ones where
@@ -79,6 +86,7 @@ export function namesToday(stated: readonly CompactStatement[]): CompactStatemen
 }
 
 interface Stated {
+  statement: CompactStatement;
   line: string;
   language: string;
 }
@@ -104,15 +112,18 @@ function inForeignLetters(words: string, { townNames }: AddressFacts): boolean {
   return written.length > 0 && !written.some(script => script.test(words));
 }
 
-/** The stated addresses that make a line, the first the place's. */
+/** How far a stated address's language is from the town's own. */
+const awayFromTheTown = ({ spokenAs }: AddressFacts): Weight => ({ value }) => {
+  if (!isMonolingual(value)) return 3;
+  const language = languageOf(value.language);
+  if (spokenAs.has(language)) return 0;
+  return language === 'en' ? 2 : 1;
+};
+
+/** The stated addresses that make a line, the best first. */
 function statedLines(facts: AddressFacts, refused: NoAddress[]): Stated[] {
-  const weight = ({ value }: CompactStatement): number => {
-    if (!isMonolingual(value)) return 3;
-    const language = languageOf(value.language);
-    if (facts.spokenAs.has(language)) return 0;
-    return language === 'en' ? 2 : 1;
-  };
-  return byRankThen(facts.stated.filter(statement => !hasEnded(statement)), weight).flatMap(({ value }) => {
+  return byRankThen(facts.stated.filter(statement => !hasEnded(statement)), awayFromTheTown(facts)).flatMap((statement) => {
+    const { value } = statement;
     if (!isMonolingual(value)) {
       refused.push('not-text');
       return [];
@@ -126,7 +137,7 @@ function statedLines(facts: AddressFacts, refused: NoAddress[]): Stated[] {
       refused.push(read.refused);
       return [];
     }
-    return [{ line: read.line, language: languageOf(value.language) }];
+    return [{ statement, line: read.line, language: languageOf(value.language) }];
   });
 }
 
@@ -191,16 +202,23 @@ function lineOn(on: CompactStatement, facts: AddressFacts, alone: boolean): Addr
   return line && !facts.names.has(foldName(line.text)) ? line : 'own-name';
 }
 
-/** The street the place is on, with its number there, in the order of its country; one with no number only where that is an answer and none has one. */
-function streetLine(facts: AddressFacts, refused: NoAddress[]): AddressLine | null {
+/** A street with a number goes before one without. */
+const withoutNumber: Weight = statement => Number(numbersOf(statement).length === 0);
+
+/**
+ * The street the place is on, with its number there, in the order of its country; one with no number only where that is an answer and none has
+ * one. Every line as good as the first, which is the one to take; what is refused is said of those before it.
+ */
+function streetLines(facts: AddressFacts, refused: NoAddress[]): AddressLine[] {
+  const streets = byRankThen(facts.onStreet.filter(statement => !hasEnded(statement)), withoutNumber);
   for (const alone of facts.streetAlone ? [false, true] : [false]) {
-    for (const on of byRankThen(facts.onStreet.filter(statement => !hasEnded(statement)), statement => Number(numbersOf(statement).length === 0))) {
-      const line = lineOn(on, facts, alone);
-      if (typeof line !== 'string') return line;
-      refused.push(line);
-    }
+    const read = streets.map(on => ({ on, line: lineOn(on, facts, alone) }));
+    const first = read.findIndex(({ line }) => typeof line !== 'string');
+    refused.push(...(first < 0 ? read : read.slice(0, first)).flatMap(({ line }) => (typeof line === 'string' ? [line] : [])));
+    if (first < 0) continue;
+    return read.slice(first).flatMap(({ on, line }) => (typeof line !== 'string' && better(on, read[first].on, withoutNumber) === 0 ? [line] : []));
   }
-  return null;
+  return [];
 }
 
 /** Every name the street has, folded. */
@@ -230,18 +248,29 @@ function inEnglish(first: Stated, others: readonly Stated[], street: AddressLine
   return english && !sameName(english, first.line) ? english : null;
 }
 
-/** The address Wikidata gives the place, or why it gives none. */
-export function wikidataAddress(facts: AddressFacts): ReadAddress {
+/** An address and which statement gave it. */
+type Answer = Pick<ReadAddress, 'from'> & { line: AddressLine };
+
+/** The address a stated line comes to: the line with its English, or, of a street alone, the street's with its number there. */
+function answersOf(first: Stated, lines: readonly Stated[], streets: readonly AddressLine[], facts: AddressFacts): Answer[] {
+  // The street alone is said, and its number is known by the other statement: "Široká ulice" is Široká 3.
+  if (streets.length > 0 && doorOf(first.line) === '' && onOneStreet(first.line, facts)) return streets.map(line => ({ line, from: 'P669' }));
+  const others = lines.filter(line => line !== first);
+  return [{ line: { text: first.line, textEn: inEnglish(first, others, streets[0] ?? null, facts) }, from: 'P6375' }];
+}
+
+/**
+ * The address Wikidata gives the place, or why it gives none. `held` is the line it gave before, which stands while an equally good statement
+ * comes to it.
+ */
+export function wikidataAddress(facts: AddressFacts, held: string | null = null): ReadAddress {
   const refused: NoAddress[] = [];
   if ([...facts.stated, ...facts.onStreet].some(({ rank }) => rank === 'deprecated')) refused.push('deprecated');
   if ([...facts.stated, ...facts.onStreet].some(hasEnded)) refused.push('ended');
-  const [first, ...others] = statedLines(facts, refused);
-  if (!first) {
-    const line = streetLine(facts, refused);
-    return { line, from: line ? 'P669' : null, refused };
-  }
-  const street = streetLine({ ...facts, streetAlone: false }, []);
-  // The street alone is said, and its number is known by the other statement: "Široká ulice" is Široká 3.
-  if (street && doorOf(first.line) === '' && onOneStreet(first.line, facts)) return { line: street, from: 'P669', refused };
-  return { line: { text: first.line, textEn: inEnglish(first, others, street, facts) }, from: 'P6375', refused };
+  const lines = statedLines(facts, refused);
+  const streets = lines.length === 0 ? streetLines(facts, refused) : streetLines({ ...facts, streetAlone: false }, []);
+  const best = lines.filter(({ statement }) => better(statement, lines[0].statement, awayFromTheTown(facts)) === 0);
+  const answers: Answer[] = lines.length === 0 ? streets.map(line => ({ line, from: 'P669' })) : best.flatMap(first => answersOf(first, lines, streets, facts));
+  const line = heldOrPicked('address', answers[0]?.line ?? null, answers.map(answer => answer.line), held === null ? null : { text: held });
+  return { line, from: answers.find(answer => answer.line === line)?.from ?? null, refused };
 }

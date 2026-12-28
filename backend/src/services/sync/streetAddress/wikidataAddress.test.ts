@@ -28,6 +28,29 @@ describe('which of the stated addresses is the place\'s (#1193)', () => {
       .toMatchObject({ line: { text: 'Kramgasse 49' }, refused: ['no-street'] });
   });
 
+  it('of equally good ones the line it gave before, and of no other (ADR-0341)', () => {
+    const line = (held: string, more: Partial<AddressFacts>) => wikidataAddress(facts(more), held).line?.text;
+    const two = [stated('Q1$1', 'Marktgasse 4', 'de'), stated('Q1$2', 'Kramgasse 49', 'de')];
+    expect(line('Kramgasse 49', { stated: two })).toBe('Kramgasse 49');
+    expect(line('Zytglogge 1', { stated: two })).toBe('Marktgasse 4');
+    // A preferred one, or one in the town's own language, is better and not equal.
+    expect(line('Kramgasse 49', { stated: [stated('Q1$1', 'Marktgasse 4', 'de', 'preferred'), two[1]] })).toBe('Marktgasse 4');
+    const languages = [stated('Q1$1', '16 Grand-Place', 'fr'), stated('Q1$3', 'Grote Markt 16', 'nl'), stated('Q1$4', '16 Big Market Street', 'en')];
+    expect(line('16 Grand-Place', { stated: languages, spokenAs: new Set(['nl']) })).toBe('Grote Markt 16');
+    expect(line('16 Grand-Place', { stated: languages, spokenAs: new Set(['nl', 'fr']) })).toBe('16 Grand-Place');
+  });
+
+  it('takes the English of the line it keeps, and keeps a street and its number as it keeps a stated line (ADR-0341)', () => {
+    const doors = [stated('Q1$1', 'Berggasse 19', 'de'), stated('Q1$2', 'Porzellangasse 5', 'de'), stated('Q1$3', '5 Porzellan Street', 'en')];
+    expect(wikidataAddress(facts({ stated: doors }), 'Porzellangasse 5').line).toEqual({ text: 'Porzellangasse 5', textEn: '5 Porzellan Street' });
+    const streets = new Map([['Q9', street({ mul: 'Berggasse' })], ['Q8', street({ mul: 'Porzellangasse' })]]);
+    const both = facts({ onStreet: [on('Q1$1', 'Q9', '19'), on('Q1$2', 'Q8', '5')], streets });
+    expect(wikidataAddress(both, 'Porzellangasse 5')).toMatchObject({ line: { text: 'Porzellangasse 5' }, from: 'P669' });
+    expect(wikidataAddress(both).line?.text).toBe('Berggasse 19');
+    // Streets of a named street alone: its number is known by the other statement.
+    expect(wikidataAddress({ ...both, stated: [stated('Q1$3', 'Berggasse', 'de')] }, 'Porzellangasse 5').line?.text).toBe('Porzellangasse 5');
+  });
+
   it('never one in letters the town does not write its own name in, save an English one', () => {
     const inBaghdati = (text: string, language: string, townNames = ['ბაღდათი']) => wikidataAddress(facts({ stated: [stated('Q1$1', text, language)], townNames }));
     expect(inBaghdati('ул. Багдатская, 51', 'ru')).toMatchObject({ line: null, refused: ['foreign-letters'] });

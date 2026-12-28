@@ -83,7 +83,7 @@ const gather = async () => ({
 function runOf(sourceId: number, items: readonly string[], { site, casts }: Options): SyncServiceConfig<unknown> {
   const places = items.map((item) => {
     const { label, lat, lon } = HOUSES.find(house => house.item === item)!;
-    return { qid: item, label, description: null, lat, lon, imageUrl: null, itemPictures: [], sitelinks: 30, articleUrl: null, website: null, classes: [] };
+    return { qid: item, label, description: null, lat, lon, imageUrl: null, stated: {}, sitelinks: 30, articleUrl: null, website: null, classes: [] };
   });
   const collected = { fetched: items.length, filtered: [], refusedContents: [], unwritten: [], placedToday: [], replaced: [], diff: { moved: [], gained: [], lost: [], dropped: [] } };
   if (sourceId === ART_MUSEUMS_SOURCE_ID) {
@@ -184,6 +184,19 @@ describe('the address of a place by its kind\'s run (#1193, ADR-0312)', () => {
     await wikidataSays(CASA_AZUL);
     expect(await runs(source, [CASA_AZUL])).toBe(changes(0, 0, 1));
     expect(await held(CASA_AZUL)).toEqual({ on: {}, shown: null });
+  });
+
+  it('is the line held while the item states it as equally good, for every run that reads the item, and another once it does not (ADR-0341)', async () => {
+    await wikidataSays(CASA_AZUL, 'Londres 247');
+    await runs(WORSHIP, [CASA_AZUL]);
+    await wikidataSays(CASA_AZUL, 'Allende 1', 'Londres 247');
+    expect(await runs(WORSHIP, [CASA_AZUL])).toBe('');
+    await alsoIn(CASA_AZUL, ART_MUSEUMS_SOURCE_ID);
+    await runs(ART_MUSEUMS_SOURCE_ID, [CASA_AZUL]);
+    expect(await held(CASA_AZUL)).toEqual({ on: { [WORSHIP]: 'Londres 247', [ART_MUSEUMS_SOURCE_ID]: 'Londres 247' }, shown: 'Londres 247' });
+    await wikidataSays(CASA_AZUL, 'Allende 1');
+    await runs(WORSHIP, [CASA_AZUL]);
+    expect(await shown(CASA_AZUL)).toBe('Allende 1');
   });
 
   it.each([[BRIDGES, {}], [SQUARES, {}], [ARCHAEOLOGY_SOURCE_ID, { site: true }]] as const)('is none in a kind found by the map: source %i', async (source, options) => {

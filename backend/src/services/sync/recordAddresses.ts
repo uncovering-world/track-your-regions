@@ -33,6 +33,22 @@ export async function heldAddresses(sourceId: number): Promise<Held> {
   return held;
 }
 
+/**
+ * The line of Wikidata's each of `items` gave before, off the source's own
+ * record, else another's: one line stands on every record of an item at a
+ * place (ADR-0312 decision 5), and a run about to join the place says it too.
+ */
+export async function heldLinesOf(sourceId: number, items: readonly string[]): Promise<ReadonlyMap<string, string>> {
+  const { rows } = await pool.query<{ item: string; text: string }>(
+    `SELECT DISTINCT ON (a.read_from) a.read_from AS item, a.text
+       FROM record_addresses a JOIN source_records r ON r.id = a.record_id
+      WHERE a.origin = 'wikidata' AND a.read_from = ANY ($2)
+      ORDER BY a.read_from, r.source_id = $1 DESC, r.id`,
+    [sourceId, items],
+  );
+  return new Map(rows.map(({ item, text }) => [item, text]));
+}
+
 const sameAddress = (a: AddressSaid, b: AddressSaid): boolean => a.text === b.text && a.textEn === b.textEn && a.readFrom === b.readFrom;
 
 /** How many places gain, change and lose an address by what is said now. */

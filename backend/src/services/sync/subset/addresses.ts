@@ -96,7 +96,7 @@ const partition = <T>(all: readonly T[], first: (one: T) => boolean): [T[], T[]]
 const streetsNamed = ({ claims }: CompactEntity): string[] =>
   (claims?.P669 ?? []).flatMap(({ value }) => (typeof value === 'string' ? [value] : []));
 
-async function addressesOfBatch(placed: readonly PlacedItem[], countries: ReadonlyMap<string, string | null>, streetAlone: ReadonlySet<string>): Promise<Array<[string, ReadAddress]>> {
+async function addressesOfBatch(placed: readonly PlacedItem[], countries: ReadonlyMap<string, string | null>, streetAlone: ReadonlySet<string>, held: ReadonlyMap<string, string>): Promise<Array<[string, ReadAddress]>> {
   const items = await entitiesOf(placed.map(({ item }) => item));
   const stating = [...items].filter(([, { entity }]) => entity.claims?.P6375 || entity.claims?.P669);
   const above = await placesAbove(stating.map(([item]) => item));
@@ -124,21 +124,22 @@ async function addressesOfBatch(placed: readonly PlacedItem[], countries: Readon
       townNames: ownTown.map(({ text }) => text),
       country: countries.get(item) ?? null,
       streetAlone: streetAlone.has(item),
-    })];
+    }, held.get(item))];
   });
 }
 
 /**
  * What Wikidata says of the address of each of `placed`; an empty line where it
  * states none, and no entry for an item the subset does not hold. Of those in
- * `streetAlone` a street with no number is an answer too.
+ * `streetAlone` a street with no number is an answer too. `held` is the line
+ * each item gave before, which stands among equally good ones.
  */
-export async function subsetAddresses(placed: readonly PlacedItem[], streetAlone: ReadonlySet<string>): Promise<Map<string, ReadAddress>> {
+export async function subsetAddresses(placed: readonly PlacedItem[], streetAlone: ReadonlySet<string>, held: ReadonlyMap<string, string> = new Map()): Promise<Map<string, ReadAddress>> {
   const codes = await countriesOfPoints(placed);
   const countries = new Map(placed.map(({ item }, n) => [item, codes[n]]));
   const read = new Map<string, ReadAddress>();
   for (const batch of chunk([...placed], ITEMS_AN_ASK)) {
-    for (const [item, address] of await addressesOfBatch(batch, countries, streetAlone)) read.set(item, address);
+    for (const [item, address] of await addressesOfBatch(batch, countries, streetAlone, held)) read.set(item, address);
   }
   return read;
 }
