@@ -263,6 +263,9 @@ export function createAppTheme(mode: ThemeMode) {
           outlined: { borderColor: t.controlLine },
         },
       },
+      // MUI writes the side of a switch that is not chosen in half-black in the light theme, which is too pale on the
+      // page's ground, and in white in the dark one. Both themes take their grey for secondary words.
+      MuiToggleButton: { styleOverrides: { root: { color: t.inkSoft } } },
       MuiTab: { styleOverrides: { root: { textTransform: 'none', fontSize: '1rem', fontWeight: 600 } } },
       // MUI lightens a dark paper by its elevation; here a surface is a token.
       MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
