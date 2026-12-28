@@ -29,7 +29,7 @@ Endpoints that hit external APIs or perform text search.
 
 | Limiter | Window | Max | Applied to |
 |---------|--------|-----|------------|
-| `searchLimiter` | 1 min | 30 | `GET /api/experiences/search`, `GET /api/geocode/search`, `GET /api/experiences/commemorates/search` and `GET /api/experiences/review/unplaced-works/venues` (#2144, #1751: asked as a curator types, after a pause, and two Wikidata requests each) |
+| `searchLimiter` | 1 min | 30 | `GET /api/experiences/search`, `GET /api/geocode/search`, `GET /api/experiences/commemorates/search`, `GET /api/experiences/review/unplaced-works/venues` and `GET /api/experiences/:id/works/search` (#2144, #1751, #3741: asked as a curator types, after a pause, and two Wikidata requests each), `GET /api/experiences/:id/works/items/:item` (#3741: two Wikidata requests and one to Commons) |
 
 ### 3. Public read (generous)
 
