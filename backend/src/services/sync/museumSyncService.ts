@@ -12,6 +12,8 @@
 
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
+import { writeUnplacedWorks, type UnplacedWork } from '../../db/unplacedWorkWriter.js';
+import type { UncreditedWork } from './museum/unplacedWorks.js';
 import { upsertExperienceRecord } from './syncUtils.js';
 import { orchestrateSync, getSyncStatus, cancelSync } from './syncOrchestrator.js';
 import type {
@@ -209,6 +211,20 @@ let placedThisRun: WorksRun['placedThisRun'] = new Map();
 /** The venues this run does not write, for the same reason as `placedThisRun`; written in `afterItems`. */
 let unwrittenThisRun: UnwrittenRun = { venues: [], skippedReason: null };
 
+/** The famous works this run places nowhere (#1751); null where the run saw too little to be believed about them, or could not read them. */
+let unplacedThisRun: { works: UncreditedWork[]; onSubset: boolean } | null = null;
+
+/** Ask about the famous works this run places nowhere: a dry run asks nothing. */
+async function askAboutUnplaced(context: SyncRunContext): Promise<void> {
+  if (context.dryRun || unplacedThisRun === null) return;
+  const works = unplacedThisRun.works.map((work): UnplacedWork => {
+    const { imageCredit = null } = creditToWrite(work.imageUrl ? imageCredits.get(work.imageUrl) : undefined, undefined, work.imageUrl);
+    return { ...work, imageUrl: imageCredit && work.imageUrl, imageCredit };
+  });
+  const { asked, withdrawn } = await writeUnplacedWorks(pool, MUSEUM_SOURCE_ID, context.syncLogId ?? null, works, unplacedThisRun.onSubset);
+  console.log(`${LOG_PREFIX} Works placed nowhere: ${works.length} kept as questions, ${asked} of them new; ${withdrawn} taken back`);
+}
+
 /** What Wikidata says of the museums' addresses (`wikidataAddresses.ts`). */
 const addresses = wikidataAddressStep(MUSEUM_SOURCE_ID);
 
@@ -253,7 +269,7 @@ async function fetchMuseumItems(
   // fails late otherwise starts the next attempt at its first phase. Or the
   // local subset, where the admin switched the source to it (#1460).
   const sparql = await wikidataRunDoor(MUSEUM_SOURCE_ID, progress, () => collectingSparql(progress, refreshCache));
-  const { items, fetched, filtered, refusedContents, unwritten, placedToday, replaced } = await collectTier1Museums({
+  const { items, fetched, filtered, refusedContents, unwritten, placedToday, replaced, unplacedWorks } = await collectTier1Museums({
     sparql,
     // In the place pass, its works are a share of the pass's one gather of
     // works (#1821); what the venue-side read asks after them goes through this
@@ -313,6 +329,7 @@ async function fetchMuseumItems(
     + `and ${replaced.length} series shown by their versions left the floor's base`,
   );
   const withdrawalSkippedReason = worksCoverageSkipReason({ ...coverage, decided }, 'museums');
+  unplacedThisRun = withdrawalSkippedReason === null && unplacedWorks ? { works: unplacedWorks, onSubset: readsSubset(sparql) } : null;
   // The floor over the venues the run does not write (#3236), with the fame
   // floor's decision in the same scope.
   unwrittenThisRun = await unwrittenRunOf({
@@ -338,6 +355,7 @@ async function fetchMuseumItems(
   imageCredits = await creditsForRun([
     ...items.map((m) => m.details?.imageUrl),
     ...[...items, ...unwrittenVenues].flatMap((m) => m.artworks.map((a) => a.imageUrl)),
+    ...(unplacedThisRun?.works ?? []).map((work) => work.imageUrl),
   ], progress);
   await addresses.read(items.map(({ qid, details }) => ({ item: qid, lon: details!.lon!, lat: details!.lat! })), readsSubset(sparql), progress);
 
@@ -490,7 +508,14 @@ export function museumSource(
     ),
     processItem: processMuseum,
     // The works at the venues this source holds a record of and does not write (#3236).
-    afterItems: (_progress, context) => writeUnwrittenVenues(worksRun(), unwrittenThisRun, context),
+    afterItems: async (_progress, context) => {
+      const written = await writeUnwrittenVenues(worksRun(), unwrittenThisRun, context);
+      // A failure of the questions costs the run none of what it wrote.
+      await askAboutUnplaced(context).catch((error: unknown) => {
+        console.error('%s The works placed nowhere could not be kept as questions:', LOG_PREFIX, error);
+      });
+      return written;
+    },
     // Each venue's lifetime, from its own item: the building read as a building,
     // and a museum's own closing as its Art Museums membership's (#1719, #2649),
     // and on a building's item its opening as the membership's start (#3133).

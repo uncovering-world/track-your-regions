@@ -39,6 +39,7 @@ import { withPlaceArticles } from '../articleChoice.js';
 import type { SharedWorks } from './worksGather.js';
 import { holdingWhy, keptElsewhere, readVenueSide, refusedHoldingWhy, type HandOver } from './venueSide.js';
 import { fetchMuseumClasses, type PoolWork, type RawStatement } from './queries.js';
+import { unplacedWorksOf, type UncreditedWork } from './unplacedWorks.js';
 import type { ClosureOptions } from '../classClosure.js';
 import { unique, type QueryRunner, type SparqlFn } from '../wikidataQueries.js';
 import type { FilteredEntity } from '../syncContract.js';
@@ -111,6 +112,8 @@ export interface PipelineResult {
    * work it failed to see.
    */
   replaced: string[];
+  /** The famous works no venue of any kind holds, each a question to a curator (#1751); null where they could not be read. */
+  unplacedWorks: UncreditedWork[] | null;
 }
 
 /** Enough of the diff to read in a log; the whole of it is returned to the caller. */
@@ -558,6 +561,14 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
     ...elsewhere,
   ].filter((entry) => !admitted.has(entry.externalId));
 
+  // The museums are collected by now: a failure to read the questions costs none of them.
+  const unplacedWorks = await unplacedWorksOf(run, { pool, statements, placed: afterFolds, unseen }, (qid) => graph.details.get(qid)?.label)
+    .catch((error: unknown) => {
+      deps.checkCancel?.();
+      console.error('%s The works placed nowhere could not be read:', LOG_PREFIX, error);
+      return null;
+    });
+
   return {
     items,
     // Every object the run asked the source about: the pool, and what the
@@ -570,5 +581,6 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
     // A series its versions stand for is seen, as its versions are.
     placedToday: unique([...placedAnywhere(placedAt), ...swap.added]),
     replaced: swap.replaced,
+    unplacedWorks,
   };
 }

@@ -17,6 +17,8 @@ vi.mock('./treasureWriter.js', async (importOriginal) => {
   const actual = await importOriginal<typeof import('./treasureWriter.js')>();
   return { ...actual, upsertVenueTreasures: vi.fn(actual.upsertVenueTreasures) };
 });
+// It takes back every question of the source, those that are not the fixture's too.
+vi.mock('../../../db/unplacedWorkWriter.js', () => ({ writeUnplacedWorks: vi.fn(async () => ({ asked: 0, withdrawn: 0 })) }));
 vi.mock('../commonsCredits.js', () => ({ creditsForRun: vi.fn().mockResolvedValue(new Map()) }));
 
 import { pool } from '../../../db/index.js';
@@ -147,7 +149,7 @@ async function run(
   vi.mocked(wikidataRunDoor).mockResolvedValue(sparql);
   vi.mocked(unreadOnSubset).mockResolvedValue(unread.map((venue) => ({ externalId: qidOf(venue), name: venue })));
   vi.mocked(collectTier1Museums).mockResolvedValue({
-    fetched: 4, filtered: [], refusedContents: [], diff: { moved: [], gained: [], lost: [], dropped: [] }, replaced: [], ...collected,
+    fetched: 4, filtered: [], refusedContents: [], diff: { moved: [], gained: [], lost: [], dropped: [] }, replaced: [], unplacedWorks: [], ...collected,
   });
   const log = (await pool.query<{ id: number }>(
     `INSERT INTO experience_sync_logs (source_id, status, started_at, mode) VALUES ($1, 'running', NOW(), 'live') RETURNING id`,

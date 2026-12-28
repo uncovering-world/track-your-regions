@@ -118,6 +118,26 @@ describe('collectTier1Museums', () => {
     expect(out.items.find((i) => i.qid === 'Q900401')?.details?.articleUrl).toBeNull();
   });
 
+  it('keeps its museums where the works placed nowhere cannot be read, and says it does not know them (#1751)', async () => {
+    const sparql = makeSparql();
+    const quiet = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    let refused = 0;
+    const world = vi.fn(async (query: string): Promise<SparqlBinding[]> => {
+      if (!query.includes('{ ?e wdt:P625 ?coord } UNION')) return sparql(query);
+      refused += 1;
+      throw new Error('the query service is out');
+    });
+    const collect = (door: SparqlFn, checkCancel?: () => void) =>
+      collectTier1Museums({ sparql: door, previousPlacements: {}, museumClasses: MUSEUM_CLASSES, checkCancel });
+    const out = await collect(world as unknown as SparqlFn);
+    expect(refused).toBe(1);
+    expect(out.unplacedWorks).toBeNull();
+    expect(out.items).toHaveLength((await collect(sparql)).items.length);
+    // A run its admin stopped at that question is stopped, not finished without it.
+    await expect(collect(world as unknown as SparqlFn, () => { if (refused > 1) throw new Error('Sync cancelled'); })).rejects.toThrow('Sync cancelled');
+    quiet.mockRestore();
+  });
+
   it('records why a venue an iconic work named was dropped', async () => {
     const out = await run();
 
