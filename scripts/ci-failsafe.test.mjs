@@ -90,17 +90,17 @@ const LINT_JOB = 'check';
  * setup steps — `Setup Python`, `Install backend dependencies`,
  * `Install frontend dependencies`, `Install shared package dependencies`
  * (ADR-0065), `Set up cv-python venv` — the security job's two scans,
- * `Semgrep SAST (Node)` and `Semgrep SAST (Python)`, the smoke job's
- * `Run the database-backed backend specs` (#522), and the unit job's install
- * and run steps of each Node lane (#1378). The API contract lane is a job of
- * its own (#2219), started on a job-level key, so no step of it is guarded.
+ * `Semgrep SAST (Node)` and `Semgrep SAST (Python)`, and the unit job's install
+ * and run steps of each Node lane (#1378). The API contract lane (#2219) and the
+ * database-backed specs (#3784) are jobs of their own, started on job-level
+ * keys, so no step of them is guarded.
  *
  * This is a property of the workflow rather than of the map: nothing in
  * `gates.mjs` says how many steps of a job install a toolchain, so the number
  * is stated here. A step that quietly loses its condition, or one added
  * without it, moves it.
  */
-const GUARDED_STEPS = 12;
+const GUARDED_STEPS = 11;
 
 function readWorkflow() {
   if (!existsSync(WORKFLOW)) {

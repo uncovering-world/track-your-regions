@@ -1,7 +1,7 @@
 # ADR-0063: SQL whose correctness is a row set is tested on PostgreSQL
 
 **Date:** 2026-09-21
-**Status:** Accepted
+**Status:** Accepted — decision 4 narrowed by [ADR-0348](0348-the-database-specs-run-in-a-ci-job-of-their-own.md)
 
 ---
 

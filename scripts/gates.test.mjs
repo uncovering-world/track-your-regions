@@ -141,7 +141,7 @@ describe('what a change asks for', () => {
     const out = outputs(['frontend/src/a.tsx']);
     expect(out.job_test_backend).toBe('true');
     expect(out.job_test_frontend).toBe('true');
-    expect(out.job_test_db).toBe('false');
+    expect(out.job_db_specs).toBe('false');
     expect(out.job_api_contract).toBe('false');
   });
 
@@ -566,7 +566,7 @@ describe('the CI outputs', () => {
     'job_security_python',
     'job_trivy',
     'job_smoke',
-    'job_test_db',
+    'job_db_specs',
     'job_api_contract',
     'job_perf',
     'job_sql_db',
@@ -627,7 +627,6 @@ describe('the CI outputs', () => {
     expect(Object.keys(sample).sort()).toEqual(INPUTS.map((input) => input.id).sort());
 
     const steps = {
-      job_smoke: ['job_test_db'],
       job_test: ['job_test_backend', 'job_test_frontend'],
       job_security: ['job_security_node', 'job_security_python'],
     };

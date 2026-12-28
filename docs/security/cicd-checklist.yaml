@@ -27,7 +27,7 @@ items:
     merge_checks:
       status: partial
       issue: "#2898"
-      notes: "A merge goes through the merge queue, which rebases and runs the nine required checks on the commit it merges; its ruleset has no bypass actor (R/rulesets: bypass_actors empty). Force pushes and deletion of main are off, history is linear and every conversation must be resolved. The older branch protection beside it does not bind an admin (R/branches/main/protection: enforce_admins false), and coding sessions act under the maintainer's admin login, so the same login could switch the ruleset off."
+      notes: "A merge goes through the merge queue, which rebases and runs the required checks (docs/tech/gates.md § Before merging) on the commit it merges; its ruleset has no bypass actor (R/rulesets: bypass_actors empty). Force pushes and deletion of main are off, history is linear and every conversation must be resolved. The older branch protection beside it does not bind an admin (R/branches/main/protection: enforce_admins false), and coding sessions act under the maintainer's admin login, so the same login could switch the ruleset off."
     human_review:
       status: partial
       issue: "#2901"
