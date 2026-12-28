@@ -92,6 +92,8 @@ export const OUTSIDE = {
   },
   getExperiencesCommemoratesSearch: { service: 'Wikidata', caller: 'curator', parameters: () => ({ 'query.q': 'Napoleon' }) },
   getExperiencesReviewUnplacedWorksVenues: { service: 'Wikidata', caller: 'curator', parameters: () => ({ 'query.q': 'Courtauld Gallery' }) },
+  getExperiencesByIdWorksSearch: { service: 'Wikidata', caller: 'curator', parameters: () => ({ 'path.id': FIXTURE_PLACE_ID, 'query.q': 'Mona Lisa' }) },
+  getExperiencesByIdWorksItemsByItem: { service: 'Wikidata and Wikimedia Commons', caller: 'curator', parameters: () => ({ 'path.id': FIXTURE_PLACE_ID, 'path.item': 'Q12418' }) },
   getExperiencesByIdWebsiteChecks: { service: "the websites a place names", caller: 'curator', parameters: () => ({ 'path.id': FIXTURE_PLACE_ID }) },
   getExperiencesByIdPictureClasses: { service: 'Wikimedia Commons', caller: 'curator', parameters: () => ({ 'path.id': FIXTURE_PLACE_ID }) },
   getExperiencesByIdNearbyPictures: { service: 'Wikimedia Commons', caller: 'curator', parameters: () => ({ 'path.id': FIXTURE_PLACE_ID }) },

@@ -84,6 +84,7 @@ const DATED_APART: Readonly<Record<string, string>> = {
   'POST /:id/past-positions': 'A past position is a point on the map with its days (#2893)',
   'PATCH /:id/edit': "A life at a place is saved with its marker's list as a whole, which names the place (#3325)",
   'PATCH /:id/works/:treasureId/edit': 'When a work was made is one date of the work, not periods of the place (#2651)',
+  'POST /:id/works': 'A work added by hand comes with when it was made, one date of the work, not periods of the place (#3741)',
 };
 
 /** The mutating routes under a place whose body states a year or a month, `dated-facts` aside. */

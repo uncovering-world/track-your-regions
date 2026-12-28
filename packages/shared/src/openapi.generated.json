@@ -19033,6 +19033,193 @@
         }
       }
     },
+    "/api/experiences/{id}/works/search": {
+      "get": {
+        "operationId": "getExperiencesByIdWorksSearch",
+        "summary": "Find a work to add to a place, in the catalogue and on Wikidata, by its name, id or link",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 200,
+              "allOf": [
+                {
+                  "pattern": "^[^\\u0000]*$"
+                },
+                {
+                  "pattern": "^\\s*\\S[\\s\\S]*\\S\\s*$"
+                }
+              ]
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkCandidates"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/works/items/{item}": {
+      "get": {
+        "operationId": "getExperiencesByIdWorksItemsByItem",
+        "summary": "Read what Wikidata says of a work a curator is about to add to a place",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "item",
+            "schema": {
+              "type": "string",
+              "pattern": "^Q[1-9]\\d{0,11}$"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkItemFacts"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/works": {
+      "post": {
+        "operationId": "postExperiencesByIdWorks",
+        "summary": "Add a work to a place: one the catalogue holds, one Wikidata knows, or one typed in",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddWorkBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkAdded"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/experiences/{id}/view-suggestions": {
       "post": {
         "operationId": "postExperiencesByIdViewSuggestions",
@@ -21630,6 +21817,141 @@
           "visits",
           "date"
         ]
+      },
+      "AddWorkBody": {
+        "type": "object",
+        "properties": {
+          "treasureId": {
+            "description": "A work the catalogue holds. Nothing else is sent with it.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          },
+          "item": {
+            "description": "A Wikidata item. The fields sent with it are the ones the curator changed.",
+            "type": "string",
+            "pattern": "^Q[1-9]\\d{0,11}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "artists": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "attributedArtists": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "made": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 31
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "kept": {
+                    "description": "This end is as it was: it keeps its century or its \"about\".",
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "until": {
+                    "description": "The last date, only where the work is dated to a range.",
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "kept": {
+                        "description": "This end is as it was: it keeps its century or its \"about\".",
+                        "type": "boolean",
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "imageUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
       },
       "AddableKind": {
         "type": "object",
@@ -61446,12 +61768,131 @@
         "additionalProperties": false,
         "description": "A part whose line the list withdrew, waiting on its own verdict."
       },
+      "WorkAdded": {
+        "type": "object",
+        "properties": {
+          "treasureId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "treasureId",
+          "name"
+        ],
+        "additionalProperties": false,
+        "description": "A work added to a place by hand (#3741)."
+      },
       "WorkArticle": {
         "description": "The Wikipedia article a work links, as the last works run chose it (#1608, #2717): English where it has one, else in another edition, which its host names. Null where it has none or no run has read it.",
         "type": [
           "string",
           "null"
         ]
+      },
+      "WorkCandidates": {
+        "type": "object",
+        "properties": {
+          "held": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "treasureId": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "makers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "item": {
+                  "description": "Its Wikidata item; null for a work a curator typed in.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "shownAt": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The places it is at now, by name."
+                },
+                "here": {
+                  "type": "boolean",
+                  "description": "Already among the works of the place asked about."
+                }
+              },
+              "required": [
+                "treasureId",
+                "name",
+                "type",
+                "makers",
+                "item",
+                "shownAt",
+                "here"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The works the catalogue holds by that name, the best known first."
+          },
+          "items": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item": {
+                      "type": "string",
+                      "description": "The Wikidata item: \"Q12418\", the Mona Lisa."
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "item",
+                    "label",
+                    "description"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the name finds on Wikidata and the catalogue does not hold as a work; null where Wikidata did not answer."
+          }
+        },
+        "required": [
+          "held",
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "The works a name finds, for a curator who adds one to a place (#3741)."
       },
       "WorkEditResult": {
         "type": "object",
@@ -61497,6 +61938,72 @@
         ],
         "additionalProperties": false,
         "description": "What a curator's correction to a work did."
+      },
+      "WorkItemFacts": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "What Wikidata says it is: \"statue\"."
+          },
+          "makers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "attributedMakers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Those of them held by attribution alone."
+          },
+          "made": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MadeDate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "imageUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "imageCredit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageCredit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "item",
+          "name",
+          "type",
+          "makers",
+          "attributedMakers",
+          "made",
+          "imageUrl",
+          "imageCredit"
+        ],
+        "additionalProperties": false,
+        "description": "What Wikidata says of one work, for the form a curator adds it with (#3741)."
       },
       "WorkLeft": {
         "type": "object",

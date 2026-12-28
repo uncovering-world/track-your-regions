@@ -13163,6 +13163,126 @@ export interface UnplacedWorkAnswered {
   placeName: string | null;
 }
 
+export type WorkCandidatesHeldItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  treasureId: number;
+  name: string;
+  type: string;
+  makers: string[];
+  /**
+     * Its Wikidata item; null for a work a curator typed in.
+     * @nullable
+     */
+  item: string | null;
+  /** The places it is at now, by name. */
+  shownAt: string[];
+  /** Already among the works of the place asked about. */
+  here: boolean;
+};
+
+/**
+ * What the name finds on Wikidata and the catalogue does not hold as a work; null where Wikidata did not answer.
+ */
+export type WorkCandidatesItems = ({
+  /** The Wikidata item: "Q12418", the Mona Lisa. */
+  item: string;
+  label: string;
+  /** @nullable */
+  description: string | null;
+})[] | null;
+
+/**
+ * The works a name finds, for a curator who adds one to a place (#3741).
+ */
+export interface WorkCandidates {
+  /** The works the catalogue holds by that name, the best known first. */
+  held: WorkCandidatesHeldItem[];
+  /** What the name finds on Wikidata and the catalogue does not hold as a work; null where Wikidata did not answer. */
+  items: WorkCandidatesItems;
+}
+
+/**
+ * What Wikidata says of one work, for the form a curator adds it with (#3741).
+ */
+export interface WorkItemFacts {
+  item: string;
+  name: string;
+  /** What Wikidata says it is: "statue". */
+  type: string;
+  makers: string[];
+  /** Those of them held by attribution alone. */
+  attributedMakers: string[];
+  made: MadeDate | null;
+  /** @nullable */
+  imageUrl: string | null;
+  imageCredit: ImageCredit | null;
+}
+
+/**
+ * The last date, only where the work is dated to a range.
+ */
+export type AddWorkBodyMadeUntil = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** This end is as it was: it keeps its century or its "about". */
+  kept?: true;
+};
+
+export type AddWorkBodyMade = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** This end is as it was: it keeps its century or its "about". */
+  kept?: true;
+  /** The last date, only where the work is dated to a range. */
+  until?: AddWorkBodyMadeUntil;
+} | null;
+
+export interface AddWorkBody {
+  /**
+     * A work the catalogue holds. Nothing else is sent with it.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  treasureId?: number;
+  /**
+     * A Wikidata item. The fields sent with it are the ones the curator changed.
+     * @pattern ^Q[1-9]\d{0,11}$
+     */
+  item?: string;
+  name?: string;
+  /** @maxItems 20 */
+  artists?: string[];
+  /** @maxItems 20 */
+  attributedArtists?: string[];
+  made?: AddWorkBodyMade;
+  imageUrl?: string;
+}
+
+/**
+ * A work added to a place by hand (#3741).
+ */
+export interface WorkAdded {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  treasureId: number;
+  name: string;
+}
+
 export type ViewSuggestionsSuggestionsItemField = typeof ViewSuggestionsSuggestionsItemField[keyof typeof ViewSuggestionsSuggestionsItemField];
 
 
@@ -16276,6 +16396,14 @@ export type GetExperiencesByIdPartItemsByRecordIdPreviewParams = {
 };
 
 export type GetExperiencesReviewUnplacedWorksVenuesParams = {
+  /**
+   * @minLength 2
+   * @maxLength 200
+   */
+  q: string;
+};
+
+export type GetExperiencesByIdWorksSearchParams = {
   /**
    * @minLength 2
    * @maxLength 200
@@ -23099,6 +23227,107 @@ return apiFetch<UnplacedWorkAnswered>(getPostExperiencesReviewUnplacedWorksByIte
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(unplacedWorkAnswerBody)
+  }
+);}
+
+
+
+export const getGetExperiencesByIdWorksSearchUrl = (id: number,
+    params: GetExperiencesByIdWorksSearchParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/experiences/${encodeURIComponent(String(id))}/works/search?${stringifiedParams}` : `/api/experiences/${encodeURIComponent(String(id))}/works/search`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Find a work to add to a place, in the catalogue and on Wikidata, by its name, id or link
+ */
+export const getExperiencesByIdWorksSearch = async (id: number,
+    params: GetExperiencesByIdWorksSearchParams, options?: Parameters<typeof apiFetch>[1]): Promise<WorkCandidates> => {
+
+  return apiFetch<WorkCandidates>(getGetExperiencesByIdWorksSearchUrl(id,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getGetExperiencesByIdWorksItemsByItemUrl = (id: number,
+    item: string,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/works/items/${encodeURIComponent(String(item))}`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Read what Wikidata says of a work a curator is about to add to a place
+ */
+export const getExperiencesByIdWorksItemsByItem = async (id: number,
+    item: string, options?: Parameters<typeof apiFetch>[1]): Promise<WorkItemFacts> => {
+
+  return apiFetch<WorkItemFacts>(getGetExperiencesByIdWorksItemsByItemUrl(id,item),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getPostExperiencesByIdWorksUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/works`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Add a work to a place: one the catalogue holds, one Wikidata knows, or one typed in
+ */
+export const postExperiencesByIdWorks = async (id: number,
+    addWorkBody: AddWorkBody, options?: Parameters<typeof apiFetch>[1]): Promise<WorkAdded> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<WorkAdded>(getPostExperiencesByIdWorksUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(addWorkBody)
   }
 );}
 

@@ -10,7 +10,8 @@
  * row, or a curator would look at one line and publish onto another. One
  * rule, here, for both.
  *
- * A work is its Wikidata id, `NOT NULL UNIQUE` on `treasures.external_id`, so
+ * A work is its Wikidata id, or the id it got as a curator typed it in,
+ * `NOT NULL UNIQUE` on `treasures.external_id`, so
  * the reference is the whole answer; the link to this experience is asked for
  * beside it so a request cannot reach a work this object does not hold. A
  * list line is its part's record in the site (ADR-0198), and a reference is
