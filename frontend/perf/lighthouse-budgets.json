@@ -16,13 +16,13 @@
             "maxNumericValue": 84
           }
         ],
-        "requests-except:openstreetmap.org:size": [
+        "requests-except:openfreemap.org:size": [
           "error",
           {
             "maxNumericValue": 880000
           }
         ],
-        "requests-except:openstreetmap.org:count": [
+        "requests-except:openfreemap.org:count": [
           "error",
           {
             "maxNumericValue": 84
@@ -51,7 +51,7 @@
     {
       "url": "http://frontend:5173/discover/wv/{worldView}",
       "assertions": {
-        "requests-except:openstreetmap.org:count": [
+        "requests-except:openfreemap.org:count": [
           "error",
           {
             "maxNumericValue": 38
@@ -99,13 +99,13 @@
             "maxNumericValue": 0.02
           }
         ],
-        "requests-except:openstreetmap.org:size": [
+        "requests-except:openfreemap.org:size": [
           "error",
           {
             "maxNumericValue": 812000
           }
         ],
-        "requests-except:openstreetmap.org:count": [
+        "requests-except:openfreemap.org:count": [
           "error",
           {
             "maxNumericValue": 57
@@ -162,13 +162,13 @@
             "maxNumericValue": 2500
           }
         ],
-        "requests-except:openstreetmap.org:size": [
+        "requests-except:openfreemap.org:size": [
           "error",
           {
             "maxNumericValue": 812000
           }
         ],
-        "requests-except:openstreetmap.org:count": [
+        "requests-except:openfreemap.org:count": [
           "error",
           {
             "maxNumericValue": 57
@@ -231,13 +231,13 @@
         "maxNumericValue": 67
       }
     ],
-    "requests-except:openstreetmap.org:size": [
+    "requests-except:openfreemap.org:size": [
       "error",
       {
         "maxNumericValue": 715000
       }
     ],
-    "requests-except:openstreetmap.org:count": [
+    "requests-except:openfreemap.org:count": [
       "error",
       {
         "maxNumericValue": 54

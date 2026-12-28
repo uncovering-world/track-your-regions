@@ -58,8 +58,8 @@ export default defineConfig({
     // retry absorbed it and the run reported the spec as flaky, which is
     // the outcome that window is now allowed to have.
     actionTimeout: 15000,
-    // No spec asks OpenStreetMap's tile servers (#2351): the OSMF tile policy
-    // does not allow headless bots, so their hosts do not resolve here and the
+    // No spec asks the basemap's servers (#2351): their hosts, listed in
+    // `tests/unservedBasemap.mjs`, do not resolve here and the
     // maps draw the regions over an empty background.
     launchOptions: { args: [NO_UNSERVED_BASEMAP_FLAG] },
   },

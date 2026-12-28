@@ -213,7 +213,7 @@ function resolveTarget(lhr, key, check) {
 
 /**
  * What a page fetched from everyone but one host. A region page pulls the
- * OpenStreetMap basemap, whose tiles are a public server's rendering rather
+ * basemap, whose tiles are a public server's rendering rather
  * than anything the repository decides (#651), so these pages gate their bytes
  * without the basemap and read the total. The measurements are in #669 and
  * #1842. A preflight is left out too: it carries no body, and the resource

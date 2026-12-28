@@ -83,7 +83,7 @@ await assertProductionBuild(urls[0]);
 const manifest = [];
 const assertionResults = [];
 
-// No run asks OpenStreetMap's tile servers (#2351): the basemap's requests fail
+// No run asks the basemap's servers (#2351, `tests/unservedBasemap.mjs`): the basemap's requests fail
 // on the machine, so every count and byte line below reads a page without them.
 const chrome = await launch({
   chromeFlags: withoutUnservedBasemap(budgets.chromeFlags ?? ['--headless=new']),

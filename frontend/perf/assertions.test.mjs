@@ -220,10 +220,10 @@ describe('gotSuccessfulRequestMatching', () => {
   });
 
   it('does not count a preflight, a failed request, or no request at all', () => {
-    // The worker-dead shape of #849: the basemap's PNGs arrive, the API
+    // The worker-dead shape of #849: the basemap's tiles arrive, the API
     // answers, and no tile function is ever asked for.
     const noTiles = report([
-      { url: 'https://tile.openstreetmap.org/1/0/0.png', statusCode: 200 },
+      { url: 'https://tiles.openfreemap.org/planet/20261220_080001_pt/1/0/0.pbf', statusCode: 200 },
       { url: 'http://backend:3001/api/world-views/9001/regions/root', statusCode: 200 },
     ]);
     expect(gotSuccessfulRequestMatching(noTiles, '/tile_world_view_all_leaf_regions/')).toBe(false);
@@ -243,8 +243,8 @@ describe('requests-except', () => {
             { url: 'http://frontend:5173/assets/index.js', resourceType: 'Script', transferSize: 500000 },
             { url: 'http://backend:3001/api/experiences/by-region/9001?limit=5000', resourceType: 'Fetch', transferSize: 4000 },
             { url: 'http://backend:3001/api/experiences/by-region/9001?limit=5000', resourceType: 'Preflight', transferSize: 0 },
-            { url: 'https://tile.openstreetmap.org/12/2200/1300.png', resourceType: 'Image', transferSize: 30000 },
-            { url: 'https://a.tile.openstreetmap.org/12/2201/1300.png', resourceType: 'Image', transferSize: 31000 },
+            { url: 'https://tiles.openfreemap.org/planet/20261220_080001_pt/12/2200/1300.pbf', resourceType: 'Fetch', transferSize: 30000 },
+            { url: 'https://a.tiles.openfreemap.org/planet/20261220_080001_pt/12/2201/1300.pbf', resourceType: 'Fetch', transferSize: 31000 },
           ],
         },
       },
@@ -255,22 +255,22 @@ describe('requests-except', () => {
     const results = evaluateAssertions(
       report,
       {
-        'requests-except:openstreetmap.org:size': ['error', { maxNumericValue: 510000 }],
-        'requests-except:openstreetmap.org:count': ['error', { maxNumericValue: 2 }],
+        'requests-except:openfreemap.org:size': ['error', { maxNumericValue: 510000 }],
+        'requests-except:openfreemap.org:count': ['error', { maxNumericValue: 2 }],
       },
       URL,
     );
     expect(results.map((r) => [r.auditProperty, r.actual, r.passed])).toEqual([
-      ['except openstreetmap.org:size', 504000, true],
-      ['except openstreetmap.org:count', 2, true],
+      ['except openfreemap.org:size', 504000, true],
+      ['except openfreemap.org:count', 2, true],
     ]);
   });
 
   it('refuses a measure it does not know, and a report without the audit', () => {
-    const [unknown] = evaluateAssertions(report, { 'requests-except:openstreetmap.org:time': ['error', { maxNumericValue: 1 }] }, URL);
+    const [unknown] = evaluateAssertions(report, { 'requests-except:openfreemap.org:time': ['error', { maxNumericValue: 1 }] }, URL);
     expect(unknown.passed).toBe(false);
     expect(unknown.message).toMatch(/unknown measure/);
-    const [missing] = evaluateAssertions({ audits: {} }, { 'requests-except:openstreetmap.org:size': ['error', { maxNumericValue: 1 }] }, URL);
+    const [missing] = evaluateAssertions({ audits: {} }, { 'requests-except:openfreemap.org:size': ['error', { maxNumericValue: 1 }] }, URL);
     expect(missing.passed).toBe(false);
     expect(missing.message).toMatch(/network-requests not in report/);
   });
