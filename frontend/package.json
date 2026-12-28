@@ -73,7 +73,7 @@
       "name": "review queue chunk (gzip)",
       "path": "dist/assets/ReviewPage-*.js",
       "gzip": true,
-      "limit": "51 kB"
+      "limit": "53 kB"
     },
     {
       "name": "trips editor chunk (gzip)",

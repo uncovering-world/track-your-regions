@@ -41,8 +41,10 @@ describe('the card of a work no museum is known to show', () => {
     draw();
     fireEvent.click(button('At a museum or place'));
     expect(button('Save')).toBeDisabled();
+    expect(screen.queryByText(/Visitors see it/)).not.toBeInTheDocument();
     typeName('Trinity');
     fireEvent.click(await screen.findByText('library in Dublin · in the catalogue'));
+    expect(screen.getByText(/Visitors see it/)).toBeInTheDocument();
     fireEvent.click(button('Save: shown at Old Library'));
     await waitFor(() => expect(api.answerUnplacedWork).toHaveBeenCalledWith('Q204221', { answer: 'shown_at', venue: 'Q258465' }));
   });
