@@ -15004,7 +15004,8 @@ Only an admin or a curator of every region, or of the source that collected it, 
   work, is refused (409).
 
 **A work added by hand** (#3741) — three requests under `/:id/works` (`workAddition.ts`): a search
-over the catalogue and Wikidata, one item's facts, and the addition. They are for a work no source
+over the catalogue and Wikidata, one item's facts, and the addition. The *Works* section of the
+place's `CurationDialog` (`AddWork`) sends them. They are for a work no source
 places there, such as the statues of Rahotep and Nofret in Cairo. The addition writes through `hangWork` (`workPlacement.ts`), as the answer above does, so the placement,
 the log's `work_placed`, what a run may not do to it and how it is taken back are the same.
 
@@ -15019,10 +15020,10 @@ the log's `work_placed`, what a run may not do to it and how it is taken back ar
   just written itself (`followCuratorWorks`, `museum/curatorWorks.ts`), through the source's own door,
   50 a question, and nothing is asked where there are none. The local Wikidata copy keeps these items
   from its next build on (`itemsAsked`); until then the log names those not answered for. They are written
-  through the gate every work goes through (`rewriteStoredWorks`): a claimed field stays, a curated
-  source's change waits for a curator goes when Wikidata takes it back, and is not asked while
-  an earlier run's question about another part of the place is open (`settlePartialRead`); the type, the link and
-  its placement are not touched. What changed joins the run's row of the place
+  through the gate every work goes through (`rewriteStoredWorks`): a claimed field stays, and
+  a curated source's change waits for a curator. That question goes when Wikidata takes the change back,
+  and it is not asked while an earlier run's question about another part of the place is open
+  (`settlePartialRead`). The type, the link and its placement are not touched. What changed joins the run's row of the place
   (`recordAfterItemsOutcomes`).
 
 **Pinned answers** (#1369) — every admission pin in the caller's scope, read by
