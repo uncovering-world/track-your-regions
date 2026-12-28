@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
-import { verifyAccessToken, updateUserLastSeen } from '../services/authService.js';
+import { verifyAccessToken } from '../services/authService.js';
+import { markSeen } from '../services/lastSeen.js';
 import type { JWTPayload, UserRole } from '../types/auth.js';
 import { pool } from '../db/index.js';
 // =============================================================================
@@ -91,8 +92,7 @@ export function requireAuth(req: AuthenticatedRequest, res: Response, next: Next
     emailVerified: false,
   };
 
-  // Update last seen (fire and forget)
-  updateUserLastSeen(payload.sub).catch(() => {});
+  markSeen(payload.sub);
 
   next();
 }
@@ -169,7 +169,7 @@ export function optionalAuth(req: AuthenticatedRequest, res: Response, next: Nex
         emailVerified: false,
       };
 
-      updateUserLastSeen(payload.sub).catch(() => {});
+      markSeen(payload.sub);
     }
   }
 

@@ -12,10 +12,10 @@ import type { Server } from 'node:http';
 import { request } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
+vi.mock('../services/lastSeen.js', () => ({ markSeen: vi.fn() }));
 vi.mock('../services/authService.js', async (original) => ({
   ...await original<typeof import('../services/authService.js')>(),
   verifyAccessToken: vi.fn(),
-  updateUserLastSeen: vi.fn().mockResolvedValue(undefined),
 }));
 vi.mock('../services/dumps/buildQueue.js', async (original) => ({
   ...await original<typeof import('../services/dumps/buildQueue.js')>(),

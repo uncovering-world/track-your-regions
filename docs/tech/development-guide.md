@@ -1260,7 +1260,7 @@ npm run dev:branch                   # the branch's backend read-only on 3091, i
 The backend runs against the stack's database in a read-only preview (`PREVIEW_READ_ONLY=1`,
 `backend/src/config/previewMode.ts`). It starts none of the boot's writers (`startBootWriters` in
 `backend/src/bootWriters.ts`), an authenticated request does not mark its account seen
-(`updateUserLastSeen`), and its pool opens every connection with
+(`markSeen`), and its pool opens every connection with
 `default_transaction_read_only` (`poolConfig` in `backend/src/db/index.ts`), so the database refuses a
 write whichever path sends it. A second backend that writes at boot would close the runs, builds and
 computations the stack's own processes are running, fail its imports, and drain the stack's

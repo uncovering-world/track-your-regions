@@ -7,9 +7,9 @@ import { AddressInfo } from 'node:net';
 vi.mock('../../db/index.js', () => ({
   pool: { query: vi.fn() },
 }));
+vi.mock('../../services/lastSeen.js', () => ({ markSeen: vi.fn() }));
 vi.mock('../../services/authService.js', () => ({
   verifyAccessToken: vi.fn(),
-  updateUserLastSeen: vi.fn().mockResolvedValue(undefined),
 }));
 
 import { pool } from '../../db/index.js';
