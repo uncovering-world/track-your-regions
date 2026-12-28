@@ -9,6 +9,7 @@ import atlasLayers from '../src/components/regionMap/AtlasLayers.tsx?raw';
 import playwrightConfig from '../playwright.config';
 import devicesRunner from '../perf/devices.mjs?raw';
 import lighthouseRunner from '../perf/lighthouse.mjs?raw';
+import useRunner from '../perf/use.mjs?raw';
 import {
   NO_UNSERVED_BASEMAP_FLAG, UNSERVED_BASEMAP_HOSTS, withoutUnservedBasemap,
 } from './unservedBasemap.mjs';
@@ -35,7 +36,7 @@ describe('the basemap no headless run asks', () => {
     }
   });
 
-  it.each([['Lighthouse', lighthouseRunner], ['devices', devicesRunner]])('is on the %s runner\'s browser', (_name, runner) => {
+  it.each([['Lighthouse', lighthouseRunner], ['devices', devicesRunner], ['use', useRunner]])('is on the %s runner\'s browser', (_name, runner) => {
     // A runner launches Chrome at import, so its launch is read rather than run.
     expect(runner).toMatch(/chromeFlags: withoutUnservedBasemap\(budgets\.chromeFlags/);
   });

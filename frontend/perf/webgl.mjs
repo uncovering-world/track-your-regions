@@ -18,3 +18,15 @@ const QUESTION = "Boolean(document.createElement('canvas').getContext('webgl2'))
 export function offersWebGL(port) {
   return evaluateInTab(port, QUESTION);
 }
+
+const RENDERER = `(() => {
+  const gl = document.createElement('canvas').getContext('webgl2');
+  const named = gl.getExtension('WEBGL_debug_renderer_info');
+  return gl.getParameter(named ? named.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
+})()`;
+
+/** What draws the maps in this browser, by its own name, and whether that is a program on the processor rather than a graphics chip. */
+export async function rendererOf(port) {
+  const name = await evaluateInTab(port, RENDERER);
+  return { name, isSoftware: /swiftshader|llvmpipe|softpipe|basic render/i.test(name) };
+}

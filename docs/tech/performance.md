@@ -25,6 +25,7 @@ ratchets instead of aspiring.
 | Backend latency | p50/p95/max of the hot read endpoints — the by-region experience reads, search and the Martin tile functions — and the bytes each one puts on the wire, in the encoding it puts them there in | — (a measurement, recorded here) | locally `npm run perf:api` against a stack holding the real catalogue — owed on a change to what the probe's reads reach: a module their import closure holds, the schema or the tiles (`npm run gates -- run stack` marks it `run here`; `docs/tech/gates.md` § The tiers lists what that is) |
 | Local run | all three, on the dev stack's production build and its real catalogue: the map view and Discover of the world view the database exposes, and a region's page and an open card in it | `frontend/perf/lighthouse-budgets.local.json` | locally `npm run perf:local` — owed on a change to a module a visitor's first load imports (the entry's imports, lazy ones included, short of the curator's and admin's screens) or to the build's configuration (`npm run gates -- run stack` marks it `run here`; `docs/tech/gates.md` § The tiers) |
 | Played devices | LCP, TBT, TTI, CLS and the bytes of the local run's pages, as on a fast desktop, an inexpensive phone and an inexpensive laptop | — (its figures warn; no gate asks for it) | by hand, `npm run perf:devices` (§ A slow phone and a slow laptop, played) |
+| The screen in use | how soon the map screen answers a click and the pointer, how evenly it moves, and the scripts that hold it up | — (its figures warn; no gate asks for it) | by hand, `npm run perf:use` (§ The map screen while it is used) |
 
 Both CI jobs are gates in the map, on the product's input classes (`backend`,
 `web`, `shared`, and for the Lighthouse lane the database, the tiles, the runner
@@ -288,9 +289,9 @@ probe).
 A selected region and an open card are addresses (#644), and both lanes
 load them as pages (#669): Europe and the Museo del Prado's card here, the
 fixture's region and card in CI. What a navigation
-still cannot show is the cost of the click itself, since Lighthouse's
-navigation mode measures page loads; #646 adds scenarios (timespans around
-scripted interactions) to it. Making the
+cannot show is the cost of the click itself, since Lighthouse's
+navigation mode measures page loads: that is `perf:use`'s (§ The map screen
+while it is used). Making the
 CI lane itself see production-like data — a scaled synthetic fixture on
 pull requests, the golden dump nightly — is #647.
 
@@ -424,6 +425,132 @@ for these profiles are #3718's.
   without a browser that uses a chip. Two versions that draw the same map can
   be compared. A version that draws more on the map can't be judged here.
 - **Memory, heat and a battery saver**, which slow a real phone further.
+
+## The map screen while it is used
+
+`npm run perf:use` (`frontend/perf/use.mjs`) plays a traveller at the map screen and measures how it
+answers. A page that opens fast can still light a row late or move in jerks, and no other tier sees that.
+
+| Page | What is played | With what on the map |
+|---|---|---|
+| `world`, `/wv/2` | the pointer over the regions' list, over the map and over the dots; the map dragged and zoomed; a kind chosen | the shading that shows where places are many, nothing, the dots |
+| `region`, `/wv/2/r/2428`, Europe with 5,000 places listed | the same, the *Places* tab opened, the pointer over the places, their list scrolled, a place opened and closed | nothing, the shading, the dots, an open place |
+| `city`, `/wv/2/r/2459`, Vienna | the same | nothing, the dots, the streets and buildings close by, an open place |
+
+The steps are `frontend/perf/useScenarios.mjs`. The dev stack's frontend has to be in its production shape
+already, or `--new` names a branch's build:
+
+```bash
+npm run perf:use                                                 # every page, 5 runs each
+npm run perf:use -- --pages city --profile laptop                # one page, on a processor slowed to an inexpensive laptop's
+npm run perf:use -- --old http://localhost:5182 --new http://localhost:5181   # two versions, in alternating runs
+```
+
+`--world-view`, `--region` and `--city` name another database's pages, and `--dots 12,48` the longitude
+and latitude where the dots of the world and of the region are pointed at: another region needs a point inside it. The two versions are served as
+§ A slow phone and a slow laptop, played says, and the words *apart* and *overlap* mean what they mean
+there. The machine's `benchmarkIndex` is printed first and held as it is there too: a round on a machine that has become slower or faster by more than 15 % is named as not measured. Every run is kept in
+`frontend/lighthouse-report/use/runs.json`.
+
+**What each figure is.** All input is real: the browser gets it as it gets a mouse's.
+
+| Figure | Of | Counted |
+|---|---|---|
+| next paint (INP) | a click | the browser's own Event Timing: the longest of the click's events, from the input to the next paint. It counts in steps of 8 ms and reports nothing under 16, which is written as 16 |
+| its own code | a click | the part of that until the page's handlers were done |
+| what was asked for is there | a click | to the frame that shows the list, the place's page or the chosen kind |
+| row lit, lit on the map, card there | the pointer | from the pointer's event to the frame that shows the lit row, the ring or the lit region on the map, the card. The middle of twelve moves a run; an answer that never came counts as the slowest, and the runner says how many there were. INP leaves hovering out ([web.dev](https://web.dev/articles/inp)). The card fades in for a quarter of a second after that frame, on purpose |
+| script a frame | a movement | the processor time the page's main thread gives to script, style and layout, over the frames that came. Waiting is not in it |
+| 95 of 100 frames within, late frames | a movement | the time between frames. One is late past 25 ms, when a 60 Hz screen has missed at least one |
+| frames over 50 ms, and those with over 50 ms of script | a movement | Chrome's [Long Animation Frames](https://developer.chrome.com/docs/web-platform/long-animation-frames) |
+
+Under each table stand the scripts of the long frames, by the time they took a run. They are named by
+source file where the build is served with its source maps, and by built file elsewhere:
+
+```bash
+cd frontend && VITE_API_URL=http://localhost:5181 VITE_MARTIN_URL=http://localhost:5181/tiles npx vite build --config vite.branch.config.ts --sourcemap
+npx vite preview --config vite.branch.config.ts
+```
+
+**The map's own frames need a graphics chip.** The browser this command starts has none: the processor
+draws the map, many times slower than a traveller's chip. So of a movement during which the map was drawn
+it prints the script's part alone, marked *script part only*, and leaves the frames out. The next paint after a
+click waits for that drawing too, and is too high wherever the map changes with it. *Its own code* is not. In the list of
+long frames a script of MapLibre's may be waiting for the drawing rather than working.
+
+Somebody at a computer with a chip starts a browser there, and the command uses it. It opens a private
+window of its own and closes only that:
+
+```bash
+google-chrome --remote-debugging-port=9222 --user-data-dir="$(mktemp -d)"
+npm run perf:use -- --connect 9222
+```
+
+The window has to stay in sight, or the browser stops drawing. The first lines say what draws the map, by
+its own name, and with a chip every figure is printed. No agent and no lane starts such a browser.
+
+**What stands in for others' servers.** The photographs and the streets are drawn by the runner itself
+(`frontend/perf/outside.mjs`), so a run asks neither Wikimedia nor OpenFreeMap (#2351), and every run
+gets the same. The photographs have the size asked for. The city is a plan of square blocks with 2,048 buildings a tile
+(`frontend/perf/streetTiles.mjs`), a round number and not a measured one: two versions can be compared on it, and what
+a real city's streets cost is not measured. The rest comes from the dev stack: its catalogue, its regions, the relief. A page is opened
+only once the reads of the last minute leave it room under the backend's limit, so five runs of one page
+take about ten minutes.
+
+**Why not Lighthouse's timespans.** Lighthouse can judge a stretch of time between two moments instead of a
+page load ([user flows](https://web.dev/articles/lighthouse-user-flows)), and gives INP, blocking time and
+layout shift for it. It has nothing for a hover or for the time between frames, which are most of what is
+asked here, and it is driven through Puppeteer, a second browser library beside the Playwright of the smoke
+lane. So Playwright sends the input, and the browser's own observers are read directly.
+
+**What the first runs said** (2026-12-28, the machine the dev stack is on, `benchmarkIndex` 3 100–4 330, no graphics
+chip; one build of the branch, on the dev catalogue). Europe is ten runs, five of them as the "old" and five as the "new"
+version of the same build. The two came out as *overlap* on all 31 lines. The world is five runs.
+
+| Page | Map shows | Action | Figure | Median | Lowest–highest | Limit at the published value |
+|---|---|---|---|---|---|---|
+| Europe | nothing | go to the Places tab | next paint | 252 ms | 208–296 ms | warns: over 200 ms |
+| | | | its own code | 137 ms | 113–160 ms | warns: swings too far |
+| | shading | choose a kind | next paint | 236 ms | 176–288 ms | warns: over 200 ms |
+| | | | its own code | 60 ms | 57–75 ms | can block, 200 ms |
+| | | scroll the places | script a frame | 13.2 ms | 11.4–14.5 ms | warns: over 10 ms |
+| | dots | open a place | next paint | 208 ms | 184–256 ms | warns: over 200 ms |
+| | | | its own code | 155 ms | 141–198 ms | warns: swings too far |
+| | an open place | close the place | next paint | 56 ms | 32–56 ms | can block, 200 ms |
+| | all | row lit, the region lit on the map, card there | | 14–15 ms | 13–16 ms | can block, 100 ms |
+| | shading, dots | the ring on the map | | 30 ms | 29–31 ms | can block, 100 ms |
+| | all | sweep, drag, zoom | script a frame | 0.9–6.1 ms | 0.8–6.8 ms | can block, 10 ms |
+| World | shading | choose a kind | next paint | 56 ms | 56–64 ms | can block, 200 ms |
+| | all | row lit, lit on the map, card there | | 14–30 ms | 13–30 ms | can block, 100 ms |
+| | shading | zoom in and out | script a frame | 7.1 ms | 6.7–8.2 ms | can block, 10 ms |
+| | the rest | sweep, drag, zoom | script a frame | 1.0–5.3 ms | 1.0–5.5 ms | can block, 10 ms |
+| Vienna | nothing | go to the Places tab | next paint | 128 ms | 104–168 ms | warns: swings too far |
+| | dots, streets, an open place | choose a kind, open a place, close it | next paint | 56–72 ms | 32–72 ms | can block, 200 ms |
+| | all | row lit, lit on the map, card there | | 13–30 ms | 13–30 ms | can block, 100 ms |
+| | all | sweep, scroll, drag, zoom | script a frame | 0.7–4.6 ms | 0.7–4.7 ms | can block, 10 ms |
+
+**On an inexpensive laptop's processor** (`--profile laptop`, 2026-12-29, slowed 4.24 times, two runs) Europe is slow: the
+Places tab answers in 600 ms, a kind in 296 ms and a place opens in 748 ms, of which 625 ms is the page's own code. A row still
+lights in 44 ms. No browser with a chip has been measured.
+
+**A slower version is told apart.** The same build was played against itself with 25 ms of work added to every pointer move
+over a row (2026-12-29, Vienna, three runs a side). Every hover and sweep of the two
+lists came out as *apart*, 24 to 34 ms later or 10 to 12 ms a frame heavier. So did the own code of opening a place, which begins with
+the pointer moving onto its row. All the rest came out as *overlap*.
+
+**Which figures could stop a slower change, and which warn.** The value a limit would stand at is published for a
+visitor's sake and is never fitted to a result here:
+200 ms from a click to the next paint, and 500 ms for poor ([web.dev](https://web.dev/articles/inp)); 100 ms from an
+input to an answer that is seen, and 10 ms of work a frame, which leaves the browser 6 of a 60 Hz screen's 16
+([web.dev](https://web.dev/articles/rail)); 50 ms for a long frame. A figure *can block* when the highest run, with the
+whole distance from the lowest to the highest added on top, still lies under that value. An unchanged version then does
+not meet the limit by chance. Every other figure *warns*: it swings too far, it is over already, or nothing is
+published for it, as for the time until what was asked for is there. A figure that is over is a defect to repair
+(#3692), and the limit stays. Nothing blocks yet: the words are a proposal, and the command never fails for a figure.
+
+A limit at those values stops only a coarse slowdown: a row lit in 14 ms could take six times as long under it. A small
+one shows in the comparison of two versions. The hovers and the script of a movement lie so close together there that
+a few milliseconds more would come out as *apart*.
 
 ## Baseline
 
@@ -1977,10 +2104,8 @@ What the lane does not measure, by design or not yet:
   sees the shell. The local run sees the real catalogue on one machine;
   #647 brings production-like data to CI (a scaled fixture on pull
   requests, the golden dump nightly).
-- **The click itself.** Opening a continent, opening a card — the moments
-  the data cost is paid — are measured as page loads (#669); what a page load
-  cannot show is the cost of the transition, and #646 measures those as
-  scripted scenarios in the local run.
+- **The screen in use, in a gate.** A click, a hover and a drag are measured
+  by hand (§ The map screen while it is used), and no gate holds them yet.
 - **Whether the API is still compressed, in CI.** The fixture's responses
   are below the threshold either way, so removing the middleware would not
   move a single number in the CI lane. The backend's unit tests are what

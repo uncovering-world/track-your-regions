@@ -389,8 +389,8 @@ round trip. The test is what stops a parameter being added in one direction only
   part of the fixture's Testland Walls under its place's address, steps to the
   next place, and drops a `p` naming no place of the site.
 - The performance lane loads a region page and a card page as well as the map view and
-  Discover shells (#669, `docs/tech/performance.md` § The region and card pages); #646 and
-  #647 build on the same addresses.
+  Discover shells (#669, `docs/tech/performance.md` § The region and card pages), and
+  `perf:use` opens the same addresses to use the screen behind them; #647 builds on them too.
 
 ## What is not addressed
 
