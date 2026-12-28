@@ -24,7 +24,7 @@
 
 import type { ExpressionSpecification, FillLayerSpecification, LineLayerSpecification } from 'maplibre-gl';
 import type { DrawnGround } from '../../api/experiences';
-import { GROUND, OPEN_PLACE } from '../../theme/tokens';
+import { GROUND, OPEN_CASING, OPEN_PLACE } from '../../theme/tokens';
 
 /** The source both maps draw a place's ground from. */
 export const SOURCE_GROUND = 'exp-ground';
@@ -39,15 +39,13 @@ export const SOURCE_GROUND = 'exp-ground';
 export const GROUND_PROMOTE_ID = 'placeId';
 
 export const LAYER_GROUND_FILL = 'exp-ground-fill';
-export const LAYER_GROUND_EDGE = 'exp-ground-edge';
 export const LAYER_GROUND_LINE = 'exp-ground-line';
-const LAYER_GROUND_SELECTED_EDGE = 'exp-ground-selected-edge';
 const LAYER_GROUND_SELECTED_LINE = 'exp-ground-selected-line';
 
 /**
  * The layers a click or a hover on a place's ground answers on: inside the
- * outline, and on the line, the selected line's wider stroke included. The
- * edges are drawn over them and answer nothing of their own.
+ * outline, and on a street's band, the open street's included. The other
+ * layers are drawn with them and answer nothing of their own.
  */
 export const GROUND_LAYERS = [LAYER_GROUND_FILL, LAYER_GROUND_LINE, LAYER_GROUND_SELECTED_LINE] as const;
 
@@ -67,22 +65,43 @@ const AN_OUTLINE: ExpressionSpecification = ['all', ['==', ['get', 'shape'], 'ar
 const A_LINE: ExpressionSpecification = ['all', ['==', ['get', 'shape'], 'line'], FROM_ITS_ZOOM];
 
 /**
+ * From here in a city is read street by street, about 3 m of ground to a pixel
+ * in Vienna: a street is an ochre band over the street itself, and every area
+ * has its edge. Farther out a street and a small square are both soft (#3738).
+ */
+const NEAR = 14;
+
+/**
  * The selected place, marked on its own outline or line (#2763). From its zoom
  * the place is its ground and has no pin, so the selection's ring has nothing
  * to stand on (`sceneHighlightRingLayer` stops there, as the pin does): the
- * ground itself is drawn stronger, and over its neighbours.
+ * ground itself is drawn as open, and over its neighbours.
  */
 const SELECTED: ExpressionSpecification = ['==', ['get', 'selected'], true];
 
 /**
  * The place the pointer is on, or whose row in the list is hovered (#2772):
- * marked on its outline or line as a selected one is, with no ring at its
- * centre. A feature state rather than a property, so a hover writes one flag
- * to the map and rebuilds no source (`markHoveredGround`).
+ * drawn stronger where it lies, with no ring at its centre. A feature state
+ * rather than a property, so a hover writes one flag to the map and rebuilds no
+ * source (`markHoveredGround`).
  */
 const HOVERED: ExpressionSpecification = ['boolean', ['feature-state', 'hovered'], false];
 
-const IS_BEEN: ExpressionSpecification = ['in', ['get', 'color'], ['literal', [GROUND.light.been, GROUND.dark.been]]];
+/**
+ * A place the traveller has been to. Beside its green it has a mark for a
+ * reader who sees none: an edge twice as thick, or a line along a street's band.
+ */
+const IS_BEEN: ExpressionSpecification = ['==', ['get', 'been'], true];
+
+/**
+ * A square still small on screen from afar, its longer side under 64 pixels: a
+ * tone without an edge, as a street is a soft band there, since a fine line
+ * round so few pixels of a ragged square reads as a scribble. One the traveller
+ * has been to keeps its edge, which is what tells it.
+ */
+const IS_SOFT: ExpressionSpecification = [
+  'all', ['<', ['zoom'], NEAR], ['<', ['zoom'], ['+', ['get', 'fromZoom'], 2]], ['!', IS_BEEN], ['!', SELECTED],
+];
 
 /**
  * The order outlines are drawn in, within a layer: the selected place on top,
@@ -91,11 +110,37 @@ const IS_BEEN: ExpressionSpecification = ['in', ['get', 'color'], ['literal', [G
  */
 const SMALLER_ABOVE: ExpressionSpecification = ['case', SELECTED, 1, ['-', ['get', 'size']]];
 
+const COLOR: ExpressionSpecification = ['get', 'color'];
 /**
- * The wash inside an outline: a tenth of its colour, faint enough that the
- * basemap's own names are read inside Pompeii; a quarter for the open or the
- * hovered one, over an outline it overlaps. The colour rides on the feature, as
- * a pin's does.
+ * Round where a line turns and cut square where it ends: a street that forks is
+ * several pieces, and round ends over one another are a dark blot on a band
+ * that is seen through.
+ */
+const ROUND_TURNS = { 'line-join': 'round' } as const;
+
+/**
+ * How the open place's outline is drawn, here and where a place drawn as a pin
+ * shows its extent (`layers.ts`): a light tone, and an edge between two pale
+ * lines, as a pin stands on a white ring.
+ */
+export const OPEN_TONE = 0.24;
+export const OPEN_EDGE = { 'line-color': COLOR, 'line-width': 2 };
+export const OPEN_EDGE_CASING = { 'line-color': OPEN_CASING, 'line-width': 1, 'line-gap-width': 2 };
+
+/**
+ * What follows the width of a street's band: 4 px from afar, then about as wide
+ * as the map draws a main street. It widens where it turns ochre and not on the
+ * way there: a brown band of 7 px lies on a city like a stain.
+ */
+const alongBand = (at: (width: number) => number | ExpressionSpecification): ExpressionSpecification => [
+  'step', ['zoom'], at(4), NEAR, at(8), NEAR + 1, at(10), NEAR + 2, at(12),
+];
+const BAND = alongBand(width => width);
+
+/**
+ * The light tone inside an outline, faint enough that the map's own names are
+ * read inside Pompeii; stronger under the pointer. The colour rides on the
+ * feature, as a pin's does.
  */
 export const groundFillLayer: FillLayerSpecification = {
   id: LAYER_GROUND_FILL,
@@ -106,64 +151,100 @@ export const groundFillLayer: FillLayerSpecification = {
     'fill-sort-key': SMALLER_ABOVE,
   },
   paint: {
-    'fill-color': ['get', 'color'],
-    'fill-opacity': ['case', SELECTED, 0.25, HOVERED, 0.25, 0.1],
+    'fill-color': COLOR,
+    'fill-opacity': ['case', HOVERED, 0.36, SELECTED, OPEN_TONE, IS_BEEN, 0.28, 0.18],
   },
 };
 
-/** The outline's edge, 2 px, 4 px hovered: what says where the square ends. */
+/** What a small square has from afar in place of an edge: more of its tone, so it is as strong as a street's band beside it. */
+export const groundSoftLayer: FillLayerSpecification = {
+  id: 'exp-ground-soft',
+  type: 'fill',
+  source: SOURCE_GROUND,
+  filter: ['all', AN_OUTLINE, IS_SOFT],
+  paint: {
+    'fill-color': COLOR,
+    'fill-opacity': 0.18,
+  },
+};
+
+/** The outline's edge, the fine line that says where the square ends; thicker where the traveller has been. */
 export const groundEdgeLayer: LineLayerSpecification = {
-  id: LAYER_GROUND_EDGE,
+  id: 'exp-ground-edge',
   type: 'line',
   source: SOURCE_GROUND,
-  filter: AN_OUTLINE,
+  filter: ['all', AN_OUTLINE, ['!', IS_SOFT], ['!', SELECTED]],
   layout: {
+    ...ROUND_TURNS,
     'line-sort-key': SMALLER_ABOVE,
   },
   paint: {
-    'line-color': ['get', 'color'],
-    'line-width': ['case', HOVERED, 4, 2],
+    'line-color': COLOR,
+    'line-width': ['case', IS_BEEN, ['case', HOVERED, 3, 2], ['case', HOVERED, 2, 1]],
   },
 };
 
 /**
- * A line, 3 px with round ends and half through, so a boulevard reads as the
- * street itself and not as the region's edge; 6 px hovered, as selected. One
- * the traveller has been to is whole and 4.5 px: half through, ink is as light
- * as the green, so the width tells the two apart where the colour cannot.
+ * A street: a soft pale band from afar, and from close by a quiet ochre one
+ * over the street itself, see-through so the street's name is read under it;
+ * stronger under the pointer.
  */
 export const groundLineLayer: LineLayerSpecification = {
   id: LAYER_GROUND_LINE,
   type: 'line',
   source: SOURCE_GROUND,
-  filter: A_LINE,
-  layout: {
-    'line-cap': 'round',
-    'line-join': 'round',
-  },
+  filter: ['all', A_LINE, ['!', SELECTED]],
+  layout: ROUND_TURNS,
   paint: {
-    'line-color': ['get', 'color'],
-    'line-width': ['case', HOVERED, 6, IS_BEEN, 4.5, 3],
-    'line-opacity': ['case', ['any', HOVERED, IS_BEEN], 1, 0.55],
+    'line-color': ['step', ['zoom'], COLOR, NEAR, ['get', 'nearColor']],
+    'line-width': BAND,
+    'line-opacity': ['step', ['zoom'], ['case', HOVERED, 0.6, 0.32], NEAR, ['case', HOVERED, 0.7, 0.42]],
   },
 };
 
 /**
- * The selected outline's edge at 4 px and the selected line at 6 px, drawn
- * again over the plain ones: layers of their own after every unselected
- * stroke, since a sort key orders features within one layer only, and a
- * selected square's edge would otherwise lie under a bridge's line that
- * crosses it.
+ * The line of a street the traveller has been to: along the middle of its band
+ * from afar, and from close by along both its sides, since the street's name
+ * lies in the middle there.
  */
+export const groundBeenLineLayer: LineLayerSpecification = {
+  id: 'exp-ground-been-line',
+  type: 'line',
+  source: SOURCE_GROUND,
+  filter: ['all', A_LINE, IS_BEEN, ['!', SELECTED]],
+  layout: ROUND_TURNS,
+  paint: {
+    'line-color': COLOR,
+    'line-width': 1.25,
+    'line-gap-width': alongBand(width => (width > 4 ? width : 0)),
+  },
+};
+
+/**
+ * The open place, over every other stroke: its edge or its band between two
+ * pale lines, which tell it from a green place to a reader who sees no red.
+ * Layers of their own, since a sort key orders features within one layer only,
+ * and an open square's edge would otherwise lie under a street that crosses it.
+ */
+export const groundSelectedCasingLayer: LineLayerSpecification = {
+  id: 'exp-ground-selected-casing',
+  type: 'line',
+  source: SOURCE_GROUND,
+  filter: ['all', FROM_ITS_ZOOM, SELECTED],
+  layout: ROUND_TURNS,
+  paint: {
+    ...OPEN_EDGE_CASING,
+    'line-gap-width': alongBand(width => ['case', ['==', ['get', 'shape'], 'line'], width, OPEN_EDGE_CASING['line-gap-width']]),
+  },
+};
+
 export const groundSelectedEdgeLayer: LineLayerSpecification = {
-  id: LAYER_GROUND_SELECTED_EDGE,
+  id: 'exp-ground-selected-edge',
   type: 'line',
   source: SOURCE_GROUND,
   filter: ['all', AN_OUTLINE, SELECTED],
-  paint: {
-    'line-color': ['get', 'color'],
-    'line-width': 4,
-  },
+  layout: ROUND_TURNS,
+  paint: OPEN_EDGE,
 };
 
 export const groundSelectedLineLayer: LineLayerSpecification = {
@@ -171,23 +252,23 @@ export const groundSelectedLineLayer: LineLayerSpecification = {
   type: 'line',
   source: SOURCE_GROUND,
   filter: ['all', A_LINE, SELECTED],
-  layout: {
-    'line-cap': 'round',
-    'line-join': 'round',
-  },
+  layout: ROUND_TURNS,
   paint: {
-    'line-color': ['get', 'color'],
-    'line-width': 6,
+    'line-color': COLOR,
+    'line-width': BAND,
+    // From close by the street's name is read under it: at 0.7 Kärntner Straße's was not.
+    'line-opacity': ['step', ['zoom'], 0.85, NEAR, 0.5],
   },
 };
 
 /**
- * A place's ground, bottom to top: the wash, the edge, the line, then the
- * selected place's edge or line. Both maps add these before the pins, so a
- * place standing on the edge of a square keeps its pin over the outline.
+ * A place's ground, bottom to top: the areas, the streets, then the open place.
+ * Both maps add these before the pins, so a place standing on the edge of a
+ * square keeps its pin over the outline.
  */
 export const GROUND_ORDER = [
-  groundFillLayer, groundEdgeLayer, groundLineLayer, groundSelectedEdgeLayer, groundSelectedLineLayer,
+  groundFillLayer, groundSoftLayer, groundEdgeLayer, groundLineLayer, groundBeenLineLayer,
+  groundSelectedCasingLayer, groundSelectedEdgeLayer, groundSelectedLineLayer,
 ] as const;
 
 /**
@@ -248,9 +329,9 @@ function ringArea(ring: ReadonlyArray<ReadonlyArray<number>>, scale: number): nu
 
 /**
  * The ground source's payload: one feature per place drawn as its outline or
- * line, keyed by the place (`GROUND_PROMOTE_ID`). The selected place's feature
- * says so, which is what draws it stronger, and every feature carries its
- * size, which orders the places under the pointer.
+ * line, keyed by the place (`GROUND_PROMOTE_ID`). Each says whether it is
+ * selected and whether the traveller has been there, which is what draws it so,
+ * and carries its size, which orders the places under the pointer.
  */
 export function buildGroundFeatures(
   places: ReadonlyArray<GroundedPlace>,
@@ -276,6 +357,9 @@ export function buildGroundFeatures(
         name: place.name,
         kindName: place.kindName ?? '',
         color: colorOf(place),
+        // A street's colour from close by, which an area never takes.
+        nearColor: isSelected(place) || isBeen(place.placeId) ? colorOf(place) : GROUND[mode].street,
+        been: isBeen(place.placeId),
         shape: place.ground.shape,
         fromZoom: place.ground.shape_min_zoom,
         selected: isSelected(place),

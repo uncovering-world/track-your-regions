@@ -1,11 +1,12 @@
 import { describe, it, expect, vi } from 'vitest';
 import type * as maplibregl from 'maplibre-gl';
 import type { DrawnGround, Experience, ExperienceLocation } from '../../api/experiences';
-import { GROUND, OPEN_PLACE } from '../../theme/tokens';
+import { GROUND, OPEN_CASING, OPEN_PLACE } from '../../theme/tokens';
 import { buildExperienceMarkers, buildGroundedPlaces } from './buildMarkers';
 import {
   buildGroundFeatures, GROUND_ORDER, GROUND_PROMOTE_ID, groundSize, LAYER_GROUND_FILL, LAYER_GROUND_LINE, UNTIL_ITS_GROUND,
-  GROUND_LAYERS, groundEdgeLayer, groundFillLayer, groundLineLayer, groundSelectedEdgeLayer, groundSelectedLineLayer,
+  GROUND_LAYERS, groundBeenLineLayer, groundEdgeLayer, groundFillLayer, groundLineLayer, groundSelectedCasingLayer,
+  groundSelectedEdgeLayer, groundSelectedLineLayer, groundSoftLayer,
 } from './groundLayers';
 import {
   buildHighlightData, buildMarkerFeatures, buildPointsHoverData, groundPinPlace, SCENE_MARKER_ORDER, SCENE_OVERLAY_ORDER,
@@ -230,7 +231,7 @@ describe('the grounds drawn', () => {
       .toEqual([expect.objectContaining({ experienceId: bridge.id })]);
   });
 
-  it('are ink, green where the traveller has been, and red for the open one alone, in either theme', () => {
+  it('are brown, green where the traveller has been, and red for the open one alone, in either theme', () => {
     const drawn = buildGroundedPlaces([square, bridge], grounds, {});
     const colours = (selected: number | null, mode: 'light' | 'dark', been?: number) =>
       buildGroundFeatures(drawn, selected, { mode, isBeen: id => id === been }).features.map(f => f.properties?.color);
@@ -252,6 +253,13 @@ describe('the grounds drawn', () => {
     expect(GROUND_ORDER.map(l => l.source)).toEqual(GROUND_ORDER.map(() => 'exp-ground'));
   });
 });
+
+/** A `step`'s output at `x`, from its first output and its stops. */
+function stepAt(x: number, [first, ...stops]: unknown[]): unknown {
+  let value = first;
+  for (let i = 0; i < stops.length; i += 2) if (x >= (stops[i] as number)) value = stops[i + 1];
+  return value;
+}
 
 /**
  * The few expression operators the ground and the selection layers are written
@@ -276,6 +284,8 @@ function evaluate(expr: unknown, properties: Record<string, unknown>, zoom: numb
     case 'in': return (at(args[1]) as unknown[]).includes(at(args[0]));
     case '<': return (at(args[0]) as number) < (at(args[1]) as number);
     case '>=': return (at(args[0]) as number) >= (at(args[1]) as number);
+    case '+': return (at(args[0]) as number) + (at(args[1]) as number);
+    case 'step': return at(stepAt(at(args[0]) as number, args.slice(1)));
     case '-': return args.length === 1 ? -(at(args[0]) as number) : (at(args[0]) as number) - (at(args[1]) as number);
     case 'case': {
       for (let i = 0; i + 1 < args.length; i += 2) if (at(args[i]) === true) return at(args[i + 1]);
@@ -325,38 +335,93 @@ describe('the selected place on its own outline or line (#2763)', () => {
     expect(buildGroundFeatures(places).features.map(f => f.properties?.selected)).toEqual([false, false]);
   });
 
-  it('draws a selected outline with a stronger edge and wash, over its neighbours', () => {
-    const places = buildGroundedPlaces([square], grounds, {});
-    const [selected] = buildGroundFeatures(places, square.id).features;
-    const [plain] = buildGroundFeatures(places).features;
-    const props = (f: GeoJSON.Feature) => f.properties ?? {};
-    const at16 = (layer: Drawn, key: string, f: GeoJSON.Feature) => valueOf(layer, key, props(f), 16) as number;
-    expect(at16(groundFillLayer, 'fill-opacity', selected)).toBeGreaterThan(at16(groundFillLayer, 'fill-opacity', plain));
-    expect(at16(groundFillLayer, 'fill-sort-key', selected)).toBeGreaterThan(at16(groundFillLayer, 'fill-sort-key', plain));
-    // The selected edge is a layer of its own, drawn only for the selected square.
-    expect([isDrawn(groundSelectedEdgeLayer, props(selected), 16), isDrawn(groundSelectedEdgeLayer, props(plain), 16)])
-      .toEqual([true, false]);
-    expect(at16(groundSelectedEdgeLayer, 'line-width', selected)).toBeGreaterThan(at16(groundEdgeLayer, 'line-width', plain));
+  const props = (f: GeoJSON.Feature) => f.properties ?? {};
+  const drawnFor = (f: GeoJSON.Feature, zoom: number) => GROUND_ORDER.filter(layer => isDrawn(layer, props(f), zoom)).map(layer => layer.id);
+
+  it('draws it between two pale lines, which no other place has: the open place is told without its red', () => {
+    const places = buildGroundedPlaces([square, bridge], grounds, {});
+    for (const id of [square.id, bridge.id]) {
+      const features = buildGroundFeatures(places, id, { isBeen: each => each !== id }).features;
+      const cased = features.filter(f => isDrawn(groundSelectedCasingLayer, props(f), 16));
+      expect(cased.map(f => props(f).experienceId)).toEqual([id]);
+    }
+    expect(groundSelectedCasingLayer.paint?.['line-color']).toBe(OPEN_CASING);
+    // The pale lines stand outside the band, so the name of the street is read between them.
+    const [, line] = buildGroundFeatures(places, bridge.id).features;
+    for (const zoom of [9, 13, 14, 16, 18]) {
+      expect(valueOf(groundSelectedCasingLayer, 'line-gap-width', props(line), zoom))
+        .toBe(valueOf(groundSelectedLineLayer, 'line-width', props(line), zoom));
+    }
   });
 
-  it('draws a selected line with a stronger stroke, over its neighbours', () => {
-    const places = buildGroundedPlaces([bridge], grounds, {});
-    const [selected] = buildGroundFeatures(places, bridge.id).features;
-    const [plain] = buildGroundFeatures(places).features;
-    const props = (f: GeoJSON.Feature) => f.properties ?? {};
-    expect([isDrawn(groundSelectedLineLayer, props(selected), 9), isDrawn(groundSelectedLineLayer, props(plain), 9)])
-      .toEqual([true, false]);
-    expect(valueOf(groundSelectedLineLayer, 'line-width', props(selected), 9) as number)
-      .toBeGreaterThan(valueOf(groundLineLayer, 'line-width', props(plain), 9) as number);
-    // And a click on its wider stroke still opens it.
+  it('draws an open street stronger than any other from afar, and lets its name be read from close by', () => {
+    const [street] = buildGroundFeatures(buildGroundedPlaces([bridge], grounds, {}), bridge.id).features;
+    const strength = (layer: Drawn, zoom: number, state = {}) => valueOf(layer, 'line-opacity', props(street), zoom, state) as number;
+    for (const zoom of [9, 13]) expect(strength(groundSelectedLineLayer, zoom)).toBeGreaterThan(strength(groundLineLayer, zoom, { hovered: true }));
+    expect(strength(groundSelectedLineLayer, 16)).toBeLessThanOrEqual(0.5);
+  });
+
+  it('draws the open place once, in its own layers, the outline over its neighbours in the tone', () => {
+    const places = buildGroundedPlaces([square, bridge], grounds, {});
+    const [area] = buildGroundFeatures(places, square.id).features;
+    const [, line] = buildGroundFeatures(places, bridge.id).features;
+    expect(drawnFor(area, 16)).toEqual([LAYER_GROUND_FILL, groundSelectedCasingLayer.id, groundSelectedEdgeLayer.id]);
+    expect(drawnFor(area, 11)).toEqual(drawnFor(area, 16));
+    expect(drawnFor(line, 16)).toEqual([groundSelectedCasingLayer.id, groundSelectedLineLayer.id]);
+    const key = (selected: boolean) => valueOf(groundFillLayer, 'fill-sort-key', { ...props(area), selected }, 16) as number;
+    expect(key(true)).toBeGreaterThan(key(false));
+    // And a click on the open street still opens it.
     expect(GROUND_LAYERS).toContain(groundSelectedLineLayer.id);
   });
 
-  it('draws the selected edge or line over every unselected stroke: a square crossed by a bridge', () => {
+  it('draws the open place over every other stroke: a square crossed by a bridge', () => {
     const at = (layer: { id: string }) => GROUND_ORDER.findIndex(l => l.id === layer.id);
-    for (const selected of [groundSelectedEdgeLayer, groundSelectedLineLayer]) {
-      for (const plain of [groundFillLayer, groundEdgeLayer, groundLineLayer]) expect(at(selected)).toBeGreaterThan(at(plain));
+    for (const open of [groundSelectedCasingLayer, groundSelectedEdgeLayer, groundSelectedLineLayer]) {
+      for (const plain of [groundFillLayer, groundSoftLayer, groundEdgeLayer, groundLineLayer, groundBeenLineLayer]) {
+        expect(at(open)).toBeGreaterThan(at(plain));
+      }
     }
+  });
+});
+
+describe('a street and a small square from afar and from close by (#3738)', () => {
+  const props = (f: GeoJSON.Feature) => f.properties ?? {};
+  const drawnFor = (f: GeoJSON.Feature, zoom: number) => GROUND_ORDER.filter(layer => isDrawn(layer, props(f), zoom)).map(layer => layer.id);
+  const featuresOf = (been: boolean) => buildGroundFeatures(buildGroundedPlaces([square, bridge], grounds, {}), null, { isBeen: () => been }).features;
+
+  it('draws a street as a soft brown band until zoom 14, and as an ochre one from it, never narrower than it was', () => {
+    const [, street] = featuresOf(false);
+    const at = (key: string) => [9, 13.9, 14, 16].map(zoom => valueOf(groundLineLayer, key, props(street), zoom));
+    expect(at('line-color')).toEqual([GROUND.light.place, GROUND.light.place, GROUND.light.street, GROUND.light.street]);
+    expect(at('line-width')).toEqual([4, 4, 8, 12]);
+    // See-through at every zoom: the street's name lies under it.
+    for (const opacity of at('line-opacity')) expect(opacity).toBeLessThan(0.5);
+  });
+
+  it("draws the square as a tone alone while it is small, and gives it its edge once it is 64 pixels long or the streets are near", () => {
+    const [area] = featuresOf(false);
+    // Naqsh-e Jahan Square, its outline from zoom 11 at 16 pixels.
+    expect([11, 12].map(zoom => drawnFor(area, zoom))).toEqual(Array(2).fill([LAYER_GROUND_FILL, groundSoftLayer.id]));
+    expect([13, 14, 18].map(zoom => drawnFor(area, zoom))).toEqual(Array(3).fill([LAYER_GROUND_FILL, groundEdgeLayer.id]));
+    // A courtyard drawn from zoom 14 has its edge at once.
+    const late = { ...props(area), fromZoom: 14 };
+    expect([isDrawn(groundEdgeLayer, late, 14), isDrawn(groundSoftLayer, late, 14)]).toEqual([true, false]);
+  });
+
+  it('tells a place the traveller has been to by a line, and not by its green alone', () => {
+    const [square0, street0] = featuresOf(false);
+    const [square1, street1] = featuresOf(true);
+    for (const zoom of [11, 12, 14, 18]) {
+      // A line runs along a street's band: in its middle from afar, on both its sides where the street's name is read.
+      expect([isDrawn(groundBeenLineLayer, props(street0), zoom), isDrawn(groundBeenLineLayer, props(street1), zoom)]).toEqual([false, true]);
+      expect(valueOf(groundBeenLineLayer, 'line-gap-width', props(street1), zoom))
+        .toBe(zoom < 14 ? 0 : valueOf(groundLineLayer, 'line-width', props(street1), zoom));
+      // A square has its edge at every zoom, twice as thick as another's.
+      expect(isDrawn(groundEdgeLayer, props(square1), zoom)).toBe(true);
+      expect(valueOf(groundEdgeLayer, 'line-width', props(square1), zoom)).toBe(2);
+      expect(valueOf(groundEdgeLayer, 'line-width', props(square0), zoom)).toBe(1);
+    }
+    expect(valueOf(groundLineLayer, 'line-color', props(street1), 16)).toBe(GROUND.light.been);
   });
 });
 
@@ -405,26 +470,22 @@ describe('a hovered place on its own outline or line (#2772, #2776)', () => {
   const HOVERED = { hovered: true };
   const props = (f: GeoJSON.Feature) => f.properties ?? {};
 
-  it('draws a hovered outline with the selected one\'s wash and edge', () => {
+  it('draws an outline and a street stronger, one the traveller has been to included', () => {
+    for (const been of [false, true]) {
+      const [outline, street] = buildGroundFeatures(buildGroundedPlaces([square, bridge], grounds, {}), null, { isBeen: () => been }).features;
+      for (const zoom of [11, 16]) {
+        for (const [layer, key, f] of [
+          [groundFillLayer, 'fill-opacity', outline], [groundEdgeLayer, 'line-width', outline], [groundLineLayer, 'line-opacity', street],
+        ] as const) {
+          expect(valueOf(layer, key, props(f), zoom, HOVERED) as number).toBeGreaterThan(valueOf(layer, key, props(f), zoom) as number);
+        }
+      }
+    }
+  });
+
+  it('is never drawn as the open place is', () => {
     const [outline] = buildGroundFeatures(buildGroundedPlaces([square], grounds, {})).features;
-    expect(valueOf(groundFillLayer, 'fill-opacity', props(outline), 16, HOVERED))
-      .toBe(valueOf(groundFillLayer, 'fill-opacity', { ...props(outline), selected: true }, 16));
-    expect(valueOf(groundEdgeLayer, 'line-width', props(outline), 16, HOVERED))
-      .toBe(valueOf(groundSelectedEdgeLayer, 'line-width', props(outline), 16));
-    expect(valueOf(groundEdgeLayer, 'line-width', props(outline), 16)).toBe(2);
-  });
-
-  it('draws a hovered line as wide as a selected one', () => {
-    const [line] = buildGroundFeatures(buildGroundedPlaces([bridge], grounds, {})).features;
-    expect(valueOf(groundLineLayer, 'line-width', props(line), 9, HOVERED))
-      .toBe(valueOf(groundSelectedLineLayer, 'line-width', props(line), 9));
-    expect(valueOf(groundLineLayer, 'line-width', props(line), 9)).toBe(3);
-  });
-
-  it('a street the traveller has been to is told by its width, not by its green alone', () => {
-    const [line] = buildGroundFeatures(buildGroundedPlaces([bridge], grounds, {}), null, { isBeen: () => true }).features;
-    expect(valueOf(groundLineLayer, 'line-width', props(line), 9)).toBe(4.5);
-    expect(valueOf(groundLineLayer, 'line-opacity', props(line), 9)).toBe(1);
+    expect(isDrawn(groundSelectedCasingLayer, props(outline), 16)).toBe(false);
   });
 
   it('keys each ground by its place, the id its hover is written under', () => {

@@ -96,7 +96,7 @@ describe('the order Map mode mounts its sources in', () => {
     }
   });
 
-  it('puts both extent layers under the markers, the highlight and the hover ring', () => {
+  it('puts the layers of the extent under the markers, the highlight and the hover ring', () => {
     const { layers } = draw();
     const at = (id: string) => layers.indexOf(id);
     expect(at('exp-extent-fill')).toBeGreaterThanOrEqual(0);
@@ -104,8 +104,9 @@ describe('the order Map mode mounts its sources in', () => {
       expect(at('exp-extent-fill')).toBeLessThan(at(above));
       expect(at('exp-extent-line')).toBeLessThan(at(above));
     }
-    // And the outline over its own wash, or the 15% fill would sit on the line.
-    expect(at('exp-extent-fill')).toBeLessThan(at('exp-extent-line'));
+    // And the outline over its own tone and between its pale lines, or either would sit on it.
+    expect(at('exp-extent-fill')).toBeLessThan(at('exp-extent-casing'));
+    expect(at('exp-extent-casing')).toBeLessThan(at('exp-extent-line'));
   });
 });
 

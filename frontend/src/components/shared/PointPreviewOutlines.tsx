@@ -21,13 +21,14 @@ import { useEffect, useMemo } from 'react';
 import { Layer, Source, type LayerProps } from 'react-map-gl/maplibre';
 import { experienceDetailsQuery } from '../../api/experienceCardQueries';
 import { experienceColor } from '../../utils/kindColors';
-import { extentFillLayer, extentLineLayer } from '../experienceMarkers/layers';
+import { extentCasingLayer, extentFillLayer, extentLineLayer } from '../experienceMarkers/layers';
 import { ExtentLine } from './ExtentLine';
 import { frameGeoJson, type MapLike } from '../../utils/mapUtils';
 
 const SOURCE = 'point-dialog-extent';
 /** The card's own paint (`layers.ts`), on this dialog's source. */
 const OUTLINE_FILL = { ...extentFillLayer, id: `${SOURCE}-fill`, source: SOURCE } as LayerProps;
+const OUTLINE_CASING = { ...extentCasingLayer, id: `${SOURCE}-casing`, source: SOURCE } as LayerProps;
 const OUTLINE_LINE = { ...extentLineLayer, id: `${SOURCE}-line`, source: SOURCE } as LayerProps;
 
 export interface PlaceOutline {
@@ -64,6 +65,7 @@ export function OutlineLayers({ outlines }: { outlines: readonly PlaceOutline[] 
   return (
     <Source id={SOURCE} type="geojson" data={data}>
       <Layer {...OUTLINE_FILL} />
+      <Layer {...OUTLINE_CASING} />
       <Layer {...OUTLINE_LINE} />
     </Source>
   );

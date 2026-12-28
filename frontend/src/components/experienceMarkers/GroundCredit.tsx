@@ -22,7 +22,7 @@ import { createPortal } from 'react-dom';
 import { Box, Link, Typography } from '@mui/material';
 import { mapOverlaySurface } from '../../theme/mapOverlay';
 import type * as maplibregl from 'maplibre-gl';
-import { LAYER_GROUND_FILL, LAYER_GROUND_LINE } from './groundLayers';
+import { GROUND_LAYERS } from './groundLayers';
 
 /** What is drawn: how many outlines and how many lines are on screen. */
 interface Drawn { areas: number; lines: number }
@@ -39,7 +39,7 @@ export function groundCreditWords({ areas, lines }: Drawn): string | null {
 
 /** How many places' outlines and lines the map draws in view. */
 function drawnOn(map: maplibregl.Map): Drawn {
-  const layers = [LAYER_GROUND_FILL, LAYER_GROUND_LINE].filter(id => map.getLayer(id));
+  const layers = GROUND_LAYERS.filter(id => map.getLayer(id));
   if (layers.length === 0) return { areas: 0, lines: 0 };
   const areas = new Set<unknown>();
   const lines = new Set<unknown>();

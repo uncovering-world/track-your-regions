@@ -8078,7 +8078,7 @@ record's outline view are the whole of the OSM-derived part of a site row, kept 
 offered under ODbL (ADR-0059 decisions 2 and 3).
 
 **What a reader sees.** Map mode draws the outline of whichever site is hovered, else whichever
-is selected — a 2 px line and a 15% fill, red for the open place and blue for the one under the pointer, under the markers so nothing
+is selected — a line, a pale casing under it and a light tone (`extentLineLayer`, `extentCasingLayer`, `extentFillLayer`), red for the open place and blue for the one under the pointer, under the markers so nothing
 clickable is hidden — from the detail read the open card already issues. The card and Discover's
 panel both carry `ExtentLine` (through `PlaceMapCredit`): `Extent 5.7 ha · © OpenStreetMap contributors`, rendered together
 or not at all, because the credit is a licence term and a credit beside nothing credits nobody.
