@@ -23,12 +23,12 @@ import { join, relative, sep } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
-const HOUR = 3_600_000;
+export const HOUR = 3_600_000;
 export const WINDOWS = [1, 5, 24];
 // A day's work is at a transcript's end, and some grow past a gigabyte.
 const TAIL_BYTES = 150_000_000;
 const SHOWN = 8;
-const WEEK = 'seven_day';
+export const WEEK = 'seven_day';
 // A figure is a whole per cent, so a pace over fewer hours says little.
 const PACE_HOURS = 5;
 
@@ -58,23 +58,26 @@ export function weightOf(model, usage) {
 /**
  * The name and the answers of one transcript. An answer is written once per
  * content block, each time with the usage so far, so the last one counts.
+ * `opened` are the pull requests it links, each with the first moment it did.
  */
 export async function readTranscript(lines) {
   let name = null;
   const answers = new Map();
+  const opened = new Map();
   for await (const line of lines) {
-    if (!line.includes('"customTitle"') && !line.includes('"usage"')) continue;
+    if (!line.includes('"customTitle"') && !line.includes('"usage"') && !line.includes('"pr-link"')) continue;
     let entry;
     try {
       entry = JSON.parse(line);
     } catch {
       continue; // the first line of a tail, or one still being written
     }
+    if (entry.type === 'pr-link' && !opened.has(entry.prUrl)) opened.set(entry.prUrl, Date.parse(entry.timestamp));
     if (entry.customTitle) name = entry.customTitle;
     const { usage, model } = entry.message ?? {};
     if (entry.type === 'assistant' && usage) answers.set(entry.requestId ?? entry.uuid, { at: Date.parse(entry.timestamp), model: model ?? '', usage });
   }
-  return { name, answers: [...answers.values()] };
+  return { name, answers: [...answers.values()], opened: [...opened].map(([url, at]) => ({ url, at })) };
 }
 
 /** What the answers since a moment weigh, and how many have no price here. */
@@ -182,7 +185,7 @@ export function paceLines(figures, now) {
 }
 
 /** The saved figures of each limit: `[name, figures]`, a figure with the time it was saved. */
-function savedLimits(folder) {
+export function savedLimits(folder) {
   return readdirSync(folder).sort().map((name) => [name, readdirSync(join(folder, name)).map((f) => join(folder, name, f))
     .map((f) => ({ ...JSON.parse(readFileSync(f, 'utf8')), at: statSync(f).mtimeMs }))]);
 }
@@ -204,16 +207,16 @@ function weekOf(limits, now) {
   return resets * 1000 > now ? { used, hours: 7 * 24 - (resets * 1000 - now) / HOUR } : null;
 }
 
-/** The transcripts written to within so many hours. */
-async function transcripts(now, hours) {
+/** The transcripts written to within so many hours, of each at most the last `tail` bytes. */
+export async function transcripts(now, hours, tail = TAIL_BYTES) {
   const root = join(process.env.CLAUDE_CONFIG_DIR ?? join(homedir(), '.claude'), 'projects');
   const recent = readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.jsonl')).map((f) => join(root, f))
     .map((file) => ({ file, stat: statSync(file) })).filter(({ stat }) => stat.mtimeMs > now - hours * HOUR);
   return Promise.all(recent.map(async ({ file, stat }) => {
     // <project>/<session>.jsonl, and a helper's under <project>/<session>/subagents/
     const [, session, ...inside] = relative(root, file).split(sep);
-    const lines = createInterface({ input: createReadStream(file, { start: Math.max(0, stat.size - TAIL_BYTES) }), crlfDelay: Infinity });
-    return { session: session.replace(/\.jsonl$/, ''), helper: inside.length > 0, whole: stat.size <= TAIL_BYTES, ...await readTranscript(lines) };
+    const lines = createInterface({ input: createReadStream(file, { start: Math.max(0, stat.size - tail) }), crlfDelay: Infinity });
+    return { session: session.replace(/\.jsonl$/, ''), helper: inside.length > 0, whole: stat.size <= tail, ...await readTranscript(lines) };
   }));
 }
 
