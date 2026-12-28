@@ -12,6 +12,7 @@ vi.mock('../../api/experiences', async (importOriginal) => ({
 }));
 
 import { placeFrame, useMapStart, useOpenedOn, useOpeningPlace } from './openingPlace';
+import { RECKONED } from './useMapInteractions';
 
 const pin = (id: number, longitude: number, latitude: number, over = {}) => ({ id, experience_id: 1, longitude, latitude, in_region: true, unread: false, ...over });
 const answer = (locations: object[], over = {}) => ({ experienceId: 1, locations, ...over }) as unknown as ExperienceLocationsResponse;
@@ -62,8 +63,17 @@ describe('the place a page is opened on', () => {
 describe('a map built on a place', () => {
   const builtOn = { regionId: 2428, placeId: 21796, partId: null, box: [-3.7, 40.4, -3.7, 40.4] as [number, number, number, number], maxZoom: 14, isPart: false };
   const EUROPE = { id: 2428, focusBbox: [-25, 34, 60, 72] as [number, number, number, number] };
+  const PRADO_VIEW = { center: { lng: -3.69, lat: 40.41 }, zoom: 14 };
+  // A fit on the globe is reckoned from where the map stands: from the street, Europe comes out too near and too low.
+  let at: { center: unknown; zoom: number } = PRADO_VIEW;
+  const steps: unknown[] = [];
   const map = {
-    cameraForBounds: () => ({ center: [17, 53], zoom: 3 }), getContainer: () => ({ clientWidth: 800, clientHeight: 600 }), getPadding: () => ({ bottom: 0 }),
+    getCenter: () => at.center, getZoom: () => at.zoom, jumpTo: (to: typeof at, event?: object) => { at = to; steps.push(event); },
+    cameraForBounds: () => {
+      if (at.zoom > 10) return { center: [17, 58], zoom: 3.6 };
+      return at.zoom > 3 ? { center: [17, 53], zoom: 3 } : { center: [17, 54], zoom: 3.2 };
+    },
+    getContainer: () => ({ clientWidth: 800, clientHeight: 600 }), getPadding: () => ({ bottom: 0 }),
   } as unknown as Parameters<ReturnType<typeof useOpenedOn>['noteLoad']>[0];
   const on = () => renderHook(({ region }) => useOpenedOn(builtOn, region), { initialProps: { region: EUROPE as typeof EUROPE | null } });
 
@@ -73,6 +83,9 @@ describe('a map built on a place', () => {
     expect(result.current.isOnPlace).toBe(true);
     act(() => result.current.noteLoad(map));
     expect(result.current.openedOn).toMatchObject({ placeId: 21796, region: { center: { lng: 17, lat: 53 }, zoom: 3 } });
+    expect(at).toEqual(PRADO_VIEW);
+    // None of the steps is the reader's own move.
+    expect(steps).toEqual([RECKONED, RECKONED, RECKONED]);
     state.address = { regionId: null, experienceId: null };
     rerender({ region: null });
     expect(result.current.openedOn).toBeNull();
