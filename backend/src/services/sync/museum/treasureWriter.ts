@@ -24,6 +24,7 @@ import { ICONIC_SITELINKS, ICONIC_RELEASE } from './tier1.js';
 import type { LinePair } from '../sourceLine.js';
 import { isCommonsPictureUrl } from '../../../types/urlSafety.js';
 import { reconcileLinks, restoreLinks } from './linkWithdrawal.js';
+import { seriesOnShowHere } from './seriesOnShow.js';
 import { linkedForReaderSql, publishedContentSql } from '../../../db/readerPredicates.js';
 import { lockExperience, type LockedExperience } from '../../../db/experienceWriter.js';
 import { withLinkTimes, writeLinkTimes, type LinkView } from './linkPeriodWrites.js';
@@ -54,11 +55,12 @@ const HELD_WORK = `((SELECT requires_curation FROM experience_sources WHERE id =
 /**
  * Whether a work or its link arrives held for a curator: the gate over a
  * place's contents (`contentArrivesHeldSql`), except on a source's first works
- * at a museum (ADR-0230, ADR-0231). `first` is the SQL boolean of
- * `firstWorksHere`, bound once for the museum.
+ * at a museum (ADR-0230, ADR-0231) and on a version of a series readers see
+ * there (ADR-0340). `passes` is the SQL boolean of either, from
+ * `firstWorksHere` and `seriesOnShowHere`, each read once for the museum.
  */
-const workArrivesHeldSql = (experience: string, source: string, run: string, first: string): string =>
-  `(${contentArrivesHeldSql(experience, source, run)} AND NOT ${first})`;
+const workArrivesHeldSql = (experience: string, source: string, run: string, passes: string): string =>
+  `(${contentArrivesHeldSql(experience, source, run)} AND NOT ${passes})`;
 
 /**
  * Whether the run's works here are the source's first at the museum (ADR-0230,
@@ -424,6 +426,8 @@ export async function upsertVenueTreasures(
 
   // Whether these are the source's first works at the museum, decided once for all of them (ADR-0230, ADR-0231).
   const firstWorks = artworks.length > 0 && await firstWorksHere(experienceId, run.sourceId);
+  // The series readers see here that a work of this run takes the place of, read before the first of them too (ADR-0340).
+  const seriesOnShow = await seriesOnShowHere(experienceId, artworks);
 
   for (const offered of artworks) {
     // The same line an experience's picture is held to, held here too: a work is
@@ -443,9 +447,11 @@ export async function upsertVenueTreasures(
 
     const placement = placementEvidence(artwork);
 
+    const passes = firstWorks || (artwork.versionOf ?? []).some(series => seriesOnShow.has(series));
+
     // Step 1: the work itself, globally unique by external_id.
     const { id: treasureId, name: storedName, change } = await writeWork(artwork, patch, {
-      experienceId, run, firstWorks, iconicEnter, iconicStay,
+      experienceId, run, passes, iconicEnter, iconicStay,
     });
     if (change) changed.push(change);
 
@@ -462,7 +468,8 @@ export async function upsertVenueTreasures(
     // run's own source (`run.sourceId`), as for the treasure above: a place two
     // sources fill is gated per source, and the place's first source says
     // nothing about this one's (ADR-0084), and a venue let in at a dated end
-    // brings it (ADR-0228), as a museum's first works do (ADR-0230). Links are
+    // brings it (ADR-0228), as a museum's first works do (ADR-0230) and a
+    // version of a series on show here does (ADR-0340). Links are
     // never deleted (ADR-0023), so a link a curator already passed must keep
     // that state when a later run finds it again — insert-only, same as above.
     //
@@ -473,7 +480,7 @@ export async function upsertVenueTreasures(
     // The placement says what placed the link this run, and a later run's
     // answer replaces it: a shelf's word gives way once Wikidata names the
     // holder.
-    const linked = await writeLink(pool, { experienceId, treasureId, run, placement, firstWorks });
+    const linked = await writeLink(pool, { experienceId, treasureId, run, placement, passes });
     // `DO NOTHING` returns no row when the link was already there, so this is
     // "the museum gained a work", not "the run mentioned one".
     //
@@ -499,6 +506,7 @@ export async function upsertVenueTreasures(
     offered: offeredIds,
     kept: departures.map(departure => departure.treasureId),
     placedElsewhere,
+    versions: artworks.flatMap(artwork => (artwork.versionOf ?? []).map(series => ({ series, version: artwork.externalId }))),
     withdraw: run.withdrawalSkippedReason === null,
   });
 
@@ -544,15 +552,16 @@ const ASKED_ABOUT = ['name', 'artists', 'made', 'image_url'];
  * source: a treasure is globally shared and is not owned by any one
  * experience. The venue it is found at counts only where that venue was
  * let in at a dated end in this run, which brings what it holds with it
- * (ADR-0228), and so does a museum's first works (ADR-0230). It is set on
+ * (ADR-0228). A museum's first works pass too (ADR-0230), and so does a
+ * version of a series on show there (ADR-0340): `passes`. It is set on
  * insert only — absent from `DO UPDATE SET` — because a work already stored
  * may already have been passed by a curator, and this run must not reset
  * that (ADR-0025).
  */
 async function writeWork(
   artwork: ProcessedContent, patch: { imageCredit?: ImageCredit | null },
-  { experienceId, run, firstWorks, iconicEnter, iconicStay }: {
-    experienceId: number; run: TreasureWriteRun; firstWorks: boolean; iconicEnter: number; iconicStay: number;
+  { experienceId, run, passes, iconicEnter, iconicStay }: {
+    experienceId: number; run: TreasureWriteRun; passes: boolean; iconicEnter: number; iconicStay: number;
   },
 ): Promise<{ id: number; name: string; change: ContentItemChange | null }> {
   const made = madeParams(artwork.made);
@@ -651,7 +660,7 @@ async function writeWork(
         artwork.findSpot !== undefined,
         artwork.findSpot?.qid ?? null,
         artwork.findSpot?.label ?? null,
-        firstWorks,
+        passes,
         ...made.slice(-MADE_UNTIL.length),
         makers.attributedArtists,
       ]
@@ -668,12 +677,12 @@ type Placement = ReturnType<typeof placementEvidence>;
  * placement on it in the same statement: its id, whether it was new, and
  * whether a reader saw it before. On the pool for a work here today; on the
  * museum's locked client for one that left, whose period follows it.
- * `firstWorks` is the museum's answer, read before its first work (`firstWorksHere`).
+ * `passes` is whether the link meets no gate here (`workArrivesHeldSql`), read before the museum's first work.
  */
 async function writeLink(
   db: Pick<PoolClient, 'query'>,
-  { experienceId, treasureId, run, placement, firstWorks }: {
-    experienceId: number; treasureId: number; run: TreasureWriteRun; placement: Placement; firstWorks: boolean;
+  { experienceId, treasureId, run, placement, passes }: {
+    experienceId: number; treasureId: number; run: TreasureWriteRun; placement: Placement; passes: boolean;
   },
 ): Promise<LinkedRow | undefined> {
   const { rows: [linked] } = await db.query<LinkedRow>(
@@ -701,7 +710,7 @@ async function writeLink(
      SELECT this_link.id AS link_id, EXISTS (SELECT 1 FROM ins) AS inserted,
             COALESCE((SELECT et.missing_since IS NOT NULL FROM experience_treasures et WHERE et.id = this_link.id), false) AS hidden
        FROM this_link`,
-    [experienceId, treasureId, run.sourceId, run.syncLogId, placement.evidence, placement.handedBySourceId, firstWorks]
+    [experienceId, treasureId, run.sourceId, run.syncLogId, placement.evidence, placement.handedBySourceId, passes]
   );
   return linked;
 }
@@ -749,7 +758,7 @@ async function linkDepartures(
 ): Promise<LinkView[]> {
   const views: LinkView[] = [];
   for (const { treasureId, name, artwork, placement } of departures) {
-    const linked = await writeLink(client, { experienceId, treasureId, run, placement, firstWorks });
+    const linked = await writeLink(client, { experienceId, treasureId, run, placement, passes: firstWorks });
     views.push(...linkTimeOf(linked, treasureId, name, artwork));
   }
   return views;

@@ -33,13 +33,14 @@ import {
   type UnseenWork,
   type WorksCollectorOptions,
 } from './worksCollector.js';
+import { doorOver, previousLessSwapped, swapSeriesForVersions, timesOver, type SeriesSwap } from './seriesVersions.js';
 import { withArticles } from './workArticles.js';
 import { withPlaceArticles } from '../articleChoice.js';
 import type { SharedWorks } from './worksGather.js';
 import { holdingWhy, keptElsewhere, readVenueSide, refusedHoldingWhy, type HandOver } from './venueSide.js';
 import { fetchMuseumClasses, type PoolWork, type RawStatement } from './queries.js';
 import type { ClosureOptions } from '../classClosure.js';
-import type { QueryRunner, SparqlFn } from '../wikidataQueries.js';
+import { unique, type QueryRunner, type SparqlFn } from '../wikidataQueries.js';
 import type { FilteredEntity } from '../syncContract.js';
 import type { CollectedMuseum, ProcessedContent } from '../types.js';
 import { admittingWork, doorArrival, readContent, type DoorWork, type ReadershipDoor } from '../readershipDoor.js';
@@ -104,6 +105,12 @@ export interface PipelineResult {
   unwritten: UnwrittenVenue[];
   /** The works the run places at any venue today, written or not: what the floor at unwritten venues counts. */
   placedToday: string[];
+  /**
+   * The series the run now writes at no venue, a version standing for each
+   * wherever it hung (`seriesVersions.ts`): the run's own decision, never a
+   * work it failed to see.
+   */
+  replaced: string[];
 }
 
 /** Enough of the diff to read in a log; the whole of it is returned to the caller. */
@@ -190,11 +197,15 @@ function artworksOf(
   placements: Record<string, string[]>,
   door: ReadershipDoor | null,
   times: LinkTimes,
+  versionOf: SeriesSwap['versionOf'],
 ): ArtworksAt {
   const held = heldBy(pool, placements);
   const left = leftBy(pool, times);
   return (venue) => [
-    ...(held.get(venue) ?? []).map((work) => ({ ...readContent(work, door), linkPeriods: times.at(work.qid, venue) })),
+    ...(held.get(venue) ?? []).map((work) => {
+      const series = versionOf(work.qid, venue);
+      return { ...readContent(work, door), linkPeriods: times.at(work.qid, venue), ...(series.length ? { versionOf: series } : {}) };
+    }),
     ...(left.get(venue) ?? []).map(({ work, periods }) => ({ ...readContent(work, door), linkPeriods: periods })),
   ];
 }
@@ -477,19 +488,27 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
   // The run writes works at the museums it admits and at every venue this
   // source holds a record of, whether it writes that venue or not (#3236).
   const recorded = deps.recorded ?? new Set<string>();
-  const times = linkTimesOf({
-    statements,
+
+  // A museum that holds a version of a painting series shows it in place of
+  // the series (#1733). After admission, which reads the series alone.
+  const swap = await swapSeriesForVersions(run, { collection: side.collection, current, placedAt, recorded }, options);
+  // The times keep each series placed where it was: one whose version stands
+  // for it never left on a date, and its link is withdrawn as any the run no longer writes.
+  const times = timesOver(linkTimesOf({
+    statements: swap.statements,
     venueOf: (qid) => {
-      const venue = resolver.resolve(qid);
+      const venue = swap.resolver.resolve(qid);
       return venue === null ? null : survivorOf(folds, venue);
     },
-    placedToday: afterFolds,
-    written: current,
+    placedToday: swap.afterFolds,
+    written: swap.current,
     venues: new Set([...admitted, ...recorded]),
-  });
-  const items = buildItems(tier, pool, graph, door, artworksOf(pool, current, door, times));
+  }), swap.added);
+  const shownDoor = doorOver(door, swap.seriesOf);
+  const contentsAt = (at: Record<string, string[]>) => artworksOf(swap.pool, at, shownDoor, times, swap.versionOf);
+  const items = buildItems(tier, pool, graph, door, contentsAt(swap.current));
   const written = new Set(items.map((item) => item.qid));
-  const unwritten = unwrittenVenuesOf(recorded, written, artworksOf(pool, placedAt, door, times), EDITORIAL_OUT);
+  const unwritten = unwrittenVenuesOf(recorded, written, contentsAt(swap.placedAt), EDITORIAL_OUT);
   await withArticles(run, [...items, ...unwritten].flatMap((venue) => venue.artworks));
   // The article a museum with no English one stores (#1964), once the venue
   // side has read the English articles it finds a collection's holdings by (ADR-0166).
@@ -505,9 +524,9 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
   ]) {
     if (!filtered.has(entry.externalId)) filtered.set(entry.externalId, entry);
   }
-  const diff = diffPlacements(deps.previousPlacements, current);
+  const diff = diffPlacements(previousLessSwapped(deps.previousPlacements, swap.replacedAt), swap.current);
 
-  const nameOf = (qid: string) => pool.get(qid)?.label ?? graph.details.get(qid)?.label ?? qid;
+  const nameOf = (qid: string) => swap.pool.get(qid)?.label ?? graph.details.get(qid)?.label ?? qid;
   console.log(
     `${LOG_PREFIX} Admitted ${items.length} museums; ${Object.keys(folds).length} folds, `
     + `${tier.homeless.length} iconic works with no venue, ${tier.shared.length} held too widely, `
@@ -520,7 +539,7 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
   // What the read kept and the run still writes nowhere: a fresco whose own
   // statements resolve to a church, or to nothing. Reported beside what the
   // vocabulary refused, with the reason the placement gave.
-  const elsewhere = keptElsewhere(side, current).map((refusal) => ({
+  const elsewhere = keptElsewhere(side, swap.current).map((refusal) => ({
     externalId: refusal.qid,
     name: refusal.label,
     why: holdingWhy(refusal, unseen[refusal.qid]
@@ -543,11 +562,13 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
     items,
     // Every object the run asked the source about: the pool, and what the
     // venues hold that the pool never asked for, kept or refused.
-    fetched: pool.size + side.refused.length,
+    fetched: swap.pool.size + side.refused.length,
     filtered: [...filtered.values()],
     refusedContents,
     diff,
     unwritten,
-    placedToday: placedAnywhere(placedAt),
+    // A series its versions stand for is seen, as its versions are.
+    placedToday: unique([...placedAnywhere(placedAt), ...swap.added]),
+    replaced: swap.replaced,
   };
 }

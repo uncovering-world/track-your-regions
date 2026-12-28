@@ -59,6 +59,12 @@ export interface LinkReconciliation {
    */
   placedElsewhere: string[];
   /**
+   * The versions the run writes here in a series' place (`seriesVersions.ts`,
+   * #1733), each with the series, by the source's own ids: a visible link of
+   * the series is held while no version of it is readable here.
+   */
+  versions?: ReadonlyArray<{ series: string; version: string }>;
+  /**
    * Whether the run cleared the works coverage floor. False marks nothing; the
    * restore runs either way, since restoring is never what a short run gets
    * wrong.
@@ -143,6 +149,13 @@ export async function restoreLinks(
  * museum still `pending` under a switched-off gate holds `auto` links no reader
  * can see.
  *
+ * **A series its versions stand for is held the same way** (#1733). Where
+ * readers see *Dance* at MoMA, *Dance (I)* is written readable (ADR-0340), and
+ * the link of *Dance* goes in the same run. A version that is not readable
+ * keeps the series on the wall: one a curator refused there, or one whose work
+ * was already stored `pending`. Where the series stays at another museum plays no
+ * part: a readable version here is what a reader sees in its place.
+ *
  * No pointer column and nothing to release, unlike a point's deferral: the
  * question is asked again on every run, and the mark lands on the first run
  * after the arrival is readable — under an ungated source with a visible new
@@ -159,7 +172,8 @@ export async function restoreLinks(
  * layers read.
  */
 async function mark(
-  client: PoolClient, experienceId: number, sourceId: number, offered: number[], placedElsewhere: string[],
+  client: PoolClient, experienceId: number, sourceId: number, offered: number[],
+  placedElsewhere: string[], versions: ReadonlyArray<{ series: string; version: string }>,
 ): Promise<ContentItem[]> {
   const result = await client.query(
     `WITH candidate AS (
@@ -185,18 +199,35 @@ async function mark(
              WHERE e.id = et.experience_id
                AND ${placeOfferedSql('e')}
           )
-          -- ...of a work this run places at another venue...
-          AND t.external_id = ANY($3::text[])
-          -- ...with no readable link of it standing anywhere yet: the hold.
-          AND NOT EXISTS (
-            SELECT 1 FROM experience_treasures twin
-              JOIN experiences te ON te.id = twin.experience_id
-             WHERE twin.treasure_id = et.treasure_id
-               AND twin.id <> et.id
-               AND twin.missing_since IS NULL
-               AND ${publishedContentSql('twin')}
-               AND ${placeOfferedSql('te')}
-          )
+          AND ((
+            -- ...of a work this run places at another venue...
+            t.external_id = ANY($3::text[])
+            -- (a series replaced here answers to its versions here, below)
+            AND NOT (t.external_id = ANY($5::text[]))
+            -- ...with no readable link of it standing anywhere yet: the hold.
+            AND NOT EXISTS (
+              SELECT 1 FROM experience_treasures twin
+                JOIN experiences te ON te.id = twin.experience_id
+               WHERE twin.treasure_id = et.treasure_id
+                 AND twin.id <> et.id
+                 AND twin.missing_since IS NULL
+                 AND ${publishedContentSql('twin')}
+                 AND ${placeOfferedSql('te')}
+            )
+          ) OR (
+            -- ...or of a series whose versions this run writes here...
+            t.external_id = ANY($5::text[])
+            -- ...with none of them readable here yet.
+            AND NOT EXISTS (
+              SELECT 1 FROM unnest($5::text[], $6::text[]) AS pair(series, version)
+                JOIN treasures v ON v.external_id = pair.version
+                JOIN experience_treasures own ON own.treasure_id = v.id AND own.experience_id = et.experience_id
+               WHERE pair.series = t.external_id
+                 AND own.missing_since IS NULL
+                 AND ${publishedContentSql('own')}
+                 AND ${publishedContentSql('v')}
+            )
+          ))
         )
      ), unplaced AS (
        DELETE FROM experience_treasure_placements pl
@@ -218,7 +249,7 @@ async function mark(
              AND (other.link_id, other.membership_id) NOT IN (SELECT link_id, membership_id FROM unplaced)
         )
       RETURNING t.name, t.external_id`,
-    [experienceId, offered, placedElsewhere, sourceId],
+    [experienceId, offered, placedElsewhere, sourceId, versions.map(pair => pair.series), versions.map(pair => pair.version)],
   );
   return named(result.rows);
 }
@@ -240,7 +271,7 @@ async function mark(
  */
 export async function reconcileLinks(
   experienceId: number,
-  { sourceId, offered, kept = [], placedElsewhere, withdraw }: LinkReconciliation,
+  { sourceId, offered, kept = [], placedElsewhere, versions = [], withdraw }: LinkReconciliation,
 ): Promise<LinkDelta> {
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -256,7 +287,7 @@ export async function reconcileLinks(
     // statements is its own transaction.
     await lockExperience(client, experienceId);
     const returned = await restoreLinks(client, experienceId, offered);
-    const withdrawn = withdraw ? await mark(client, experienceId, sourceId, [...offered, ...kept], placedElsewhere) : [];
+    const withdrawn = withdraw ? await mark(client, experienceId, sourceId, [...offered, ...kept], placedElsewhere, versions) : [];
     await client.query('COMMIT');
     return { returned, withdrawn };
   } catch (error) {

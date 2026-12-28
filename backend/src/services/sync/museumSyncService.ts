@@ -253,7 +253,7 @@ async function fetchMuseumItems(
   // fails late otherwise starts the next attempt at its first phase. Or the
   // local subset, where the admin switched the source to it (#1460).
   const sparql = await wikidataRunDoor(MUSEUM_SOURCE_ID, progress, () => collectingSparql(progress, refreshCache));
-  const { items, fetched, filtered, refusedContents, unwritten, placedToday } = await collectTier1Museums({
+  const { items, fetched, filtered, refusedContents, unwritten, placedToday, replaced } = await collectTier1Museums({
     sparql,
     // In the place pass, its works are a share of the pass's one gather of
     // works (#1821); what the venue-side read asks after them goes through this
@@ -303,11 +303,14 @@ async function fetchMuseumItems(
     if (!readsSubset(sparql)) await delay(SPARQL_DELAY_MS);
   };
   const admittedQids = new Set(coverage.admitted.map((m) => m.qid));
-  const decided = await belowFameFloor(sparql, previousPlacements, placedThisRun, (venue) => admittedQids.has(venue), pace);
+  const belowFloor = await belowFameFloor(sparql, previousPlacements, placedThisRun, (venue) => admittedQids.has(venue), pace);
+  // So is a painting series its versions now stand for at every museum that held it (#1733).
+  const decided = new Set([...belowFloor, ...replaced]);
   const measured = measureWorksCoverage({ ...coverage, decided });
   console.log(
     `${LOG_PREFIX} Works coverage: ${measured.seen} of ${measured.stored} works offered at the `
-    + `${measured.museums} admitted museums placed again; ${decided.size} below the fame floor left the floor's base`,
+    + `${measured.museums} admitted museums placed again; ${belowFloor.size} below the fame floor `
+    + `and ${replaced.length} series shown by their versions left the floor's base`,
   );
   const withdrawalSkippedReason = worksCoverageSkipReason({ ...coverage, decided }, 'museums');
   // The floor over the venues the run does not write (#3236), with the fame

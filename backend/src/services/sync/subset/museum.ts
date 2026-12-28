@@ -314,3 +314,16 @@ export async function subsetWorksByIds(qids: string[]): Promise<Map<string, Work
   }
   return out;
 }
+
+/** The items each series names as its parts (best `P527`) and those that name it as their whole (best `P361`), as `fetchSeriesVersions` asks. */
+export async function subsetSeriesVersions(series: string[]): Promise<Array<{ series: string; version: string }>> {
+  const result = await pool.query<{ series: string; version: string }>(
+    `SELECT c.subject AS series, c.value_item AS version FROM wikidata_claims c
+      WHERE c.property = 'P527' AND c.subject = ANY($1::text[]) AND c.value_item IS NOT NULL AND c.rank >= 0 AND ${BEST('c')}
+     UNION
+     SELECT c.value_item, c.subject FROM wikidata_claims c
+      WHERE c.property = 'P361' AND c.value_item = ANY($1::text[]) AND c.rank >= 0 AND ${BEST('c')}`,
+    [series],
+  );
+  return result.rows;
+}

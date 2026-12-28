@@ -128,7 +128,7 @@ describe('the museum run and its floor', () => {
     mockedQuery.mockResolvedValueOnce({ rows: STORED });
     mockedCollect.mockResolvedValueOnce({
       items: [museum(LOUVRE, ['Q1000'])], fetched: 291, filtered: [],
-      diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [],
+      diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [], replaced: [],
     });
 
     const result = await (await configOf()).fetchItems(progress(), []);
@@ -152,7 +152,7 @@ describe('the museum run and its floor', () => {
     ));
     mockedCollect.mockResolvedValueOnce({
       items: [museum(LOUVRE, ['Q1000'])], fetched: 291, filtered: [],
-      diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [],
+      diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [], replaced: [],
     });
 
     const result = await (await configOf()).fetchItems(progress(), []);
@@ -162,11 +162,23 @@ describe('the museum run and its floor', () => {
     expect(result.withdrawalSkippedReason).toContain('1 of the 2 works');
   });
 
+  it('withdraws a painting series its versions now stand for rather than reading it as unseen (#1733)', async () => {
+    mockedQuery.mockResolvedValueOnce({ rows: STORED });
+    mockedCollect.mockResolvedValueOnce({
+      items: [museum(LOUVRE, STORED.slice(2).map(({ work }) => work))], fetched: 291, filtered: [],
+      diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [], replaced: ['Q1000', 'Q1001'],
+    });
+
+    const result = await (await configOf()).fetchItems(progress(), []);
+
+    expect(result.withdrawalSkippedReason).toBeNull();
+  });
+
   it('vouches for a run that placed the works again', async () => {
     mockedQuery.mockResolvedValueOnce({ rows: STORED });
     mockedCollect.mockResolvedValueOnce({
       items: [museum(LOUVRE, STORED.map(({ work }) => work))], fetched: 2536, filtered: [],
-      diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [],
+      diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [], replaced: [],
     });
 
     const result = await (await configOf()).fetchItems(progress(), []);
@@ -214,7 +226,7 @@ describe('the museum run and its floor', () => {
     const prado = museum(PRADO, ['Q1001', 'Q1002']);
     mockedCollect.mockResolvedValueOnce({
       items: [louvre, prado], fetched: 2536, filtered: [],
-      diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [],
+      diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [], replaced: [],
     });
     (upsertExperienceRecord as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
       experienceId: 6184,
@@ -246,7 +258,7 @@ describe('the museum run and its floor', () => {
     }));
     mockedCollect.mockResolvedValueOnce({
       items: [museum(LOUVRE, ['Q1000'])], fetched: 1, filtered: [],
-      diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [],
+      diff: { moved: [], gained: [], lost: [], dropped: [] }, unwritten: [], placedToday: [], replaced: [],
     });
 
     await (await configOf()).fetchItems(progress(), []);

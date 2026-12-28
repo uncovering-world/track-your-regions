@@ -1,7 +1,7 @@
 # ADR-0230: A museum's first works pass the gate
 
 **Date:** 2026-12-02
-**Status:** Accepted — decision 1 narrowed by [ADR-0231](0231-a-sources-first-works-are-counted-against-its-own-works.md)
+**Status:** Accepted — decision 1 narrowed by [ADR-0231](0231-a-sources-first-works-are-counted-against-its-own-works.md); decision 2 narrowed by [ADR-0340](0340-a-version-of-a-series-readers-see-is-shown-at-once.md)
 **Narrows:** [ADR-0025](0025-per-source-curation-gate.md) decision 3
 
 ---

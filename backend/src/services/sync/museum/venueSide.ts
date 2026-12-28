@@ -207,6 +207,12 @@ function retyped(
     : { ...details.work, typeQid };
 }
 
+/** The kind's typing of an object read by id: how the venue-side read and the versions of a series (`seriesVersions.ts`) word a work. */
+export function typerOf(opts: WorksCollectorOptions, asked: ReadonlySet<string>): (details: WorkDetails) => PoolWork {
+  const own = ownClassesOf(opts);
+  return (details) => retyped(details, own, asked);
+}
+
 /** What the read found held at the venues: by whom, where, and whether only Wikipedia says so. */
 interface Held { sitelinks: number; heldBy: Set<string>; venues: Set<string>; viaWikipedia: Set<string> }
 
@@ -609,7 +615,7 @@ export async function readVenueSide(
   );
   const details = holdShelvesToFloor(await readDetails(run, fresh), held, floor, venueSide.shelfPlace);
   const facts = await readFacts(run, details, opts);
-  const own = ownClassesOf(opts);
+  const typed = typerOf(opts, collection.askedClasses);
   const keep = opts.keep
     ?? ((_work: PoolWork, workFacts: WorkFacts | undefined) =>
       (workFacts?.classes ?? []).some((cls) => collection.askedClasses.has(cls)));
@@ -617,7 +623,7 @@ export async function readVenueSide(
   const reportFloor = venueSide.reportFloor ?? floor;
   const { kept, refused, handedOver, keptAt } = judgeHoldings(
     details, (qid, row) => {
-      const work = retyped(row, own, collection.askedClasses);
+      const work = typed(row);
       return {
         work,
         keeps: keep(work, facts.get(qid)),
