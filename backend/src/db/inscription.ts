@@ -18,11 +18,11 @@
  * `areaFaultsSql` reads the two together, and says where they do not add up.
  */
 
-import { componentRecordSql, MEMBERSHIPS, membershipOfferedSql } from './membership.js';
+import { componentRecordSql, MEMBERSHIPS, membershipOfferedSql, WORLD_HERITAGE_KIND_ID } from './membership.js';
 import { TODAY, listedSql, type ReadDays } from './readDays.js';
 
 /** World Heritage Sites, the kind whose membership holds a site's inscription. */
-export const WORLD_HERITAGE_KIND_ID = 1;
+export { WORLD_HERITAGE_KIND_ID };
 /** UNESCO, the source whose record of a site holds what the List says of it. */
 export const UNESCO_SOURCE_ID = 1;
 

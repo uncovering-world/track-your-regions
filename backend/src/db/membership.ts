@@ -52,7 +52,7 @@ export const KINDS = 'experience_kinds';
 export const CROWDING = 'membership_crowding';
 /**
  * How well known each membership's place is, wherever the record names an item (ADR-0172, #3759). The crowding
- * and a region's order read it for a kind that declares the crowding rule alone; the search reads it for every kind.
+ * reads it for a kind that declares the crowding rule alone; a region's order and the search read it for every kind.
  */
 export const FAME = 'membership_fame';
 /**
@@ -63,6 +63,24 @@ export const FAME = 'membership_fame';
  */
 export const knownSql = (fame: string): string =>
   `((1 + COALESCE(${fame}.readers, 0))::float8 * (1 + COALESCE(${fame}.guide_editions, 0)) * (1 + COALESCE(${fame}.wikipedia_editions, 0)))`;
+/** The World Heritage Sites kind. */
+export const WORLD_HERITAGE_KIND_ID = 1;
+/** What standing on the World Heritage List adds: what the middle one of its sites reaches by itself (2026-12-28). */
+const WORLD_HERITAGE_FAME = 5_700_000;
+/**
+ * `knownSql` of a membership as a region's list is ordered by it, null where nobody has measured the place.
+ *
+ * A whole is as well known as the best known of its parts, which the list folds under it: the item UNESCO's
+ * number leads to is often one about the listing, and nobody reads that one. The Great Wall's has no reader,
+ * and Badaling's has. Some have no part here either (Mont-Saint-Michel and its Bay), so every site on the
+ * World Heritage List stands above what few people know, and their order among themselves is kept.
+ */
+export const listFameSql = (membership: string): string => `(COALESCE(GREATEST(
+           (SELECT ${knownSql('own')} FROM ${FAME} own WHERE own.membership_id = ${membership}.id),
+           (SELECT MAX(${knownSql('lf')}) FROM whole_leaves wl JOIN ${MEMBERSHIPS} lm ON lm.experience_id = wl.leaf_id
+              JOIN ${FAME} lf ON lf.membership_id = lm.id WHERE wl.whole_id = ${membership}.experience_id AND wl.offered)),
+           CASE WHEN ${membership}.kind_id = ${WORLD_HERITAGE_KIND_ID} THEN 0 END)
+         + CASE WHEN ${membership}.kind_id = ${WORLD_HERITAGE_KIND_ID} THEN ${WORLD_HERITAGE_FAME} ELSE 0 END)`;
 
 /**
  * World Heritage components, the source of a serial site's part's record in
@@ -822,9 +840,8 @@ export function rowKindSelectSql(membership = 'm', kind = 'k'): string {
  * that groups by kind names those that show it (`placeShownKindsSql`).
  *
  * `withFame` adds each kind's `fame`, how well known the place is
- * (`knownSql`), null where the kind declares no crowding rule or the
- * place has not been measured yet: what
- * a region's list orders each kind's group by, the best known first. Only the
+ * (`listFameSql`), null where the place has not been measured yet: what a
+ * region's list is ordered by, across the kinds. Only the
  * list asks for it, so the world's points carry no bytes they do not read.
  *
  * `json` rather than `jsonb`: nothing compares or indexes the array, and on the
@@ -853,7 +870,7 @@ function kindsWhereSql(experience: string, which: string, withFame: boolean): st
 /** A place's kinds as `placeKindsSql` aggregates them over `pk` and `pkk`: one entry per membership, in the kinds' order. */
 function kindsAggregateSql(withFame: boolean): string {
   const fame = withFame
-    ? `, 'fame', CASE WHEN pkk.crowding_limit IS NOT NULL THEN (SELECT ${knownSql('pf')} FROM ${FAME} pf WHERE pf.membership_id = pk.id) END`
+    ? `, 'fame', ${listFameSql('pk')}`
     : '';
   return `json_agg(json_build_object(
              'kind_id', pk.kind_id, 'kind_name', pkk.name, 'kind_priority', pkk.display_priority,

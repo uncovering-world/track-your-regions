@@ -34,7 +34,7 @@ const famous = { kind_id: 11, kind_name: FAMOUS, kind_priority: 14 };
 const schubert = [{ qid: 'Q7312', label: 'Franz Schubert', who: 'Austrian composer', acts: ['lived'], near: false, from_year: 1822, until_year: 1823 }];
 
 const VIENNA = [
-  place(1, 'Kunsthistorisches Museum', museums, { treasure_count: 42, subtitle: 'art museum in Vienna, Austria' }),
+  place(1, 'Kunsthistorisches Museum', museums, { fame: 0.99, treasure_count: 42, subtitle: 'art museum in Vienna, Austria' }),
   place(2, "St. Stephen's Cathedral", worship, { fame: 0.98, type: 'cathedral', is_new: true }),
   place(3, 'Karlskirche', worship, { fame: 0.9, type: 'church' }),
   place(4, 'Votive Church', worship, { fame: 0.7, type: 'church', image_url: null }),
@@ -140,7 +140,7 @@ const choose = (menu: RegExp, item: RegExp) => {
 };
 
 describe('the places of a region', () => {
-  it('lists the best known of each kind first, the photographed before the others', () => {
+  it('lists the best known first, the photographed before the others', () => {
     show();
     expect(listed()).toEqual([1, 2, 3, 4, 5]);
     expect(screen.getByText('Without a photo')).toBeTruthy();
@@ -232,7 +232,7 @@ describe('a place made of parts (#3268)', () => {
   // The towers of a group, one of which is a skyscraper of the list by itself.
   const towers = { kind_id: 14, kind_name: 'Skyscrapers', kind_priority: 14 };
   const MOSCOW = [
-    place(20, 'Seven Sisters', towers, { has_parts: true, leaf_count: 3 }), place(21, 'Kotelnicheskaya', towers, { part_of: [20] }), place(22, 'Mercury City Tower', towers),
+    place(20, 'Seven Sisters', towers, { has_parts: true, leaf_count: 3 }), place(21, 'Kotelnicheskaya', towers, { part_of: [20] }), place(22, 'Mercury City Tower', towers, { fame: 0.5 }),
   ];
   const pin = (id: number, name: string) => ({ id, name, external_ref: null, longitude: 37.6, latitude: 55.7 + id / 1000, in_region: true });
   beforeEach(() => {
@@ -337,7 +337,7 @@ describe('a place made of parts (#3268)', () => {
 
   it('leaves the part on the list where its whole is not', () => {
     show(MOSCOW.slice(1));
-    expect(listed()).toEqual([21, 22]);
+    expect(listed()).toEqual([22, 21]);
   });
 });
 

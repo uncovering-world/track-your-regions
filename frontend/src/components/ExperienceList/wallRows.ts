@@ -8,7 +8,7 @@
 import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { Experience, ExperienceLocation } from '../../api/experiences';
 import { groupByPerson, showsMapAddress, type ListedPlace, type PersonGroup } from '../../utils/personRows';
-import { byFame, inNameOrder, shownInKind } from '../../utils/placeKinds';
+import { byFame, fameOf, inNameOrder, shownInKind } from '../../utils/placeKinds';
 import { cardImageUrl } from '../../utils/imagePreload';
 import { photoRows } from '../shared/photoRows';
 
@@ -79,46 +79,14 @@ function rowIn(place: Experience, kindId: number): Experience {
   return row;
 }
 
-/** Every kind a place is offered in, as that kind shows it. */
-const inEachKind = (place: Experience): Experience[] =>
-  (place.kinds?.length ?? 0) > 1 ? place.kinds.map(kind => rowIn(place, kind.kind_id)) : [place];
-
 /**
- * How a kind that declares no crowding rule opens: on what stands here whole, before a site spread over
- * many places, the fewer the sooner, and on the museum that holds the most known works. By name after that.
- */
-const withoutFame = (a: Experience, b: Experience): number =>
-  Number(a.has_parts ?? false) - Number(b.has_parts ?? false)
-  || (b.treasure_count ?? 0) - (a.treasure_count ?? 0)
-  || (a.location_count ?? 1) - (b.location_count ?? 1);
-
-const inKindOrder = (rows: Experience[]): Experience[] => inNameOrder(rows).sort(withoutFame).sort(byFame);
-
-/**
- * The best known first. In one kind that is by its fame (`byFame`), and by what `withoutFame`
- * says where the kind declares no crowding rule. Fame is measured within a kind, so over several the first of each kind comes
- * first, then the second of each: Vienna opens on its Historic Centre, the Kunsthistorisches Museum,
- * St. Stephen's Cathedral and the Ring, not on its eighteen squares. Famous people's places are
- * most of a city's list and few of its sights, so they follow the rest.
+ * The best known first, whatever the kind (the maintainer, 2026-12-28): Vienna opens on Schönbrunn, St. Stephen's
+ * Cathedral and the Hofburg. A place in several kinds stands once, by the best known of them; with one kind chosen,
+ * by what it is there. A place nobody has measured follows, by name.
  */
 export function bestFirst(places: readonly Experience[], kindId: number | null): Experience[] {
-  if (kindId !== null) return inKindOrder(places.map(place => rowIn(place, kindId)));
-  const byKind = new Map<number, Experience[]>();
-  for (const row of places.flatMap(inEachKind)) {
-    const rows = byKind.get(row.kind_id);
-    if (rows) rows.push(row);
-    else byKind.set(row.kind_id, [row]);
-  }
-  const standing = new Map<number, { rank: number; priority: number }>();
-  for (const rows of byKind.values()) {
-    inKindOrder(rows).forEach((row, index) => {
-      const at = { rank: row.kind_id === FAMOUS_PEOPLES_PLACES_KIND_ID ? places.length + index : index, priority: row.kind_priority };
-      const held = standing.get(row.id);
-      if (!held || at.rank < held.rank) standing.set(row.id, at);
-    });
-  }
-  const at = (place: Experience) => standing.get(place.id)!;
-  return [...places].sort((a, b) => at(a).rank - at(b).rank || at(a).priority - at(b).priority);
+  if (kindId !== null) return inNameOrder(places.map(place => rowIn(place, kindId))).sort(byFame);
+  return inNameOrder([...places]).map(place => ({ place, fame: fameOf(place) })).sort((a, b) => b.fame - a.fame).map(({ place }) => place);
 }
 
 /** A list this wide or wider opens on photographs larger than the rest. */

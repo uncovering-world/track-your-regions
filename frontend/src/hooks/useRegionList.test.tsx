@@ -1,6 +1,6 @@
 /**
  * Europe holds more places than a list may be read to, so its list keeps the
- * best known of each kind and leaves out the Theatre of Marcellus. With
+ * best known and leaves out the Theatre of Marcellus. With
  * Archaeology chosen, that kind is read for itself and joined to what is there
  * (#3410).
  */

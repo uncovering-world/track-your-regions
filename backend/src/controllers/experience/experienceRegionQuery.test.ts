@@ -163,7 +163,7 @@ describe('a region read with its children (#1766)', () => {
       expect(sql).toMatch(/places AS \( SELECT e\.id.*? FROM experiences e JOIN experience_regions er .*? GROUP BY e\.id \)/);
       expect(sql).toContain('FROM standing p JOIN experiences e ON e.id = p.id');
       // The places by id, and how each stands by id: no wide column is grouped.
-      expect(sql.match(/GROUP BY [\w.]+/g)).toEqual(['GROUP BY e.id', 'GROUP BY ranked.id']);
+      expect(sql.match(/GROUP BY [\w.]+/g)).toEqual(['GROUP BY e.id', 'GROUP BY sp.id']);
     }
   });
 
@@ -187,10 +187,10 @@ describe('a region read with its children (#1766)', () => {
     expect(curator).not.toContain('experience_rejections');
   });
 
-  it('orders places standing alike in two kinds by the kind and the id, with children and without', () => {
+  it('orders the places by how they stand, whatever their kind, with children and without', () => {
     for (const includeChildren of [true, false]) {
       const { query } = buildRegionQueries({ ...base, includeChildren, showRejected: false });
-      expect(query).toContain('ORDER BY p.rank, k.display_priority, e.id');
+      expect(query).toContain('ORDER BY p.rank\n      LIMIT');
     }
   });
 });

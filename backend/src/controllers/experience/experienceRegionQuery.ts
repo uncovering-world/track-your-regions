@@ -23,7 +23,7 @@ import {
 import { countedPlacesSql } from './experienceCounts.js';
 import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import {
-  FAME, KINDS, knownSql, MEMBERSHIPS, membershipAdmittedSql, placeKindsSql, placeShownInKindSql, placeShownKindsSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
+  listFameSql, MEMBERSHIPS, membershipAdmittedSql, placeKindsSql, placeShownInKindSql, placeShownKindsSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
   shownSql,
 } from '../../db/membership.js';
 import { TODAY, type ReadDays } from '../../db/readDays.js';
@@ -244,31 +244,23 @@ const readRegionsSql = (includeChildren: boolean): string => (includeChildren
   : 'read_regions AS (SELECT $1::int AS id)');
 
 /**
- * The `places` with how each stands, as `standing (id, rank)`: its place in the
- * order of its kind, best known first, and in the kind it stands highest in
- * where it has several. A list taken by it has the first of each kind, then
- * the second of each, so one that ends before its last place
- * (`WHOLE_REGION_LIMIT`) leaves out the least known of the fullest kinds:
- * Europe's keeps the Prado and the Rijksmuseum and leaves out village churches.
- * Two kinds are never compared (`knownSql`): a cathedral has more
- * readers than any bridge. A kind with no crowding rule goes by name, its readers being the search's (#3759). The client orders
- * what it draws (`byFame`).
+ * The `places` with how each stands, as `standing (id, rank)`: the best known first, whatever its
+ * kind (`listFameSql`), by the best of its kinds where it has several, and by name where nobody has
+ * measured it. A list that ends before its last place (`WHOLE_REGION_LIMIT`) so leaves out the
+ * least known. The client orders what it draws by the same number (`bestFirst`).
  *
  * It holds every place of `places`, each being there for a membership it ranks, and what a curator
  * is told of a rejection. The list reads it alone: joined back to `places`, whose size PostgreSQL
  * cannot know, the two were compared row by row, 7 s for Europe's 9,818.
  */
 const standingSql = (days: ReadDays, showRejected: boolean, kind?: string): string => `standing AS (
-        SELECT ranked.id, MIN(ranked.rank) AS rank${showRejected ? ', bool_or(ranked.is_rejected) AS is_rejected, MAX(ranked.rejection_reason) AS rejection_reason' : ''}
-          FROM (SELECT sp.*,
-                       row_number() OVER (PARTITION BY sm.kind_id ORDER BY ${knownSql('sf')} DESC, se.name, se.id) AS rank
-                  FROM places sp
-                  JOIN experiences se ON se.id = sp.id
-                  JOIN ${MEMBERSHIPS} sm ON sm.experience_id = sp.id
-                  JOIN ${KINDS} sk ON sk.id = sm.kind_id
-                  LEFT JOIN ${FAME} sf ON sf.membership_id = sm.id AND sk.crowding_limit IS NOT NULL
-                 WHERE ${shownSql('sm', days)}${kind === undefined ? '' : ` AND sm.kind_id = ${kind}`}) ranked
-         GROUP BY ranked.id
+        SELECT sp.id, row_number() OVER (ORDER BY MAX(${listFameSql('sm')}) DESC NULLS LAST, se.name, se.id) AS rank${showRejected
+  ? ', bool_or(sp.is_rejected) AS is_rejected, MAX(sp.rejection_reason) AS rejection_reason' : ''}
+          FROM places sp
+          JOIN experiences se ON se.id = sp.id
+          JOIN ${MEMBERSHIPS} sm ON sm.experience_id = sp.id
+         WHERE ${shownSql('sm', days)}${kind === undefined ? '' : ` AND sm.kind_id = ${kind}`}
+         GROUP BY sp.id, se.name, se.id
       )`;
 
 /**
@@ -376,13 +368,11 @@ export function buildRegionQueries(opts: {
       SELECT listed.* FROM (
       ${rowColumnsSql(readerParam, rejectionSelect, canCurateSelect, false, listDays)},
         -- Which rows carry their card (#3718): a wall shows the photographed first, so they are numbered first.
-        row_number() OVER (ORDER BY e.image_url IS NULL, p.rank, k.display_priority, e.id)::int AS standing
+        row_number() OVER (ORDER BY e.image_url IS NULL, p.rank)::int AS standing
       FROM standing p
       JOIN experiences e ON e.id = p.id
       ${rowKindJoinSql('e', 'm', 'k', listDays)}
-      -- The id breaks a tie between places standing alike in two kinds, so a
-      -- page boundary never repeats or drops one.
-      ORDER BY p.rank, k.display_priority, e.id
+      ORDER BY p.rank
       LIMIT $2 OFFSET $3
       ) listed
       -- What was taken is sent by name, which gzips 18 kB smaller for Europe.

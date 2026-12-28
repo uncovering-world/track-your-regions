@@ -5,8 +5,8 @@ import { getPlaceCards } from './placeCardsController.js';
 import { experiencesByRegionQuerySchema, placeCardsQuerySchema } from '../../types/index.js';
 
 /**
- * What a region's list keeps where it is cut, against PostgreSQL: the best known of each kind in
- * turn, whatever letter a name starts with.
+ * What a region's list keeps where it is cut, against PostgreSQL: the best known,
+ * whatever its kind and whatever letter its name starts with.
  *
  * Five places in one region: three places of worship, Aachen's chapel nobody has measured, St.
  * Bartholomew's little known and the Sagrada Família widely known; and two towers, a television
@@ -21,7 +21,9 @@ const MAST = 9893;
 const EIFFEL = 9894;
 const ALBERTINA = 9895;
 const ZWINGER = 9896;
-const PLACES = [CHAPEL, BARTHOLOMEW, SAGRADA, MAST, EIFFEL, ALBERTINA, ZWINGER];
+const MUTIANYU = 9897;
+const GREAT_WALL = 9898;
+const PLACES = [CHAPEL, BARTHOLOMEW, SAGRADA, MAST, EIFFEL, ALBERTINA, ZWINGER, MUTIANYU, GREAT_WALL];
 
 let regionId = 0;
 
@@ -37,7 +39,8 @@ async function place(id: number, name: string, source: string, fame: { readers: 
   const { rows: [membership] } = await pool.query<{ id: number }>(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
      SELECT $1, s.kind_id, s.id, $2, 'auto', NOW() FROM experience_sources s WHERE s.name = $3 RETURNING id`,
-    [id, `Q${id}001`, source],
+    // UNESCO's records go by its own numbers, the others' by Wikidata items.
+    [id, source.startsWith('UNESCO') ? `${id}` : `Q${id}001`, source],
   );
   if (fame !== null) {
     await pool.query(
@@ -72,7 +75,7 @@ const listed = (query: Record<string, string>) => getExperiencesByRegion({
 });
 
 describe("a region's list, cut", () => {
-  it('keeps the best known of each kind, not the first of the alphabet nor of a type', async () => {
+  it('keeps the best known of all, not the first of the alphabet nor of a type', async () => {
     for (const includeChildren of ['true', 'false']) {
       const { experiences, total } = await listed({ includeChildren, limit: '2' });
       expect(experiences.map(({ id }) => id).sort()).toEqual([SAGRADA, EIFFEL]);
@@ -82,7 +85,7 @@ describe("a region's list, cut", () => {
 
   it('gives the rest on the pages after it, the unmeasured last', async () => {
     const page = async (offset: string) => (await listed({ limit: '1', offset })).experiences.map(({ id }) => id);
-    expect([...await page('2'), ...await page('3'), ...await page('4')]).toEqual([BARTHOLOMEW, MAST, CHAPEL]);
+    expect([...await page('2'), ...await page('3'), ...await page('4')]).toEqual([MAST, BARTHOLOMEW, CHAPEL]);
   });
 
   it('sends what a page holds by name', async () => {
@@ -91,25 +94,25 @@ describe("a region's list, cut", () => {
   });
 
   it('sends the card of the best known with a picture only, and gives the others by their ids', async () => {
-    const PHOTO = 'http://commons.wikimedia.org/wiki/Special:FilePath/Mast.jpg';
+    const PHOTO = 'http://commons.wikimedia.org/wiki/Special:FilePath/Church.jpg';
     await pool.query(
-      `UPDATE experiences SET subtitle = 'mast in North Dakota', image_url = $2, metadata = '{"imageCredit": {"author": "A. Photographer", "license": "CC0"}}' WHERE id = $1`,
-      [MAST, PHOTO],
+      `UPDATE experiences SET subtitle = 'church in Pontresina', image_url = $2, metadata = '{"imageCredit": {"author": "A. Photographer", "license": "CC0"}}' WHERE id = $1`,
+      [BARTHOLOMEW, PHOTO],
     );
-    await pool.query('UPDATE experiences SET image_url = $2 WHERE id = $1', [BARTHOLOMEW, PHOTO]);
+    await pool.query('UPDATE experiences SET image_url = $2 WHERE id = $1', [MAST, PHOTO]);
     const { experiences } = await listed({ cards: '1' });
     // The list opens on the photographed, so the two better known without a picture take no card's place.
-    expect(experiences.find(({ id }) => id === BARTHOLOMEW)).toMatchObject({ image_url: PHOTO });
-    expect(experiences.filter(({ has_picture }) => has_picture).map(({ id }) => id)).toEqual([MAST]);
-    const mast = experiences.find(({ id }) => id === MAST)!;
-    expect(mast).toMatchObject({ has_picture: true, name: 'KVLY-TV mast (fixture)' });
-    expect(mast).not.toHaveProperty('subtitle');
-    expect(mast).not.toHaveProperty('image_url');
+    expect(experiences.find(({ id }) => id === MAST)).toMatchObject({ image_url: PHOTO });
+    expect(experiences.filter(({ has_picture }) => has_picture).map(({ id }) => id)).toEqual([BARTHOLOMEW]);
+    const church = experiences.find(({ id }) => id === BARTHOLOMEW)!;
+    expect(church).toMatchObject({ has_picture: true, name: "Bartholomew's (fixture)" });
+    expect(church).not.toHaveProperty('subtitle');
+    expect(church).not.toHaveProperty('image_url');
     // A place without a picture is a line of words, and is sent whole: nothing under it moves later.
     expect(experiences.find(({ id }) => id === CHAPEL)).toMatchObject({ subtitle: null, image_url: null, image_credit: null });
 
-    const { cards } = await getPlaceCards({ query: placeCardsQuerySchema.parse({ ids: `${MAST},${CHAPEL}` }) });
-    expect(cards.find(({ id }) => id === MAST)).toMatchObject({ subtitle: 'mast in North Dakota', image_url: PHOTO, image_credit: { author: 'A. Photographer' } });
+    const { cards } = await getPlaceCards({ query: placeCardsQuerySchema.parse({ ids: `${BARTHOLOMEW},${CHAPEL}` }) });
+    expect(cards.find(({ id }) => id === BARTHOLOMEW)).toMatchObject({ subtitle: 'church in Pontresina', image_url: PHOTO, image_credit: { author: 'A. Photographer' } });
     expect(cards.find(({ id }) => id === CHAPEL)).toEqual({ id: CHAPEL, subtitle: null, image_url: null, image_credit: null });
   });
 
@@ -126,10 +129,32 @@ describe("a region's list, cut", () => {
     expect(fame.get(CHAPEL)).toBeNull();
   });
 
-  it('orders a kind with no crowding rule by name, though its readers are counted for the search (#3759)', async () => {
+  it('orders a kind with no crowding rule by the same number, among the other kinds', async () => {
     await place(ALBERTINA, 'Albertina (fixture)', 'Art Museums', { readers: 10, score: 0.1 });
     await place(ZWINGER, 'Zwinger (fixture)', 'Art Museums', { readers: 5_000_000, score: 0.9 });
-    const { experiences } = await listed({ kindId: '2', limit: '1' });
-    expect(experiences.map(({ id, kinds }) => [id, kinds?.[0].fame])).toEqual([[ALBERTINA, null]]);
+    expect((await listed({ kindId: '2', limit: '1' })).experiences.map(({ id }) => id)).toEqual([ZWINGER]);
+    expect((await listed({ limit: '2' })).experiences.map(({ id }) => id)).toEqual([EIFFEL, ZWINGER]);
+  });
+
+  const first = async () => {
+    const { experiences } = await listed({ limit: '1' });
+    return { id: experiences[0].id, fame: experiences[0].kinds?.[0].fame };
+  };
+
+  it('takes a whole to be as well known as the best known of its parts', async () => {
+    await place(MUTIANYU, 'Mutianyu (fixture)', 'Archaeology', { readers: 9_000_000, score: 0.9 });
+    // Nobody reads the item of the listing.
+    await place(GREAT_WALL, 'The Great Wall (fixture)', 'Archaeology', { readers: 0, score: 0 });
+    const before = await first();
+    expect(before.id).toBe(MUTIANYU);
+    await pool.query("DELETE FROM experience_regions WHERE experience_id = $1", [MUTIANYU]);
+    await pool.query('INSERT INTO whole_leaves (whole_id, leaf_id, offered) VALUES ($1, $2, true)', [GREAT_WALL, MUTIANYU]);
+    expect(await first()).toEqual({ id: GREAT_WALL, fame: before.fame });
+  });
+
+  it('keeps a World Heritage Site above what few people know, though its item says nobody reads of it', async () => {
+    await place(GREAT_WALL, 'Mont-Saint-Michel and its Bay (fixture)', 'UNESCO World Heritage Sites', null);
+    const order = async (offset: string) => (await listed({ limit: '1', offset })).experiences[0].id;
+    expect([await order('0'), await order('1'), await order('2'), await order('3')]).toEqual([EIFFEL, SAGRADA, GREAT_WALL, MAST]);
   });
 });
