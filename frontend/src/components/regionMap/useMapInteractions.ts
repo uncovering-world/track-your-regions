@@ -8,7 +8,7 @@ import type { MapRef, MapLayerMouseEvent } from 'react-map-gl/maplibre';
 import { useNavigation } from '../../hooks/useNavigation';
 import { useRegionHoverActions } from '../../hooks/useRegionHover';
 import { fetchDivision } from '../../api';
-import { boxToFrame, NORTH_UP, onAGlobe, settleFrame, smartFitBounds } from '../../utils/mapUtils';
+import { boxToFrame, NORTH_UP, onAGlobe, openingBox, settleFrame, smartFitBounds } from '../../utils/mapUtils';
 import { groundsUnderPointer } from '../experienceMarkers/groundPointer';
 import { markerUnderPointer } from '../experienceMarkers/markerUnderPointer';
 import { WORLD_MARKER_LAYERS } from '../experienceMarkers/worldPointLayers';
@@ -115,6 +115,7 @@ interface ClickMeta {
   color?: string;
   parentRegionId?: number | null;
   focusBbox?: FocusBbox | null;
+  landBbox?: FocusBbox;
   anchorPoint?: AnchorPoint | null;
 }
 
@@ -124,7 +125,8 @@ function flyToClickedFeature(
   meta: ClickMeta | undefined,
   lastMapClickIdRef: React.MutableRefObject<number | null>,
 ): void {
-  if (!map || !meta?.focusBbox) return;
+  const box = openingBox(meta);
+  if (!map || !meta || !box) return;
   // No tile function carries a focus box, so when the metadata has none the
   // accurate box is always one read away: the ancestors call the selection
   // makes anyway enriches selectedRegion, and the fly-to effect below flies
@@ -144,7 +146,7 @@ function flyToClickedFeature(
   // `useRegionMetadata` puts it in `meta` -- so a division takes this branch
   // exactly as a region does.
   lastMapClickIdRef.current = id;
-  smartFitBounds(map, meta.focusBbox, {
+  smartFitBounds(map, box, {
     padding: framePadding(map, 60),
     duration: 400,
     anchorPoint: meta.anchorPoint,
@@ -187,6 +189,7 @@ interface UseMapInteractionsOptions {
     color?: string;
     parentRegionId?: number | null;
     focusBbox?: FocusBbox | null;
+    landBbox?: FocusBbox;
     anchorPoint?: AnchorPoint | null;
   }>;
   viewingRegionId: 'all-leaf' | number;
@@ -292,13 +295,14 @@ export function useMapInteractions({
     }
 
     if (openingRef.current && isOnPlaceRef.current) return;
-    if (openingRef.current && isBuiltOnPlace && !selectedRegion.focusBbox) {
+    const box = openingBox(selectedRegion);
+    if (openingRef.current && isBuiltOnPlace && !box) {
       mapRef.current.flyTo(wholeWorldView(mapRef.current));
-    } else if (selectedRegion.focusBbox && openingRef.current) {
-      settleFrame(mapRef.current, onAGlobe(selectedRegion.focusBbox), framePadding(mapRef.current, 60));
-    } else if (selectedRegion.focusBbox) {
+    } else if (box && openingRef.current) {
+      settleFrame(mapRef.current, onAGlobe(box), framePadding(mapRef.current, 60));
+    } else if (box) {
       console.log('[RegionMapVT] Flying to region using pre-computed focusBbox:', selectedRegion.name);
-      smartFitBounds(mapRef.current, selectedRegion.focusBbox, {
+      smartFitBounds(mapRef.current, box, {
         padding: framePadding(mapRef.current, 60),
         duration: selectionDuration(mapRef.current, 400),
         anchorPoint: selectedRegion.anchorPoint,
@@ -410,6 +414,7 @@ export function useMapInteractions({
         color: meta?.color ?? clickedFeature.properties?.color ?? null,
         hasSubregions: meta?.hasSubregions ?? clickedFeature.properties?.has_subregions ?? false,
         focusBbox: meta?.focusBbox,
+        landBbox: meta?.landBbox,
         anchorPoint: meta?.anchorPoint,
       };
       console.log('[RegionMapVT] Setting selectedRegion:', newRegion);

@@ -9,7 +9,7 @@ import { queryKeys } from '../../api/queryKeys';
 import { useAfterPaint } from '../../hooks/useAfterPaint';
 import { useAppAddress } from '../../hooks/useAppAddress';
 import { asRegionPins } from '../../hooks/useTailLocations';
-import { focusFromGeoJson } from '../../utils/mapUtils';
+import { focusFromGeoJson, openingBox } from '../../utils/mapUtils';
 import { representablePlaces } from '../experienceMarkers/buildMarkers';
 import type { OpenedOn } from '../experienceMarkers/useTakeToPlace';
 import { regionView } from './useMapInteractions';
@@ -92,7 +92,7 @@ export function useMapStart(isRegionReady: boolean, regionId: number | null): Op
  * is closed or left, what the pins are told of it (`OpenedOn`). A reader may close it before the map has
  * loaded, or come back to it by Back: the map then frames the region, or flies, as it does for any other.
  */
-export function useOpenedOn(builtOn: OpeningPlace | null | undefined, region: { id: number; focusBbox?: FocusBbox | null } | null) {
+export function useOpenedOn(builtOn: OpeningPlace | null | undefined, region: { id: number; landBbox?: FocusBbox; focusBbox?: FocusBbox | null } | null) {
   const { address } = useAppAddress();
   const isOnPlace = builtOn != null && builtOn.regionId === region?.id && isOpenAt(builtOn, address);
   const placeId = isOnPlace ? builtOn.placeId : null;
@@ -100,7 +100,7 @@ export function useOpenedOn(builtOn: OpeningPlace | null | undefined, region: { 
   const isPart = isOnPlace && builtOn.isPart;
   const [openedOn, setOpenedOn] = useState<OpenedOn | null>(null);
   if (openedOn !== null && placeId === null) setOpenedOn(null);
-  const box = region?.focusBbox;
+  const box = openingBox(region);
   const noteLoad = useCallback((map: maplibregl.Map | undefined) => {
     if (map && placeId !== null) setOpenedOn({ placeId, partId, isPart, region: regionView(map, box) });
   }, [placeId, partId, isPart, box]);

@@ -548,6 +548,8 @@ export interface Region {
   usesHull: boolean;
   /** Null while the region has neither a geometry nor a hull. A region drawn as a hull keeps its frame while its geometry waits to be recomputed. */
   focusBbox: FocusBbox | null;
+  /** The box of its main land, where that is most of the land and stands much closer than the whole: a map opens a traveller's region on it. Absent where the whole is the frame. */
+  landBbox?: FocusBbox;
   anchorPoint: AnchorPoint | null;
   hasSubregions: boolean;
   /** At least one of its subregions is drawn as a hull. */
@@ -612,6 +614,8 @@ export interface RegionSearchResult {
   color: string | null;
   usesHull: boolean;
   focusBbox: FocusBbox | null;
+  /** As a region's own `landBbox`. */
+  landBbox?: FocusBbox;
   anchorPoint: AnchorPoint | null;
   hasSubregions: boolean;
   /** The region's place in the tree, root first: `Europe > Western Europe > France`. */
@@ -891,6 +895,8 @@ export type SubregionsItem = {
   usesHull: boolean;
   /** Null while the region has neither a geometry nor a hull. A region drawn as a hull keeps its frame while its geometry waits to be recomputed. */
   focusBbox: FocusBbox | null;
+  /** The box of its main land, where that is most of the land and stands much closer than the whole: a map opens a traveller's region on it. Absent where the whole is the frame. */
+  landBbox?: FocusBbox;
   anchorPoint: AnchorPoint | null;
   hasSubregions: boolean;
   /** At least one of its subregions is drawn as a hull. */

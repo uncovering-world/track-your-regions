@@ -137,6 +137,10 @@ const WIDE = 30;
 /** How far from its middle towards a corner a continent's land is taken to reach: its box's corners are mostly sea. */
 const TO_THE_CORNER = 0.8;
 
+/** The box a traveller's map opens a region on: its main land, where far islands would push the map away, else the whole. */
+export const openingBox = (region: { landBbox?: Box; focusBbox?: Box | null } | null | undefined): Box | null | undefined =>
+  region?.landBbox ?? region?.focusBbox;
+
 /**
  * A box to frame on a globe, without a continent's Arctic islands and without its empty corners.
  *

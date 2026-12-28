@@ -21,6 +21,7 @@ interface MetadataEntry {
   color?: string;
   parentRegionId?: number | null;
   focusBbox?: FocusBbox | null;
+  landBbox?: FocusBbox;
   anchorPoint?: AnchorPoint | null;
 }
 
@@ -38,6 +39,7 @@ function addRootRegionsToLookup(lookup: MetadataLookup, rootRegions: Region[]): 
       color: region.color ?? undefined,
       parentRegionId: region.parentRegionId,
       focusBbox: region.focusBbox,
+      landBbox: region.landBbox,
       anchorPoint: region.anchorPoint,
     };
   }
@@ -50,6 +52,7 @@ function addRegionToLookup(lookup: MetadataLookup, region: Region): void {
     color: region.color ?? undefined,
     parentRegionId: region.parentRegionId,
     focusBbox: region.focusBbox,
+    landBbox: region.landBbox,
     anchorPoint: region.anchorPoint,
   };
 }

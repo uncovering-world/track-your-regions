@@ -24,6 +24,7 @@ import { useListInView } from './ExperienceList/useListInView';
 import { useReading } from './ExperienceList/useReading';
 import { useUnfoldedWholes } from './ExperienceList/useUnfoldedWholes';
 import { partsUnderWholes } from '../utils/partsUnderWholes';
+import { viewWithFarIslands } from '../utils/viewBounds';
 import { listRows, placesOf, rowHeight, type ListRow } from './ExperienceList/wallRows';
 import { LazyAddExperienceDialog } from './shared/lazyCurationDialogs';
 import { LazyVisitDateLine, LazyVisitRemovedLine } from './shared/lazyVisitTrips';
@@ -68,8 +69,9 @@ export function ExperienceList() {
   const { wholes, partIdsOf, unfold, showAll } = useUnfoldedWholes(listedAnywhere, locations);
   const grounds = useMemo(() => ({ ...tailGrounds, ...groundsByExperience }), [tailGrounds, groundsByExperience]);
   const hasBeenSeen = useHasBeenSeen(regionId, selectedExperienceId === null);
+  const listView = useMemo(() => viewWithFarIslands(viewBounds, selectedRegion), [viewBounds, selectedRegion]);
   const inView = useListInView({
-    experiences: shown, tail, noLonger: noLonger.rows, locations, grounds, viewBounds, regionId, selectedExperienceId, isNamed,
+    experiences: shown, tail, noLonger: noLonger.rows, locations, grounds, viewBounds: listView, regionId, selectedExperienceId, isNamed,
     // An open place lies over the list, which is kept for whoever comes back to it, if they have seen it.
     isReading: isReading || (selectedExperienceId !== null && hasBeenSeen),
   });
@@ -153,7 +155,7 @@ export function ExperienceList() {
     <>
       <PlaceFilters onAdd={curates ? () => setAdding(true) : undefined}>
         <ListScope
-          listed={inView.listedExperiences.length} total={shown.length} points={inView.points} isCut={regionCut} followsMap={inView.followsMap} hidesFolded={inView.hidesFolded}
+          listed={inView.listedExperiences.length} total={shown.length} points={listView === viewBounds ? inView.points : null} withFarIslands={listView !== viewBounds} isCut={regionCut} followsMap={inView.followsMap} hidesFolded={inView.hidesFolded}
           onToggle={isNamed ? undefined : inView.toggleFollowsMap}
           waiting={waiting && {
             onMap: waiting.onMap,

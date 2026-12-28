@@ -37,7 +37,7 @@ import { WorldExperiencePoints } from './WorldExperiencePoints';
 import { WorldLayerControls } from './regionMap/WorldLayerControls';
 import { MapUnavailable } from './shared/MapUnavailable';
 import { hasRegions } from './panelTabs';
-import { NORTH_UP } from '../utils/mapUtils';
+import { NORTH_UP, openingBox } from '../utils/mapUtils';
 import { isWebGLAvailable } from '../utils/webgl';
 import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, PLACES_SLOT } from '../constants/atlasStyle';
 import { useRegionMetadata } from './regionMap/useRegionMetadata';
@@ -355,7 +355,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
 
       {builtOn !== undefined && <Map
         ref={mapRef}
-        initialViewState={openingView(areaRef.current, builtOn?.box ?? selectedRegion?.focusBbox, covered, builtOn?.maxZoom)}
+        initialViewState={openingView(areaRef.current, builtOn?.box ?? openingBox(selectedRegion), covered, builtOn?.maxZoom)}
         style={{ width: '100%', height: '100%', background: colours.space }}
         mapStyle={ATLAS_MAP_STYLES[mode]}
         attributionControl={ATLAS_ATTRIBUTION_CONTROL}
@@ -367,7 +367,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
         interactiveLayerIds={interactiveLayerIds}
       >
         <NavigationControl position="top-right" showCompass={false} />
-        {!isOnPlace && !builtOn && <OpeningFrame box={selectedRegion?.focusBbox} />}
+        {!isOnPlace && !builtOn && <OpeningFrame box={openingBox(selectedRegion)} />}
 
         {/* Ancestor context layers (dimmed ancestor-level tiles behind children) */}
         {isCustomWorldView && contextLayers.map((layer, i) => (

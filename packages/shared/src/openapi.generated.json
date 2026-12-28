@@ -51644,6 +51644,10 @@
             ],
             "description": "Null while the region has neither a geometry nor a hull. A region drawn as a hull keeps its frame while its geometry waits to be recomputed."
           },
+          "landBbox": {
+            "description": "The box of its main land, where that is most of the land and stands much closer than the whole: a map opens a traveller's region on it. Absent where the whole is the frame.",
+            "$ref": "#/components/schemas/FocusBbox"
+          },
           "anchorPoint": {
             "anyOf": [
               {
@@ -52716,6 +52720,10 @@
                 "type": "null"
               }
             ]
+          },
+          "landBbox": {
+            "description": "As a region's own `landBbox`.",
+            "$ref": "#/components/schemas/FocusBbox"
           },
           "anchorPoint": {
             "anyOf": [
@@ -57553,6 +57561,10 @@
                 }
               ],
               "description": "Null while the region has neither a geometry nor a hull. A region drawn as a hull keeps its frame while its geometry waits to be recomputed."
+            },
+            "landBbox": {
+              "description": "The box of its main land, where that is most of the land and stands much closer than the whole: a map opens a traveller's region on it. Absent where the whole is the frame.",
+              "$ref": "#/components/schemas/FocusBbox"
             },
             "anchorPoint": {
               "anyOf": [

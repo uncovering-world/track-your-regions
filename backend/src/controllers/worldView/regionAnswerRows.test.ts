@@ -6,7 +6,7 @@ import { regionOf, regionSearchResultOf, type RegionRow } from './regionAnswerRo
 const ZURICH: RegionRow = {
   id: 7349, world_view_id: 5, name: 'Zürich', description: null, parent_region_id: 7323, color: null,
   is_custom_boundary: false, uses_hull: false,
-  focus_bbox: [8.358933449, 47.163570405, 8.986018181, 47.698986054], anchor_point: [8.672475815, 47.431278229],
+  focus_bbox: [8.358933449, 47.163570405, 8.986018181, 47.698986054], land_bbox: null, anchor_point: [8.672475815, 47.431278229],
   has_subregions: false, has_hull_children: false, tickable: true, source_url: null, region_map_url: null,
   from_year: null, from_month: null, from_day: null, ended: false, until_year: null, until_month: null, until_day: null,
   closing_recorded_at: null,
@@ -15,6 +15,13 @@ const ZURICH: RegionRow = {
 describe('regionOf', () => {
   it('answers a region the schema accepts', () => {
     expect(Region.safeParse(regionOf(ZURICH)).success).toBe(true);
+  });
+
+  it('answers the box of a main land only where a region has one apart from the whole: Tokyo and its far islands (#3697)', () => {
+    const tokyo = regionOf({ ...ZURICH, name: 'Tokyo', focus_bbox: [138.815, 29.347, 140.866, 35.894], land_bbox: [138.947, 35.502, 139.939, 35.894] });
+    expect(Region.safeParse(tokyo).success).toBe(true);
+    expect(tokyo.landBbox).toEqual([138.947, 35.502, 139.939, 35.894]);
+    expect(regionOf(ZURICH)).not.toHaveProperty('landBbox');
   });
 
   it('reads a null flag as the column default, false', () => {

@@ -23,6 +23,29 @@ describe('ListScope', () => {
     expect(screen.getByRole('status')).toHaveProperty('textContent', words);
   });
 
+  it('does not say that far islands listed with the main land are on the map', () => {
+    at({ withFarIslands: true, points: null });
+    expect(screen.getByRole('status')).toHaveProperty('textContent', 'All 12 places');
+  });
+
+  it.each([
+    [{ listed: 9 }, '9 of 12 places'],
+    [{ listed: 48, total: 4681, isCut: true }, '48 places'],
+  ])('nor where they are a part of the region: %o', (over, words) => {
+    at({ withFarIslands: true, points: null, ...over });
+    expect(screen.getByRole('status')).toHaveProperty('textContent', words);
+  });
+
+  it('offers them after a wait without calling them on the map', () => {
+    at({ withFarIslands: true, points: null, waiting: { onMap: 178, isAway: false, onCatchUp: vi.fn() } });
+    expect(screen.getByRole('button', { name: 'List 178 places' })).toBeInTheDocument();
+  });
+
+  it('offers to follow the map again, never only what is on it, where far islands come with it', () => {
+    at({ withFarIslands: true, points: null, followsMap: false });
+    expect(screen.getByRole('button', { name: 'Follow the map' })).toBeInTheDocument();
+  });
+
   it('offers nothing while the map shows all of it', () => {
     at({});
     expect(screen.queryByRole('button')).not.toBeInTheDocument();

@@ -85,6 +85,7 @@ export function Search() {
       hasSubregions: region.hasSubregions,
       usesHull: region.usesHull,
       focusBbox: region.focusBbox,
+      landBbox: region.landBbox,
       anchorPoint: region.anchorPoint,
     });
     setQuery('');

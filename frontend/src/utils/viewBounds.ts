@@ -33,6 +33,8 @@ export interface ViewBounds {
  */
 export interface MapView extends ViewBounds {
   zoom: number;
+  /** What the map itself shows, where the box was widened past it (`viewWithFarIslands`). */
+  shown?: ViewBounds;
   /** Where its middle stands, for a way back to exactly this view. */
   center?: [lng: number, lat: number];
 }
@@ -45,6 +47,32 @@ export function canonicalViewBounds(view: ViewBounds): ViewBounds {
     west: width >= 360 ? -180 : wrap(view.west),
     east: width >= 360 ? 180 : wrap(view.west + width),
     south: view.south, north: view.north,
+  };
+}
+
+type Box = readonly [west: number, south: number, east: number, north: number];
+
+/**
+ * The view a region's list answers: the map's own, widened to the whole region while the map shows all
+ * of its main land. The map opens such a region on that land (`openingBox`), and its far islands are of
+ * it all the same: Portugal's list holds the vineyards of Pico in the Azores, 1,500 km off the map. No region with a main
+ * land crosses the 180th meridian (`main_land_box()`), so its boxes run from west to east; the view may
+ * stand on another copy of the world.
+ */
+export function viewWithFarIslands(view: MapView | null, region: { landBbox?: Box; focusBbox?: Box | null } | null): MapView | null {
+  const land = region?.landBbox;
+  const whole = region?.focusBbox;
+  if (!view || !land || !whole) return view;
+  const turn = 360 * Math.round(((land[0] + land[2]) / 2 - (view.west + view.east) / 2) / 360);
+  const west = view.west + turn;
+  const east = view.east + turn;
+  if (west > land[0] || east < land[2] || view.south > land[1] || view.north < land[3]) return view;
+  if (west <= whole[0] && east >= whole[2] && view.south <= whole[1] && view.north >= whole[3]) return view;
+  return {
+    ...view,
+    shown: view,
+    west: Math.min(west, whole[0]), south: Math.min(view.south, whole[1]),
+    east: Math.max(east, whole[2]), north: Math.max(view.north, whole[3]),
   };
 }
 

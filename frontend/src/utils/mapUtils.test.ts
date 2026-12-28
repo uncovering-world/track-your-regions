@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { focusFromGeoJson, frameFocus, frameGeoJson, onAGlobe, smartFitBounds } from './mapUtils';
+import { focusFromGeoJson, frameFocus, frameGeoJson, onAGlobe, openingBox, smartFitBounds } from './mapUtils';
 import type { MapLike } from './mapUtils';
 
 /**
@@ -377,5 +377,21 @@ describe('frameFocus', () => {
     frameFocus(null, { bbox: [0, 0, 1, 1], anchorPoint: [0.5, 0.5] });
     expect(calls.cameraForBounds).toHaveLength(0);
     expect(calls.flyTo).toHaveLength(0);
+  });
+});
+
+describe('openingBox', () => {
+  const tokyo = { focusBbox: [136.07, 20.42, 153.99, 35.9] as [number, number, number, number] };
+
+  it('is the main land where the region has far islands', () => {
+    expect(openingBox({ ...tokyo, landBbox: [138.94, 35.5, 139.92, 35.9] })).toEqual([138.94, 35.5, 139.92, 35.9]);
+  });
+
+  it('is the whole region where the answer names no main land', () => {
+    expect(openingBox(tokyo)).toEqual(tokyo.focusBbox);
+  });
+
+  it('is nothing for a region not read yet', () => {
+    expect(openingBox(undefined)).toBeUndefined();
   });
 });

@@ -1958,6 +1958,7 @@ export interface RegionsRow {
   until_last: number | null;
   geom_simplified_fine: string | null;
   geom_simplified_fine_real: string | null;
+  land_bbox: number[] | null;
 }
 
 /** The table `review_queue_admin_keys`. */

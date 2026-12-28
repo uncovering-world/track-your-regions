@@ -13,6 +13,8 @@ export interface ListScopeProps {
   isCut: boolean;
   /** The list is of what the map shows; of the whole region otherwise. */
   followsMap: boolean;
+  /** The map shows the region's main land, and its far islands are listed with it (`viewWithFarIslands`). */
+  withFarIslands?: boolean;
   /** Some of what the list keeps folded lies outside the map, which `total` does not count. */
   hidesFolded: boolean;
   /** Absent while a name is looked for, which is asked of the whole region. */
@@ -41,11 +43,19 @@ function scopeWords(props: ListScopeProps): string {
   return `${listedWords(props)}${atPoints(listed, points)}`;
 }
 
-function listedWords({ listed, total, isCut, followsMap }: ListScopeProps): string {
-  if (isCut) return followsMap ? `${places(listed)} on the map` : 'The best known places';
-  if (!followsMap) return total === 1 ? '1 place' : `All ${places(total)}`;
-  if (listed < total) return `${listed.toLocaleString()} of ${places(total)} on the map`;
+function listedWords({ listed, total, isCut, followsMap, withFarIslands }: ListScopeProps): string {
+  if (isCut && !followsMap) return 'The best known places';
+  // Far islands are listed with the main land, and the map does not show them.
+  const where = withFarIslands ? '' : ' on the map';
+  if (isCut) return `${places(listed)}${where}`;
+  if (!followsMap || (withFarIslands && listed === total)) return total === 1 ? '1 place' : `All ${places(total)}`;
+  if (listed < total) return `${listed.toLocaleString()} of ${places(total)}${where}`;
   return total === 1 ? '1 place, on the map' : `All ${places(total)} on the map`;
+}
+
+function catchUpWords(count: number, withFarIslands?: boolean): string {
+  if (withFarIslands) return `List ${places(count)}`;
+  return count === 1 ? 'List the one on it' : `List the ${count.toLocaleString()} on it`;
 }
 
 /**
@@ -54,11 +64,12 @@ function listedWords({ listed, total, isCut, followsMap }: ListScopeProps): stri
  * stands whatever it says, so nothing under it moves.
  */
 export function ListScope(props: ListScopeProps) {
-  const { listed, total, isCut, followsMap, hidesFolded, onToggle, waiting } = props;
+  const { listed, total, isCut, followsMap, withFarIslands, hidesFolded, onToggle, waiting } = props;
   const canSwitch = onToggle !== undefined && ((isCut && total > 0) || listed < total || hidesFolded || !followsMap);
   if (total === 0 && !canSwitch) return null;
   let all = listed < total ? `List all ${total.toLocaleString()}` : 'List the whole region';
   if (isCut) all = 'List the best known';
+  const back = withFarIslands ? 'Follow the map' : 'Only those on the map';
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', columnGap: 1, minHeight: 32, mt: 1, mb: -0.5, whiteSpace: 'nowrap' }}>
       {/* With nothing to list, the list says why; folded places may still lie off the map. */}
@@ -66,11 +77,11 @@ export function ListScope(props: ListScopeProps) {
       {waiting && (
         <>
           {waiting.isAway && waiting.onGoBack && <Button size="small" onClick={waiting.onGoBack}>Go back to them</Button>}
-          {waiting.onMap > 0 && <Button size="small" onClick={waiting.onCatchUp}>{waiting.onMap === 1 ? 'List the one on it' : `List the ${waiting.onMap.toLocaleString()} on it`}</Button>}
+          {waiting.onMap > 0 && <Button size="small" onClick={waiting.onCatchUp}>{catchUpWords(waiting.onMap, withFarIslands)}</Button>}
         </>
       )}
       {!waiting && canSwitch && (
-        <Button size="small" onClick={onToggle}>{followsMap ? all : 'Only those on the map'}</Button>
+        <Button size="small" onClick={onToggle}>{followsMap ? all : back}</Button>
       )}
     </Box>
   );
