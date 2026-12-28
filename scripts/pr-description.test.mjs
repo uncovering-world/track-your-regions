@@ -87,7 +87,7 @@ ADR-0284 holds the reasons.
 
 ### Answers
 
-- **Looked at in the running app:** the new list, with 20 sites in it.
+- **Looked at in the running app:** the new list, with 20 sites in it. \`design:design-critique\` and \`design:accessibility-review\` found nothing.
 - **Not checked:** a whole run.
 - **Different from the issue:** nothing.
 - **Decided without asking:**
@@ -271,7 +271,11 @@ describe('the title', () => {
 
 describe('the pictures of a branch that touches the web app', () => {
   const owed = owedByScreen(['frontend/src/components/Card.test.tsx', 'frontend/src/components/Card.tsx', 'frontend/index.html']);
-  const showing = lines => findingsOf(description({ person: PERSON.replace('## Who will notice', `## Screenshots\n\n${lines}\n\n## Who will notice`) }), TITLE, TEMPLATE, owed);
+  const LOOKED = 'the new list, with 20 sites in it. `design:design-critique` and `design:accessibility-review` found nothing.';
+  const showing = (lines, looked = LOOKED) => findingsOf(description({
+    person: PERSON.replace('## Who will notice', `## Screenshots\n\n${lines}\n\n## Who will notice`),
+    folded: FOLDED.replace(LOOKED, looked),
+  }), TITLE, TEMPLATE, owed);
 
   it('are owed by what a screen is drawn from, and by nothing else', () => {
     expect(owed.map(({ because }) => because)).toEqual(['the branch changes frontend/src/components/Card.tsx and 1 more']);
@@ -294,5 +298,21 @@ describe('the pictures of a branch that touches the web app', () => {
 
   it.each([['words alone', 'The card is wider now.'], ['no reason', 'Nothing on screen changes.'], ['a promise without a reason', 'No picture yet.']])('are not answered by %s', (_, lines) => {
     expect(showing(lines)).toEqual([expect.stringMatching(/"Screenshots" shows nothing/)]);
+  });
+
+  it.each([
+    // The description of #3789, which showed the map's new button and had been given to neither skill.
+    ['neither skill', 'Vienna turned and tilted, light and dark, straightened by Enter, turned again and left for Austria.', 'design:design-critique and design:accessibility-review'],
+    ['one skill of the two', 'Vienna; `design:accessibility-review` found nothing.', 'design:design-critique'],
+  ])('are not enough where the check names %s', (_, looked, unnamed) => {
+    expect(showing('![The map](./after.png)', looked)).toEqual([expect.stringContaining(`"Looked at in the running app" does not name ${unnamed}: `)]);
+  });
+
+  it('may come from a screen a skill was not run on, once the check says why', () => {
+    expect(showing('![The card](./after.png)', 'the longest name. Only words change, so neither `design:design-critique` nor `design:accessibility-review` was run.')).toEqual([]);
+  });
+
+  it('ask nothing of the check where there is no picture', () => {
+    expect(showing('Nothing on screen changes: the list asks for its rows in one request.', 'the list, as it was.')).toEqual([]);
   });
 });

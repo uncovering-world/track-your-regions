@@ -1325,7 +1325,7 @@ and a tick are no answers. What a hook or CI checks is not asked.
 - `node scripts/pr-description.mjs <file> --title "<title>"` checks what a script can: the sections and the
   answers are there, the first part keeps its length and names nothing from the code. It compares the branch with `origin/main`
   (`--base` names another) and asks for *What it did to the lists* where a kind moved or a rule may have changed, and for *Screenshots*
-  where a file a screen is drawn from changed. A contribution by hand
+  where a file a screen is drawn from changed. Where pictures are shown, it asks what the design skills said (§ The screen is checked before the pull request). A contribution by hand
   is not held up by it, since no check on GitHub runs it.
 - The agent `plain-reader`, which has read nothing of the project, reads the part for a person. It says what
   changes and for whom, and lists every word it did not understand. The text is rewritten until the first is
@@ -1410,21 +1410,30 @@ heights: nobody had looked at a panorama beside an upright photograph (#3653).
    skips this step.
 2. **Take pictures on awkward real data**, from the branch's server, and look at each one. This is the step
    that finds the most. Find in the development database the cases the change can meet: the longest name, a
-   panorama beside an upright photograph, an empty field, no picture, one row and a hundred. Add a narrow
-   window, about 900 wide. Look for what stands out of line, is cut, jumps, repeats or says nothing, and read
-   every line as the person who will use it. These pictures are for the check: the description carries only
-   those § The pictures in the description asks for.
+   panorama beside an upright photograph, an empty field, no picture, one row and a hundred. Then the awkward
+   ways to get there: a low window, a load that fails, entry by a direct link, and going back. Add a narrow
+   window, about 900 wide, by a Playwright viewport or an iframe of that width, since a command cannot
+   narrow a Chrome window. Look at the whole screen and not only at the change, for what stands out of
+   line, is cut, jumps, repeats or says nothing, and read every line as the person who will use it. These
+   pictures are for the check: the description carries only those § The pictures in the description asks for.
 3. **Give the same pictures to the skill `design:design-critique`**, with who uses the screen and what for.
-4. **Run `design:accessibility-review`** on the running screen: the keyboard alone, 200 % zoom, and a scan
-   with axe-core (`frontend/node_modules/axe-core/axe.min.js`, the copy Lighthouse brings, added to the page
+   Ask it to name apart what is wrong on the screen and was not brought by the branch.
+4. **Run `design:accessibility-review`** on the running screen: the keyboard alone, 200 % zoom (on a screen
+   1800 to 1920 wide it is the narrow window of step 2, so one picture answers both), and a scan with axe-core (`frontend/node_modules/axe-core/axe.min.js`, the copy Lighthouse brings, added to the page
    by a Playwright script). The bar is WCAG 2.2 AA. Its smallest press target is
    [24 by 24 pixels](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html); the 44 the skill
    names is level AAA.
-5. **Fix what the check found and take the picture again.** A finding that is not fixed gets its reason, and
-   one the branch did not bring is handled as a review's is (`/pr-create` § 8, *Dispositions*).
+5. **Fix what the check found and take the picture again.** A finding that is not fixed gets its reason.
+   One the branch did not bring is not fixed on the branch, with two exceptions: the change is wrong while it
+   stands, or it is in the part the branch touches and [design-system.md](design-system.md) asks for that part
+   to be brought to its page. A serious one becomes a comment on the issue that owns it, or a new issue where none does; the small ones go
+   together into one comment on #629. This is for what is met on the way: nobody goes round the old screens
+   to look for more.
 
-*Looked at in the running app* in the description says in one line what was checked: the cases, the skills
-and what they changed.
+*Looked at in the running app* in the description says what was checked: the cases, and what
+`design:design-critique` and `design:accessibility-review` changed. A skill that was not run is named there
+too, with why: it is not on the machine, or the table below does not ask for it. With pictures under
+*Screenshots*, `scripts/pr-description.mjs` refuses a line that does not name both.
 
 **How much of it a change owes:**
 
