@@ -27,7 +27,7 @@ const ENGLISH = 'https://www.mauritshuis.nl/en/';
 const LANGUAGES = { nl: 'Q93466011', en: 'Q93466012', ja: 'Q93466013', none: 'Q93466014', long: 'Q93466015' };
 const ITEMS = [ITEM, ...Object.values(LANGUAGES)];
 
-type Stated = [url: string, languages: (keyof typeof LANGUAGES)[], rank?: 'preferred' | 'deprecated'];
+type Stated = [url: string, languages: (keyof typeof LANGUAGES)[], rank?: 'preferred' | 'deprecated', ended?: '2017-01-01'];
 
 async function wipe(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[PLACE, SITE]]);
@@ -40,9 +40,11 @@ const entity = (id: string, claims: object) => pool.query(
    ON CONFLICT (id) DO UPDATE SET entity = EXCLUDED.entity`, [id, JSON.stringify({ sitelinks: {}, claims })],
 );
 const states = (...stated: Stated[]) => entity(ITEM, {
-  P856: stated.map(([value, languages, rank], i) => ({
+  P856: stated.map(([value, languages, rank, ended], i) => ({
     id: `${ITEM}$${i}`, value, ...(rank ? { rank } : {}),
-    ...(languages.length ? { qualifiers: { P407: languages.map(language => LANGUAGES[language]) } } : {}),
+    ...(languages.length || ended ? {
+      qualifiers: { ...(languages.length ? { P407: languages.map(language => LANGUAGES[language]) } : {}), ...(ended ? { P582: [ended] } : {}) },
+    } : {}),
   })),
 });
 const shows = (website: string) => pool.query(
@@ -93,6 +95,7 @@ describe('refreshWebsiteLanguages', () => {
   it.each<[string, Stated[]]>([
     ['the address shown says no language, so the other may be another website', [[DUTCH, []], [ENGLISH, ['en']]]],
     ['the language has no code', [[DUTCH, ['none']], [ENGLISH, ['en']]]],
+    ['the other address has ended', [[DUTCH, ['nl']], [ENGLISH, ['en'], undefined, '2017-01-01']]],
     ['the other address is outranked', [[DUTCH, ['nl'], 'preferred'], [ENGLISH, ['en']]]],
     ['the place shows an address the item does not state', [['https://other.example/', ['nl']], [ENGLISH, ['en']]]],
     ['the other address is the World Heritage Centre\'s', [[DUTCH, ['nl']], ['https://whc.unesco.org/en/list/1', ['en']]]],

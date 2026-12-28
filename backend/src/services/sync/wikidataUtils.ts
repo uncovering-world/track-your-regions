@@ -24,6 +24,7 @@ import type { Operation } from '../operationProgress.js';
 import { countLiveRequest } from '../liveRequests.js';
 import { ANSWER_MEGABYTES, fitAnswer, OutsideAnswerError, readRefusalText, readTextAnswer } from '../outsideAnswer.js';
 import { assertRobotsAllow } from '../robots/robotsSignals.js';
+import type { StatedValues } from './heldValues.js';
 
 export { WaitBudget } from './sourceRetry.js';
 export type { SourceWait } from './sourceRetry.js';
@@ -265,7 +266,7 @@ export function foldPreferred(
  * in front of it).
  */
 export function applyPreferred<T extends {
-  imageUrl: string | null; itemPictures: readonly string[]; lat: number | null; lon: number | null;
+  imageUrl: string | null; stated: StatedValues; lat: number | null; lon: number | null;
 }>(
   entries: Map<string, T>,
   kept: Map<string, PreferredValues>,
@@ -273,7 +274,7 @@ export function applyPreferred<T extends {
   for (const [qid, entry] of entries) {
     const { imageUrl, wkt, pictures } = kept.get(qid) ?? { imageUrl: null, wkt: null, pictures: [] };
     const at = wkt ? parseWktPoint(wkt) : null;
-    Object.assign(entry, { imageUrl, itemPictures: pictures, lat: at?.lat ?? null, lon: at?.lon ?? null });
+    Object.assign(entry, { imageUrl, stated: { ...entry.stated, imageUrl: pictures }, lat: at?.lat ?? null, lon: at?.lon ?? null });
     if ('onEarth' in entry) Object.assign(entry, { onEarth: !wkt?.startsWith('<') });
   }
 }

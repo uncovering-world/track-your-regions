@@ -36,9 +36,9 @@ afterAll(async () => {
 });
 
 describe("the components' official websites off the subset (#3650)", () => {
-  it('takes the first the item states, none for the Centre\'s page or no statement, and leaves out an item it does not keep', async () => {
+  it('reads every one the item states, in its order, none for the Centre\'s page or no statement, and leaves out an item it does not keep', async () => {
     expect(await subsetWebsites([BATLLO, CENTRE_ONLY, SILENT, NOT_KEPT])).toEqual(new Map([
-      [BATLLO, 'https://www.casabatllo.es/ca/'], [CENTRE_ONLY, null], [SILENT, null],
+      [BATLLO, ['https://www.casabatllo.es/ca/', 'https://www.casabatllo.es/en/', 'https://www.casabatllo.cn/']], [CENTRE_ONLY, []], [SILENT, []],
     ]));
   });
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { commonsPictureUrl } from '@tyr/shared/pictures';
-import { articleUrl, bestStatements, outrankedStatements, picturesOf, standingStatements, websiteOf, wktOf, yearOf } from './values.js';
+import { articleUrl, bestStatements, outrankedStatements, picturesOf, standingStatements, websiteOf, websitesOf, wktOf, yearOf } from './values.js';
 
 /** The values the syncs compare, spelled as WDQS spells them (#1459); the expected spellings are WDQS's own, from the run cache. */
 
@@ -61,7 +61,17 @@ describe('values spelled as the live service spells them (#1459)', () => {
     expect(websiteOf([centre, unknown, own, other])).toBe(own.value);
     expect(websiteOf([own, { ...other, rank: 'preferred' }])).toBe(other.value);
     expect(websiteOf([centre])).toBeNull();
+    expect(websitesOf([centre, unknown, own, other])).toEqual([own.value, other.value]);
     expect(websiteOf(undefined)).toBeNull();
+  });
+
+  it('names no website that has ended beside one that stands, and keeps the ended where all have', () => {
+    // The Nixon Library's two addresses (Q1754354).
+    const ended = { id: 'n', value: 'http://nixon.archives.gov/', qualifiers: { P582: ['2017-01-01'] } };
+    const standing = { id: 'o', value: 'https://www.nixonlibrary.gov/' };
+    expect(websitesOf([ended, standing])).toEqual([standing.value]);
+    expect(websiteOf([ended, standing])).toBe(standing.value);
+    expect(websitesOf([ended])).toEqual([ended.value]);
   });
 
   it('reads an end time of no value as no end, as WDQS writes it with no pq: triple', () => {

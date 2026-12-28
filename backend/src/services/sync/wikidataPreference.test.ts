@@ -82,9 +82,9 @@ describe("every picture an item's rows offered (#1778)", () => {
     expect(kept.imageUrl).toBe(a);
     expect(kept.pictures).toEqual([a, b]);
 
-    const entry = { imageUrl: null as string | null, itemPictures: [] as readonly string[], lat: null, lon: null };
+    const entry = { imageUrl: null as string | null, stated: {}, lat: null, lon: null };
     applyPreferred(new Map([['Q1', entry]]), new Map([['Q1', kept]]));
-    expect(entry.itemPictures).toEqual([a, b]);
+    expect(entry.stated).toEqual({ imageUrl: [a, b] });
   });
 });
 

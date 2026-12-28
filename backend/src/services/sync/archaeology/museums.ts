@@ -30,6 +30,7 @@ import { isQid } from '../wikidataUtils.js';
 import type { MuseumFacts } from './museumTest.js';
 import type { KeepWkt, OsmObject } from '../osm/types.js';
 import type { LinePair } from '../sourceLine.js';
+import type { StatedValues } from '../heldValues.js';
 
 const FACT_BATCH = 50;
 
@@ -41,8 +42,8 @@ export interface MuseumRow {
   lon: number | null;
   onEarth: boolean;
   imageUrl: string | null;
-  /** Every picture the item carries at its best rank, `imageUrl` among them (#1778). */
-  itemPictures: readonly string[];
+  /** Every value the item states as equally good as the ones here, by fact (`heldValues.ts`). */
+  stated: StatedValues;
   sitelinks: number;
   articleUrl: string | null;
   website: string | null;

@@ -22,7 +22,7 @@ import { BEST, entitiesOf, termsOf, type Kept, type Terms } from './entities.js'
 import { namedTermsOf } from './names.js';
 import {
   articleUrl, bestStatements, itemOf, itemsOf, natureOf, outrankedStatements, pictureOf, picturesOf, qualifierItemsOf,
-  standingStatements, websiteOf, wktOf, yearOf,
+  standingStatements, websiteOf, websitesOf, wktOf, yearOf,
 } from './values.js';
 import type { CompactStatement } from '../../dumps/wikidata/compactEntity.js';
 import { creatorRoleOf, makersOfStatements, type MakerStatement } from '../places/makers.js';
@@ -87,8 +87,6 @@ function poolEntity(
   const points = bestStatements(claims.P625).filter(s => parseWktPoint(wktOf(s.value) ?? '') !== null);
   const wkt = preferredCoordinate(points.map(s => wktOf(s.value)));
   if (!wkt && !placeless) return null;
-  const itemPictures = picturesOf(claims.P18);
-  const picture = pictureOf(claims.P18);
   const at = wkt ? parseWktPoint(wkt) : null;
   const casts = castsOf(points, terms);
   const enwiki = kept.entity.sitelinks.enwiki;
@@ -99,8 +97,8 @@ function poolEntity(
     lat: at?.lat ?? null,
     lon: at?.lon ?? null,
     onEarth: !wkt?.startsWith('<'),
-    imageUrl: picture,
-    itemPictures,
+    imageUrl: pictureOf(claims.P18),
+    stated: { imageUrl: picturesOf(claims.P18), website: websitesOf(claims.P856) },
     sitelinks: kept.sitelinks,
     ...(casts ? { casts } : {}),
     articleUrl: enwiki ? articleUrl(enwiki) : null,

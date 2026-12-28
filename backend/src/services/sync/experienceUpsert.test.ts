@@ -457,8 +457,8 @@ describe('one transaction per object, the row locked first', () => {
     // The run's own membership joined, not required: a place the run joins by
     // its item has none yet (ADR-0143 decision 3).
     expect(collapse(snapshot)).toContain('LEFT JOIN source_records sm ON sm.experience_id = e.id AND sm.source_id = $1 AND sm.external_id = $3 ');
-    // So is the picture accepted of its item, one at most; the place alone decides the row.
-    expect(collapse(snapshot)).toMatch(/LEFT JOIN LATERAL \( SELECT same\.accepted_image_url, .* LIMIT 1\) pictured ON true WHERE e\.id = \$2$/);
+    // So are the picture and the website accepted of its item, one at most of each; the place alone decides the row.
+    expect(collapse(snapshot)).toMatch(/LEFT JOIN LATERAL \( SELECT accepted_image_url, .* LIMIT 1\) pictured ON true LEFT JOIN LATERAL \( SELECT accepted_website .* LIMIT 1\) sited ON true WHERE e\.id = \$2$/);
     // Whether the source had stopped listing the place is its own membership's.
     expect(snapshot).toContain('sm.missing_since, sm.source_membership');
     expect(snapshotParams).toEqual([PARAMS.sourceId, 501, PARAMS.externalId]);

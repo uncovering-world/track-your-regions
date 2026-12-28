@@ -127,6 +127,18 @@ describe('what a place added with a group shows (#3737)', () => {
     expect(await shown()).toEqual({ picture: null, author: null, subtitle: null, article: null, website: null, stood: [[1953, false]] });
   });
 
+  it('keeps the picture and the website it shows while the item states them as equally good (ADR-0341)', async () => {
+    await fillAddedParts(progress);
+    const before = await shown();
+    const another = { P18: { id: `${HILTON}$p18a`, value: 'A first by its name.jpg' }, P856: { id: `${HILTON}$p856a`, value: 'https://first.example.com' } };
+    await hiltonStates({ ...FULL, P18: [another.P18, ...FULL.P18], P856: [another.P856, ...FULL.P856] });
+    expect(await fillAddedParts(progress)).toMatchObject({ changed: 0, failed: 0 });
+    expect(await shown()).toEqual(before);
+    await hiltonStates({ ...FULL, P18: [another.P18], P856: [another.P856] });
+    expect(await fillAddedParts(progress)).toMatchObject({ changed: 1 });
+    expect(await shown()).toMatchObject({ picture: expect.stringContaining('A%20first'), website: 'https://first.example.com' });
+  });
+
   it('writes an end the item states as the end of its use, and leaves the place standing', async () => {
     const ended = { id: `${HILTON}$p576`, value: { ...FULL.P571[0].value, time: '+2005-00-00T00:00:00Z' } };
     await hiltonStates({ ...FULL, P576: [ended] });

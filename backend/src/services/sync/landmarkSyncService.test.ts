@@ -214,7 +214,7 @@ const mockedUpsert = upsertExperienceRecord as unknown as ReturnType<typeof vi.f
 function landmark(over: Partial<WikidataLandmark> = {}): WikidataLandmark {
   return {
     qid: 'Q337179', label: 'Freedom Monument', description: 'monument in Riga', lat: 56.95, lon: 24.11,
-    imageUrl: null, itemPictures: [], makers: [{ label: 'Kārlis Zāle', role: 'creator' }], sitelinks: 41,
+    imageUrl: null, stated: {}, makers: [{ label: 'Kārlis Zāle', role: 'creator' }], sitelinks: 41,
     type: 'monument', classes: ['Q4989906'], artwork: false, articleUrl: null, website: null, ...over,
   };
 }

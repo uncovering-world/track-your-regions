@@ -175,7 +175,7 @@ function landmarkOf(
       })),
     } : {}),
     imageUrl: entity.imageUrl,
-    itemPictures: entity.itemPictures,
+    stated: entity.stated,
     sitelinks: entity.sitelinks,
     type: verdict.type,
     classes: known.classes,

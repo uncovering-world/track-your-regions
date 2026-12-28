@@ -245,7 +245,7 @@ export function componentsFromOf(silent: boolean, read: boolean, storedWikidata:
  * source's view gave it, the place's would be recorded as UNESCO's and close
  * the question (#1975, #2049). The picture accepted of the view rides along as
  * another picture of the item, as an answered run sends it, so
- * `withItsAcceptedPicture` keeps it; and the view's picture carries the credit
+ * `withItsAcceptedValues` keeps it; and the view's picture carries the credit
  * the view recorded, so the run neither swaps the picture nor wipes its credit. A
  * picture stored in a form a run may not write is not offered back — the
  * writer would refuse it anyway, and the refusal is the right answer for it
@@ -529,7 +529,7 @@ export function transformRecord(
     lon: point?.lon ?? null,
     locationIsAnchor: locations.length > 1,
     imageUrl,
-    itemPictures: facts.picture?.itemPictures ?? [],
+    stated: { imageUrl: facts.picture?.itemPictures ?? [] },
     readFrom: readingsOf(facts),
     metadata,
     locations,
@@ -581,7 +581,7 @@ async function upsertExperience(
     lat: exp.lat,
     locationIsAnchor: exp.locationIsAnchor,
     imageUrl: exp.imageUrl,
-    itemPictures: exp.itemPictures,
+    stated: exp.stated,
     metadata: exp.metadata,
     readFrom: exp.readFrom,
     wikidataItems,
@@ -658,7 +658,7 @@ export function delistedExperience(
   return {
     sourceId: UNESCO_SOURCE_ID, externalId: site.site, name: site.name, nameLocal: {}, subtitle: null, description: null,
     type: typeOfCriteria(site.reading.criteria), tags: [], lat: site.lat, lon: site.lon,
-    imageUrl, itemPictures: facts.picture?.itemPictures ?? [],
+    imageUrl, stated: { imageUrl: facts.picture?.itemPictures ?? [] },
     readFrom: readingsOf(facts),
     metadata: {
       unescoUrl: `https://whc.unesco.org/en/list/${site.site}`,

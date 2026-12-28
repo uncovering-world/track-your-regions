@@ -110,7 +110,7 @@ const links = async (museum: Museum) => Object.fromEntries((await pool.query<{
 )).rows.map(({ name, ...row }) => [name, row]));
 
 const british = (treasures: ProcessedContent[]): CollectedArchaeologyMuseum => ({
-  qid: qidOf('british'), label: 'British Museum', description: null, lat: 51.52, lon: -0.13, imageUrl: null, itemPictures: [],
+  qid: qidOf('british'), label: 'British Museum', description: null, lat: 51.52, lon: -0.13, imageUrl: null, stated: {},
   sitelinks: 109, articleUrl: null, website: null, type: 'museum', classes: [], categories: [], nature: 'archaeological',
   natureWhy: 'fixture', admissionWhy: null, treasures,
 });

@@ -119,7 +119,7 @@ const museum = (venue: Venue, works: ProcessedContent[]): CollectedMuseum => ({
   qid: qidOf(venue), label: venue, artworks: works,
   details: {
     museumQid: qidOf(venue), museumLabel: venue, description: null, lat: 52.36, lon: 4.88,
-    imageUrl: null, itemPictures: [], website: null, articleUrl: null,
+    imageUrl: null, stated: {}, website: null, articleUrl: null,
   },
 });
 

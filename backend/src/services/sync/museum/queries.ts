@@ -53,6 +53,7 @@ import {
 } from '../subset/museum.js';
 import { MUSEUM_CLASS_ROOTS } from './venueTest.js';
 import { creatorsOfStatements, type CreatorStatement } from './workCreators.js';
+import type { StatedValues } from '../heldValues.js';
 
 export { LABEL_LANGS, isQid };
 
@@ -115,6 +116,8 @@ export interface PoolWork {
   attributedCreators?: string[];
   /** When it was made, as precisely as its best-rank inception states it (`madeDateOf`, #2651). */
   made: MadeDate | null;
+  /** Every value the item states as equally good as the ones here, by fact (`heldValues.ts`); absent from the live pool, which keeps one. */
+  stated?: StatedValues;
   /** The class the work was collected under, as a reader sees it: `painting`, `fresco`, `icon`. */
   type: string;
   /**
@@ -638,8 +641,8 @@ export interface EntityDetails {
   lat: number | null;
   lon: number | null;
   imageUrl: string | null;
-  /** Every picture the item carries at its best rank, `imageUrl` among them (#1778). */
-  itemPictures: readonly string[];
+  /** Every value the item states as equally good as the ones here, by fact (`heldValues.ts`). */
+  stated: StatedValues;
   website: string | null;
   articleUrl: string | null;
   sitelinks: number;
@@ -702,7 +705,7 @@ async function liveEntityDetails(sparql: SparqlFn, qids: string[]): Promise<Map<
       lat: null,
       lon: null,
       imageUrl: null,
-      itemPictures: [],
+      stated: {},
       website: row.site?.value || null,
       articleUrl: row.article?.value || null,
       sitelinks: parseInt(row.sl?.value || '0', 10),

@@ -15,6 +15,7 @@ import type { OsmReaderName } from '../osm/types.js';
 import type { SiteCandidate, SiteRefusal } from './sites.js';
 import type { SiteRefusalGroup } from './siteTest.js';
 import { nameOnce, type FilteredEntity } from '../syncContract.js';
+import type { StatedValues } from '../heldValues.js';
 
 const LOG_PREFIX = '[Archaeology Sync]';
 
@@ -32,8 +33,8 @@ export interface CollectedArchaeologySite {
   lat: number;
   lon: number;
   imageUrl: string | null;
-  /** Every picture the item carries at its best rank, `imageUrl` among them (#1778). */
-  itemPictures: readonly string[];
+  /** Every value the item states as equally good as the ones here, by fact (`heldValues.ts`). */
+  stated: StatedValues;
   sitelinks: number;
   articleUrl: string | null;
   website: string | null;
@@ -78,7 +79,7 @@ export function siteItemOf(qid: string, site: SiteCandidate, tier?: 'surrounding
     lat: entity.lat as number,
     lon: entity.lon as number,
     imageUrl: entity.imageUrl,
-    itemPictures: entity.itemPictures,
+    stated: entity.stated,
     sitelinks: entity.sitelinks,
     articleUrl: entity.articleUrl,
     website: entity.website,

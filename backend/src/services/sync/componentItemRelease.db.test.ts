@@ -31,7 +31,7 @@ const CRUCIFISSU = 'Q3874164';
 
 interface Statement { whc: string; item: string; label: string; point: string; image?: string; description?: string; article?: string; website?: string }
 
-const index = (statements: readonly Statement[]) => ({ websites: new Map(statements.map(one => [one.item, one.website ?? null])), ...indexWorldHeritageFacts(statements.map(one => ({
+const index = (statements: readonly Statement[]) => ({ websites: new Map(statements.map(one => [one.item, one.website ? [one.website] : []])), ...indexWorldHeritageFacts(statements.map(one => ({
   whc: { type: 'literal', value: one.whc }, item: { type: 'uri', value: `http://www.wikidata.org/entity/${one.item}` },
   label: { type: 'literal', value: one.label }, points: { type: 'literal', value: `Point(${one.point})` },
   ...(one.image ? { image: { type: 'uri', value: one.image } } : {}),

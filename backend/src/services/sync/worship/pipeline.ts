@@ -67,6 +67,7 @@ import type { ProcessedContent } from '../types.js';
 import { admittingWork, doorArrival, readContent, type DoorWork, type ReadershipDoor } from '../readershipDoor.js';
 import type { ArticleHoldingsReader } from '../museum/articleHoldings.js';
 import type { WorldOptions } from '../places/worldTier.js';
+import type { StatedValues } from '../heldValues.js';
 
 const LOG_PREFIX = '[Worship Sync]';
 
@@ -80,8 +81,8 @@ export interface CollectedPlaceOfWorship {
   lat: number;
   lon: number;
   imageUrl: string | null;
-  /** Every picture the item carries at its best rank, `imageUrl` among them (#1778). */
-  itemPictures: readonly string[];
+  /** Every value the item states as equally good as the ones here, by fact (`heldValues.ts`). */
+  stated: StatedValues;
   sitelinks: number;
   articleUrl: string | null;
   website: string | null;
@@ -318,7 +319,7 @@ function itemOf(
     lat: row.lat,
     lon: row.lon,
     imageUrl: row.imageUrl,
-    itemPictures: row.itemPictures,
+    stated: row.stated,
     sitelinks: row.sitelinks,
     articleUrl: row.articleUrl,
     website: row.website,

@@ -237,7 +237,7 @@ function buildItems(
         lat: row.lat,
         lon: row.lon,
         imageUrl: row.imageUrl,
-        itemPictures: row.itemPictures,
+        stated: row.stated,
         website: row.website,
         articleUrl: row.articleUrl,
       },

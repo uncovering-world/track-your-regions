@@ -658,7 +658,7 @@ describe('what a place in a kind shows (ADR-0287)', () => {
   it("is the picture accepted of the item while the item carries it, over a run and over the migration: Bosra's pillars (ADR-0130)", async () => {
     const [columns, pillars] = [file('A-columns'), file('B-pillars')];
     const bosra = (imageUrl: string, itemPictures: string[], author: string) =>
-      run(HERITAGE, String(BOSRA), { name: 'Ancient City of Bosra', imageUrl, itemPictures, author });
+      run(HERITAGE, String(BOSRA), { name: 'Ancient City of Bosra', imageUrl, stated: { imageUrl: itemPictures }, author });
     await place(BOSRA, 'Ancient City of Bosra');
     await bosra(pillars, [pillars], 'Photographer of the pillars');
     // As the runs before the derivation left it: the pillars shown, the item's first picture recorded and accepted.
@@ -679,5 +679,24 @@ describe('what a place in a kind shows (ADR-0287)', () => {
     // Once it leaves the item the run's own choice is shown.
     await bosra(columns, [columns], 'Photographer of the columns');
     expect(await shown(BOSRA)).toMatchObject({ image: columns, author: 'Photographer of the columns' });
+  });
+
+  it('is the website accepted of the item while the item states it, and a source that joins the item reports the same one (ADR-0341)', async () => {
+    const [dutch, english] = ['https://www.dom.example/', 'https://www.dom.example/en/'];
+    const websiteOn = async (source: string) => (await pool.query<{ reported: string | null; accepted: string | null }>(
+      'SELECT reported_website AS reported, accepted_website AS accepted FROM source_records WHERE experience_id = $1 AND source_id = $2', [COLOGNE, sources[source]],
+    )).rows[0];
+    await place(COLOGNE, 'Cologne Cathedral', WORSHIP);
+    await worship({ website: english });
+    const both = { website: [dutch, english] };
+    expect((await worship({ website: dutch, stated: both })).changed).toEqual([]);
+    expect(await websiteOn(WORSHIP)).toEqual({ reported: english, accepted: english });
+
+    await run(ARCHAEOLOGY, itemOf(COLOGNE), { ...WORSHIPPED, website: dutch, stated: both });
+    expect((await websiteOn(ARCHAEOLOGY)).reported).toBe(english);
+
+    // Once it leaves the item the run's own choice is what it reports.
+    await worship({ website: dutch, stated: { website: [dutch] } });
+    expect((await websiteOn(WORSHIP)).reported).toBe(dutch);
   });
 });

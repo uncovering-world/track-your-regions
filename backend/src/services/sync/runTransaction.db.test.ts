@@ -255,7 +255,7 @@ describe('a trial run of an import (#3659)', () => {
   it('counts the place the database refuses as an error and names it, and writes neither it nor the place beside it', async () => {
     type Item = Parameters<ReturnType<typeof worshipSource>['processItem']>[0];
     const church = (qid: string, label: string): Item => ({
-      qid, label, description: 'church', lat: 44.7981, lon: 20.4689, imageUrl: null, itemPictures: [],
+      qid, label, description: 'church', lat: 44.7981, lon: 20.4689, imageUrl: null, stated: {},
       sitelinks: 60, type: 'church', classes: ['Q16970'], artworks: [], articleUrl: null, website: null, makers: [],
     } as unknown as Item);
     // A name longer than the 500 characters a place's name may have.

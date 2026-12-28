@@ -87,19 +87,36 @@ export function pictureOf(statements: CompactStatement[] | undefined): string | 
   return picturesOf(statements).reduce<string | null>((kept, url) => preferredPicture(kept, url), null);
 }
 
+/** One `P856` address of an item, null where the statement holds none, and whether it carries an end time. */
+export interface StatedWebsite { url: string | null; ended: boolean }
+
 /**
- * The official website among an item's best-ranked `P856` addresses: the first
- * in the order given that is not the World Heritage Centre's, whose page about
- * a site is never the place's own website; null where there is none. The one
- * rule every reader of a website applies, whichever way it reads the item.
+ * The official websites among an item's best-ranked `P856` addresses, in the
+ * order given: all but the World Heritage Centre's, whose page about a site is
+ * never the place's own website. One with an end time counts only where all of
+ * them have ended: the Nixon Library's old address (Q1754354) has, and gives way
+ * to the one that still stands. The one rule every reader of a website
+ * applies, whichever way it reads the item.
  */
-export function officialWebsiteOf(addresses: ReadonlyArray<string | null>): string | null {
-  return addresses.find(url => url && !isWorldHeritageCentreUrl(url)) ?? null;
+function officialWebsitesOf(addresses: readonly StatedWebsite[]): string[] {
+  const official = addresses.filter(({ url }) => url && !isWorldHeritageCentreUrl(url));
+  const standing = official.filter(({ ended }) => !ended);
+  return (standing.length ? standing : official).map(({ url }) => url!);
 }
 
-/** The official website an item of the subset states (`P856`), as `officialWebsiteOf` chooses it, in the statements' order. */
+/** The one of them a reader takes where nothing is held yet: the first; null where there is none. */
+export function officialWebsiteOf(addresses: readonly StatedWebsite[]): string | null {
+  return officialWebsitesOf(addresses)[0] ?? null;
+}
+
+/** Every official website an item of the subset states at its best rank (`P856`), in the statements' order. */
+export function websitesOf(statements: CompactStatement[] | undefined): string[] {
+  return officialWebsitesOf(bestStatements(statements).map(statement => ({ url: textOf(statement.value), ended: hasEnded(statement) })));
+}
+
+/** The official website an item of the subset states (`P856`), as `officialWebsiteOf` chooses it. */
 export function websiteOf(statements: CompactStatement[] | undefined): string | null {
-  return officialWebsiteOf(bestStatements(statements).map(statement => textOf(statement.value)));
+  return websitesOf(statements)[0] ?? null;
 }
 
 /**

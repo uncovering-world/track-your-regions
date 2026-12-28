@@ -276,7 +276,7 @@ async function fetchWorshipItems(
   const surroundings = await surroundingsArrivals(run, sparql, WORSHIP_SURROUNDINGS, shareOf(gathered, WORSHIP_KIND).trees, new Set(items.map((p) => p.qid)),
     (entity, classes, { type }, why): CollectedPlaceOfWorship => ({
       qid: entity.qid, label: entity.label, description: entity.description, lat: entity.lat!, lon: entity.lon!,
-      imageUrl: entity.imageUrl, itemPictures: entity.itemPictures, sitelinks: entity.sitelinks,
+      imageUrl: entity.imageUrl, stated: entity.stated, sitelinks: entity.sitelinks,
       articleUrl: entity.articleUrl, website: entity.website, type: (type || null) as CollectedPlaceOfWorship['type'], classes,
       artworks: [], door: 'place', admissionWhy: why, tier: 'surroundings',
     }), pool, surroundingsHeld, undefined, history.memory);
@@ -394,7 +394,7 @@ async function processPlace(
     lon: place.lon,
     lat: place.lat,
     imageUrl: place.imageUrl,
-    itemPictures: place.itemPictures,
+    stated: place.stated,
     metadata,
     // Who made it and in what role, as the pass's gather read its item (#2651).
     makers: place.makers,

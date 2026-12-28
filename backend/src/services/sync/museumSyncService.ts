@@ -401,7 +401,7 @@ async function upsertMuseumExperience(
     lon: details.lon!,
     lat: details.lat!,
     imageUrl,
-    itemPictures: details.itemPictures,
+    stated: details.stated,
     metadata,
     // Why the rule admits it, written on the membership as its code and evidence.
     admissionWhy: museum.admissionWhy ?? null,

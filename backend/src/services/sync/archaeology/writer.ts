@@ -249,7 +249,7 @@ async function processMuseum(
     lon: item.lon,
     lat: item.lat,
     imageUrl: item.imageUrl,
-    itemPictures: item.itemPictures,
+    stated: item.stated,
     metadata,
     // Why the rule admits it, written on the membership as its code and evidence.
     admissionWhy: item.admissionWhy ?? null,
@@ -354,7 +354,7 @@ async function processSite(
     lon: item.lon,
     lat: item.lat,
     imageUrl: item.imageUrl,
-    itemPictures: item.itemPictures,
+    stated: item.stated,
     metadata,
     // Who made it and in what role, as the pass's gather read its item (#2651).
     makers: item.makers,

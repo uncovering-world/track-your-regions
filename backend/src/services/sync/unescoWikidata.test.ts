@@ -539,17 +539,19 @@ describe("a component's picture and description", () => {
   it("gives a resolved component its item's picture, description and article (#1963), and an item that states none takes them away", () => {
     const resolution = resolveComponents(index, '1363', refs('1363-002', '1363-061', '1363-099'));
     expect(componentContents(index, '1363', resolvedComponents(resolution))).toEqual([
-      { ref: '1363-002', item: 'Q2108011', image: RIESI, description: 'prehistoric pile dwelling in Switzerland', article: 'https://en.wikipedia.org/wiki/Riesi', website: undefined },
-      { ref: '1363-061', item: 'Q2108010', image: null, description: null, article: null, website: undefined },
+      { ref: '1363-002', item: 'Q2108011', image: RIESI, description: 'prehistoric pile dwelling in Switzerland', article: 'https://en.wikipedia.org/wiki/Riesi', website: undefined, stated: { imageUrl: [RIESI] } },
+      { ref: '1363-061', item: 'Q2108010', image: null, description: null, article: null, website: undefined, stated: { imageUrl: [] } },
     ]);
   });
 
   it("gives a component the website read of its item, none where it states none, and says where it was not read (#3650)", () => {
     const items = resolvedComponents(resolveComponents(index, '1363', refs('1363-002', '1363-061')));
-    const websites = (read?: Map<string, string | null>) => componentContents({ ...index, websites: read }, '1363', items).map(one => one.website);
-    expect(websites(new Map([['Q2108011', 'https://riesi.example/'], ['Q2108010', null]]))).toEqual(['https://riesi.example/', null]);
-    expect(websites(new Map([['Q2108010', null]]))).toEqual([undefined, null]);
+    const websites = (read?: Map<string, string[]>) => componentContents({ ...index, websites: read }, '1363', items).map(one => one.website);
+    expect(websites(new Map([['Q2108011', ['https://riesi.example/', 'https://riesi.example/en/']], ['Q2108010', []]]))).toEqual(['https://riesi.example/', null]);
+    expect(websites(new Map([['Q2108010', []]]))).toEqual([undefined, null]);
     expect(websites()).toEqual([undefined, undefined]);
+    const [riesi] = componentContents({ ...index, websites: new Map([['Q2108011', ['https://riesi.example/', 'https://riesi.example/en/']]]) }, '1363', items);
+    expect(riesi.stated.website).toEqual(['https://riesi.example/', 'https://riesi.example/en/']);
     expect(componentItemsOf(index)).toEqual(['Q2108011', 'Q2108010']);
   });
 
@@ -558,7 +560,7 @@ describe("a component's picture and description", () => {
       binding('291-004', 'Q681861', `${COMMONS}Loreto.jpg`, 'Jesuit reduction in Misiones'),
     ] as never);
     expect(componentContents(guarani, '275', resolvedComponents(resolveComponents(guarani, '275', refs('291-004'))))).toEqual([
-      { ref: '291-004', item: 'Q681861', image: `${COMMONS}Loreto.jpg`, description: 'Jesuit reduction in Misiones', article: null, website: undefined },
+      { ref: '291-004', item: 'Q681861', image: `${COMMONS}Loreto.jpg`, description: 'Jesuit reduction in Misiones', article: null, website: undefined, stated: { imageUrl: [`${COMMONS}Loreto.jpg`] } },
     ]);
   });
 

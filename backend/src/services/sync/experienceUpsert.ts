@@ -114,6 +114,7 @@ import { isOsmObject } from '@tyr/shared/identifiers';
 import { withReadings, type WikidataReading } from './fieldEvidence.js';
 import { UnplaceableRecord } from './itemOutcome.js';
 import { inRunTransaction } from './runTransaction.js';
+import type { StatedValues } from './heldValues.js';
 
 export interface ExperienceUpsertParams {
   sourceId: number;
@@ -149,11 +150,11 @@ export interface ExperienceUpsertParams {
   locationIsAnchor?: boolean;
   imageUrl: string | null;
   /**
-   * Every picture the item carries at its best rank, `imageUrl` among them, from a
+   * Every value the item states as equally good as the ones here, by fact, from a
    * source that reads a Wikidata item: the one accepted of the item before is the one
-   * reported while it is among them (`withItsAcceptedPicture`, ADR-0130). Absent from a source with no item to read.
+   * reported while it is among them (`heldValues.ts`, ADR-0341). Absent from a source with no item to read.
    */
-  itemPictures?: readonly string[];
+  stated?: StatedValues;
   metadata: Record<string, unknown>;
   /** The item each field was read off, where the record does not hold it (`fieldEvidence.ts`, #2695). */
   readFrom?: Readonly<Record<string, WikidataReading>>;
@@ -339,6 +340,18 @@ const REFUSED_VALUES = `(SELECT jsonb_object_agg(d.field, d.value) FROM experien
             AND d.source_id IS NULL AND d.answer = 'refused')`;
 
 /**
+ * What is accepted of the run's item under `value`, on the run's own record or,
+ * before it has one, on another reading that item (ADR-0085): `columns` of the
+ * place `e`'s record, `$1` the run's source.
+ */
+const acceptedOfItemSql = (value: string, columns: string, externalId: string): string => `(
+      SELECT ${columns} FROM ${MEMBERSHIPS} same
+       WHERE same.experience_id = e.id AND ${kindRecordSql('same')} AND same.external_id = ${externalId}
+         AND same.${value} IS NOT NULL
+       ORDER BY same.source_id = $1 DESC, same.id
+       LIMIT 1)`;
+
+/**
  * The place a run writes, as it stands: `$1` the source, `place` an expression
  * naming the place, `externalId` the parameter of the id the source knows it
  * by. The run's own membership is joined where it has one; a place the run
@@ -352,19 +365,14 @@ function storedPlaceSql(place: string, externalId: string): string {
          (SELECT requires_curation FROM experience_sources WHERE id = $1) AS gated,
          ST_X(e.location) AS lon, ST_Y(e.location) AS lat,
          ST_X(sm.reported_location) AS reported_lon, ST_Y(sm.reported_location) AS reported_lat,
-         pictured.accepted_image_url, pictured.accepted_image_credit,
+         pictured.accepted_image_url, pictured.accepted_image_credit, sited.accepted_website,
          ST_X(sm.accepted_location) AS accepted_lon, ST_Y(sm.accepted_location) AS accepted_lat,
          ${PLACE_HELD} AS was_held, ${PLACE_SEEN} AS seen, ${REFUSED_WRITER} AS refused_writer,
          ${REFUSED_VALUES} AS refused, makers_of_place(e.id) AS makers
     FROM experiences e
     LEFT JOIN ${MEMBERSHIPS} sm ON sm.experience_id = e.id AND sm.source_id = $1 AND sm.external_id = ${externalId}
-    -- The picture accepted of the run's item, on its own record or, before it has one, on another reading that item.
-    LEFT JOIN LATERAL (
-      SELECT same.accepted_image_url, same.accepted_image_credit FROM ${MEMBERSHIPS} same
-       WHERE same.experience_id = e.id AND ${kindRecordSql('same')} AND same.external_id = ${externalId}
-         AND same.accepted_image_url IS NOT NULL
-       ORDER BY same.source_id = $1 DESC, same.id
-       LIMIT 1) pictured ON true
+    LEFT JOIN LATERAL ${acceptedOfItemSql('accepted_image_url', 'accepted_image_url, accepted_image_credit', externalId)} pictured ON true
+    LEFT JOIN LATERAL ${acceptedOfItemSql('accepted_website', 'accepted_website', externalId)} sited ON true
    WHERE e.id = ${place}`;
 }
 

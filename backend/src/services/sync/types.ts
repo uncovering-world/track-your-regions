@@ -13,6 +13,7 @@ import type { UnreadWhy } from '../jev/askPairs.js';
 import type { FieldChange } from './changeSet.js';
 import type { LinkPeriod } from '../../db/linkPeriodsWriter.js';
 import type { WikidataReading } from './fieldEvidence.js';
+import type { StatedValues } from './heldValues.js';
 
 /**
  * Progress tracking for background sync operations
@@ -395,8 +396,8 @@ export interface WikidataMuseum {
   lat: number | null;
   lon: number | null;
   imageUrl: string | null;
-  /** Every picture the item carries at its best rank, `imageUrl` among them (#1778). */
-  itemPictures: readonly string[];
+  /** Every value the item states as equally good as the ones here, by fact (`heldValues.ts`). */
+  stated: StatedValues;
   website: string | null;
   articleUrl: string | null;
 }
@@ -419,6 +420,8 @@ export interface ProcessedContent {
   /** When it was made, as precisely as the source states it (`treasures.made_*`, #2651); null where none is stated. */
   made: MadeDate | null;
   imageUrl: string | null;
+  /** Every value the item states as equally good as the ones here, by fact (`heldValues.ts`); absent where the reader names one alone. */
+  stated?: StatedValues;
   sitelinksCount: number;
   /**
    * Where a find was dug up (`P189`), held as the work's `found_at_item` and
@@ -537,8 +540,8 @@ export interface WikidataLandmark {
    */
   casts?: LandmarkCast[];
   imageUrl: string | null;
-  /** Every picture the item carries at its best rank, `imageUrl` among them (#1778). */
-  itemPictures: readonly string[];
+  /** Every value the item states as equally good as the ones here, by fact (`heldValues.ts`). */
+  stated: StatedValues;
   /**
    * Who made it and in what role, as the pass's gather read its item
    * (`places/attachMakers.ts attachMakers`, #2651). Absent where the gather read
@@ -639,8 +642,8 @@ export interface ProcessedExperience {
   /** `lat`/`lon` is the anchor of a place of several components, not its own coordinate (ADR-0095). */
   locationIsAnchor?: boolean;
   imageUrl: string | null;
-  /** Every picture the item that gave `imageUrl` carries at its best rank (#1778); absent with no item. */
-  itemPictures?: readonly string[];
+  /** Every value the item states as equally good as the ones here, by fact (`heldValues.ts`); absent with no item. */
+  stated?: StatedValues;
   metadata: Record<string, unknown>;
   /** The item each field was read off, where the record does not hold it (`fieldEvidence.ts`, #2695). */
   readFrom?: Readonly<Record<string, WikidataReading>>;

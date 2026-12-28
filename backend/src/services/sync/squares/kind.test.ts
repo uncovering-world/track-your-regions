@@ -30,7 +30,7 @@ describe('classifySquares', () => {
     noClass: {}, shared: {}, named: { canal: none },
   };
   const entity = (qid: string, label: string, sitelinks: number): PoolEntity => ({
-    qid, label, description: null, lat: 41, lon: 12, onEarth: true, imageUrl: null, itemPictures: [],
+    qid, label, description: null, lat: 41, lon: 12, onEarth: true, imageUrl: null, stated: {},
     sitelinks, articleUrl: null, website: null,
   });
   // 51 squares the rule passes: the bars are the second highest editions and readers, the sixth highest readers.

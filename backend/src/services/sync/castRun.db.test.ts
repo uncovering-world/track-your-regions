@@ -31,7 +31,7 @@ const runs: number[] = [];
 
 const maman = (casts?: WikidataLandmark['casts']): WikidataLandmark => ({
   qid: MAMAN, label: 'Maman', description: 'sculpture by Louise Bourgeois', lat: 43.269189, lon: -2.932958,
-  imageUrl: null, itemPictures: [], sitelinks: 30, type: 'sculpture',
+  imageUrl: null, stated: {}, sitelinks: 30, type: 'sculpture',
   classes: ['Q860861'], artwork: true, articleUrl: null, website: null, ...(casts ? { casts } : {}),
 });
 

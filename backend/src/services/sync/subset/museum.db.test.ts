@@ -220,7 +220,9 @@ describe('Art Museums read from the subset (#1460)', () => {
     expect((await fetchEntityDetails(door, [LOUVRE])).get(LOUVRE)).toEqual({
       qid: LOUVRE, label: 'Louvre', description: 'art museum in Paris', lat: 48.861, lon: 2.3358,
       imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Louvre%20Museum%20Wikimedia%20Commons.jpg',
-      itemPictures: ['http://commons.wikimedia.org/wiki/Special:FilePath/Louvre%20Museum%20Wikimedia%20Commons.jpg'],
+      stated: {
+        imageUrl: ['http://commons.wikimedia.org/wiki/Special:FilePath/Louvre%20Museum%20Wikimedia%20Commons.jpg'], website: ['https://www.louvre.fr/'],
+      },
       website: 'https://www.louvre.fr/', articleUrl: 'https://en.wikipedia.org/wiki/Louvre', sitelinks: EDITIONS.length,
     });
     expect((await fetchEntityEdges(door, [LOUVRE])).get(LOUVRE)).toEqual({ classes: [MUSEUM], parents: [PALACE], locations: [] });

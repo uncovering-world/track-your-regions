@@ -140,7 +140,7 @@ describe("a World Heritage run's components, resolved to their items (#2708)", (
 
   it('gives Weiße Stadt the website of the item a curator chose for it, which the run does not read (#3650)', async () => {
     await pool.query(`UPDATE source_records SET curated_fields = '{wikidata_items}' WHERE whole_id = $1 AND external_id = '1239bis-005'`, [BERLIN]);
-    vi.mocked(subsetWebsites).mockResolvedValueOnce(new Map([['Q251873', 'https://weisse-stadt.example/']]));
+    vi.mocked(subsetWebsites).mockResolvedValueOnce(new Map([['Q251873', ['https://weisse-stadt.example/']]]));
     const { changed } = await runComponents(true);
     expect(changed.filter(({ item }) => item.ref === '1239bis-005')).toEqual([
       { item: { name: 'Weiße Stadt', ref: '1239bis-005' },

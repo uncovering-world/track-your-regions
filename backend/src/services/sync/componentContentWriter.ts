@@ -54,6 +54,7 @@ import type { FieldChange } from './changeSet.js';
 import { lineOfRecordSql } from './componentLineWriter.js';
 import { filedAs, gateVerdict, writes } from './gate.js';
 import { proposeHeldParts } from './heldProposalPointer.js';
+import { keptValues, type StatedValues } from './heldValues.js';
 import { creditNames, creditOnFilePage, type ImageCredit } from './imageCredit.js';
 import type { ContentItemChange } from './types.js';
 
@@ -76,6 +77,8 @@ export interface ComponentContent {
    * out where it was not read, and the record keeps what it last reported.
    */
   websiteUrl?: string | null;
+  /** Every value the item states as equally good as the ones here, by fact (`heldValues.ts`); absent where one alone was read. */
+  stated?: StatedValues;
 }
 
 /** One part the statement compared, with both sides of what it compared. */
@@ -213,6 +216,61 @@ const readingSql = (reading: 'reported' | 'accepted', alias = 'rec') => `jsonb_b
                 'subtitle', ${alias}.${reading}_subtitle, 'metadata.wikipediaUrl', ${alias}.${reading}_wikipedia_url,
                 'metadata.website', ${alias}.${reading}_website)`;
 
+/** What is accepted so far of the item of one offered line, by the line's place in what is offered. */
+interface AcceptedOfLine {
+  line: number;
+  image_url: string | null;
+  image_credit: ImageCredit | null;
+  website: string | null;
+}
+
+/**
+ * The contents as the site's parts keep them: a picture or a website already
+ * accepted of the component's item stays while the item states it as equally
+ * good (ADR-0341), the picture with its credit. What is accepted is the
+ * component's record's, or a kind's record's where one reads the same item, whose
+ * gate answers for both (`kindReadingOfItemSql`).
+ */
+async function keepingAccepted(client: PoolClient, siteId: number, contents: readonly ComponentContent[]): Promise<ComponentContent[]> {
+  const { rows } = await client.query<AcceptedOfLine>(
+    `SELECT DISTINCT ON (i.line) i.line::int AS line, held.*
+       FROM unnest($2::text[], $3::int[]) WITH ORDINALITY AS i(ref, ordinal, line)
+       JOIN ${MEMBERSHIPS} rec ON ${lineOfRecordSql('rec', 'i')}
+       LEFT JOIN LATERAL ${kindReadingOfItemSql('rec', 'kind')} ON true
+      CROSS JOIN LATERAL (
+        SELECT CASE WHEN kind.id IS NULL THEN rec.accepted_image_url ELSE kind.accepted_image_url END AS image_url,
+               CASE WHEN kind.id IS NULL THEN rec.accepted_image_credit ELSE kind.accepted_image_credit END AS image_credit,
+               CASE WHEN kind.id IS NULL THEN rec.accepted_website ELSE kind.accepted_website END AS website) held
+      WHERE rec.whole_id = $1 AND rec.source_id = ${COMPONENT_SOURCE_ID} AND ${partRecordSql('rec')} AND rec.missing_since IS NULL
+      ORDER BY i.line, rec.id`,
+    [siteId, contents.map(one => one.ref), contents.map(one => one.ordinal ?? null)],
+  );
+  const accepted = new Map(rows.map(row => [row.line, row]));
+  return contents.map((one, index) => {
+    const held = accepted.get(index + 1);
+    if (!held) return one;
+    const kept = keptValues(
+      { imageUrl: one.imageUrl, website: one.websiteUrl }, one.stated, { imageUrl: held.image_url, imageCredit: held.image_credit, website: held.website },
+    );
+    return {
+      ...one,
+      ...(kept.imageUrl ? { imageUrl: kept.imageUrl, imageCredit: held.image_credit && creditNames(held.image_credit) ? held.image_credit : null } : {}),
+      ...(kept.website ? { websiteUrl: kept.website } : {}),
+    };
+  });
+}
+
+/** The contents a run may write, as the statement below takes them. */
+const writable = (contents: readonly ComponentContent[]) => contents.map(one => ({
+  // A picture the run may not write is no picture (ADR-0043), and a credit
+  // beside it would name the author of a frame that holds nothing.
+  ...(one.imageUrl && isCommonsPictureUrl(one.imageUrl) ? one : { ...one, imageUrl: null, imageCredit: null }),
+  // An article and a website are links a reader follows, so only a web address is one.
+  articleUrl: one.articleUrl && isStorableHttpUrl(one.articleUrl) ? one.articleUrl : null,
+  websiteUrl: one.websiteUrl && isStorableHttpUrl(one.websiteUrl) ? one.websiteUrl : null,
+  websiteRead: one.websiteUrl !== undefined,
+}));
+
 /**
  * Write each component's picture, credit, subtitle, article and website on the site's
  * parts, each found by its line's record in the site (`lineOfRecordSql`).
@@ -225,15 +283,6 @@ export async function writeComponentContents(
   run: { sourceId: number; syncLogId: number | null },
 ): Promise<ContentItemChange[]> {
   if (contents.length === 0) return [];
-  // A picture the run may not write is no picture (ADR-0043), and a credit
-  // beside it would name the author of a frame that holds nothing.
-  // An article and a website are links a reader follows, so only a web address is one.
-  const offered = contents.map(one => ({
-    ...(one.imageUrl && isCommonsPictureUrl(one.imageUrl) ? one : { ...one, imageUrl: null, imageCredit: null }),
-    articleUrl: one.articleUrl && isStorableHttpUrl(one.articleUrl) ? one.articleUrl : null,
-    websiteUrl: one.websiteUrl && isStorableHttpUrl(one.websiteUrl) ? one.websiteUrl : null,
-    websiteRead: one.websiteUrl !== undefined,
-  }));
   const client = await pool.connect();
   let unusable: Error | undefined;
   try {
@@ -243,6 +292,7 @@ export async function writeComponentContents(
       await client.query('ROLLBACK');
       return [];
     }
+    const offered = writable(await keepingAccepted(client, experienceId, contents));
     const compared = await client.query<ContentRow>(
       `WITH incoming AS (
          SELECT * FROM unnest($2::text[], $3::text[], $4::text[], $5::text[], $7::text[], $8::int[], $9::text[], $10::text[], $11::text[], $12::bool[])
