@@ -538,7 +538,7 @@ export const EditTakenBack = z.strictObject({
     field: z.string().describe("The field by its name in the act's details."),
     value: z.unknown().describe('What the place holds now, in the shape the log writes it.'),
   })).describe('The restored fields that show another value than the old one: they went back to their sources, which give this now.'),
-}).describe("A curator's edit taken back (#958): every field it changed holds its old value, and the pin it had before the edit.");
+}).describe("A curator's edit taken back (#958): every field it changed holds its old value, and the pin it had before the edit. Or a work a curator placed, off the place again (#3741).");
 export type EditTakenBack = z.infer<typeof EditTakenBack>;
 
 export const MergeUndone = z.strictObject({

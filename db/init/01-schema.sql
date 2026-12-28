@@ -2897,7 +2897,8 @@ COMMENT ON TABLE wikipedia_editions IS 'Every Wikipedia edition''s article about
 --
 -- Two moves would break the gate of ADR-0025 without anything failing:
 -- verified -> pending takes a published row off every reader's screen, and
--- pending -> auto publishes one nobody has passed. The moves each table may
+-- pending -> auto publishes one nobody has passed. A work's link alone makes the
+-- first, where a curator takes back the act that passed it (ADR-0349). The moves each table may
 -- make are listed in @tyr/shared/lifecycle (CURATION_MOVES) and here, and a
 -- database-lane spec (curationMoves.db.test.ts) walks every pair against the
 -- list, so the two cannot come to disagree. An insert is not a move: a row is
@@ -2913,7 +2914,7 @@ BEGIN
     WHEN 'treasures' THEN (OLD.curation_state, NEW.curation_state) IN
       (('pending', 'verified'))
     WHEN 'experience_treasures' THEN (OLD.curation_state, NEW.curation_state) IN
-      (('pending', 'verified'), ('auto', 'pending'))
+      (('pending', 'verified'), ('auto', 'pending'), ('verified', 'pending'))
     ELSE FALSE
   END;
   IF NOT allowed THEN
@@ -2990,7 +2991,7 @@ CREATE TABLE IF NOT EXISTS experience_curation_log (
 -- schema change and not a code-only one.
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_action_check;
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_action_check
-    CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered', 'time_proposal_answered', 'closure_changed', 'season_changed', 'admission_changed', 'series_question_answered', 'series_question_taken_back', 'border_answered', 'past_position_changed', 'ruin_changed', 'worship_changed', 'portrait_changed', 'work_placed'));
+    CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered', 'time_proposal_answered', 'closure_changed', 'season_changed', 'admission_changed', 'series_question_answered', 'series_question_taken_back', 'border_answered', 'past_position_changed', 'ruin_changed', 'worship_changed', 'portrait_changed', 'work_placed', 'work_taken_off'));
 
 -- Who acted, and the acts the catalogue takes in its own name, are db/init/02-gate.sql's.
 ALTER TABLE experience_curation_log ALTER COLUMN curator_id DROP NOT NULL;

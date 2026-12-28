@@ -37,10 +37,12 @@
 
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
-import { heldLinkPeriodsOf, hereBy, writeLinkPeriods, type LinkPeriod } from '../../db/linkPeriodsWriter.js';
+import { heldLinkPeriodsOf, hereBy, writeLinkPeriods, type HeldLinkPeriods, type LinkPeriod } from '../../db/linkPeriodsWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import { placedLinkSql } from '../../db/readerPredicates.js';
 import { MADE_COLUMNS, madeBinds, madeJsonSql, madeParams } from '../../db/workColumns.js';
+import { jsonEquals } from '@tyr/shared/equality';
+import type { CurationState } from '@tyr/shared/lifecycle';
 import type { MadeDate } from '@tyr/shared/lifetime';
 import { linkAnsweredBySql, linkNotRefusedSql, unreadLinkSql } from './waitingCounts.js';
 
@@ -525,18 +527,51 @@ export interface WorkToPlace {
   sitelinks: number;
 }
 
+/** A link as it stood before a curator placed the work there, kept in the act's row so the act can be taken back (#3741). */
+export interface LinkBefore {
+  /** Whether a reader could see it; absent on a row written without it. */
+  state?: CurationState;
+  refusedAt: string | null;
+  /** What placed it under the same membership; null where nothing did. */
+  placement: { evidence: string; handedBy: number | null } | null;
+  /** Its periods where the act added one; null where it left them alone. */
+  periods: HeldLinkPeriods | null;
+}
+
+/** The period a curator's word adds to a work its source knows as gone: here now, since nobody says when. */
+const HERE_AGAIN: LinkPeriod = { from: null, ended: false, until: null, ending: null };
+
+/** The link as it stands under the place's lock; null where the place has none to the work. */
+async function linkBefore(client: PoolClient, lock: LockedExperience, item: string, membershipId: number): Promise<LinkBefore | null> {
+  const { rows: [row] } = await client.query<{ state: CurationState; refused_at: Date | null; evidence: string | null; handed_by: number | null }>(
+    `SELECT et.curation_state AS state, et.refused_at, p.evidence, p.handed_by_source_id AS handed_by
+       FROM experience_treasures et JOIN treasures t ON t.id = et.treasure_id
+       LEFT JOIN experience_treasure_placements p ON p.link_id = et.id AND p.membership_id = $3
+      WHERE et.experience_id = $1 AND t.external_id = $2`,
+    [lock.id, item, membershipId],
+  );
+  if (!row) return null;
+  return {
+    state: row.state,
+    refusedAt: row.refused_at?.toISOString() ?? null,
+    placement: row.evidence === null ? null : { evidence: row.evidence, handedBy: row.handed_by },
+    periods: null,
+  };
+}
+
 /**
  * Write a work where a curator says it is shown (ADR-0345): the work where the
  * catalogue does not hold it yet, its link to the venue, and the curator's
  * placement on it, which no run writes over or takes away. A person said it,
  * so readers see it at once. A work its source knows as gone from there is
  * here again: the periods it left keep, and one with no known start follows
- * them. Answers the work's id, its link's, and those periods as `left`, none for a work
- * that was not gone.
+ * them. Answers the work's id, its link's, those periods as `left`, none for a work
+ * that was not gone, and what the link was `before`, which `takeWorkOff` puts back.
  */
 export async function placeWorkByHand(
   client: PoolClient, lock: LockedExperience, membershipId: number, work: WorkToPlace, curatorId: number,
-): Promise<{ workId: number; linkId: number; left: readonly LinkPeriod[] }> {
+): Promise<{ workId: number; linkId: number; left: readonly LinkPeriod[]; before: LinkBefore | null }> {
+  const before = await linkBefore(client, lock, work.item, membershipId);
   await client.query(
     `INSERT INTO treasures (external_id, name, treasure_type, artists, image_url, sitelinks_count, is_iconic, metadata, curation_state)
      VALUES ($1, $2, $3, $4, $5, $6, true, CASE WHEN $7::jsonb IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('imageCredit', $7::jsonb) END, 'verified')
@@ -558,9 +593,53 @@ export async function placeWorkByHand(
      ON CONFLICT (link_id, membership_id) DO UPDATE SET evidence = 'curator', handed_by_source_id = NULL`,
     [link.id, membershipId],
   );
-  const periods = (await heldLinkPeriodsOf(client, [link.id])).get(link.id)?.periods ?? [];
-  if (hereBy(periods)) return { workId: link.treasure_id, linkId: link.id, left: [] };
-  await writeLinkPeriods(client, lock, link.id, [...periods, { from: null, ended: false, until: null, ending: null }],
+  const held = (await heldLinkPeriodsOf(client, [link.id])).get(link.id);
+  const periods = held?.periods ?? [];
+  if (!held || hereBy(periods)) return { workId: link.treasure_id, linkId: link.id, left: [], before };
+  await writeLinkPeriods(client, lock, link.id, [...periods, HERE_AGAIN],
     { sourceId: CURATOR_SOURCE_ID, decidedBy: curatorId });
-  return { workId: link.treasure_id, linkId: link.id, left: periods };
+  return { workId: link.treasure_id, linkId: link.id, left: periods, before: before && { ...before, periods: held } };
+}
+
+/**
+ * Take a work a curator placed off the place again (#3741): the curator's
+ * placement goes, and the link is as it was `before` the act. Nothing is
+ * deleted, since a traveller's record points at the link: one nothing else
+ * places is marked missing, as a run marks the ones it withdraws. Null where
+ * no curator's word places the work there any more.
+ */
+export async function takeWorkOff(
+  client: PoolClient, lock: LockedExperience, workId: number, before: LinkBefore | null, curatorId: number,
+): Promise<{ item: string; name: string } | null> {
+  const { rows: [taken] } = await client.query<{ link_id: number; membership_id: number; item: string; name: string }>(
+    `DELETE FROM experience_treasure_placements p
+      USING experience_treasures et, treasures t
+      WHERE et.id = p.link_id AND t.id = et.treasure_id
+        AND et.experience_id = $1 AND et.treasure_id = $2 AND p.evidence = 'curator'
+      RETURNING p.link_id, p.membership_id, t.external_id AS item, t.name`,
+    [lock.id, workId],
+  );
+  if (!taken) return null;
+  if (before?.placement) {
+    await client.query(
+      `INSERT INTO experience_treasure_placements (link_id, membership_id, evidence, handed_by_source_id) VALUES ($1, $2, $3, $4)`,
+      [taken.link_id, taken.membership_id, before.placement.evidence, before.placement.handedBy],
+    );
+  }
+  await client.query(
+    `UPDATE experience_treasures et
+        SET refused_at = $2,
+            -- A link nobody had passed waits again, or readers would keep what was turned down (ADR-0349).
+            curation_state = CASE WHEN $3::boolean THEN 'pending' ELSE et.curation_state END,
+            missing_since = CASE WHEN EXISTS (SELECT 1 FROM experience_treasure_placements p WHERE p.link_id = et.id) THEN NULL ELSE NOW() END
+      WHERE et.id = $1`,
+    [taken.link_id, before?.refusedAt ?? null, before?.state === 'pending'],
+  );
+  const now = before?.periods && (await heldLinkPeriodsOf(client, [taken.link_id])).get(taken.link_id)?.periods;
+  // Periods somebody has changed since the act are not the act's to take back.
+  if (before?.periods && jsonEquals(now, [...before.periods.periods, HERE_AGAIN])) {
+    const { periods, sourceId, decided } = before.periods;
+    await writeLinkPeriods(client, lock, taken.link_id, periods, { sourceId, decidedBy: decided ? curatorId : null });
+  }
+  return { item: taken.item, name: taken.name };
 }

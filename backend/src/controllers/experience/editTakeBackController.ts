@@ -11,6 +11,9 @@
  * value checks and its history row are that edit's. The row is read before the
  * lock, as a picture's credit is asked of Commons before it; whether each field
  * still stands as the edit left it is asked under it (`requireAsLeft`).
+ *
+ * A work a curator placed here goes back by the same request (#3741), though it
+ * has no old value: `takeBackWorkPlacement`.
  */
 
 import type { z } from 'zod/v4';
@@ -26,6 +29,7 @@ import type { Restoration } from './editRestoration.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { writePlaceCorrection } from './placeCorrectionController.js';
 import { writeWorkEdit } from './workEditController.js';
+import { takeBackWorkPlacement } from './workTakeOff.js';
 
 /** The body key an edit sends each field under; a field with a shape of its own is spelled in the body below. */
 const EDIT_KEYS: Readonly<Record<string, string>> = {
@@ -85,10 +89,14 @@ export async function takeBackEdit(
     'SELECT action, details FROM experience_curation_log WHERE id = $1 AND experience_id = $2', [logId, experienceId],
   );
   if (!row) throw notFound('This place has no such act in its history');
+  const done = { success: true as const, experienceId };
+  if (row.action === 'work_placed') {
+    await takeBackWorkPlacement(experienceId, logId, caller);
+    return { ...done, stands: [] };
+  }
   const { fields } = restorableEdit(row.action, row.details);
   if (!fields) throw createError('This act has no old value to restore here.', 409);
   const restoring: Restoration = { logId, fields };
-  const done = { success: true as const, experienceId };
 
   if (row.action === 'work_edited') {
     await writeWorkEdit(experienceId, Number(row.details?.treasureId), checked(editWorkBodySchema, workBody(fields)), caller, restoring);
