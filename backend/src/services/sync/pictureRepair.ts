@@ -13,6 +13,7 @@ import { lockExperience } from '../../db/experienceWriter.js';
 import { isCommonsPictureUrl } from '../../types/urlSafety.js';
 import type { ImageCredit } from './imageCredit.js';
 import { claimedSql } from '../../db/claims.js';
+import { refusalForPlaceSql } from '../../db/refusals.js';
 import { MEMBERSHIPS, kindRecordSql, partRecordSql } from '../../db/membership.js';
 
 /**
@@ -67,18 +68,18 @@ export async function writeFoundPicture(
   if (!isCommonsPictureUrl(imageUrl)) return 'refused';
   return inTransaction(async (client) => {
     if (!await lockExperience(client, place.id)) return 'kept';
-    if (await declinedPicture(client, place.id, imageUrl)) return 'declined';
+    if (await declinedPicture(client, place.id, imageUrl, credit)) return 'declined';
     return await putPicture(client, place, imageUrl, credit) ? 'written' : 'kept';
   });
 }
 
-/** Whether a curator declined this very picture for the place. */
-async function declinedPicture(client: PoolClient, placeId: number, imageUrl: string): Promise<boolean> {
+/** Whether a curator declined this very picture for the place, or this very credit: the two are one (ADR-0344). */
+async function declinedPicture(client: PoolClient, placeId: number, imageUrl: string, credit: ImageCredit): Promise<boolean> {
   const { rows } = await client.query(
-    `SELECT 1 FROM experience_held_decisions
-      WHERE experience_id = $1 AND record_id IS NULL AND treasure_id IS NULL
-        AND field = 'imageUrl' AND answer = 'refused' AND value = to_jsonb($2::text)`,
-    [placeId, imageUrl],
+    `SELECT 1 FROM experience_held_decisions d
+      WHERE ${refusalForPlaceSql('$1::int')} 
+        AND ((d.field = 'imageUrl' AND d.value = to_jsonb($2::text)) OR (d.field = 'metadata.imageCredit' AND d.value = $3::jsonb))`,
+    [placeId, imageUrl, JSON.stringify(credit)],
   );
   return rows.length > 0;
 }

@@ -21,6 +21,10 @@
  * - the changeset rows of its source's runs, and the answers to held fields
  *   of its kind (`source_id`), which go with the proposals they answer.
  *
+ * What a curator refused of the record's values for the original is neither
+ * shown on the new place nor taken there as answered: the refusal stays, and
+ * the question is asked again of the new place (ADR-0344, `askRefusedAgain`).
+ *
  * The place's own records stay: a curator's choices between views and
  * refusals of a value are about the original, its region assignments and
  * rejections, its parts, and its visits, since the catalogue cannot know which
@@ -70,7 +74,7 @@ import { separatedRecordsSql } from '../../db/separations.js';
 import { moveChangesOfPlace } from '../../services/sync/changeRecorder.js';
 import { moveHeldDecisions } from './heldDecisions.js';
 import { bringKindContentBack, takeKindContentOff } from './kindContent.js';
-import { moveMemberships, moveSiteLineRecord } from './membershipWriter.js';
+import { askRefusedAgain, clearAnsweredHeldPointers, moveMemberships, moveSiteLineRecord } from './membershipWriter.js';
 import { takeBackIdentifierVerdict, writeIdentifierVerdict } from './placeIdentifierVerdictWriter.js';
 import { mergePlaces } from './placeMerge.js';
 import { copyLinksFor, moveLinks } from './workWriter.js';
@@ -334,6 +338,7 @@ export async function separateMembership(
       await takeKindContentOff(client, original, separated, found.sources);
       await followTheirRecords(client, original, null);
     }
+    await askRefusedAgain(client, original, separated, membershipIds);
     const verdictWritten = await writeRefers(client, original, separated, identifier, separatedBy);
     const inserted = await client.query<{ id: number }>(
       `INSERT INTO experience_separations (original_id, separated_id, membership_id, scheme, value, verdict_written, separated_by, moved)
@@ -411,6 +416,8 @@ export async function undoSeparation(
         [separationId, userId, mergeId],
       );
       await dropSeparatedVisitQuestions(client, separationId);
+      // What the original's own refusal answers is no question there.
+      await clearAnsweredHeldPointers(client, locks.survivor);
     },
   });
   if (merged.refusal) return { refusal: merged.refusal };

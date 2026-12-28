@@ -17,7 +17,7 @@ import { claimsFacingSql, rowKindJoinSql } from '../../db/membership.js';
 import { CURATOR_SCOPED_REGIONS_CTE } from '../../middleware/auth.js';
 import type { QueryResult } from 'pg';
 import { CLAIM_KEY_BY_FAMILY, CURATED_KEY_BY_FIELD } from '../../services/sync/changeSet.js';
-import { answeredValueSql } from '../../services/sync/makerWrites.js';
+import { answeredValueSql } from '../../db/refusals.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { TODAY } from '../../db/readDays.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';

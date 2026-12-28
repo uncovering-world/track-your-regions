@@ -14,6 +14,7 @@ import { DESCRIPTION_SOURCE_ID, MEMBERSHIPS } from '../../db/membership.js';
 import { separatedRecordsSql } from '../../db/separations.js';
 import { takeKindContentOff } from './kindContent.js';
 import { writeIdentifierVerdict } from './placeIdentifierVerdictWriter.js';
+import { askRefusedAgain } from './membershipWriter.js';
 import { askSeparatedVisits } from '../../db/visitWriter.js';
 
 export async function reopenSeparationsUndoneBy(
@@ -49,6 +50,7 @@ export async function reopenSeparationsUndoneBy(
         note: `Separated into a place of its own (#${separated.id})`,
       });
     }
+    await askRefusedAgain(client, original, separated, separation.records);
     await askSeparatedVisits(client, separation.id, separation.original_id);
   }
 }

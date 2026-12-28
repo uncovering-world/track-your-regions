@@ -66,7 +66,7 @@ import {
   contentsWaitingSql, linkMembershipSql, partRecordsReachedSql, unreadLinkSql,
 } from './waitingCounts.js';
 import { CLAIM_KEY_BY_FAMILY, CURATED_KEY_BY_FIELD } from '../../services/sync/changeSet.js';
-import { answeredValueSql } from '../../services/sync/makerWrites.js';
+import { answeredValueSql } from '../../db/refusals.js';
 import {
   approximatePointAskedSql, approximatePointsOpenSql, arrivalOpenSql, claimKeySql, componentItemsOpenSql,
   conflictChangeOpenSql, heldOpenSql,

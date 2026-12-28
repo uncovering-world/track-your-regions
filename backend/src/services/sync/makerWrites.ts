@@ -201,22 +201,6 @@ export async function writeRunMakers(
 export const reportedMakers = (reading: readonly Maker[] | undefined): string | null =>
   (reading === undefined ? null : JSON.stringify(reading));
 
-/**
- * Whether a curator's standing answer (`answered`, a jsonb value) is about
- * the value a field row proposes (`proposed`, possibly SQL NULL), an SQL
- * expression. By value, as every answer is matched, and the makers as a set
- * (`maker_keys()`, `sameMakers`): the live service answers a list in no fixed
- * order, and a curator who kept The Thinker's foundry as *Cast by* against the run's
- * reading is not asked again when the same reading comes in another order.
- * COALESCE because a proposal can carry no value at all, which the answer
- * stores as a jsonb null.
- */
-export function answeredValueSql(field: string, answered: string, proposed: string): string {
-  const value = `COALESCE(${proposed}, 'null'::jsonb)`;
-  return `(CASE WHEN ${field} = '${MAKERS_FIELD}' THEN maker_keys(${answered}) IS NOT DISTINCT FROM maker_keys(${value})
-               ELSE ${answered} = ${value} END)`;
-}
-
 /** Whether a change record's field is the place's makers. */
 export const isMakersField = (field: string): boolean => field === MAKERS_FIELD;
 
