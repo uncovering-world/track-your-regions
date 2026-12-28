@@ -1647,8 +1647,10 @@ kinds came in.
 The local run has its own file, `frontend/perf/lighthouse-budgets.local.json`.
 Since the relief (§ The drawn ground) the map's pages have lines of their own in it,
 from the runs of 2026-12-27 on #3714 + ~5 % and a quarter on the counts: 1 425 000 B
-and 94 requests for the map root, 1 550 000 B and 88 for Europe, 2 285 000 B and 131
-for the Prado's card, and warnings for the time each blocks. Discover keeps the lines
+and 94 requests for the map root, 1 411 000 B and 88 for Europe, 1 875 000 B and 102
+for the Prado's card, and warnings for the time each blocks. The last two came down from
+1 550 000 B and from 2 285 000 B and 131 once the list left most of its rows' cards to be
+read apart (#3718): the runs of 2026-12-28 on #3742 measured 1 343 918 B and 1 785 861 B. Discover keeps the lines
 the map root had. The figures before the relief: the file came
 with the same script and stylesheet lines, a font line at 85 000 B — the
 real catalogue's names reach past Latin-1 (Łódź, Plzeň), which fetches each
