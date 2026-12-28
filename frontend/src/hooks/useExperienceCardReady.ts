@@ -17,8 +17,8 @@
  * The wait is capped — including for the locations batch, which is why that term
  * belongs here rather than beside the condition that mounts the card. A request
  * that hangs must not leave a reader clicking a row that never opens, so past the
- * cap the card opens with whatever it has; a picture landing after that appends,
- * which is the old behaviour and the lesser evil.
+ * cap the card opens with whatever it has. A picture landing after that finds its
+ * room kept (`PlacePicture`); a list landing after that still appends.
  *
  * A hovered row shortens the wait rather than removing it: the row warms the
  * picture alone, so the two queries still have to answer — about 150 ms against
