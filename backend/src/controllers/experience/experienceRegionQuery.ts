@@ -23,7 +23,7 @@ import {
 import { countedPlacesSql } from './experienceCounts.js';
 import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import {
-  FAME, knownSql, MEMBERSHIPS, membershipAdmittedSql, placeKindsSql, placeShownInKindSql, placeShownKindsSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
+  FAME, KINDS, knownSql, MEMBERSHIPS, membershipAdmittedSql, placeKindsSql, placeShownInKindSql, placeShownKindsSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
   shownSql,
 } from '../../db/membership.js';
 import { TODAY, type ReadDays } from '../../db/readDays.js';
@@ -251,7 +251,7 @@ const readRegionsSql = (includeChildren: boolean): string => (includeChildren
  * (`WHOLE_REGION_LIMIT`) leaves out the least known of the fullest kinds:
  * Europe's keeps the Prado and the Rijksmuseum and leaves out village churches.
  * Two kinds are never compared (`knownSql`): a cathedral has more
- * readers than any bridge. A kind that measures none goes by name. The client orders
+ * readers than any bridge. A kind with no crowding rule goes by name, its readers being the search's (#3759). The client orders
  * what it draws (`byFame`).
  *
  * It holds every place of `places`, each being there for a membership it ranks, and what a curator
@@ -265,7 +265,8 @@ const standingSql = (days: ReadDays, showRejected: boolean, kind?: string): stri
                   FROM places sp
                   JOIN experiences se ON se.id = sp.id
                   JOIN ${MEMBERSHIPS} sm ON sm.experience_id = sp.id
-                  LEFT JOIN ${FAME} sf ON sf.membership_id = sm.id
+                  JOIN ${KINDS} sk ON sk.id = sm.kind_id
+                  LEFT JOIN ${FAME} sf ON sf.membership_id = sm.id AND sk.crowding_limit IS NOT NULL
                  WHERE ${shownSql('sm', days)}${kind === undefined ? '' : ` AND sm.kind_id = ${kind}`}) ranked
          GROUP BY ranked.id
       )`;

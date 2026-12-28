@@ -19,7 +19,9 @@ const BARTHOLOMEW = 9891;
 const SAGRADA = 9892;
 const MAST = 9893;
 const EIFFEL = 9894;
-const PLACES = [CHAPEL, BARTHOLOMEW, SAGRADA, MAST, EIFFEL];
+const ALBERTINA = 9895;
+const ZWINGER = 9896;
+const PLACES = [CHAPEL, BARTHOLOMEW, SAGRADA, MAST, EIFFEL, ALBERTINA, ZWINGER];
 
 let regionId = 0;
 
@@ -122,5 +124,12 @@ describe("a region's list, cut", () => {
     const fame = new Map(experiences.map(({ id, kinds }) => [id, kinds?.[0].fame]));
     expect(fame.get(EIFFEL)).toBeGreaterThan(fame.get(MAST)!);
     expect(fame.get(CHAPEL)).toBeNull();
+  });
+
+  it('orders a kind with no crowding rule by name, though its readers are counted for the search (#3759)', async () => {
+    await place(ALBERTINA, 'Albertina (fixture)', 'Art Museums', { readers: 10, score: 0.1 });
+    await place(ZWINGER, 'Zwinger (fixture)', 'Art Museums', { readers: 5_000_000, score: 0.9 });
+    const { experiences } = await listed({ kindId: '2', limit: '1' });
+    expect(experiences.map(({ id, kinds }) => [id, kinds?.[0].fame])).toEqual([[ALBERTINA, null]]);
   });
 });

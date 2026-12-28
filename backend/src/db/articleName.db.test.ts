@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
-import { MEMBERSHIPS } from './membership.js';
+import { FAME, MEMBERSHIPS } from './membership.js';
 import { searchExperiences } from '../controllers/experience/experienceQueryController.js';
 import { experienceSearchQuerySchema } from '../types/index.js';
 
@@ -13,7 +13,10 @@ import { experienceSearchQuerySchema } from '../types/index.js';
 const BASILICA = 939600;
 const SLOPE = 939601;
 const TUNNELS = 939602;
-const PLACES = [BASILICA, SLOPE, TUNNELS];
+const TUNNELS_HILL = 939603;
+const OLD_TUNNELS = 939604;
+const TUNNEL_LIKE = 939605;
+const PLACES = [BASILICA, SLOPE, TUNNELS, TUNNELS_HILL, OLD_TUNNELS, TUNNEL_LIKE];
 
 const clear = () => pool.query('DELETE FROM experiences WHERE id = ANY($1)', [PLACES]);
 
@@ -29,6 +32,11 @@ async function place(id: number, name: string, article: string): Promise<void> {
     [id, `Q${id}001`],
   );
 }
+
+/** A year's readers of the place, as a run counted them; not dated, the zero a membership holds before its first count. */
+const readBy = (id: number, readers: number, counted = true) => pool.query(
+  `INSERT INTO ${FAME} (membership_id, readers, guide_editions, wikipedia_editions, readers_read_at)
+   SELECT m.id, $2, 0, 0, CASE WHEN $3 THEN NOW() END FROM ${MEMBERSHIPS} m WHERE m.experience_id = $1`, [id, readers, counted]);
 
 beforeEach(async () => {
   await clear();
@@ -81,5 +89,29 @@ describe('the search by a second name', () => {
   it('says nothing of it where the shown name answered', async () => {
     expect(await found('Three-year')).toEqual([{ id: SLOPE, name: 'Three-year Slope', also_called: null }]);
     expect(await found('Zzyx Tunnels')).toEqual([{ id: TUNNELS, name: 'Zzyx Tunnels', also_called: null }]);
+  });
+});
+
+describe('the search\'s order (#3759)', () => {
+  it('puts the name typed first, then the better known, then the uncounted, then the merely similar', async () => {
+    await place(TUNNELS_HILL, 'Zzyx Tunnels on the Hill', 'Zzyx_Hill');
+    await place(OLD_TUNNELS, 'The Great Old Zzyx Tunnels of the North', 'Great_Old_Zzyx');
+    await place(TUNNEL_LIKE, 'Zzyx Tunnelz', 'Zzyx_Tunnelz');
+    await readBy(TUNNELS, 5);
+    await readBy(OLD_TUNNELS, 900_000);
+    await readBy(TUNNEL_LIKE, 2_000_000);
+    const order = async () => (await found('zzyx tunnels')).map(({ id }) => id);
+    expect(await order()).toEqual([TUNNELS, OLD_TUNNELS, TUNNELS_HILL, TUNNEL_LIKE]);
+
+    // A count that was never made is no count of zero: it goes after a place that was read by nobody.
+    await pool.query(`UPDATE ${FAME} f SET readers = 0 FROM ${MEMBERSHIPS} m WHERE m.id = f.membership_id AND m.experience_id = $1`, [OLD_TUNNELS]);
+    await readBy(TUNNELS_HILL, 0, false);
+    expect(await order()).toEqual([TUNNELS, OLD_TUNNELS, TUNNELS_HILL, TUNNEL_LIKE]);
+  });
+
+  it('counts a title that is the query as the name typed', async () => {
+    await place(TUNNELS_HILL, 'Sannenzaka Viewpoint', 'Sannenzaka_Viewpoint');
+    await readBy(TUNNELS_HILL, 900_000);
+    expect((await found('sannenzaka')).map(({ id }) => id)).toEqual([SLOPE, TUNNELS_HILL]);
   });
 });

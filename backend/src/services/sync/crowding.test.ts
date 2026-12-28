@@ -36,7 +36,7 @@ describe('refreshCrowding', () => {
     client.query.mockImplementation(async (sql: string) =>
       (sql.includes('refresh_crowding') ? { rows: [{ crowded: 124 }] } : { rows: [] }));
     // Santa Maria Maggiore and Santa Prassede, two places of worship.
-    mockedQuery.mockResolvedValue({ rows: [{ id: 11, qid: 'Q180274' }, { id: 12, qid: 'Q1067581' }] });
+    mockedQuery.mockResolvedValue({ rows: [{ id: 11, qids: ['Q180274'] }, { id: 12, qids: ['Q1067581'] }] });
   });
 
   it('writes every signal, a place no source names at zero, and refreshes in the same transaction', async () => {
@@ -45,6 +45,13 @@ describe('refreshCrowding', () => {
     const calls = client.query.mock.calls.map(c => c as [string, unknown[]?]);
     expect(calls.map(([sql]) => sql.trim().split(/\s/)[0])).toEqual(['BEGIN', 'INSERT', 'DELETE', 'SELECT', 'COMMIT']);
     expect(calls[1][1]).toEqual([[11, 12], [2_000_000, 0], [30, 0], [95, 12]]);
+  });
+
+  it('measures a record of two items by the better known of them', async () => {
+    vi.mocked(readershipYear).mockResolvedValueOnce(null);
+    mockedQuery.mockResolvedValue({ rows: [{ id: 11, qids: ['Q1067581', 'Q180274'] }] });
+    await refreshCrowding();
+    expect(client.query.mock.calls[1][1]).toEqual([[11], [null], [30], [95]]);
   });
 
   it('keeps the readers as last measured when no readership year is folded', async () => {

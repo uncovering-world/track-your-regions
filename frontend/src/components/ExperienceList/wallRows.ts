@@ -83,7 +83,7 @@ const inEachKind = (place: Experience): Experience[] =>
   (place.kinds?.length ?? 0) > 1 ? place.kinds.map(kind => rowIn(place, kind.kind_id)) : [place];
 
 /**
- * How a kind that measures no fame opens: on what stands here whole, before a site spread over
+ * How a kind that declares no crowding rule opens: on what stands here whole, before a site spread over
  * many places, the fewer the sooner, and on the museum that holds the most known works. By name after that.
  */
 const withoutFame = (a: Experience, b: Experience): number =>
@@ -95,7 +95,7 @@ const inKindOrder = (rows: Experience[]): Experience[] => inNameOrder(rows).sort
 
 /**
  * The best known first. In one kind that is by its fame (`byFame`), and by what `withoutFame`
- * says where the kind measures none. Fame is measured within a kind, so over several the first of each kind comes
+ * says where the kind declares no crowding rule. Fame is measured within a kind, so over several the first of each kind comes
  * first, then the second of each: Vienna opens on its Historic Centre, the Kunsthistorisches Museum,
  * St. Stephen's Cathedral and the Ring, not on its eighteen squares. Famous people's places are
  * most of a city's list and few of its sights, so they follow the rest.

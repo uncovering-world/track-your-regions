@@ -50,7 +50,10 @@ export const MEMBERSHIPS = 'source_records';
 export const KINDS = 'experience_kinds';
 /** The memberships crowded out of what a reader is shown (ADR-0172). */
 export const CROWDING = 'membership_crowding';
-/** How well known each membership's place is, for a kind that declares the crowding rule (ADR-0172). */
+/**
+ * How well known each membership's place is, wherever the record names an item (ADR-0172, #3759). The crowding
+ * and a region's order read it for a kind that declares the crowding rule alone; the search reads it for every kind.
+ */
 export const FAME = 'membership_fame';
 /**
  * How well known a place is, for a list that opens on the best known: its readers, guide editions and
@@ -819,7 +822,7 @@ export function rowKindSelectSql(membership = 'm', kind = 'k'): string {
  * that groups by kind names those that show it (`placeShownKindsSql`).
  *
  * `withFame` adds each kind's `fame`, how well known the place is
- * (`knownSql`), null where the kind measures none or the
+ * (`knownSql`), null where the kind declares no crowding rule or the
  * place has not been measured yet: what
  * a region's list orders each kind's group by, the best known first. Only the
  * list asks for it, so the world's points carry no bytes they do not read.
@@ -849,7 +852,9 @@ function kindsWhereSql(experience: string, which: string, withFame: boolean): st
 
 /** A place's kinds as `placeKindsSql` aggregates them over `pk` and `pkk`: one entry per membership, in the kinds' order. */
 function kindsAggregateSql(withFame: boolean): string {
-  const fame = withFame ? `, 'fame', (SELECT ${knownSql('pf')} FROM ${FAME} pf WHERE pf.membership_id = pk.id)` : '';
+  const fame = withFame
+    ? `, 'fame', CASE WHEN pkk.crowding_limit IS NOT NULL THEN (SELECT ${knownSql('pf')} FROM ${FAME} pf WHERE pf.membership_id = pk.id) END`
+    : '';
   return `json_agg(json_build_object(
              'kind_id', pk.kind_id, 'kind_name', pkk.name, 'kind_priority', pkk.display_priority,
              'type', pk.type, 'source_id', pk.source_id, 'external_id', pk.external_id,
