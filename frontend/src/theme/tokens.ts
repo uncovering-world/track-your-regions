@@ -168,6 +168,8 @@ export const MAP: Record<'light' | 'dark', MapTokens> = {
  * and one value for both themes, which reads on either ground.
  */
 export const OPEN_PLACE = '#cb6147';
+/** The pale line on either side of it, as a pin's white ring: what tells the open place without its red. */
+export const OPEN_CASING = '#fffaf0';
 
 /**
  * A place on the map: ink, and green once the traveller has been. One value for both themes, since
@@ -180,13 +182,13 @@ export const PIN = { place: '#20241f', been: '#2e9b57' } as const;
 export const SPECK = '#7d8079';
 
 /**
- * A place drawn as its own outline or line, which has no ring to stand on and so takes the ground's
- * colours. The two are three to one apart in lightness in either theme, as a pin's are, so a reader
- * who sees no green still tells them; a street, drawn half through, is told by its width as well.
+ * A place drawn as its own outline or line (`groundLayers.ts`): brown, as an atlas draws a town,
+ * green once the traveller has been, and a street from close by in ochre. The brown and the green
+ * are near in lightness, so a visited place is also drawn with a thicker line.
  */
-export const GROUND: Record<'light' | 'dark', { place: string; been: string }> = {
-  light: { place: '#20241f', been: '#2d9855' },
-  dark: { place: '#f0ede2', been: '#2e9b57' },
+export const GROUND: Record<'light' | 'dark', { place: string; street: string; been: string }> = {
+  light: { place: '#6e4a26', street: '#c98f3a', been: '#237d46' },
+  dark: { place: '#f0d9a8', street: '#c79a4d', been: '#5fbd7c' },
 };
 
 /** The ring round the place under the pointer, read on either ground. */

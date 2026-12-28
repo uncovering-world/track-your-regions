@@ -55,7 +55,7 @@ import {
   EMPTY_FC, buildPointHoverData, buildPointsHoverData,
   heatmapLayer, onGround, placesInHeat, SOURCE_HEAT,
   hoverGlowLayer, hoverRingLayer, highlightRingLayer, highlightPointLayer,
-  extentFillLayer, extentLineLayer,
+  extentCasingLayer, extentFillLayer, extentLineLayer,
 } from './experienceMarkers/layers';
 import { usePastYear } from './shared/pastYear';
 import { heatFeatures } from './experienceMarkers/heatFeatures';
@@ -604,6 +604,7 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
           hide the thing the reader clicked. */}
       <Source id={SOURCE_EXTENT} type="geojson" data={extentDataRef.current}>
         <Layer {...extentFillLayer} />
+        <Layer {...extentCasingLayer} />
         <Layer {...extentLineLayer} />
       </Source>
 

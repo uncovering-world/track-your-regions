@@ -16,6 +16,7 @@
 import type { LayerProps } from 'react-map-gl/maplibre';
 import type { ExpressionSpecification } from 'maplibre-gl';
 import { MAP } from '../../theme/tokens';
+import { OPEN_EDGE, OPEN_EDGE_CASING, OPEN_TONE } from './groundLayers';
 import {
   SCENE_SOURCES, EMPTY_FC,
   sceneMarkerLayer,
@@ -208,42 +209,38 @@ export const hoverRingLayer: CircleLayerProps = sceneHoverRingLayer;
 export const highlightRingLayer: LayerProps = sceneHighlightRingLayer;
 export const highlightPointLayer: LayerProps = sceneHighlightPointLayer;
 
-const LAYER_EXTENT_FILL = 'exp-extent-fill';
-const LAYER_EXTENT_LINE = 'exp-extent-line';
-
 /**
- * The wash inside the outline.
+ * The extent of a place drawn as a pin, in the look of an open place's outline
+ * (`groundLayers.ts`), so a site is one thing whether it is drawn from here or
+ * as itself. The tone is faint against a specific failure: at 30% the basemap's
+ * own place names stopped being readable inside Pompeii.
  *
- * 15%, and the number is against a specific failure: at 30% the basemap's own
- * place names stopped being readable inside Pompeii, and a traveller reading a
- * site's outline is usually reading the streets under it at the same time.
+ * The three are rendered before the marker sources, so every pin paints over
+ * them: MapLibre draws in the order layers are added, and an outline over a pin
+ * would hide the thing the reader clicked.
  */
 export const extentFillLayer: LayerProps = {
-  id: LAYER_EXTENT_FILL,
+  id: 'exp-extent-fill',
   type: 'fill',
   source: SOURCE_EXTENT,
   paint: {
     'fill-color': ['get', 'color'],
-    'fill-opacity': 0.15,
+    'fill-opacity': OPEN_TONE,
   },
 };
 
-/**
- * And the outline itself, which is what actually says where the site ends.
- *
- * Two pixels at nine tenths opacity: the fill can be faint because the line is
- * not, and the tenth that is left keeps a basemap label crossing the boundary
- * legible under it. Both layers are rendered before the marker sources, so
- * every pin and badge paints over them — MapLibre draws in the order layers are
- * added, and an outline over a pin would hide the thing the reader clicked.
- */
-export const extentLineLayer: LayerProps = {
-  id: LAYER_EXTENT_LINE,
+export const extentCasingLayer: LayerProps = {
+  id: 'exp-extent-casing',
   type: 'line',
   source: SOURCE_EXTENT,
-  paint: {
-    'line-color': ['get', 'color'],
-    'line-width': 2,
-    'line-opacity': 0.9,
-  },
+  layout: { 'line-join': 'round' },
+  paint: OPEN_EDGE_CASING,
+};
+
+export const extentLineLayer: LayerProps = {
+  id: 'exp-extent-line',
+  type: 'line',
+  source: SOURCE_EXTENT,
+  layout: { 'line-join': 'round' },
+  paint: OPEN_EDGE,
 };

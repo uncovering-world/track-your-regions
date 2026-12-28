@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import type { LayerProps } from 'react-map-gl/maplibre';
-import { buildExtentData, extentFillLayer, extentLineLayer, EMPTY_FC } from './layers';
+import { buildExtentData, extentCasingLayer, extentFillLayer, extentLineLayer, EMPTY_FC } from './layers';
+import { groundFillLayer, groundSelectedCasingLayer, groundSelectedEdgeLayer } from './groundLayers';
 
 const POLYGON: GeoJSON.Geometry = {
   type: 'Polygon',
@@ -39,16 +40,17 @@ describe('the extent layers', () => {
     expect(spec(extentLineLayer).paint?.['line-color']).toEqual(['get', 'color']);
   });
 
-  it('is a wash under the pin rather than a shape over it', () => {
-    // 15%: enough to read the outline's inside as "this is the site", faint
-    // enough that the markers, the labels and the basemap's own names stay
-    // legible through it.
-    expect(spec(extentFillLayer).paint?.['fill-opacity']).toBeCloseTo(0.15, 4);
-    expect(spec(extentLineLayer).paint?.['line-width']).toBe(2);
+  it('are drawn as an open place drawn as itself is, so a site looks one way at every zoom', () => {
+    expect(spec(extentLineLayer).paint).toEqual(groundSelectedEdgeLayer.paint);
+    for (const key of ['line-color', 'line-width'] as const) {
+      expect(spec(extentCasingLayer).paint?.[key]).toBe(groundSelectedCasingLayer.paint?.[key]);
+    }
+    expect(JSON.stringify(groundFillLayer.paint?.['fill-opacity'])).toContain(`["==",["get","selected"],true],${spec(extentFillLayer).paint?.['fill-opacity']}`);
+    // Under 30%, at which the basemap's own names stopped being readable inside Pompeii.
+    expect(spec(extentFillLayer).paint?.['fill-opacity']).toBeLessThan(0.3);
   });
 
   it('reads from the extent source and from nothing else', () => {
-    expect(spec(extentFillLayer).source).toBe('exp-extent');
-    expect(spec(extentLineLayer).source).toBe('exp-extent');
+    for (const layer of [extentFillLayer, extentCasingLayer, extentLineLayer]) expect(spec(layer).source).toBe('exp-extent');
   });
 });

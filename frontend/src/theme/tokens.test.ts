@@ -54,9 +54,15 @@ describe.each(['light', 'dark'] as const)('on the %s map', (mode) => {
     }
   });
 
-  it('a visited place is told from the others by its lightness, not by its colour alone', () => {
-    for (const { place, been } of [PIN, GROUND[mode]]) expect(getContrastRatio(place, been)).toBeGreaterThanOrEqual(3);
-    expect(getContrastRatio(GROUND[mode].been, MAP[mode].land)).toBeGreaterThanOrEqual(3);
+  it('a visited pin is told from the others by its lightness, not by its colour alone', () => {
+    expect(getContrastRatio(PIN.place, PIN.been)).toBeGreaterThanOrEqual(3);
+  });
+
+  it("an outline's edge stands out from the ground, a visited one's too", () => {
+    const { place, been } = GROUND[mode];
+    for (const edge of [place, been]) {
+      for (const under of [MAP[mode].land, MAP[mode].town]) expect([edge, under, getContrastRatio(edge, under) >= 3]).toEqual([edge, under, true]);
+    }
   });
 
   it('each step of the heat stands farther from the ground than the one before', () => {
