@@ -8,7 +8,9 @@ import { fetchExperienceKinds } from '../../api/experiences';
 import { queryKeys } from '../../api/queryKeys';
 import { useAuth } from '../../hooks/useAuth';
 import { useExperienceContext } from '../../hooks/useExperienceContext';
-import { usePlacesUnderOthers } from '../../hooks/usePlacesUnderOthers';
+import { useKindsOfRegion } from '../../hooks/useKindCounts';
+import { useNavigation } from '../../hooks/useNavigation';
+import { usePlacesHere, usePlacesUnderOthers } from '../../hooks/usePlacesUnderOthers';
 import type { KindTypeEntry } from '../../utils/kindTypeIndex';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { ChoiceMenu } from '../shared/ChoiceMenu';
@@ -34,8 +36,13 @@ function useAbsentKind(kindId: number | null): string | undefined {
 /** What to list of the region's places. The map shows the same. */
 export function PlaceFilters({ children, onAdd }: PlaceFiltersProps) {
   const { isAuthenticated } = useAuth();
-  const { placeFilter, setPlaceFilter, kindTypeIndex, narrowKind, experiences } = useExperienceContext();
-  const { under, countIn } = usePlacesUnderOthers();
+  const { placeFilter, setPlaceFilter, kindTypeIndex, narrowKind, experiences, allKindsCut } = useExperienceContext();
+  const { selectedRegion } = useNavigation();
+  const { countIn } = usePlacesUnderOthers();
+  const every = usePlacesHere();
+  // A list that ends early holds some of a kind, and the region's own counts say how many there are.
+  const [asksCounts, setAsksCounts] = useState(false);
+  const held = useKindsOfRegion(selectedRegion, allKindsCut && asksCounts);
   const year = usePastYear();
   const [typing, setTyping] = useState(placeFilter.name !== '');
   const [asksYear, setAsksYear] = useState(false);
@@ -45,6 +52,10 @@ export function PlaceFilters({ children, onAdd }: PlaceFiltersProps) {
   const absent = useAbsentKind(chosen ? null : placeFilter.kindId);
   // The switch is the people's own: with every kind on screen it is theirs that it narrows.
   const people = placeFilter.kindId === null ? kinds.find(([, entry]) => entry.offer.worldwide !== null) : chosen;
+  const countOf = (entry: KindTypeEntry) => {
+    const whole = allKindsCut ? held?.[entry.kindId] : entry.size;
+    return whole === undefined ? undefined : whole - countIn(entry.kindId);
+  };
   const hasNew = experiences.some(place => place.is_new);
 
   return (
@@ -56,10 +67,11 @@ export function PlaceFilters({ children, onAdd }: PlaceFiltersProps) {
       }}>
         <ChoiceMenu
           label={chosen?.[0] ?? absent ?? 'All kinds'}
+          onOpen={() => setAsksCounts(true)}
           options={[
-            { key: 'all', label: 'All kinds', count: experiences.filter(place => !place.is_rejected).length - under.size, on: placeFilter.kindId === null, pick: () => setPlaceFilter({ kindId: null }) },
+            { key: 'all', label: 'All kinds', count: every, on: placeFilter.kindId === null, pick: () => setPlaceFilter({ kindId: null }) },
             ...kinds.map(([name, entry]) => ({
-              key: name, label: name, count: entry.size - countIn(entry.kindId), on: entry.kindId === placeFilter.kindId, pick: () => setPlaceFilter({ kindId: entry.kindId }),
+              key: name, label: name, count: countOf(entry), on: entry.kindId === placeFilter.kindId, pick: () => setPlaceFilter({ kindId: entry.kindId }),
             })),
             ...(absent === undefined ? [] : [{ key: 'absent', label: absent, count: 0, on: true, pick: () => {} }]),
           ]}
