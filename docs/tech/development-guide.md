@@ -417,7 +417,9 @@ components/
 │   ├── TailRow.tsx           ← Discover's row for a crowded city's tail
 │   └── utils.ts
 ├── place/                    ← the open place, over the region in Map mode's panel
-│   ├── PlaceView.tsx         ← the way back, the scroller, a part's card in place of the page
+│   ├── PlaceView.tsx         ← the way back, the scroller, the wait for the page's code
+│   ├── OpenPlace.tsx         ← the page, or a part's card in its place
+│   ├── placePageAhead.ts     ← fetches that code once a region is open
 │   ├── PlacePage.tsx         ← everything a place says
 │   ├── PlaceActions.tsx
 │   ├── kindWords.ts
