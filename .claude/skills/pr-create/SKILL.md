@@ -189,7 +189,7 @@ Write it first, for somebody who knows the product and has never opened this rep
 
 Where the branch changes a screen, § The screen is checked before the pull request there is owed before this step. If it was not done, do it now, fix what it finds, and only then take the pictures.
 
-Where no picture can be taken now (the stack is down, or held for a measurement), open the PR without them, say so under *Screenshots*, and add them before the merge.
+Where no picture can be taken now (the stack is down, or held for a measurement), open the PR without them, write "No picture yet:" and why under *Screenshots*, and add them before the merge. The script below refuses a branch that touches the web app and has neither pictures, nor "Nothing on screen changes" and why, nor that line.
 
 #### The folded part
 
