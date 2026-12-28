@@ -16,7 +16,10 @@ const TUNNELS = 939602;
 const TUNNELS_HILL = 939603;
 const OLD_TUNNELS = 939604;
 const TUNNEL_LIKE = 939605;
-const PLACES = [BASILICA, SLOPE, TUNNELS, TUNNELS_HILL, OLD_TUNNELS, TUNNEL_LIKE];
+const SHORT = 939606;
+const LONGER = 939607;
+const PALACE = 939608;
+const PLACES = [BASILICA, SLOPE, TUNNELS, TUNNELS_HILL, OLD_TUNNELS, TUNNEL_LIKE, SHORT, LONGER, PALACE];
 
 const clear = () => pool.query('DELETE FROM experiences WHERE id = ANY($1)', [PLACES]);
 
@@ -113,5 +116,31 @@ describe('the search\'s order (#3759)', () => {
     await place(TUNNELS_HILL, 'Sannenzaka Viewpoint', 'Sannenzaka_Viewpoint');
     await readBy(TUNNELS_HILL, 900_000);
     expect((await found('sannenzaka')).map(({ id }) => id)).toEqual([SLOPE, TUNNELS_HILL]);
+  });
+});
+
+describe('two typed letters (#3766)', () => {
+  const ids = async (q: string) => (await found(q)).map(({ id }) => id);
+  beforeEach(async () => {
+    await place(SHORT, 'Ür', 'Ur');
+    await place(LONGER, 'Urartu Fortress', 'Q%C5%BE');
+    await place(PALACE, '北京故宫博物院', 'Zzyx_Palace');
+  });
+
+  it('find the place of exactly that name, whatever its case and accents, and none that merely holds them', async () => {
+    // Its shown name answers each of them, so no second name is given.
+    const shown = [{ id: SHORT, name: 'Ür', also_called: null }];
+    expect(await found('ur')).toEqual(shown);
+    expect(await found(' ÜR')).toEqual(shown);
+    expect(await ids('zz')).toEqual([]);
+  });
+
+  it("find a place by its article's title too, and say so", async () => {
+    expect(await found('qz')).toEqual([{ id: LONGER, name: 'Urartu Fortress', also_called: 'Qž' }]);
+  });
+
+  it('are searched inside longer names in a writing where two characters are a word, and from the third letter on', async () => {
+    expect(await ids('故宫')).toEqual([PALACE]);
+    expect(await ids('art')).toEqual([LONGER]);
   });
 });
