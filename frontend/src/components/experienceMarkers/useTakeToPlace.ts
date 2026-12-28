@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import type * as maplibregl from 'maplibre-gl';
 import { MARKER_FADE_START } from './layers';
+import { NORTH_UP } from '../../utils/mapUtils';
 
 /** How far, on screen, a place opened from the list stands from its nearest neighbour. */
 const ROOM_PX = 40;
@@ -130,7 +131,7 @@ export function useWayBack(map: maplibregl.Map | undefined, { regionId, placeId,
     const goBack = (made: Trip, next: Trip) => {
       if (!map || !isHeld(made, regionId, viewOf(map))) return;
       setOut(map, 'place', next);
-      map.flyTo({ ...made.from, duration: 800 });
+      map.flyTo({ ...NORTH_UP, ...made.from, duration: 800 });
     };
     if (placeId !== null && isSamePlace) {
       if (!part) return;

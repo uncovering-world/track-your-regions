@@ -27,6 +27,8 @@ import { useVisitedRegions } from '../hooks/useVisitedRegions';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { HoverPreviewCard } from './regionMap/HoverPreviewCard';
 import { AtlasStreets } from './regionMap/AtlasLayers';
+import { mapButtonLook } from './regionMap/mapButtonLook';
+import { NorthUpButton } from './regionMap/NorthUpButton';
 import { ShapeNames } from './regionMap/ShapeNames';
 import { RegionNames } from './regionMap/RegionNames';
 import { HoveredRegionTooltip } from './regionMap/HoveredRegionTooltip';
@@ -34,6 +36,7 @@ import { ExperienceMarkers } from './ExperienceMarkers';
 import { WorldExperiencePoints } from './WorldExperiencePoints';
 import { WorldLayerControls } from './regionMap/WorldLayerControls';
 import { MapUnavailable } from './shared/MapUnavailable';
+import { NORTH_UP } from '../utils/mapUtils';
 import { isWebGLAvailable } from '../utils/webgl';
 import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, PLACES_SLOT } from '../constants/atlasStyle';
 import { useRegionMetadata } from './regionMap/useRegionMetadata';
@@ -57,6 +60,11 @@ import {
   rootRegionBorderPaint,
   type ExploringParams,
 } from './regionMap/layerStyles';
+
+function goToParentTitle(isCustomWorldView: boolean, parentId: number | null | undefined): string {
+  if (isCustomWorldView) return parentId ? 'Go to parent region' : 'Go to world view root';
+  return parentId ? 'Go to parent division' : 'Go to world view';
+}
 
 /**
  * Which level the map is drawing: the selected thing's own children where it
@@ -193,7 +201,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
   // Back to the places the list has kept while the map went on.
   useEffect(() => {
     if (!viewToShow?.center) return;
-    mapRef.current?.flyTo({ center: viewToShow.center, zoom: viewToShow.zoom, duration: 800 });
+    mapRef.current?.flyTo({ ...NORTH_UP, center: viewToShow.center, zoom: viewToShow.zoom, duration: 800 });
     showView(null);
   }, [viewToShow, showView, mapRef]);
 
@@ -228,37 +236,17 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
   return (
     <Box ref={areaRef} sx={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
 
-      {/* Go to parent button */}
-      {(selectedRegion || selectedDivision) && (() => {
-        let goToParentTitle: string;
-        if (isCustomWorldView) {
-          goToParentTitle = selectedRegion?.parentRegionId ? "Go to parent region" : "Go to world view root";
-        } else {
-          goToParentTitle = selectedDivision?.parentId ? "Go to parent division" : "Go to world view";
-        }
-        return (
-        <Box sx={{ position: 'absolute', top: 80, right: 10, zIndex: 1 }}>
-          <Tooltip title={goToParentTitle}>
-            <IconButton
-              onClick={handleGoToParent}
-              sx={{
-                backgroundColor: mapOverlaySurface(0.98),
-                backdropFilter: 'blur(8px)',
-                border: 1,
-                borderColor: 'divider',
-                '&:hover': {
-                  backgroundColor: 'background.paper',
-                  borderColor: 'text.primary',
-                },
-                boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
-              }}
-            >
+      {/* Under the zoom buttons: the region above, and the way back to a straight map */}
+      <Box sx={{ position: 'absolute', top: 80, right: 10, zIndex: 1, display: 'flex', flexDirection: 'column', gap: 1 }}>
+        {(selectedRegion || selectedDivision) && (
+          <Tooltip title={goToParentTitle(isCustomWorldView, isCustomWorldView ? selectedRegion?.parentRegionId : selectedDivision?.parentId)}>
+            <IconButton onClick={handleGoToParent} sx={mapButtonLook}>
               <ArrowUpwardIcon sx={{ color: 'text.secondary' }} />
             </IconButton>
           </Tooltip>
-        </Box>
-        );
-      })()}
+        )}
+        <NorthUpButton map={mapLoaded ? mapRef.current?.getMap() ?? null : null} />
+      </Box>
 
       {/* Tile loading overlay - covers map until tiles are ready, or until the
           wait has gone on long enough that blocking the map costs more than the

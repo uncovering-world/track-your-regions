@@ -9,7 +9,7 @@ import { useNavigation } from '../../hooks/useNavigation';
 import { useRegionHoverActions } from '../../hooks/useRegionHover';
 import { useExperienceContext } from '../../hooks/useExperienceContext';
 import { fetchDivision } from '../../api';
-import { boxToFrame, settleFrame, smartFitBounds } from '../../utils/mapUtils';
+import { boxToFrame, NORTH_UP, settleFrame, smartFitBounds } from '../../utils/mapUtils';
 import { WORLD_MARKER_LAYERS } from '../experienceMarkers/worldPointLayers';
 import { isAnswerablePin } from '../../api/worldPoints';
 import type { Region } from '../../types';
@@ -34,6 +34,7 @@ const globeZoomIn = (map: Pick<MapRef, 'getContainer' | 'getPadding'>) => wholeW
 
 /** The flight out to the whole world. */
 const wholeWorldView = (map: Pick<MapRef, 'getContainer' | 'getPadding'>) => ({
+  ...NORTH_UP,
   center: [WORLD_MIDDLE.longitude, WORLD_MIDDLE.latitude] as [number, number], zoom: globeZoomIn(map), duration: 500,
 });
 
@@ -95,10 +96,10 @@ export function regionView(map: maplibregl.Map, box: FocusBbox | null | undefine
   const world = { center: new maplibregl.LngLat(WORLD_MIDDLE.longitude, WORLD_MIDDLE.latitude), zoom: wholeWorldZoom(map.getContainer(), map.getPadding().bottom) };
   if (!box) return world;
   const { bounds, maxZoom } = boxToFrame(box);
-  const here = { center: map.getCenter(), zoom: map.getZoom() };
+  const here = { center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() };
   let from: { center: maplibregl.LngLat; zoom: number } = world;
   for (let fits = 0; fits < 2; fits++) {
-    map.jumpTo(from, RECKONED);
+    map.jumpTo({ ...NORTH_UP, ...from }, RECKONED);
     const view = map.cameraForBounds(bounds, { padding: framePadding(map, 60), maxZoom });
     if (view?.center && view.zoom !== undefined) from = { center: maplibregl.LngLat.convert(view.center), zoom: view.zoom };
   }
