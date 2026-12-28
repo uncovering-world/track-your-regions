@@ -38,7 +38,7 @@
         "resource-summary:total:size": [
           "error",
           {
-            "maxNumericValue": 1550000
+            "maxNumericValue": 1411000
           }
         ],
         "resource-summary:total:count": [
@@ -71,13 +71,13 @@
         "resource-summary:total:size": [
           "error",
           {
-            "maxNumericValue": 2285000
+            "maxNumericValue": 1875000
           }
         ],
         "resource-summary:total:count": [
           "error",
           {
-            "maxNumericValue": 131
+            "maxNumericValue": 102
           }
         ],
         "total-blocking-time": [
