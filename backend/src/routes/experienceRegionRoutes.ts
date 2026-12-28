@@ -29,7 +29,7 @@ export const experienceRegionRoutes = [
   // The works a region's museums show, each once, whichever of them has it.
   defineRoute({
     method: 'get', path: '/by-region/:regionId/works', access: 'optional', cache: 'revalidate', limiter: publicReadLimiter,
-    summary: 'List the works a region\'s places show, subregions included, the best known first',
+    summary: 'List the works a region\'s places show, subregions included, the famous first and the best known of each',
     params: regionIdParamSchema,
     query: regionWorksQuerySchema,
     scope: ({ params }) => ({ regionId: params.regionId }),

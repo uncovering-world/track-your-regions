@@ -14192,7 +14192,7 @@
     "/api/experiences/by-region/{regionId}/works": {
       "get": {
         "operationId": "getExperiencesByRegionByRegionIdWorks",
-        "summary": "List the works a region's places show, subregions included, the best known first",
+        "summary": "List the works a region's places show, subregions included, the famous first and the best known of each",
         "tags": [
           "experiences"
         ],
@@ -35261,6 +35261,12 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
+          "worksTotal": {
+            "description": "How many works the places of the region show today; only where the whole list is asked for from its start.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
           "curatesRegion": {
             "description": "Only for a curator or admin: whether their scope reaches this region, which its own actions (add a place, put a refused one back) need (#613).",
             "type": "boolean"
@@ -45661,6 +45667,12 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
+          "worksTotal": {
+            "description": "How many works the places of the region show today; only where the whole list is asked for from its start.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
           "curatesRegion": {
             "description": "Only for a curator or admin: whether their scope reaches this region, which its own actions (add a place, put a refused one back) need (#613).",
             "type": "boolean"
@@ -52892,6 +52904,9 @@
           "wikipedia_url": {
             "$ref": "#/components/schemas/WorkArticle"
           },
+          "is_iconic": {
+            "type": "boolean"
+          },
           "shown_at": {
             "type": "array",
             "items": {
@@ -52926,6 +52941,7 @@
           "image_url",
           "image_credit",
           "wikipedia_url",
+          "is_iconic",
           "shown_at"
         ],
         "additionalProperties": false,
@@ -52972,6 +52988,12 @@
             "maximum": 9007199254740991,
             "description": "How many works the question names, each once however many places show it."
           },
+          "famous": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "How many of those are famous (`is_iconic`); they come first."
+          },
           "venues": {
             "type": "array",
             "items": {
@@ -52983,10 +53005,11 @@
         "required": [
           "works",
           "total",
+          "famous",
           "venues"
         ],
         "additionalProperties": false,
-        "description": "A page of the works a region's places show, the best known first."
+        "description": "A page of the works a region's places show: the famous ones first, the best known of each first."
       },
       "Regions": {
         "type": "array",

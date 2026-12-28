@@ -2,7 +2,7 @@
  * The works a traveller can see in a region, whichever museum shows them.
  * GET /api/experiences/by-region/:regionId/works
  *
- * One entry per work, the best known first, with the region's places that show
+ * One entry per work, the famous ones first and the best known of each first, with the region's places that show
  * it: *The Great Wave* is in Vienna at the MAK, and once in Europe's list
  * although nine European museums hold a print. The places are the ones a
  * reader may be sent to (`venues`): offered, standing, in the region by a point
@@ -68,16 +68,22 @@ const ASKED_SQL = `
 const PAGE_SQL = `${SHOWN_SQL}
   SELECT t.id, t.name, t.treasure_type, t.artists, t.attributed_artists, ${claimedSql('t', 'artists')} AS artists_curated,
          ${madeJsonSql('t')} AS made, t.image_url, t.metadata->'imageCredit' AS image_credit,
-         ${pictureShapeSql('t')} AS image_shape, t.wikipedia_url,
+         ${pictureShapeSql('t')} AS image_shape, t.wikipedia_url, t.is_iconic,
          (SELECT json_agg(json_build_object('id', s.venue_id, 'name', s.venue_name) ORDER BY s.venue_name, s.venue_id)
             FROM shown s WHERE s.treasure_id = t.id) AS shown_at
     FROM treasures t
    WHERE ${ASKED_SQL}
-   ORDER BY t.sitelinks_count DESC, t.id
+   ORDER BY t.is_iconic DESC, t.sitelinks_count DESC, t.id
    LIMIT $4 OFFSET $5`;
 
 const COUNT_SQL = `${SHOWN_SQL}
-  SELECT COUNT(*)::int AS total FROM treasures t WHERE ${ASKED_SQL}`;
+  SELECT COUNT(*)::int AS total, COUNT(*) FILTER (WHERE t.is_iconic)::int AS famous FROM treasures t WHERE ${ASKED_SQL}`;
+
+const counted = async (asked: (number | string | null)[]) =>
+  (await pool.query<{ total: number; famous: number }>(COUNT_SQL, asked)).rows[0];
+
+/** How many works a region's places show, for its list to say before the works are asked for. */
+export const regionWorksTotal = async (regionId: number): Promise<number> => (await counted([regionId, null, null])).total;
 
 const VENUES_SQL = `${SHOWN_SQL}
   SELECT venue_id AS id, venue_name AS name, COUNT(*)::int AS works
@@ -92,8 +98,8 @@ export async function getRegionWorks(
   const asked = [regionId, venueId ?? null, search || null];
   const [page, count, venues] = await Promise.all([
     pool.query<RegionWorkRow>(PAGE_SQL, [...asked, limit, offset]),
-    pool.query<{ total: number }>(COUNT_SQL, asked),
+    counted(asked),
     pool.query<{ id: number; name: string; works: number }>(VENUES_SQL, [regionId]),
   ]);
-  return { works: page.rows.map(regionWorkOf), total: count.rows[0].total, venues: venues.rows };
+  return { works: page.rows.map(regionWorkOf), ...count, venues: venues.rows };
 }

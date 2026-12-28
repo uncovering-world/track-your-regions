@@ -599,7 +599,7 @@ export function treasureOf(row: TreasureRow): ExperienceTreasure {
 /** One work of a region, as the region's works read selects it. */
 export type RegionWorkRow = Pick<TreasureRow,
   'id' | 'name' | 'treasure_type' | 'artists' | 'attributed_artists' | 'artists_curated' | 'made' | 'image_url' | 'image_credit' | 'image_shape' | 'wikipedia_url'>
-  & Pick<RegionWork, 'shown_at'>;
+  & Pick<RegionWork, 'shown_at' | 'is_iconic'>;
 
 export function regionWorkOf({ image_shape: shape, ...row }: RegionWorkRow): RegionWork {
   return { ...row, image_credit: creditOf(row.image_credit), ...(shape ? { image_shape: shape } : {}) };

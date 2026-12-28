@@ -4,7 +4,7 @@ import type { ExperienceTreasure } from '../../api/experiences';
 import { creatorsBrief } from '../../utils/creatorList';
 import { FindOriginLine } from '../shared/FindOriginLine';
 import { madeWords } from '../shared/periodWords';
-import { WallTile } from '../shared/PictureWall';
+import { WallTile, type Pointed } from '../shared/PictureWall';
 import { TickCircle } from './PlaceTick';
 
 /** A work as a wall shows it: a place's own holds more of it than a region's wall reads. */
@@ -26,6 +26,8 @@ export interface WorkProps<W extends WallWork = ExperienceTreasure> {
   /** `at` is what was pressed, for a question asked beside it. */
   onTick: (work: W, at: HTMLElement) => void;
   onOpen: (work: W) => void;
+  /** The work pointed at, by the pointer or the keyboard; null once it is left. */
+  onPoint?: (work: W | null) => void;
   /** A line under the work's words: which place shows it, on a wall of several places. */
   children?: ReactNode;
 }
@@ -34,7 +36,7 @@ const Open = styled(ButtonBase)({ display: 'block', width: '100%', textAlign: 'l
 /** Under a tall picture a line is some ninety pixels long, so the words take more lines there and are cut only past these. */
 const upTo = (lines: number) => ({ display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: lines, overflow: 'hidden', overflowWrap: 'anywhere' } as const);
 
-function WorkTick<W extends WallWork>({ work, seen, waits, onTick, onPicture = false }: Omit<WorkProps<W>, 'onOpen' | 'canTick' | 'children'> & { onPicture?: boolean }) {
+function WorkTick<W extends WallWork>({ work, seen, waits, onTick, onPicture = false }: Omit<WorkProps<W>, 'onOpen' | 'onPoint' | 'canTick' | 'children'> & { onPicture?: boolean }) {
   return (
     <Tooltip title={seen ? 'Seen' : 'I saw it'}>
       <ButtonBase
@@ -65,14 +67,23 @@ function WorkWords<W extends WallWork>({ work, onOpen, children }: Pick<WorkProp
   );
 }
 
+/** Focus that a closing window hands back is nobody pointing: only the keyboard's own counts. */
+const pointedBy = <W extends WallWork>(work: W, onPoint: WorkProps<W>['onPoint']): Pointed | undefined => onPoint && {
+  onMouseEnter: () => onPoint(work),
+  onMouseLeave: () => onPoint(null),
+  onFocus: event => { if (event.target.matches(':focus-visible')) onPoint(work); },
+  onBlur: () => onPoint(null),
+};
+
 /** A work by its picture. */
-function WorkTileInner<W extends WallWork>({ work, height, canTick, onOpen, children, ...tick }: WorkProps<W> & { height: number }) {
+function WorkTileInner<W extends WallWork>({ work, height, canTick, onOpen, onPoint, children, ...tick }: WorkProps<W> & { height: number }) {
   return (
     <WallTile
       work={work}
       credit={work.image_credit}
       height={height}
       onOpen={() => onOpen(work)}
+      pointed={pointedBy(work, onPoint)}
       corner={onPicture => canTick && <WorkTick work={work} onPicture={onPicture} {...tick} />}
     >
       <WorkWords work={work} onOpen={onOpen}>{children}</WorkWords>
@@ -82,9 +93,9 @@ function WorkTileInner<W extends WallWork>({ work, height, canTick, onOpen, chil
 export const WorkTile = memo(WorkTileInner) as typeof WorkTileInner;
 
 /** A work without a picture, by its name. */
-function WorkRowInner<W extends WallWork>({ work, canTick, onOpen, children, ...tick }: WorkProps<W>) {
+function WorkRowInner<W extends WallWork>({ work, canTick, onOpen, onPoint, children, ...tick }: WorkProps<W>) {
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minHeight: 56, py: 0.5, borderBottom: 1, borderColor: 'divider' }}>
+    <Box {...pointedBy(work, onPoint)} sx={{ display: 'flex', alignItems: 'center', gap: 1, minHeight: 56, py: 0.5, borderBottom: 1, borderColor: 'divider' }}>
       <Box sx={{ flex: 1, minWidth: 0 }}><WorkWords work={work} onOpen={onOpen}>{children}</WorkWords></Box>
       {canTick && <WorkTick work={work} {...tick} />}
     </Box>

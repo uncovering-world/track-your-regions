@@ -50,6 +50,7 @@ export function ArtworksList({ contents, total, noLonger = [], experienceId, kin
   const listed = severalKinds ? shown.length : total;
   // Of what is listed: a work ticked before it left is counted under "No longer here", not here.
   const seen = shown.filter(work => viewedIds.has(work.id)).length;
+  const famous = shown.filter(work => work.is_iconic).length;
   const typedWords = foldLabel(typed.trim());
   const found = typedWords === '' ? shown : shown.filter(work => [work.name, ...work.artists].some(words => foldLabel(words).includes(typedWords)));
   const pictured = found.filter(work => mayDraw(work.image_url));
@@ -78,6 +79,7 @@ export function ArtworksList({ contents, total, noLonger = [], experienceId, kin
           <Typography variant="h6" component="h3">{`Notable ${noun}`}</Typography>
           <Typography variant="body2" color="text.secondary">
             {isAuthenticated ? `You saw ${seen} of ${listed}` : `${listed} in all`}
+            {famous > 0 && famous < listed && (isAuthenticated ? `. Famous: ${famous}` : `, ${famous} of them famous`)}
           </Typography>
         </Box>
       )}
