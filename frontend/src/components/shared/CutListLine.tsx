@@ -8,7 +8,7 @@ function wayToTheRest(zoomReads: boolean, kindChosen: boolean): string {
 
 /**
  * Says that a list was cut (#3410): a region's list is read up to
- * `WHOLE_REGION_LIMIT` places, the best known of each kind first, and one that
+ * `WHOLE_REGION_LIMIT` places, the best known first, and one that
  * ends early without a word reads as the catalogue lacking the rest. Draws
  * nothing under a whole list.
  */

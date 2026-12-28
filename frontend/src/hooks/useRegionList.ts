@@ -28,7 +28,7 @@ export function regionListQuery(regionId: number | null, year: number | null, ki
  * The region's list with each kind's section, today's or as of the year the traveller set (#2653),
  * whose sections add what was not yet listed.
  *
- * A list too long to be read whole holds the best known of each kind and leaves out the rest,
+ * A list too long to be read whole holds the best known and leaves out the rest,
  * half of Europe's places of worship (#3410). The kind chosen is then read for itself and joined to
  * the others. Zoomed in, so are the places in `view` it ends before (#3658, `useRowsInView`), so
  * the map and the list hold whatever stands there; `listCut` says how much is here while they do not.

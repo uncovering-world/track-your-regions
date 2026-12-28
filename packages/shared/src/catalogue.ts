@@ -5,8 +5,7 @@
  * in the map sidebar and none in Discover — so a `limit` below the region's
  * size is not a page, it is silent truncation, and the map builds its markers
  * from the same array, so a dropped row's pin goes too. The backend takes the
- * best known of each kind in turn, so what a cut drops is the least known of
- * the fullest kinds.
+ * best known, whatever their kind, so what a cut drops is the least known.
  *
  * The route's ceiling and what the client asks for are the same number,
  * declared once so the two sides cannot disagree about it (#789). It does not

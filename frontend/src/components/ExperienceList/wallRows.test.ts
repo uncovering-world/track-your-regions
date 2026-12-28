@@ -24,14 +24,14 @@ const place = (name: string, kindId: number, over: Record<string, unknown> = {})
 };
 
 // Vienna.
-const SCHONBRUNN = place('Palace and Gardens of Schönbrunn', HERITAGE);
-const LIMES = place('Frontiers of the Roman Empire', HERITAGE, { has_parts: true });
-const BELVEDERE = place('Belvedere', MUSEUMS, { treasure_count: 3 });
-const KUNSTHISTORISCHES = place('Kunsthistorisches Museum', MUSEUMS, { treasure_count: 42 });
+const SCHONBRUNN = place('Palace and Gardens of Schönbrunn', HERITAGE, { fame: 0.99 });
+const LIMES = place('Frontiers of the Roman Empire', HERITAGE, { has_parts: true, fame: 0.3 });
+const BELVEDERE = place('Belvedere', MUSEUMS, { treasure_count: 3, fame: 0.8 });
+const KUNSTHISTORISCHES = place('Kunsthistorisches Museum', MUSEUMS, { treasure_count: 42, fame: 0.95 });
 const STEPHEN = place("St. Stephen's Cathedral", WORSHIP, { fame: 0.98 });
 const KARLSKIRCHE = place('Karlskirche', WORSHIP, { fame: 0.9 });
 const JUDENPLATZ = place('Judenplatz', SQUARES, { fame: 0.5, image_url: null });
-const FREUD = place('Sigmund Freud: lived here', FAMOUS_PEOPLES_PLACES_KIND_ID);
+const FREUD = place('Sigmund Freud: lived here', FAMOUS_PEOPLES_PLACES_KIND_ID, { fame: 0.6 });
 
 const names = (places: readonly { name: string }[]) => places.map(each => each.name);
 const rowsOf = (over: Partial<Parameters<typeof listRows>[0]>) =>
@@ -53,33 +53,22 @@ describe('bestFirst', () => {
     expect(bestFirst([both], HERITAGE)[0]).toBe(both);
   });
 
-  it('puts a site of two places before one spread over seventy-seven, though both are kept as their parts', () => {
-    const [limes, schonbrunn] = [{ ...LIMES, location_count: 77 }, { ...SCHONBRUNN, has_parts: true, location_count: 2 }];
-    expect(names(bestFirst([limes, schonbrunn], HERITAGE))).toEqual([SCHONBRUNN.name, LIMES.name]);
-  });
-
-  it('takes the first of every kind before the second of any, and famous people after them all', () => {
-    expect(names(bestFirst([FREUD, LIMES, BELVEDERE, KARLSKIRCHE, JUDENPLATZ, STEPHEN, KUNSTHISTORISCHES, SCHONBRUNN], null))).toEqual([
-      SCHONBRUNN.name, KUNSTHISTORISCHES.name, STEPHEN.name, JUDENPLATZ.name,
-      LIMES.name, BELVEDERE.name, KARLSKIRCHE.name, FREUD.name,
+  it('puts the best known first whatever its kind, and one nobody has measured last', () => {
+    const unread = place('Aspernbrücke', SQUARES);
+    expect(names(bestFirst([unread, FREUD, LIMES, BELVEDERE, KARLSKIRCHE, JUDENPLATZ, STEPHEN, KUNSTHISTORISCHES, SCHONBRUNN], null))).toEqual([
+      SCHONBRUNN.name, STEPHEN.name, KUNSTHISTORISCHES.name, KARLSKIRCHE.name, BELVEDERE.name, FREUD.name, JUDENPLATZ.name, LIMES.name, unread.name,
     ]);
   });
 
-  it('lists a place of two kinds once, at the better of its two standings', () => {
+  it('lists a place of two kinds once, by the kind it is best known in, and with one kind chosen by that one', () => {
     const cathedral = place('Cathedral of Seville', HERITAGE, {
       kinds: [
-        { kind_id: HERITAGE, kind_name: 'Kind 1', kind_priority: 1, type: null, fame: null },
-        { kind_id: WORSHIP, kind_name: 'Kind 4', kind_priority: 4, type: null, fame: 0.99 },
+        { kind_id: HERITAGE, kind_name: 'Kind 1', kind_priority: 1, type: null, fame: 0.1 },
+        { kind_id: WORSHIP, kind_name: 'Kind 4', kind_priority: 4, type: null, fame: 0.985 },
       ],
     });
-    const alhambra = place('Alhambra', HERITAGE);
-    expect(names(bestFirst([alhambra, cathedral, STEPHEN], null))).toEqual(['Alhambra', 'Cathedral of Seville', STEPHEN.name]);
-  });
-
-  it('orders one kind by fame, and a kind without it by what stands here whole and by its works', () => {
-    expect(names(bestFirst([KARLSKIRCHE, STEPHEN], WORSHIP))).toEqual([STEPHEN.name, KARLSKIRCHE.name]);
-    expect(names(bestFirst([LIMES, SCHONBRUNN], HERITAGE))).toEqual([SCHONBRUNN.name, LIMES.name]);
-    expect(names(bestFirst([BELVEDERE, KUNSTHISTORISCHES], MUSEUMS))).toEqual([KUNSTHISTORISCHES.name, BELVEDERE.name]);
+    expect(names(bestFirst([STEPHEN, cathedral, SCHONBRUNN], null))).toEqual([SCHONBRUNN.name, 'Cathedral of Seville', STEPHEN.name]);
+    expect(names(bestFirst([cathedral, LIMES], HERITAGE))).toEqual([LIMES.name, 'Cathedral of Seville']);
   });
 });
 
@@ -99,8 +88,8 @@ describe('listRows', () => {
 
   it('opens on larger photographs, and lists what has none by name', () => {
     expect(shape(rowsOf({ places: [SCHONBRUNN, KUNSTHISTORISCHES, STEPHEN, LIMES, BELVEDERE, JUDENPLATZ] }))).toEqual([
-      `2 ${SCHONBRUNN.name} | ${KUNSTHISTORISCHES.name}`,
-      `3 ${STEPHEN.name} | ${LIMES.name} | ${BELVEDERE.name}`,
+      `2 ${SCHONBRUNN.name} | ${STEPHEN.name}`,
+      `3 ${KUNSTHISTORISCHES.name} | ${BELVEDERE.name} | ${LIMES.name}`,
       '# Without a photo',
       `- ${JUDENPLATZ.name}`,
     ]);
@@ -108,7 +97,7 @@ describe('listRows', () => {
 
   it('stands two abreast on a phone, and heads nothing where no place has a photograph', () => {
     expect(shape(rowsOf({ places: [SCHONBRUNN, KUNSTHISTORISCHES, STEPHEN], width: 358 })))
-      .toEqual([`2 ${SCHONBRUNN.name} | ${KUNSTHISTORISCHES.name}`, `1 ${STEPHEN.name}`]);
+      .toEqual([`2 ${SCHONBRUNN.name} | ${STEPHEN.name}`, `1 ${KUNSTHISTORISCHES.name}`]);
     expect(shape(rowsOf({ places: [JUDENPLATZ] }))).toEqual([`- ${JUDENPLATZ.name}`]);
   });
 

@@ -1851,7 +1851,7 @@ Filed, and linked here so the baseline is read with them in mind:
   page of the picture, which the web derives, sends coordinates to six
   decimals, and leaves out of an object's own pin what its row says. The
   region holds 7 944 places a list shows, so a 5 000-row ceiling still cuts
-  it, to the best known of each kind. Read whole, the list would put Europe's
+  it, to the best known. Read whole, the list would put Europe's
   page past its byte budget, so the ceiling stays where it is until the list is
   paged. It cuts Map mode's list of every kind, which says so above its rows
   (`CutListLine`); a link to a card past the cut opens it from its own kind's

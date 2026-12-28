@@ -1,7 +1,7 @@
 /**
  * The places in view that a region's list ends before (#3658).
  *
- * A list holds at most `WHOLE_REGION_LIMIT` places, the best known of each kind,
+ * A list holds at most `WHOLE_REGION_LIMIT` places, the best known,
  * and from afar that is all a continent's map can show. Zoomed into Moldova the
  * rest would be missed: the churches Europe's list leaves out are what stands
  * there. So once the map draws pins, the rows of what it shows are read, and
