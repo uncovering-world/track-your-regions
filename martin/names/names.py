@@ -1,4 +1,4 @@
-"""The names of the water and of the shapes of the land, as the map's vector tiles (ADR-0315).
+"""The names of the water and of the shapes of the land, and the water's edges, as vector tiles (ADR-0315).
 
 names.py lands <sources> <lands.json>                 what is named, with its outline
 names.py tiles <sources> <spots.json> <names.mbtiles> the tiles, once spots.mts has placed the names
@@ -7,6 +7,9 @@ names.py same <names.mbtiles> <names.mbtiles>         whether two files hold the
 A name is held whole in the tile of its middle, whether or not it crosses the edge. The
 tiles of a zoom hold the names that may have room at it. Which of them do hangs on where the globe is
 turned to, so each carries what the map needs to tell: see `stands`.
+
+The coasts, the edges of the lakes and the rivers are lines, from zoom 5 on: a line is as sharp on
+every screen at every step, where the relief's picture is drawn larger than it was made.
 """
 
 import gzip
@@ -25,6 +28,14 @@ HALF_THE_WORLD = 20037508.342789244
 METRES_PER_PIXEL = 2 * HALF_THE_WORLD / 512
 NEAREST = 7
 EXTENT = 4096
+#: The picture holds the water's edges itself up to here (`LINES_FROM` in `ground/draw.py`), and a tile
+#: of the zoom before is what the map asks for as the lines come in.
+LINES_FROM = 5
+#: How far past its edge a tile holds a line, so the line's end is not seen, and the size in pixels of
+#: the least island or lake that is drawn.
+PAST, LEAST = 64, 2
+#: A line's points stand on a grid of this many of a tile's units, a quarter of a pixel.
+GRID = 2
 
 # How wide a slanted small letter is beside its size, on average and in a name of wide ones; the least gap.
 LETTER, WIDEST, LEAST_GAP = 0.6, 0.72, 0.06
@@ -183,6 +194,7 @@ def stands(at, enters, size):
 class Tiles:
     def __init__(self):
         self.held = defaultdict(list)
+        self.lines = defaultdict(list)
 
     def put(self, zoom, line, properties):
         across = 2**zoom
@@ -194,6 +206,29 @@ class Tiles:
         inside = [(round((px - west) / wide * EXTENT), round((north - py) / wide * EXTENT)) for px, py in line]
         self.held[zoom, column % across, row].append((properties, inside))
 
+    def draw(self, zoom, line, properties):
+        """A line, cut into the tiles it runs through. Its points are Web Mercator's metres."""
+        across = 2**zoom
+        fine = across * EXTENT / (2 * HALF_THE_WORLD) / GRID
+        rough = [
+            (round((x + HALF_THE_WORLD) * fine) * GRID, round((HALF_THE_WORLD - y) * fine) * GRID) for x, y in line
+        ]
+        points = straightened(rough)
+        runs: defaultdict[tuple[int, int], list[list[int]]] = defaultdict(list)
+        for i, (a, b) in enumerate(zip(points, points[1:], strict=False)):
+            for column in range((min(a[0], b[0]) - PAST) // EXTENT, (max(a[0], b[0]) + PAST) // EXTENT + 1):
+                for row in range((min(a[1], b[1]) - PAST) // EXTENT, (max(a[1], b[1]) + PAST) // EXTENT + 1):
+                    pieces = runs[column, row]
+                    if pieces and pieces[-1][1] == i:
+                        pieces[-1][1] = i + 1
+                    else:
+                        pieces.append([i, i + 1])
+        for (column, row), pieces in runs.items():
+            if 0 <= column < across and 0 <= row < across:
+                for start, end in pieces:
+                    inside = [(x - column * EXTENT, y - row * EXTENT) for x, y in points[start : end + 1]]
+                    self.lines[zoom, column, row].append((properties, inside))
+
     def write(self, path):
         path.unlink(missing_ok=True)
         fields = {"name": "String", "kind": "String"}
@@ -204,16 +239,24 @@ class Tiles:
             "minzoom": "0",
             "maxzoom": str(NEAREST),
             "bounds": "-180,-85,180,85",
-            "json": json.dumps({"vector_layers": [{"id": "names", "fields": fields}]}),
+            "json": json.dumps(
+                {
+                    "vector_layers": [
+                        {"id": "names", "fields": fields},
+                        {"id": "lines", "minzoom": LINES_FROM, "fields": {"kind": "String", "rank": "Number"}},
+                    ]
+                }
+            ),
         }
         with sqlite3.connect(path) as db:
             db.execute("create table metadata (name text, value text)")
             db.execute("create table tiles (zoom_level int, tile_column int, tile_row int, tile_data blob)")
             db.execute("create unique index tile_index on tiles (zoom_level, tile_column, tile_row)")
             db.executemany("insert into metadata values (?, ?)", metadata.items())
-            for zoom, column, row in sorted(self.held):
-                names = sorted(self.held[zoom, column, row], key=lambda held: held[0]["order"])
-                data = gzip.compress(vector_tile(names), 9, mtime=0)
+            for zoom, column, row in sorted(self.held.keys() | self.lines.keys()):
+                names = sorted(self.held.get((zoom, column, row), []), key=lambda held: held[0]["order"])
+                lines = self.lines.get((zoom, column, row), [])
+                data = gzip.compress(layer("names", names) + layer("lines", lines), 9, mtime=0)
                 db.execute("insert into tiles values (?, ?, ?, ?)", (zoom, column, 2**zoom - 1 - row, data))
         db.close()
 
@@ -235,7 +278,9 @@ def field(tag, data):
     return varint(tag << 3 | 2) + varint(len(data)) + data
 
 
-def vector_tile(names):
+def layer(called, names):
+    if not names:
+        return b""
     keys: dict[str, int] = {}
     values: dict[bytes, int] = {}
     features = b""
@@ -250,9 +295,41 @@ def vector_tile(names):
         for a, b in zip(line, line[1:], strict=False):
             shape += zigzag(b[0] - a[0]) + zigzag(b[1] - a[1])
         features += field(2, field(2, tags) + varint(3 << 3) + varint(2) + field(4, shape))
-    layer = varint(15 << 3) + varint(2) + field(1, b"names") + features
-    layer += b"".join(field(3, key.encode()) for key in keys) + b"".join(field(4, value) for value in values)
-    return field(3, layer + varint(5 << 3) + varint(EXTENT))
+    held = varint(15 << 3) + varint(2) + field(1, called.encode()) + features
+    held += b"".join(field(3, key.encode()) for key in keys) + b"".join(field(4, value) for value in values)
+    return field(3, held + varint(5 << 3) + varint(EXTENT))
+
+
+def straightened(points):
+    """The points without those that repeat, or stand on the straight line from the last to the next."""
+    kept = points[:1]
+    for here, after in zip(points[1:], [*points[2:], None], strict=True):
+        before = kept[-1]
+        if here == before:
+            continue
+        if after is not None:
+            come = (here[0] - before[0], here[1] - before[1])
+            go = (after[0] - here[0], after[1] - here[1])
+            if come[0] * go[1] == come[1] * go[0] and come[0] * go[0] + come[1] * go[1] >= 0:
+                continue
+        kept.append(here)
+    return kept
+
+
+def write_lines(tiles, sources):
+    """The coasts, the lakes' edges and the rivers, of the same outlines the relief is filled by."""
+    for file, kind in (("ne_10m_land", "coast"), ("ne_10m_minor_islands", "coast"), ("ne_10m_lakes", "lake")):
+        for a, shape in rows(sources, file):
+            for ring in parts(shape):
+                wide = max(max(p[i] for p in ring) - min(p[i] for p in ring) for i in (0, 1))
+                for zoom in range(LINES_FROM, NEAREST + 1):
+                    if wide >= LEAST * METRES_PER_PIXEL / 2**zoom:
+                        tiles.draw(zoom, ring, {"kind": kind, "rank": int(a.get("scalerank") or 0)})
+    for a, shape in rows(sources, "ne_10m_rivers_lake_centerlines"):
+        if "Lake" not in a["featurecla"]:
+            for course in parts(shape):
+                for zoom in range(LINES_FROM, NEAREST + 1):
+                    tiles.draw(zoom, course, {"kind": "river", "rank": int(a["scalerank"] or 0)})
 
 
 def write_oceans(tiles):
@@ -415,6 +492,7 @@ def main():
     write_oceans(tiles)
     write_shapes(tiles, json.loads(Path(sys.argv[3]).read_text()))
     write_rivers(tiles, sources)
+    write_lines(tiles, sources)
     tiles.write(Path(sys.argv[4]))
 
 
