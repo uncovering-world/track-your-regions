@@ -240,6 +240,7 @@ export function WorkFields({ form, work, adding = false }: { form: ReturnType<ty
     <>
       <TextField
         label="Title"
+        autoFocus={adding}
         value={name}
         onChange={(e) => setName(e.target.value)}
         size="small"

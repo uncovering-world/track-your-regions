@@ -76,6 +76,7 @@ import { MakersField, makerValues, tidyMakers } from './MakersField';
 import { PlacePins } from './AdmissionPins';
 import { PlaceIdentifiers } from './PlaceIdentifiers';
 import { SiteFindQuestions } from './SiteFindQuestions';
+import { AddWork } from './AddWork';
 import { mayBeFindOrigin, standsInWorldHeritage } from '../../utils/placeKinds';
 import { HeritageFactsSection } from './HeritageFactsSection';
 import { KindSeparation } from './KindSeparation';
@@ -702,6 +703,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
           } : null}
           retryShown={detailQuery.isError ? () => { void detailQuery.refetch(); } : undefined}
         />
+        <AddWork key={`works-${experience.id}`} placeId={experience.id} placeName={experience.name} regionId={regionId} />
         {/* Where a find comes from (#2242), for a place a find may come from:
             the run's proposals, the links confirmed, and a link made by hand. */}
         {mayBeFindOrigin(experience) && <SiteFindQuestions key={`finds-${experience.id}`} siteId={experience.id} />}
