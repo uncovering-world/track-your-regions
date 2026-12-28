@@ -7,8 +7,10 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { MapRef } from 'react-map-gl/maplibre';
 import { HoverProvider, useHoverActions } from '../../hooks/useHoverContext';
+import type { Experience } from '../../api/experiences';
 import { HoverPreviewCard } from './HoverPreviewCard';
 
 // The traveller has seen Maman (1581), at its cast in Bilbao, and nothing else.
@@ -22,12 +24,15 @@ function GrabActions() {
   return null;
 }
 
+const { fetchPlaceCards } = vi.hoisted(() => ({ fetchPlaceCards: vi.fn() }));
+vi.mock('../../api/experiences', async importOriginal => ({ ...await importOriginal<typeof import('../../api/experiences')>(), fetchPlaceCards }));
+
 function renderCard(mapRef: { current: MapRef | null } = { current: null }) {
   return render(
-    <HoverProvider>
+    <QueryClientProvider client={new QueryClient()}><HoverProvider>
       <GrabActions />
       <HoverPreviewCard mapRef={mapRef} mapLoaded={mapRef.current !== null} />
-    </HoverProvider>,
+    </HoverProvider></QueryClientProvider>,
   );
 }
 
@@ -44,6 +49,35 @@ const preview = {
   latitude: 47.5,
 };
 const NOTE = "The whole site's picture; this part has none of its own";
+
+describe('HoverPreviewCard of a place whose list left its card to be read', () => {
+  const row = { id: 77, name: 'Orheiul Vechi', kind_id: 8, has_picture: true } as Experience;
+  const apart = { ...preview, experienceId: 77, experienceName: row.name, locationName: null, imageUrl: null, subtitle: null, apart: row };
+
+  it('names it at once, and then shows its line and its picture', async () => {
+    fetchPlaceCards.mockResolvedValue([{ id: 77, subtitle: 'cave monastery in Moldova', image_url: preview.imageUrl, image_credit: null }]);
+    renderCard();
+    act(() => actions.setHoverPreview(apart));
+    expect(screen.getByText('Orheiul Vechi')).toBeInTheDocument();
+    expect(await screen.findByText('cave monastery in Moldova')).toBeInTheDocument();
+    const picture = screen.getByRole('img', { name: 'Orheiul Vechi' });
+    expect(picture).toHaveAttribute('src', expect.stringContaining('Pfahlbauten.jpg'));
+    // Its frame stands until the picture itself has come.
+    expect(picture).toHaveStyle({ minHeight: '172px' });
+    fireEvent.load(picture);
+    expect(picture).not.toHaveStyle({ minHeight: '172px' });
+  });
+
+  it("keeps the line's room for a place, and none for a part, which says no line", () => {
+    fetchPlaceCards.mockReturnValue(new Promise(() => {}));
+    const { container } = renderCard();
+    const room = () => container.querySelector('.MuiTypography-caption[aria-hidden]');
+    act(() => actions.setHoverPreview(apart));
+    expect(room()).not.toBeNull();
+    act(() => actions.setHoverPreview({ ...apart, subtitle: undefined }));
+    expect(room()).toBeNull();
+  });
+});
 
 describe('HoverPreviewCard over a part of a serial site', () => {
   it("says the picture is the whole site's where the part has none", () => {

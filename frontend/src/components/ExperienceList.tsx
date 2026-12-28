@@ -6,6 +6,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { useNavigation } from '../hooks/useNavigation';
 import { useNewBadgeImpressions } from '../hooks/useNewBadgeImpressions';
+import { useCardsOfRows } from './ExperienceList/useCardsOfRows';
 import { useRegionLocations } from '../hooks/useRegionLocations';
 import { tailPins } from '../hooks/useRegionTail';
 import { useSeenWindowIds } from '../hooks/useSeenWindowIds';
@@ -116,6 +117,7 @@ export function ExperienceList() {
   const drawn = virtualizer.getVirtualItems();
   const { range } = virtualizer;
   const onScreen = range ? rows.slice(range.startIndex, range.endIndex + 1).flatMap(placesOf).map(place => place.id) : [];
+  useCardsOfRows(rows, range);
   // An open place lies over the list, so nothing in it is read while one is.
   const seenIds = useSeenWindowIds(selectedExperienceId === null ? onScreen : [], regionId);
   const impressions = useMemo(

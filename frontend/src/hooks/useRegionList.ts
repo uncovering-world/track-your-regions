@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
+import { CARDS_WITH_LIST, WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import { fetchExperiencesByRegion, fetchPastRegionList } from '../api/experiences';
 import { queryKeys } from '../api/queryKeys';
 import { usePastYear } from '../components/shared/pastYear';
@@ -15,7 +15,7 @@ export function regionListQuery(regionId: number | null, year: number | null) {
   return {
     queryKey: queryKeys.experiences.byRegion(regionId, year),
     queryFn: () => (year === null
-      ? fetchExperiencesByRegion(regionId!, { includeChildren: false, limit: WHOLE_REGION_LIMIT })
+      ? fetchExperiencesByRegion(regionId!, { includeChildren: false, limit: WHOLE_REGION_LIMIT, cards: CARDS_WITH_LIST })
       : fetchPastRegionList(regionId!, { includeChildren: false, limit: WHOLE_REGION_LIMIT }, year)),
     enabled: !!regionId,
     staleTime: 300000, // 5 minutes

@@ -57,7 +57,7 @@ import { PlaceSidesOnCard } from './PlaceSidesOnCard';
 export interface PointCardObject {
   id: number;
   name: string;
-  image_url: string | null;
+  image_url?: string | null;
   image_credit?: ImageCredit | null;
 }
 

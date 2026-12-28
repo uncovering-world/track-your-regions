@@ -123,7 +123,7 @@ export interface DiscoverHover {
  * its places.
  */
 function previewOf(exp: Experience, at: [number, number]): HoverPreview {
-  const rawImg = extractImageUrl(exp.image_url);
+  const rawImg = extractImageUrl(exp.image_url ?? null);
   return {
     experienceId: exp.id,
     experienceName: nameInKind(exp),

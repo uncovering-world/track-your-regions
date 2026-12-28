@@ -150,6 +150,8 @@ export const queryKeys = {
       ['experiences', 'by-region', regionId, 'tail', kindId, includeChildren ? 'with-children' : 'alone'] as const,
     tailCounts: (regionId: Id, query: GroundsQuery | null) =>
       ['experiences', 'by-region', regionId, 'tail-counts', query] as const,
+    /** What one row of a long list is drawn with (#3718): under the lists' prefix, so what makes them stale reaches it. */
+    card: (id: Id) => ['experiences', 'card', id] as const,
     search: (query: string) => ['experiences', 'search', query] as const,
     kinds: ['experience-kinds'] as const,
     regionLocationsAll: ['region-locations'] as const,

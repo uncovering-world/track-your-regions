@@ -70,6 +70,7 @@ import { useExtentLayer } from './experienceMarkers/useExtentLayer';
 import { usePassesFilter, useShownPlaces } from '../hooks/useShownPlaces';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { tailPins } from '../hooks/useRegionTail';
+import { apartOf } from '../hooks/usePlaceCard';
 import { usePinVisits } from '../hooks/useVisitedExperiences';
 import { subscribeToHoverTarget, useHoverActions, type HoverPreview } from '../hooks/useHoverContext';
 import { useRegionLocations } from '../hooks/useRegionLocations';
@@ -116,6 +117,7 @@ function tryHoverSpecificLocation(
       findsCount: exp.finds_count,
       marks: marksOfRow(exp),
       castGroup: exp.cast_group,
+      ...apartOf(exp),
       ...pointPicture(exp, loc),
       longitude: loc.longitude,
       latitude: loc.latitude,
@@ -470,7 +472,8 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
       findsCount: exp.finds_count,
       marks: marksOfRow(exp),
       castGroup: exp.cast_group,
-      imageUrl: exp.image_url,
+      ...apartOf(exp),
+      imageUrl: exp.image_url ?? null,
       imageCredit: exp.image_credit ?? null,
       longitude: marker.longitude,
       latitude: marker.latitude,

@@ -74,6 +74,8 @@ import { cardAsksFinds, nameInKind } from '../../utils/placeKinds';
 
 export interface PlacePageProps {
   experience: Experience;
+  /** Its line and picture are still being read, as for a row a long list sent without them (ADR-0342). */
+  cardWaits?: boolean;
   locations?: ExperienceLocation[];
   /** The batch settled — an in-region count derived from `locations` is meaningful. */
   locationsResolved: boolean;
@@ -109,6 +111,7 @@ export interface PlacePageProps {
 
 export function PlacePage({
   experience,
+  cardWaits = false,
   locations,
   locationsResolved,
   isLocationVisited,
@@ -215,7 +218,7 @@ export function PlacePage({
   );
 
   const ready = useExperienceCardReady(
-    experience.id, experience.image_url, true, locationsResolved, cardAsksFinds(experience, true), listsPlaces ? regionId : undefined,
+    experience.id, experience.image_url, true, locationsResolved, cardAsksFinds(experience, true), listsPlaces ? regionId : undefined, cardWaits,
   );
   const detailsFailed = detailsQuery.isError;
   const placesFailed = listsPlaces && placesQuery.isError;

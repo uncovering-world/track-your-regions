@@ -56,7 +56,7 @@ const photographed = new WeakMap<Experience, boolean>();
 function hasPhoto(place: Experience): boolean {
   const known = photographed.get(place);
   if (known !== undefined) return known;
-  const has = cardImageUrl(place.image_url) !== '';
+  const has = place.has_picture ?? cardImageUrl(place.image_url) !== '';
   photographed.set(place, has);
   return has;
 }

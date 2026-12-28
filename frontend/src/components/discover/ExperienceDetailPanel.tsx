@@ -139,7 +139,7 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
   const { isPinTicked, tickPin, untickPin, markAllPlaces, unmarkAllPlaces } = usePinVisits(experience.id);
   const { viewedIds, markViewed, unmarkViewed } = useViewedTreasures(experience.id);
 
-  const imageUrl = extractImageUrl(experience.image_url);
+  const imageUrl = extractImageUrl(experience.image_url ?? null);
   // Keyed by the URL, so opening the next object does not inherit the last
   // one's failure — the panel is reused rather than remounted.
   const [failedUrl, setFailedUrl] = useState<string | null>(null);

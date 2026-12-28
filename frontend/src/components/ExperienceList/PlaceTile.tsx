@@ -2,6 +2,7 @@ import { memo, useEffect, useRef, useState, type RefObject } from 'react';
 import { Box, ButtonBase, styled } from '@mui/material';
 import type { ListedPlace } from '../../utils/personRows';
 import { subscribeToHoverTarget, useHoverActions } from '../../hooks/useHoverContext';
+import { usePlaceCard } from '../../hooks/usePlaceCard';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { preloadCardImage } from '../../utils/imagePreload';
 import { nameInKind } from '../../utils/placeKinds';
@@ -88,27 +89,30 @@ function wordsOf(place: ListedPlace, ownName: boolean): { spoken: string; title:
 
 /** The photograph at the width it is drawn at, and at twice it for a dense screen. */
 function photoSources(place: ListedPlace, large: boolean): { src: string; srcSet: string } {
-  const url = extractImageUrl(place.image_url) ?? '';
+  const url = extractImageUrl(place.image_url ?? null) ?? '';
   const [once, twice] = large ? [330, 960] : [250, 500];
   return { src: toThumbnailUrl(url, once), srcSet: `${toThumbnailUrl(url, twice)} 2x` };
 }
 
 /** A place by its photograph (ADR-0314). */
-export const PlaceTile = memo(function PlaceTile({ place, ownName, worldwideSaid, onOpen, onTicked, partIds, isUnfolded = false, onUnfold, large }: PlaceProps & { large: boolean }) {
+export const PlaceTile = memo(function PlaceTile({ place: listed, ownName, worldwideSaid, onOpen, onTicked, partIds, isUnfolded = false, onUnfold, large }: PlaceProps & { large: boolean }) {
+  const { place, waits } = usePlaceCard(listed);
   const { spoken, title, line } = wordsOf(place, ownName);
   const hover = usePlaceHover(place, partIds);
   const sources = photoSources(place, large);
   // A photograph that did not load leaves its frame empty, with nobody credited for it.
   const [failed, setFailed] = useState<string | null>(null);
-  const missing = failed === sources.src;
+  const missing = sources.src === '' || failed === sources.src;
   return (
     <Tile {...hover}>
-      <Open data-place={place.id} onClick={() => onOpen(place)}>
+      <Open data-place={place.id} onClick={() => onOpen(listed)}>
         {missing
           ? <Photo as="div" data-photo="" />
           : <Photo data-photo="" {...sources} alt="" loading="lazy" decoding="async" onError={() => setFailed(sources.src)} />}
         <Box sx={{ mt: 0.75, fontWeight: 600, lineHeight: 1.25, ...TWO_LINES }}><PlaceTitle name={title} /></Box>
         {line && <Box sx={{ typography: 'caption', color: 'text.secondary', lineHeight: 1.35, ...ONE_LINE }} title={line}>{line}</Box>}
+        {/* Its room is kept while it is read, so the rows under it stay where they are. */}
+        {!line && waits && listed.subtitle === undefined && <Box aria-hidden sx={{ typography: 'caption', lineHeight: 1.35 }}>{'\u00a0'}</Box>}
       </Open>
       <PlaceMarks place={place} worldwideSaid={worldwideSaid} parts={partIds && { open: isUnfolded, onToggle: () => onUnfold(place.id) }} />
       <Box sx={{ position: 'absolute', top: 0, left: 0 }}><PlaceTick place={place} name={spoken} onTicked={onTicked} onPhoto={!missing} /></Box>
@@ -132,13 +136,14 @@ const Row = styled(Box)(({ theme }) => ({
 const UNDER_PERSON = { pl: PAST_PORTRAIT, borderBottom: 0, minHeight: 48, '& [data-title]': { fontWeight: 400 } } as const;
 
 /** A place by its name, where it has no photograph, or under the person whose place it was. */
-export const PlaceRow = memo(function PlaceRow({ place, ownName, worldwideSaid, onOpen, onTicked, partIds, isUnfolded = false, onUnfold }: PlaceProps) {
+export const PlaceRow = memo(function PlaceRow({ place: listed, ownName, worldwideSaid, onOpen, onTicked, partIds, isUnfolded = false, onUnfold }: PlaceProps) {
+  const { place } = usePlaceCard(listed);
   const { spoken, title, line } = wordsOf(place, ownName);
   const hover = usePlaceHover(place, partIds);
   return (
     <Row {...hover} sx={place.under_person === undefined ? undefined : UNDER_PERSON}>
       <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Open data-place={place.id} onClick={() => onOpen(place)} aria-label={place.under_person === undefined ? undefined : spoken}>
+        <Open data-place={place.id} onClick={() => onOpen(listed)} aria-label={place.under_person === undefined ? undefined : spoken}>
           <Box data-title="" sx={{ fontWeight: 600, lineHeight: 1.3, ...TWO_LINES }}><PlaceTitle name={title} /></Box>
           {line && <Box sx={{ typography: 'caption', color: 'text.secondary', ...TWO_LINES }}>{line}</Box>}
         </Open>

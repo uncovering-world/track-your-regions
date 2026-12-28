@@ -1812,6 +1812,12 @@ Filed, and linked here so the baseline is read with them in mind:
   is pressed in the admin panel; on the dev database that was 2026-09-01. Still not visible in the fixture-backed Lighthouse run
   (three experiences, no pictures), which is one reason the fixture's numbers
   describe the shell.
+- The region's list and what its rows are drawn with: since #3718 the list carries
+  the line, the picture and its credit of the 60 best known places with a picture and of those
+  drawn by words alone, and the rest are read as the list is scrolled (`docs/tech/experience-map-ui.md` § The
+  list renders the rows in view). Europe's list of 2026-12-28, 5 000 rows with
+  brotli at quality 4: 501.7 kB whole, 293.9 kB so, and about 4 kB for a portion
+  of 60. The statement takes the same 300 ms.
 - The unpaged region list: `WHOLE_REGION_LIMIT = 5000` rows in one read
   (`docs/tech/experience-map-ui.md` § Shared state model); the probe's
   by-region row is what that costs on Europe today. Compression made those
