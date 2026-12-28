@@ -117,11 +117,13 @@ export interface ItemContent {
   point: { lon: number; lat: number } | null;
 }
 
+const datavalueSchema = z.object({ value: z.unknown().optional() }).optional();
+
 /** An item's statements of one property; what a value holds depends on the property and is tested where it is read. */
 const statementsSchema = z.array(z.object({
   rank: z.string().optional(),
-  mainsnak: z.object({ datavalue: z.object({ value: z.unknown().optional() }).optional() }).optional(),
-  qualifiers: wikiMap(z.object({ P582: z.array(z.object({ snaktype: z.string().optional() })).optional() }).optional()),
+  mainsnak: z.object({ datavalue: datavalueSchema }).optional(),
+  qualifiers: wikiMap(z.object({ P582: z.array(z.object({ snaktype: z.string().optional() })).optional(), P407: z.array(z.object({ datavalue: datavalueSchema })).optional() }).optional()),
 })).optional();
 
 const entityContentsSchema = z.object({
@@ -157,7 +159,12 @@ function websitesStated(statements: z.output<typeof statementsSchema>): StatedWe
   return (preferred.length > 0 ? preferred : all.filter(claim => claim.rank !== 'deprecated'))
     .map(({ mainsnak, qualifiers }) => {
       const url = mainsnak?.datavalue?.value;
-      return { url: typeof url === 'string' ? url : null, ended: (qualifiers?.P582 ?? []).some(({ snaktype }) => snaktype !== 'novalue') };
+      return {
+        url: typeof url === 'string' ? url : null,
+        ended: (qualifiers?.P582 ?? []).some(({ snaktype }) => snaktype !== 'novalue'),
+        languages: (qualifiers?.P407 ?? []).map(({ datavalue }) => (datavalue?.value as { id?: unknown } | undefined)?.id)
+          .filter((id): id is string => typeof id === 'string'),
+      };
     });
 }
 

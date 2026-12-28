@@ -2,8 +2,8 @@
  * The official websites each item states, read off the local Wikidata subset
  * for a run that reads the rest of an item live: the World Heritage run's
  * components (#3650). The query service states no order among an item's
- * addresses, and Casa Batlló's item states nine, one a language: read here, in
- * the statements' order, the one a part shows is the one a kind reading the
+ * addresses, and Casa Batlló's item states nine, one a language: read here, by
+ * the rule every kind reads them by, the one a part shows is the one a kind reading the
  * same item gives (`websitesOf`).
  */
 

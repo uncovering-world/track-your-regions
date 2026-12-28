@@ -4,7 +4,7 @@
  *
  * A Wikidata item often carries several values of one property with nothing to
  * say which is the main one, and a reader has to take one of them: the first
- * picture by its URL, the first website in the statements' order. A place that
+ * picture by its URL, the English website or the first. A place that
  * took another, under an earlier rule or before a statement was added, would be
  * asked about on every run, one valid value for another: the Art Institute of
  * Chicago held one of its item's two pictures, and Art Museums proposed the
