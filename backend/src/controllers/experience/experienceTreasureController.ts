@@ -59,7 +59,8 @@ export async function getExperienceTreasures(
       -- title or a date a curator corrected reads as the source's unless the row
       -- says otherwise, and the correction is offered from this list (#731).
       -- Read, never derived — the claim is a fact on the row.
-      t.curated_fields,
+      -- The picture of this museum's own copy of a print is claimed on the link (#3823).
+      CASE WHEN et.copy_curated THEN t.curated_fields || 'copy_image_url'::varchar ELSE t.curated_fields END AS curated_fields,
       -- Every museum this work hangs in, since a correction made from one is
       -- the row all of them carry (ADR-0025 decision 2). What it counts is where
       -- the work hangs rather than who can see it today; venueCountSql says why.
@@ -87,8 +88,8 @@ export async function getExperienceTreasures(
       -- took it is named wherever it appears. A list of works is showing them.
       -- A museum with a picture of its own copy of a print shows that one (#1733).
       ${shownPictureColumns('t', 'et')},
-      -- And the picture every museum shares, which is what a curator corrects.
-      CASE WHEN et.copy_image_url IS NOT NULL
+      -- And, for a museum that holds one copy of several, the picture they all share, which its curator corrects apart.
+      CASE WHEN et.holds_copy
            THEN json_build_object('image_url', t.image_url, 'image_credit', t.metadata->'imageCredit') END AS shared_picture,
       -- Where the object was dug up, for the kind whose works are finds: an
       -- archaeology museum's holdings are things taken from somewhere, and

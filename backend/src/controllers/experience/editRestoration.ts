@@ -106,6 +106,8 @@ async function laterAct(
               WHEN 'edited' THEN cl.experience_id = $4::int AND cl.details ? $6::text
               WHEN 'location_edited' THEN cl.details->>'placeId' = $4::int::text AND cl.details ? $6::text
               WHEN 'work_edited' THEN cl.details->>'treasureId' = $5::int::text AND cl.details ? $6::text
+                -- The picture of a museum's own copy is that museum's alone (#3823).
+                AND ($6::text <> 'copy_image_url' OR cl.experience_id = $2::int)
               WHEN 'accepted_source' THEN cl.experience_id = $4::int
                 AND cl.details->'fields' @> jsonb_build_array(jsonb_build_object('field', $7::text))
               ELSE false END

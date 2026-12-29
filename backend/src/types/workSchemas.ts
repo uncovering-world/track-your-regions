@@ -57,11 +57,13 @@ const NOT_A_MAKER = { message: 'A maker marked as attributed is not in the list 
  * takes: a Commons file or an `/images/` path we host, normalised to the
  * spelling the drawing side reads. `''` clears the picture. The credit is not
  * in the body and never could be — it belongs to the file and is fetched from
- * Commons for it (`workEditController`).
+ * Commons for it (`workEditController`). `copyImageUrl` is the picture of the
+ * museum's own copy of a print (#3823), by the same rules: `''` says that this
+ * museum has none, and shows the shared one.
  */
-export const editWorkBodySchema = z.object(workFields).refine(
+export const editWorkBodySchema = z.object({ ...workFields, copyImageUrl: safeImageUrlSchema }).refine(
   body => body.name !== undefined || body.artists !== undefined
-    || body.made !== undefined || body.imageUrl !== undefined,
+    || body.made !== undefined || body.imageUrl !== undefined || body.copyImageUrl !== undefined,
   { message: 'Nothing to change: pass a name, the makers, when it was made, a picture, or any of them' },
 ).refine(eachMakerOnce, TWICE).refine(marksAreMakers, NOT_A_MAKER);
 

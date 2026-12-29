@@ -13,7 +13,7 @@ export const PicturedCopy = z.enum(['own', 'another']).describe(
 );
 
 export const SharedPicture = z.strictObject({ image_url: z.string().nullable(), image_credit: ImageCredit.nullable() }).describe(
-  'Only where the picture is the museum\'s own copy\'s: the one the other museums show, which is what a correction of the work changes.',
+  'Only on a print or a cast that several museums hold: the picture they share, which a curator corrects apart from this museum\'s own.',
 );
 
 export const WorkArticle = z.string().nullable().describe(

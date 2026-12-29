@@ -5762,7 +5762,7 @@ export const PicturedCopy = {
 } as const;
 
 /**
- * Only where the picture is the museum's own copy's: the one the other museums show, which is what a correction of the work changes.
+ * Only on a print or a cast that several museums hold: the picture they share, which a curator corrects apart from this museum's own.
  */
 export interface SharedPicture {
   /** @nullable */
@@ -5816,7 +5816,7 @@ export interface ExperienceTreasure {
   attributed_artists: AttributedArtists;
   /** Whether a curator has vouched for the order the makers are stored in (ADR-0040). */
   artists_curated: boolean;
-  /** The columns a curator has claimed on the work. */
+  /** The columns a curator has claimed on the work, and `copy_image_url` for the picture of this museum's own copy of a print. */
   curated_fields: string[];
   /**
      * How many museums hang this work (ADR-0025 decision 2).
@@ -5935,7 +5935,7 @@ export interface NoLongerWork {
   attributed_artists: AttributedArtists;
   /** Whether a curator has vouched for the order the makers are stored in (ADR-0040). */
   artists_curated: boolean;
-  /** The columns a curator has claimed on the work. */
+  /** The columns a curator has claimed on the work, and `copy_image_url` for the picture of this museum's own copy of a print. */
   curated_fields: string[];
   /**
      * How many museums hang this work (ADR-0025 decision 2).
@@ -10465,6 +10465,7 @@ export interface EditWorkBody {
   attributedArtists?: string[];
   made?: EditWorkBodyMade;
   imageUrl?: string;
+  copyImageUrl?: string;
 }
 
 export type WorkEditResultClaimedItem = typeof WorkEditResultClaimedItem[keyof typeof WorkEditResultClaimedItem];
@@ -10475,6 +10476,7 @@ export const WorkEditResultClaimedItem = {
   artists: 'artists',
   made: 'made',
   image_url: 'image_url',
+  copy_image_url: 'copy_image_url',
 } as const;
 
 /**
@@ -10487,8 +10489,10 @@ export interface WorkEditResult {
      * @maximum 9007199254740991
      */
   treasureId: number;
-  /** The columns this edit took ownership of, which a later run no longer touches. */
+  /** The columns this edit took ownership of, which a later run no longer touches: the work's, and the picture of this museum's own copy of a print (#3823). */
   claimed: WorkEditResultClaimedItem[];
+  /** The same for the picture of this museum's own copy. */
+  copyImageCredit?: ImageCredit | null;
   /** Who is named under the new picture. Present only where the picture changed, and null where Commons named nobody in time. */
   imageCredit?: ImageCredit | null;
 }
