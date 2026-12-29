@@ -497,6 +497,12 @@
   },
   {
    "trigger": "trg_review_queue_dirty",
+   "table": "experience_relations",
+   "function": "review_queue_marks_dirty",
+   "kind": "mark"
+  },
+  {
+   "trigger": "trg_review_queue_dirty",
    "table": "experience_series_proposals",
    "function": "review_queue_marks_dirty",
    "kind": "mark"

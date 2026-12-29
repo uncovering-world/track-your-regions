@@ -50369,6 +50369,7 @@
                     "approximate-points",
                     "approximate-unhinted",
                     "find-sites",
+                    "successors",
                     "held-periods",
                     "time-proposals",
                     "hand-placements",
@@ -50590,6 +50591,7 @@
           "approximate-points",
           "approximate-unhinted",
           "find-sites",
+          "successors",
           "held-periods",
           "time-proposals",
           "hand-placements",
@@ -53581,6 +53583,7 @@
                     "approximate-points",
                     "approximate-unhinted",
                     "find-sites",
+                    "successors",
                     "held-periods",
                     "time-proposals",
                     "hand-placements",
@@ -54012,6 +54015,13 @@
             },
             "description": "Serial sites with a component the World Heritage list placed only roughly and nothing says where else it may stand (#1903): kept or placed by hand."
           },
+          "successors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewQueueItem"
+            },
+            "description": "Places Wikidata says another stands in the stead of, that no curator has answered (#3022)."
+          },
           "findSites": {
             "type": "array",
             "items": {
@@ -54183,6 +54193,7 @@
           "unplacedWorks",
           "approximatePoints",
           "approximateUnhinted",
+          "successors",
           "findSites",
           "arrivals",
           "held",
@@ -54272,6 +54283,7 @@
               "approximate-points",
               "approximate-unhinted",
               "find-sites",
+              "successors",
               "held-periods",
               "time-proposals",
               "hand-placements",
@@ -54925,6 +54937,20 @@
                 "type": "integer",
                 "minimum": -9007199254740991,
                 "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "successor_proposals": {
+            "description": "What Wikidata says stands where this place stood, unanswered (#3022). `successors` items only.",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/SuccessorProposal"
+                }
               },
               {
                 "type": "null"
@@ -57460,6 +57486,84 @@
         ],
         "additionalProperties": false,
         "description": "A curator's word on what stands where a place stood, said on both cards or taken off both (#3022)."
+      },
+      "SuccessorProposal": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string"
+          },
+          "from": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EndDay"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When it first stood, null where that is not known."
+          },
+          "until": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EndDay"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When it last stopped standing, null where it stands or the day is not known."
+          },
+          "kind_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The kind it is shown under, null where it is shown under none."
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExperienceRegionRef"
+            },
+            "description": "The regions a link to it is built from (ADR-0042)."
+          },
+          "property": {
+            "type": "string",
+            "enum": [
+              "P167",
+              "P1398"
+            ],
+            "description": "*Structure replaced by*, on the gone place's item, or *structure replaces*, on its successor's."
+          },
+          "item": {
+            "type": "string",
+            "description": "The Wikidata item the statement is on."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "from",
+          "until",
+          "kind_id",
+          "regions",
+          "property",
+          "item"
+        ],
+        "additionalProperties": false
       },
       "SuggestGroupBody": {
         "type": "object",

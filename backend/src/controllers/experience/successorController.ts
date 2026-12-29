@@ -44,10 +44,10 @@ async function asked({ params: { id: goneId, successorId }, caller }: Asked) {
   return { gone, successor, regions: { gone: ofGone.logRegionId, successor: ofSuccessor.logRegionId } };
 }
 
-/** Write under both places' locks, and log it on both; `write` answers why it cannot, or null once it did. */
+/** Write under both places' locks, and log it on both; `write` answers why it cannot, or whether the pair was a source's proposal. */
 async function answer(
   request: Asked, action: 'successor_stated' | 'successor_removed',
-  write: (client: Parameters<typeof stateSuccessor>[0], pair: Replacement, names: { gone: Named; successor: Named }) => Promise<string | null>,
+  write: (client: Parameters<typeof stateSuccessor>[0], pair: Replacement, names: { gone: Named; successor: Named }) => Promise<string | { proposed: boolean }>,
 ): Promise<SuccessorAnswered> {
   const { gone, successor, regions } = await asked(request);
   const client = await pool.connect();
@@ -64,9 +64,9 @@ async function answer(
     if (first.mergedInto !== null || second.mergedInto !== null) {
       return await refuse(409, `One of the two places has been merged into another.${RELOAD}`);
     }
-    const refused = await write(client, { gone: first.lock, successor: second.lock }, { gone, successor });
-    if (refused !== null) return await refuse(409, refused);
-    const details = { goneId: gone.id, goneName: gone.name, successorId: successor.id, successorName: successor.name };
+    const written = await write(client, { gone: first.lock, successor: second.lock }, { gone, successor });
+    if (typeof written === 'string') return await refuse(409, written);
+    const details = { goneId: gone.id, goneName: gone.name, successorId: successor.id, successorName: successor.name, ...written };
     await logCurationActs(client, [
       { experienceId: gone.id, curatorId: request.caller.id, action, regionId: regions.gone, details },
       { experienceId: successor.id, curatorId: request.caller.id, action, regionId: regions.successor, details },
@@ -95,11 +95,18 @@ export function sayReplacedBy(request: Asked): Promise<SuccessorAnswered> {
     if ((reverse.rowCount ?? 0) > 0) {
       return `The card says the opposite: ${placeInSentence(gone.name)} stands where ${placeInSentence(successor.name)} stood. Remove that first.`;
     }
-    return await stateSuccessor(client, pair, request.caller.id) ? null : `Both cards say so already.${RELOAD}`;
+    const waiting = await client.query(
+      `SELECT 1 FROM experience_relations WHERE from_id = $1 AND to_id = $2 AND relation = 'replaced_by' AND state = 'proposed'`,
+      [gone.id, successor.id],
+    );
+    return await stateSuccessor(client, pair, request.caller.id)
+      ? { proposed: (waiting.rowCount ?? 0) > 0 } : `Both cards say so already.${RELOAD}`;
   });
 }
 
 export function takeReplacedByOff(request: Asked): Promise<SuccessorAnswered> {
-  return answer(request, 'successor_removed', async (client, pair) =>
-    (await removeSuccessor(client, pair, request.caller.id) ? null : `The cards no longer say so.${RELOAD}`));
+  return answer(request, 'successor_removed', async (client, pair) => {
+    const was = await removeSuccessor(client, pair, request.caller.id);
+    return was === null ? `The cards no longer say so.${RELOAD}` : { proposed: was === 'proposed' };
+  });
 }

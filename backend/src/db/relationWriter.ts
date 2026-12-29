@@ -5,13 +5,15 @@
  * names (`RELATION_WRITE_RULES`, ADR-0069): this module.
  *
  * A curator states the pair by hand, with no source behind it (ADR-0351), so
- * its row names the Curators source and stands at once. Every write is made
- * under both places' locks and requires their `LockedExperience`.
+ * its row names the Curators source and stands at once. A run proposes the
+ * pairs Wikidata states, and each waits for a curator. A curator's write and a
+ * merge's are made under both places' locks and require their `LockedExperience`;
+ * a run's proposal only adds a row no reader is shown.
  */
 
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from './experienceWriter.js';
-import { CURATOR_SOURCE_ID } from './membership.js';
+import { CURATOR_SOURCE_ID, STATEMENT_SOURCE_ID } from './membership.js';
 
 type Client = Pick<PoolClient, 'query'>;
 
@@ -40,23 +42,52 @@ export async function stateSuccessor(client: Client, { gone, successor }: Replac
 }
 
 /**
- * A curator takes the word off. What a curator stated goes with it, and what a
- * source stated is kept as refused, so that no run proposes it again. False
- * where the pair does not stand.
+ * A curator takes the word off, or turns a proposal down. What a curator stated
+ * goes with it, and what a source stated is kept as refused, so that no run
+ * proposes it again. Answers what the pair was, and null where it was neither.
  */
-export async function removeSuccessor(client: Client, { gone, successor }: Replacement, curatorId: number): Promise<boolean> {
-  const pair = `from_id = $1 AND to_id = $2 AND relation = 'replaced_by' AND state = 'standing'`;
+export async function removeSuccessor(
+  client: Client, { gone, successor }: Replacement, curatorId: number,
+): Promise<'standing' | 'proposed' | null> {
+  const pair = `from_id = $1 AND to_id = $2 AND relation = 'replaced_by' AND state <> 'refused'`;
   const stated = await client.query(
     `DELETE FROM experience_relations WHERE ${pair} AND source_id = $3`, [gone.id, successor.id, CURATOR_SOURCE_ID],
   );
-  if ((stated.rowCount ?? 0) > 0) return true;
-  const refused = await client.query(
+  if ((stated.rowCount ?? 0) > 0) return 'standing';
+  const refused = await client.query<{ was: 'standing' | 'proposed' }>(
     `UPDATE experience_relations
         SET state = 'refused', refused_at = NOW(), refused_by = $3, decided_at = NULL, decided_by = NULL, updated_at = NOW()
-      WHERE ${pair}`,
+      WHERE ${pair}
+      RETURNING old.state AS was`,
     [gone.id, successor.id, curatorId],
   );
-  return (refused.rowCount ?? 0) > 0;
+  return refused.rows[0]?.was ?? null;
+}
+
+/** A pair a source states: the place that stood, the one in its stead, and the statement read. */
+export interface StatedReplacement {
+  goneId: number;
+  successorId: number;
+  property: 'P167' | 'P1398';
+  statementId: string;
+}
+
+/**
+ * Propose the pairs Wikidata states, each for a curator. A pair the table holds
+ * in any state is left as it is, and so is one whose opposite it holds: a
+ * curator's answer is never asked again. Answers how many are new.
+ */
+export async function proposeSuccessors(client: Client, stated: readonly StatedReplacement[]): Promise<number> {
+  const proposed = await client.query(
+    `INSERT INTO experience_relations (from_id, to_id, relation, state, source_id, statement_property, statement_id)
+     SELECT s."goneId", s."successorId", 'replaced_by', 'proposed', $2, s.property, s."statementId"
+       FROM jsonb_to_recordset($1::jsonb) AS s("goneId" int, "successorId" int, property text, "statementId" text)
+      WHERE NOT EXISTS (SELECT 1 FROM experience_relations held
+                         WHERE held.from_id = s."successorId" AND held.to_id = s."goneId" AND held.relation = 'replaced_by')
+     ON CONFLICT ON CONSTRAINT experience_relations_once DO NOTHING`,
+    [JSON.stringify(stated), STATEMENT_SOURCE_ID],
+  );
+  return proposed.rowCount ?? 0;
 }
 
 /**

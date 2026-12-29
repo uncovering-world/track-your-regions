@@ -93,6 +93,9 @@ CREATE TRIGGER trg_review_queue_dirty AFTER INSERT OR UPDATE OR DELETE OR TRUNCA
 DROP TRIGGER IF EXISTS trg_review_queue_dirty ON experience_sync_changes;
 CREATE TRIGGER trg_review_queue_dirty AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON experience_sync_changes
     FOR EACH STATEMENT EXECUTE FUNCTION review_queue_marks_dirty();
+DROP TRIGGER IF EXISTS trg_review_queue_dirty ON experience_relations;
+CREATE TRIGGER trg_review_queue_dirty AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON experience_relations
+    FOR EACH STATEMENT EXECUTE FUNCTION review_queue_marks_dirty();
 DROP TRIGGER IF EXISTS trg_review_queue_dirty ON experience_sync_logs;
 CREATE TRIGGER trg_review_queue_dirty AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON experience_sync_logs
     FOR EACH STATEMENT EXECUTE FUNCTION review_queue_marks_dirty();
