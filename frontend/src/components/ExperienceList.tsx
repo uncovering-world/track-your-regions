@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Box, Button, List, Typography } from '@mui/material';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { listedPinsBy, type Experience, type ExperienceLocation, type PersonPortrait } from '../api/experiences';
@@ -126,6 +126,7 @@ export function ExperienceList() {
   // The last tick given here, whose date the line under the list asks for.
   const [ticked, setTicked] = useState<number | null>(null);
   const [adding, setAdding] = useState(false);
+  const startAdding = useCallback(() => setAdding(true), []);
   const open = useCallback((place: ListedPlace) => {
     partOpener.current = null;
     setSelectedExperienceId(place.id);
@@ -138,13 +139,13 @@ export function ExperienceList() {
     openPoint(whole.id, part.id, partName(part));
     triggerFlyTo(whole.id, part.id);
   }, [getExperienceById, openPoint, setSelectedExperienceId, triggerFlyTo]);
-  const placeProps = {
+  const placeProps = useMemo(() => ({
     ownName: kindId === null,
     worldwideSaid: [...kindNarrowings.values()].some(by => by.worldwide),
     onOpen: open,
     onTicked: setTicked,
     onUnfold: unfold,
-  };
+  }), [kindId, kindNarrowings, open, unfold]);
 
   if (experiencesLoading) return <LoadingSpinner size={24} />;
   if (retryExperiences) {
@@ -153,7 +154,8 @@ export function ExperienceList() {
 
   return (
     <>
-      <PlaceFilters onAdd={curates ? () => setAdding(true) : undefined}>
+      <Box sx={{ flexShrink: 0, px: { xs: 2, sm: 3 }, py: 1.5 }}>
+        <PlaceFilters onAdd={curates ? startAdding : undefined} />
         <ListScope
           listed={inView.listedExperiences.length} total={shown.length} points={listView === viewBounds ? inView.points : null} withFarIslands={listView !== viewBounds} isCut={regionCut} followsMap={inView.followsMap} hidesFolded={inView.hidesFolded}
           onToggle={isNamed ? undefined : inView.toggleFollowsMap}
@@ -165,7 +167,7 @@ export function ExperienceList() {
             onGoBack: waiting.listedView ? () => { showView(waiting.listedView); scrollRef.current?.focus({ preventScroll: true }); } : undefined,
           }}
         />
-      </PlaceFilters>
+      </Box>
       {/* Positioned, since the rows are placed against it. */}
       <Box ref={scrollRef} tabIndex={-1} onScroll={() => { if (scroll()) catchUp(); }} {...on} sx={{ flex: 1, minHeight: 0, overflowY: 'auto', outline: 'none', position: 'relative', px: { xs: 2, sm: 3 }, pt: 0.5, pb: 2 }}>
         {inView.listedExperiences.length === 0 && (
@@ -210,7 +212,8 @@ export function ExperienceList() {
 
 const NO_PLACES: never[] = [];
 
-function DrawnRow({ row, place, portraits, foldedPeople, onTogglePerson, partIdsOf, unfolded, onOpenPart, onShowAll }: {
+/** A step of a scroll draws the list again, and of its rows only those that came with it. */
+const DrawnRow = memo(function DrawnRow({ row, place, portraits, foldedPeople, onTogglePerson, partIdsOf, unfolded, onOpenPart, onShowAll }: {
   row: ListRow;
   place: Omit<PlaceProps, 'place' | 'partIds' | 'isUnfolded'>;
   portraits: Readonly<Record<string, PersonPortrait>>;
@@ -245,7 +248,7 @@ function DrawnRow({ row, place, portraits, foldedPeople, onTogglePerson, partIds
     case 'map-credit': return <Typography variant="caption" component="div" color="text.secondary" sx={{ py: 0.5 }}><OsmCreditLink /></Typography>;
     case 'fold': return <FoldRow fold={row.fold} />;
   }
-}
+});
 
 /** `offMap`: the region has what was chosen, elsewhere than on the part of the map in view. */
 function nothingWords(inRegion: number, offMap: boolean): string {
