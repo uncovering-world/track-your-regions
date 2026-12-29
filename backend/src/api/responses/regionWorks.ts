@@ -9,7 +9,7 @@ import { ExperienceTreasure } from './experiences.js';
 
 export const RegionWork = ExperienceTreasure.pick({
   id: true, name: true, treasure_type: true, artists: true, attributed_artists: true, artists_curated: true, made: true,
-  image_url: true, image_credit: true, image_shape: true, wikipedia_url: true, is_iconic: true,
+  image_url: true, image_credit: true, image_shape: true, pictured_copy: true, wikipedia_url: true, is_iconic: true,
 }).extend({
   shown_at: z.array(z.strictObject({ id: z.number().int(), name: z.string() })).describe(
     'The region\'s places that show it, by name, never empty: The Great Wave in Vienna is at the MAK. A museum'

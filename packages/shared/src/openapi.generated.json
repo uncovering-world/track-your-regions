@@ -35197,6 +35197,12 @@
           "image_shape": {
             "$ref": "#/components/schemas/ImageShape"
           },
+          "pictured_copy": {
+            "$ref": "#/components/schemas/PicturedCopy"
+          },
+          "shared_picture": {
+            "$ref": "#/components/schemas/SharedPicture"
+          },
           "is_iconic": {
             "type": "boolean"
           },
@@ -43611,6 +43617,12 @@
           "image_shape": {
             "$ref": "#/components/schemas/ImageShape"
           },
+          "pictured_copy": {
+            "$ref": "#/components/schemas/PicturedCopy"
+          },
+          "shared_picture": {
+            "$ref": "#/components/schemas/SharedPicture"
+          },
           "is_iconic": {
             "type": "boolean"
           },
@@ -46585,6 +46597,14 @@
         ],
         "additionalProperties": false,
         "description": "A repair of one source's pictures, started in the background and followed through the sync status."
+      },
+      "PicturedCopy": {
+        "type": "string",
+        "enum": [
+          "own",
+          "another"
+        ],
+        "description": "Only on a print or a cast that several museums hold a copy of (#1733): whether the picture shows the copy of this museum, or another one. The Rijksmuseum shows its own Great Wave; the MAK shows the picture every museum shares."
       },
       "PinQuestion": {
         "type": "object",
@@ -53188,6 +53208,9 @@
           "image_shape": {
             "$ref": "#/components/schemas/ImageShape"
           },
+          "pictured_copy": {
+            "$ref": "#/components/schemas/PicturedCopy"
+          },
           "wikipedia_url": {
             "$ref": "#/components/schemas/WorkArticle"
           },
@@ -56512,6 +56535,33 @@
         ],
         "additionalProperties": false,
         "description": "A kind's place and a place made of parts that hold one Wikidata item (#2126, ADR-0218 decision 14)."
+      },
+      "SharedPicture": {
+        "type": "object",
+        "properties": {
+          "image_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_credit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageCredit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "image_url",
+          "image_credit"
+        ],
+        "additionalProperties": false,
+        "description": "Only where the picture is the museum's own copy's: the one the other museums show, which is what a correction of the work changes."
       },
       "ShownAt": {
         "type": "object",

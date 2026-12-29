@@ -5745,6 +5745,26 @@ export interface MadeDate {
 }
 
 /**
+ * Only on a print or a cast that several museums hold a copy of (#1733): whether the picture shows the copy of this museum, or another one. The Rijksmuseum shows its own Great Wave; the MAK shows the picture every museum shares.
+ */
+export type PicturedCopy = typeof PicturedCopy[keyof typeof PicturedCopy];
+
+
+export const PicturedCopy = {
+  own: 'own',
+  another: 'another',
+} as const;
+
+/**
+ * Only where the picture is the museum's own copy's: the one the other museums show, which is what a correction of the work changes.
+ */
+export interface SharedPicture {
+  /** @nullable */
+  image_url: string | null;
+  image_credit: ImageCredit | null;
+}
+
+/**
  * A place another card names, with the regions a link to it is built from (ADR-0042).
  */
 export interface LinkedPlace {
@@ -5805,6 +5825,8 @@ export interface ExperienceTreasure {
   image_url: string | null;
   image_credit: ImageCredit | null;
   image_shape?: ImageShape;
+  pictured_copy?: PicturedCopy;
+  shared_picture?: SharedPicture;
   is_iconic: boolean;
   /** Where the object was dug up, for the kind whose works are finds (ADR-0058). */
   found_at: ExperienceTreasureFoundAt;
@@ -5922,6 +5944,8 @@ export interface NoLongerWork {
   image_url: string | null;
   image_credit: ImageCredit | null;
   image_shape?: ImageShape;
+  pictured_copy?: PicturedCopy;
+  shared_picture?: SharedPicture;
   is_iconic: boolean;
   /** Where the object was dug up, for the kind whose works are finds (ADR-0058). */
   found_at: NoLongerWorkFoundAt;
@@ -6076,6 +6100,7 @@ export interface RegionWork {
   image_url: string | null;
   image_credit: ImageCredit | null;
   image_shape?: ImageShape;
+  pictured_copy?: PicturedCopy;
   wikipedia_url: WorkArticle | null;
   is_iconic: boolean;
   /** The region's places that show it, by name, never empty: The Great Wave in Vienna is at the MAK. A museum outside the region that shows it too is not named here. */

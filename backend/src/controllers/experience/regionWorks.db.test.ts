@@ -69,6 +69,15 @@ beforeEach(async () => {
   await work('moved', 'Placed there no more', 'Nobody', 90, [FIRST], { gone: true });
 });
 
+/** The first museum shows its own impression of the print (#1733), the second another one. */
+async function printCopies(): Promise<void> {
+  await pool.query(`UPDATE treasures SET image_url = 'shared.jpg' WHERE external_id = $1`, [WORK('wave')]);
+  await pool.query(
+    `UPDATE experience_treasures et SET holds_copy = true, copy_image_url = CASE WHEN et.experience_id = $2 THEN 'own.jpg' END
+       FROM treasures t WHERE t.id = et.treasure_id AND t.external_id = $1`, [WORK('wave'), FIRST],
+  );
+}
+
 afterAll(async () => {
   await clear();
   await pool.end();
@@ -115,5 +124,16 @@ describe("a region's works", () => {
   it('counts the whole answer beside a page of it', async () => {
     const answer = await read({ limit: '1', offset: '1' });
     expect([answer.works.map(each => each.name), answer.total]).toEqual([['The Kiss'], 2]);
+  });
+
+  it('shows a print by the copy of the one museum asked for, and by the shared picture where several show it', async () => {
+    await printCopies();
+    const wave = async (query?: Record<string, string>) => {
+      const found = (await read(query)).works.find(each => each.name === 'The Great Wave');
+      return [found?.image_url, found?.pictured_copy];
+    };
+    expect(await wave()).toEqual(['shared.jpg', undefined]);
+    expect(await wave({ venueId: String(FIRST) })).toEqual(['own.jpg', 'own']);
+    expect(await wave({ venueId: String(SECOND) })).toEqual(['shared.jpg', 'another']);
   });
 });
