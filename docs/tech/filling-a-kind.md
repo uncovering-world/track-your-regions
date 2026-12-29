@@ -322,8 +322,8 @@ Reading a list and showing what it says are two different permissions, and both 
   for scripts. A group naming `TrackYourRegionsBot`, a usage signal, and a TDM reservation where
   the source is read under the exception rather than a licence still bind such a call. Every bot
   client asks `assertRobotsAllow` (`backend/src/services/robots/robotsSignals.ts`) before it sends
-  one: a sync run reads the host's file afresh at its start (`refreshRobotsForRun`), every other
-  client within an hour (`CACHE_MS`), a group naming the token is applied to the path, and a
+  one: the host's file is read once a day (`CACHE_MS`, ADR-0303), so a rule it adds binds within a
+  day, a group naming the token is applied to the path, and a
   usage signal refusing a model's input (`Content-Signal: ai-input=no`, or `Content-Usage:
   ai-use=n` where it is the most specific line for the path) stops a read made to be handed to a
   model, such as an article's lead read for Jev's visit question. A signal is about using content, not reaching it, so a

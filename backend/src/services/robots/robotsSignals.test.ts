@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  assertRobotsAllow, normalizePath, parseRobots, refreshRobotsForRun, refusesModelInput, rulesAllow, RobotsRefusal,
+  assertRobotsAllow, normalizePath, parseRobots, forgetRobotsForTest, refusesModelInput, rulesAllow, RobotsRefusal,
 } from './robotsSignals.js';
 import { BOT_PRODUCT_TOKEN } from '../../config/userAgent.js';
 
@@ -24,7 +24,7 @@ const fileFetch = (text: string, status = 200) => vi.fn(async () => new Response
 const lines = (file: ReturnType<typeof parseRobots>) => file.signals.map(signal => signal.line);
 
 afterEach(() => {
-  refreshRobotsForRun();
+  forgetRobotsForTest();
   vi.restoreAllMocks();
 });
 
@@ -136,7 +136,7 @@ describe('a call to a documented endpoint', () => {
 
   it('goes on where the file is missing or cannot be read, and asks an unread file again soon', async () => {
     await expect(assertRobotsAllow(EXPORT, { fetchImpl: fileFetch('', 404) })).resolves.toBeUndefined();
-    refreshRobotsForRun();
+    forgetRobotsForTest();
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     vi.useFakeTimers({ toFake: ['Date'] });
     try {
@@ -150,7 +150,7 @@ describe('a call to a documented endpoint', () => {
     } finally {
       vi.useRealTimers();
     }
-    refreshRobotsForRun();
+    forgetRobotsForTest();
     const failing = vi.fn(async () => { throw new Error('timeout'); }) as unknown as typeof fetch;
     await expect(assertRobotsAllow(EXPORT, { fetchImpl: failing })).resolves.toBeUndefined();
   });
@@ -164,12 +164,19 @@ describe('a call to a documented endpoint', () => {
     expect(String((init.headers as Record<string, string>)['User-Agent']).startsWith(`${BOT_PRODUCT_TOKEN}/`)).toBe(true);
   });
 
-  it('reads the file again once a new run starts', async () => {
-    const fetchImpl = fileFetch(OPENDATASOFT);
-    await assertRobotsAllow(EXPORT, { fetchImpl });
-    refreshRobotsForRun();
-    await assertRobotsAllow(EXPORT, { fetchImpl });
-    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  it('reads the file once a day, so a rule the host adds binds on the next', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      await assertRobotsAllow(EXPORT, { fetchImpl: fileFetch(OPENDATASOFT) });
+      const named = fileFetch(`User-agent: ${BOT_PRODUCT_TOKEN}\nDisallow: /api/\n`);
+      vi.setSystemTime(Date.now() + 23 * 60 * 60 * 1000);
+      await assertRobotsAllow(EXPORT, { fetchImpl: named });
+      expect(named).not.toHaveBeenCalled();
+      vi.setSystemTime(Date.now() + 60 * 60 * 1000);
+      await expect(assertRobotsAllow(EXPORT, { fetchImpl: named })).rejects.toThrow(RobotsRefusal);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('reads nothing when the lane turns the check off, unless handed a fetch of its own', async () => {

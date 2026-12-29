@@ -41,7 +41,6 @@ import type { SyncProgress, RunVerdict, ErrorDetail, SyncRunOptions } from './ty
 import { runningSyncs, isTerminalSyncStatus } from './types.js';
 import { passOf } from './passes.js';
 import { countingLiveRequests, liveRequestsOfRun, logLiveRequests } from '../liveRequests.js';
-import { refreshRobotsForRun } from '../robots/robotsSignals.js';
 import type { LifetimeView } from './lifetimeWrites.js';
 import { readLifetimes } from './places/lifetime.js';
 import { followCuratorWorks } from './museum/curatorWorks.js';
@@ -275,9 +274,6 @@ async function runSource<T>(
   if (current !== pass?.progress && isSyncStillRunning(current)) {
     throw new Error(`${logPrefix} sync already in progress`);
   }
-  // Every run asks each host's robots.txt afresh before its first call
-  // (ADR-0148); a start refused above leaves the running one's reads alone.
-  refreshRobotsForRun();
 
   // Taken up in place rather than replaced, so the pass's sources stay on it.
   const progress = pass ? Object.assign(pass.progress, initSyncProgress(dryRun)) : initSyncProgress(dryRun);

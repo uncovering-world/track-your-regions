@@ -20,9 +20,11 @@
  *   program here trains nothing, so a refusal of training (`ai-train=no`,
  *   `train-ai=n`) is recorded and refuses nothing.
  *
- * The file is read once per host per run: a run's start forgets what was read
- * (`refreshRobotsForRun`), a read is kept for `CACHE_MS` beyond that, and
- * calls that arrive together share one read. One that cannot be read (a
+ * The file is read once a day for each host (ADR-0303), the longest RFC 9309
+ * § 2.4 lets a copy be used: a rule a host adds binds within a day
+ * (`CACHE_MS`), a run asks nothing another asked that day, and calls that
+ * arrive together share one read. The copy is the process's, so a restart
+ * reads each file again. One that cannot be read (a
  * timeout, a server error) does not stop a call to a documented API, since
  * the call is not a crawl; it is asked again after `UNREAD_CACHE_MS`.
  *
@@ -36,7 +38,7 @@ import { BOT_PRODUCT_TOKEN, userAgent } from '../../config/userAgent.js';
 import { countLiveRequest } from '../liveRequests.js';
 import { ANSWER_MEGABYTES, readTextAnswer } from '../outsideAnswer.js';
 
-const CACHE_MS = 60 * 60 * 1000;
+const CACHE_MS = 24 * 60 * 60 * 1000;
 const UNREAD_CACHE_MS = 5 * 60 * 1000;
 const ROBOTS_TIMEOUT_MS = 10000;
 const LOG_PREFIX = '[robots]';
@@ -222,11 +224,8 @@ export function refusesModelInput(signals: Signal[], path: string): string | nul
 interface CachedFile { file: Promise<RobotsFile | null>; at: number; keepMs: number }
 const cache = new Map<string, CachedFile>();
 
-/**
- * Forgets every file read, so a run asks each host again before its first
- * call: a rule a host added since the last run binds this one.
- */
-export function refreshRobotsForRun(): void {
+/** Forgets every file read, for a spec that starts from none. */
+export function forgetRobotsForTest(): void {
   cache.clear();
 }
 
@@ -255,7 +254,7 @@ function readRobots(origin: string, fetchImpl: typeof fetch): Promise<RobotsFile
   const cached = cache.get(origin);
   if (cached && Date.now() - cached.at < cached.keepMs) return cached.file;
   const entry: CachedFile = { file: Promise.resolve(null), at: Date.now(), keepMs: CACHE_MS };
-  // An unread file is asked again soon, so one bad minute of the host's does not stand for an hour.
+  // An unread file is asked again soon, so one bad minute of the host's does not stand for a day.
   entry.file = fetchRobots(origin, fetchImpl).then(file => {
     if (!file) entry.keepMs = UNREAD_CACHE_MS;
     return file;

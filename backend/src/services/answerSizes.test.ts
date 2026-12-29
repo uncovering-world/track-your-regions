@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { checkBreachedPassword } from './authService.js';
 import { fetchText, hostFailure } from './dumps/fetch.js';
 import { ANSWER_MEGABYTES } from './outsideAnswer.js';
-import { assertRobotsAllow, refreshRobotsForRun } from './robots/robotsSignals.js';
+import { assertRobotsAllow, forgetRobotsForTest } from './robots/robotsSignals.js';
 import { actionApiFetch, resetActionApiTurn } from './wikimediaApi.js';
 
 const MB = 1024 * 1024;
@@ -19,11 +19,11 @@ const answers = (answer: () => Response) => vi.stubGlobal('fetch', vi.fn(async (
 
 beforeEach(() => {
   resetActionApiTurn();
-  refreshRobotsForRun();
+  forgetRobotsForTest();
   vi.spyOn(console, 'warn').mockImplementation(() => {});
 });
 afterEach(() => {
-  refreshRobotsForRun();
+  forgetRobotsForTest();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
