@@ -36,6 +36,7 @@ import { ExperienceMarkers } from './ExperienceMarkers';
 import { WorldExperiencePoints } from './WorldExperiencePoints';
 import { WorldLayerControls } from './regionMap/WorldLayerControls';
 import { MapUnavailable } from './shared/MapUnavailable';
+import { MapFailure } from './regionMap/MapFailure';
 import { hasRegions } from './panelTabs';
 import { NORTH_UP, openingBox } from '../utils/mapUtils';
 import { isWebGLAvailable } from '../utils/webgl';
@@ -104,6 +105,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
   const mapRef = useRef<MapRef>(null);
   const areaRef = useRef<HTMLDivElement>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
+  const [isPartMissing, setIsPartMissing] = useState(false);
   const { mode } = useTheme().palette;
   const colours = MAP[mode];
 
@@ -300,7 +302,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
 
       {/* The wait outlived the overlay. The map is interactive now; say why it
           may look incomplete rather than leaving the user to guess. */}
-      {tilesStalled && !tilesReady && (
+      {tilesStalled && !tilesReady && !isPartMissing && (
         <Box
           sx={{
             position: 'absolute',
@@ -366,6 +368,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
         onLoad={handleMapLoad}
         interactiveLayerIds={interactiveLayerIds}
       >
+        <MapFailure onChange={setIsPartMissing} />
         <NavigationControl position="top-right" showCompass={false} />
         {!isOnPlace && !builtOn && <OpeningFrame box={openingBox(selectedRegion)} />}
 
