@@ -127,6 +127,12 @@ Zoom 9+:   geom_3857, unless the row exceeds the display budget of 10 MB, which
            serves geom_simplified_fine instead (ADR-0031, decision 5)
 ```
 
+**No tile draws an edge on the 180th meridian.** A region on both sides of it is stored cut there, and the
+cut's edge is no border. In the tiles of the first and the last column every tile function passes its outline
+through `tile_past_the_meridian()`, which carries the land past the cut into the tile's margin, where the map
+draws nothing. The provider's cut stands up to 233 m short of the meridian, so an edge within 250 m of it
+counts as the cut. `backend/src/db/tilePastTheMeridian.db.test.ts` holds the tile functions to it.
+
 A row whose 250 m outline is not computed is drawn from the 1 km one. One place is over the limit: from zoom 9
 on, a row over the display budget, which is the continents and the heaviest countries and provinces, such as
 the United Kingdom, Canada and Chile. 250 m is 3.3 pixels just before zoom 10, and twice that a zoom later.

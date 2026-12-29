@@ -227,6 +227,54 @@ $$;
 COMMENT ON FUNCTION query_param_sent IS 'Whether a tile request sent a parameter: present and not empty (#664)';
 
 -- -----------------------------------------------------------------------------
+-- Function: tile_past_the_meridian
+-- Class (d): a tile's outline with its land carried past the edge of the world
+-- -----------------------------------------------------------------------------
+-- A region on both sides of the 180th meridian is stored cut there (geometry-columns.md), and
+-- the cut's edge was drawn as a border across Chukotka, Wrangel Island and Taveuni (#3771).
+-- The map draws nothing of a tile outside the tile, so in the two columns at the world's edge
+-- the land goes on past the cut, into the margin, and takes the edge with it. A coast that
+-- reaches the meridian stays where it is. A tile elsewhere gets its outline back untouched.
+CREATE OR REPLACE FUNCTION tile_past_the_meridian(outline geometry, bounds geometry)
+RETURNS geometry
+LANGUAGE plpgsql
+IMMUTABLE
+PARALLEL SAFE
+AS $$
+DECLARE
+    -- Half the world's width in SRID 3857, less 250 m: the provider's cut stands up to 233 m short of the meridian.
+    edge constant double precision := 20037258;
+    width double precision;
+    near geometry;
+    beyond geometry;
+BEGIN
+    IF ST_XMin(bounds) > -edge AND ST_XMax(bounds) < edge THEN
+        RETURN outline;
+    END IF;
+
+    width := ST_XMax(bounds) - ST_XMin(bounds);
+    -- Twice the margin ST_AsMVTGeom keeps, which is 64 of 4096. The outline is read here once and
+    -- never again: Russia's weighs 12 MB, and a second reading cost more than all the rest.
+    near := ST_ClipByBox2D(outline, ST_Expand(bounds, width / 32));
+    SELECT ST_Union(ST_MakeEnvelope(
+               LEAST(cut.from_x, cut.to_x, sign(cut.from_x) * (edge + 250 + width / 32)), cut.south,
+               GREATEST(cut.from_x, cut.to_x, sign(cut.from_x) * (edge + 250 + width / 32)), cut.north, 3857))
+      INTO beyond
+      FROM (SELECT ST_X(ST_StartPoint(s.geom)) AS from_x, ST_X(ST_EndPoint(s.geom)) AS to_x,
+                   ST_YMin(s.geom) AS south, ST_YMax(s.geom) AS north
+              FROM ST_DumpSegments(ST_Boundary(near)) s) cut
+     WHERE abs(cut.from_x) > edge AND abs(cut.to_x) > edge AND cut.from_x * cut.to_x > 0 AND cut.north > cut.south;
+
+    IF beyond IS NULL THEN
+        RETURN near;
+    END IF;
+    RETURN ST_Union(ST_MakeValid(near), beyond);
+END;
+$$;
+
+COMMENT ON FUNCTION tile_past_the_meridian IS 'The outline a tile draws, its land carried past the 180th meridian in the tiles at the edge of the world, so that the cut there is not drawn as a border (#3771)';
+
+-- -----------------------------------------------------------------------------
 -- Function: tile_world_view_root_regions
 -- Class (d): a tile source Martin publishes. Returns root-level regions for a world view as MVT
 -- -----------------------------------------------------------------------------
@@ -278,7 +326,7 @@ BEGIN
             EXISTS(SELECT 1 FROM regions c WHERE c.parent_region_id = r.id LIMIT 1) as has_subregions,
             (r.uses_hull AND r.hull_geom IS NOT NULL) as using_hull,
             ST_AsMVTGeom(
-                CASE
+                tile_past_the_meridian(CASE
                     -- Precomputed; see simplify_for_overview(). A NULL here
                     -- means "not computed yet" and falls through to the low rung
                     -- so an un-backfilled database renders as it always did.
@@ -298,7 +346,7 @@ BEGIN
                     WHEN tolerance >= 250 OR pg_column_size(r.geom_3857) > 10485760
                         THEN COALESCE(r.geom_simplified_fine, r.geom_simplified_medium, r.geom_3857)
                     ELSE r.geom_3857
-                END,
+                END, bounds),
                 bounds, 4096, 64, true
             ) AS geom
         FROM regions r
@@ -359,7 +407,7 @@ BEGIN
             EXISTS(SELECT 1 FROM regions c WHERE c.parent_region_id = r.id LIMIT 1) as has_subregions,
             (r.uses_hull AND r.hull_geom IS NOT NULL) as using_hull,
             ST_AsMVTGeom(
-                CASE
+                tile_past_the_meridian(CASE
                     -- Precomputed; see simplify_for_overview(). A NULL here
                     -- means "not computed yet" and falls through to the low rung
                     -- so an un-backfilled database renders as it always did.
@@ -379,7 +427,7 @@ BEGIN
                     WHEN tolerance >= 250 OR pg_column_size(r.geom_3857) > 10485760
                         THEN COALESCE(r.geom_simplified_fine, r.geom_simplified_medium, r.geom_3857)
                     ELSE r.geom_3857
-                END,
+                END, bounds),
                 bounds, 4096, 64, true
             ) AS geom
         FROM regions r
@@ -423,7 +471,7 @@ AS $$
                 d.parent_id,
                 d.has_children,
                 ST_AsMVTGeom(
-                    CASE
+                    tile_past_the_meridian(CASE
                         -- Precomputed; see simplify_for_overview(). NULL here means
                         -- "not computed yet" and falls through to the low rung.
                         WHEN tolerance >= 25000 AND d.geom_overview_3857 IS NOT NULL THEN d.geom_overview_3857
@@ -438,7 +486,7 @@ AS $$
                         WHEN tolerance >= 250 OR pg_column_size(d.geom_3857) > 10485760
                             THEN COALESCE(d.geom_simplified_fine_3857, d.geom_simplified_medium_3857, d.geom_3857)
                         ELSE d.geom_3857
-                    END,
+                    END, ST_TileEnvelope(z, x, y)),
                     ST_TileEnvelope(z, x, y), 4096, 64, true
                 ) AS geom
             FROM administrative_divisions d, tile_outline_tolerance(z) AS tolerance
@@ -491,7 +539,7 @@ BEGIN
             d.parent_id,
             d.has_children,
             ST_AsMVTGeom(
-                CASE
+                tile_past_the_meridian(CASE
                     -- Precomputed; see simplify_for_overview(). NULL here means
                     -- "not computed yet" and falls through to the low rung.
                     WHEN tolerance >= 25000 AND d.geom_overview_3857 IS NOT NULL THEN d.geom_overview_3857
@@ -506,7 +554,7 @@ BEGIN
                     WHEN tolerance >= 250 OR pg_column_size(d.geom_3857) > 10485760
                         THEN COALESCE(d.geom_simplified_fine_3857, d.geom_simplified_medium_3857, d.geom_3857)
                     ELSE d.geom_3857
-                END,
+                END, bounds),
                 bounds, 4096, 64, true
             ) AS geom
         FROM administrative_divisions d
@@ -579,7 +627,7 @@ BEGIN
             r.name,
             r.color,
             ST_AsMVTGeom(
-                CASE
+                tile_past_the_meridian(CASE
                     -- No cheap rung here on purpose: this layer exists to draw
                     -- the small parts drop_small_parts() throws away.
                     WHEN tolerance >= 5000 AND r.geom_simplified_low_real IS NOT NULL THEN r.geom_simplified_low_real
@@ -591,7 +639,7 @@ BEGIN
                     WHEN tolerance >= 250 OR pg_column_size(r.geom_3857) > 10485760
                         THEN COALESCE(r.geom_simplified_fine_real, r.geom_simplified_medium_real, r.geom_3857)
                     ELSE r.geom_3857
-                END,
+                END, bounds),
                 bounds, 4096, 64, true
             ) AS geom
         FROM regions r
@@ -659,7 +707,7 @@ BEGIN
             false as has_subregions,
             (r.uses_hull AND r.hull_geom IS NOT NULL) as using_hull,
             ST_AsMVTGeom(
-                CASE
+                tile_past_the_meridian(CASE
                     -- Precomputed; see simplify_for_overview(). A NULL here
                     -- means "not computed yet" and falls through to the low rung
                     -- so an un-backfilled database renders as it always did.
@@ -679,7 +727,7 @@ BEGIN
                     WHEN tolerance >= 250 OR pg_column_size(r.geom_3857) > 10485760
                         THEN COALESCE(r.geom_simplified_fine, r.geom_simplified_medium, r.geom_3857)
                     ELSE r.geom_3857
-                END,
+                END, bounds),
                 bounds, 4096, 64, true
             ) AS geom
         FROM regions r
