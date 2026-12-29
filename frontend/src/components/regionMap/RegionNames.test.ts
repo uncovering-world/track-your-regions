@@ -5,7 +5,7 @@ import { regionNames } from './RegionNames';
 
 type Spot = NonNullable<Subregions[number]['nameSpot']>;
 const region = (id: number, name: string, nameSpot: Partial<Spot> | null, closed = false) => ({
-  id, name, closed, nameSpot: nameSpot && { spacing: 0.38, rows: [{ text: name, line: along(nameSpot.point!, 4.2) }], ...nameSpot },
+  id, name, closed, nameSpot: nameSpot && { spacing: 0.38, room: [0, 0], rows: [{ text: name, line: along(nameSpot.point!, 4.2) }], ...nameSpot },
 }) as unknown as Subregions[number];
 /** Thirteen points of a parallel, `half` a line's length to each side. */
 const along = ([lng, lat]: readonly number[], half: number) => Array.from({ length: 13 }, (_, i): [number, number] => [lng + half * (i / 6 - 1), lat]);

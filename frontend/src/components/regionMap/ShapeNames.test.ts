@@ -10,16 +10,16 @@ const named = (lng: number, lat: number, enters: number) => ({
 });
 const MEDITERRANEAN = named(18, 35, 2.5);
 const shown = (middle: Middle, zoom: number, name = MEDITERRANEAN) =>
-  featureFilter(shapeNames('light', middle).filter as never, 'filter').filter({ zoom } as never, name as never);
+  featureFilter(shapeNames('light', middle, name.properties?.kind === 'water' ? 'water' : 'land').filter as never, 'filter').filter({ zoom } as never, name as never);
 const opacity = (middle: Middle, zoom: number) => {
-  const read = createExpression(shapeNames('light', middle).paint!['text-opacity'] as never, 'text-opacity');
+  const read = createExpression(shapeNames('light', middle, 'water').paint!['text-opacity'] as never, 'text-opacity');
   if (read.result === 'error') throw new Error('not an expression');
   return read.value.evaluate({ zoom } as never, MEDITERRANEAN as never) as number;
 };
 
 describe('shapeNames', () => {
   it.each(['light', 'dark'] as const)('is a layer MapLibre can read in the %s theme', (mode) => {
-    const style = { version: 8, glyphs: 'https://example.com/{fontstack}/{range}.pbf', sources: { 'shape-names': { type: 'vector', url: 'https://example.com/names' } }, layers: [shapeNames(mode, [10, 50])] };
+    const style = { version: 8, glyphs: 'https://example.com/{fontstack}/{range}.pbf', sources: { 'shape-names': { type: 'vector', url: 'https://example.com/names' } }, layers: [shapeNames(mode, [10, 50], 'water'), shapeNames(mode, [10, 50], 'land')] };
     expect(validateStyleMin(style as never).map(({ message }) => message)).toEqual([]);
   });
 
