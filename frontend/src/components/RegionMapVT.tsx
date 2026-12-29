@@ -100,6 +100,12 @@ const REGIONS_SOURCE_LAYER = 'regions';
 const DIVISIONS_SOURCE_LAYER = 'divisions';
 const ISLANDS_SOURCE_LAYER = 'islands';
 
+/** What the list beside the map lists is named on it. With places drawn, the names on the map are theirs. */
+function namedLevel(isNamingRegions: boolean, level: number | 'all-leaf' | null): number | null | undefined {
+  if (!isNamingRegions) return undefined;
+  return level === 'all-leaf' ? null : level;
+}
+
 /** `covered` is how many pixels at the map's foot a phone's sheet lies over (`MainDisplay`). */
 export function RegionMapVT({ covered = 0 }: { covered?: number }) {
   const mapRef = useRef<MapRef>(null);
@@ -140,6 +146,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
 
   const viewingParentId = divisionLevel(selectedDivision);
   const viewingRegionId = regionLevel(selectedRegion);
+  const namesUnder = namedLevel(isCustomWorldView && !isExploring, viewingRegionId);
   const visitPaint = useMemo(() => visitPaints(visitedRegions, visitStates), [visitedRegions, visitStates]);
   const visited = useMemo(() => [...visitPaint.keys()], [visitPaint]);
   const counted = useMemo(() => [...visitPaint].filter(([, how]) => how === 'counted').map(([id]) => id), [visitPaint]);
@@ -509,12 +516,9 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
         )}
 
         <AtlasStreets />
-        <ShapeNames />
+        <ShapeNames parentId={namesUnder} />
 
-        {/* What the list beside the map lists, by name; with places drawn, the names on the map are theirs. */}
-        {isCustomWorldView && !isExploring && (
-          <RegionNames parentId={viewingRegionId === 'all-leaf' ? null : viewingRegionId} visits={visitStates} />
-        )}
+        {namesUnder !== undefined && <RegionNames parentId={namesUnder} visits={visitStates} />}
 
         {/* Experience markers - only shown in explore mode */}
         {isCustomWorldView && selectedRegion && isExploring && drawsPlaces && (
