@@ -29,7 +29,7 @@ async function record(id: number, source: string, externalId: string, items: str
   return rows[0];
 }
 
-const itemsOf = async (id: number) => (await measuredMemberships()).find(member => member.id === id)?.qids;
+const itemsOf = async (id: number) => (await measuredMemberships(true)).find(member => member.id === id)?.qids;
 
 beforeEach(clear);
 afterAll(async () => {
@@ -42,6 +42,13 @@ describe('the records whose readers are counted', () => {
     const site = await record(HERITAGE, 'UNESCO World Heritage Sites', '999091', ['Q939700001', 'Q939700002']);
     expect(site.ruled).toBe(false);
     expect(await itemsOf(site.id)).toEqual(['Q939700001', 'Q939700002']);
+  });
+
+  it('lets a World Heritage Site wait where the copy of Wikidata its known places are found in is not there', async () => {
+    const site = await record(HERITAGE, 'UNESCO World Heritage Sites', '999091', ['Q939700001']);
+    const work = await record(ART, 'Public art', 'Q939702001', null);
+    const waits = new Map((await measuredMemberships(false)).map(member => [member.id, member.waits]));
+    expect([waits.get(site.id), waits.get(work.id)]).toEqual([true, false]);
   });
 
   it('leaves out a record that names no item', async () => {

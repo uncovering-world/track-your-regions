@@ -20,6 +20,7 @@ vi.mock('../dumps/wikivoyage/usageTables.js', () => ({
   latestUsage: vi.fn(async () => ({ dumpDate: '2026-10-01' })),
   guideEditions: vi.fn(async () => new Map([['Q180274', 30]])),
 }));
+vi.mock('./heritageFame.js', () => ({ heritageKnownBy: vi.fn(async () => new Map([[11, ['Q39']]])) }));
 vi.mock('./subset/kit.js', () => ({
   subsetWikipediaEditions: vi.fn(async () => new Map([['Q180274', 95], ['Q1067581', 12]])),
 }));
@@ -61,6 +62,12 @@ describe('refreshCrowding', () => {
     expect(client.query.mock.calls[1][1]).toEqual([[11, 12], [null, null], [30, 0], [95, 12]]);
     expect(crowdingSentence(refresh)).toBe(
       '124 places crowded out of crowded cities, with readers as last measured, since that source is not in place');
+  });
+
+  it('says that World Heritage Sites were not measured where the Wikidata subset is not in place', () => {
+    expect(crowdingSentence({ measured: 1, stale: ['editions'], crowded: 1 })).toBe(
+      '1 place crowded out of crowded cities, with Wikipedia editions as last measured, since that source is not in place. '
+      + 'Nothing new was measured for World Heritage Sites');
   });
 
   it('rolls back and throws when the refresh fails', async () => {

@@ -153,7 +153,7 @@ describe("a region's list, cut", () => {
   });
 
   it('keeps a World Heritage Site above what few people know, though its item says nobody reads of it', async () => {
-    await place(GREAT_WALL, 'Mont-Saint-Michel and its Bay (fixture)', 'UNESCO World Heritage Sites', null);
+    await place(GREAT_WALL, 'Historic Walled Town of Cuenca (fixture)', 'UNESCO World Heritage Sites', null);
     const order = async (offset: string) => (await listed({ limit: '1', offset })).experiences[0].id;
     expect([await order('0'), await order('1'), await order('2'), await order('3')]).toEqual([EIFFEL, SAGRADA, GREAT_WALL, MAST]);
   });

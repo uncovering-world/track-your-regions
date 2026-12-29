@@ -65,15 +65,17 @@ export const knownSql = (fame: string): string =>
   `((1 + COALESCE(${fame}.readers, 0))::float8 * (1 + COALESCE(${fame}.guide_editions, 0)) * (1 + COALESCE(${fame}.wikipedia_editions, 0)))`;
 /** The World Heritage Sites kind. */
 export const WORLD_HERITAGE_KIND_ID = 1;
-/** What standing on the World Heritage List adds: what the middle one of its sites reaches by itself (2026-12-28). */
+/**
+ * What standing on the World Heritage List adds (2026-12-28). It moves none of the well known, which stand at hundreds of
+ * millions, and keeps the little known third of the List from the end of a country: without it the walled town of Cuenca
+ * stands 618th of Spain's 656 places, with it about the hundredth (2026-12-29).
+ */
 const WORLD_HERITAGE_FAME = 5_700_000;
 /**
  * `knownSql` of a membership as a region's list is ordered by it, null where nobody has measured the place.
  *
- * A whole is as well known as the best known of its parts, which the list folds under it: the item UNESCO's
- * number leads to is often one about the listing, and nobody reads that one. The Great Wall's has no reader,
- * and Badaling's has. Some have no part here either (Mont-Saint-Michel and its Bay), so every site on the
- * World Heritage List stands above what few people know, and their order among themselves is kept.
+ * A whole is as well known as the best known of its parts, which the list folds under it. Whose readers a World
+ * Heritage Site is counted by is the run's to find (`services/sync/heritageFame.ts`).
  */
 export const listFameSql = (membership: string): string => `(COALESCE(GREATEST(
            (SELECT ${knownSql('own')} FROM ${FAME} own WHERE own.membership_id = ${membership}.id),
