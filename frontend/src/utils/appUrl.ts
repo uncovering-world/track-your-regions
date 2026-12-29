@@ -27,7 +27,7 @@
  * per ADR-0051 decision 5.
  */
 
-import { QueueKind, WaitingSub } from '../api/client.generated';
+import type { QueueKind, WaitingSub } from '../api/curatorClient.generated';
 import { ROW_KINDS } from '../components/curation/queueRowTypes';
 
 export interface AppAddress {
@@ -300,13 +300,18 @@ export function normaliseReviewQ(raw: string): string {
 }
 
 /**
- * The API's own words for a question's kind, read from the client generated off the queue's
- * schema, so a kind the queue gains is read here the day it ships. `waiting` itself is left
- * out: the Question chip offers the three sub-kinds it groups, never the group.
+ * The API's own words for a question's kind. This module is on every page and the curator's client is not, so they
+ * are spelled here, and a kind the queue gains fails the type until it is added. `waiting` itself is left out: the
+ * Question chip offers the three sub-kinds it groups, never the group.
  */
-const REVIEW_KIND_WORDS = new Set<string>([
-  ...Object.values(QueueKind).filter(k => k !== QueueKind.waiting), ...Object.values(WaitingSub),
-]);
+const QUESTIONS: Record<Exclude<QueueKind, 'waiting'> | WaitingSub, true> = {
+  conflict: true, sources: true, withdrawn: true, refused: true, missing: true, 'component-items': true,
+  'merge-proposals': true, 'pin-question': true, 'visit-question': true, 'approximate-points': true,
+  'approximate-unhinted': true, 'find-sites': true, successors: true, 'held-periods': true, 'time-proposals': true,
+  'hand-placements': true, 'series-questions': true, 'border-asks': true, 'unplaced-works': true, arrival: true,
+  held: true, contents: true,
+};
+const REVIEW_KIND_WORDS = new Set<string>(Object.keys(QUESTIONS));
 
 /**
  * The list kinds a `row` can name (`ROW_KINDS`) — `waiting` is the grouped gated row.

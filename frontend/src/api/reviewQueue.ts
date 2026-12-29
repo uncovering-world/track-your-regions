@@ -8,26 +8,70 @@
  */
 
 import type {
-  ReviewAnswer, ReviewAnswerResult, ReviewQueue, ReviewQueueMap, ReviewQueueMapNames, ReviewRegionSearchResults,
-  RunSetAside, UnplacedWorkAnswerBody, UnplacedWorkAnswered, WorkVenueCandidates,
-} from './client.generated';
+  ReviewAnswer,
+  ReviewAnswerResult,
+  ReviewQueue,
+  ReviewQueueMap,
+  ReviewQueueMapNames,
+  ReviewRegionSearchResults,
+  RunSetAside,
+  UnplacedWorkAnswerBody,
+  UnplacedWorkAnswered,
+  WorkVenueCandidates,
+} from './curatorClient.generated';
 import {
-  deleteExperiencesReviewSetAsideBySyncLogId, getExperiencesReviewQueue, getExperiencesReviewQueueMap,
-  getExperiencesReviewQueueMapNames, getExperiencesReviewUnplacedWorksVenues, postExperiencesReviewUnplacedWorksByItemAnswer, getExperiencesReviewRegionsSearch, postExperiencesReviewAnswer, putExperiencesReviewSetAsideBySyncLogId,
-  type GetExperiencesReviewQueueMapParams, type ReviewAnswerBodyReasonCode, type ReviewAnswerBodyRowsItem,
-} from './client.generated';
+  deleteExperiencesReviewSetAsideBySyncLogId,
+  getExperiencesReviewQueue,
+  getExperiencesReviewQueueMap,
+  getExperiencesReviewQueueMapNames,
+  getExperiencesReviewUnplacedWorksVenues,
+  postExperiencesReviewUnplacedWorksByItemAnswer,
+  getExperiencesReviewRegionsSearch,
+  postExperiencesReviewAnswer,
+  putExperiencesReviewSetAsideBySyncLogId,
+  type GetExperiencesReviewQueueMapParams,
+  type ReviewAnswerBodyReasonCode,
+  type ReviewAnswerBodyRowsItem,
+} from './curatorClient.generated';
 import type { ReviewAddress } from '../utils/appUrl';
 
 // What every call here answers is declared once, as a backend schema (ADR-0066),
-// and generated into `client.generated.ts`. Passed on from here, so a component
+// and generated into `curatorClient.generated.ts`. Passed on from here, so a component
 // imports a call's answer from the module of the call.
 export type {
-  AnsweredPoint, ChangedField, CountedWork, EarlierAnswer, FieldClaim, FieldEvidence, HeldPart, HeritageFacts, PendingPoint,
-  PendingWork, PlaceNear,
-  ProposedField, QueueFacets, QueueMapPlace, QueueMapQuestion, RegionCrossing, QueueKind, QueueOrderEntry, RefusedPoint,
-  RefusedWork, ReviewAnswer, ReviewAnswerDid, ReviewAnswerResult, ReviewQueue, ReviewQueueItem, ReviewQueueMap,
-  ReviewRegionSearchResult, ReviewRegionSearchResults, RunSetAside, UnplacedWorkCard, WaitingSub, WithdrawnPoint,
-} from './client.generated';
+  AnsweredPoint,
+  ChangedField,
+  CountedWork,
+  EarlierAnswer,
+  FieldClaim,
+  FieldEvidence,
+  HeldPart,
+  HeritageFacts,
+  PendingPoint,
+  PendingWork,
+  PlaceNear,
+  ProposedField,
+  QueueFacets,
+  QueueMapPlace,
+  QueueMapQuestion,
+  RegionCrossing,
+  QueueKind,
+  QueueOrderEntry,
+  RefusedPoint,
+  RefusedWork,
+  ReviewAnswer,
+  ReviewAnswerDid,
+  ReviewAnswerResult,
+  ReviewQueue,
+  ReviewQueueItem,
+  ReviewQueueMap,
+  ReviewRegionSearchResult,
+  ReviewRegionSearchResults,
+  RunSetAside,
+  UnplacedWorkCard,
+  WaitingSub,
+  WithdrawnPoint,
+} from './curatorClient.generated';
 
 /**
  * The regions a curator may narrow the feed to, found by name across every

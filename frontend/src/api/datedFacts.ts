@@ -9,10 +9,14 @@
  */
 
 import {
-  getExperiencesByIdDatedFacts, postExperiencesByIdDatedFacts, type ClosuresChanged, type DatedFactChangeBody, type PlaceDatedFacts,
-} from './client.generated';
+  getExperiencesByIdDatedFacts,
+  postExperiencesByIdDatedFacts,
+  type ClosuresChanged,
+  type DatedFactChangeBody,
+  type PlaceDatedFacts,
+} from './curatorClient.generated';
 
-export type { DatedFactChangeBody, HeldDatedFact, Period, PlaceDatedFacts } from './client.generated';
+export type { DatedFactChangeBody, HeldDatedFact, Period, PlaceDatedFacts } from './curatorClient.generated';
 
 /** The place's periods of every dated fact, whose word each list is, and what may be added to it. */
 export async function fetchDatedFacts(experienceId: number): Promise<PlaceDatedFacts> {

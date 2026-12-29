@@ -3,17 +3,26 @@
  * place's article coordinate (Wikipedia), and AI geocoding.
  */
 
-import type { AIGeocodeResult, ArticlePoint, ImageSuggestion, PlaceAtPoint, PlaceResult } from './client.generated';
+import type { AIGeocodeResult, ArticlePoint, ImageSuggestion, PlaceAtPoint, PlaceResult } from './curatorClient.generated';
 import {
-  getGeocodeArticlePointById, getGeocodeReverse, getGeocodeSearch, getGeocodeSuggestImage, postGeocodeAi,
-} from './client.generated';
+  getGeocodeArticlePointById,
+  getGeocodeReverse,
+  getGeocodeSearch,
+  getGeocodeSuggestImage,
+  postGeocodeAi,
+} from './curatorClient.generated';
 
 // What every call here answers is declared once, as a backend schema (ADR-0066),
-// and generated into `client.generated.ts`. Passed on from here, so a component
+// and generated into `curatorClient.generated.ts`. Passed on from here, so a component
 // imports a call's answer from the module of the call.
 export type {
-  AIGeocodeResult, ArticlePoint, ImageSuggestion, PlaceAtPoint, PlaceResult, PlaceSearch,
-} from './client.generated';
+  AIGeocodeResult,
+  ArticlePoint,
+  ImageSuggestion,
+  PlaceAtPoint,
+  PlaceResult,
+  PlaceSearch,
+} from './curatorClient.generated';
 
 /** Search places by name via Nominatim proxy */
 export async function searchPlaces(query: string, limit = 5): Promise<PlaceResult[]> {

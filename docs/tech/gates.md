@@ -1010,9 +1010,9 @@ things:
 ### The web client against the document
 
 `api:client` (`frontend/scripts/api-client.mjs`) regenerates the web's API client from the
-document with Orval (ADR-0073) and fails while either committed module,
-`frontend/src/api/client.generated.ts` or `adminClient.generated.ts` beside it, is not what that
-generates.
+document with Orval (ADR-0073) and fails while any of the three committed modules,
+`frontend/src/api/client.generated.ts` and, beside it, `curatorClient.generated.ts` and
+`adminClient.generated.ts`, is not what that generates.
 - Its inputs are `api-contract`, `shared`, which the document's own path belongs to, `web`,
   which holds the mutator and the Orval configuration, and `node-deps`, since an Orval
   upgrade changes the output as surely as a route does.

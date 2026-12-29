@@ -8,15 +8,20 @@
 
 import {
   getExperiencesReviewCrowdingGroups,
-  type CrowdedGroups, type CrowdingAnswersBodyAnswersItem,
-} from './client.generated';
+  type CrowdedGroups,
+  type CrowdingAnswersBodyAnswersItem,
+} from './curatorClient.generated';
 
 // What every call here answers is declared once, as a backend schema (ADR-0066).
 export type {
-  CrowdedGroups, CrowdedGroupsGroupsItem as CrowdedGroup,
-  CrowdingAnswered, CrowdingGroup, CrowdingGroupPlace, CrowdingPlaceView,
+  CrowdedGroups,
+  CrowdedGroupsGroupsItem as CrowdedGroup,
+  CrowdingAnswered,
+  CrowdingGroup,
+  CrowdingGroupPlace,
+  CrowdingPlaceView,
   CrowdingPlaceViewAroundItem as CrowdingAroundPlace,
-} from './client.generated';
+} from './curatorClient.generated';
 
 /** One place's answer: keep it in the list or the shadow, publish it to the rule, refuse it, or hand it back to the rule. */
 export type CrowdingAnswer = CrowdingAnswersBodyAnswersItem['answer'];
