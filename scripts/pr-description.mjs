@@ -64,6 +64,10 @@ const NAMES = [
   [/\b[A-Za-z0-9]+_\w+/g, 'a name from the code'],
   [/\b\w+\(\)/g, 'a name from the code'],
   [/\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b/g, 'a commit'],
+  // Two places are merged too: "the merge of" two churches and one "merged into" the other are not refused.
+  [/\b(?:after|before|until) the merge\b(?! of)/gi, 'a word of a programmer\'s day'],
+  [/\bonce (?:this|it) is merged\b(?! (?:in)?to\b| with\b)/gi, 'a word of a programmer\'s day'],
+  [/\b(?:an?|the|this|same|GitHub) issues?\b/gi, 'a word of a programmer\'s day'],
 ];
 
 /** The text GitHub draws: a comment ends at its `-->`, and one never closed hides everything after it. */

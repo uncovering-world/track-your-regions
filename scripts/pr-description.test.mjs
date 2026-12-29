@@ -70,7 +70,7 @@ An admin: *Catalogue Checks* has a new list.
 
 ## What is left to do
 
-Before the merge: nothing.
+Nothing to decide.
 `;
 const FOLDED = `<details>
 <summary>Technical details for reviewers and agents</summary>
@@ -148,8 +148,15 @@ describe('the part for a person', () => {
     ['a function', 'by areaFaultsSql now', 'a name from the code, "areaFaultsSql"'],
     ['a table', 'in source_records', 'a name from the code, "source_records"'],
     ['a commit', 'since f1ed07d63', 'a commit, "f1ed07d63"'],
+    ['merge of the change itself', 'once this is merged', 'a word of a programmer\'s day, "once this is merged"'],
+    ['step after it', 'before the merge', 'a word of a programmer\'s day, "before the merge"'],
+    ['issue', 'as the issue says', 'a word of a programmer\'s day, "the issue"'],
   ])('names no %s', (_, words, finding) => {
     expect(inPerson('An admin:', `An admin, ${words}:`)).toEqual([`for a person: ${finding}`]);
+  });
+
+  it('may speak of two places merged into one', () => {
+    expect(inPerson('Nothing to decide.', 'Once two places are merged, a visit counts for both. After the merge of two churches, one card is left. The second goes once it is merged into the cathedral.')).toEqual([]);
   });
 
   it('may link what it does not number, and name a product or a place with odd capitals', () => {
@@ -158,11 +165,11 @@ describe('the part for a person', () => {
 
   it('is read in about a minute', () => {
     const long = Array.from({ length: MOST_WORDS }, (_, i) => (i % 9 === 8 ? 'word.\n\n' : 'word')).join(' ');
-    expect(inPerson('Before the merge: nothing.', long)).toEqual([expect.stringMatching(/^for a person: \d+ words; at most 200/)]);
+    expect(inPerson('Nothing to decide.', long)).toEqual([expect.stringMatching(/^for a person: \d+ words; at most 200/)]);
   });
 
   it('follows the sentence rules of the screens', () => {
-    expect(inPerson('Before the merge: nothing.', 'Nothing; it is ready.')).toEqual([expect.stringContaining('a semicolon joins two clauses')]);
+    expect(inPerson('Nothing to decide.', 'Nothing; it is ready.')).toEqual([expect.stringContaining('a semicolon joins two clauses')]);
   });
 
   it('has every section, in order, and none of its own', () => {
