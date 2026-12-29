@@ -366,6 +366,27 @@ describe('the grounds a map reads for its view (ADR-0241)', () => {
     }
   });
 
+  it('takes the teeth off from the zoom a screen shows one at, and not farther out', async () => {
+    // 5 km square, with a spur 20 m wide standing 30 m out of its north edge. Half a pixel here is 16 m at zoom 11 and 8 m at zoom 12.
+    const [west, south] = [51.65, 32.63];
+    const metre = 1 / 111320;
+    const east = metre / Math.cos((32.65 * Math.PI) / 180);
+    await pool.query(
+      `UPDATE record_geometries SET geom = ST_SetSRID(ST_Affine(ST_GeomFromText(
+         'MULTIPOLYGON(((0 0, 5000 0, 5000 5000, 2510 5000, 2510 5030, 2490 5030, 2490 5000, 0 5000, 0 0)))'),
+         ${east}, 0, 0, ${metre}, ${west}, ${south}), 4326)
+        WHERE experience_id = $1 AND role = 'outline'`,
+      [SQUARE],
+    );
+    const standsOut = async (zoom: number) => {
+      const shapes = await groundShapesInView({ regionId: VIEWED, includeChildren: true, box: ISFAHAN, withRejected: false, zoom });
+      const lats = (shapes[SQUARE].coordinates as number[][][][]).flat(2).map(([, lat]) => lat);
+      return Math.round((Math.max(...lats) - south) / metre) - 5000;
+    };
+    expect(await standsOut(10)).toBe(30);
+    expect(await standsOut(11)).toBe(0);
+  });
+
   it('cuts a ground by half a pixel at the next zoom, so the Okavango seen whole is sent without its edge\'s detail', async () => {
     const at = async (zoom: number) =>
       (await groundShapesInView({ regionId: VIEWED, includeChildren: true, box: BOTSWANA, withRejected: false, zoom }))[OKAVANGO];
