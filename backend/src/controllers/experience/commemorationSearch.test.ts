@@ -9,6 +9,7 @@ import { answer, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
 import { resetActionApiTurn } from '../../services/wikimediaApi.js';
 import { userAgent } from '../../config/userAgent.js';
+import { wikidataItemsNamed } from './commemorationSearch.js';
 
 const fetchMock = vi.fn();
 vi.stubGlobal('fetch', fetchMock);
@@ -55,6 +56,35 @@ describe('the search for whom a place commemorates', () => {
   it('answers 502 when Wikidata refuses with HTTP 200, never a list with nobody on it', async () => {
     reply({ error: { code: 'ratelimited', info: 'You have exceeded your rate limit.' } });
     expect((await ask('Lincoln')).status).toBe(502);
+  });
+
+  it('finds the words in any order where asked to and no name begins so', async () => {
+    reply({ search: [] });
+    reply({ query: { search: [{ title: 'Q9048095' }, { title: 'Q7' }, { title: 'Property:P1' }] } });
+    reply({ entities: { Q9048095: { labels: { en: { value: 'Mask of Tutankhamun' } } }, Q7: { labels: { fr: { value: 'Masque de Toutânkhamon' } } } } });
+
+    const found = await wikidataItemsNamed('Tutankhamun mask', 20, true);
+
+    // One with no English name is offered under the name it has.
+    expect(found.map((one) => one.label)).toEqual(['Mask of Tutankhamun', 'Masque de Toutânkhamon']);
+    expect(sent(2).params.get('languages')).toBeNull();
+    expect(sent(1).params.get('srsearch')).toBe('Tutankhamun mask');
+  });
+
+  it('asks nothing of the words where a name begins so, nor for a caller who did not ask', async () => {
+    reply({ search: [{ id: 'Q48584' }] });
+    reply({ entities: { Q48584: { labels: { en: { value: 'Rosetta Stone' } } } } });
+    expect(await wikidataItemsNamed('Rosetta Stone', 20, true)).toHaveLength(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    reply({ search: [] });
+    expect(await wikidataItemsNamed('Tutankhamun mask')).toEqual([]);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it('asks for the words apart only where there are several', async () => {
+    reply({ search: [] });
+    await wikidataItemsNamed('Rahotep', 20, true);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it('answers each item with its English label and description, and its English article', async () => {
