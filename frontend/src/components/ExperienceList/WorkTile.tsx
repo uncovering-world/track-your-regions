@@ -1,3 +1,4 @@
+import { copyWord } from '../../utils/copyWord';
 import { memo, type ReactNode } from 'react';
 import { Box, ButtonBase, Tooltip, styled } from '@mui/material';
 import type { ExperienceTreasure } from '../../api/experiences';
@@ -15,12 +16,6 @@ export type WallWork =
 /** What a work says of itself: its makers, then when it was made (`madeWords`) and what it is. */
 export const workLines = (work: WallWork): string[] =>
   [creatorsBrief(work.artists, work.attributed_artists, work.artists_curated), [madeWords(work.made), work.treasure_type].filter(Boolean).join(' · ')].filter((line): line is string => !!line);
-
-/** What a copy of the work is called: a print's impression, a bronze's cast. */
-const copyWord = (type: string): string => {
-  if (/cast|bronze|sculpt|statue/i.test(type)) return 'cast';
-  return /print|engraving|etching|woodcut|lithograph|mezzotint|aquatint|drypoint/i.test(type) ? 'impression' : 'copy';
-};
 
 /** That the picture is of another copy than the one in this museum (#1733), short for a tile or as a sentence; null where it is not. */
 export function otherCopyWords(work: WallWork, length: 'short' | 'whole'): string | null {

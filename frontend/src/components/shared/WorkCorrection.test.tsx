@@ -88,6 +88,45 @@ function typeMadeYear(year: string, field: 'Made' | 'Last date' = 'Made') {
   fireEvent.change(screen.getByRole('textbox', { name: 'Year' }), { target: { value: year } });
 }
 
+/** The Great Wave as the MAK in Vienna holds it: one impression of many, with no picture of its own. */
+const WAVE: WorkToCorrect = {
+  ...VISITATION, treasureId: 11, experienceId: 22, museumName: 'MAK', name: 'The Great Wave', artists: ['Hokusai'],
+  imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Shared.jpg', venueCount: 11, treasureType: 'woodblock print',
+  ownCopy: { museum: 'MAK', imageUrl: null, imageCredit: null },
+};
+const OWN = 'https://commons.wikimedia.org/wiki/Special:FilePath/MAK.jpg';
+
+describe("a museum's own copy of a print (#3823)", () => {
+  beforeEach(() => { mockedEdit.mockReset(); mockedEdit.mockResolvedValue({ success: true, treasureId: 11, claimed: ['copy_image_url'], copyImageCredit: { author: 'MAK' } }); });
+
+  it('is given a picture that only this museum shows', async () => {
+    const done = show(WAVE);
+    fireEvent.change(screen.getByLabelText('Picture of this museum’s own impression'), { target: { value: OWN } });
+    fireEvent.click(save());
+    await waitFor(() => expect(done).toHaveBeenCalled());
+    expect(mockedEdit).toHaveBeenCalledWith(22, 11, { copyImageUrl: OWN });
+    expect(done).toHaveBeenCalledWith('The Great Wave: given a picture by MAK of the copy at MAK. '
+      + 'The source will no longer overwrite which photograph this museum’s own copy is shown by.');
+  });
+
+  it('loses a wrong one, and the picture the museums share stays beside it', async () => {
+    const done = show({ ...WAVE, ownCopy: { museum: 'MAK', imageUrl: OWN, imageCredit: null } });
+    expect(screen.getByLabelText('Shared picture')).toHaveValue(WAVE.imageUrl);
+    fireEvent.change(screen.getByLabelText('Picture of this museum’s own impression'), { target: { value: '' } });
+    fireEvent.click(save());
+    await waitFor(() => expect(done).toHaveBeenCalledWith(expect.stringContaining('shown at MAK by the shared picture')));
+    expect(mockedEdit).toHaveBeenCalledWith(22, 11, { copyImageUrl: '' });
+  });
+
+  it('refuses an address we may not show, and asks nothing of a work that is one original', () => {
+    show(WAVE);
+    fireEvent.change(screen.getByLabelText('Picture of this museum’s own impression'), { target: { value: 'https://example.org/wave.jpg' } });
+    expect(save()).toBeDisabled();
+    show(VISITATION);
+    expect(screen.getByLabelText('Picture')).toBeInTheDocument();
+  });
+});
+
 describe('WorkCorrection', () => {
   beforeEach(() => {
     mockedEdit.mockReset();

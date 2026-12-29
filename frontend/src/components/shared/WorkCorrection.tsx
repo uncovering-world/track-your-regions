@@ -39,6 +39,7 @@
 import { Alert, Button, Stack, Typography } from '@mui/material';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { editWork, type WorkEditResult } from '../../api/curation';
+import type { ImageCredit } from '../../api/experiences';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { allAttributed, creators } from '../../utils/creatorList';
 import { reachOutcome, WorkReach } from './WorkReach';
@@ -56,6 +57,15 @@ function makersOutcome(work: WorkToCorrect, artists: string[], attributed: strin
   return allAttributed(artists, attributed) ? named : `made by ${named}`;
 }
 
+/**
+ * A saved picture by whose it is, read off the reply rather than promised:
+ * Commons may name nobody, or may not answer inside the five seconds the
+ * endpoint waits, and a picture the catalogue shows with no credit is worth
+ * saying out loud. A credit may hold a licence and no name, so the name decides.
+ */
+const pictureWords = (credit: ImageCredit | null | undefined): string =>
+  (credit?.author ? `a picture by ${credit.author}` : 'a picture no photographer could be found for');
+
 /** What the curator changed, as one line for wherever the caller reports its answers. */
 export function correctionOutcome(work: WorkToCorrect, correction: Correction, reply: WorkEditResult): string {
   const changes: string[] = [];
@@ -66,21 +76,20 @@ export function correctionOutcome(work: WorkToCorrect, correction: Correction, r
       ? 'left undated'
       : `dated ${madeWords(correctedMade(work.made, correction.made))}`);
   }
+  if (correction.copyImageUrl !== undefined) {
+    const museum = work.ownCopy?.museum ?? work.museumName;
+    changes.push(correction.copyImageUrl === ''
+      ? `shown at ${museum} by the shared picture`
+      : `given ${pictureWords(reply.copyImageCredit)} of the copy at ${museum}`);
+  }
   if (correction.imageUrl !== undefined) {
-    // Read off the reply rather than promised: Commons may name nobody, or may
-    // not answer inside the five seconds the endpoint waits, and a picture the
-    // catalogue shows with no credit is worth saying out loud.
-    // `ImageCredit.author` is nullable — Commons can answer with a licence and
-    // no name — so the name is what decides the sentence, not the credit
-    // object. Without that this read "given a picture by null".
-    const photographer = reply.imageCredit?.author;
-    if (correction.imageUrl === '') changes.push('left without a picture');
-    else if (photographer) changes.push(`given a picture by ${photographer}`);
-    else changes.push('given a picture no photographer could be found for');
+    changes.push(correction.imageUrl === '' ? 'left without a picture' : `given ${pictureWords(reply.imageCredit)}`);
   }
   const sentences = [`${work.name}: ${changes.join(', ')}.`];
   sentences.push(`The source will no longer overwrite ${claimedFields(reply.claimed)}.`);
-  const reach = reachOutcome(work.venues, work.venueCount ?? 1);
+  // The picture of one museum's own copy is that museum's alone (#3823).
+  const shared = Object.keys(correction).some(field => field !== 'copyImageUrl');
+  const reach = shared && reachOutcome(work.venues, work.venueCount ?? 1);
   if (reach) sentences.push(reach);
   return sentences.join(' ');
 }
@@ -91,6 +100,7 @@ const CLAIM_WORDS: Record<string, string> = {
   artists: 'who made it',
   made: 'when it was made',
   image_url: 'which photograph it is shown by',
+  copy_image_url: 'which photograph this museum’s own copy is shown by',
 };
 
 /** The claimed columns as a sentence, dropping any key this screen cannot name. */
