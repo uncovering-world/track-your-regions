@@ -19,8 +19,9 @@ import { tidyLabel } from '@tyr/shared/labels';
 import { jsonEquals } from '@tyr/shared/equality';
 import { type FieldChange } from '../changeSet.js';
 import type {
-  ContentItem, ContentItemChange, ContentsDelta, ProcessedContent,
+  ContentItem, ContentItemChange, ContentsDelta, HeldCopy, ProcessedContent,
 } from '../types.js';
+import { writeCopies } from './linkCopies.js';
 import { ICONIC_SITELINKS, ICONIC_RELEASE } from './tier1.js';
 import type { LinePair } from '../sourceLine.js';
 import { isCommonsPictureUrl } from '../../../types/urlSafety.js';
@@ -442,6 +443,8 @@ export async function upsertVenueTreasures(
   const times: LinkView[] = [];
   // The works the run reads as gone from here, linked under that lock with their periods.
   const departures: Departure[] = [];
+  // Which copy of a print the museum holds, written once its links are (#1733).
+  const copies = new Map<number, HeldCopy | null>();
 
   // Whether these are the source's first works at the museum, decided once for all of them (ADR-0230, ADR-0231).
   const firstWorks = artworks.length > 0 && await firstWorksHere(experienceId, run.sourceId);
@@ -482,6 +485,7 @@ export async function upsertVenueTreasures(
       continue;
     }
     offeredIds.push(treasureId);
+    if (artwork.copy !== undefined) copies.set(treasureId, artwork.copy);
 
     // Step 2: Link treasure to experience via junction table. The gate is the
     // run's own source (`run.sourceId`), as for the treasure above: a place two
@@ -514,6 +518,8 @@ export async function upsertVenueTreasures(
     }
     times.push(...linkTimeOf(linked, treasureId, storedName, artwork));
   }
+
+  await writeCopies(pool, experienceId, copies, credits.fetched);
 
   // The museum's other links, once every work is written and not before: a
   // throw above leaves `reconcileLinks` unreached, so nothing is marked on the

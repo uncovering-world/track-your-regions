@@ -186,7 +186,8 @@ const EXPERIENCE_WRITE_RULES = [
  * writes in `src/controllers/experience/workWriter.ts`, every one of them under
  * the venue's `LockedExperience` token; the run's treasure writer and link
  * reconciliation (`src/services/sync/museum/treasureWriter.ts`,
- * `src/services/sync/museum/linkWithdrawal.ts`); and the seed.
+ * `src/services/sync/museum/linkWithdrawal.ts`), and its write of which copy of
+ * a print a museum holds (`src/services/sync/museum/linkCopies.ts`); and the seed.
  */
 const WORK_WRITE = 'treasures, experience_treasures and experience_treasure_placements are written by their writer '
   + 'modules only (ADR-0069): add a named write to src/controllers/experience/workWriter.ts, taking the venue\'s '
@@ -979,6 +980,7 @@ export default [
       'src/controllers/experience/workWriter.ts',
       'src/services/sync/museum/treasureWriter.ts',
       'src/services/sync/museum/linkWithdrawal.ts',
+      'src/services/sync/museum/linkCopies.ts',
     ],
     rules: {
       'no-restricted-syntax': restrictedSyntaxWithout(WORK_WRITE_RULES),

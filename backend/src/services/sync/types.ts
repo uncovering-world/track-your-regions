@@ -408,6 +408,12 @@ export interface WikidataMuseum {
 /**
  * Artwork processed and ready for treasures insertion
  */
+/** What a museum holds of a work made in several copies: the copy's own item and picture, each null where Wikidata has none (`museum/workCopies.ts`). */
+export interface HeldCopy {
+  item: string | null;
+  imageUrl: string | null;
+}
+
 export interface ProcessedContent {
   externalId: string;       // Wikidata QID
   name: string;
@@ -457,6 +463,12 @@ export interface ProcessedContent {
    * *Dance* was written. Absent on every other work.
    */
   versionOf?: readonly string[];
+  /**
+   * The museum's own copy of a print or a cast (#1733), which the link holds;
+   * null for a work that is one original, which clears it. Absent on a kind
+   * that does not ask, which keeps what the link holds.
+   */
+  copy?: HeldCopy | null;
   /**
    * The Wikipedia article the work links (#1608, #2717): English where it has
    * one, else the one most read

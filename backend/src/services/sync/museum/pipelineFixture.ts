@@ -506,6 +506,9 @@ export function uri(qid: string) {
   return { value: `${ENTITY}${qid}` };
 }
 
+/** The works a statements question places: none, where it asks which copy of a print each museum holds (#1733), which `workCopies.test.ts` answers in a world of its own. */
+const worksPlacedBy = (query: string) => (query.includes('?copy') ? [] : askedFor(query));
+
 function askedFor(query: string): string[] {
   return [...query.matchAll(/wd:(Q\d+)/g)].map((m) => m[1]);
 }
@@ -661,7 +664,7 @@ export function makeSparql() {
     // statements question, which the same `p:P195` is in.
     if (query.includes('VALUES ?venue')) return holdingRows(qids, bandOf(query).min);
     if (query.includes('OPTIONAL { ?w wdt:P31 ?cls }')) return detailByIdRows(qids);
-    if (query.includes('p:P195')) return statementRows(qids);
+    if (query.includes('p:P195')) return statementRows(worksPlacedBy(query));
     // Which door candidates are organisations (#798): none in this fixture has
     // a museum part, so every door is judged on the site and the name alone.
     if (query.includes('?part wdt:P31/wdt:P279*')) return [];
