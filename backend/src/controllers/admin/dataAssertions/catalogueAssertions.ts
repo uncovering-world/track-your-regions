@@ -373,6 +373,15 @@ const pictureWithNobodyCredited: CatalogueAssertion = {
            AND NOT ${placeHoldsKindSql('part.id')}
            AND ${drawableHostSql('part.image_url')}
            AND part.metadata->>'imageCredit' IS NULL
+         UNION ALL
+        -- A museum's own copy of a print (#1733), whose credit no gate holds.
+        SELECT 'copy', et.id, t.name,
+               split_part(split_part(et.copy_image_url, '//', 2), '/', 1), false
+          FROM experience_treasures et
+          JOIN treasures t ON t.id = et.treasure_id
+         WHERE et.copy_image_url <> ''
+           AND ${drawableHostSql('et.copy_image_url')}
+           AND et.copy_image_credit IS NULL
          ORDER BY 1, 3`,
   describe: row => {
     const waiting = row.credit_waiting === true
@@ -470,8 +479,9 @@ function drawableHostSql(column: string): string {
  * the sync panel, which is why the sentence names it rather than a run.
  *
  * Every table that holds one, because each is shown: a work's photograph is
- * drawn on the same terms as the object's, and a component's own (#1270) is
- * its part's row's, read with the objects' (ADR-0156 decision 3).
+ * drawn on the same terms as the object's, a museum's own copy of a print has
+ * its picture on the link (#1733), and a component's own (#1270) is its part's
+ * row's, read with the objects' (ADR-0156 decision 3).
  */
 const pictureTheProductMayNotShow: CatalogueAssertion = {
   id: 'picture-the-product-may-not-show',
@@ -496,7 +506,14 @@ const pictureTheProductMayNotShow: CatalogueAssertion = {
           FROM treasures t
          WHERE t.image_url IS NOT NULL AND t.image_url <> ''
            AND NOT ${drawableHostSql('t.image_url')}
-
+         UNION ALL
+        -- A museum's own copy of a print (#1733), named by the work it is of.
+        SELECT 'copy', et.id, t.name,
+               split_part(split_part(et.copy_image_url, '//', 2), '/', 1)
+          FROM experience_treasures et
+          JOIN treasures t ON t.id = et.treasure_id
+         WHERE et.copy_image_url <> ''
+           AND NOT ${drawableHostSql('et.copy_image_url')}
          ORDER BY 1, 3`,
   describe: row =>
     `${text(row, 'row_name')}: a picture stored from ${text(row, 'host') || 'an unnamed host'}, `

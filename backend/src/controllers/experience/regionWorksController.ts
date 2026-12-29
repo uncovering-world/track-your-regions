@@ -15,7 +15,6 @@ import type { RegionWorksResponse } from '../../api/responses/regionWorks.js';
 import { claimedSql } from '../../db/claims.js';
 import { pool } from '../../db/index.js';
 import { placeOfferedSql } from '../../db/membership.js';
-import { pictureShapeSql } from '../../db/pictureShapes.js';
 import { TODAY, placeStandsSql } from '../../db/readDays.js';
 import { offeredLinkSql, placedInReaderRegionsSql, publishedContentSql } from '../../db/readerPredicates.js';
 import { madeJsonSql } from '../../db/workColumns.js';
@@ -23,6 +22,7 @@ import type { regionIdParamSchema } from '../../types/index.js';
 import type { regionWorksQuerySchema } from '../../types/regionWorksSchema.js';
 import { regionWorkOf, type RegionWorkRow } from './experienceAnswerRows.js';
 import { notRejectedInSql } from './experienceRegionQuery.js';
+import { shownPictureColumns } from './shownPicture.js';
 
 /**
  * The region `$1`, whose rows hold the places of every region under it too,
@@ -40,7 +40,7 @@ const SHOWN_SQL = `
        AND ${placeStandsSql('e', TODAY)}
   ),
   shown AS MATERIALIZED (
-    SELECT et.treasure_id, v.id AS venue_id, v.name AS venue_name
+    SELECT et.id AS link_id, et.treasure_id, v.id AS venue_id, v.name AS venue_name
       FROM venues v
       JOIN experience_treasures et ON et.experience_id = v.id
       JOIN treasures t ON t.id = et.treasure_id
@@ -61,16 +61,25 @@ const ASKED_SQL = `
   EXISTS (SELECT 1 FROM shown s WHERE s.treasure_id = t.id AND ($2::int IS NULL OR s.venue_id = $2))
   AND ($3::text IS NULL OR strpos(${plain(TITLE_AND_MAKERS)}, ${plain('$3')}) > 0)`;
 
-const PAGE_SQL = `${SHOWN_SQL}
+/** A page of the works, each through its link where one place alone shows it ("the MAK's *Great Wave*"), so that it shows that place's own copy (#1733). */
+const PAGE_SQL = `${SHOWN_SQL},
+  page AS (
+    SELECT t.* FROM treasures t
+     WHERE ${ASKED_SQL}
+     ORDER BY t.is_iconic DESC, t.sitelinks_count DESC, t.id
+     LIMIT $4 OFFSET $5
+  )
   SELECT t.id, t.name, t.treasure_type, t.artists, t.attributed_artists, ${claimedSql('t', 'artists')} AS artists_curated,
-         ${madeJsonSql('t')} AS made, t.image_url, t.metadata->'imageCredit' AS image_credit,
-         ${pictureShapeSql('t')} AS image_shape, t.wikipedia_url, t.is_iconic,
+         ${madeJsonSql('t')} AS made, t.wikipedia_url, t.is_iconic, ${shownPictureColumns('t', 'et')},
          (SELECT json_agg(json_build_object('id', s.venue_id, 'name', s.venue_name) ORDER BY s.venue_name, s.venue_id)
             FROM shown s WHERE s.treasure_id = t.id) AS shown_at
-    FROM treasures t
-   WHERE ${ASKED_SQL}
-   ORDER BY t.is_iconic DESC, t.sitelinks_count DESC, t.id
-   LIMIT $4 OFFSET $5`;
+    FROM page t
+    LEFT JOIN LATERAL (
+      SELECT min(s.link_id) AS id FROM shown s
+       WHERE s.treasure_id = t.id AND ($2::int IS NULL OR s.venue_id = $2) HAVING COUNT(*) = 1
+    ) only_link ON true
+    LEFT JOIN experience_treasures et ON et.id = only_link.id
+   ORDER BY t.is_iconic DESC, t.sitelinks_count DESC, t.id`;
 
 const COUNT_SQL = `${SHOWN_SQL}
   SELECT COUNT(*)::int AS total, COUNT(*) FILTER (WHERE t.is_iconic)::int AS famous FROM treasures t WHERE ${ASKED_SQL}`;

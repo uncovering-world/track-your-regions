@@ -555,6 +555,10 @@ export interface TreasureRow {
   is_iconic: boolean;
   image_credit: ImageCredit | null;
   image_shape?: number | null;
+  /** Whose copy of a print the picture is, as `shownPictureColumns` builds it (#1733). */
+  pictured_copy?: 'own' | 'another' | null;
+  /** The picture every museum shares, where this one shows its own copy's. */
+  shared_picture?: { image_url: string | null; image_credit: ImageCredit | null } | null;
   /** Where it was dug up, as `findSpotJsonSql` builds it. */
   found_at: { qid: string; label: string } | null;
   found_at_site: LinkedPlace | null;
@@ -585,6 +589,8 @@ export function treasureOf(row: TreasureRow): ExperienceTreasure {
     image_url: row.image_url,
     image_credit: creditOf(row.image_credit),
     ...(row.image_shape ? { image_shape: row.image_shape } : {}),
+    ...(row.pictured_copy ? { pictured_copy: row.pictured_copy } : {}),
+    ...(row.shared_picture ? { shared_picture: { ...row.shared_picture, image_credit: creditOf(row.shared_picture.image_credit) } } : {}),
     is_iconic: row.is_iconic,
     found_at: row.found_at,
     found_at_site: row.found_at_site,
@@ -598,11 +604,11 @@ export function treasureOf(row: TreasureRow): ExperienceTreasure {
 
 /** One work of a region, as the region's works read selects it. */
 export type RegionWorkRow = Pick<TreasureRow,
-  'id' | 'name' | 'treasure_type' | 'artists' | 'attributed_artists' | 'artists_curated' | 'made' | 'image_url' | 'image_credit' | 'image_shape' | 'wikipedia_url'>
+  'id' | 'name' | 'treasure_type' | 'artists' | 'attributed_artists' | 'artists_curated' | 'made' | 'image_url' | 'image_credit' | 'image_shape' | 'pictured_copy' | 'wikipedia_url'>
   & Pick<RegionWork, 'shown_at' | 'is_iconic'>;
 
-export function regionWorkOf({ image_shape: shape, ...row }: RegionWorkRow): RegionWork {
-  return { ...row, image_credit: creditOf(row.image_credit), ...(shape ? { image_shape: shape } : {}) };
+export function regionWorkOf({ image_shape: shape, pictured_copy: copy, ...row }: RegionWorkRow): RegionWork {
+  return { ...row, image_credit: creditOf(row.image_credit), ...(shape ? { image_shape: shape } : {}), ...(copy ? { pictured_copy: copy } : {}) };
 }
 
 /** One find of a site, as the finds read selects it. */

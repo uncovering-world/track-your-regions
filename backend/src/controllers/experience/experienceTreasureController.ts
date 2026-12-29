@@ -7,7 +7,6 @@
 import type { z } from 'zod/v4';
 import type { ExperienceTreasuresResponse } from '../../api/responses/experiences.js';
 import type { Ticked, TreasureViewMarked, TreasureViewUnmarked, ViewedTreasureIds } from '../../api/responses/visited.js';
-import { pictureShapeSql } from '../../db/pictureShapes.js';
 import { pool } from '../../db/index.js';
 import type { TreasuresRow, UserVisitsRow } from '../../db/schema.generated.js';
 import { MEMBERSHIPS, linkKindsSql, membershipOfferedSql, placeOfferedSql, rowKindJoinSql } from '../../db/membership.js';
@@ -33,6 +32,7 @@ import { seenWorksSql, tickedJsonSql, tickedPlaceJsonSql, workTickPlacesSql } fr
 import { removedVisitsOf, removeVisits, tickWork } from '../../db/visitWriter.js';
 import { claimedSql } from '../../db/claims.js';
 import { findSpotJsonSql, madeJsonSql } from '../../db/workColumns.js';
+import { shownPictureColumns } from './shownPicture.js';
 
 /**
  * Get contents (treasures) for an experience
@@ -68,7 +68,7 @@ export async function getExperienceTreasures(
       -- list names venues whatever their state, which the dialog that corrects
       -- the work needs and a reader must not be served (venuesSql).
       CASE WHEN $2::boolean THEN ${venuesSql('t')} END AS venues,
-      t.image_url, t.sitelinks_count, t.is_iconic,
+      t.sitelinks_count, t.is_iconic,
       -- The article a works run chose, in its own edition (#1608, #2717).
       t.wikipedia_url,
       -- The kinds that hold the work here, so a place in several lists each
@@ -85,8 +85,11 @@ export async function getExperienceTreasures(
       -- served from Wikimedia Commons and a share of them are CC BY or CC BY-SA,
       -- which of a screen that shows a picture ask one thing -- that whoever
       -- took it is named wherever it appears. A list of works is showing them.
-      t.metadata->'imageCredit' AS image_credit,
-      ${pictureShapeSql('t')} AS image_shape,
+      -- A museum with a picture of its own copy of a print shows that one (#1733).
+      ${shownPictureColumns('t', 'et')},
+      -- And the picture every museum shares, which is what a curator corrects.
+      CASE WHEN et.copy_image_url IS NOT NULL
+           THEN json_build_object('image_url', t.image_url, 'image_credit', t.metadata->'imageCredit') END AS shared_picture,
       -- Where the object was dug up, for the kind whose works are finds: an
       -- archaeology museum's holdings are things taken from somewhere, and
       -- that somewhere is half of what the object is (ADR-0058). The Rosetta

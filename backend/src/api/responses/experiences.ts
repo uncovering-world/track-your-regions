@@ -14,6 +14,7 @@ import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { TEXT_SOURCES } from '@tyr/shared/textCredits';
 import { DATE_SPANS, LINK_ENDINGS, LISTING_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
 import { ImageCredit, ImageShape, ListedImageCredit } from './imageCredit.js';
+import { PicturedCopy, SharedPicture, WorkArticle } from './workFields.js';
 import { PlaceLine } from './placeCards.js';
 import {
   AttributedArtists, CommemoratedSubject, InscriptionTyped, ListedPersonPortrait, MarkedLife, PersonKnownWorldwide, PersonPortrait, PlaceMaker, PortraitChoice,
@@ -803,11 +804,6 @@ export const LinkedPlace = z.strictObject({
 }).describe('A place another card names, with the regions a link to it is built from (ADR-0042).');
 export type LinkedPlace = z.infer<typeof LinkedPlace>;
 
-export const WorkArticle = z.string().nullable().describe(
-  'The Wikipedia article a work links, as the last works run chose it (#1608, #2717): English where it has one, else'
-  + ' in another edition, which its host names. Null where it has none or no run has read it.',
-);
-
 export const ExperienceTreasure = z.strictObject({
   id: z.number().int(),
   external_id: z.string(),
@@ -824,6 +820,8 @@ export const ExperienceTreasure = z.strictObject({
   image_url: z.string().nullable(),
   image_credit: ImageCredit.nullable(),
   image_shape: ImageShape,
+  pictured_copy: PicturedCopy.optional(),
+  shared_picture: SharedPicture.optional(),
   is_iconic: z.boolean(),
   found_at: z.strictObject({ qid: z.string(), label: z.string() }).nullable()
     .describe('Where the object was dug up, for the kind whose works are finds (ADR-0058).'),
