@@ -9,6 +9,7 @@ import {
   postExperiencesByIdPartsCertification, type CertificationBody,
   getExperiencesByIdPartCandidates, getExperiencesByIdParts, postExperiencesByIdParts, postExperiencesByIdPartsReplace,
   postExperiencesByIdPartsTakeOut, putExperiencesByIdPartsListing,
+  deleteExperiencesByIdReplacedByBySuccessorId, postExperiencesByIdReplacedByBySuccessorId,
 } from './client.generated';
 import type {
   PartCandidates, PartLineMoved, PartListingBody, PartListingCorrected, PartWordAnswered, PartWordBody, PlaceParts, ReplacePartBody, TakeOutPartBody,
@@ -29,7 +30,7 @@ export async function fetchPlaceParts(experienceId: number): Promise<PlaceParts>
   return getExperiencesByIdParts(experienceId);
 }
 
-/** What a part search looks for: parts to add, wholes to add the place to, or the place a list line moves to (#2527). */
+/** What a part search looks for: parts to add, wholes to add the place to, the place a list line moves to (#2527), or the one in its stead (#3022). */
 export type PartSearchRole = PartCandidates['role'];
 
 /**
@@ -63,4 +64,14 @@ export async function replacePartLine(wholeId: number, body: ReplacePartBody): P
 /** Correct when a part of the whole joined the World Heritage List, or when a former one left it (#2662). */
 export async function correctPartListing(wholeId: number, body: PartListingBody): Promise<PartListingCorrected> {
   return putExperiencesByIdPartsListing(wholeId, body);
+}
+
+/** Say that the place `successorId` stands where `goneId` stood, on both cards (#3022). */
+export async function sayReplacedBy(goneId: number, successorId: number) {
+  return postExperiencesByIdReplacedByBySuccessorId(goneId, successorId);
+}
+
+/** Take that word off both cards. */
+export async function takeReplacedByOff(goneId: number, successorId: number) {
+  return deleteExperiencesByIdReplacedByBySuccessorId(goneId, successorId);
 }

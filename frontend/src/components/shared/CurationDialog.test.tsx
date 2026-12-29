@@ -92,7 +92,7 @@ vi.mock('../../api/parts', () => ({
     experienceId, name: '', in_kind: false, merged_onto: false, parts: [], wholes: [], series: false, offered: [],
   })),
   findPartCandidates: vi.fn(async (experienceId: number) => ({ experienceId, role: 'part', near: true, candidates: [] })),
-  addPart: vi.fn(), takeOutPart: vi.fn(), replacePartLine: vi.fn(), setGroupCertification: vi.fn(),
+  addPart: vi.fn(), takeOutPart: vi.fn(), replacePartLine: vi.fn(), setGroupCertification: vi.fn(), sayReplacedBy: vi.fn(), takeReplacedByOff: vi.fn(),
 }));
 
 // The point dialog has its own test; here it only has to say which place it holds.
@@ -123,8 +123,8 @@ const mockedUnreject = unrejectExperience as unknown as ReturnType<typeof vi.fn>
 const OLD_PICTURE = 'https://whc.unesco.org/document/109141';
 const PORTAL_PAGE = 'https://whc.unesco.org/en/list/208';
 
-/** What the place's own read says of its shape: a point, by the kind's rule. */
-const SHAPE_READ = { shape: 'point', shape_by: 'kinds', holds_line: false, boundary_geojson: null } as const;
+/** What the place's own read says of its shape, a point by the kind's rule, and that it replaced nothing. */
+const SHAPE_READ = { shape: 'point', shape_by: 'kinds', holds_line: false, boundary_geojson: null, replaced_by: [], replaces: [] } as const;
 
 /** Bamiyan's paragraph and where it is placed, which only its own read carries (#657). */
 const BAMIYAN_TEXT = {

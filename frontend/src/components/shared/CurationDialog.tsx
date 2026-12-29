@@ -79,6 +79,7 @@ import { HeritageFactsSection } from './HeritageFactsSection';
 import { KindSeparation } from './KindSeparation';
 import { PlaceDatesSection } from './PlaceDatesSection';
 import { ClosuresSection } from './ClosuresSection';
+import { ReplacementSection } from './ReplacementSection';
 import { PlaceKinds } from './PlaceKinds';
 import { PlaceParts } from '../curation/parts/PlaceParts';
 import { PlaceShapeField } from './PlaceShapeField';
@@ -659,6 +660,12 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
 
         {/* Its closures and seasons, and those of its named parts (#2649, #3378): added, ended, corrected or removed here. */}
         <ClosuresSection key={`closures-${experience.id}`} experienceId={experience.id} regionId={regionId} onAnswered={invalidateCaches} />
+
+        {/* What stands where it stood, or stood where it stands (#3022). */}
+        <ReplacementSection
+          key={`replacement-${experience.id}`} experienceId={experience.id} name={experience.name}
+          detail={detailQuery.data} onAnswered={invalidateCaches}
+        />
 
         {/* Taking a delisting back. The review queue lists only rows a run
             flagged, so it lets go of an object the moment it is answered: this

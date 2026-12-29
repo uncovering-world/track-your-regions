@@ -399,3 +399,19 @@ export function workLeftWords(left: WorkLeft): { label: string; title: string } 
 
 /** The heading of the works section at the end of a place's works. */
 export const NO_LONGER_HERE = 'No longer here';
+
+/** The year of a date, "around" before it where circa: "1966", "around 1505", "the 4th century". */
+function yearWords(date: EndDate): string {
+  const year = { ...date, month: null, day: null };
+  return around(year) ? `around ${dateWords(year)}` : dateWords(year);
+}
+
+/** When a place another replaced stood, by its years: "1809–1966", "until 1966"; null where neither is known. */
+export function stoodYears({ from, until }: { from: EndDate | null; until: EndDate | null }): string | null {
+  if (from && until) return `${yearWords(from)}–${yearWords(until)}`;
+  if (until) return `until ${yearWords(until)}`;
+  return from && `from ${yearWords(from)}`;
+}
+
+/** The year a place that replaced another first stood: "2003"; null where it is not known. */
+export const sinceYear = ({ from }: { from: EndDate | null }): string | null => from && yearWords(from);

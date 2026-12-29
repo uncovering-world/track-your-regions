@@ -45,6 +45,7 @@ import { OpeningMarksLine } from '../shared/OpeningMarks';
 import { OtherRegionsLine } from '../shared/OtherRegionsLine';
 import { PartOfLine } from '../shared/PartOfLine';
 import { LiesWithinLines } from '../shared/LiesWithinLines';
+import { ReplacementLines } from '../shared/ReplacementLines';
 import { PlaceLinks } from '../shared/PlaceLinks';
 import { descriptionBeyondSubtitle } from '../shared/PlaceSubtitle';
 import { PlaceTitle } from '../shared/PlaceTitle';
@@ -303,6 +304,8 @@ export function PlacePage({
       {/* When it stood, and when it opened and closed as what its kind holds (#2649). */}
       <OpeningMarksLine row={experience} details={details} />
       <DatesLine details={details} />
+      {/* What stands where it stood, and what stood where it stands (#3022). */}
+      <ReplacementLines details={details} />
       <PastSitesLine details={details} onSeeIn={seeInYear.seeIn} canSeeIn={seeInYear.canSeeIn} />
       {/* Who made it, in what role (#2651). */}
       <MakersList details={details} />
