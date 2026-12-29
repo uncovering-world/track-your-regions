@@ -8,7 +8,7 @@ import { idParamSchema } from '../types/index.js';
 import { addWorkBodySchema, workItemFactsParamsSchema, workSearchQuerySchema } from '../types/workSchemas.js';
 
 export const experienceWorkRoutes = [
-  // Up to two requests to Wikidata, asked as the curator types, so held to the search ceiling.
+  // Wikidata is asked several times (its search, the items found, their classes) as the curator types, so held to the search ceiling.
   defineRoute({
     method: 'get', path: '/:id/works/search', access: 'curator', cache: 'no-store', limiter: searchLimiter,
     summary: 'Find a work to add to a place, in the catalogue and on Wikidata, by its name, id or link',

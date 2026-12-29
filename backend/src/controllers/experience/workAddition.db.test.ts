@@ -130,7 +130,7 @@ describe('a work added by hand', () => {
     await expect(add({ item: STATUES })).rejects.toMatchObject({ statusCode: 502 });
   });
 
-  it.each(['living', 'namesakes'] as const)('is refused where the entry is no work: %s', async (notWork) => {
+  it.each(['living', 'namesakes', 'body'] as const)('is refused where the entry is no work: %s', async (notWork) => {
     vi.mocked(readWorkFacts).mockResolvedValue({ ...FACTS, notWork });
     await expect(add({ item: STATUES })).rejects.toMatchObject({ statusCode: 400 });
     expect(await works()).toEqual([]);

@@ -52,6 +52,12 @@ describe("a work's facts on Wikidata", () => {
     expect(askWikidata).toHaveBeenCalledTimes(1);
   });
 
+  it('is no work where the item is a band', async () => {
+    answers({ Q4048553: { id: 'Q4048553', labels: { en: { value: 'Rosetta Stone' } }, claims: { P31: [item('P31', 'Q5741069')] } } },
+      { Q5741069: { id: 'Q5741069', labels: { en: { value: 'rock band' } }, claims: { P279: [item('P279', 'Q127334927')] } } });
+    expect(await readWorkFacts('Q4048553')).toMatchObject({ type: 'rock band', notWork: 'body' });
+  });
+
   it.each([
     ['is missing', { Q2: { id: 'Q2', missing: '' } }],
     ['has no name', { Q2: { id: 'Q2', labels: [], claims: {} } }],
@@ -62,7 +68,6 @@ describe("a work's facts on Wikidata", () => {
 });
 
 describe('what tells a work from a person or an animal', () => {
-  const RAHOTEP = { item: 'Q746710', description: 'prince of Ancient Egypt' };
   const nature = async (claims: object, description: string | null = 'x') => {
     answers({ Q9: { id: 'Q9', claims } }, named('Q3305213', 'painting'));
     return (await readNatures([{ item: 'Q9', description }])).get('Q9');
@@ -79,15 +84,24 @@ describe('what tells a work from a person or an animal', () => {
     expect((await nature({ P31: [item('P31', 'Q5')], P276: [item('P276', 'Q6373')] }))?.notWork).toBeNull();
   });
 
-  it('says what an item with no description is, and asks no names where each has one', async () => {
+  it('says what an item with no description is', async () => {
     expect(await nature({ P31: [item('P31', 'Q3305213')] }, null)).toEqual({ notWork: null, type: 'painting' });
-    answers({ Q746710: { id: 'Q746710', claims: { P31: [item('P31', 'Q5')] } } });
-    await readNatures([RAHOTEP]);
-    expect(askWikidata).toHaveBeenCalledTimes(1);
   });
 
   it.each(['Q4167410', 'Q22808320'])('tells a page that only lists namesakes: %s', async (cls) => {
     expect((await nature({ P31: [item('P31', cls)] }))?.notWork).toBe('namesakes');
+  });
+
+  it('is a museum, a company or a band where every class is one or right below one, held somewhere or not', async () => {
+    const below = (id: string, parent: string) => ({ [id]: { id, claims: { P279: [item('P279', parent)] } } });
+    const typed = async (classes: string[], held = {}) => {
+      answers({ Q9: { id: 'Q9', claims: { P31: classes.map((cls) => item('P31', cls)), ...held } } },
+        { ...below('Q5741069', 'Q127334927'), ...below('Q33506', 'Q3152824'), ...below('Q3305213', 'Q838948') });
+      return (await readNatures([{ item: 'Q9', description: 'x' }])).get('Q9')?.notWork;
+    };
+    expect(await typed(['Q5741069'])).toBe('body');
+    expect(await typed(['Q33506'], { P276: [item('P276', 'Q12495')] })).toBe('body');
+    expect(await typed(['Q33506', 'Q3305213'])).toBeNull();
   });
 
   it('asks nothing where nothing was found', async () => {
