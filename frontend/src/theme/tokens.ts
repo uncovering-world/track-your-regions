@@ -130,7 +130,8 @@ export interface MapTokens {
   building: string;
   buildingEdge: string;
   road: string;
-  /** A region the traveller has been to: its fill and edge, and its name on that fill. */
+  /** A region the traveller has been to: the watercolour laid over it, its edge, and its name on that. */
+  wash: string;
   been: string;
   beenName: string;
   beenHalo: string;
@@ -153,12 +154,12 @@ export interface MapTokens {
 export const MAP: Record<'light' | 'dark', MapTokens> = {
   light: {
     land: '#eeead4', sea: '#c3dce0', river: '#7fb0c0', shore: '#5e8e9e', wood: '#cddbb0', town: '#e6d8bd', building: '#cfb691', buildingEdge: '#a98b66', road: '#fbf7ea',
-    been: '#1f6b41', beenName: '#0d3a20', beenHalo: '#a9c79f', ink: '#2a2620', border: '#9a634b', name: '#45261a', water: '#1f6480', shape: '#574e3e', halo: '#f1ead4', space: '#e9eeeb',
+    wash: '#8f9669', been: '#696f49', beenName: '#40452a', beenHalo: '#e0e0c2', ink: '#2a2620', border: '#9a634b', name: '#45261a', water: '#1f6480', shape: '#574e3e', halo: '#f1ead4', space: '#e9eeeb',
     heat: ['#eadbb9', '#e5c8a3', '#dbaf8b', '#cb9274', '#b6715c', '#964c44'],
   },
   dark: {
     land: '#2d3a35', sea: '#1b3b47', river: '#3d7385', shore: '#54757e', wood: '#2f4a3c', town: '#46473f', building: '#6a6557', buildingEdge: '#8a8371', road: '#5d5b50',
-    been: '#8fd19b', beenName: '#eefbea', beenHalo: '#2c4a38', ink: '#f0ede2', border: '#b39a80', name: '#ecdcc0', water: '#93bfca', shape: '#c4bca6', halo: '#26332f', space: '#141d22',
+    wash: '#949b70', been: '#a9ae88', beenName: '#e6e8d2', beenHalo: '#3a4132', ink: '#f0ede2', border: '#b39a80', name: '#ecdcc0', water: '#93bfca', shape: '#c4bca6', halo: '#26332f', space: '#141d22',
     heat: ['#3f4239', '#544a3b', '#6f563f', '#8f6846', '#b48152', '#dba567'],
   },
 };

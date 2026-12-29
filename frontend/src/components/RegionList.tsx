@@ -36,6 +36,7 @@ import type { RegionVisitHow } from '@tyr/shared/visits';
 import type { AdministrativeDivision, Region } from '../types';
 import type { WorldView } from '../api/worldViews';
 import { queryKeys } from '../api/queryKeys';
+import { MAP } from '../theme/tokens';
 
 async function fetchDivisionsForView(
   worldView: WorldView | null,
@@ -174,11 +175,11 @@ interface RegionRowProps {
   measure: (element: Element | null) => void;
 }
 
-/** A counted region's row is tinted as its fill is on the map, one visited somewhere in lighter. */
+/** A counted region's row is tinted in the colour its land has on the map, one visited somewhere in lighter. */
 function regionRowBackground(how: RegionVisitHow | null, isHovered: boolean) {
   return ({ palette }: Theme) => {
-    if (how === 'counted') return alpha(palette.success.main, 0.16);
-    if (how === 'somewhere') return alpha(palette.success.main, 0.06);
+    if (how === 'counted') return alpha(MAP[palette.mode].wash, 0.26);
+    if (how === 'somewhere') return alpha(MAP[palette.mode].wash, 0.12);
     return isHovered ? palette.action.hover : 'transparent';
   };
 }

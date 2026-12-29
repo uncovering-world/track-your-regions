@@ -16,13 +16,18 @@ traveller who had been to Moscow saw the whole of Russia in the strong green of 
 smallest regions, the same traveller saw Moscow alone.
 
 The maintainer ruled on 2026-12-29 that the travel region is what is marked, and that a trip to Moscow must not answer for the whole of
-Russia. A country that holds a visited region may be marked, but not in the same way.
+Russia. A country that holds a visited region may be marked, but not in the same way. The even, bright green looked foreign on a
+map drawn like an atlas, and the maintainer asked for the way atlases colour, and for less of it. Three scans were read for that: Stieler's
+Hand-Atlas and Blaeu's Atlas Maior (1667) hold a country by a narrow band of colour along its border, and Droysen's atlas (1886) lays one
+pale pigment over it, little darker than the paper. Their greens are an olive and a faded verdigris; of four greens tried on the map the
+maintainer chose a moss between the two.
 
 ## Decision
 
-1. **The strong fill belongs to the counting layer.** A counted region is filled on every level of the map, also where the level draws
+1. **The colour belongs to the counting layer.** A counted region is laid with a pale watercolour, uneven as a pigment is, and has a
+   deeper narrow band along its border. It is drawn so on every level of the map, also where the level draws
    larger regions: the map of Europe fills Moscow inside Russia.
-2. **A region above a counted one is not filled.** Its border and its name are green. Over the whole world its name alone is.
+2. **A region above a counted one is not filled.** Its border and its name are in the same muted green. Over the whole world its name alone is.
 3. **A country with no regions of its own is on the counting layer**, so it is filled: Malta.
 4. **The lighter tick keeps its light fill** ("France, I am not sure where"), since no region under it is known.
 

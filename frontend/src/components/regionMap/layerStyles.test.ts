@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
+  countedBandPaint,
+  countedWashPaint,
+  pigmentOf,
   regionFillPaint,
   hullFillPaint,
   regionOutlinePaint,
@@ -92,9 +95,10 @@ describe('regionFillPaint', () => {
     expect(selectedValue(paint!['fill-color'], 42)).toBe(MAP.light.ink);
   });
 
-  it('fills a counted region strongest, and the open one not at all, so its ground reads', () => {
+  it('leaves a counted region, hovered or not, to the watercolour and the open one to the ground', () => {
     // Order: counted, selected, hovered, somewhere, default
-    expect(caseValues(paint!['fill-opacity'])).toEqual([0.34, 0, 0.16, 0.11, 0]);
+    expect(caseValues(paint!['fill-opacity'])).toEqual([0, 0, 0.16, 0.07, 0]);
+    expect((paint!['fill-opacity'] as unknown[])[1]).toEqual(['==', ['feature-state', 'visited'], 'counted']);
   });
 
   it('keeps the green of a visit on the open region (ADR-0314)', () => {
@@ -102,14 +106,10 @@ describe('regionFillPaint', () => {
     expect(colours.indexOf(MAP.light.been)).toBeLessThan(colours.indexOf(MAP.light.ink));
   });
 
-  it('tells a counted region from one visited somewhere at a glance, both green (#2653)', () => {
-    // Toscana counted, France ticked as a whole: the same hue, three times the fill.
-    const [counted, , , somewhere, def] = caseValues(paint!['fill-opacity']);
-    expect(counted).toBeGreaterThanOrEqual(3 * somewhere);
+  it('fills a region visited somewhere lightly, in the green of a visit (#2653)', () => {
+    const [, , , somewhere, def] = caseValues(paint!['fill-opacity']);
     expect(somewhere).toBeGreaterThan(def);
-    const expr = JSON.stringify(paint!['fill-opacity']);
-    expect(expr).toContain('["==",["feature-state","visited"],"counted"]');
-    expect(expr).toContain('["==",["feature-state","visited"],"somewhere"]');
+    expect(JSON.stringify(paint!['fill-opacity'])).toContain('["==",["feature-state","visited"],"somewhere"]');
     expect(JSON.stringify(paint!['fill-color'])).toContain('["any",["==",["feature-state","visited"],"counted"],["==",["feature-state","visited"],"somewhere"],["==",["feature-state","visited"],"holds"]],' + JSON.stringify(MAP.light.been));
   });
 
@@ -120,13 +120,19 @@ describe('regionFillPaint', () => {
   });
 
   it('fills a visit stronger with no region open, where the heat of the places lies under it (ADR-0333)', () => {
-    for (const paintOf of [regionFillPaint, hullFillPaint]) {
-      const [world, , , worldSomewhere] = caseValues(paintOf(undefined)!['fill-opacity']);
-      const [open, , , somewhere] = caseValues(paintOf(42)!['fill-opacity']);
-      expect(world).toBeGreaterThan(1.5 * open);
-      expect(worldSomewhere).toBeGreaterThan(1.5 * somewhere);
-      expect(world).toBeGreaterThanOrEqual(3 * worldSomewhere);
-    }
+    const somewhere = (id?: number) => caseValues(regionFillPaint(id)!['fill-opacity'])[3];
+    expect(somewhere()).toBeGreaterThan(1.5 * somewhere(42));
+    const wash = (overShading: boolean) => countedWashPaint(overShading)!['fill-opacity'] as number;
+    expect(wash(true)).toBeGreaterThan(1.5 * wash(false));
+    expect(wash(false)).toBeGreaterThanOrEqual(3 * somewhere(42));
+  });
+});
+
+describe('countedWashPaint', () => {
+  it.each(['light', 'dark'] as const)('names a picture its pigment is read back from (%s)', (mode) => {
+    const name = countedWashPaint(false, MAP[mode])!['fill-pattern'] as string;
+    expect(pigmentOf(name)).toBe(MAP[mode].wash);
+    expect(pigmentOf('marker-15')).toBeUndefined();
   });
 });
 
@@ -137,16 +143,7 @@ describe('hullFillPaint', () => {
 
   it('fills a hull as a region, lighter', () => {
     const opacities = caseValues(paint!['fill-opacity']);
-    expect(opacities.map(share => +share.toFixed(2))).toEqual([0.27, 0, 0.12, 0.09, 0]);
-  });
-
-  it('hull opacities are lower than region opacities', () => {
-    const hullOpacities = caseValues(paint!['fill-opacity']);
-    const regionOpacities = caseValues(regionFillPaint(10)!['fill-opacity']);
-    // Each hull value should be ≤ corresponding region value
-    for (let i = 0; i < hullOpacities.length; i++) {
-      expect(hullOpacities[i]).toBeLessThanOrEqual(regionOpacities[i]);
-    }
+    expect(opacities.map(share => +share.toFixed(2))).toEqual([0.15, 0, 0.12, 0.06, 0]);
   });
 
   it('includes visited state (green)', () => {
@@ -274,13 +271,11 @@ describe('visitedBandPaint', () => {
   it('bands a visited region only, in the green of its theme', () => {
     expect(fallbackValue(visitedBandPaint()!['line-opacity'])).toBe(0);
     expect(JSON.stringify(visitedBandPaint()!['line-opacity'])).toContain('"somewhere"');
-    expect(visitedBandPaint(MAP.dark)!['line-color']).toBe(MAP.dark.been);
+    expect(visitedBandPaint(MAP.dark)!['line-color']).toBe(MAP.dark.wash);
   });
 
-  it('lies inside the border at every zoom: moved in by half its width', () => {
-    const stops = (key: 'line-width' | 'line-offset') => (visitedBandPaint()![key] as unknown[]).slice(3) as number[];
-    const [z1, w1, z2, w2] = stops('line-width');
-    expect(stops('line-offset')).toEqual([z1, w1 / 2, z2, w2 / 2]);
+  it('lies on the border, so that an islet narrower than the band stays an islet', () => {
+    for (const paint of [visitedBandPaint(), countedBandPaint()]) expect(paint).not.toHaveProperty('line-offset');
   });
 });
 

@@ -9,12 +9,12 @@
  * even when siblings are hovered.
  *
  * A region the traveller has been to reads by its `visited` feature state
- * (`useMapFeatureState`, ADR-0219 decisions 3 to 5 and 9): `counted`, a strong
- * green fill (Toscana, and Italy and Europe above it), or `somewhere`, a
- * light one with the same green outline (France ticked as a whole, or
- * Europe holding the Øresund Bridge, whose side is not said). Light rather
- * than hatched: MapLibre cannot drive `fill-pattern` or `line-dasharray` from
- * a feature state. The list's row and the hover box say the same in words, so
+ * (`useMapFeatureState`, ADR-0219 decisions 3 to 5 and 9, ADR-0350): `counted`,
+ * a pale watercolour with a band along the border (Toscana); `holds`, the
+ * border alone (Italy above it); or `somewhere`, a faint even fill with the
+ * same outline (France ticked as a whole, or Europe holding the Øresund
+ * Bridge, whose side is not said). The watercolour is `CountedWash`'s, since
+ * MapLibre cannot drive `fill-pattern` from a feature state. The list's row and the hover box say the same in words, so
  * no legend is needed.
  *
  * No region wears the colour its world view gave it in the editor: on this map a
@@ -45,14 +45,14 @@ export interface ExploringParams {
 }
 
 /**
- * How strong a visit's fill is. With no region open the heat of all the places lies on the land,
+ * How strong a visit's flat fill is, `counted` for a hull alone. With no region open the heat of all the places lies on the land,
  * whose reds turn a light green to brown, so the fill is stronger there (ADR-0333).
  */
-const visitFill = (selectedId: number | undefined) =>
-  (selectedId === undefined ? { counted: 0.8, somewhere: 0.2 } : { counted: 0.34, somewhere: 0.11 });
+const visitFill = (overShading: boolean) =>
+  (overShading ? { counted: 0.35, somewhere: 0.12 } : { counted: 0.19, somewhere: 0.07 });
 
 /** How strong the band along a counted region's border is. */
-const COUNTED_BAND = 0.32;
+const COUNTED_BAND = 0.5;
 
 /** A hull's fill beside a region's own: lighter, since it covers the water between islands too. */
 const HULL_SHARE = 0.8;
@@ -61,7 +61,7 @@ const HULL_SHARE = 0.8;
  * Hull fill paint (for regions using hull geometries)
  */
 export function hullFillPaint(selectedId: number | undefined, c: MapTokens = MAP.light): FillPaint {
-  const fill = visitFill(selectedId);
+  const fill = visitFill(selectedId === undefined);
   return {
     'fill-color': [
       'case',
@@ -90,10 +90,10 @@ export function hullFillPaint(selectedId: number | undefined, c: MapTokens = MAP
 }
 
 /**
- * Regular region fill paint
+ * Regular region fill paint. A counted region is not filled here, hovered or not: the watercolour of `CountedWash` lies on it.
  */
 export function regionFillPaint(selectedId: number | undefined, c: MapTokens = MAP.light): FillPaint {
-  const fill = visitFill(selectedId);
+  const fill = visitFill(selectedId === undefined);
   return {
     'fill-color': [
       'case',
@@ -106,9 +106,8 @@ export function regionFillPaint(selectedId: number | undefined, c: MapTokens = M
     ],
     'fill-opacity': [
       'case',
-      // Counted reads strong, open or not: told apart from somewhere at a glance
       COUNTED,
-      fill.counted,
+      UNTINTED,
       // The ground under the open region reads as it is; its outline says it is open
       ['==', ['id'], selectedId ?? -1],
       UNTINTED,
@@ -124,26 +123,39 @@ export function regionFillPaint(selectedId: number | undefined, c: MapTokens = M
 }
 
 /**
- * A deeper band of the visit's green along the inner side of its border, as an atlas tints a
- * country's edge: the fill inside can then stay light enough for the relief. A visited region only,
+ * A deeper band of the visit's green along its border, as an atlas tints a country's edge: the
+ * fill inside can then stay light enough for the relief. It lies on the border, not inside it: moved
+ * in by half its width it would turn every islet narrower than that into a star. A visited region only,
  * since round every country the bands of a fjord coast or an archipelago run together into blots.
  */
-const BAND_WIDTH: ExpressionSpecification = ['interpolate', ['linear'], ['zoom'], 3, 2, 7, 4];
-const BAND_OFFSET: ExpressionSpecification = ['interpolate', ['linear'], ['zoom'], 3, 1, 7, 2];
+const BAND_WIDTH: ExpressionSpecification = ['interpolate', ['linear'], ['zoom'], 2, 1.4, 6, 4.5];
 
 export const visitedBandPaint = (c: MapTokens = MAP.light): LinePaint => ({
-  'line-color': c.been,
+  'line-color': c.wash,
   'line-width': BAND_WIDTH,
-  // Half the width: the band's outer edge runs on the border
-  'line-offset': BAND_OFFSET,
   'line-blur': 0.8,
-  'line-opacity': ['case', COUNTED, COUNTED_BAND, ['any', SOMEWHERE, HOLDS], 0.18, 0],
+  'line-opacity': ['case', COUNTED, COUNTED_BAND, ['any', SOMEWHERE, HOLDS], 0.24, 0],
 });
 
-/** A counted region the open level draws no shape for: seen from its continent it is small, so its fill is stronger. */
-export const countedFillPaint = (c: MapTokens = MAP.light): FillPaint => ({ 'fill-color': c.been, 'fill-opacity': 0.6 });
+/** The name the map asks for the watercolour's picture by, one for each theme's pigment. */
+const washName = (c: MapTokens) => `wash-${c.wash}`;
+
+/** The pigment a picture's name asks for, or nothing where it is no watercolour's. */
+export const pigmentOf = (name: string) => /^wash-(#[0-9a-f]{6})$/.exec(name)?.[1];
+
+/** The watercolour over a counted region: thicker where the shading of the places lies under it. */
+export const countedWashPaint = (overShading: boolean, c: MapTokens = MAP.light): FillPaint => ({
+  'fill-pattern': washName(c), 'fill-opacity': overShading ? 0.42 : 0.22,
+});
+
+/** The fill of a counted region known by its hull alone and drawn from tiles of its own, as `hullFillPaint` fills one of the open level. */
+export const countedHullPaint = (overShading: boolean, c: MapTokens = MAP.light): FillPaint => ({
+  'fill-color': c.been, 'fill-opacity': HULL_SHARE * visitFill(overShading).counted,
+});
+
+/** The band of a counted region drawn from tiles of its own, as `visitedBandPaint` draws one of the open level. */
 export const countedBandPaint = (c: MapTokens = MAP.light): LinePaint => ({
-  'line-color': c.been, 'line-width': BAND_WIDTH, 'line-offset': BAND_OFFSET, 'line-blur': 0.8, 'line-opacity': COUNTED_BAND,
+  'line-color': c.wash, 'line-width': BAND_WIDTH, 'line-blur': 0.8, 'line-opacity': COUNTED_BAND,
 });
 
 /** How strong a border is, `rest` being one nothing is said about. */
