@@ -23,6 +23,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from functools import lru_cache
+from itertools import product
 from pathlib import Path
 
 import numpy as np
@@ -177,9 +178,18 @@ class Tile:
             float(latitude(self.y / side)),
         )
 
-    def shows(self, shape: Shape) -> bool:
+    @property
+    def turns(self) -> list[int]:
+        """How far round the world, in degrees, the shapes are drawn: a tile at 180° shows the other side in its margin.
+
+        Without it the margin there holds only water, and the land is drawn a shore where the flat map ends.
+        """
+        return [0] + [-360] * (self.x == 0) + [360] * (self.x == 2**self.z - 1)
+
+    def shows(self, shape: Shape, turn: int) -> bool:
         """Whether any of the shape's box falls on the tile."""
         west, south, east, north = self.box
+        west, east = west - turn, east - turn
         past = MARGIN / self.pixels * 360
         return (
             shape.box[0] <= east + past
@@ -188,10 +198,10 @@ class Tile:
             and shape.box[3] >= south - past
         )
 
-    def project(self, line: Array, scale: int) -> Array:
+    def project(self, line: Array, scale: int, turn: int) -> Array:
         """A line's points in the pixels of the tile and its margin, `scale` times finer."""
         lat = np.radians(np.clip(line[:, 1], -LAST_LATITUDE, LAST_LATITUDE))
-        x = (line[:, 0] + 180) / 360
+        x = (line[:, 0] + turn + 180) / 360
         y = 0.5 - np.log(np.tan(math.pi / 4 + lat / 2)) / (2 * math.pi)
         across, down = x * self.pixels - self.x * SIZE + MARGIN, y * self.pixels - self.y * SIZE + MARGIN
         return np.column_stack((across * scale, down * scale))
@@ -392,16 +402,16 @@ def filled(shapes: list[Shape], tile: Tile, smallest: float) -> Array:
     image = Image.new("L", (WIDE * fine, WIDE * fine))
     pen = ImageDraw.Draw(image)
     degrees = 360 / tile.pixels * smallest
-    for shape in shapes:
-        if not tile.shows(shape) or max(shape.box[2] - shape.box[0], shape.box[3] - shape.box[1]) < degrees:
+    for turn, shape in product(tile.turns, shapes):
+        if not tile.shows(shape, turn) or max(shape.box[2] - shape.box[0], shape.box[3] - shape.box[1]) < degrees:
             continue
         for ring in shape.lines:
             # A shapefile's outer rings run clockwise and its holes the other way.
-            turn = np.sum(ring[:-1, 0] * ring[1:, 1] - ring[1:, 0] * ring[:-1, 1])
-            points = tile.project(ring, fine)
+            winding = np.sum(ring[:-1, 0] * ring[1:, 1] - ring[1:, 0] * ring[:-1, 1])
+            points = tile.project(ring, fine, turn)
             points = points[np.r_[True, np.abs(np.diff(points, axis=0)).sum(1) > 0.5]]
             if len(points) > 2:
-                pen.polygon([tuple(point) for point in points], fill=255 if turn < 0 else 0)
+                pen.polygon([tuple(point) for point in points], fill=255 if winding < 0 else 0)
     return np.asarray(image.resize((WIDE, WIDE), Image.Resampling.BOX), np.float32) / 255
 
 
@@ -410,12 +420,12 @@ def drawn(rivers: list[Shape], tile: Tile) -> Array:
     fine = 3
     image = Image.new("L", (WIDE * fine, WIDE * fine))
     pen = ImageDraw.Draw(image)
-    for river in rivers:
-        if river.rank > SMALLEST_RIVER[tile.z] or not tile.shows(river):
+    for turn, river in product(tile.turns, rivers):
+        if river.rank > SMALLEST_RIVER[tile.z] or not tile.shows(river, turn):
             continue
         width = (1.9 if river.rank <= 2 else 1.5 if river.rank <= 5 else 1.1) * (0.45 + 0.12 * tile.z)
         for line in river.lines:
-            points = [tuple(point) for point in tile.project(line, fine)]
+            points = [tuple(point) for point in tile.project(line, fine, turn)]
             pen.line(points, fill=255, width=max(2, round(width * fine)), joint="curve")
     return np.asarray(image.resize((WIDE, WIDE), Image.Resampling.BOX), np.float32) / 255
 
