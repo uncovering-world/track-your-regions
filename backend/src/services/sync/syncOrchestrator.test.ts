@@ -18,6 +18,7 @@ vi.mock('./subset/runDoor.js', () => ({ wikidataRunDoor: vi.fn(async () => vi.fn
 vi.mock('./wikipediaEditions.js', () => ({ refreshWikipediaEditions: vi.fn().mockResolvedValue(null) }));
 vi.mock('./websiteLanguages.js', () => ({ refreshWebsiteLanguages: vi.fn().mockResolvedValue(null) }));
 vi.mock('./findSiteProposals.js', () => ({ proposeFindSites: vi.fn().mockResolvedValue(null) }));
+vi.mock('./successorProposals.js', () => ({ proposeStatedSuccessors: vi.fn().mockResolvedValue(null) }));
 vi.mock('./timeProposals.js', () => ({ proposeOpeningTimes: vi.fn().mockResolvedValue(undefined) }));
 
 // Mock sync log utilities — these hit the database

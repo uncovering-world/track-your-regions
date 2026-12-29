@@ -41,3 +41,10 @@ export const ReplacementPlace = z.strictObject({
     + ' reaches both places, or an admin. False for everyone else.',
   ),
 });
+
+/** A place Wikidata says stands where another stood, for a curator to confirm, with the statement read. */
+export const SuccessorProposal = ReplacementPlace.omit({ may_remove: true }).extend({
+  property: z.enum(['P167', 'P1398']).describe('*Structure replaced by*, on the gone place\'s item, or *structure replaces*, on its successor\'s.'),
+  item: z.string().describe('The Wikidata item the statement is on.'),
+});
+export type SuccessorProposal = z.infer<typeof SuccessorProposal>;

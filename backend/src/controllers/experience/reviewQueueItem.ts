@@ -27,6 +27,7 @@ import type { HeritageFacts } from '../../api/responses/reviewQueue.js';
 import type { HandPlacement } from '../../api/responses/handPlacement.js';
 import type { SeriesQuestion } from '../../api/responses/seriesQuestion.js';
 import type { BorderAsk } from '../../api/responses/borderAsk.js';
+import type { SuccessorProposal } from '../../api/responses/replacement.js';
 import type { MergeGroup, MergeGroupPlace } from '../../api/responses/mergeGroup.js';
 
 /**
@@ -137,6 +138,8 @@ export interface QueueRow {
   approximate_points?: ApproximatePoint[] | null;
   /** How many finds a `find-sites` card asks about (#2304). */
   find_proposals?: number | null;
+  /** What a `successors` card asks about (#3022). */
+  successor_proposals?: SuccessorProposal[] | null;
   /** What a `merge-proposals` card asks about: its group of near places and its pairs (#1249, #2829). */
   merge_group?: MergeGroupRow | null;
   /**
@@ -310,6 +313,7 @@ export function queueItemOf(row: QueueRow, { admin = false }: { admin?: boolean 
     site_points: row.site_points,
     approximate_points: row.approximate_points,
     find_proposals: row.find_proposals,
+    successor_proposals: row.successor_proposals,
     merge_group: row.merge_group && mergeGroupOf(row.merge_group, admin),
     pin_question: row.pin_question && {
       ...row.pin_question,

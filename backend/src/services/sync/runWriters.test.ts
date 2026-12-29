@@ -101,6 +101,7 @@ const OUTSIDE: Record<string, string> = {
   'heldProposalPointer.ts:pointHeldProposalAt': 'names the run whose held change a curator is asked about (ADR-0037)',
   'heldProposalPointer.ts:clearPartsProposal': 'names the run whose held change a curator is asked about (ADR-0037)',
   'pinQuestion.ts:writePinQuestions': 'the question to a curator itself (#1367)',
+  'successorProposals.ts:proposeStatedSuccessors': 'the question to a curator itself: every pair a source states waits (#3022, ADR-0225 decision 21)',
 
   'experienceUpsert.ts:writeOwnOutline': VIEW,
   'archaeology/refusedOutlines.ts:writeRefusedOutlines': VIEW,

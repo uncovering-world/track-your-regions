@@ -139,14 +139,15 @@ describe('queryQueueKeys', () => {
     // (#1264) —, component items (#1272), near places with similar names
     // (#1249), pin questions (#1367), visit questions (#1770), and roughly
     // placed components with a hint (#1853) and with none (#1903), and sites a run
-    // proposed finds for (#2304), places whose dates a run held back (#2649), closures and seasons
+    // proposed finds for (#2304), gone places with a successor proposed (#3022), by the gone place
+    // and by the one in its stead, places whose dates a run held back (#2649), closures and seasons
     // OpenStreetMap proposes (#2649), places the series check asks about (#2126) and points near a
     // border (#2999). The scope
     // CTE's own join reads `r.parent_region_id = s.id`, so it is not counted here, and dropping the
     // predicate from one branch fails this. Hand placements are scoped by
     // each asked row (#2652), below.
     expect(lastCall()[0].match(/JOIN curator_scoped_regions s ON s\.id = er\.region_id/g))
-      .toHaveLength(20);
+      .toHaveLength(22);
   });
 
   it('dates near places by the newest proposal, files a group on one card and scopes it by either place of a pair (#1249, #2829)', async () => {
@@ -197,7 +198,7 @@ describe('queryQueueKeys', () => {
     expect(KIND_RANK['approximate-unhinted']).toBe(KIND_RANK['approximate-points'] + 1);
   });
 
-  it('files a site a run proposed finds for next to last, dated by its newest proposal and under no run (#2304)', async () => {
+  it('files a site a run proposed finds for after the roughly placed components, dated by its newest proposal and under no run (#2304)', async () => {
     await queryQueueKeys(base);
     const [sql] = lastCall();
     const finds = between(sql, "SELECT 'find-sites'", ', searched AS (');
@@ -207,7 +208,18 @@ describe('queryQueueKeys', () => {
     // The finds the place's dialog asks about, and only on a place they may come from.
     expect(finds).toContain(linkableFindSql('t'));
     expect(finds).toContain(mayBeFindOriginSql('e'));
-    expect(KIND_RANK['find-sites']).toBe(KIND_RANK['held-periods'] - 1);
+    expect(KIND_RANK['find-sites']).toBe(KIND_RANK['approximate-unhinted'] + 1);
+  });
+
+  it('files what Wikidata says replaced a place after the finds, on the gone place, scoped by both places (#3022)', async () => {
+    await queryQueueKeys(base);
+    const asked = between(lastCall()[0], "SELECT 'successors'", "SELECT 'held-periods'");
+    expect(asked).toContain(`'successors', ${KIND_RANK.successors}, e.id, e.name, array_agg(DISTINCT m.source_id), NULL::int, max(rel.proposed_at)`);
+    expect(asked).toContain("rel.relation = 'replaced_by' AND rel.state = 'proposed'");
+    expect(asked).toContain('er.experience_id = e.id');
+    expect(asked).toContain('er.experience_id = rel.to_id');
+    expect(KIND_RANK.successors).toBe(KIND_RANK['find-sites'] + 1);
+    expect(KIND_RANK.successors).toBe(KIND_RANK['held-periods'] - 1);
   });
 
   it('files the places whose dates a run held back after the finds, under no run (#2649)', async () => {

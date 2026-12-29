@@ -26,6 +26,7 @@ import { UnplacedWorkCard } from './unplacedWork.js';
 import { BorderAsk } from './borderAsk.js';
 import { MergeGroup } from './mergeGroup.js';
 import { PastSite, Period } from './periods.js';
+import { SuccessorProposal } from './replacement.js';
 import { PartsAnItemHolds } from './parts.js';
 import { SitePoint } from './sitePoint.js';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
@@ -522,7 +523,7 @@ export const HeritageFacts = z.strictObject({
 }).describe('What the List says of a World Heritage Site, as its run wrote it (#2648).');
 export type HeritageFacts = z.infer<typeof HeritageFacts>;
 
-export const ReviewQueueItem = z.strictObject({
+const queueItem = z.strictObject({
   id: z.number().int(),
   external_id: z.string(),
   name: z.string(),
@@ -662,6 +663,9 @@ export const ReviewQueueItem = z.strictObject({
     'How many finds a run proposed for this site from their own points that no curator has answered (#2304).'
     + ' `find-sites` items only; the questions are the place dialog\'s, read by `GET /:id/find-links`.',
   ),
+  successor_proposals: z.array(SuccessorProposal).nullable().optional().describe(
+    'What Wikidata says stands where this place stood, unanswered (#3022). `successors` items only.',
+  ),
   merge_group: MergeGroup.nullable().optional().describe(
     'What this card asks about near places: the group of near places it is the lowest id of (#2829), and the pairs one item'
     + ' proposes that it is the kind\'s place of (#2126). `merge-proposals` items only.',
@@ -679,6 +683,14 @@ export const ReviewQueueItem = z.strictObject({
     + ' a type its kind exempts, a place holding a work a reader is shown, a place with no point, or a card about no membership.',
   ),
 }).describe('An object waiting on a curator, or one a curator can take a verdict back from.');
+/**
+ * The item's schema under a name: the answer holds a list of it for each kind of question, and
+ * written out for each it is longer than the compiler will write a type.
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- the name is the point: a type alias is written out in full
+export interface ReviewQueueItemSchema extends QueueItemShape {}
+type QueueItemShape = typeof queueItem;
+export const ReviewQueueItem: ReviewQueueItemSchema = queueItem;
 export type ReviewQueueItem = z.infer<typeof ReviewQueueItem>;
 
 export const QueueOrderEntry = z.strictObject({
@@ -758,6 +770,7 @@ export const ReviewQueue = z.strictObject({
   unplacedWorks: z.array(UnplacedWorkCard).describe('Famous works no place is known to show, each asked where it is shown (#1751). About no place, so they carry none of the facts of the cards beside them.'),
   approximatePoints: z.array(ReviewQueueItem).describe('Serial sites whose components the World Heritage list placed only roughly (#1853).'),
   approximateUnhinted: z.array(ReviewQueueItem).describe('Serial sites with a component the World Heritage list placed only roughly and nothing says where else it may stand (#1903): kept or placed by hand.'),
+  successors: z.array(ReviewQueueItem).describe('Places Wikidata says another stands in the stead of, that no curator has answered (#3022).'),
   findSites: z.array(ReviewQueueItem).describe('Sites a run proposed finds for, from the finds\' own points, that no curator has answered (#2304).'),
   arrivals: z.array(ReviewQueueItem),
   held: z.array(ReviewQueueItem),

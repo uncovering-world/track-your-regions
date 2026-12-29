@@ -81,6 +81,7 @@ import { handPlacementScopeSql, handPlacementsKeysSql } from './handPlacements.j
 import { timeProposalsKeysSql } from './timeProposalPredicates.js';
 import { seriesQuestionsKeysSql } from './seriesQuestionPredicates.js';
 import { borderAsksKeysSql } from './borderAskPredicates.js';
+import { successorsKeysSql } from './reviewQueueSuccessors.js';
 import { unplacedWorksKeysSql } from './unplacedWorkPredicates.js';
 import { placeViewSourcesSql } from '../../db/sourceViews.js';
 import { KEPT_KEYS, freshAdminKeys } from './reviewQueueKept.js';
@@ -100,7 +101,8 @@ import { isReadOnlyPreview } from '../../config/previewMode.js';
  * place is as a curator left it, and the question is whether that answer still
  * stands. Last, a place a kind offers that few witnesses vouch for and Jev
  * reads as nothing to see (#1770): a suggestion, which a curator confirms or
- * turns down, about a place no source disputes. After it, a closure or a season
+ * turns down, about a place no source disputes. After it, what Wikidata says
+ * replaced a place (#3022): both cards are right without it. Then a closure or a season
  * OpenStreetMap's opening hours propose (#2649): readers see nothing of it
  * until a curator says yes. Then a hand placement an edit of a world view
  * moved (#2652): readers find the place where the edit put it meanwhile. Last,
@@ -113,8 +115,8 @@ import { isReadOnlyPreview } from '../../config/previewMode.js';
 export const KIND_RANK: Record<QueueKind, number> = {
   conflict: 1, sources: 2, waiting: 3, withdrawn: 4, refused: 5, missing: 6, 'component-items': 7,
   'merge-proposals': 8, 'pin-question': 9, 'visit-question': 10, 'approximate-points': 11, 'approximate-unhinted': 12,
-  'find-sites': 13, 'held-periods': 14, 'time-proposals': 15, 'hand-placements': 16,
-  'series-questions': 17, 'border-asks': 18, 'unplaced-works': 19,
+  'find-sites': 13, successors: 14, 'held-periods': 15, 'time-proposals': 16, 'hand-placements': 17,
+  'series-questions': 18, 'border-asks': 19, 'unplaced-works': 20,
 };
 
 // The words a `kind` chip may carry, and the only ones, are `QUEUE_KINDS` and
@@ -981,6 +983,7 @@ function liveKeysSql(isAdmin: boolean, bind: (value: unknown) => string): string
     UNION ALL${approximatePointsKeysSql(membershipScopeFilter, true)}
     UNION ALL${approximatePointsKeysSql(membershipScopeFilter, false)}
     UNION ALL${findSitesKeysSql(membershipScopeFilter)}
+    UNION ALL${successorsKeysSql(KIND_RANK.successors, placeId => queueScopeSql(isAdmin, 'm.source_id', placeId))}
     UNION ALL${heldPeriodsKeysSql(KIND_RANK['held-periods'], membershipScopeFilter)}
     UNION ALL${timeProposalsKeysSql(KIND_RANK['time-proposals'], membershipScopeFilter)}
     UNION ALL${handPlacementsKeysSql(KIND_RANK['hand-placements'], handPlacementScopeSql(isAdmin))}

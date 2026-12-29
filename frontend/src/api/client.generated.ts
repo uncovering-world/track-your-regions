@@ -6573,6 +6573,7 @@ export const ReviewQueueItemKind = {
   'approximate-points': 'approximate-points',
   'approximate-unhinted': 'approximate-unhinted',
   'find-sites': 'find-sites',
+  successors: 'successors',
   'held-periods': 'held-periods',
   'time-proposals': 'time-proposals',
   'hand-placements': 'hand-placements',
@@ -7670,6 +7671,38 @@ export interface ApproximatePoint {
   hints: ApproximatePointHint[];
   /** Whether a curator has asked the full OpenStreetMap for its namesakes with its place's name and coordinate as they are (#2243). */
   namesAsked: boolean;
+}
+
+/**
+ * *Structure replaced by*, on the gone place's item, or *structure replaces*, on its successor's.
+ */
+export type SuccessorProposalProperty = typeof SuccessorProposalProperty[keyof typeof SuccessorProposalProperty];
+
+
+export const SuccessorProposalProperty = {
+  P167: 'P167',
+  P1398: 'P1398',
+} as const;
+
+export interface SuccessorProposal {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  /** When it first stood, null where that is not known. */
+  from: EndDay | null;
+  /** When it last stopped standing, null where it stands or the day is not known. */
+  until: EndDay | null;
+  /** The kind it is shown under, null where it is shown under none. */
+  kind_id: number | null;
+  /** The regions a link to it is built from (ADR-0042). */
+  regions: ExperienceRegionRef[];
+  /** *Structure replaced by*, on the gone place's item, or *structure replaces*, on its successor's. */
+  property: SuccessorProposalProperty;
+  /** The Wikidata item the statement is on. */
+  item: string;
 }
 
 /**
@@ -8855,6 +8888,8 @@ export interface ReviewQueueItem {
   approximate_points?: ApproximatePoint[] | null;
   /** How many finds a run proposed for this site from their own points that no curator has answered (#2304). `find-sites` items only; the questions are the place dialog's, read by `GET /:id/find-links`. */
   find_proposals?: number | null;
+  /** What Wikidata says stands where this place stood, unanswered (#3022). `successors` items only. */
+  successor_proposals?: SuccessorProposal[] | null;
   /** What this card asks about near places: the group of near places it is the lowest id of (#2829), and the pairs one item proposes that it is the kind's place of (#2126). `merge-proposals` items only. */
   merge_group?: MergeGroup | null;
   /** `pin-question` items only (#1367). */
@@ -8928,6 +8963,7 @@ export const QueueKind = {
   'approximate-points': 'approximate-points',
   'approximate-unhinted': 'approximate-unhinted',
   'find-sites': 'find-sites',
+  successors: 'successors',
   'held-periods': 'held-periods',
   'time-proposals': 'time-proposals',
   'hand-placements': 'hand-placements',
@@ -8982,6 +9018,7 @@ export const QueueFacetsKindItemKind = {
   'approximate-points': 'approximate-points',
   'approximate-unhinted': 'approximate-unhinted',
   'find-sites': 'find-sites',
+  successors: 'successors',
   'held-periods': 'held-periods',
   'time-proposals': 'time-proposals',
   'hand-placements': 'hand-placements',
@@ -9131,6 +9168,8 @@ export interface ReviewQueue {
   approximatePoints: ReviewQueueItem[];
   /** Serial sites with a component the World Heritage list placed only roughly and nothing says where else it may stand (#1903): kept or placed by hand. */
   approximateUnhinted: ReviewQueueItem[];
+  /** Places Wikidata says another stands in the stead of, that no curator has answered (#3022). */
+  successors: ReviewQueueItem[];
   /** Sites a run proposed finds for, from the finds' own points, that no curator has answered (#2304). */
   findSites: ReviewQueueItem[];
   arrivals: ReviewQueueItem[];
@@ -9250,6 +9289,7 @@ export const ReviewAnswerBodyRowsItemKind = {
   'approximate-points': 'approximate-points',
   'approximate-unhinted': 'approximate-unhinted',
   'find-sites': 'find-sites',
+  successors: 'successors',
   'held-periods': 'held-periods',
   'time-proposals': 'time-proposals',
   'hand-placements': 'hand-placements',

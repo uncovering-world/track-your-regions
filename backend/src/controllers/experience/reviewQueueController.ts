@@ -41,6 +41,7 @@ import { querySeriesQuestions } from './seriesQuestions.js';
 import { queryUnplacedWorks } from './unplacedWorks.js';
 import { queryBorderAsks } from './borderAsks.js';
 import { queryFindSites } from './reviewQueueFindSites.js';
+import { querySuccessors } from './reviewQueueSuccessors.js';
 import { queryApproximatePoints } from './reviewQueueApproximatePoints.js';
 import { queryConflicts } from './reviewQueueConflicts.js';
 import {
@@ -538,6 +539,11 @@ export async function getReviewQueue(
   // site; its questions are the place dialog's, which the card reads itself.
   const findSitesIds = idsOf('find-sites');
   const findSitesRead = hydrate(findSitesIds, () => queryFindSites(findSitesIds));
+  // A place Wikidata says another stands in the stead of (#3022), one card per gone place.
+  const successorsIds = idsOf('successors');
+  const successorsRead = hydrate(successorsIds, () => querySuccessors(
+    successorsIds, userId, placeId => queueScopeSql(isAdmin, 'm.source_id', placeId),
+  ));
   // A list of a place's periods a run held back for a curator (#2649), one card per list.
   const heldPeriodsIds = idsOf('held-periods');
   const heldPeriodsRead = hydrate(heldPeriodsIds, () => queryHeldPeriods(
@@ -686,11 +692,11 @@ export async function getReviewQueue(
   // Every page's cards at once: each kind's statement is its own (#2719).
   const [
     missing, refused, conflicts, sources, componentItems, mergeProposals, pinQuestions, visitQuestions,
-    approximatePoints, approximateUnhinted, findSites, heldPeriods, timeProposals, handPlacements, seriesQuestions,
+    approximatePoints, approximateUnhinted, findSites, successors, heldPeriods, timeProposals, handPlacements, seriesQuestions,
     borderAsks, arrivals, held, contents, withdrawn, unplacedWorks,
   ] = await Promise.all([
     missingRead, refusedRead, conflictsRead, sourcesRead, componentItemsRead, mergeProposalsRead,
-    pinQuestionsRead, visitQuestionsRead, approximatePointsRead, approximateUnhintedRead, findSitesRead,
+    pinQuestionsRead, visitQuestionsRead, approximatePointsRead, approximateUnhintedRead, findSitesRead, successorsRead,
     heldPeriodsRead, timeProposalsRead, handPlacementsRead, seriesQuestionsRead, borderAsksRead, arrivalsRead, heldRead,
     // A famous work no place is known to show (#1751): about no place, so no card of one.
     contentsRead, withdrawnRead, queryUnplacedWorks(idsOf('unplaced-works')),
@@ -725,6 +731,7 @@ export async function getReviewQueue(
     approximatePoints: cards(approximatePoints, isAdmin),
     approximateUnhinted: cards(approximateUnhinted, isAdmin),
     findSites: cards(findSites, isAdmin),
+    successors: cards(successors, isAdmin),
     arrivals: cards(arrivals, isAdmin),
     held: cards(held, isAdmin),
     contents: cards(contents, isAdmin),
@@ -766,7 +773,7 @@ export async function getReviewQueue(
 /** Every list of cards the page answers, each of which carries `crowding`. */
 const QUEUE_CARD_LISTS = [
   'missing', 'refused', 'keptOut', 'conflicts', 'sources', 'componentItems', 'mergeProposals', 'pinQuestions',
-  'visitQuestions', 'heldPeriods', 'timeProposals', 'handPlacements', 'seriesQuestions', 'borderAsks', 'approximatePoints', 'approximateUnhinted', 'findSites', 'arrivals', 'held',
+  'visitQuestions', 'heldPeriods', 'timeProposals', 'handPlacements', 'seriesQuestions', 'borderAsks', 'approximatePoints', 'approximateUnhinted', 'findSites', 'successors', 'arrivals', 'held',
   'contents', 'withdrawn',
   'answeredWithdrawals', 'refusedParts',
 ] as const;

@@ -24,6 +24,7 @@
  * | approximate-points | refused: where a component stands is read off its card's map | refused, the same | — |
  * | approximate-unhinted | refused, as approximate-points | refused, the same | — |
  * | find-sites | refused: where a find comes from is read one find at a time | refused, the same | — |
+ * | successors | refused: what replaced a place is read one pair at a time | refused, the same | — |
  * | held-periods | refused: a place's dates are read off its card, one list at a time | refused, the same | — |
  * | time-proposals | refused: a closure's end or a season's months is completed on its card | refused, the same | — |
  * | hand-placements | refused: where a record goes is a region chosen on its card | refused, the same | — |
@@ -139,6 +140,8 @@ export async function answerRow(
     // A find's point says where it comes from, what a painting shows or where a
     // lost original stood: each is read on its own, never a batch's verdict (#2304).
     case 'find-sites': return refused(409, 'Where a find comes from is answered on its card, one find at a time');
+    // Whether one place stands in another's stead is read off both, one pair at a time (#3022).
+    case 'successors': return refused(409, 'What replaced a place is answered on its card, one place at a time');
     // A place's time is a date and a word read off its card, never a batch's verdict (#2649).
     case 'held-periods': return refused(409, "A place's dates are answered on their card, one list at a time");
     // A closure's end or a season's months is a curator's completion of what
