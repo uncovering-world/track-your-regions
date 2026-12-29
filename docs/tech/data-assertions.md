@@ -774,9 +774,11 @@ it, so a row holding a picture the product draws and no credit is a picture
 displayed with nobody named. It asks every table that holds one — objects, works
 and, since #1270, a component's own picture (holder `part`), which is its part's
 row's (ADR-0156 decision 3) and whose held credit rides in its site's contents
-record under its line's reference the way a work's does in its museum's.
-`picture-the-product-may-not-show` asks objects and works, a part's
-picture among the objects'. It asks nothing about lifecycle: the curation
+record under its line's reference the way a work's does in its museum's. A
+museum's own copy of a print (#1733, holder `copy`) has its picture and its
+credit on the link between the two, and no gate holds that credit.
+`picture-the-product-may-not-show` asks objects, works and the same copies, a
+part's picture among the objects'. It asks nothing about lifecycle: the curation
 screens show pending rows to curators, and working on the catalogue rather than
 publishing it does not change whose photograph it is.
 
