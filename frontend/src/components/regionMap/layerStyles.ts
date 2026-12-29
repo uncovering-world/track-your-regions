@@ -122,19 +122,28 @@ export function regionFillPaint(selectedId: number | undefined, c: MapTokens = M
   };
 }
 
+const FAR = 3.5;
+const NEAR = 4.7;
+const BAND_WIDTH: ExpressionSpecification = ['interpolate', ['linear'], ['zoom'], 2, 1.2, FAR, 1.3, NEAR, 3.4, 6, 4.5];
+const BAND_BLUR: ExpressionSpecification = ['interpolate', ['linear'], ['zoom'], FAR, 0.2, NEAR, 0.8];
+const bandColour = (c: MapTokens): ExpressionSpecification => ['interpolate', ['linear'], ['zoom'], FAR, c.been, NEAR, c.wash];
+const bandOpacity = (of: (counted: number) => number | ExpressionSpecification): ExpressionSpecification =>
+  ['interpolate', ['linear'], ['zoom'], FAR, of(0.9), NEAR, of(COUNTED_BAND)];
+
 /**
  * A deeper band of the visit's green along its border, as an atlas tints a country's edge: the
  * fill inside can then stay light enough for the relief. It lies on the border, not inside it: moved
  * in by half its width it would turn every islet narrower than that into a star. A visited region only,
  * since round every country the bands of a fjord coast or an archipelago run together into blots.
+ *
+ * On a continent or the globe a small region is little but its border, so there the band is a thin sharp
+ * line of the deeper green, and by the zoom of a country it has widened into the wash (#3695).
  */
-const BAND_WIDTH: ExpressionSpecification = ['interpolate', ['linear'], ['zoom'], 2, 1.4, 6, 4.5];
-
 export const visitedBandPaint = (c: MapTokens = MAP.light): LinePaint => ({
-  'line-color': c.wash,
+  'line-color': bandColour(c),
   'line-width': BAND_WIDTH,
-  'line-blur': 0.8,
-  'line-opacity': ['case', COUNTED, COUNTED_BAND, ['any', SOMEWHERE, HOLDS], 0.24, 0],
+  'line-blur': BAND_BLUR,
+  'line-opacity': bandOpacity(counted => ['case', COUNTED, counted, ['any', SOMEWHERE, HOLDS], 0.24, 0]),
 });
 
 /** The name the map asks for the watercolour's picture by, one for each theme's pigment. */
@@ -155,7 +164,12 @@ export const countedHullPaint = (overShading: boolean, c: MapTokens = MAP.light)
 
 /** The band of a counted region drawn from tiles of its own, as `visitedBandPaint` draws one of the open level. */
 export const countedBandPaint = (c: MapTokens = MAP.light): LinePaint => ({
-  'line-color': c.wash, 'line-width': BAND_WIDTH, 'line-blur': 0.8, 'line-opacity': COUNTED_BAND,
+  'line-color': bandColour(c), 'line-width': BAND_WIDTH, 'line-blur': BAND_BLUR, 'line-opacity': bandOpacity(counted => counted),
+});
+
+/** The edge of bare land under that band on the map of the world, without which the band is lost where the shading is deepest. */
+export const visitedEdgePaint = (c: MapTokens = MAP.light): LinePaint => ({
+  'line-color': c.land, 'line-width': 3, 'line-opacity': ['interpolate', ['linear'], ['zoom'], FAR, ['case', COUNTED, 0.9, 0], NEAR, 0],
 });
 
 /** How strong a border is, `rest` being one nothing is said about. */
