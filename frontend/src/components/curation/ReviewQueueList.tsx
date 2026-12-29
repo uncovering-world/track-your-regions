@@ -47,6 +47,7 @@ const KIND_HEADING: Record<RowKind, string> = {
   'approximate-points': 'Components the World Heritage list placed only roughly — where are they?',
   'approximate-unhinted': 'Components placed only roughly that nothing says more about — keep or place them',
   'find-sites': 'Finds that may come from these places — are they from here?',
+  successors: 'Places that no longer stand: is this what stands there now?',
   'held-periods': 'Places whose dates a source reads otherwise',
   'time-proposals': 'Places OpenStreetMap says are closed or open only in some months',
   'hand-placements': 'Places placed by hand in a region an admin changed',

@@ -151,7 +151,7 @@ const WHC_ID = /^[1-9]\d*(?:bis|ter)?$/;
 
 /** A Wikidata property as the card says it: its English label, then its id. */
 const PROPERTY_WORDS: Record<string, string> = {
-  P17: 'country', P18: 'image', P31: 'instance of', P84: 'architect', P138: 'named after', P170: 'creator',
+  P17: 'country', P167: 'structure replaced by', P1398: 'structure replaces', P18: 'image', P31: 'instance of', P84: 'architect', P138: 'named after', P170: 'creator',
   P180: 'depicts', P195: 'collection', P276: 'location', P547: 'commemorates', P571: 'inception', P625: 'coordinates',
   P576: 'dissolved, abolished or demolished', P793: 'significant event', P3999: 'date of official closure', P582: 'end time',
   P856: 'official website', P921: 'main subject',
@@ -188,7 +188,7 @@ function statementWords(statement: string): string {
 const UNESCO_TEXT_CREDIT = 'UNESCO World Heritage Centre, CC BY-SA 4.0';
 
 /** An item's Wikidata page, at the statement where one is named. */
-function wikidataPage(item: string, property: string | null | undefined): string {
+export function wikidataPage(item: string, property: string | null | undefined): string {
   const page = `https://www.wikidata.org/wiki/${item}`;
   return property ? `${page}#${property}` : page;
 }

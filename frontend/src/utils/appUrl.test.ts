@@ -299,7 +299,7 @@ describe('review address', () => {
         waiting: 'waiting:11586', withdrawn: 'withdrawn:5', 'component-items': 'component-items:6',
         'merge-proposals': 'merge-proposals:7', 'pin-question': 'pin-question:8', 'visit-question': 'visit-question:9',
         'approximate-points': 'approximate-points:10', 'approximate-unhinted': 'approximate-unhinted:11',
-        'find-sites': 'find-sites:12', 'held-periods': 'held-periods:939', 'time-proposals': 'time-proposals:13575',
+        'find-sites': 'find-sites:12', successors: 'successors:14', 'held-periods': 'held-periods:939', 'time-proposals': 'time-proposals:13575',
         'hand-placements': 'hand-placements:4412', 'series-questions': 'series-questions:13534',
         'border-asks': 'border-asks:37657', 'unplaced-works': 'unplaced-works:-5',
       };

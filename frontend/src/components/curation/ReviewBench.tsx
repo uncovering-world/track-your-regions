@@ -17,6 +17,7 @@ import { PinQuestionCard } from './PinQuestionCard';
 import { VisitQuestionCard } from './VisitQuestionCard';
 import { ApproximatePointsCard } from './ApproximatePointsCard';
 import { FindSitesCard } from './FindSitesCard';
+import { SuccessorsCard } from './SuccessorsCard';
 import { HeldPeriodCard } from './HeldPeriodCard';
 import { lazyChunk } from '../../utils/lazyChunk';
 import { ChunkBoundary } from '../shared/ChunkBoundary';
@@ -65,6 +66,7 @@ const KIND_NOTE: Record<RowKind, string> = {
   'approximate-points': 'World Heritage components the list places only roughly, with hints of where they stand.',
   'approximate-unhinted': 'World Heritage components the list places only roughly, with nothing else saying where they stand.',
   'find-sites': 'Finds a museum holds whose own point stands on this place.',
+  successors: '',
   'held-periods': 'Places whose dates a source reads otherwise than readers see them.',
   'time-proposals': '',
   'hand-placements': '',
@@ -186,6 +188,7 @@ function BenchCard({ row, onDone, onSkip }: { row: QueueRow; onDone: (message?: 
       {row.kind === 'pin-question' && row.items && <PinQuestionCard items={row.items} onDone={onDone} />}
       {row.kind === 'visit-question' && row.items && <VisitQuestionCard items={row.items} onDone={onDone} />}
       {row.kind === 'find-sites' && row.item && <FindSitesCard item={row.item} onDone={onDone} />}
+      {row.kind === 'successors' && row.item && <SuccessorsCard item={row.item} onDone={onDone} />}
       {row.kind === 'held-periods' && row.items && <HeldPeriodCard items={row.items} onDone={onDone} onSkip={onSkip} />}
       {row.kind === 'time-proposals' && row.items && <TimeProposalCard items={row.items} onDone={onDone} onSkip={onSkip} />}
       {row.kind === 'hand-placements' && row.items && <HandPlacementCard items={row.items} onDone={onDone} onSkip={onSkip} />}
