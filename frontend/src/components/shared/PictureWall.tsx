@@ -1,6 +1,7 @@
 import { createContext, Fragment, use, useEffect, useRef, useState, type DOMAttributes, type ReactNode, type RefObject } from 'react';
 import { Box, ButtonBase } from '@mui/material';
 import type { ImageCredit } from '../../api/experiences';
+import { pictureEdge } from '../../theme/pictureEdge';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { ImageCreditLine } from './ImageCreditLine';
 import { drawnShape, inRow, keptWidth, PHOTO_GAP, photoRows, useRowsWidth } from './photoRows';
@@ -102,7 +103,7 @@ export function WallTile({ work, credit, height, onOpen, pointed, corner, childr
               loading="lazy"
               decoding="async"
               onError={() => setFailed(true)}
-              sx={{ display: 'block', width: '100%', height: '100%', objectFit: 'contain' }}
+              sx={[{ display: 'block', width: '100%', height: '100%', objectFit: 'contain', borderRadius: 1 }, pictureEdge]}
             />
           </ButtonBase>
         )}

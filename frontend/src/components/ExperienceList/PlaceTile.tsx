@@ -3,6 +3,7 @@ import { Box, ButtonBase, styled } from '@mui/material';
 import type { ListedPlace } from '../../utils/personRows';
 import { subscribeToHoverTarget, useHoverActions } from '../../hooks/useHoverContext';
 import { usePlaceCard } from '../../hooks/usePlaceCard';
+import { pictureEdge } from '../../theme/pictureEdge';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { preloadCardImage } from '../../utils/imagePreload';
 import { nameInKind } from '../../utils/placeKinds';
@@ -71,7 +72,7 @@ const Open = styled(ButtonBase)({
 
 const Photo = styled('img')(({ theme }) => ({
   display: 'block', width: '100%', objectFit: 'cover', objectPosition: '50% 20%',
-  backgroundColor: theme.palette.background.shade100,
+  backgroundColor: theme.palette.background.shade100, ...pictureEdge(theme),
 }));
 
 const TWO_LINES = { display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2, overflow: 'hidden', overflowWrap: 'anywhere' } as const;

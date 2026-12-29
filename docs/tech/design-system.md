@@ -70,7 +70,8 @@ A dialog never opens from a dialog. What a reader may want to send to somebody h
 
 ## Pictures
 
-- **In a wall** every tile is 4 : 3 and the picture fills it, held a little above its middle, where a tower keeps its top (`PlaceTile`).
+- **In a wall** every picture is as high as the rest of its row and keeps its own shape, within limits: a frame is never narrower than 0.66 of its height nor wider than twice it (`drawnShape`). Beyond them a place's picture is cut to the frame, held a little above its middle, where a tower keeps its top (`PlaceTile`), and a work is shown whole with room beside it (`WallTile`).
+- **Every picture shows where it ends**: a hairline inside its edge, or its frame's where a work leaves room, in the wall and on the place's page (`pictureEdge`). Without it the Melun Diptych, two panels on a white ground, reads on a white page as two works.
 - **On the place's own page** the picture is whole: the panel's width at most, 420 px high at most, nothing cut.
 - **Every picture has its credit** ([shared-frontend-patterns.md](shared-frontend-patterns.md), `ImageCreditLine`): the © on a small one, the line on a card, the whole credit under a large one.
 - **A place without a picture** is a row. No grey box, no drawing of a building in its stead.

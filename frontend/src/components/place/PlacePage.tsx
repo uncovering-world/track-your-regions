@@ -72,6 +72,7 @@ import { CardLocationList } from '../ExperienceList/CardLocationList';
 import type { LocationRowData } from '../ExperienceList/LocationRow';
 import { kindWordsOf } from './kindWords';
 import { cardAsksFinds, nameInKind } from '../../utils/placeKinds';
+import { pictureEdge } from '../../theme/pictureEdge';
 
 export interface PlacePageProps {
   experience: Experience;
@@ -443,7 +444,7 @@ function PlacePicture({ place, name, waits }: { place: Experience; name: string;
             alt={name}
             onLoad={() => setDrawnUrl(url)}
             onError={() => setFailedUrl(url)}
-            sx={{ display: 'block', maxWidth: '100%', maxHeight: PICTURE_HEIGHT, borderRadius: 1 }}
+            sx={[{ display: 'block', maxWidth: '100%', maxHeight: PICTURE_HEIGHT, borderRadius: 1 }, isDrawn && pictureEdge]}
           />
         )}
       </Box>
