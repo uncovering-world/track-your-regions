@@ -10,11 +10,24 @@ import { TickCircle } from './PlaceTick';
 /** A work as a wall shows it: a place's own holds more of it than a region's wall reads. */
 export type WallWork =
   & Pick<ExperienceTreasure, 'id' | 'name' | 'treasure_type' | 'artists' | 'attributed_artists' | 'artists_curated' | 'made' | 'image_url' | 'image_credit' | 'image_shape' | 'wikipedia_url'>
-  & Partial<Pick<ExperienceTreasure, 'found_at' | 'found_at_site' | 'from_site' | 'curated_fields'>>;
+  & Partial<Pick<ExperienceTreasure, 'found_at' | 'found_at_site' | 'from_site' | 'curated_fields' | 'pictured_copy'>>;
 
 /** What a work says of itself: its makers, then when it was made (`madeWords`) and what it is. */
 export const workLines = (work: WallWork): string[] =>
   [creatorsBrief(work.artists, work.attributed_artists, work.artists_curated), [madeWords(work.made), work.treasure_type].filter(Boolean).join(' · ')].filter((line): line is string => !!line);
+
+/** What a copy of the work is called: a print's impression, a bronze's cast. */
+const copyWord = (type: string): string => {
+  if (/cast|bronze|sculpt|statue/i.test(type)) return 'cast';
+  return /print|engraving|etching|woodcut|lithograph|mezzotint|aquatint|drypoint/i.test(type) ? 'impression' : 'copy';
+};
+
+/** That the picture is of another copy than the one in this museum (#1733), short for a tile or as a sentence; null where it is not. */
+export function otherCopyWords(work: WallWork, length: 'short' | 'whole'): string | null {
+  if (work.pictured_copy !== 'another') return null;
+  const word = copyWord(work.treasure_type);
+  return length === 'short' ? `Pictured: another ${word}` : `The picture shows another ${word} of this work, not the one in this museum.`;
+}
 
 export interface WorkProps<W extends WallWork = ExperienceTreasure> {
   work: W;
@@ -54,12 +67,14 @@ function WorkTick<W extends WallWork>({ work, seen, waits, onTick, onPicture = f
 
 /** Its name, as the way into it, and the line under it. */
 function WorkWords<W extends WallWork>({ work, onOpen, children }: Pick<WorkProps<W>, 'work' | 'onOpen' | 'children'>) {
+  const otherCopy = otherCopyWords(work, 'short');
   return (
     <>
       <Open data-work={work.id} onClick={() => onOpen(work)}>
         <Box sx={{ fontWeight: 600, lineHeight: 1.25, ...upTo(3) }}>{work.name}</Box>
         {/* Two lines, but where a maker is held by attribution: cut short, "Jan van Eyck and Hubert van Eyck (…" loses the word (ADR-0320). */}
         {workLines(work).map(line => <Box key={line} sx={{ typography: 'caption', color: 'text.secondary', lineHeight: 1.35, ...(work.attributed_artists.length === 0 && upTo(2)) }} title={line}>{line}</Box>)}
+        {otherCopy && <Box sx={{ typography: 'caption', color: 'text.secondary', lineHeight: 1.35, ...upTo(2) }}>{otherCopy}</Box>}
       </Open>
       <FindOriginLine content={work} />
       {children}

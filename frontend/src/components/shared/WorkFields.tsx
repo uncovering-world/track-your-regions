@@ -18,7 +18,7 @@ import type { MadeDate } from '../../api/experiences';
 import type { WorkToCorrect } from './workToCorrect';
 
 /** What the fields start from. */
-export type EditedWork = Pick<WorkToCorrect, 'name' | 'artists' | 'attributedArtists' | 'artistsCurated' | 'made' | 'imageUrl' | 'imageCredit'>;
+export type EditedWork = Pick<WorkToCorrect, 'name' | 'artists' | 'attributedArtists' | 'artistsCurated' | 'made' | 'imageUrl' | 'imageCredit' | 'ownCopyAt'>;
 
 export type Correction = { name?: string; artists?: string[]; attributedArtists?: string[]; made?: GivenMade | null; imageUrl?: string };
 
@@ -310,6 +310,11 @@ export function WorkFields({ form, work, adding = false }: { form: ReturnType<ty
             : 'A Wikimedia Commons file or a picture we host, or empty for none.'}
           slotProps={{ htmlInput: { maxLength: 1000 } }}
         />
+        {work.ownCopyAt && (
+          <Typography variant="caption" color="text.secondary">
+            {`This is the picture the other museums show. ${work.ownCopyAt} shows its own copy, which comes from Wikidata.`}
+          </Typography>
+        )}
         {/* The trimmed value, which is what the refusal beside it is asked and
             what Save sends. `extractImageUrl` does not trim, so a pasted address
             with a trailing space — off a wiki page, off a document — draws

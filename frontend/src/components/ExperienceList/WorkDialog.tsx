@@ -15,7 +15,7 @@ import { LazyTripsSection, LazyVisitDateLine } from '../shared/lazyVisitTrips';
 import { LIGHTBOX_WIDTH } from '../shared/PictureLightbox';
 import { workRowKey } from '../shared/visitRemovals';
 import { useReaderEdition } from '../shared/WikipediaArticleLink';
-import { workLines, type WallWork } from './WorkTile';
+import { otherCopyWords, workLines, type WallWork } from './WorkTile';
 
 interface WorkDialogProps<W extends WallWork> {
   /** The works of the list it was opened from, which it steps through. */
@@ -87,6 +87,7 @@ export function WorkDialog<W extends WallWork>({ works, total = works.length, wo
 /** The picture whole on a ground of one height, so stepping from a portrait to a landscape moves nothing under it. */
 function WorkPicture({ work }: { work: WallWork }) {
   const [failed, setFailed] = useState(false);
+  const otherCopy = otherCopyWords(work, 'whole');
   const url = extractImageUrl(work.image_url);
   const src = url ? toThumbnailUrl(url, LIGHTBOX_WIDTH) : '';
   if (!src) return <Box sx={{ height: 48, flexShrink: 0 }} />;
@@ -102,7 +103,10 @@ function WorkPicture({ work }: { work: WallWork }) {
       <Box sx={{ height: 'min(56vh, 620px)', bgcolor: 'background.shade100' }}>
         <Box component="img" src={src} alt={work.name} onError={() => setFailed(true)} sx={{ display: 'block', width: '100%', height: '100%', objectFit: 'contain' }} />
       </Box>
-      <Box sx={{ px: { xs: 2, sm: 3 }, pt: 0.5 }}><ImageCreditLine credit={work.image_credit} surface="full" /></Box>
+      <Box sx={{ px: { xs: 2, sm: 3 }, pt: 0.5 }}>
+        <ImageCreditLine credit={work.image_credit} surface="full" />
+        {otherCopy && <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>{otherCopy}</Typography>}
+      </Box>
     </Box>
   );
 }
