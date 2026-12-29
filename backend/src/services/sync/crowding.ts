@@ -50,18 +50,18 @@ export function measurableSql(alias: string): string {
  * the place by, or, where its own id is another list's (a World Heritage
  * site's number), the items the record names, and those it is known by
  * (`heritageKnownBy`). Those are found in the subset: without it a site
- * `waits`, and keeps what was measured last.
+ * and its parts `wait`, and keep what was measured last.
  */
 export async function measuredMemberships(subset: boolean): Promise<Array<{ id: number; qids: string[]; waits: boolean }>> {
-  const members = await pool.query<{ id: number; qids: string[]; heritage: boolean }>(
-    `SELECT m.id, m.source_id = ${WORLD_HERITAGE_SOURCE_ID} AS heritage, CASE WHEN ${measurableSql('m')} THEN ARRAY[m.external_id::text] ELSE m.wikidata_items::text[] END AS qids
+  const members = await pool.query<{ id: number; qids: string[] | null; heritage: boolean }>(
+    `SELECT m.id, (m.source_id = ${WORLD_HERITAGE_SOURCE_ID} OR m.whole_id IS NOT NULL) AS heritage, CASE WHEN ${measurableSql('m')} THEN ARRAY[m.external_id::text] ELSE m.wikidata_items::text[] END AS qids
        FROM ${MEMBERSHIPS} m
-      WHERE ${measurableSql('m')} OR cardinality(m.wikidata_items) > 0`,
+      WHERE ${measurableSql('m')} OR cardinality(m.wikidata_items) > 0 OR m.whole_id IS NOT NULL`,
   );
   const known = subset ? await heritageKnownBy() : null;
   return members.rows.map(({ id, qids, heritage }) => ({
-    id, qids: [...new Set([...qids, ...known?.get(id) ?? []])], waits: heritage && known === null,
-  }));
+    id, qids: [...new Set([...qids ?? [], ...known?.get(id) ?? []])], waits: heritage && known === null,
+  })).filter(row => row.waits || row.qids.length > 0);
 }
 
 /** Measure every membership with an item, then score the kinds that declare the rule and recount the catalogue. */

@@ -549,10 +549,13 @@ export async function searchExperiences(
         (lower(e.name) = lower($1) OR COALESCE(lower(e.article_name) = lower($1), false)) as name_is,
         -- How well known a place whose name contains the query is: a year's readers of its Wikipedia
         -- articles, as the last run counted them, by whichever kind counted the most. Null where nobody
-        -- could count them, and for a name that is only similar (#3759).
+        -- could count them, and for a name that is only similar (#3759). A site of several places is as well
+        -- known as the best known of them, whose own record counts those readers (#3814).
         CASE WHEN ${NAME_CONTAINS} THEN
-          (SELECT max(f.readers) FROM ${MEMBERSHIPS} fm JOIN ${FAME} f ON f.membership_id = fm.id
-            WHERE fm.experience_id = e.id AND f.readers_read_at IS NOT NULL) END AS readers
+          (SELECT max(f.readers)
+             FROM (SELECT e.id UNION ALL SELECT wl.leaf_id FROM whole_leaves wl WHERE wl.whole_id = e.id AND wl.offered) of(id)
+             JOIN ${MEMBERSHIPS} fm ON fm.experience_id = of.id JOIN ${FAME} f ON f.membership_id = fm.id
+            WHERE f.readers_read_at IS NOT NULL) END AS readers
       FROM experiences e
       ${rowKindJoinSql('e', 'em', 'ek', TODAY)}
       -- The name matches are alternatives to each other, not to the

@@ -10745,7 +10745,13 @@ Maggiore, and crowds out 51 more of its churches.
   site is named after it and has room for all of it, as Venice's lagoon has. A town its name holds
   counts for a cultural site of three hectares or more: San Gimignano's old town is known by San
   Gimignano, Speyer Cathedral is not known by Speyer. These are found in the Wikidata subset, so
-  without it a site keeps all it was measured at last, and the run's line says so.
+  without it a site and its parts keep all they were measured at last, and the run's line says so.
+- **What is of one part of a site is counted on that part** (#3814). An item Wikidata ties to the
+  site is of its nearest part where that stands within three kilometres of it, and what stands in
+  the circle round a part is that part's. The one part of a site is the site itself. So
+  `membership_fame` holds a reading of a part's own record in its whole, and a region's list ranks
+  the whole by its own reading and those of its parts there, the best of each signal (`listFameSql`):
+  the Great Spa Towns of Europe stand in the United Kingdom by Bath and in France by Vichy.
 - **A place holding works is always shown** ([ADR-0173](../decisions/0173-a-place-holding-works-is-never-crowded-out.md), #2245).
   A place that holds a work a reader is shown is never crowded out and takes none of the ten:
   the link is one the source still places, and neither it nor the work is unread

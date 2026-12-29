@@ -6,13 +6,14 @@
 
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { MEMBERSHIPS } from '../../db/membership.js';
+import { COMPONENT_SOURCE_ID, MEMBERSHIPS } from '../../db/membership.js';
 import { heritageKnownBy } from './heritageFame.js';
 
 const SITE = 939800;
 const INSIDE = 939801;
 const OUTSIDE = 939802;
-const PLACES = [SITE, INSIDE, OUTSIDE];
+const BESIDE = 939803;
+const PLACES = [SITE, INSIDE, OUTSIDE, BESIDE];
 const LISTING = 'Q939800001';
 const THING = 'Q939800002';
 const NAMESAKE = 'Q939800003';
@@ -52,6 +53,19 @@ const site = async (name: string, listed: { hectares?: number; criteria?: string
     [id, listed.hectares ?? null, listed.criteria ?? ['(ii)', '(iv)']],
   );
   return id;
+};
+
+/** A part of the site, `east` degrees from it: its record in the whole, and the leaf a reader is shown. */
+const part = async (id: number, east: number): Promise<number> => {
+  const point = `POINT(${LON + east} ${LAT})`;
+  await pool.query('INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_GeomFromText($3, 4326))', [id, `Part ${id}`, point]);
+  const { rows: [record] } = await pool.query<{ id: number }>(
+    `INSERT INTO ${MEMBERSHIPS} (experience_id, source_id, external_id, whole_id, reported_location, curation_state, published_at)
+     VALUES ($1, ${COMPONENT_SOURCE_ID}, $2, $3, ST_GeomFromText($4, 4326), 'auto', NOW()) RETURNING id`,
+    [id, `998797-${id}`, SITE, point],
+  );
+  await pool.query('INSERT INTO whole_leaves (whole_id, leaf_id, offered) VALUES ($1, $2, true) ON CONFLICT DO NOTHING', [SITE, id]);
+  return record.id;
 };
 
 /** The site drawn as a square, `half` degrees either side of its middle. */
@@ -185,14 +199,87 @@ describe('by whose readers a World Heritage Site is counted', () => {
     expect(await knownBy(id)).toEqual([]);
   });
 
-  it('looks round each part of a site shown by its parts, which share its area', async () => {
+  it('looks round each part of a site shown by its parts, which share its area, and counts what it finds on the part', async () => {
     const id = await site('Fixture centre', { hectares: 314 });
-    await place(INSIDE, 'Towers', 'Q939801001', { east: 0.03 });
-    await place(OUTSIDE, 'Towers', 'Q939802001', { east: 0.05 });
-    await pool.query('INSERT INTO whole_leaves (whole_id, leaf_id, offered) VALUES ($1, $2, true)', [SITE, INSIDE]);
-    expect(await knownBy(id)).toEqual(['Q939801001']);
+    const [near, far] = [await part(INSIDE, 0.03), await part(OUTSIDE, 0.05)];
+    await place(BESIDE, 'Towers', 'Q939803001', { east: 0.033 });
+    expect([await knownBy(near), await knownBy(far), await knownBy(id)]).toEqual([['Q939803001'], [], []]);
     // A route's parts are scattered over a country, and what stands near one is not the route's.
     await pool.query('UPDATE record_heritage_inscriptions SET area_ha = 20000 WHERE record_id = $1', [id]);
-    expect(await knownBy(id)).toEqual([]);
+    expect(await knownBy(near)).toEqual([]);
+  });
+
+  it('looks round the site itself while readers are shown none of its parts', async () => {
+    const id = await site('Fixture centre', { hectares: 314 });
+    await part(INSIDE, 0.03);
+    await pool.query('UPDATE whole_leaves SET offered = false WHERE leaf_id = $1', [INSIDE]);
+    await place(BESIDE, 'Towers', 'Q939803001', { east: 0.01 });
+    expect(await knownBy(id)).toEqual(['Q939803001']);
+  });
+
+  it('counts an item Wikidata ties to the site on the part it stands at, and on the site where it stands at none', async () => {
+    const id = await site('Fixture spa towns');
+    const [bath, vichy] = [await part(INSIDE, 1), await part(OUTSIDE, 5)];
+    await claim(LISTING, 'P527', THING);
+    await stands(THING, 1.01);
+    await claim(LISTING, 'P527', NAMESAKE);
+    await stands(NAMESAKE, 3);
+    expect([await knownBy(bath), await knownBy(vichy), await knownBy(id)]).toEqual([[THING], [], [NAMESAKE]]);
+  });
+
+  it('counts nothing on a part readers are not shown, nor counts it among the parts', async () => {
+    const id = await site('Fixture spa towns');
+    const [bath, vichy] = [await part(INSIDE, 1), await part(OUTSIDE, 5)];
+    await claim(LISTING, 'P527', THING);
+    await stands(THING, 5.01);
+    expect(await knownBy(vichy)).toEqual([THING]);
+    await pool.query('UPDATE whole_leaves SET offered = false WHERE leaf_id = $1', [OUTSIDE]);
+    expect([await knownBy(bath), await knownBy(vichy), await knownBy(id)]).toEqual([[], [], [THING]]);
+    // Bath is the only part shown now, so it is the site.
+    await pool.query("UPDATE wikidata_claims SET value = jsonb_set(value::jsonb, '{longitude}', to_jsonb($2::float8)) WHERE subject = $1 AND property = 'P625'", [THING, LON + 1]);
+    expect([await knownBy(bath), await knownBy(id)]).toEqual([[], [THING]]);
+  });
+
+  it('counts an item of several points on the part any of them stands at', async () => {
+    const id = await site('Fixture frontiers');
+    const [near, far] = [await part(INSIDE, 1), await part(OUTSIDE, 5)];
+    await claim(LISTING, 'P527', THING);
+    // The point nearest the site stands at no part of it.
+    await stands(THING, 0.5);
+    await stands(THING, 5.01);
+    expect([await knownBy(near), await knownBy(far), await knownBy(id)]).toEqual([[], [THING], []]);
+  });
+
+  it('looks round a part that has no record in the site, and counts it on the site', async () => {
+    const id = await site('Fixture centre', { hectares: 314 });
+    await part(INSIDE, 0.03);
+    await part(OUTSIDE, 0.05);
+    await pool.query('DELETE FROM source_records WHERE experience_id = $1', [INSIDE]);
+    await pool.query('INSERT INTO whole_leaves (whole_id, leaf_id, offered) VALUES ($1, $2, true) ON CONFLICT DO NOTHING', [SITE, INSIDE]);
+    await place(BESIDE, 'Towers', 'Q939803001', { east: 0.033 });
+    expect(await knownBy(id)).toEqual(['Q939803001']);
+  });
+
+  it('counts a part of two sites on its record in the site that is measured', async () => {
+    const id = await site('Fixture spa towns');
+    const [shared] = [await part(INSIDE, 1), await part(OUTSIDE, 5)];
+    // Another whole has the older record of the same place.
+    const other = await place(BESIDE, 'Towers', 'Q939803001', { east: 9 });
+    const { rows: [older] } = await pool.query<{ id: number }>(
+      `INSERT INTO ${MEMBERSHIPS} (id, experience_id, source_id, external_id, whole_id, curation_state, published_at)
+       SELECT MIN(r.id) - 1, $1, ${COMPONENT_SOURCE_ID}, '998796-1', $2, 'auto', NOW() FROM ${MEMBERSHIPS} r RETURNING id`, [INSIDE, BESIDE]);
+    expect(older.id).toBeLessThan(shared);
+    expect(other).toBeGreaterThan(older.id);
+    await claim(LISTING, 'P527', THING);
+    await stands(THING, 1.01);
+    expect([await knownBy(shared), await knownBy(older.id), await knownBy(id)]).toEqual([[THING], [], []]);
+  });
+
+  it('takes the only part of a site for the site', async () => {
+    const id = await site('Fixture centre with one part');
+    const only = await part(INSIDE, 0);
+    await claim(LISTING, 'P527', THING);
+    await stands(THING, 0.01);
+    expect([await knownBy(id), await knownBy(only)]).toEqual([[THING], []]);
   });
 });

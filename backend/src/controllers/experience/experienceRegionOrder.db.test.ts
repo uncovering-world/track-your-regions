@@ -139,15 +139,19 @@ describe("a region's list, cut", () => {
     return { id: experiences[0].id, fame: experiences[0].kinds?.[0].fame };
   };
 
-  it('takes a whole to be as well known as the best known of its parts', async () => {
+  it('takes a whole to be as well known as the best known of its parts in the region', async () => {
     await place(MUTIANYU, 'Mutianyu (fixture)', 'Archaeology', { readers: 9_000_000, score: 0.9 });
     // Nobody reads the item of the listing.
     await place(GREAT_WALL, 'The Great Wall (fixture)', 'Archaeology', { readers: 0, score: 0 });
-    const before = await first();
-    expect(before.id).toBe(MUTIANYU);
-    await pool.query("DELETE FROM experience_regions WHERE experience_id = $1", [MUTIANYU]);
+    expect((await first()).id).toBe(MUTIANYU);
+    const fameOf = async (id: number) => (await listed({})).experiences.find(row => row.id === id)?.kinds?.[0].fame;
+    const known = await fameOf(MUTIANYU);
     await pool.query('INSERT INTO whole_leaves (whole_id, leaf_id, offered) VALUES ($1, $2, true)', [GREAT_WALL, MUTIANYU]);
-    expect(await first()).toEqual({ id: GREAT_WALL, fame: before.fame });
+    expect(await fameOf(GREAT_WALL)).toBe(known);
+    // The Great Spa Towns of Europe are no better known in France for Bath, which stands in England.
+    await pool.query('DELETE FROM experience_regions WHERE experience_id = $1', [MUTIANYU]);
+    expect(await fameOf(GREAT_WALL)).toBeLessThan(known!);
+    expect((await first()).id).toBe(EIFFEL);
   });
 
   it('keeps a World Heritage Site above what few people know, though its item says nobody reads of it', async () => {

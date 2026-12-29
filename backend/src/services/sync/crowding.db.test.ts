@@ -6,15 +6,21 @@
 
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { KINDS, MEMBERSHIPS } from '../../db/membership.js';
+import { COMPONENT_SOURCE_ID, KINDS, MEMBERSHIPS } from '../../db/membership.js';
 import { measuredMemberships } from './crowding.js';
 
 const HERITAGE = 939700;
 const NO_ITEM = 939701;
 const ART = 939702;
-const PLACES = [HERITAGE, NO_ITEM, ART];
+const PARTS = [939703, 939704];
+const PLACES = [HERITAGE, NO_ITEM, ART, ...PARTS];
+const OWN = 'crowding-3814-';
 
-const clear = () => pool.query('DELETE FROM experiences WHERE id = ANY($1)', [PLACES]);
+const clear = async () => {
+  await pool.query('DELETE FROM whole_leaves WHERE whole_id = ANY($1)', [PLACES]);
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1)', [PLACES]);
+  await pool.query('DELETE FROM wikidata_claims WHERE starts_with(statement_id, $1)', [OWN]);
+};
 
 /** A place under its source's kind; answers the record and whether that kind has a crowding rule. */
 async function record(id: number, source: string, externalId: string, items: string[] | null) {
@@ -49,6 +55,30 @@ describe('the records whose readers are counted', () => {
     const work = await record(ART, 'Public art', 'Q939702001', null);
     const waits = new Map((await measuredMemberships(false)).map(member => [member.id, member.waits]));
     expect([waits.get(site.id), waits.get(work.id)]).toEqual([true, false]);
+  });
+
+  it('counts a part that names no item by the one Wikidata ties to its site there, and lets it wait with the site', async () => {
+    await record(HERITAGE, 'UNESCO World Heritage Sites', '999091', ['Q939700001']);
+    const parts: number[] = [];
+    // Two parts, a degree apart: the item stands at the first.
+    for (const [east, id] of PARTS.entries()) {
+      await pool.query("INSERT INTO experiences (id, name, location) VALUES ($1, 'Part', ST_SetSRID(ST_MakePoint(-20 + $2::int, 50), 4326))", [id, east]);
+      const { rows } = await pool.query<{ id: number }>(
+        `INSERT INTO ${MEMBERSHIPS} (experience_id, source_id, external_id, whole_id, curation_state, published_at)
+         VALUES ($1, ${COMPONENT_SOURCE_ID}, $2, $3, 'auto', NOW()) RETURNING id`, [id, `999091-${id}`, HERITAGE]);
+      parts.push(rows[0].id);
+      await pool.query('INSERT INTO whole_leaves (whole_id, leaf_id, offered) VALUES ($1, $2, true) ON CONFLICT DO NOTHING', [HERITAGE, id]);
+    }
+    const claim = (property: string, subject: string, item: string | null, value: object | string) => pool.query(
+      'INSERT INTO wikidata_claims (subject, property, statement_id, rank, value_item, value) VALUES ($1, $2, $3, 0, $4, $5)',
+      [subject, property, `${OWN}${property}`, item, JSON.stringify(value)]);
+    await claim('P527', 'Q939700001', 'Q939703001', 'Q939703001');
+    await claim('P625', 'Q939703001', null, { latitude: 50, longitude: -20, globe: 'http://www.wikidata.org/entity/Q2' });
+
+    expect(await itemsOf(parts[0])).toEqual(['Q939703001']);
+    expect(await itemsOf(parts[1])).toBeUndefined();
+    const waits = new Map((await measuredMemberships(false)).map(member => [member.id, member.waits]));
+    expect(parts.map(id => waits.get(id))).toEqual([true, true]);
   });
 
   it('leaves out a record that names no item', async () => {
