@@ -1377,6 +1377,50 @@ export type SyncLogDetailCopiesRead = ({
   datedBy: 'day' | 'month';
 })[] | null;
 
+export type SyncLogDetailLiveRequestsByHostItem = {
+  host: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  requests: number;
+};
+
+/**
+ * How many requests the run sent to outside services, without the steps after it. Null on a run from before it was kept, and on one a restart stopped.
+ */
+export type SyncLogDetailLiveRequests = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  total: number;
+  /**
+     * The most questions the run might ask Wikipedia, Commons and Wikidata's items (ADR-0303).
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  share: number;
+  /** Whether it asked them all and left something for the next run. */
+  stopped: boolean;
+  /** The most asked first. */
+  by_host: SyncLogDetailLiveRequestsByHostItem[];
+} | null;
+
+/**
+ * What the run's paid questions cost, the dearest model first; empty where it asked none. On the last run of a pass, with what the steps after the pass asked. Null as `live_requests` is.
+ */
+export type SyncLogDetailPaidQuestions = {
+  model: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  calls: number;
+  /** What the calls cost, in US dollars. */
+  usd: number;
+}[] | null;
+
 /**
  * One error a run recorded.
  */
@@ -1455,7 +1499,7 @@ export interface ComponentItems {
 }
 
 /**
- * One run of a source, with the errors it recorded.
+ * One run of a source, with the errors it recorded and what it asked and paid.
  */
 export interface SyncLogDetail {
   /**
@@ -1559,6 +1603,10 @@ export interface SyncLogDetail {
   copies_read: SyncLogDetailCopiesRead;
   error_details: SyncErrorDetail[] | null;
   component_items: ComponentItems | null;
+  /** How many requests the run sent to outside services, without the steps after it. Null on a run from before it was kept, and on one a restart stopped. */
+  live_requests: SyncLogDetailLiveRequests;
+  /** What the run's paid questions cost, the dearest model first; empty where it asked none. On the last run of a pass, with what the steps after the pass asked. Null as `live_requests` is. */
+  paid_questions: SyncLogDetailPaidQuestions;
 }
 
 export type SyncChangeChangeType = typeof SyncChangeChangeType[keyof typeof SyncChangeChangeType];

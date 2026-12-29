@@ -62,6 +62,7 @@ vi.mock('./missingDetection.js', () => ({
 import { orchestrateSync, getSyncStatus, cancelSync, isCancellable } from './syncOrchestrator.js';
 import { runningSyncs, type SyncProgress } from './types.js';
 import { mayAskLive, spendLiveRequest } from '../liveRequests.js';
+import { countPaidQuestions } from '../ai/paidQuestions.js';
 import { createSyncLog, updateSyncLog } from './syncUtils.js';
 import { recordSyncChanges } from './changeRecorder.js';
 import { restoreAdmission } from './admission.js';
@@ -138,13 +139,29 @@ describe('orchestrateSync', () => {
     });
 
     await orchestrateSync(makeConfig({ fetchItems }), null);
-    expect(runningSyncs.get(TEST_SOURCE_ID)?.statusMessage).toMatch(/Wikipedia and Commons were asked 50 times, the most this run may/);
+    expect(runningSyncs.get(TEST_SOURCE_ID)?.statusMessage).toMatch(/Wikipedia, Commons and Wikidata were asked 50 times, the most this run may/);
     expect(log.mock.calls.flat()).toContain('[Test Sync] Asked outside services 50 times: en.wikipedia.org 50; its share of 50 is spent, the rest is left for the next run');
 
     runningSyncs.clear();
     await orchestrateSync(makeConfig({ fetchItems, liveRequestsPerRun: 60 }), null);
     expect(runningSyncs.get(TEST_SOURCE_ID)?.liveRequests).toMatchObject({ total: 60, share: 60 });
     log.mockRestore();
+  });
+
+  it.each([['ends', false], ['fails', true]])('keeps what it asked and paid on its row when it %s (#3439)', async (_how, fails) => {
+    const fetchItems = vi.fn(async () => {
+      spendLiveRequest('https://en.wikipedia.org/w/api.php');
+      countPaidQuestions('jev-1.16.0', 2, 0.01);
+      if (fails) throw new Error('the source is down');
+      return { items: [], fetchedCount: 0 };
+    });
+
+    await orchestrateSync(makeConfig({ fetchItems }), null).catch(() => undefined);
+
+    expect(vi.mocked(updateSyncLog).mock.calls.at(-1)?.[2]).toMatchObject({
+      liveRequests: { total: 1, byHost: { 'en.wikipedia.org': 1 }, stopped: false },
+      paidQuestions: { 'jev-1.16.0': { calls: 2, usd: 0.01 } },
+    });
   });
 
   it('should propagate fetch errors as sync failures', async () => {

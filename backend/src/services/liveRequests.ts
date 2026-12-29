@@ -52,7 +52,7 @@ const running = new AsyncLocalStorage<RunTally>();
 /** A request the run did not send, its share being spent: never tried again in the same run. */
 export class LiveRequestsSpent extends Error {
   constructor(share: number) {
-    super(`The run has asked Wikipedia and Commons ${share} times, the most it may`);
+    super(`The run has asked Wikipedia, Commons and Wikidata ${share} times, the most it may`);
     this.name = 'LiveRequestsSpent';
   }
 }

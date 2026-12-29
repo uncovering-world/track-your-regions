@@ -9,6 +9,7 @@ import type { Maker } from '@tyr/shared/makers';
 import type { MadeDate } from '@tyr/shared/lifetime';
 import type { Operation } from '../operationProgress.js';
 import type { LiveRequests } from '../liveRequests.js';
+import type { PaidQuestions } from '../ai/paidQuestions.js';
 import type { UnreadWhy } from '../jev/askPairs.js';
 import type { FieldChange } from './changeSet.js';
 import type { LinkPeriod } from '../../db/linkPeriodsWriter.js';
@@ -75,6 +76,8 @@ export interface SyncProgress {
   visitQuestions?: VisitQuestionTally;
   /** What the run asked outside services, by host (`liveRequests.ts`); set as it ends. */
   liveRequests?: LiveRequests;
+  /** What the run's paid questions cost, by model (`ai/paidQuestions.ts`); set as it ends. */
+  paidQuestions?: PaidQuestions;
   /**
    * A model a step asked that its provider no longer serves (#3086), once one
    * answered so: the step, the AI Settings row its model is picked on (null

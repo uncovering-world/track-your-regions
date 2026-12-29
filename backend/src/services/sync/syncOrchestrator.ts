@@ -41,6 +41,7 @@ import type { SyncProgress, RunVerdict, ErrorDetail, SyncRunOptions } from './ty
 import { runningSyncs, isTerminalSyncStatus } from './types.js';
 import { passOf } from './passes.js';
 import { countingLiveRequests, liveRequestsOfRun, logLiveRequests } from '../liveRequests.js';
+import { countingPaidQuestions, paidQuestionsOfRun } from '../ai/paidQuestions.js';
 import type { LifetimeView } from './lifetimeWrites.js';
 import { readLifetimes } from './places/lifetime.js';
 import { followCuratorWorks } from './museum/curatorWorks.js';
@@ -256,7 +257,15 @@ export function orchestrateSync<T>(
   options: SyncRunOptions = {},
   pass?: PassSlot,
 ): Promise<void> {
-  return countingLiveRequests(() => runSource(config, triggeredBy, options, pass), config.liveRequestsPerRun);
+  return countingLiveRequests(
+    () => countingPaidQuestions(() => runSource(config, triggeredBy, options, pass)), config.liveRequestsPerRun,
+  );
+}
+
+/** What the run asked outside and paid for, put where its row and its closing line are written from. */
+function noteWhatItAsked(progress: SyncProgress): void {
+  progress.liveRequests = liveRequestsOfRun();
+  progress.paidQuestions = paidQuestionsOfRun();
 }
 
 async function runSource<T>(
@@ -439,7 +448,7 @@ async function runSource<T>(
     // run over here would let a poller see `running: false` over a row that
     // reads `running`.
     finishedStatus = finalStatus === 'failed' ? 'failed' : 'complete';
-    progress.liveRequests = liveRequestsOfRun();
+    noteWhatItAsked(progress);
     progress.statusMessage = completionMessage(progress, finalStatus, skipped);
 
     // Stopped before the close, so no progress write lands behind it.
@@ -457,6 +466,7 @@ async function runSource<T>(
     // the run non-terminal: `isSyncStillRunning` true forever, a spinner over a
     // finished run, and retries answered 409 until the cleanup timer fires.
     finishedStatus = progress.cancel ? 'cancelled' : 'failed';
+    noteWhatItAsked(progress);
     await progressWriter.close();
     await recordSyncFailure(
       config, progress, err, errorDetails, changes, changesRecorded, finishedStatus,

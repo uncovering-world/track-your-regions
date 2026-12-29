@@ -252,7 +252,7 @@ export interface SyncServiceConfig<T> {
    */
   lastStep?: (progress: SyncProgress) => Promise<void>;
   /**
-   * How often a run of this source may ask Wikipedia and Commons, where the
+   * How often a run of this source may ask Wikipedia, Commons and Wikidata, where the
    * fifty of every run (`LIVE_REQUESTS_PER_RUN`, ADR-0303) are not enough.
    */
   liveRequestsPerRun?: number;

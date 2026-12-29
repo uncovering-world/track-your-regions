@@ -12,6 +12,8 @@ import type { ComponentItems } from '../../api/responses/admin.js';
 import type { ClosedSyncStatus } from '@tyr/shared/runStatuses';
 import { pool } from '../../db/index.js';
 import type { CheckValue, ExperienceSyncLogsRow } from '../../db/schema.generated.js';
+import type { PaidQuestions } from '../ai/paidQuestions.js';
+import type { LiveRequests } from '../liveRequests.js';
 import {
   ORPHANED_RUN_MARKER,
   stoppedByRestartSql,
@@ -119,6 +121,15 @@ export async function writeClosingLine(logId: number, line: string): Promise<voi
   );
 }
 
+/**
+ * Put what a run's paid questions cost on its closed row again, once the steps
+ * after it have asked theirs (`afterRun`): `paid` is the run's and theirs together. A row no writer
+ * could close stays without, as every run a restart stopped does.
+ */
+export async function writePaidQuestions(logId: number, paid: PaidQuestions): Promise<void> {
+  await pool.query("UPDATE experience_sync_logs SET paid_questions = $2 WHERE id = $1 AND status <> 'running'", [logId, JSON.stringify(paid)]);
+}
+
 export interface SyncLogStats {
   fetched: number;
   created: number;
@@ -138,6 +149,10 @@ export interface SyncLogStats {
   withdrawalSkippedReason?: string | null;
   /** Why the admission sweep delisted nothing this run's rule would have (ADR-0024, #751). */
   admissionSweepSkippedReason?: string | null;
+  /** What the run asked outside services, by host (ADR-0303). */
+  liveRequests?: LiveRequests;
+  /** What its paid questions cost, by model. */
+  paidQuestions?: PaidQuestions;
 }
 
 /**
@@ -166,13 +181,17 @@ export async function updateSyncLog(
       total_filtered = $12,
       total_held = $13,
       withdrawal_skipped_reason = $14,
-      admission_sweep_skipped_reason = $15
+      admission_sweep_skipped_reason = $15,
+      live_requests = $16,
+      paid_questions = $17
      WHERE id = $1`,
     [logId, status, stats.fetched, stats.created, stats.updated, stats.errors,
      errorDetails ? JSON.stringify(errorDetails) : null,
      stats.unchanged, stats.missing, stats.curatedConflicts,
      stats.detectionSkippedReason ?? null, stats.filtered, stats.held,
-     stats.withdrawalSkippedReason ?? null, stats.admissionSweepSkippedReason ?? null]
+     stats.withdrawalSkippedReason ?? null, stats.admissionSweepSkippedReason ?? null,
+     stats.liveRequests ? JSON.stringify(stats.liveRequests) : null,
+     stats.paidQuestions ? JSON.stringify(stats.paidQuestions) : null]
   );
 }
 
