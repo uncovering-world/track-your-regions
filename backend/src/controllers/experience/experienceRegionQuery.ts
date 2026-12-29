@@ -117,7 +117,7 @@ export function rowColumnsSql(
         ${rowKindSelectSql()},
         -- And every kind the place is offered in, none of them the primary one
         -- (ADR-0084, #1245).
-        ${everyKind ? placeKindsSql('e', true) : placeShownKindsSql('e', days, true)} AS kinds,
+        ${everyKind ? placeKindsSql('e', '$1') : placeShownKindsSql('e', days, '$1')} AS kinds,
         -- Whether it is a work cast more than once, seen at any one cast (ADR-0232 decision 4).
         ${castGroupSql('e.id')} AS cast_group,
         -- Whether it is a whole a reader is shown by its parts, whose visit is
@@ -248,7 +248,7 @@ const READ_REGIONS = 'read_regions AS (SELECT $1::int AS id)';
  * cannot know, the two were compared row by row, 7 s for Europe's 9,818.
  */
 const standingSql = (days: ReadDays, showRejected: boolean, kind?: string): string => `standing AS (
-        SELECT sp.id, row_number() OVER (ORDER BY MAX(${listFameSql('sm')}) DESC NULLS LAST, se.name, se.id) AS rank${showRejected
+        SELECT sp.id, row_number() OVER (ORDER BY MAX(${listFameSql('sm', '$1')}) DESC NULLS LAST, se.name, se.id) AS rank${showRejected
   ? ', bool_or(sp.is_rejected) AS is_rejected, MAX(sp.rejection_reason) AS rejection_reason' : ''}
           FROM places sp
           JOIN experiences se ON se.id = sp.id

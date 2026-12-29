@@ -9,6 +9,9 @@
  * - an article whose title is a run of words of the site's name and which stands where the site does;
  * - a place of the catalogue that stands inside the site: the Eiffel Tower on the banks of the Seine.
  *
+ * What is of one part of a site is counted on the part's own record: Bath's readers are the City of Bath's, not those of
+ * all the Great Spa Towns of Europe, so that a country's list ranks the site by the parts in it (#3814).
+ *
  * What is far larger than the site says nothing of it: a country, a city or an island of many people, the river
  * a delta is named after, the town a single church stands in.
  */
@@ -37,6 +40,8 @@ const CITY_PEOPLE_A_HA = 15;
 const LAND_PEOPLE = 50_000;
 /** How far from the site a thing its name says may stand; a site larger than that reaches as far as twice its own radius. */
 const NAMED_WITHIN_M = 15_000;
+/** An item Wikidata ties to a site is of the part it stands this near to, the nearest one; farther from all of them, of the site. */
+const OF_A_PART_WITHIN_M = 3_000;
 /** An outline of less than this share of the area UNESCO gives is of something else: Venice's is of two of its quarters. */
 const OUTLINE_SHARE = 0.25;
 /**
@@ -108,12 +113,27 @@ async function namedItems(sites: readonly Site[]): Promise<Candidate[]> {
 }
 
 /**
+ * The parts of the sites whose records `records` selects, as `(site, record, pin, parts)`: the part's own record in its
+ * whole, where it stands and how many the site has. A part readers are not shown is none: no list reads its record. A part with no record in a
+ * whole counts for the site, and one of two sites on its record in each. The one part of a site is the site: Vienna's centre has the Ring Road
+ * for its only part, and St. Stephen's Cathedral is not the Ring Road's.
+ */
+const partsSql = (records: string): string => `
+       SELECT s.id AS site, CASE WHEN n.parts = 1 THEN s.id ELSE COALESCE(r.id, s.id) END AS record, e.pin, n.parts
+         FROM ${MEMBERSHIPS} s JOIN whole_leaves wl ON wl.whole_id = s.experience_id AND wl.offered JOIN experiences e ON e.id = wl.leaf_id
+         LEFT JOIN LATERAL (SELECT p.id FROM ${MEMBERSHIPS} p WHERE p.experience_id = wl.leaf_id AND p.whole_id IS NOT NULL
+                             ORDER BY p.whole_id = s.experience_id DESC, p.id LIMIT 1) r ON true
+         JOIN LATERAL (SELECT COUNT(*) AS parts FROM whole_leaves a WHERE a.whole_id = s.experience_id AND a.offered) n ON true
+        WHERE s.id IN (${records})`;
+
+/**
  * Of what was found, what is no larger than its site and has a place on the Earth, near the site where only the name led
  * to it. The dingo, which Wikidata has as a part of K'gari, has none.
  */
 async function thatFit(found: readonly Candidate[]): Promise<Candidate[]> {
   const fit = await pool.query<Candidate>(
     `WITH found AS (SELECT * FROM unnest($1::int[], $2::text[], $3::boolean[]) AS f(id, item, named)),
+          part AS (${partsSql('SELECT DISTINCT id FROM found')}),
           item AS (
             SELECT i.item,
                    EXISTS (SELECT 1 FROM wikidata_claims c JOIN wikidata_class_closure k ON k.class = c.value_item
@@ -125,26 +145,33 @@ async function thatFit(found: readonly Candidate[]): Promise<Candidate[]> {
                    (SELECT MAX((c.value ->> 'amount')::numeric) FROM wikidata_claims c
                      WHERE c.subject = i.item AND c.property = 'P1082' AND c.rank >= 0 AND c.value ? 'amount' AND ${BEST('c')}) AS people
               FROM (SELECT DISTINCT item FROM found) i)
-     SELECT f.id, f.item, f.named
+     SELECT DISTINCT COALESCE(part.record, f.id) AS id, f.item, f.named
        FROM found f JOIN item USING (item)
        JOIN ${MEMBERSHIPS} m ON m.id = f.id
        LEFT JOIN record_heritage_inscriptions h ON h.record_id = m.id
+       JOIN LATERAL (
+         SELECT (array_agg(p.point ORDER BY p.point <-> COALESCE(m.accepted_location, m.reported_location), p.point))[1] AS point,
+                array_agg(p.point) AS points FROM (
+           SELECT ST_SetSRID(ST_MakePoint((c.value ->> 'longitude')::float8, (c.value ->> 'latitude')::float8), 4326) AS point
+             FROM wikidata_claims c
+            WHERE c.subject = f.item AND c.property = 'P625' AND c.rank >= 0 AND c.value ? 'latitude' AND ${onEarthSql('c')}) p
+         HAVING COUNT(*) > 0) stands ON true
+       LEFT JOIN LATERAL (
+         SELECT p.record FROM part p CROSS JOIN unnest(stands.points) AS at(point)
+          WHERE NOT f.named AND p.site = f.id AND ST_DWithin(p.pin::geography, at.point::geography, $13)
+          ORDER BY p.pin::geography <-> at.point::geography, p.record LIMIT 1) part ON true
       WHERE NOT item.country
         AND COALESCE(item.people, 0) <= CASE
               WHEN item.settlement AND f.named THEN GREATEST($6::int, h.area_ha * $12::int)
               WHEN item.settlement THEN $6::int ELSE $7::int END
         AND NOT item.river
         AND (NOT (f.named AND item.settlement) OR (h.area_ha >= $10::int AND NOT h.criteria::text[] <@ $11::text[]))
-        AND EXISTS (
-          SELECT 1 FROM wikidata_claims c
-           WHERE c.subject = f.item AND c.property = 'P625' AND c.rank >= 0 AND c.value ? 'latitude' AND ${onEarthSql('c')}
-             AND (NOT f.named OR ST_DWithin(COALESCE(m.accepted_location, m.reported_location)::geography,
-                   ST_SetSRID(ST_MakePoint((c.value ->> 'longitude')::float8, (c.value ->> 'latitude')::float8), 4326)::geography,
-                   GREATEST($8::float8, 2 * sqrt(COALESCE(h.area_ha, 0) * 10000 / pi())))))`,
+        AND (NOT f.named OR ST_DWithin(COALESCE(m.accepted_location, m.reported_location)::geography, stands.point::geography,
+              GREATEST($8::float8, 2 * sqrt(COALESCE(h.area_ha, 0) * 10000 / pi()))))`,
     [
       found.map(({ id }) => id), found.map(({ item }) => item), found.map(({ named }) => named),
       COUNTRIES, SETTLEMENT, TOWN_PEOPLE, LAND_PEOPLE, NAMED_WITHIN_M,
-      RIVER, TOWN_FROM_HA, NATURE, CITY_PEOPLE_A_HA,
+      RIVER, TOWN_FROM_HA, NATURE, CITY_PEOPLE_A_HA, OF_A_PART_WITHIN_M,
     ],
   );
   return fit.rows;
@@ -160,12 +187,12 @@ async function itemsInside(sites: readonly Site[]): Promise<Array<{ id: number; 
          JOIN experiences e ON e.id = s.place
          JOIN ${MEMBERSHIPS} m ON m.id = s.id
          LEFT JOIN record_heritage_inscriptions h ON h.record_id = s.id),
+          part AS (${partsSql('SELECT id FROM site')}),
           centre AS (
        SELECT site.id, site.pin, site.area_ha AS hectares FROM site
-        WHERE site.boundary IS NULL AND site.area_ha IS NOT NULL AND NOT EXISTS (SELECT 1 FROM whole_leaves wl WHERE wl.whole_id = site.place)
+        WHERE site.boundary IS NULL AND site.area_ha IS NOT NULL AND NOT EXISTS (SELECT 1 FROM whole_leaves wl WHERE wl.whole_id = site.place AND wl.offered)
        UNION ALL
-       SELECT site.id, part.pin, site.area_ha / COUNT(*) OVER (PARTITION BY site.id)
-         FROM site JOIN whole_leaves wl ON wl.whole_id = site.place JOIN experiences part ON part.id = wl.leaf_id
+       SELECT part.record, part.pin, site.area_ha / part.parts FROM site JOIN part ON part.site = site.id
         WHERE NOT site.drawn AND site.area_ha <= $3::int),
           circle AS (SELECT id, pin, sqrt(LEAST(hectares, $3::int) * 10000 / pi()) AS radius FROM centre),
           stands AS (
@@ -175,14 +202,14 @@ async function itemsInside(sites: readonly Site[]): Promise<Array<{ id: number; 
            ON ST_DWithin(circle.pin, e.pin, circle.radius / 20000) AND ST_DWithin(circle.pin::geography, e.pin::geography, circle.radius))
      SELECT DISTINCT s.id, i.item
        FROM stands s
-       JOIN ${MEMBERSHIPS} m ON m.experience_id = s.place AND m.source_id <> $4 AND ${membershipAdmittedSql('m')}
+       JOIN ${MEMBERSHIPS} m ON m.experience_id = s.place AND m.source_id <> $4 AND m.whole_id IS NULL AND ${membershipAdmittedSql('m')}
        CROSS JOIN LATERAL unnest(CASE WHEN m.external_id ~ '^Q[1-9][0-9]*$' THEN ARRAY[m.external_id::text] ELSE m.wikidata_items::text[] END) AS i(item)`,
     [sites.map(site => site.id), sites.map(site => site.place), CIRCLE_UP_TO_HA, WORLD_HERITAGE_SOURCE_ID, OUTLINE_SHARE],
   );
   return inside.rows;
 }
 
-/** Beside its own items, those each World Heritage Site is known by, by the id of its record. */
+/** Beside its own items, those each World Heritage Site and each of its parts is known by, by the id of its record. */
 export async function heritageKnownBy(): Promise<Map<number, string[]>> {
   const sites = await heritageSites();
   const found = [...await statedItems(sites), ...await namedItems(sites)];

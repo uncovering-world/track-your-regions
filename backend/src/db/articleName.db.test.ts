@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
-import { FAME, MEMBERSHIPS } from './membership.js';
+import { COMPONENT_SOURCE_ID, FAME, MEMBERSHIPS } from './membership.js';
 import { searchExperiences } from '../controllers/experience/experienceQueryController.js';
 import { experienceSearchQuerySchema } from '../types/index.js';
 
@@ -110,6 +110,27 @@ describe('the search\'s order (#3759)', () => {
     await pool.query(`UPDATE ${FAME} f SET readers = 0 FROM ${MEMBERSHIPS} m WHERE m.id = f.membership_id AND m.experience_id = $1`, [OLD_TUNNELS]);
     await readBy(TUNNELS_HILL, 0, false);
     expect(await order()).toEqual([TUNNELS, OLD_TUNNELS, TUNNELS_HILL, TUNNEL_LIKE]);
+  });
+
+  it('takes a site of several places for as well known as the best known of them', async () => {
+    await place(TUNNELS_HILL, 'Zzyx Tunnels on the Hill', 'Zzyx_Hill');
+    await place(OLD_TUNNELS, 'The Great Old Zzyx Tunnels of the North', 'Great_Old_Zzyx');
+    await readBy(TUNNELS_HILL, 500);
+    await readBy(OLD_TUNNELS, 5);
+    const order = async () => (await found('zzyx tunnels')).map(({ id }) => id);
+    expect(await order()).toEqual([TUNNELS, TUNNELS_HILL, OLD_TUNNELS]);
+
+    await pool.query("INSERT INTO experiences (id, name, location) VALUES ($1, 'North Gallery', ST_SetSRID(ST_MakePoint(2.17, 41.4), 4326))", [LONGER]);
+    // A part of a group inside the site: its record names the group, and it is a place of the site all the same.
+    await place(PALACE, 'Northern Group', 'Northern_Group');
+    await pool.query(
+      `INSERT INTO ${MEMBERSHIPS} (experience_id, source_id, external_id, whole_id, curation_state, published_at)
+       VALUES ($1, ${COMPONENT_SOURCE_ID}, '939607-1', $2, 'auto', NOW())`, [LONGER, PALACE]);
+    await readBy(LONGER, 900_000);
+    await pool.query('INSERT INTO whole_leaves (whole_id, leaf_id, offered) VALUES ($1, $2, true)', [OLD_TUNNELS, LONGER]);
+    expect(await order()).toEqual([TUNNELS, OLD_TUNNELS, TUNNELS_HILL]);
+    await pool.query('UPDATE whole_leaves SET offered = false WHERE leaf_id = $1', [LONGER]);
+    expect(await order()).toEqual([TUNNELS, TUNNELS_HILL, OLD_TUNNELS]);
   });
 
   it('counts a title that is the query as the name typed', async () => {

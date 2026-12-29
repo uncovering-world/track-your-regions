@@ -74,13 +74,21 @@ const WORLD_HERITAGE_FAME = 5_700_000;
 /**
  * `knownSql` of a membership as a region's list is ordered by it, null where nobody has measured the place.
  *
- * A whole is as well known as the best known of its parts, which the list folds under it. Whose readers a World
+ * A whole takes the best of each signal from its own reading and those of its parts in the region, which the list
+ * folds under it: in France the Great Spa Towns of Europe are Vichy. `region` is the region's id. Whose readers a World
  * Heritage Site is counted by is the run's to find (`services/sync/heritageFame.ts`).
  */
-export const listFameSql = (membership: string): string => `(COALESCE(GREATEST(
-           (SELECT ${knownSql('own')} FROM ${FAME} own WHERE own.membership_id = ${membership}.id),
-           (SELECT MAX(${knownSql('lf')}) FROM whole_leaves wl JOIN ${MEMBERSHIPS} lm ON lm.experience_id = wl.leaf_id
-              JOIN ${FAME} lf ON lf.membership_id = lm.id WHERE wl.whole_id = ${membership}.experience_id AND wl.offered)),
+export const listFameSql = (membership: string, region: string): string => `(COALESCE(
+           (SELECT ${knownSql('best')} FROM (
+              SELECT MAX(f.readers) AS readers, MAX(f.guide_editions) AS guide_editions, MAX(f.wikipedia_editions) AS wikipedia_editions
+                FROM (SELECT ${membership}.id AS id
+                      UNION ALL
+                      SELECT lm.id FROM whole_leaves wl
+                        JOIN ${MEMBERSHIPS} lm ON lm.experience_id = wl.leaf_id
+                       WHERE wl.whole_id = ${membership}.experience_id AND wl.offered
+                         AND EXISTS (SELECT 1 FROM experience_regions there WHERE there.experience_id = wl.leaf_id AND there.region_id = ${region})) of
+                JOIN ${FAME} f ON f.membership_id = of.id
+              HAVING COUNT(*) > 0) best),
            CASE WHEN ${membership}.kind_id = ${WORLD_HERITAGE_KIND_ID} THEN 0 END)
          + CASE WHEN ${membership}.kind_id = ${WORLD_HERITAGE_KIND_ID} THEN ${WORLD_HERITAGE_FAME} ELSE 0 END)`;
 
@@ -841,7 +849,7 @@ export function rowKindSelectSql(membership = 'm', kind = 'k'): string {
  * row of a kind's section, whose place may be shown in no kind. A list or a map
  * that groups by kind names those that show it (`placeShownKindsSql`).
  *
- * `withFame` adds each kind's `fame`, how well known the place is
+ * `fameIn`, a region's id, adds each kind's `fame`, how well known the place is there
  * (`listFameSql`), null where the place has not been measured yet: what a
  * region's list is ordered by, across the kinds. Only the
  * list asks for it, so the world's points carry no bytes they do not read.
@@ -849,8 +857,8 @@ export function rowKindSelectSql(membership = 'm', kind = 'k'): string {
  * `json` rather than `jsonb`: nothing compares or indexes the array, and on the
  * region list of Europe (661 places) building it as `jsonb` cost 9 ms more.
  */
-export function placeKindsSql(experience = 'e', withFame = false): string {
-  return kindsWhereSql(experience, membershipOfferedSql('pk'), withFame);
+export function placeKindsSql(experience = 'e', fameIn?: string): string {
+  return kindsWhereSql(experience, membershipOfferedSql('pk'), fameIn);
 }
 
 /**
@@ -858,21 +866,21 @@ export function placeKindsSql(experience = 'e', withFame = false): string {
  * (`shownSql`): the church crowded out of Rome's places of worship (ADR-0172)
  * and offered as a tower is in the towers' group alone.
  */
-export function placeShownKindsSql(experience: string, days: ReadDays, withFame = false): string {
-  return kindsWhereSql(experience, shownSql('pk', days), withFame);
+export function placeShownKindsSql(experience: string, days: ReadDays, fameIn?: string): string {
+  return kindsWhereSql(experience, shownSql('pk', days), fameIn);
 }
 
-function kindsWhereSql(experience: string, which: string, withFame: boolean): string {
-  return `(SELECT COALESCE(${kindsAggregateSql(withFame)}, '[]'::json)
+function kindsWhereSql(experience: string, which: string, fameIn: string | undefined): string {
+  return `(SELECT COALESCE(${kindsAggregateSql(fameIn)}, '[]'::json)
          FROM ${MEMBERSHIPS} pk JOIN ${KINDS} pkk ON pkk.id = pk.kind_id
         WHERE pk.experience_id = ${experience}.id
           AND ${which})`;
 }
 
 /** A place's kinds as `placeKindsSql` aggregates them over `pk` and `pkk`: one entry per membership, in the kinds' order. */
-function kindsAggregateSql(withFame: boolean): string {
-  const fame = withFame
-    ? `, 'fame', ${listFameSql('pk')}`
+function kindsAggregateSql(fameIn?: string): string {
+  const fame = fameIn
+    ? `, 'fame', ${listFameSql('pk', fameIn)}`
     : '';
   return `json_agg(json_build_object(
              'kind_id', pk.kind_id, 'kind_name', pkk.name, 'kind_priority', pkk.display_priority,
@@ -890,7 +898,7 @@ function kindsAggregateSql(withFame: boolean): string {
  * markers show a serial site once for each of its parts' points (#2301).
  */
 export function shownKindsByPlaceSql(places: string, days: ReadDays): string {
-  return `(SELECT pk.experience_id, ${kindsAggregateSql(false)} AS kinds
+  return `(SELECT pk.experience_id, ${kindsAggregateSql()} AS kinds
          FROM ${MEMBERSHIPS} pk JOIN ${KINDS} pkk ON pkk.id = pk.kind_id
         WHERE pk.experience_id IN (${places})
           AND ${shownSql('pk', days)}
