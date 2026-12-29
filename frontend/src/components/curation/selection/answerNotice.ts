@@ -109,6 +109,8 @@ const ACT: Record<Kind, (answer: ReviewAnswer, rows: Rows) => string> = {
   'approximate-unhinted': (_answer, rows) => `${plural(rows.length, 'site')} answered`,
   // Answered on the card, one find at a time (#2304): the server refuses both.
   'find-sites': (_answer, rows) => `${plural(rows.length, 'site')} answered`,
+  // Answered on the card, one pair at a time (#3022): the server refuses both.
+  successors: (_answer, rows) => `${plural(rows.length, 'place')} answered`,
   // Answered on the card, one list at a time (#2649): the server refuses both.
   'held-periods': (_answer, rows) => `${plural(rows.length, 'place')} answered`,
   'time-proposals': (_answer, rows) => `${plural(rows.length, 'place')} answered`,

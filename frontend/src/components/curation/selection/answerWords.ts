@@ -41,6 +41,7 @@ export interface AnswerableRow {
 export type AnswerableKind =
   | 'arrival' | 'held' | 'contents' | 'conflicts' | 'sources' | 'refused' | 'missing' | 'withdrawn' | 'component-items'
   | 'merge-proposals' | 'pin-question' | 'visit-question' | 'approximate-points' | 'approximate-unhinted' | 'find-sites'
+  | 'successors'
   | 'held-periods'
   | 'time-proposals'
   | 'hand-placements'
@@ -160,6 +161,12 @@ export const ANSWER_WORDS: Record<AnswerableKind, AnswerWords> = {
     accept: 'Answer them on each card',
     reject: 'Answer them on each card',
   },
+  // What replaced a place is read off both places (#3022): the server refuses both.
+  successors: {
+    proposes: 'say that another place stands where this one stood',
+    accept: 'Answer them on each card',
+    reject: 'Answer them on each card',
+  },
   // A place's dates are a day and a word read off its card (#2649): the server refuses both.
   'held-periods': {
     proposes: 'take the dates a source reads for a place, or keep the ones readers see',
@@ -213,6 +220,7 @@ export const KIND_NOUN: Record<AnswerableKind, [string, string]> = {
   'visit-question': ['place with nothing to see', 'places with nothing to see'],
   'approximate-points': ['site placed only roughly', 'sites placed only roughly'],
   'approximate-unhinted': ['site placed only roughly, with no hint', 'sites placed only roughly, with no hint'],
+  successors: ['place another may have replaced', 'places others may have replaced'],
   'find-sites': ['site a run proposed finds for', 'sites a run proposed finds for'],
   'held-periods': ['place whose dates a source reads otherwise', 'places whose dates a source reads otherwise'],
   'time-proposals': ['place OpenStreetMap says is closed or seasonal', 'places OpenStreetMap says are closed or seasonal'],

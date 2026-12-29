@@ -44,6 +44,7 @@ export const KIND_COLOR: Record<RowKind | 'arrival' | 'contents', string> = {
   'approximate-points': '#1565C0',
   'approximate-unhinted': '#78909C',
   'find-sites': '#8D6E63',
+  successors: '#546E7A',
   'held-periods': '#5D4037',
   'time-proposals': '#6D4C41',
   'hand-placements': '#0277BD',
@@ -69,6 +70,7 @@ export const KIND_SHORT: Record<RowKind | 'arrival' | 'contents', string> = {
   'approximate-points': 'where is it?',
   'approximate-unhinted': 'roughly placed',
   'find-sites': 'from here?',
+  successors: 'replaced by',
   'held-periods': 'dates differ',
   'time-proposals': 'closed or seasonal?',
   'hand-placements': 'which region?',
@@ -257,6 +259,8 @@ export function rowSpecific(row: {
     case 'find-sites':
       // How many finds a run proposed for the site that nobody has answered (#2304).
       return countLabel(row.item?.find_proposals ?? 0, 'find', 'finds');
+    case 'successors':
+      return (row.item?.successor_proposals ?? []).map(place => place.name).join('; ');
     case 'waiting':
       return row.sections ? waitingSpecific(row.sections) : '';
     default:

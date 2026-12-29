@@ -725,7 +725,7 @@ const PLACE_ACT_DETAILS: Record<string, (d: Record<string, unknown>, entry: Cura
   part_put_back: d => formatPartWord(d),
   part_replaced: d => formatLineMoved(d),
   successor_stated: d => formatSuccessor(d, 'stands'),
-  successor_removed: d => formatSuccessor(d, 'is no longer said to stand'),
+  successor_removed: d => formatSuccessor(d, d.proposed === true ? 'does not stand' : 'is no longer said to stand'),
 };
 
 /**

@@ -117,6 +117,12 @@ const KIND_OPTIONS: Array<{ key: string; label: string; short: string; swatch: s
     swatch: KIND_COLOR['find-sites'],
   },
   {
+    key: 'successors',
+    label: 'What replaced a place',
+    short: 'replaced by?',
+    swatch: KIND_COLOR.successors,
+  },
+  {
     key: 'held-periods',
     label: 'Dates a source reads otherwise',
     short: 'dates differ',
