@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { memo, useState, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Badge, Box, Button, IconButton, InputAdornment, TextField } from '@mui/material';
 import CheckIcon from '@mui/icons-material/Check';
@@ -18,8 +18,6 @@ import { PastYearControl } from '../shared/PastYearControl';
 import { usePastYear } from '../shared/pastYear';
 
 interface PlaceFiltersProps {
-  /** What the list holds of the places chosen (`ListScope`). */
-  children: ReactNode;
   /** The curator's way to add a place here; absent for everybody else. */
   onAdd?: () => void;
 }
@@ -33,8 +31,11 @@ function useAbsentKind(kindId: number | null): string | undefined {
   return kindId === null ? undefined : data?.find(kind => kind.id === kindId)?.name;
 }
 
-/** What to list of the region's places. The map shows the same. */
-export function PlaceFilters({ children, onAdd }: PlaceFiltersProps) {
+/**
+ * What to list of the region's places. The map shows the same. Its counts are read off the whole list,
+ * and the list under it is drawn at every step of a scroll, so it is drawn only when it changes itself.
+ */
+export const PlaceFilters = memo(function PlaceFilters({ onAdd }: PlaceFiltersProps) {
   const { isAuthenticated } = useAuth();
   const { placeFilter, setPlaceFilter, kindTypeIndex, narrowKind, experiences, allKindsCut } = useExperienceContext();
   const { selectedRegion } = useNavigation();
@@ -59,7 +60,7 @@ export function PlaceFilters({ children, onAdd }: PlaceFiltersProps) {
   const hasNew = experiences.some(place => place.is_new);
 
   return (
-    <Box sx={{ flexShrink: 0, px: { xs: 2, sm: 3 }, py: 1.5 }}>
+    <>
       <Box role="group" aria-label="What to list" sx={{
         display: 'flex', flexWrap: { sm: 'wrap' }, gap: 1, '& > *': { flexShrink: 0 },
         // A phone keeps them on one line, scrolled to the panel's very edges.
@@ -121,10 +122,9 @@ export function PlaceFilters({ children, onAdd }: PlaceFiltersProps) {
         />
       )}
       {isAuthenticated && (asksYear || year !== null) && <Box sx={{ mt: 1 }}><PastYearControl /></Box>}
-      {children}
-    </Box>
+    </>
   );
-}
+});
 
 /** One type of the chosen kind, or any: only cathedrals, only natural sites (#589). */
 function TypeChoice({ name, entry: { kindId, offer } }: { name: string; entry: KindTypeEntry }) {

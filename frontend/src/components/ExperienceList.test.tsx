@@ -4,7 +4,7 @@
  * small state here, and the map, the server and the dialogs are out.
  */
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type Context } from 'react';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -43,11 +43,16 @@ const VIENNA = [
 
 const reader = vi.hoisted(() => ({
   noLonger: null as object | null, signedIn: true, curates: false, total: null as number | null, ticked: new Set<number>(), opensOn: null as number | null, seen: [] as number[], retry: null as (() => void) | null, mark: vi.fn(), open: vi.fn(), pins: {} as Record<number, unknown[]>, tickPin: vi.fn(), counts: vi.fn(), openPoint: vi.fn(), flyTo: vi.fn(), showView: vi.fn(),
-  close: (() => {}) as () => void, moveMap: (() => {}) as (view: MapView) => void,
+  select: (() => {}) as (id: number) => void, close: (() => {}) as () => void, moveMap: (() => {}) as (view: MapView) => void,
 }));
-let context: Record<string, unknown> = {};
+/** The stand-in is a context too: what the list keeps between draws hears of a change through it alone. */
+const held = vi.hoisted(() => ({ Context: null as unknown as Context<Record<string, unknown>> }));
 vi.mock('../api/experiences', async (importOriginal) => ({ ...(await importOriginal<object>()), fetchExperienceRegionCounts: reader.counts }));
-vi.mock('../hooks/useExperienceContext', () => ({ useExperienceContext: () => context }));
+vi.mock('../hooks/useExperienceContext', async () => {
+  const { createContext, useContext } = await import('react');
+  held.Context = createContext({});
+  return { useExperienceContext: () => useContext(held.Context) };
+});
 vi.mock('../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: reader.signedIn, isCurator: reader.curates, user: null }) }));
 vi.mock('../hooks/useNavigation', () => ({ useNavigation: () => ({ selectedRegion: { id: REGION, name: 'Vienna', worldViewId: 2, parentRegionId: 9 } }) }));
 vi.mock('../hooks/useVisitedExperiences', () => ({
@@ -117,14 +122,15 @@ function Vienna({ experiences, viewBounds, kindId }: { experiences: Experience[]
   const narrowings = useMemo(() => effectiveNarrowings(index), [index]);
   const [view, setView] = useState(viewBounds);
   reader.close = () => setSelected(null);
+  reader.select = (id) => { reader.open(id); setSelected(id); };
   reader.moveMap = setView;
-  context = {
+  const context = {
     ...STILL, noLonger: reader.noLonger ?? STILL.noLonger, retryExperiences: reader.retry, experiences, totalExperiences: reader.total ?? experiences.length, allKindsCut: reader.total !== null, getExperienceById: (id: number) => experiences.find(each => each.id === id), viewBounds: view, showView: reader.showView, openPoint: reader.openPoint, selectedExperienceId: selected, kindTypeIndex: index, kindNarrowings: narrowings, placeFilter: filter,
-    setSelectedExperienceId: (id: number) => { reader.open(id); setSelected(id); },
+    setSelectedExperienceId: reader.select,
     setPlaceFilter: (to: Partial<PlaceFilter>) => setFilter(held => ({ ...held, ...to })),
     narrowKind: (name: string, to: Narrowing) => setChosen(held => new Map(held).set(name, to)),
   };
-  return <ExperienceList />;
+  return <held.Context.Provider value={context}><ExperienceList /></held.Context.Provider>;
 }
 
 function show(experiences = VIENNA, viewBounds: MapView | null = null, kindId: number | null = null) {
@@ -419,7 +425,7 @@ describe('choosing what to list', () => {
     expect(document.activeElement?.contains(document.querySelector('[data-place="1"]'))).toBe(true);
     expect(document.activeElement).not.toBe(document.body);
 
-    act(() => (context.setSelectedExperienceId as (id: number) => void)(99));
+    act(() => reader.select(99));
     const elsewhere = screen.getByRole('button', { name: 'Not seen yet' });
     elsewhere.focus();
     act(() => reader.close());
