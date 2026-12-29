@@ -22,10 +22,10 @@ import { createError, failure, notFound } from '../../middleware/errorHandler.js
 import { creditForSave } from '../../services/sync/commonsCredits.js';
 import type { idParamSchema } from '../../types/index.js';
 import type { addWorkBodySchema, workItemFactsParamsSchema, workSearchQuerySchema } from '../../types/workSchemas.js';
-import { pastedItem, wikidataItemsNamed } from './commemorationSearch.js';
+import { pastedItem, SUBJECT_CANDIDATES, wikidataItemsNamed } from './commemorationSearch.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { likeParam } from './reviewQueueKeys.js';
-import { readWorkFacts, UNNAMED_TYPE, type WorkFacts } from './workItemFacts.js';
+import { readNatures, readWorkFacts, UNNAMED_TYPE, type WorkFacts } from './workItemFacts.js';
 import { hangWork } from './workPlacement.js';
 import type { WorkToPlace } from './workWriter.js';
 
@@ -33,6 +33,13 @@ type AddWorkBody = z.output<typeof addWorkBodySchema>;
 
 /** How many works of the catalogue a search answers, beside every one Wikidata found too. */
 const HELD_CANDIDATES = 6;
+/** How many hits of Wikidata's are read: people and animals often carry a work's name, and are left out. */
+const ITEMS_READ = 20;
+
+const NOT_WORK = {
+  living: 'This is a person or an animal, not a work',
+  namesakes: 'This is a list of namesakes, not a work',
+};
 
 /** The region the caller's word on the place comes from; refuses a caller with none. */
 async function requireScope(id: number, caller: Express.User): Promise<number | null> {
@@ -49,12 +56,21 @@ const answered = <T>(asked: Promise<T>): Promise<T | null> => asked.catch((error
   return null;
 });
 
+/** What Wikidata finds, each with why it is no work and, where nothing describes it, what it is. */
+async function itemsFound(q: string): Promise<Array<NonNullable<WorkCandidates['items']>[number]>> {
+  const hits = await wikidataItemsNamed(q, ITEMS_READ);
+  const natures = await readNatures(hits);
+  return hits.map(({ item, label, description }) => ({
+    item, label, description: description ?? natures.get(item)?.type ?? null, notWork: natures.get(item)?.notWork ?? null,
+  }));
+}
+
 /** GET /api/experiences/:id/works/search?q= */
 export async function searchWorksToAdd({ params: { id }, query: { q }, caller }: {
   params: z.output<typeof idParamSchema>; query: z.output<typeof workSearchQuerySchema>; caller: Express.User;
 }): Promise<WorkCandidates> {
   await requireScope(id, caller);
-  const found = await answered(wikidataItemsNamed(q));
+  const found = await answered(itemsFound(q));
   const pasted = pastedItem(q);
   const foundItems = [...(found ?? []).map((hit) => hit.item), ...(pasted ? [pasted] : [])];
   // These come first and are never cut: one left out would be offered as if the catalogue did not hold it.
@@ -72,7 +88,8 @@ export async function searchWorksToAdd({ params: { id }, query: { q }, caller }:
   const held = new Set(rows.map((work) => work.item));
   return {
     held: rows,
-    items: found && found.filter((hit) => !held.has(hit.item)).map(({ item, label, description }) => ({ item, label, description })),
+    // One whose link was pasted is shown with what is wrong with it; one a name found is only in the way.
+    items: found && found.filter((hit) => !held.has(hit.item) && (pasted !== null || !hit.notWork)).slice(0, SUBJECT_CANDIDATES),
   };
 }
 
@@ -86,6 +103,7 @@ async function factsFor(item: string): Promise<WorkFacts> {
     throw failure('Wikidata did not answer. Try again.', 502);
   });
   if (!facts) throw notFound('Wikidata has no named entry by this id');
+  if (facts.notWork) throw createError(NOT_WORK[facts.notWork], 400);
   return {
     ...facts, name: fit(facts.name, 'name'), type: fit(facts.type, 'treasure_type'),
     makers: facts.makers.map((maker) => fit(maker, 'artists')), attributedMakers: facts.attributedMakers.map((maker) => fit(maker, 'artists')),

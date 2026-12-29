@@ -61891,16 +61891,33 @@
                       "type": "string"
                     },
                     "description": {
+                      "description": "What Wikidata says of it in a line, else what it is: \"painting\".",
                       "type": [
                         "string",
                         "null"
                       ]
+                    },
+                    "notWork": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "living",
+                            "namesakes"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Why it cannot be added: a person or an animal, or a page that lists what shares a name. Only for an item asked for by its id."
                     }
                   },
                   "required": [
                     "item",
                     "label",
-                    "description"
+                    "description",
+                    "notWork"
                   ],
                   "additionalProperties": false
                 }

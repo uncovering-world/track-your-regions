@@ -13199,8 +13199,13 @@ export type WorkCandidatesItems = ({
   /** The Wikidata item: "Q12418", the Mona Lisa. */
   item: string;
   label: string;
-  /** @nullable */
+  /**
+     * What Wikidata says of it in a line, else what it is: "painting".
+     * @nullable
+     */
   description: string | null;
+  /** Why it cannot be added: a person or an animal, or a page that lists what shares a name. Only for an item asked for by its id. */
+  notWork: 'living' | 'namesakes' | null;
 })[] | null;
 
 /**

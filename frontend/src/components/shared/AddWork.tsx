@@ -132,6 +132,9 @@ function heldDetail(work: HeldWorkCandidate): string {
   return [by ? `${work.type} by ${by}` : work.type, at].join(' · ');
 }
 
+/** Why an entry a curator named by its link cannot be added. */
+const NOT_WORK = { living: 'A person or an animal, not a work', namesakes: 'A list of namesakes, not a work' };
+
 /** What the search has to say in a line: read out as it changes, since the focus stays in the field. */
 function searchSays(failed: boolean, held: number, items: WorkItemCandidate[] | null | undefined): string {
   if (failed) return 'The search did not answer. Try again, or type the work in.';
@@ -180,11 +183,15 @@ function WorkSearch({ placeId, words, onWords, busy, onAdd, onChoose, onCancel }
           )}
           {items.length > 0 && (
             <FoundGroup title="On Wikidata">
-              {items.map(({ item, label, description }) => (
+              {items.map(({ item, label, description, notWork }) => (
                 <FoundRow key={item} name={label} detail={description ?? item}>
-                  <Button size="small" variant="outlined" disabled={busy} aria-label={`Choose: ${label}, ${description ?? item}`} onClick={() => onChoose({ item, label })}>
-                    Choose
-                  </Button>
+                  {notWork
+                    ? <Typography variant="caption" color="text.secondary">{NOT_WORK[notWork]}</Typography>
+                    : (
+                      <Button size="small" variant="outlined" disabled={busy} aria-label={`Choose: ${label}, ${description ?? item}`} onClick={() => onChoose({ item, label })}>
+                        Choose
+                      </Button>
+                    )}
                 </FoundRow>
               ))}
             </FoundGroup>
