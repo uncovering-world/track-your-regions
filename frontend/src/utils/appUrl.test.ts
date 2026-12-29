@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { QueueKind, WaitingSub } from '../api/client.generated';
+import { QueueKind, WaitingSub } from '../api/curatorClient.generated';
 import type { RowKind } from '../components/curation/queueRowTypes';
 import {
   buildAppUrl,

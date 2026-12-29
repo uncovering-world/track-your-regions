@@ -6,11 +6,11 @@
  * which the arriving and the refused card open under their reason.
  */
 
-import { getExperiencesReviewAdmissionFiguresByMembershipId } from './client.generated';
-import type { AdmissionFigures } from './client.generated';
+import { getExperiencesReviewAdmissionFiguresByMembershipId } from './curatorClient.generated';
+import type { AdmissionFigures } from './curatorClient.generated';
 
 // What the call answers is declared once, as a backend schema (ADR-0066).
-export type { AdmissionFigures } from './client.generated';
+export type { AdmissionFigures } from './curatorClient.generated';
 
 /** The membership's tests: the world's (null where no run read bars), nearby, and its languages. */
 export function fetchAdmissionFigures(membershipId: number): Promise<AdmissionFigures> {

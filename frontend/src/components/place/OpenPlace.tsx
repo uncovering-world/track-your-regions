@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, type RefObject } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
-import { removeExperienceFromRegion, unrejectExperience } from '../../api/curation';
 import type { Experience, ExperienceTreasure } from '../../api/experiences';
 import { useAuth } from '../../hooks/useAuth';
 import { useExperienceContext } from '../../hooks/useExperienceContext';
@@ -18,6 +17,9 @@ import type { SectionMark } from '../shared/sectionMarks';
 import { PlacePage } from './PlacePage';
 import { usePartsOf } from './usePartsOf';
 import { usePlaceDialogs } from './usePlaceDialogs';
+
+/** Fetched at the press: every traveller loads this page, and only a curator makes these calls. */
+const curatorsCalls = () => import('../../api/curation');
 
 /** What ended, where the place is held by its kind's section alone. */
 const markOf = (place: Experience): SectionMark | undefined => ('no_longer' in place ? place.no_longer as SectionMark : undefined);
@@ -43,9 +45,9 @@ export function OpenPlace({ place: listed, scrollRef }: { place: Experience; scr
 
   const queryClient = useQueryClient();
   const refreshList = { onSuccess: () => { invalidateExperiences(queryClient, { regionId }); } };
-  const unreject = useMutation({ mutationFn: () => unrejectExperience(place.id, regionId!), ...refreshList });
+  const unreject = useMutation({ mutationFn: async () => (await curatorsCalls()).unrejectExperience(place.id, regionId!), ...refreshList });
   const removeFromRegion = useMutation({
-    mutationFn: (why: Reasoned<typeof REGION_REFUSAL_REASON_CODES>) => removeExperienceFromRegion(place.id, regionId!, why),
+    mutationFn: async (why: Reasoned<typeof REGION_REFUSAL_REASON_CODES>) => (await curatorsCalls()).removeExperienceFromRegion(place.id, regionId!, why),
     ...refreshList,
   });
 

@@ -1,9 +1,13 @@
 /** Adding a work to a place by hand (#3741): its search, what Wikidata says of one, and the addition. */
 
-import type { AddWorkBody, WorkAdded, WorkCandidates, WorkItemFacts } from './client.generated';
-import { getExperiencesByIdWorksItemsByItem, getExperiencesByIdWorksSearch, postExperiencesByIdWorks } from './client.generated';
+import type { AddWorkBody, WorkAdded, WorkCandidates, WorkItemFacts } from './curatorClient.generated';
+import {
+  getExperiencesByIdWorksItemsByItem,
+  getExperiencesByIdWorksSearch,
+  postExperiencesByIdWorks,
+} from './curatorClient.generated';
 
-export type { WorkItemFacts } from './client.generated';
+export type { WorkItemFacts } from './curatorClient.generated';
 export type HeldWorkCandidate = WorkCandidates['held'][number];
 export type WorkItemCandidate = NonNullable<WorkCandidates['items']>[number];
 

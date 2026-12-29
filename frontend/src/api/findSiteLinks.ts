@@ -4,14 +4,20 @@
  * curator's answer on one of them.
  */
 
-import type { FindSiteCandidates, FindSiteLinkAnswerResult, FindSiteLinks } from './client.generated';
+import type { FindSiteCandidates, FindSiteLinkAnswerResult, FindSiteLinks } from './curatorClient.generated';
 import {
-  getExperiencesByIdFindLinks, getExperiencesByIdFindLinksCandidates, putExperiencesByIdFindLinksByTreasureId,
-} from './client.generated';
+  getExperiencesByIdFindLinks,
+  getExperiencesByIdFindLinksCandidates,
+  putExperiencesByIdFindLinksByTreasureId,
+} from './curatorClient.generated';
 
 export type {
-  FindSiteCandidate, FindSiteCandidates, FindSiteLink, FindSiteLinkAnswerResult, FindSiteLinks,
-} from './client.generated';
+  FindSiteCandidate,
+  FindSiteCandidates,
+  FindSiteLink,
+  FindSiteLinkAnswerResult,
+  FindSiteLinks,
+} from './curatorClient.generated';
 
 /** What a curator may answer: the find comes from this site, or it does not. */
 export type FindSiteAnswer = FindSiteLinkAnswerResult['answer'];

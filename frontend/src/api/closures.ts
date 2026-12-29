@@ -6,15 +6,29 @@
  */
 
 import {
-  getExperiencesByIdClosures, postExperiencesByIdClosures, postExperiencesByIdSeasons, postExperiencesByIdTimeProposals,
-  type ClosureChangeBody, type ClosuresChanged, type PlaceClosuresAndSeasons, type SeasonChangeBody,
-  type TimeProposalAnswerBody, type TimeProposalAnswered,
-} from './client.generated';
+  getExperiencesByIdClosures,
+  postExperiencesByIdClosures,
+  postExperiencesByIdSeasons,
+  postExperiencesByIdTimeProposals,
+  type ClosureChangeBody,
+  type ClosuresChanged,
+  type PlaceClosuresAndSeasons,
+  type SeasonChangeBody,
+  type TimeProposalAnswerBody,
+  type TimeProposalAnswered,
+} from './curatorClient.generated';
 
 export type {
-  ClosureChangeBody, ClosuresChanged, PlaceClosure, PlaceClosuresAndSeasons, PlaceSeason, SeasonChangeBody,
-  TimeProposal, TimeProposalAnswerBody, TimeProposalAnswered,
-} from './client.generated';
+  ClosureChangeBody,
+  ClosuresChanged,
+  PlaceClosure,
+  PlaceClosuresAndSeasons,
+  PlaceSeason,
+  SeasonChangeBody,
+  TimeProposal,
+  TimeProposalAnswerBody,
+  TimeProposalAnswered,
+} from './curatorClient.generated';
 
 /** Confirm a proposed closure or season, completed where the curator gives more, or refuse it. */
 export async function answerTimeProposal(experienceId: number, body: TimeProposalAnswerBody): Promise<TimeProposalAnswered> {

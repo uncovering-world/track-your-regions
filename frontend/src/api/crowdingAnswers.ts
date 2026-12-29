@@ -8,10 +8,13 @@
  */
 
 import {
-  getExperiencesReviewCrowdingGroup, getExperiencesReviewCrowdingPlaceByMembershipId,
+  getExperiencesReviewCrowdingGroup,
+  getExperiencesReviewCrowdingPlaceByMembershipId,
   postExperiencesReviewCrowdingAnswers,
-  type CrowdingAnswered, type CrowdingGroup, type CrowdingPlaceView,
-} from './client.generated';
+  type CrowdingAnswered,
+  type CrowdingGroup,
+  type CrowdingPlaceView,
+} from './curatorClient.generated';
 import type { CrowdingAnswerRow } from './crowding';
 import type { CrowdGroupRef } from '../utils/appUrl';
 
