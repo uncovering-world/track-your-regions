@@ -23,6 +23,8 @@ export interface WorkToCorrect {
   made: MadeDate | null;
   imageUrl: string | null;
   imageCredit?: ImageCredit | null;
+  /** The museum that shows its own copy of a print (#1733), so that the picture here is the one the others show. */
+  ownCopyAt?: string;
   /** How many museums hang it, so the form can say how far the correction reaches. */
   venueCount?: number | null;
   /** Those museums, named, where the read that opened the form carries them (`WorkReach`). */
@@ -53,8 +55,9 @@ export function workToCorrect(
     attributedArtists: work.attributed_artists,
     artistsCurated: work.artists_curated,
     made: work.made,
-    imageUrl: work.image_url,
-    imageCredit: work.image_credit,
+    imageUrl: work.shared_picture ? work.shared_picture.image_url : work.image_url,
+    imageCredit: work.shared_picture ? work.shared_picture.image_credit : work.image_credit,
+    ownCopyAt: work.shared_picture && museum.name,
     venueCount: work.venue_count,
     venues: work.venues,
     treasureType: work.treasure_type,

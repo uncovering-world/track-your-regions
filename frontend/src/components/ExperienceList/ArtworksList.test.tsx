@@ -696,3 +696,18 @@ describe('the works that left (#2622)', () => {
     expect(screen.queryByText(/No longer here/)).not.toBeInTheDocument();
   });
 });
+
+describe('a print of which the museum holds another copy than the one pictured (#1733)', () => {
+  const wave = { name: 'The Great Wave', treasure_type: 'woodblock print', image_url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Wave.jpg' };
+
+  it('says so on its tile and under its large picture', () => {
+    render(<ArtworksList contents={[work({ ...wave, pictured_copy: 'another' })]} total={1} experienceId={7} />);
+    fireEvent.click(screen.getByText('Pictured: another impression'));
+    expect(within(screen.getByRole('dialog')).getByText('The picture shows another impression of this work, not the one in this museum.')).toBeTruthy();
+  });
+
+  it('says nothing where the picture is the museum\'s own, and calls a bronze\'s copy a cast', () => {
+    render(<ArtworksList contents={[work({ ...wave, pictured_copy: 'own' }), work({ id: 2, name: 'The Age of Bronze', treasure_type: 'group of casts', image_url: wave.image_url, pictured_copy: 'another' })]} total={2} experienceId={7} />);
+    expect(screen.getAllByText(/^Pictured:/).map((line) => line.textContent)).toEqual(['Pictured: another cast']);
+  });
+});
