@@ -1001,6 +1001,43 @@ imports `setWorkerUrl` from it), so the construction is the only thing left
 to defer. An address whose region never
 arrives gets its map after a second (`MAP_START_DEADLINE_MS`).
 
+### What each page downloads — 2026-12-29
+
+A cold visit without an account, a 1366 × 800 window, the production build against the
+development catalogue, in kB as sent, with the requests in brackets (#3718). The map library's
+worker, 144 kB, is not seen by the browser's page events and comes on top of every column.
+
+| | world | Europe | Vienna | the Prado | what a traveller needs of it at once |
+|---|---|---|---|---|---|
+| map library | 272 | 272 | 272 | 272 | the whole file, though about half of it runs while the page opens |
+| our code and styles | 325 | 357 | 357 | 357 | about 40 % runs while the page opens |
+| letters | 50 | 50 | 121 | 50 | all |
+| relief | 153 (11) | 141 (10) | 29 (1) | 0 | all |
+| region tiles | 366 (22) | 88 (20) | 22 (18) | 5 (12) | all |
+| names on the map | 36 | 32 | 0 | 0 | after the land |
+| list of places | 0 | 300 | 19 | 12 | the rows on screen, and the counts |
+| points and outlines | 65 | 0 | 13 | 16 | all, where the dots are drawn |
+| photographs | 0 | 0 | 262 (36) | 318 (15) | those in the window |
+| streets of OpenFreeMap | 0 | 0 | 537 (7) | 1,624 (5) | those in the window |
+| other answers | 58 | 16 | 12 | 27 | most |
+| **all** | **1,327** | **1,259** | **1,644** | **2,684** | |
+
+What follows from it:
+
+- **The streets are the heaviest piece, and no budget counts them**, since the lanes leave outside
+  hosts out. A tile of central Madrid at zoom 14 is 300 to 610 kB. It carries every shop and house
+  number, and the map draws roads, water, parks, buildings and names. A map of our own can leave
+  the rest out (#2596).
+- **The world's region tiles hold every smallest region**, which is pressed and coloured straight
+  from the globe.
+- **Europe's list comes while its tab is closed**: the counts beside the tabs and the filters are
+  worked out from it.
+- **One kind chosen in Europe is read whole**, 216 kB for famous people's places. Of its 1,923
+  rows 394 are in the list already, so asking only for the rest would save a fifth, and the list
+  would be put together from two orders.
+- **The unused code** is the interface kit, React and the map library's other half, which the next
+  press or the next zoom uses. The curator's and the admin's code comes when it is opened.
+
 ### Backend latency — 2026-08-25
 
 `npm run perf:api` against the dev stack (the same i7-6600U laptop,
