@@ -21,6 +21,8 @@ import { inDangerLabel } from '../../utils/dangerLabel';
 import { useAuth } from '../../hooks/useAuth';
 import {
   type Experience,
+  type ExperienceDetail,
+  type PersonPortrait,
   type ExperienceLocation,
   type ExperienceTreasure,
 } from '../../api/experiences';
@@ -63,7 +65,9 @@ import type { Reasoned } from '../shared/reasonList';
 import type { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import { ArtworksList } from '../ExperienceList/ArtworksList';
 import { SiteFinds } from '../shared/SiteFinds';
+import { PersonPictures } from './PersonPictures';
 import { PlaceActions } from './PlaceActions';
+import { placePersonOf, type PlacePerson } from '../shared/placePerson';
 import { cardVisitCount } from '../shared/visitWords';
 import { CastGroupLine } from '../shared/CastGroupNote';
 import { PlaceSidesOnCard } from '../shared/PlaceSidesOnCard';
@@ -235,6 +239,7 @@ export function PlacePage({
     }
     : {};
 
+  const { showsOnlyPerson, ...leading } = useLeadingFace(experience.name, details);
   const kindWords = kindWordsOf(experience);
   // A place of several kinds stands under none of them here, and a curator's rejected one under none at all.
   const shownName = nameInKind(experience, isRejected || (experience.kinds?.length ?? 0) > 1);
@@ -285,7 +290,7 @@ export function PlacePage({
 
       {!ready ? <BodyOnItsWay /> : (
       <Box sx={{ mt: 2.5 }}>
-      <PlacePicture key={experience.id} place={experience} name={shownName} waits={cardWaits} />
+      <PlacePictures key={experience.id} {...leading} place={experience} name={shownName} waits={cardWaits} />
       <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
         {[kindWords, partsHere].filter(Boolean).map(line => <Box component="span" key={line} sx={{ display: 'block' }}>{line}</Box>)}
       </Typography>
@@ -325,7 +330,7 @@ export function PlacePage({
       {/* Whom or what it commemorates (#2144), and the people and figures the
           work shows (#2404, #2436), from the same detail read. On a famous
           person's marker, what happened there and what the marker says. */}
-      <MarkedLives details={details} />
+      <MarkedLives details={details} faceAbove={showsOnlyPerson} />
       <CommemoratesLine subjects={details?.depicts} word="Depicts" />
 
       {/* How much ground it covers, and whose map says so, or the map's credit
@@ -402,6 +407,26 @@ export function PlacePage({
 function partsHereWords(here: number, all: number): string | null {
   if (all <= 1 || here >= all) return null;
   return `${here} of its ${all.toLocaleString()} places ${here === 1 ? 'is' : 'are'} in this region`;
+}
+
+/**
+ * The person whose face the page opens with, where the place is called by them (#3836): null on any
+ * other, and once the portrait did not load. Held as which one failed, since the page is reused.
+ */
+function useLeadingFace(name: string, details: ExperienceDetail | undefined) {
+  const [failed, setFailed] = useState<PersonPortrait | null>(null);
+  const person = useMemo(() => {
+    const lives = (details?.commemorates ?? []).filter(subject => subject.acts);
+    const portraits = Object.fromEntries(lives.flatMap(({ qid, portrait }) => (portrait ? [[qid, portrait]] : [])));
+    return placePersonOf({ name, people: lives }, portraits);
+  }, [details, name]);
+  const face = person?.leads && person.portrait !== failed ? person : null;
+  return { face, onNoFace: () => setFailed(person?.portrait ?? null), showsOnlyPerson: face?.others === 0 };
+}
+
+/** The picture a place is shown by: its own, or the face of the person it is called by, with its own beside it. */
+function PlacePictures({ face, onNoFace, ...picture }: { face: PlacePerson | null; onNoFace: () => void; place: Experience; name: string; waits: boolean }) {
+  return face ? <PersonPictures person={face} onNoPortrait={onNoFace} {...picture} /> : <PlacePicture {...picture} />;
 }
 
 /** How high a place's picture may stand. */

@@ -23,13 +23,14 @@
 
 import { createContext, useContext, useMemo, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import type { Experience, ImageCredit } from '../api/experiences';
+import type { PlacePerson } from '../components/shared/placePerson';
 import type { RowMarks } from '../components/shared/OpeningMarks';
 
 export interface HoverPreview {
   experienceId: number;
   experienceName: string;
   /** What the dot is called, and the whole it is a part of (`dotWords`); absent where only the object is named. */
-  words?: { title: string; under: string | null };
+  words?: { title: string; under: string | null; isPart?: boolean };
   /** What the place is, in a line under its name (#1795). */
   subtitle?: string | null;
   /** Whether that line says who a famous person was, and so may take two (`PlaceSubtitle`). */
@@ -55,6 +56,8 @@ export interface HoverPreview {
   imageUrl: string | null;
   /** The place's row, where the list left its line and picture to be read apart: the card reads them (`usePlaceCard`). */
   apart?: Experience;
+  /** The person whose face stands for the place, where no row of a list says it: the world layer reads it with the photo (#3836). */
+  person?: PlacePerson | null;
   /** Whose photograph it is. Carried with the picture, because the card shows one. */
   imageCredit: ImageCredit | null;
   /**

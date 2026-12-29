@@ -18,6 +18,12 @@ vi.mock('../../hooks/useVisitedExperiences', () => ({
   useVisitedExperiences: () => ({ visitedStatusOf: (id: number) => (id === 1581 ? 'visited' : 'not_visited') }),
 }));
 
+// The region's list: the rows and the portraits the card reads off it (#3836).
+const list = vi.hoisted(() => ({ rows: new Map<number, unknown>(), portraits: {} as Record<string, unknown> }));
+vi.mock('../../hooks/useExperienceContext', () => ({
+  useExperienceContext: () => ({ getExperienceById: (id: number) => list.rows.get(id), portraits: list.portraits }),
+}));
+
 let actions: ReturnType<typeof useHoverActions>;
 function GrabActions() {
   actions = useHoverActions();
@@ -49,6 +55,76 @@ const preview = {
   latitude: 47.5,
 };
 const NOTE = "The whole site's picture; this part has none of its own";
+
+describe('HoverPreviewCard of a famous person\'s place', () => {
+  const credit = (author: string) => ({ author, license: 'CC BY-SA 4.0', licenseUrl: null, detailsUrl: null, attributionRequired: true });
+  const life = (qid: string, label: string) => ({ qid, label, acts: ['died'], near: false });
+  const file = (name: string) => `https://commons.wikimedia.org/wiki/Special:FilePath/${name}`;
+  const show = (name: string, lives: unknown[], imageUrl: string | null = file('Plaque.jpg'), more: Partial<typeof preview> & { apart?: Experience; words?: { title: string; under: string | null; isPart: boolean } } = {}) => {
+    list.rows.set(23060, { id: 23060, name, kind_id: 11, marked_lives: lives });
+    list.portraits = { Q254: { image_url: file('Mozart.jpg'), image_credit: credit('A Painter') } };
+    renderCard();
+    act(() => actions.setHoverPreview({ ...preview, experienceId: 23060, experienceName: name, locationName: null, kindId: 11, imageUrl, imageCredit: credit('A Photographer'), ...more }));
+  };
+  const alts = () => screen.getAllByRole('img').map(img => img.getAttribute('alt'));
+  const MOZART = life('Q254', 'Wolfgang Amadeus Mozart');
+  const DIED = 'Wolfgang Amadeus Mozart: died here';
+
+  it('shows the face first where the place is called by the person, and says whose each picture is', () => {
+    show(DIED, [MOZART]);
+    expect(alts()).toEqual(['Wolfgang Amadeus Mozart', DIED]);
+    expect(screen.getByText('Portrait').parentElement).toHaveTextContent('© A Painter');
+    expect(screen.getByText('Photo').parentElement).toHaveTextContent('© A Photographer');
+  });
+
+  it('keeps the photo first where the place has a name of its own, and says who is on the portrait', () => {
+    show('Schönbrunn Palace', [MOZART, life('Q1', 'Another'), life('Q2', 'A third')]);
+    expect(alts()).toEqual(['Schönbrunn Palace', 'Wolfgang Amadeus Mozart']);
+    expect(screen.getByText('Portrait: Wolfgang Amadeus Mozart, one of 3 people here')).toBeInTheDocument();
+  });
+
+  it('shows the portrait alone where there is no photo or it did not load', () => {
+    show(DIED, [MOZART]);
+    fireEvent.error(screen.getByAltText(DIED));
+    expect(alts()).toEqual(['Wolfgang Amadeus Mozart']);
+    expect(screen.queryByText('Photo')).toBeNull();
+  });
+
+  it('shows the photo alone where the person has no portrait, or it did not load', () => {
+    show('Kurt Gödel: lived here', [life('Q41390', 'Kurt Gödel')]);
+    expect(alts()).toEqual(['Kurt Gödel: lived here']);
+    act(() => actions.setHoverPreview(null));
+    show(DIED, [MOZART]);
+    fireEvent.error(screen.getAllByAltText('Wolfgang Amadeus Mozart')[0]);
+    expect(screen.queryByAltText('Wolfgang Amadeus Mozart')).toBeNull();
+  });
+
+  it('keeps the frame of a photo on its way beside the face', () => {
+    fetchPlaceCards.mockReturnValue(new Promise(() => {}));
+    show(DIED, [MOZART], null, { apart: { id: 23060, name: DIED, kind_id: 11, has_picture: true } as Experience });
+    expect(alts()).toEqual(['Wolfgang Amadeus Mozart']);
+    expect(document.querySelectorAll('[data-frame]')).toHaveLength(2);
+  });
+
+  it('keeps the line of the photo\'s credit, on its way and where the photo needs none', () => {
+    const line = () => document.querySelectorAll('[data-credit-line]');
+    fetchPlaceCards.mockReturnValue(new Promise(() => {}));
+    show(DIED, [MOZART], null, { apart: { id: 23060, name: DIED, kind_id: 11, has_picture: true } as Experience });
+    expect(line()).toHaveLength(1);
+    act(() => actions.setHoverPreview(null));
+    show(DIED, [MOZART], file('Plaque.jpg'), { imageCredit: null });
+    expect(alts()).toHaveLength(2);
+    expect(line()).toHaveLength(1);
+    act(() => actions.setHoverPreview(null));
+    show(DIED, [MOZART]);
+    expect(line()).toHaveLength(0);
+  });
+
+  it('gives a part of a site nobody\'s face', () => {
+    show(DIED, [MOZART], file('Plaque.jpg'), { words: { title: 'A room', under: DIED, isPart: true } });
+    expect(screen.queryByAltText('Wolfgang Amadeus Mozart')).toBeNull();
+  });
+});
 
 describe('HoverPreviewCard of a place whose list left its card to be read', () => {
   const row = { id: 77, name: 'Orheiul Vechi', kind_id: 8, has_picture: true } as Experience;

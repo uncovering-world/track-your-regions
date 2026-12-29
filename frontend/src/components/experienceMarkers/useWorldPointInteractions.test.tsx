@@ -5,7 +5,7 @@ import type { MapRef } from 'react-map-gl/maplibre';
 import type { MapGeoJSONFeature } from 'maplibre-gl';
 import { WORLD_MARKER_LAYERS } from './worldPointLayers';
 import { PICTURE_REST_MS, useWorldPointInteractions } from './useWorldPointInteractions';
-import { fetchExperiencePicture } from '../../api/experiences';
+import { fetchExperiencePicture, type ExperiencePicture } from '../../api/experiences';
 import type { HoverPreview } from '../../hooks/useHoverContext';
 
 vi.mock('../../api/experiences', () => ({ fetchExperiencePicture: vi.fn() }));
@@ -57,6 +57,7 @@ const credit = { author: 'A Commons photographer', license: 'CC BY-SA 3.0', lice
 const arcPicture = {
   image_url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Struve_Geodetic_Arc_map.jpg',
   image_credit: credit,
+  life: null as ExperiencePicture['life'],
   part: null as { image_url: string | null; image_credit: typeof credit | null } | null,
 };
 
@@ -111,6 +112,15 @@ describe('useWorldPointInteractions — the hover card picture', () => {
     expect(mockedFetch).toHaveBeenCalledTimes(1);
     expect(mockedFetch).toHaveBeenCalledWith(ARC, 9001);
     expect(lastPreview()).toMatchObject({ imageUrl: arcPicture.image_url, imageCredit: credit });
+  });
+
+  it('shows the face of a famous person\'s place, a place with no photo of its own among them', async () => {
+    const moveOnto = mount();
+    const portrait = { image_url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Goedel.jpg', image_credit: credit };
+    mockedFetch.mockResolvedValueOnce({ image_url: null, image_credit: null, part: null, life: { label: 'Kurt Gödel', others: 0, portrait } });
+    moveOnto(pin(23249, 23249, 'Kurt Gödel: lived here', [16.3738, 48.2036]));
+    await vi.advanceTimersByTimeAsync(PICTURE_REST_MS);
+    expect(lastPreview()).toMatchObject({ imageUrl: null, person: { name: 'Kurt Gödel', others: 0, portrait, leads: true } });
   });
 
   it('answers a place already asked from the cache, at once', async () => {
