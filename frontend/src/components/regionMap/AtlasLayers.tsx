@@ -5,6 +5,7 @@ import { Layer, type MapRef, Source, useMap } from 'react-map-gl/maplibre';
 import { useTheme } from '@mui/material/styles';
 import { NAMES_SLOT, nearNames, STREETS, STREETS_FROM, STREETS_SLOT, streetLayers } from '../../constants/atlasStyle';
 import { OPENFREEMAP_ATTRIBUTION } from '../../constants/mapStyles';
+import { useBeenNear } from './middle';
 import { useNameFont } from './nameFont';
 
 const WATER = 'italic 400 48px "Atlas Serif"';
@@ -53,16 +54,8 @@ function useNearLetters(map: MapRef | undefined): string {
  * made, at any zoom, so this one is added when the map first comes near and is kept from then on.
  */
 export function AtlasStreets() {
-  const { current: map } = useMap();
   const { mode } = useTheme().palette;
-  const [near, setNear] = useState(false);
-  useEffect(() => {
-    if (!map || near) return undefined;
-    const look = () => { if (map.getZoom() >= STREETS_FROM) setNear(true); };
-    look();
-    map.on('zoom', look);
-    return () => { map.off('zoom', look); };
-  }, [map, near]);
+  const near = useBeenNear(STREETS_FROM);
   if (!near) return null;
   return (
     <Source id={STREETS} type="vector" url="https://tiles.openfreemap.org/planet" attribution={OPENFREEMAP_ATTRIBUTION}>

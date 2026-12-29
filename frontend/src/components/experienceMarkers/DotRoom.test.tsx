@@ -1,10 +1,11 @@
 import { beforeEach, describe, it, expect, vi } from 'vitest';
 import { act, render } from '@testing-library/react';
+import { featureFilter } from '@maplibre/maplibre-gl-style-spec';
 import { DOTS_GIVEN_ROOM_TO, nearNames, STREETS_FROM } from '../../constants/atlasStyle';
 import { DotRoom, LAYER_DOT_ROOM } from './DotRoom';
 import { sceneMarkerLayer } from './scene';
 
-interface Drawn { id: string; source?: string; filter?: unknown; minzoom?: number; maxzoom?: number; layout: Record<string, unknown> }
+interface Drawn { id: string; source?: string; filter: unknown[]; minzoom?: number; maxzoom?: number; layout: Record<string, unknown> }
 const drawn = vi.hoisted(() => [] as Drawn[]);
 const held = vi.hoisted(() => ({ images: new Set<string>(), heard: new Map<string, () => void>() }));
 const map = vi.hoisted(() => ({
@@ -28,9 +29,17 @@ describe('the room of a dot among the names', () => {
   it('stands at the dots drawn, always, and goes where a place becomes its outline', () => {
     render(<DotRoom source="exp-markers" />);
     const layer = drawn.at(-1)!;
-    expect(layer).toMatchObject({ id: LAYER_DOT_ROOM, source: 'exp-markers', filter: sceneMarkerLayer.filter, minzoom: STREETS_FROM, maxzoom: DOTS_GIVEN_ROOM_TO });
+    expect(layer).toMatchObject({ id: LAYER_DOT_ROOM, source: 'exp-markers', minzoom: 0, maxzoom: DOTS_GIVEN_ROOM_TO });
+    expect(layer.filter[1]).toEqual(sceneMarkerLayer.filter);
     expect(layer.layout['icon-overlap']).toBe('always');
     expect(held.images.has(layer.layout['icon-image'] as string)).toBe(true);
+  });
+
+  it('stands from afar only at the places a country is known for, not at the specks', () => {
+    render(<DotRoom source="exp-markers" />);
+    const { filter } = featureFilter(drawn.at(-1)!.filter as never, 'layer.filter' as never);
+    const isGiven = (zoom: number, minor: boolean) => filter({ zoom } as never, { type: 1, properties: { minor } } as never);
+    expect([isGiven(5, false), isGiven(5, true), isGiven(STREETS_FROM, true)]).toEqual([true, false, true]);
   });
 
   it('ends where streets are named, whose names cannot step aside', () => {

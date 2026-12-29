@@ -151,6 +151,18 @@ Two consequences worth keeping:
   inside that window still counts. What helped was removing a pass that drew
   nothing, not moving one that drew something.
 
+## A drawing program is prepared for each pattern of paint, not for each look
+
+MapLibre compiles a WebGL program per kind of layer **and** per way its paint is said: a value from the
+style, one read from each feature, one read from each feature at each zoom. Two layers of names that look
+alike but say their halo differently need two programs. Without a video card each costs over a tenth of a
+second of the main thread before the first full picture.
+
+So the names of the regions, of the seas and of the towns say their paint one way, and are drawn with one
+program (`ofEachName` in `atlasStyle.ts`; `namePrograms.test.ts` holds them to it). A new layer of names
+over the globe follows them. A picture beside a name is a program of its own whatever its paint, a
+single-colour (SDF) one included: MapLibre keys an icon's paint and a text's apart.
+
 ## Where a feature's id comes from, and the two ways it goes wrong
 
 `map.setFeatureState` and `['feature-state', …]` are keyed on the feature's
