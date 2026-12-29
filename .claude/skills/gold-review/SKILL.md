@@ -38,6 +38,8 @@ npm run gold:gaps > gaps.md
 
 For each group under *Owed a cause*, read its cases, then find what makes them: the source's value, the rule that chose it, or the comparison itself. Look at the data before naming a cause: which source states the value, and whether Wikidata states it at all. A difference the comparison makes up (two spellings of one address) is corrected in `backend/src/services/goldStandard/compare/`, and gets no cause.
 
+Where the cause is that Wikidata is silent or wrong, each case read is written down with `node scripts/wikidata-finding.mjs add` (`docs/tech/work-tracking.md` § What Wikidata lacks or has wrong).
+
 Write the cause in `db/catalogue-coverage/gold/findings.yaml`, narrow causes above wide ones, with a `finding` a person who knows no code understands, and its verdict:
 
 - `asked`: an issue owns it. Search the open **and the closed** issues and the ADRs by the finding's words and by the field's. An open issue that covers it gets a comment with the count, the cities and three named places. A closed one says why it was closed: a decision to leave it so makes the cause `accepted`. With no owner, file one with `/issue-create`.
