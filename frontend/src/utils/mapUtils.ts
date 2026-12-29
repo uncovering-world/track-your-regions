@@ -167,9 +167,13 @@ export function onAGlobe(box: Box): Box {
   return [wrapped(west + width / 2 - half), south, wrapped(west + width / 2 + half), north];
 }
 
+/** The flat map under the globe ends at 85.05°, and a box that goes on to the pole has no place on it. */
+const LAST_LATITUDE = 85;
+
 /**
- * A stored box as MapLibre's bounds, a crossing one measured in [0, 360] space,
- * and how far in its size lets the camera go.
+ * A stored box as MapLibre's bounds, a crossing one measured in [0, 360] space
+ * and one that goes on over a pole held to where the map ends, and how far in its size lets
+ * the camera go.
  */
 export function boxToFrame([west, south, east, north]: [number, number, number, number]): {
   bounds: [[number, number], [number, number]];
@@ -181,7 +185,10 @@ export function boxToFrame([west, south, east, north]: [number, number, number, 
   let maxZoom = 12;
   if (lngSpan > 100 || latSpan > 50) maxZoom = 4;
   else if (lngSpan > 50 || latSpan > 30) maxZoom = 6;
-  return { bounds: [[west, south], [shiftedEast, north]], maxZoom };
+  // A box wholly past the last latitude, as the South Pole's own point is, stays as it is.
+  const from = north > -LAST_LATITUDE ? Math.max(south, -LAST_LATITUDE) : south;
+  const to = south < LAST_LATITUDE ? Math.min(north, LAST_LATITUDE) : north;
+  return { bounds: [[west, from], [shiftedEast, to]], maxZoom };
 }
 
 /** How a map stands wherever it is taken to: a turn or a tilt is of the ground the reader gave it over (#3701). */
@@ -197,7 +204,8 @@ export const NORTH_UP = { bearing: 0, pitch: 0 } as const;
  * measured in [0, 360] space.
  *
  * For very large regions (continent-scale), zoom is floored at `minZoom`,
- * 1 by default, to avoid showing the entire globe for one region.
+ * 1 by default, to avoid showing the entire globe for one region. A box over a
+ * pole has no such floor.
  */
 export function smartFitBounds(
   mapLike: MapLike,
@@ -206,10 +214,12 @@ export function smartFitBounds(
 ) {
   const { padding = 50, duration = 500, anchorPoint, minZoom = 1 } = options;
   const shown = options.onAGlobe ? onAGlobe(bbox) : bbox;
-  const [west, south, east, north] = shown;
   const crossesAntimeridian = bbox[0] > bbox[2];
-  const { bounds: shiftedBounds, maxZoom: sizeMaxZoom } = boxToFrame(shown);
+  const { bounds, maxZoom: sizeMaxZoom } = boxToFrame(shown);
   const effectiveMaxZoom = options.maxZoom ?? sizeMaxZoom;
+
+  // The globe counts the latitude into the zoom: near a pole, zoom 1 shows a part of Antarctica (#3816).
+  const floor = Math.max(-bbox[1], bbox[3]) > LAST_LATITUDE ? 0 : minZoom;
 
   const map = 'getMap' in mapLike ? mapLike.getMap() : mapLike;
 
@@ -217,27 +227,21 @@ export function smartFitBounds(
     // MapLibre's cameraForBounds doesn't handle antimeridian correctly.
     // Use the pre-computed anchor point as center, and compute zoom from
     // cameraForBounds on a shifted bbox in [0, 360] space.
-    const cam = map.cameraForBounds(shiftedBounds, { padding, maxZoom: effectiveMaxZoom });
-    const zoom = Math.max(minZoom, cam?.zoom ?? 2);
-    // The anchor is the middle of the whole box: a frame cut in the north has a middle of its own.
-    const latitude = north === bbox[3] ? anchorPoint[1] : middleOnTheMap(south, north);
+    const cam = map.cameraForBounds(bounds, { padding, maxZoom: effectiveMaxZoom });
+    const zoom = Math.max(floor, cam?.zoom ?? 2);
+    // The anchor is the middle of the whole box: a frame cut in the north, or at a pole, has a middle of its own.
+    const [[, south], [, north]] = bounds;
+    const latitude = south === bbox[1] && north === bbox[3] ? anchorPoint[1] : middleOnTheMap(south, north);
     map.flyTo({ ...NORTH_UP, center: [anchorPoint[0], latitude], zoom, duration });
   } else {
     // Normal region: cameraForBounds works correctly
-    const cam = map.cameraForBounds(
-      [[west, south], [east, north]],
-      { padding, maxZoom: effectiveMaxZoom }
-    );
+    const cam = map.cameraForBounds(bounds, { padding, maxZoom: effectiveMaxZoom });
 
     if (cam && cam.zoom !== undefined) {
-      const zoom = Math.max(minZoom, cam.zoom);
-      map.flyTo({ ...NORTH_UP, center: cam.center, zoom, duration });
+      map.flyTo({ ...NORTH_UP, center: cam.center, zoom: Math.max(floor, cam.zoom), duration });
     } else {
       // Fallback: direct fitBounds (shouldn't normally happen)
-      map.fitBounds(
-        [[west, south], [east, north]],
-        { ...NORTH_UP, padding, duration, maxZoom: effectiveMaxZoom }
-      );
+      map.fitBounds(bounds, { ...NORTH_UP, padding, duration, maxZoom: effectiveMaxZoom });
     }
   }
 }
@@ -245,7 +249,7 @@ export function smartFitBounds(
 /**
  * Settle a map on the box it was built with (`openingView`), once it is loaded, by the rule its
  * constructor framed it by, so the frame does not move: `smartFitBounds` centres a box over the
- * dateline on its anchor and never goes under zoom 1.
+ * dateline on its anchor and never goes under zoom 1, save over a pole.
  */
 export function settleFrame(mapLike: MapLike, box: [number, number, number, number], padding: number): void {
   const { bounds, maxZoom } = boxToFrame(box);
