@@ -68,3 +68,10 @@ it('draws the rows that come and none of those already there, and still ticks by
   fireEvent.click(screen.getByRole('button', { name: /here: Country 5$/ }));
   expect(toggleVisited).toHaveBeenCalledWith(COUNTRIES[5].id, 'loaded');
 });
+
+it('marks the row pointed at the way the measuring runner looks for it (`frontend/perf/useScenarios.mjs`)', async () => {
+  const { container } = render(<QueryClientProvider client={new QueryClient()}><RegionHoverProvider><RegionList /></RegionHoverProvider></QueryClientProvider>);
+  fireEvent.mouseOver(await screen.findByText('Country 3'));
+  expect(container.querySelector('[data-region-index="3"] [data-lit]')).not.toBeNull();
+  expect(container.querySelectorAll('[data-lit]')).toHaveLength(1);
+});

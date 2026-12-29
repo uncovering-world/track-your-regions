@@ -177,6 +177,8 @@ const RegionRow = memo(function RegionRow({
     >
       {/* The row opens the region, and what is done to it stands beside: a control inside another cannot be told from it by a screen reader. */}
       <Box
+        // What `perf:use` waits for when it points at a row.
+        data-lit={isHovered || undefined}
         onMouseEnter={() => onHoverChange(region.id)}
         onMouseLeave={() => onHoverChange(null)}
         sx={{ display: 'flex', alignItems: 'center', pr: 1, height: `${ROW_HEIGHT}px`, borderRadius: 'inherit', bgcolor: regionRowBackground(how, isHovered) }}
