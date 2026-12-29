@@ -81,6 +81,9 @@ const GROUND_JOINS = `
 /** A buffer that keeps a right angle a right angle, where the default one rounds it. */
 const KEEPS_CORNERS = "'join=mitre mitre_limit=2'";
 
+/** 12 m in degrees of latitude, one of which is 111,320 m. */
+const WIDEST_TEETH_STEP = '12 / 111320.0';
+
 /**
  * An outline without its teeth (#3738): the buttresses and doorways a surveyor
  * traced, which a fine line on the map draws as a ragged edge. Each piece is
@@ -88,8 +91,7 @@ const KEEPS_CORNERS = "'join=mitre mitre_limit=2'";
  * takes off a spur narrower than twice the step and leaves the rest where it
  * stood: Schönbrunn stays a palace of right angles. The step is a share of the
  * piece's area over its perimeter, about half the breadth of a long piece, so a
- * thin one is never wiped out, and it is 12 m at most, a degree of latitude
- * being 111,320 m.
+ * thin one is never wiped out, and it is `WIDEST_TEETH_STEP` at most.
  *
  * A piece takes the larger step that keeps it one piece with all its holes,
  * gives it no vertex more, so the budget holds and a sharp corner is not cut
@@ -103,7 +105,7 @@ function withoutTeethSql(outline: string): string {
   // Asked one after the other, so the smaller step is worked out only where the larger will not do.
   const withStep = (shareOfBreadth: number) => `(
               SELECT tried.smooth
-                FROM (SELECT LEAST(12 / 111320.0, ${shareOfBreadth} * ST_Area(piece.geom) / NULLIF(ST_Perimeter(piece.geom), 0)) AS by OFFSET 0) step,
+                FROM (SELECT LEAST(${WIDEST_TEETH_STEP},${shareOfBreadth} * ST_Area(piece.geom) / NULLIF(ST_Perimeter(piece.geom), 0)) AS by OFFSET 0) step,
                      LATERAL (SELECT ST_Buffer(ST_Buffer(ST_Buffer(piece.geom, step.by, ${KEEPS_CORNERS}),
                                 -2 * step.by, ${KEEPS_CORNERS}), step.by, ${KEEPS_CORNERS}) AS smooth OFFSET 0) tried
                WHERE ST_NumGeometries(tried.smooth) = 1
@@ -121,6 +123,10 @@ function withoutTeethSql(outline: string): string {
  * read for or where its frame spans 1,024 pixels, whichever is coarser, cut
  * coarser again where that leaves over `GROUND_VERTEX_BUDGET` vertices, and a coordinate keeps six decimals, 11 cm.
  * The layer holds a square's curb to the centimetre, which no screen shows.
+ *
+ * The teeth are taken off only where half a pixel is less than their widest
+ * step, from about zoom 11 on: farther out no screen shows one, and working
+ * them out took up to half of the read.
  *
  * The simplification preserves topology, as every one that reaches a query
  * does (ADR-0036, `renderedRungTopology.test.ts`). The six decimals are a snap
@@ -144,7 +150,7 @@ function groundShapeSql(cut: number, halfPixels: number, budget: number): string
               GREATEST(CASE WHEN f.box[1] > f.box[3] THEN f.box[3] + 360 - f.box[1] ELSE f.box[3] - f.box[1] END * f.cos_lat,
                        f.box[4] - f.box[2]) / $${halfPixels}), $${budget})`;
   return `ST_AsGeoJSON(ST_Multi(ST_SnapToGrid(
-            CASE WHEN ST_Dimension(g.drawn) = 2 THEN ${withoutTeethSql(cutToFit)} ELSE ${cutToFit} END, 0.000001)), 6)::json`;
+            CASE WHEN ST_Dimension(g.drawn) = 2 AND $${cut} * f.cos_lat < ${WIDEST_TEETH_STEP} THEN ${withoutTeethSql(cutToFit)} ELSE ${cutToFit} END, 0.000001)), 6)::json`;
 }
 
 /**
