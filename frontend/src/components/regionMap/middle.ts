@@ -9,6 +9,10 @@ export type Middle = readonly [longitude: number, latitude: number];
 export const cos = (degrees: number) => Math.cos((degrees * Math.PI) / 180);
 export const sin = (degrees: number) => Math.sin((degrees * Math.PI) / 180);
 
+/** How much a thing of `/ground-names` faces the reader: 1 in the globe's middle, 0 at the rim (`stands` in `names.py`). */
+export const facingFrom = ([lng, lat]: Middle) =>
+  ['+', ['*', ['get', 'x'], cos(lat) * cos(lng)], ['*', ['get', 'y'], cos(lat) * sin(lng)], ['*', ['get', 'z'], sin(lat)]];
+
 /** The middle of the map, in steps coarse enough that a small move letters nothing again. */
 const STEP = 5;
 export function useMiddle(): Middle {

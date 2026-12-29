@@ -15,6 +15,11 @@ export const WATER_FACE = ['Atlas Serif Italic', 'Atlas Serif', 'Georgia', 'seri
 /** The deepest zoom the relief is drawn for, and where the streets take over from it. */
 const RELIEF_TO = 7;
 export const STREETS_FROM = 8;
+/**
+ * Where the far names end. In the middle of the screen MapLibre takes the tiles of a zoom 0.08 before it, and a
+ * layer that ended right there would draw nothing from those.
+ */
+export const FAR_NAMES_TO = STREETS_FROM + 0.02;
 /** Up to here names keep off the dots. From here on streets are named, and a street's name cannot step aside. */
 export const DOTS_GIVEN_ROOM_TO = 15;
 
@@ -28,6 +33,7 @@ export const STREETS_SLOT = 'streets-slot';
 export const PLACES_SLOT = 'places-slot';
 export const NAMES_SLOT = 'names-slot';
 export const PINS_SLOT = 'pins-slot';
+export const REGION_NAMES_SLOT = 'region-names-slot';
 
 /** The source the streets are drawn from (`AtlasStreets`), which only a map brought near asks for. */
 export const STREETS = 'streets';
@@ -83,6 +89,22 @@ const around = (far: number) => {
   return ['top', [0, far], 'bottom', [0, -far], 'left', [far, 0], 'right', [-far, 0],
     'top-left', [side, side], 'top-right', [-side, side], 'bottom-left', [side, -side], 'bottom-right', [-side, -side]];
 };
+
+/**
+ * Where a town's name may stand beside its ring, in the order cartographers rank the places: up and to the right,
+ * the other corners, straight over and under it, and level with it last, where the two run together. The name of a
+ * port lies on the water, at the corner `sea` (`seaward` in `martin/names/names.py`). With `isFree` a name may step
+ * farther from a crowd of dots.
+ */
+const CORNERS = { ne: 'bottom-left', se: 'top-left', nw: 'bottom-right', sw: 'top-right' };
+const from = (isFree: boolean, sea?: keyof typeof CORNERS) => (isFree ? [0.45, 1.1, 1.9] : [0.45]).flatMap(far => {
+  const places = around(far);
+  const at = (...anchors: string[]) => anchors.flatMap(anchor => { const i = places.indexOf(anchor); return places.slice(i, i + 2); });
+  const corners = Object.values(CORNERS).sort((a, b) => Number(b === CORNERS[sea ?? 'ne']) - Number(a === CORNERS[sea ?? 'ne']));
+  return at(...corners, 'bottom', 'top', 'left', 'right');
+});
+export const besideRing = (isFree: boolean) =>
+  ['match', ['get', 'sea'], ...(['se', 'nw', 'sw'] as const).flatMap(sea => [sea, ['literal', from(isFree, sea)]]), ['literal', from(isFree)]];
 
 /**
  * A name stands on its own spot, and where a dot or another name is there it steps aside, as in an atlas:
@@ -148,6 +170,7 @@ const atlas = (mode: 'light' | 'dark') => {
       { id: PLACES_SLOT, type: 'background' as const, layout: { visibility: 'none' as const } },
       { id: NAMES_SLOT, type: 'background' as const, layout: { visibility: 'none' as const } },
       { id: PINS_SLOT, type: 'background' as const, layout: { visibility: 'none' as const } },
+      { id: REGION_NAMES_SLOT, type: 'background' as const, layout: { visibility: 'none' as const } },
     ] as LayerSpecification[],
   } satisfies StyleSpecification;
 };

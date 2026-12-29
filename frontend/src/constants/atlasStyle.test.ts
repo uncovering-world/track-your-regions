@@ -1,6 +1,6 @@
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec';
 import { describe, expect, it } from 'vitest';
-import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, HEAT_SLOT, NAMES_SLOT, nearNames, PINS_SLOT, PLACES_SLOT, STREETS, STREETS_FROM, STREETS_SLOT, streetLayers } from './atlasStyle';
+import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, HEAT_SLOT, NAMES_SLOT, nearNames, PINS_SLOT, PLACES_SLOT, REGION_NAMES_SLOT, STREETS, STREETS_FROM, STREETS_SLOT, streetLayers } from './atlasStyle';
 import { MAPLIBRE_ATTRIBUTION, OPENFREEMAP_ATTRIBUTION } from './mapStyles';
 
 describe.each(['light', 'dark'] as const)("the traveller's map in the %s theme (ADR-0315)", (mode) => {
@@ -39,7 +39,7 @@ describe.each(['light', 'dark'] as const)("the traveller's map in the %s theme (
   });
 
   it('keeps the heat on the relief, the streets over it, the regions under the names, and the pins over them', () => {
-    expect(style.layers.slice(-6).map(({ id }) => id)).toEqual(['relief', HEAT_SLOT, STREETS_SLOT, PLACES_SLOT, NAMES_SLOT, PINS_SLOT]);
+    expect(style.layers.slice(-7).map(({ id }) => id)).toEqual(['relief', HEAT_SLOT, STREETS_SLOT, PLACES_SLOT, NAMES_SLOT, PINS_SLOT, REGION_NAMES_SLOT]);
   });
 });
 

@@ -1,0 +1,154 @@
+/**
+ * The large towns of the map, and the room the regions' names leave them: an atlas prints a town where it
+ * stands, and moves the name of the land round it.
+ */
+
+import { useEffect, useState } from 'react';
+import { useMap } from 'react-map-gl/maplibre';
+import type { MapSourceDataEvent } from 'maplibre-gl';
+import { cos } from './middle';
+
+/** The tiles that hold the names (`martin/names/`), as the map calls them. */
+export const NAMES_SOURCE = 'shape-names';
+/**
+ * The least of the great towns, by the zoom it comes in at: one of some 600,000 people, or a capital. Where a
+ * region's name and such a town have no room for both, the town stays and the name waits for a nearer zoom;
+ * at the very zoom the town comes in at (`LATER`) it is the town that waits, so Europe names Italy before Rome.
+ */
+const GREAT = 4.5;
+const LATER = 0.5;
+/** The least town a region's name steps off, by the zoom it comes in at: one of some 300,000 people. */
+const LEAST = 5;
+
+/** A town comes in this long before its own zoom, as its tile has it (`EARLY` in `martin/names/names.py`). */
+export const EARLY = 0.5;
+
+export interface GreatTown { name: string; at: readonly [longitude: number, latitude: number]; enters: number; order: number }
+type Line = number[][];
+
+/**
+ * How far a name keeps from a town, up and down, in pixels: half the box MapLibre holds a town's name in, and half
+ * the name's own, beside the size of its letters.
+ */
+const clearance = (letters: number) => 9.6 + 0.6 * letters;
+/** How far the ring reaches from its middle, with some air. The town's name takes whichever side of it is free. */
+const RING = 8;
+/** How far over the edge of its land a name may reach, in pixels: less than half a letter. */
+const OVER = 3;
+
+const pixels = (scale: number) => {
+  const down = (lat: number) => -(Math.asinh(Math.tan((lat * Math.PI) / 180)) * 180) / Math.PI;
+  return ([lng, lat]: readonly number[]) => [lng * scale, down(lat) * scale] as const;
+};
+
+/** Where along its line a name begins and ends: a line is cut for the largest letters, and runs on past smaller ones. */
+const lettersOf = (line: number[][]) => {
+  const [start, end] = [line[0][0], line[line.length - 1][0]];
+  return [start + (end - start) * 0.12, end - (end - start) * 0.12];
+};
+
+/**
+ * The rows of a region's name moved together off the towns under them, at a whole zoom. The greatest town is
+ * cleared first, then each next one there is still room to clear; the rest give way to the name. Where the
+ * land has no room even beside a great town, there is no such place: the name is spread round it (`spreadRound`).
+ * `shown` is how large the land is drawn beside the flat map of that zoom, `letters` how tall the
+ * name's letters are, and `room` how far up and down the name may move and stay in its land, in pixels of that zoom.
+ */
+export function clearOf(
+  towns: readonly GreatTown[], rows: Line[],
+  { zoom, shown, letters, room }: { zoom: number; shown: number; letters: number; room: readonly [up: number, down: number] },
+): Line[] | null {
+  const [up, down] = [room[0] + OVER, room[1] + OVER];
+  const clear = clearance(letters);
+  const scale = ((512 * 2 ** zoom) / 360) * shown;
+  const at = pixels(scale);
+  const first = rows[0];
+  const [start, end] = [at(first[0]), at(first[first.length - 1])];
+  const angle = Math.atan2(end[1] - start[1], end[0] - start[0]);
+  // Along the name and across it, so that a slanting name moves off its own line.
+  const turned = ([x, y]: readonly [number, number]) => [x * Math.cos(angle) + y * Math.sin(angle), y * Math.cos(angle) - x * Math.sin(angle)];
+  const lines = rows.map(row => row.map(point => turned(at(point))));
+  let under: number[] = [];
+  let move = 0;
+  for (const { at: place, enters } of towns) {
+    if (enters > zoom + EARLY) continue;
+    const [along, across] = turned(at(place));
+    // How far down from each row, where it passes the town, the town stands.
+    const heights = lines.flatMap(line => {
+      const [from, to] = lettersOf(line);
+      if (along + RING < from || along - RING > to) return [];
+      const near = line.reduce((best, point) => (Math.abs(point[0] - along) < Math.abs(best[0] - along) ? point : best));
+      return [across - near[1]];
+    }).filter(off => off > -up - clear && off < down + clear);
+    if (heights.length === 0) continue;
+    const all = [...under, ...heights];
+    const isClear = (by: number) => by >= -up && by <= down && all.every(off => Math.abs(off - by) >= clear - 0.001);
+    const found = [0, ...all.flatMap(off => [off - clear, off + clear])].filter(isClear).sort((a, b) => Math.abs(a) - Math.abs(b))[0];
+    if (found !== undefined) [under, move] = [all, found];
+    else if (enters <= Math.min(zoom - LATER, GREAT)) return null;
+  }
+  if (move === 0) return rows;
+  return rows.map(row => row.map(([lng, lat]) => [lng - (move * Math.sin(angle)) / scale, lat - (move * Math.cos(angle) * cos(lat)) / scale]));
+}
+
+/** The most the letters are spread, from the middle of one to the middle of the next, beside their size. */
+const WIDEST = 2.6;
+
+/**
+ * Where the letters of a name of one row stand along the land's line when it is spread so that the great towns on
+ * the line fall between two of them, as an atlas letters a small land round its capital: each as a share of the
+ * line, and how tall they are: the first of `sizes` there is room for. Null where the land is too short for the
+ * least of them. `length` is the line's in pixels, `count` how many letters.
+ */
+export function spreadRound(
+  towns: readonly GreatTown[], line: Line,
+  { zoom, shown, sizes, length, count }: { zoom: number; shown: number; sizes: readonly number[]; length: number; count: number },
+): { letters: number; along: number[] } | null {
+  const at = pixels(((512 * 2 ** zoom) / 360) * shown);
+  const points = line.map(at);
+  const on = towns.filter(({ enters }) => enters <= Math.min(zoom - LATER, GREAT)).flatMap(town => {
+    const [x, y] = at(town.at);
+    const away = points.map(([px, py]) => Math.hypot(px - x, py - y));
+    const nearest = away.indexOf(Math.min(...away));
+    // Between two points of the line a town is nearer to it than to either.
+    const step = length / (line.length - 1);
+    return away[nearest] < Math.hypot(clearance(sizes[0]), step / 2) ? [(nearest / (line.length - 1)) * length] : [];
+  });
+  if (on.length === 0) return null;
+  for (const [letters, wider] of sizes.flatMap(size => [[size, 1], [size, 1.15], [size, 1.3]])) {
+    const least = letters * 0.7 + 2 * RING;
+    const pitch = least * wider;
+    if (pitch > letters * WIDEST) continue;
+    const span = (count - 1) * pitch;
+    const starts = on.flatMap(town => Array.from({ length: count - 1 }, (_, gap) => town - (gap + 0.5) * pitch))
+      .filter(start => start >= letters / 2 - OVER && start + span <= length - letters / 2 + OVER)
+      .filter(start => on.every(town => Array.from({ length: count }, (_, i) => start + i * pitch).every(letter => Math.abs(letter - town) >= least / 2 - 0.001)))
+      .sort((a, b) => Math.abs(a + span / 2 - length / 2) - Math.abs(b + span / 2 - length / 2));
+    if (starts.length > 0) return { letters, along: Array.from({ length: count }, (_, i) => (starts[0] + i * pitch) / length) };
+  }
+  return null;
+}
+
+/** The large towns the map has met so far, those in by zoom 5, the greatest first. */
+export function useGreatTowns(): readonly GreatTown[] {
+  const { current: map } = useMap();
+  const [towns, setTowns] = useState<readonly GreatTown[]>([]);
+  useEffect(() => {
+    if (!map) return undefined;
+    const look = (event?: MapSourceDataEvent) => {
+      if (event && (event.sourceId !== NAMES_SOURCE || !event.isSourceLoaded)) return;
+      if (!map.getSource(NAMES_SOURCE)) return;
+      const met = map.querySourceFeatures(NAMES_SOURCE, { sourceLayer: 'towns', filter: ['<=', ['get', 'enters'], LEAST] });
+      setTowns(held => {
+        const known = new Set(held.map(town => town.name));
+        const more = new Map(met.filter(({ properties }) => !known.has(properties.name)).map(({ properties, geometry }) =>
+          [properties.name, { name: properties.name, enters: properties.enters, order: properties.order, at: (geometry as GeoJSON.Point).coordinates as [number, number] }]));
+        return more.size === 0 ? held : [...held, ...more.values()].sort((a, b) => a.order - b.order);
+      });
+    };
+    look();
+    map.on('sourcedata', look);
+    return () => { map.off('sourcedata', look); };
+  }, [map]);
+  return towns;
+}

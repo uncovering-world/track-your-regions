@@ -4,14 +4,18 @@
  * With them come the water's edges and the rivers, as lines, where the relief is drawn larger than it was made.
  */
 
+import { useMemo } from 'react';
 import { Layer, Source } from 'react-map-gl/maplibre';
 import type { ExpressionSpecification, LineLayerSpecification, SymbolLayerSpecification } from 'maplibre-gl';
 import { useTheme } from '@mui/material/styles';
 import { MARTIN_URL } from '../../api/fetchUtils';
-import { HEAT_SLOT, NAMES_SLOT, STREETS_FROM, WATER_FACE } from '../../constants/atlasStyle';
+import { FAR_NAMES_TO, HEAT_SLOT, NAMES_SLOT, STREETS_FROM, WATER_FACE } from '../../constants/atlasStyle';
 import { MAP } from '../../theme/tokens';
-import { type Middle, cos, sin, useMiddle } from './middle';
+import { FarTowns } from './FarTowns';
+import { type Middle, cos, facingFrom, useMiddle } from './middle';
 import { useNameFont } from './nameFont';
+import { useGreatTowns } from './greatTowns';
+import { namedFrom, useNamedRegions } from './RegionNames';
 
 /** The nearest zoom `martin/names/` draws tiles for. */
 const NAMES_TO = 7;
@@ -26,17 +30,18 @@ const zooms = Array.from({ length: STREETS_FROM + 1 }, (_, zoom) => zoom);
 /**
  * The names a globe turned to `middle` has room for. What their tiles say of size and zoom is as if
  * each stood on the equator, since a globe is drawn to the scale of its middle (`stands` in `names.py`).
+ * `of` is what they name: the seas and lakes take their room before the towns, as in an atlas, where a sea's
+ * name can stand nowhere else. The mountains and the rivers take what the towns leave.
  */
-export function shapeNames(mode: keyof typeof MAP, [lng, lat]: Middle): SymbolLayerSpecification {
+export function shapeNames(mode: keyof typeof MAP, [lng, lat]: Middle, of: 'water' | 'land'): SymbolLayerSpecification {
   const c = MAP[mode];
   const enters = ['+', ['get', 'enters'], Math.log2(cos(lat))];
-  const facing = ['+', ['*', ['get', 'x'], cos(lat) * cos(lng)], ['*', ['get', 'y'], cos(lat) * sin(lng)], ['*', ['get', 'z'], sin(lat)]];
   const largest = ['match', ['get', 'kind'], 'river', 10.5, 'relief', 14, 17];
   const sizes = zooms.flatMap(zoom => [zoom, ['max', 10.5, ['min', largest, ['*', ['get', 'size'], 2 ** zoom / cos(lat)]]]]);
   const dawning = zooms.flatMap(zoom => [zoom, ['case', ['>', enters, zoom + ALMOST], 0, 1], zoom + 0.7, 1]);
   return {
-    id: 'shape-names', type: 'symbol', source: 'shape-names', 'source-layer': 'names', maxzoom: STREETS_FROM,
-    filter: ['all', ['>=', facing, RIM], ['<=', enters, ['+', ['zoom'], EARLY]]] as unknown as ExpressionSpecification,
+    id: `${of}-names`, type: 'symbol', source: 'shape-names', 'source-layer': 'names', maxzoom: FAR_NAMES_TO,
+    filter: ['all', [of === 'water' ? '==' : '!=', ['get', 'kind'], 'water'], ['>=', facingFrom([lng, lat]), RIM], ['<=', enters, ['+', ['zoom'], EARLY]]] as unknown as ExpressionSpecification,
     layout: {
       'text-field': ['get', 'name'], 'text-font': WATER_FACE,
       'text-size': ['interpolate', ['exponential', 2], ['zoom'], ...sizes] as unknown as ExpressionSpecification,
@@ -80,15 +85,21 @@ export function waterLines(mode: keyof typeof MAP): LineLayerSpecification[] {
 /** One letter of each file these names are written with, which asks for the file: the second holds the few they have past plain Latin. */
 const LETTERS = 'Aā';
 
-/** They lie under the regions' names and give way to them. */
-export function ShapeNames() {
+/** They lie under the names of the regions listed beside the map, those under `parentId`, and give way to them. */
+export function ShapeNames({ parentId }: { parentId?: number | null }) {
   const { mode } = useTheme().palette;
   const middle = useMiddle();
   const canWrite = useNameFont(LETTERS, 'italic 400 48px "Atlas Serif"');
+  const canWriteTowns = useNameFont(LETTERS, '400 48px "Atlas Serif"');
+  const regions = useNamedRegions(parentId);
+  const towns = useGreatTowns();
+  const named = useMemo(() => namedFrom(regions, middle, towns), [regions, middle, towns]);
   return (
     <Source id="shape-names" type="vector" tiles={[`${MARTIN_URL}/ground-names/{z}/{x}/{y}`]} maxzoom={NAMES_TO}>
       {waterLines(mode).map(layer => <Layer key={layer.id} {...layer} beforeId={HEAT_SLOT} />)}
-      {canWrite && <Layer {...shapeNames(mode, middle)} beforeId={NAMES_SLOT} />}
+      {canWrite && <Layer {...shapeNames(mode, middle, 'land')} beforeId={NAMES_SLOT} />}
+      {canWrite && <Layer {...shapeNames(mode, middle, 'water')} beforeId={NAMES_SLOT} />}
+      {canWriteTowns && <FarTowns under={canWrite ? 'water-names' : NAMES_SLOT} mode={mode} middle={middle} named={parentId === undefined ? undefined : named} />}
     </Source>
   );
 }
