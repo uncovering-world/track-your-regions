@@ -119,7 +119,7 @@ jobs:
             --target "$GITHUB_SHA" --latest=false --title "Relief of the map ($NAME)" \
             --notes "Relief, sea depths, lakes and rivers for the map, drawn by martin/ground/draw.py. Made from ETOPO 2022 (NOAA, CC0) and Natural Earth (public domain)."
 
-  # The names of the water and the land's shapes (martin/names/). They are worked
+  # The names of the water, the land's shapes and the towns (martin/names/). They are worked
   # out in a minute, so they always are, and published under the name of the file
   # when they are not those the release in use holds.
   names:
@@ -206,5 +206,5 @@ jobs:
           name="ground-names-$(sha256sum names.mbtiles | cut -c1-12)"
           gh release view "$name" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
             gh release create "$name" names.mbtiles --repo "$GITHUB_REPOSITORY" \
-              --target "$GITHUB_SHA" --latest=false --title "Names of water and land on the map ($name)" \
-              --notes "Names of seas, rivers, lakes, mountains and deserts for the map, worked out by martin/names/. Made from Natural Earth (public domain)."
+              --target "$GITHUB_SHA" --latest=false --title "Names of water, land and towns on the map ($name)" \
+              --notes "Names of seas, rivers, lakes, mountains, deserts and towns for the map, worked out by martin/names/. Made from Natural Earth (public domain). Some towns are spelled as OpenStreetMap spells them (© OpenStreetMap contributors, ODbL)."

@@ -1,4 +1,4 @@
-"""The names of the water and of the shapes of the land, and the water's edges, as vector tiles (ADR-0315).
+"""The names of the water, of the shapes of the land and of the towns, and the water's edges, as vector tiles (ADR-0315).
 
 names.py lands <sources> <lands.json>                 what is named, with its outline
 names.py tiles <sources> <spots.json> <names.mbtiles> the tiles, once spots.mts has placed the names
@@ -27,6 +27,9 @@ import shapefile
 HALF_THE_WORLD = 20037508.342789244
 METRES_PER_PIXEL = 2 * HALF_THE_WORLD / 512
 NEAREST = 7
+TOWNS = "ne_10m_populated_places"
+#: How far before its own zoom a town comes in: the map reads a filter at whole zooms only.
+EARLY = 0.5
 EXTENT = 4096
 #: The picture holds the water's edges itself up to here (`LINES_FROM` in `ground/draw.py`), and a tile
 #: of the zoom before is what the map asks for as the lines come in.
@@ -175,17 +178,24 @@ def short(number, parts):
     return round(number * parts) / parts
 
 
+def faces(lng, lat):
+    """Which way a place on the globe faces, which the map tells from how near the rim it is."""
+    return {
+        "x": short(cos(lat) * cos(lng), 128),
+        "y": short(cos(lat) * sin(lng), 128),
+        "z": short(sin(lat), 128),
+    }
+
+
 def stands(at, enters, size):
     """
-    What the map tells a name's turn from. `x`, `y`, `z` say which way it faces. `enters` is the zoom its
+    What the map tells a name's turn from: which way it faces, and when. `enters` is the zoom its
     letters are first read at and `size` their size at zoom 0, both as if it stood on the equator: a globe
     is drawn to the scale of its middle, so the map corrects both for the latitude it is turned to.
     """
     lng, lat = at
     return {
-        "x": short(cos(lat) * cos(lng), 128),
-        "y": short(cos(lat) * sin(lng), 128),
-        "z": short(sin(lat), 128),
+        **faces(lng, lat),
         "enters": short(enters - math.log2(cos(lat)), 64),
         "size": short(size * cos(lat), 4096),
     }
@@ -195,6 +205,7 @@ class Tiles:
     def __init__(self):
         self.held = defaultdict(list)
         self.lines = defaultdict(list)
+        self.towns = defaultdict(list)
 
     def put(self, zoom, line, properties):
         across = 2**zoom
@@ -229,9 +240,17 @@ class Tiles:
                     inside = [(x - column * EXTENT, y - row * EXTENT) for x, y in points[start : end + 1]]
                     self.lines[zoom, column, row].append((properties, inside))
 
+    def stand(self, zoom, point, properties):
+        """A town, a point in the tile it stands in."""
+        across = 2**zoom
+        x, y = ((point[0] + HALF_THE_WORLD) / 2, (HALF_THE_WORLD - point[1]) / 2)
+        x, y = (round(at / HALF_THE_WORLD * across * EXTENT) for at in (x, y))
+        self.towns[zoom, x // EXTENT % across, y // EXTENT].append((properties, [(x % EXTENT, y % EXTENT)]))
+
     def write(self, path):
         path.unlink(missing_ok=True)
         fields = {"name": "String", "kind": "String"}
+        fields["sea"] = "String"
         fields |= dict.fromkeys(("order", "spacing", "x", "y", "z", "enters", "size"), "Number")
         metadata = {
             "name": "ground-names",
@@ -242,8 +261,12 @@ class Tiles:
             "json": json.dumps(
                 {
                     "vector_layers": [
-                        {"id": "names", "fields": fields},
+                        {"id": "names", "fields": {key: kind for key, kind in fields.items() if key != "sea"}},
                         {"id": "lines", "minzoom": LINES_FROM, "fields": {"kind": "String", "rank": "Number"}},
+                        {
+                            "id": "towns",
+                            "fields": {key: fields[key] for key in ("name", "enters", "order", "x", "y", "z", "sea")},
+                        },
                     ]
                 }
             ),
@@ -253,10 +276,11 @@ class Tiles:
             db.execute("create table tiles (zoom_level int, tile_column int, tile_row int, tile_data blob)")
             db.execute("create unique index tile_index on tiles (zoom_level, tile_column, tile_row)")
             db.executemany("insert into metadata values (?, ?)", metadata.items())
-            for zoom, column, row in sorted(self.held.keys() | self.lines.keys()):
+            for zoom, column, row in sorted(self.held.keys() | self.lines.keys() | self.towns.keys()):
                 names = sorted(self.held.get((zoom, column, row), []), key=lambda held: held[0]["order"])
                 lines = self.lines.get((zoom, column, row), [])
-                data = gzip.compress(layer("names", names) + layer("lines", lines), 9, mtime=0)
+                towns = sorted(self.towns.get((zoom, column, row), []), key=lambda held: held[0]["order"])
+                data = gzip.compress(layer("names", names) + layer("lines", lines) + layer("towns", towns), 9, mtime=0)
                 db.execute("insert into tiles values (?, ?, ?, ?)", (zoom, column, 2**zoom - 1 - row, data))
         db.close()
 
@@ -291,10 +315,12 @@ def layer(called, names):
                 field(1, value.encode()) if isinstance(value, str) else varint(2 << 3 | 5) + struct.pack("<f", value)
             )
             tags += varint(keys.setdefault(key, len(keys))) + varint(values.setdefault(coded, len(values)))
-        shape = varint(1 << 3 | 1) + zigzag(line[0][0]) + zigzag(line[0][1]) + varint((len(line) - 1) << 3 | 2)
+        shape = varint(1 << 3 | 1) + zigzag(line[0][0]) + zigzag(line[0][1])
+        if len(line) > 1:
+            shape += varint((len(line) - 1) << 3 | 2)
         for a, b in zip(line, line[1:], strict=False):
             shape += zigzag(b[0] - a[0]) + zigzag(b[1] - a[1])
-        features += field(2, field(2, tags) + varint(3 << 3) + varint(2) + field(4, shape))
+        features += field(2, field(2, tags) + varint(3 << 3) + varint(min(len(line), 2)) + field(4, shape))
     held = varint(15 << 3) + varint(2) + field(1, called.encode()) + features
     held += b"".join(field(3, key.encode()) for key in keys) + b"".join(field(4, value) for value in values)
     return field(3, held + varint(5 << 3) + varint(EXTENT))
@@ -492,6 +518,61 @@ def write_rivers(tiles, sources):
                 tiles.put(zoom, line, {"name": name, "kind": "river", "order": order, "spacing": 0.12, **turn})
 
 
+class Land:
+    """Whether a spot is land: Natural Earth's coasts, their edges held by the tenth of a degree they pass."""
+
+    def __init__(self, sources):
+        self.edges = defaultdict(list)
+        for _, shape in rows(sources, "ne_10m_land"):
+            for start, end in zip(shape.parts, [*shape.parts[1:], len(shape.points)], strict=True):
+                ring = shape.points[start:end]
+                for a, b in zip(ring, ring[1:], strict=False):
+                    for band in range(math.floor(min(a[1], b[1]) * 10), math.floor(max(a[1], b[1]) * 10) + 1):
+                        self.edges[band].append((a, b))
+
+    def holds(self, lng, lat):
+        """A line drawn east from the spot crosses the coasts an odd number of times."""
+        crossed = False
+        for (x1, y1), (x2, y2) in self.edges[math.floor(lat * 10)]:
+            if (y1 > lat) != (y2 > lat) and lng < x1 + (lat - y1) * (x2 - x1) / (y2 - y1):
+                crossed = not crossed
+        return crossed
+
+
+#: The corners a town's name may stand at, the best first, as steps east and north of the town.
+CORNERS = {"ne": (1, 1), "se": (1, -1), "nw": (-1, 1), "sw": (-1, -1)}
+#: How far a name reaches from a town, in degrees of latitude: its first letters, and most of a short one.
+REACH = (0.13, 0.36)
+
+
+def seaward(land, lng, lat):
+    """The first corner of a port where its name lies on the water, as an atlas sets it. None inland."""
+    for corner, (east, north) in CORNERS.items():
+        if not any(land.holds(lng + east * far / cos(lat), lat + north * 0.08) for far in REACH):
+            return corner
+    return None
+
+
+def write_towns(tiles, sources):
+    """The towns, each from the zoom an atlas of that scale has room for it at, spelled as the near map spells it."""
+    spelled = json.loads((Path(__file__).parent / "spellings.json").read_text())
+    land = Land(sources)
+    for a, shape in rows(sources, TOWNS):
+        # A town of a million comes in at zoom 4, one of three at zoom 3. Natural Earth's own zoom, counted in
+        # tiles of 256 pixels where the map's are of 512, may be sooner: a capital's, a lone town's in a desert.
+        by_size = 4 + 2 * (6 - math.log10(max(a["pop_max"], 1)))
+        by_atlas = a["min_zoom"] - 1
+        enters = round(max(0, min(by_size, by_atlas)), 1)
+        # Of the towns on the map together the greater takes its room first: Strasbourg before Nancy.
+        order = round(100 * (enters if a["adm0cap"] else by_size))
+        turn = faces(*shape.points[0])
+        name = spelled.get(a["wikidataid"]) or a["name_en"] or a["name"]
+        sea = seaward(land, *shape.points[0])
+        town = {"name": name, "enters": enters, "order": order, **({"sea": sea} if sea else {}), **turn}
+        for zoom in range(math.ceil(enters - EARLY), NEAREST + 1):
+            tiles.stand(zoom, mercator(shape.points[0]), town)
+
+
 def held(path):
     """What a file says, without how the SQLite and the zlib of one machine happened to write it."""
     db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
@@ -515,6 +596,7 @@ def main():
     write_shapes(tiles, json.loads(Path(sys.argv[3]).read_text()))
     write_rivers(tiles, sources)
     write_lines(tiles, sources)
+    write_towns(tiles, sources)
     tiles.write(Path(sys.argv[4]))
 
 
