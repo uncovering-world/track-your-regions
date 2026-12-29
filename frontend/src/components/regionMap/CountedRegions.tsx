@@ -18,7 +18,11 @@ interface CountedProps {
 const isOneOf = (ids: readonly number[]): ExpressionSpecification => ['in', ['get', 'region_id'], ['literal', [...ids]]];
 /** A region drawn by its hull, the simple shape round an archipelago, which also covers the water between its islands. */
 const IS_HULL: ExpressionSpecification = ['==', ['get', 'using_hull'], true];
-const isLand = (ids: readonly number[]): ExpressionSpecification => ['all', ['!', IS_HULL], isOneOf(ids)];
+/**
+ * These regions, where their own shape is drawn. What marks a visit is laid out for them alone: a layer that
+ * merely shows nothing for the rest is laid out for every region of the world, and costs what it would if it showed.
+ */
+export const isLand = (ids: readonly number[]): ExpressionSpecification => ['all', ['!', IS_HULL], isOneOf(ids)];
 const seen = (shown: boolean) => ({ visibility: shown ? 'visible' as const : 'none' as const });
 
 /** The watercolour over the counted regions of the source it stands in, which hands it `source`. A pattern cannot follow a feature state, so the ids are its filter. */
