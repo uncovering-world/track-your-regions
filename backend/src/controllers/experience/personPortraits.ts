@@ -8,8 +8,11 @@
  */
 
 import type { ImageCredit } from '../../api/responses/imageCredit.js';
-import type { CommemoratedSubject, ListedPersonPortrait, PersonPortrait, PortraitChoice } from '../../api/responses/placePeople.js';
+import type { CommemoratedSubject, LeadingLife, ListedPersonPortrait, PersonPortrait, PortraitChoice } from '../../api/responses/placePeople.js';
 import { pool } from '../../db/index.js';
+import { namesALifeSql } from '../../db/lifeSubjects.js';
+import { MEMBERSHIPS, membershipAdmittedSql } from '../../db/membership.js';
+import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { PersonPortraitsRow } from '../../db/schema.generated.js';
 import { creditOf, listedCreditOf } from './experienceAnswerRows.js';
 
@@ -35,6 +38,23 @@ export async function listedPortraits(
       qid, { image_url, image_credit: listedCreditOf(image_credit, image_url)! },
     ])),
   };
+}
+
+/**
+ * The person a place of Famous people's places names first, their portrait and how many more it names
+ * (#3836), for a card drawn off no list; null where that person has none.
+ */
+export async function firstLifeOf(placeId: number): Promise<LeadingLife | null> {
+  const { rows: [first] } = await pool.query<{ item: string; label: string; others: number }>(
+    `SELECT s.item, s.label, (count(*) OVER () - 1)::int AS others
+       FROM experience_subjects s
+      WHERE s.experience_id = $1 AND ${namesALifeSql('s')}
+        AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} lm
+                     WHERE lm.experience_id = s.experience_id AND lm.kind_id = ${FAMOUS_PEOPLES_PLACES_KIND_ID} AND ${membershipAdmittedSql('lm')})
+      ORDER BY s.ordinal LIMIT 1`, [placeId],
+  );
+  const portrait = first && (await portraitsOf([first.item])).get(first.item);
+  return portrait ? { label: first.label, others: first.others, portrait } : null;
 }
 
 /**

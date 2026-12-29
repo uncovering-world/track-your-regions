@@ -32,8 +32,9 @@ import { pool } from '../../db/index.js';
 import { readableByIdSql } from '../../db/readerPredicates.js';
 import { pinPictureSql, placePinsSql } from '../../db/placePins.js';
 import { notFound } from '../../middleware/errorHandler.js';
+import { firstLifeOf } from './personPortraits.js';
 
-type Picture = Omit<ExperiencePicture, 'part'>;
+type Picture = Omit<ExperiencePicture, 'part' | 'life'>;
 
 export async function getExperiencePicture(
   { params: { id }, query: { placeId } }: {
@@ -52,6 +53,7 @@ export async function getExperiencePicture(
   return {
     image_url: row.image_url ?? null,
     image_credit: row.image_credit ?? null,
+    life: await firstLifeOf(id),
     part: placeId === undefined || placeId === id ? null : await partPicture(id, placeId),
   };
 }

@@ -73,6 +73,13 @@ export const ListedPersonPortrait = PersonPortrait.extend({ image_credit: Listed
   .describe('A famous person\'s portrait as a region\'s list sends it: its credit without the file page a reader derives (#657).');
 export type ListedPersonPortrait = z.infer<typeof ListedPersonPortrait>;
 
+export const LeadingLife = z.strictObject({
+  label: z.string().describe('The person the place\'s words name first.'),
+  others: z.number().int().describe('How many more people the place names.'),
+  portrait: PersonPortrait,
+}).describe('Whose face stands for a place of a famous person\'s life, for a card drawn off no list (#3836).');
+export type LeadingLife = z.infer<typeof LeadingLife>;
+
 export const PortraitChoice = z.strictObject({
   place: z.strictObject({ id: z.number().int(), name: z.string() }).nullable().describe(
     'The place it was chosen from, by the name it has now: the one that stayed, where that place was merged into another. Null where it was deleted since.',

@@ -34609,6 +34609,17 @@
             ],
             "description": "Whose photograph it is, shown with it; null where none was found."
           },
+          "life": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LeadingLife"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Whose face stands for a place of a famous person's life (#3836); null on any other place, and where that person has no portrait."
+          },
           "part": {
             "anyOf": [
               {
@@ -34649,6 +34660,7 @@
         "required": [
           "image_url",
           "image_credit",
+          "life",
           "part"
         ],
         "additionalProperties": false
@@ -40349,6 +40361,31 @@
         ],
         "additionalProperties": false,
         "description": "Jev's reading of which kind, live or planned, a place arriving for a curator belongs to (#2342); never applied."
+      },
+      "LeadingLife": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "The person the place's words name first."
+          },
+          "others": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "How many more people the place names."
+          },
+          "portrait": {
+            "$ref": "#/components/schemas/PersonPortrait"
+          }
+        },
+        "required": [
+          "label",
+          "others",
+          "portrait"
+        ],
+        "additionalProperties": false,
+        "description": "Whose face stands for a place of a famous person's life, for a card drawn off no list (#3836)."
       },
       "LearnedRule": {
         "type": "object",

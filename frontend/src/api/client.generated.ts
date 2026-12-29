@@ -5411,6 +5411,21 @@ export type ExperiencePicturePart = {
   image_credit: ImageCredit | null;
 } | null;
 
+/**
+ * Whose face stands for a place of a famous person's life, for a card drawn off no list (#3836).
+ */
+export interface LeadingLife {
+  /** The person the place's words name first. */
+  label: string;
+  /**
+     * How many more people the place names.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  others: number;
+  portrait: PersonPortrait;
+}
+
 export interface ExperiencePicture {
   /**
      * A Commons file or a file we host; null where there is none.
@@ -5419,6 +5434,8 @@ export interface ExperiencePicture {
   image_url: string | null;
   /** Whose photograph it is, shown with it; null where none was found. */
   image_credit: ImageCredit | null;
+  /** Whose face stands for a place of a famous person's life (#3836); null on any other place, and where that person has no portrait. */
+  life: LeadingLife | null;
   /** The asked place's own picture, where the object shows it as one of its places, a serial site's part (`pinPictureSql`); null where no place was asked, the object itself was, or it does not show it. */
   part: ExperiencePicturePart;
 }

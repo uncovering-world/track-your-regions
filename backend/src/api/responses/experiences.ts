@@ -17,7 +17,7 @@ import { ImageCredit, ImageShape, ListedImageCredit } from './imageCredit.js';
 import { PicturedCopy, SharedPicture, WorkArticle } from './workFields.js';
 import { PlaceLine } from './placeCards.js';
 import {
-  AttributedArtists, CommemoratedSubject, InscriptionTyped, ListedPersonPortrait, MarkedLife, PersonKnownWorldwide, PersonPortrait, PlaceMaker, PortraitChoice,
+  AttributedArtists, CommemoratedSubject, InscriptionTyped, LeadingLife, ListedPersonPortrait, MarkedLife, PersonKnownWorldwide, PersonPortrait, PlaceMaker, PortraitChoice,
 } from './placePeople.js';
 import { ListedKind, PlaceKind } from './placeKind.js';
 import { AddressTyped, PlaceAddress } from './placeAddress.js';
@@ -50,6 +50,7 @@ const PictureWithCredit = {
 };
 export const ExperiencePicture = z.strictObject({
   ...PictureWithCredit,
+  life: LeadingLife.nullable().describe('Whose face stands for a place of a famous person\'s life (#3836); null on any other place, and where that person has no portrait.'),
   part: z.strictObject(PictureWithCredit).nullable()
     .describe('The asked place\'s own picture, where the object shows it as one of its places, a serial site\'s part (`pinPictureSql`); null where no place was asked, the object itself was, or it does not show it.'),
 });

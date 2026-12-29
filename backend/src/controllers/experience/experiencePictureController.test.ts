@@ -12,6 +12,9 @@ vi.mock('../../db/index.js', () => ({
   pool: { query: vi.fn(), connect: vi.fn() },
 }));
 
+// Whose life the place was part of is `personPortraits.db.test.ts`'s.
+vi.mock('./personPortraits.js', () => ({ firstLifeOf: vi.fn().mockResolvedValue(null) }));
+
 import { pool } from '../../db/index.js';
 import { readableByIdSql } from '../../db/readerPredicates.js';
 import { pinPictureSql, placePinsSql } from '../../db/placePins.js';
@@ -42,7 +45,7 @@ describe('GET /api/experiences/:id/picture', () => {
 
     await answer(route, { params: { id: '42' } }, res);
 
-    expect(res.json).toHaveBeenCalledWith({ image_url: url, image_credit: credit, part: null });
+    expect(res.json).toHaveBeenCalledWith({ image_url: url, image_credit: credit, life: null, part: null });
     expect(mockedQuery).toHaveBeenCalledTimes(1);
   });
 
@@ -57,7 +60,7 @@ describe('GET /api/experiences/:id/picture', () => {
     await answer(route, { params: { id: '42' }, query: { placeId: '7' } }, res);
 
     expect(res.json).toHaveBeenCalledWith({
-      image_url: site, image_credit: credit, part: { image_url: nerl, image_credit: credit },
+      image_url: site, image_credit: credit, life: null, part: { image_url: nerl, image_credit: credit },
     });
     const [sql, params] = mockedQuery.mock.calls[1] as [string, unknown[]];
     expect(sql).toContain(pinPictureSql('lf'));
@@ -74,7 +77,7 @@ describe('GET /api/experiences/:id/picture', () => {
 
     await answer(route, { params: { id: '42' }, query: { placeId: '42' } }, res);
 
-    expect(res.json).toHaveBeenCalledWith({ image_url: null, image_credit: null, part: null });
+    expect(res.json).toHaveBeenCalledWith({ image_url: null, image_credit: null, life: null, part: null });
     expect(mockedQuery).toHaveBeenCalledTimes(1);
   });
 
@@ -86,7 +89,7 @@ describe('GET /api/experiences/:id/picture', () => {
 
     await answer(route, { params: { id: '42' }, query: { placeId: '7' } }, res);
 
-    expect(res.json).toHaveBeenCalledWith({ image_url: null, image_credit: null, part: null });
+    expect(res.json).toHaveBeenCalledWith({ image_url: null, image_credit: null, life: null, part: null });
     expect(mockedQuery).toHaveBeenCalledTimes(2);
     expect((mockedQuery.mock.calls[1] as [string, unknown[]])[1]).toEqual([42, 7]);
   });
@@ -102,7 +105,7 @@ describe('GET /api/experiences/:id/picture', () => {
     await answer(route, { params: { id: '42' }, query: { placeId: '7' } }, res);
 
     expect(res.json).toHaveBeenCalledWith({
-      image_url: null, image_credit: null, part: { image_url: alcazar, image_credit: credit },
+      image_url: null, image_credit: null, life: null, part: { image_url: alcazar, image_credit: credit },
     });
   });
 
@@ -112,7 +115,7 @@ describe('GET /api/experiences/:id/picture', () => {
 
     await answer(route, { params: { id: '42' } }, res);
 
-    expect(res.json).toHaveBeenCalledWith({ image_url: null, image_credit: null, part: null });
+    expect(res.json).toHaveBeenCalledWith({ image_url: null, image_credit: null, life: null, part: null });
   });
 
   it('answers 404 for a place no reader is offered, asked with the reader gate and no curator relaxation', async () => {
