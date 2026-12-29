@@ -1040,6 +1040,7 @@ export interface ExperienceTreasuresRow {
   copy_item: string | null;
   copy_image_url: string | null;
   copy_image_credit: unknown | null;
+  copy_curated: boolean;
 }
 
 /** The table `experience_view_choices`. */
