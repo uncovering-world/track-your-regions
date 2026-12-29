@@ -109,6 +109,11 @@ interface HoverContextType {
   store: HoverStore;
   setHoveredFromMarker: (experienceId: number | null, locationId?: number | null) => void;
   setHoveredFromList: (experienceId: number | null, locationId?: number | null) => void;
+  /**
+   * While the list scrolls, the rows that pass under a resting pointer light nothing on the map: the
+   * one it stands on when the list comes to rest does.
+   */
+  holdListHover: (held: boolean) => void;
   /** Marks several places at once: no one of them is meant, so none shows its card. */
   setHoveredTogether: (experienceIds: readonly number[]) => void;
   setHoverPreview: (preview: HoverPreview | null) => void;
@@ -166,6 +171,9 @@ export function HoverProvider({ children }: { children: ReactNode }) {
       emit(next);
     };
 
+    let isHeld = false;
+    let waiting: { experienceId: number; locationId: number | null } | null = null;
+
     return {
       store: {
         getState: () => stateRef.current,
@@ -175,7 +183,16 @@ export function HoverProvider({ children }: { children: ReactNode }) {
         },
       },
       setHoveredFromMarker: (experienceId, locationId = null) => setHovered('marker', experienceId, locationId),
-      setHoveredFromList: (experienceId, locationId = null) => setHovered('list', experienceId, locationId),
+      setHoveredFromList: (experienceId, locationId = null) => {
+        waiting = isHeld && experienceId !== null ? { experienceId, locationId } : null;
+        if (!waiting) setHovered('list', experienceId, locationId);
+      },
+      holdListHover: (held) => {
+        isHeld = held;
+        if (held || !waiting) return;
+        setHovered('list', waiting.experienceId, waiting.locationId);
+        waiting = null;
+      },
       setHoveredTogether: (experienceIds) => {
         if (stateRef.current.hoveredTogether !== experienceIds) emit({ ...EMPTY_HOVER, hoverSource: 'list', hoveredTogether: experienceIds });
       },

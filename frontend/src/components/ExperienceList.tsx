@@ -4,6 +4,7 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import { listedPinsBy, type Experience, type ExperienceLocation, type PersonPortrait } from '../api/experiences';
 import { useAuth } from '../hooks/useAuth';
 import { useExperienceContext } from '../hooks/useExperienceContext';
+import { useHoverActions } from '../hooks/useHoverContext';
 import { useNavigation } from '../hooks/useNavigation';
 import { useNewBadgeImpressions } from '../hooks/useNewBadgeImpressions';
 import { useCardsOfRows } from './ExperienceList/useCardsOfRows';
@@ -99,6 +100,12 @@ export function ExperienceList() {
     getItemKey: index => rows[index]?.key ?? index,
     overscan: 3,
   });
+  const { holdListHover } = useHoverActions();
+  const { isScrolling } = virtualizer;
+  useEffect(() => {
+    holdListHover(isScrolling);
+    return () => holdListHover(false);
+  }, [holdListHover, isScrolling]);
   const { waiting, catchUp } = inView;
   const startOver = useCallback(() => {
     stop();

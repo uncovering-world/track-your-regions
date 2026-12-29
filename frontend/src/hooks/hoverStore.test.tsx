@@ -148,4 +148,26 @@ describe('hover store', () => {
     act(() => { actions.setHoveredFromList(null, null); });
     expect(seen).toBeNull();
   });
+
+  it('lights nothing while the list scrolls, and then the row it came to rest on', () => {
+    let lit: number | null = null;
+    let actions: ReturnType<typeof useHoverActions>;
+    function Watch() {
+      actions = useHoverActions();
+      lit = useHoverSelector(s => s.hoveredExperienceId);
+      return null;
+    }
+    render(<HoverProvider><Watch /></HoverProvider>);
+
+    act(() => { actions.setHoveredFromList(10); });
+    act(() => { actions.holdListHover(true); actions.setHoveredFromList(null); actions.setHoveredFromList(11); });
+    expect(lit).toBeNull();
+    act(() => { actions.setHoveredFromList(null); actions.setHoveredFromList(12); });
+    act(() => { actions.holdListHover(false); });
+    expect(lit).toBe(12);
+
+    // A row left before the list came to rest is lit by nothing.
+    act(() => { actions.setHoveredFromList(null); actions.holdListHover(true); actions.setHoveredFromList(13); actions.setHoveredFromList(null); actions.holdListHover(false); });
+    expect(lit).toBeNull();
+  });
 });

@@ -63,7 +63,7 @@ places, one hover re-rendered **1489 fibers** and blocked the main thread for **
 highlighted row trailed the pointer by three to five rows and the map's ring answered seconds late.
 The same hover after: **109 fibers**, and that number no longer grows with the card's size.
 
-Four rules follow, and each is load-bearing:
+These rules follow, and each is load-bearing:
 
 - **Read the one value you draw with.** `useHoverSelector(s => …)` must return a primitive or a
   reference the store holds — `useSyncExternalStore` compares with `Object.is`, so a selector that
@@ -79,6 +79,9 @@ Four rules follow, and each is load-bearing:
   of the list carries `data-hovered`, written on its element by its own subscription
   (`usePlaceHover` in `ExperienceList/PlaceTile.tsx`) and styled beside `&:hover`, so a pin under the
   pointer marks its photograph without a render.
+- **The map is still while the list scrolls.** Rows pass under a resting pointer, and each would light
+  its place and show its card. `ExperienceList` holds the list's hover for as long as it scrolls
+  (`holdListHover`), and the row the pointer stands on at the end is the one lit (#3692).
 - **A listener that answers a hover by writing must not listen to what it writes.**
   `ExperienceMarkers` answers a hover by setting the preview, so subscribed to the whole state it
   woke itself — the first hover of a place recursed until the stack ran out and every marker on the
