@@ -68,7 +68,7 @@ import {
   type StoredCredit,
 } from './imageCredit.js';
 import { creditsForRun } from './commonsCredits.js';
-import { wikidataAddressStep, type AddressStep } from './wikidataAddresses.js';
+import { placeAddressStep, type AddressStep } from './wikidataAddresses.js';
 
 const LANDMARK_SOURCE_ID = 3;
 const LOG_PREFIX = '[Landmark Sync]';
@@ -253,7 +253,7 @@ interface RunCredits {
   stored: Map<string, StoredCredit>;
 }
 
-/** What one source of the pass keeps for its run: its credits, and what Wikidata says of its places' addresses. */
+/** What one source of the pass keeps for its run: its credits, and what Wikidata and the map say of its places' addresses. */
 interface RunFacts {
   credits: RunCredits;
   addresses: AddressStep;
@@ -590,7 +590,7 @@ export function placeSource(
   gather: (progress: SyncProgress) => Promise<PlaceGather>,
   classifier: PlaceClassifier,
 ): SyncServiceConfig<WikidataLandmark> {
-  const facts: RunFacts = { credits: { fetched: new Map(), stored: new Map() }, addresses: wikidataAddressStep(sourceId) };
+  const facts: RunFacts = { credits: { fetched: new Map(), stored: new Map() }, addresses: placeAddressStep(sourceId) };
   return {
     sourceId,
     logPrefix: LOG_PREFIX,

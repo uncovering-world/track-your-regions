@@ -430,7 +430,9 @@ diffs, `dumps/osm/planetCurrent.ts`).
   outline is credited by `ExtentLine` on a card, and an outline or a line drawn on the map by
   `GroundCredit`. A marker of a famous person's life, read from `osm_objects` the same way, is
   credited on its card by `PlaceMapCredit`. So is the address the build reads for it (ADR-0312),
-  which a list credits once, in a line over the people's places (`ExperienceList`).
+  which a list credits once, in a line over the people's places (`ExperienceList`), and so is the
+  address of a church or a tower, read off the object that names its item
+  (`services/sync/mapAddresses.ts`, #1193).
 
 ## Other services
 

@@ -66,7 +66,7 @@ import type { WorshipTrees } from './worship/classes.js';
 import { typeValues } from '@tyr/shared/placeTypes';
 import type { TypeVocabulary } from './changeSet.js';
 import { worshipUses } from './worship/uses.js';
-import { wikidataAddressStep } from './wikidataAddresses.js';
+import { placeAddressStep } from './wikidataAddresses.js';
 
 export const WORSHIP_SOURCE_ID = 4;
 
@@ -204,8 +204,8 @@ function placedElsewhereFor(placeQid: string): string[] {
   return elsewhere;
 }
 
-/** What Wikidata says of the places' addresses (`wikidataAddresses.ts`). */
-const addresses = wikidataAddressStep(WORSHIP_SOURCE_ID);
+/** What Wikidata and the map say of the places' addresses (`wikidataAddresses.ts`). */
+const addresses = placeAddressStep(WORSHIP_SOURCE_ID);
 
 /** This run's credit, or the one already stored. The rule lives in `imageCredit.ts`. */
 function creditPatch(externalId: string, imageUrl: string | null): { imageCredit?: ImageCredit | null } {

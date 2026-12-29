@@ -7459,19 +7459,25 @@ neither is what the street is called, so it gives no address and the map's is sh
 New York with no side: 20 East and 20 West 34th Street are two doors. The streets and squares an item says it is on or
 lies in are known by their names too, so "Krakowskie Przedmieście" and "Millbank", which hold no street's word, are lines.
 
-**The address of a place by its kind's run** (`wikidataAddresses.ts`, `recordAddresses.ts`, #1193). The sources of
-`ADDRESSED_SOURCES` (`passes.ts`) write Wikidata's address on each place's record: Art Museums, Places of worship, Towers,
+**The address of a place by its kind's run** (`wikidataAddresses.ts`, `mapAddresses.ts`, `recordAddresses.ts`, #1193). The sources of
+`ADDRESSED_SOURCES` (`passes.ts`) write Wikidata's address and the map's on each place's record: Art Museums, Places of worship, Towers,
 Skyscrapers, Monuments & memorials, Public art, and Archaeology for its museums. A bridge, a square or street and a ruin are
 found by the map and get none, and neither does a World Heritage site, whatever kind holds it too, nor a work that stands
 in several places (its casts).
 
-Each run calls the one step (`wikidataAddressStep`): it reads the addresses once it knows which places it writes, and
-writes each with its place, as a house's is read and on the other records of the item. So a cathedral that is a monument
+Each run calls the one step (`placeAddressStep`): it reads the addresses once it knows which places it writes, and
+writes each with its place, Wikidata's as a house's is read and on the other records of the item. So a cathedral that is a monument
 too shows one line whichever run wrote last. For the same reason a street or square with no number is an answer by the item
 and not by the run: where Monuments & memorials or Public art admits the item, every run says it.
 
-- An item that states no address takes away the one held, and one the local copy of Wikidata does not hold leaves it. A run
-  that asks the live service reads no address, and every one stands.
+- **The map's** (origin `osm`, `fromTheMap`) is read off the objects of the layer that name the place's item and give a street
+  (`addr:street`), and is shown where Wikidata gives none. All the objects have to name one street, and those with a
+  number one number, however it is spelt, or the map gives none. One drawn more than 150 m from the place's point is left out, since an object may name the
+  wrong item: a church in Santiago, Chile, is tagged with the item of one 2,560 km off. A number that holds no digit ("s/n",
+  "бб") says there is none, and a village or a quarter in the street's place (`addr:place`) is no street. Where no layer is
+  held, the address held stands, save at a place that gets none: a World Heritage site, or a work in several places.
+- An item that states no address takes away the one held of Wikidata's, and one the local copy of Wikidata does not hold leaves
+  it. A run that asks the live service reads no address of Wikidata's, and every one stands.
 - No curator is asked, and a curator's own address stands. The closing line says how many of the run's places gain, change
   and lose one, in a dry run too, which writes none.
 - A place that left the run keeps its address up to date by that kind's run (`renewLeft`), unless a run it is still in

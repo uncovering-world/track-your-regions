@@ -1,9 +1,9 @@
 /**
- * The street address Wikidata gives a place, as a run writes it (#1193,
- * ADR-0312): one step for every source of `ADDRESSED_SOURCES`
- * (`wikidataAddressStep`), read once the run knows which places it writes and
- * written with each. The houses of Famous people's places, which the map gives
- * an address too, read Wikidata's through the same functions
+ * The street address Wikidata gives a place, as a run writes it, and the map's
+ * beside it (`mapAddresses.ts`; #1193, ADR-0312): one step for every source of
+ * `ADDRESSED_SOURCES` (`placeAddressStep`), read once the run knows which places
+ * it writes and written with each. The houses of Famous people's places, whose
+ * address on the map is that of a marker, read Wikidata's through the same functions
  * (`lifeHomes/houseAddresses.ts`).
  *
  * What is said is a fact of the item and not of the run that asks: a cathedral
@@ -15,7 +15,9 @@ import { LIFE_HOMES_SOURCE_ID } from '@tyr/shared/commemorates';
 import { pool } from '../../db/index.js';
 import { WORLD_HERITAGE_KIND_ID } from '../../db/inscription.js';
 import { membershipAdmittedInKindSql } from '../../db/membership.js';
+import type { AddressOrigin } from '../../db/recordAddressWriter.js';
 import { ADDRESSED_SOURCES, ARCHAEOLOGY_SOURCE_ID, PUBLIC_ART_SOURCES } from './passes.js';
+import { fromTheMap } from './mapAddresses.js';
 import { addressTally, heldAddresses, heldLinesOf, writeSaidAddress, type Said } from './recordAddresses.js';
 import { subsetAddresses, type PlacedItem } from './subset/addresses.js';
 import { wikidataReadDay } from './subset/runDoor.js';
@@ -66,16 +68,19 @@ export const noneWhere = (said: Said, places: ReadonlyMap<string, HeldPlace>, no
 /** What is said, with none at a place that is a World Heritage site itself (#1193). */
 export const noneAtSites = (said: Said, places: ReadonlyMap<string, HeldPlace>): Said => noneWhere(said, places, ({ heritage }) => heritage);
 
+/** The items whose street or square alone is an answer; one the run writes for the first time has no record of its kind to say so yet. */
+function withStreetAlone(sourceId: number, placed: readonly PlacedItem[], places: ReadonlyMap<string, HeldPlace>): ReadonlySet<string> {
+  const ofTheRun = PUBLIC_ART_SOURCES.includes(sourceId);
+  return new Set(placed.map(({ item }) => item).filter(item => ofTheRun || places.get(item)?.streetAlone));
+}
+
 /**
  * What Wikidata says of each place, as its copy of the day `readAt` has it; no
  * entry for one the copy does not hold. `sourceId` is the source that asks, and
  * `places` what its items are held as.
  */
 export async function fromWikidata(sourceId: number, placed: readonly PlacedItem[], places: ReadonlyMap<string, HeldPlace>, readAt: string): Promise<Said> {
-  // An item the run writes for the first time has no record of its kind to say so yet.
-  const ofTheRun = PUBLIC_ART_SOURCES.includes(sourceId);
-  const streetAlone = new Set(placed.map(({ item }) => item).filter(item => ofTheRun || places.get(item)?.streetAlone));
-  const read = await subsetAddresses(placed, streetAlone, await heldLinesOf(sourceId, placed.map(({ item }) => item)));
+  const read = await subsetAddresses(placed, withStreetAlone(sourceId, placed, places), await heldLinesOf(sourceId, placed.map(({ item }) => item)));
   return new Map([...read].map(([item, { line }]) => [item, line && { ...line, readFrom: item, readAt }]));
 }
 
@@ -99,21 +104,28 @@ export async function renewWikidataAddresses(records: readonly RecordToRenew[], 
 }
 
 /**
- * Renews every record of the source that holds an address of Wikidata's and is
+ * Renews every record of the source that holds an address of `origin` and is
  * no place of this run: a museum that left the kind, a museum of Archaeology
  * that is a site now. The houses' run leaves these to this one
  * (`renewOtherAddresses`, `lifeHomes/houseAddresses.ts`).
  */
-async function renewLeft(sourceId: number, ofThisRun: readonly string[], readAt: string): Promise<void> {
+async function renewLeft(sourceId: number, ofThisRun: readonly string[], origin: AddressOrigin, renew: (left: readonly RecordToRenew[]) => Promise<void>): Promise<void> {
   const { rows } = await pool.query<RecordToRenew>(
     `SELECT r.source_id AS "sourceId", r.external_id AS item, ST_X(r.reported_location) AS lon, ST_Y(r.reported_location) AS lat
        FROM record_addresses a JOIN source_records r ON r.id = a.record_id
-      WHERE a.origin = 'wikidata' AND r.source_id = $1 AND r.kind_id IS NOT NULL AND r.reported_location IS NOT NULL
+      WHERE a.origin = $3 AND r.source_id = $1 AND r.kind_id IS NOT NULL AND r.reported_location IS NOT NULL
         AND r.external_id <> ALL ($2)
       ORDER BY r.id`,
-    [sourceId, ofThisRun],
+    [sourceId, ofThisRun, origin],
   );
-  await renewWikidataAddresses(rows, readAt);
+  await renew(rows);
+}
+
+/** Writes what the map says now on each of the source's `records` that left the run, as `renewWikidataAddresses` writes Wikidata's. */
+async function renewMapAddresses(sourceId: number, records: readonly RecordToRenew[]): Promise<void> {
+  const places = await placesHeld(sourceId, records.map(({ item }) => item));
+  const said = noneWhere(await fromTheMap(records, withStreetAlone(sourceId, records, places)), places, ({ heritage, unaddressed }) => heritage || unaddressed);
+  for (const { item } of records) await writeSaidAddress(sourceId, item, 'osm', said);
 }
 
 /** A place a run writes, as its address is asked for. */
@@ -125,32 +137,49 @@ export interface PlaceToAddress extends PlacedItem {
 /** The addresses of one source's run. */
 export interface AddressStep {
   /**
-   * Reads what the local copy of Wikidata says of the addresses of the places
-   * the run writes, counts what that changes, and renews the records that left
-   * the run. A run that asks the live service has no copy to read, so every
-   * address held stands.
+   * Reads what the local copies of Wikidata and of the map say of the addresses
+   * of the places the run writes, counts what that changes, and renews the
+   * records that left the run. A run that asks the live service has no copy of
+   * Wikidata to read, and one with no layer none of the map, so an address held
+   * of theirs stands. A place that may have none (a World Heritage site, a work
+   * in several places) loses the map's with no layer too.
    */
   read(placed: readonly PlaceToAddress[], onSubset: boolean, progress: SyncProgress): Promise<void>;
   /** Writes what was read of one place, once its record is written; never on a dry run. */
   write(item: string): Promise<void>;
 }
 
+/** What each source says of the addresses of a run's places. */
+type SaidByOrigin = Readonly<Record<AddressOrigin, Said>>;
+
+const NOTHING_SAID: SaidByOrigin = { wikidata: new Map(), osm: new Map() };
+
 /** The step of the source's runs. What a run read is kept here until the next one reads, since a run writes one place at a time. */
-export function wikidataAddressStep(sourceId: number): AddressStep {
-  let said: Said = new Map();
+export function placeAddressStep(sourceId: number): AddressStep {
+  let said = NOTHING_SAID;
   return {
     read: async (placed, onSubset, progress) => {
-      said = new Map();
-      if (!onSubset || !ADDRESSED_SOURCES.includes(sourceId)) return;
-      const readAt = await wikidataReadDay(sourceId);
+      said = NOTHING_SAID;
+      if (!ADDRESSED_SOURCES.includes(sourceId)) return;
       const items = placed.map(({ item }) => item);
       const places = await placesHeld(sourceId, items);
       const held = await heldAddresses(sourceId);
-      const read = noneAtSites(await fromWikidata(sourceId, placed, places, readAt), places);
-      said = new Map([...read, ...placed.flatMap(({ item, inSeveralPlaces }) => (inSeveralPlaces ? [[item, null] as const] : []))]);
-      progress.addresses = addressTally(said, item => held.get(item)?.wikidata);
-      if (!progress.dryRun) await renewLeft(sourceId, items, readAt);
+      const severally = placed.flatMap(({ item, inSeveralPlaces }) => (inSeveralPlaces ? [[item, null] as const] : []));
+      const allowed = (read: Said): Said => new Map([...noneAtSites(read, places), ...severally]);
+      const readAt = onSubset ? await wikidataReadDay(sourceId) : null;
+      said = {
+        wikidata: readAt === null ? new Map() : allowed(await fromWikidata(sourceId, placed, places, readAt)),
+        osm: allowed(await fromTheMap(placed, withStreetAlone(sourceId, placed, places))),
+      };
+      const tallyOf = (origin: AddressOrigin) => addressTally(said[origin], item => held.get(item)?.[origin]);
+      progress.addresses = { wikidata: tallyOf('wikidata'), osm: tallyOf('osm') };
+      if (progress.dryRun) return;
+      if (readAt !== null) await renewLeft(sourceId, items, 'wikidata', left => renewWikidataAddresses(left, readAt));
+      await renewLeft(sourceId, items, 'osm', left => renewMapAddresses(sourceId, left));
     },
-    write: item => writeSaidAddress(sourceId, item, 'wikidata', said),
+    write: async (item) => {
+      await writeSaidAddress(sourceId, item, 'wikidata', said.wikidata);
+      await writeSaidAddress(sourceId, item, 'osm', said.osm);
+    },
   };
 }

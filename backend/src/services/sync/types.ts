@@ -101,7 +101,7 @@ export interface SyncProgress {
    */
   timeProposals?: TimeProposalTally;
   /** What a run of a source of `ADDRESSED_SOURCES` changes of its places' addresses (#1193), once it has read them. */
-  addresses?: AddressTally;
+  addresses?: Record<'wikidata' | 'osm', AddressTally>;
   /** What Famous people's markers could not read of the layer's markers (ADR-0277), once it has asked. */
   lifeMarkers?: LifeMarkersTally;
   /** What Famous people's houses read of the places that may be a home, and could not (ADR-0293), once it has. */

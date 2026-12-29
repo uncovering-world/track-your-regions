@@ -1,8 +1,8 @@
 /**
  * What a run says of the addresses of its places, and how it writes that on
- * their records (#1193, ADR-0312): every run that reads Wikidata's
- * (`wikidataAddresses.ts`) and the houses of Famous people's places, which read
- * the map's too (`lifeHomes/houseAddresses.ts`), go through here. Which address
+ * their records (#1193, ADR-0312): every run that reads Wikidata's and the
+ * map's (`wikidataAddresses.ts`, `mapAddresses.ts`), the houses of Famous
+ * people's places among them (`lifeHomes/houseAddresses.ts`), goes through here. Which address
  * a place shows is the catalogue's rule, and a curator's own comes before every
  * source's.
  *

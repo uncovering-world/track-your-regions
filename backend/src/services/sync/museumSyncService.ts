@@ -62,7 +62,7 @@ import { readershipDoorFor } from './readershipDoor.js';
 import { ART_MUSEUM_DOOR, ICONIC_SITELINKS } from './museum/tier1.js';
 import { readsSubset } from './subset/reader.js';
 import { unreadOnSubset, wikidataRunDoor } from './subset/runDoor.js';
-import { wikidataAddressStep } from './wikidataAddresses.js';
+import { placeAddressStep } from './wikidataAddresses.js';
 // Museums use remote Wikimedia URLs, no local image storage
 
 const MUSEUM_SOURCE_ID = 2;
@@ -226,8 +226,8 @@ async function askAboutUnplaced(context: SyncRunContext): Promise<void> {
   console.log(`${LOG_PREFIX} Works placed nowhere: ${works.length} kept as questions, ${asked} of them new; ${withdrawn} taken back`);
 }
 
-/** What Wikidata says of the museums' addresses (`wikidataAddresses.ts`). */
-const addresses = wikidataAddressStep(MUSEUM_SOURCE_ID);
+/** What Wikidata and the map say of the museums' addresses (`wikidataAddresses.ts`). */
+const addresses = placeAddressStep(MUSEUM_SOURCE_ID);
 
 /** What this run tells the works writer, at every venue it writes works at. */
 const worksRun = (): WorksRun => ({

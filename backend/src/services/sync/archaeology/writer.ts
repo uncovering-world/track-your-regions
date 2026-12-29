@@ -30,7 +30,7 @@ import type { OsmReaderName } from '../osm/readOsmObjects.js';
 import { pool } from '../../../db/index.js';
 import { writeRefusedOutlines, type RefusedOutline } from './refusedOutlines.js';
 import { ARCHAEOLOGY_SOURCE_ID } from '../passes.js';
-import { wikidataAddressStep } from '../wikidataAddresses.js';
+import { placeAddressStep } from '../wikidataAddresses.js';
 
 const LOG_PREFIX = '[Archaeology Sync]';
 
@@ -137,8 +137,8 @@ function theOsmDoor(): OsmReaderName {
   return osmDoor;
 }
 
-/** What Wikidata says of the museums' addresses (`wikidataAddresses.ts`), read by the collection and written with each museum. */
-export const addresses = wikidataAddressStep(ARCHAEOLOGY_SOURCE_ID);
+/** What Wikidata and the map say of the museums' addresses (`wikidataAddresses.ts`), read by the collection and written with each museum. */
+export const addresses = placeAddressStep(ARCHAEOLOGY_SOURCE_ID);
 
 /** This run's credit, or the one already stored. The rule lives in `imageCredit.ts`. */
 function creditPatch(externalId: string, imageUrl: string | null): { imageCredit?: ImageCredit | null } {
