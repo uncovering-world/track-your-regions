@@ -199,6 +199,9 @@ export const ACTION_LABELS: Record<CurationLogAction, { label: string; color: st
   // A list line moved from the place that held it to the place it names
   // (#2527), on all three places' histories: a correction, blue like an edit.
   part_replaced: { label: 'List line moved', color: BLUE },
+  // What stands where a place stood (#3022), on both places' histories.
+  successor_stated: { label: 'Replacement stated', color: GREEN },
+  successor_removed: { label: 'Replacement removed', color: RED },
   // A pin released, with the rule's verdict written in its place: one an
   // unread batch answer made (#1365, ADR-0096), or one a curator let the rule
   // decide once a run asked about it again (#1367). Red like a kept-out row,
@@ -721,6 +724,8 @@ const PLACE_ACT_DETAILS: Record<string, (d: Record<string, unknown>, entry: Cura
   part_taken_out: d => formatPartWord(d),
   part_put_back: d => formatPartWord(d),
   part_replaced: d => formatLineMoved(d),
+  successor_stated: d => formatSuccessor(d, 'stands'),
+  successor_removed: d => formatSuccessor(d, 'is no longer said to stand'),
 };
 
 /**
@@ -735,6 +740,12 @@ function formatPartWord(d: Record<string, unknown>): string | null {
   if (d.becameWhole === true) parts.push(`${placeInSentence(d.wholeName, 'start')} became a place made of parts`);
   if (typeof d.note === 'string' && d.note.trim()) parts.push(`"${d.note.trim()}"`);
   return parts.join(' · ');
+}
+
+/** "Spire of Dublin stands where Nelson's Pillar stood", the same line on both places' histories (#3022). */
+function formatSuccessor(d: Record<string, unknown>, stands: string): string | null {
+  if (typeof d.goneName !== 'string' || typeof d.successorName !== 'string') return null;
+  return `${placeInSentence(d.successorName, 'start')} ${stands} where ${placeInSentence(d.goneName)} stood`;
 }
 
 /** "Rotunda (456-011) in Paleochristian … · from Arch of Galerius and Rotunda to Rotunda". */

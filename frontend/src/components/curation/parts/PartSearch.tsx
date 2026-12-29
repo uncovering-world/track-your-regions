@@ -16,6 +16,7 @@ import { alpha } from '@mui/material/styles';
 import SearchIcon from '@mui/icons-material/Search';
 import { useQuery } from '@tanstack/react-query';
 import { findPartCandidates, type PartCandidate, type PartSearchRole } from '../../../api/parts';
+import { ApiError } from '../../../api/fetchUtils';
 import { queryKeys } from '../../../api/queryKeys';
 import { useDebouncedValue } from '../../../hooks/useDebouncedValue';
 import { DenseThumbnail } from '../../shared/DenseThumbnail';
@@ -84,11 +85,15 @@ export function Candidate({ candidate, role, selfName, pending, onChoose, choose
   );
 }
 
-export function PartSearch({ experienceId, selfName, role, pending, onChoose, chooseLabel, prompt, chosenId, leaveOut }: {
+/** Why nothing is found: the server's own sentence where it refused the search, as for a place readers are not shown (#3022). */
+const searchRefusal = (error: unknown): string =>
+  (error instanceof ApiError && error.status === 409 && error.sentence) || 'The search failed. Try again in a moment.';
+
+export function PartSearch({ experienceId, selfName, role, pending, onChoose, chooseLabel, prompt, chosenId, leaveOut, autoFocus = false }: {
   experienceId: number;
   /** The place the parts are set of, as a refusal names it. */
   selfName: string;
-  /** `part`: places to add as its parts; `whole`: wholes to add it to; `same`: the place it is the same place as. */
+  /** `part`: places to add as its parts; `whole`: wholes to add it to; `same`: the place it is the same place as; `stead`: the one that stands in its stead, or stood in its place (#3022). */
   role: PartSearchRole;
   pending: boolean;
   onChoose: (candidate: PartCandidate) => void;
@@ -100,6 +105,8 @@ export function PartSearch({ experienceId, selfName, role, pending, onChoose, ch
   chosenId?: number | null;
   /** Places listed above the search already, as a group's offered parts, which it leaves out. */
   leaveOut?: ReadonlySet<number>;
+  /** The search opened at a button's press: the box takes the focus the button had. */
+  autoFocus?: boolean;
 }) {
   const [q, setQ] = useState('');
   const asked = useDebouncedValue(q.trim(), 300);
@@ -119,6 +126,7 @@ export function PartSearch({ experienceId, selfName, role, pending, onChoose, ch
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder={placeholder}
+        autoFocus={autoFocus}
         size="small"
         fullWidth
         inputProps={{ 'aria-label': placeholder, maxLength: 100 }}
@@ -132,7 +140,7 @@ export function PartSearch({ experienceId, selfName, role, pending, onChoose, ch
           No place in the catalogue is called “{named}”. Check the spelling, or try its local name.
         </Typography>
       )}
-      {found.isError && <Alert severity="error" sx={{ py: 0, mt: 1 }}>The search failed. Try again in a moment.</Alert>}
+      {found.isError && <Alert severity="error" sx={{ py: 0, mt: 1 }}>{searchRefusal(found.error)}</Alert>}
       {candidates.map(candidate => (
         <Candidate
           key={candidate.place.id}

@@ -65,11 +65,13 @@ export function aboutLine(candidate: PartCandidate, role: PartSearchRole): strin
 export function takenLine(candidate: PartCandidate, role: PartSearchRole, selfName: string): string | null {
   const self = placeInSentence(selfName);
   switch (candidate.taken) {
-    case 'self': return role === 'same' ? 'It is this place.' : 'A place cannot be a part of itself.';
+    case 'self': return role === 'same' || role === 'stead' ? 'It is this place.' : 'A place cannot be a part of itself.';
     case 'whole': return 'A place shown only by its parts is never merged. Choose the part that is the same place.';
     case 'one-whole': return `It is a part of a whole ${self} is a part of too. Two parts of one whole are two places.`;
     case 'kind': return `It stands in a kind ${self} stands in too. One place holds one record of a kind.`;
+    case 'waiting': return 'Readers are not shown it yet. Publish it first.';
     case 'already':
+      if (role === 'stead') return 'Said already';
       if (role === 'line') return 'Holds a line of the list already';
       return role === 'part' ? 'Already a part' : 'Already part of it';
     case 'loop':
@@ -77,7 +79,7 @@ export function takenLine(candidate: PartCandidate, role: PartSearchRole, selfNa
       return role !== 'whole'
         ? `${placeInSentence(selfName, 'start')} is one of its parts. A whole cannot become a part of its own part.`
         : `It is one of the parts of ${self}. A whole cannot become a part of its own part.`;
-    case 'scope': return OUTSIDE_SCOPE;
+    case 'scope': return role === 'stead' ? 'Outside the regions you curate.' : OUTSIDE_SCOPE;
     default: return null;
   }
 }
