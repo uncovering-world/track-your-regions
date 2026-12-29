@@ -1036,6 +1036,10 @@ export interface ExperienceTreasuresRow {
   refused_at: Date | null;
   missing_since: Date | null;
   here_today: boolean;
+  holds_copy: boolean;
+  copy_item: string | null;
+  copy_image_url: string | null;
+  copy_image_credit: unknown | null;
 }
 
 /** The table `experience_view_choices`. */
@@ -2873,6 +2877,8 @@ export const COLUMN_WIDTHS = {
   },
   experience_treasures: {
     curation_state: 10,
+    copy_item: 20,
+    copy_image_url: 1000,
   },
   experience_view_choices: {
     field: 20,
