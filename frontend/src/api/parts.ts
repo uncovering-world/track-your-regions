@@ -6,14 +6,28 @@
  */
 
 import {
-  postExperiencesByIdPartsCertification, type CertificationBody,
-  getExperiencesByIdPartCandidates, getExperiencesByIdParts, postExperiencesByIdParts, postExperiencesByIdPartsReplace,
-  postExperiencesByIdPartsTakeOut, putExperiencesByIdPartsListing,
-  deleteExperiencesByIdReplacedByBySuccessorId, postExperiencesByIdReplacedByBySuccessorId,
-} from './client.generated';
+  postExperiencesByIdPartsCertification,
+  type CertificationBody,
+  getExperiencesByIdPartCandidates,
+  getExperiencesByIdParts,
+  postExperiencesByIdParts,
+  postExperiencesByIdPartsReplace,
+  postExperiencesByIdPartsTakeOut,
+  putExperiencesByIdPartsListing,
+  deleteExperiencesByIdReplacedByBySuccessorId,
+  postExperiencesByIdReplacedByBySuccessorId,
+} from './curatorClient.generated';
 import type {
-  PartCandidates, PartLineMoved, PartListingBody, PartListingCorrected, PartWordAnswered, PartWordBody, PlaceParts, ReplacePartBody, TakeOutPartBody,
-} from './client.generated';
+  PartCandidates,
+  PartLineMoved,
+  PartListingBody,
+  PartListingCorrected,
+  PartWordAnswered,
+  PartWordBody,
+  PlaceParts,
+  ReplacePartBody,
+  TakeOutPartBody,
+} from './curatorClient.generated';
 
 export function setGroupCertification(id: number, body: CertificationBody) {
   return postExperiencesByIdPartsCertification(id, body);

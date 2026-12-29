@@ -5,11 +5,11 @@
  * of its criteria and area. A stay is corrected as a dated fact (`datedFacts.ts`).
  */
 
-import type { HeritageCorrected, HeritageCorrectionBody, PlaceHeritage } from './client.generated';
-import { getExperiencesByIdHeritage, putExperiencesByIdHeritage } from './client.generated';
+import type { HeritageCorrected, HeritageCorrectionBody, PlaceHeritage } from './curatorClient.generated';
+import { getExperiencesByIdHeritage, putExperiencesByIdHeritage } from './curatorClient.generated';
 
 // The answers' types, from the module of the call.
-export type { HeritageCorrected, HeritageCorrectionBody, HeritageRecord, PlaceHeritage } from './client.generated';
+export type { HeritageCorrected, HeritageCorrectionBody, HeritageRecord, PlaceHeritage } from './curatorClient.generated';
 
 /** The place's World Heritage facts; `heritage` is null for a place UNESCO does not hold. */
 export async function fetchPlaceHeritage(experienceId: number): Promise<PlaceHeritage> {

@@ -11,8 +11,8 @@ import type {
   SyncStarted, SyncStatus, UserSearchResults, WikidataCache, WikidataCacheCleared, WikidataCacheTtlSet,
 } from '../adminClient.generated';
 // Publishing a source's waiting arrivals is a curator's call too, so it is not an admin operation.
-import type { PublishWaitingResult } from '../client.generated';
-import { postExperiencesSourcesBySourceIdPublishWaiting } from '../client.generated';
+import type { PublishWaitingResult } from '../curatorClient.generated';
+import { postExperiencesSourcesBySourceIdPublishWaiting } from '../curatorClient.generated';
 import {
   deleteAdminCuratorsByAssignmentId, deleteAdminSyncSourcesBySourceIdCache, getAdminCurators,
   getAdminCurationActivity, getAdminCuratorsByUserIdActivity, getAdminExperiencesAssignRegionsStatus, getAdminExperiencesCountsByRegion,
@@ -29,18 +29,16 @@ import {
 } from '../adminClient.generated';
 
 // What every call here answers is declared once, as a backend schema (ADR-0066),
-// and generated into `adminClient.generated.ts`, or `client.generated.ts` for
-// what the curator's operations share. Passed on from here, so a component
+// and generated into `adminClient.generated.ts`, `curatorClient.generated.ts` for a
+// curator's operations, or `client.generated.ts` for what the web's screens share. Passed on from here, so a component
 // imports a call's answer from the module of the call.
+export type { CuratorScope, OperationProgressAnswer, OperationStepAnswer } from '../client.generated';
 export type {
   ChangedField,
-  CuratorScope,
-  OperationProgressAnswer,
-  OperationStepAnswer,
   PublishedWaitingObject,
   PublishWaitingResult,
   RefusedWaitingObject,
-} from '../client.generated';
+} from '../curatorClient.generated';
 export type {
   AssignmentCancelled,
   AssignmentStarted,
