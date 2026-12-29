@@ -415,8 +415,6 @@ for these profiles are #3718's.
 
 **What it does not say:**
 
-- **How far a played device is from a real one.** Not checked against a real
-  phone yet (#3717).
 - **What the map costs on a device's graphics chip.** The browser draws in
   software, on the processor, as in both lanes, and a phone and a laptop have
   a chip that takes this work over. `simulate` multiplies the time the page
@@ -425,6 +423,31 @@ for these profiles are #3718's.
   without a browser that uses a chip. Two versions that draw the same map can
   be compared. A version that draws more on the map can't be judged here.
 - **Memory, heat and a battery saver**, which slow a real phone further.
+
+### Against a real phone
+
+On 2026-12-29 a Galaxy S10 of 2019, on a cable, opened
+the build of `d2e365902` that the played phone opened the same day (#3717). It came
+with its battery saver on and its background busy, and measured a
+`benchmarkIndex` of 190–251, a little under the played phone's 264. Slow 4G was
+played by Chrome on both:
+
+| Page | Main content, played | Main content, real | No answer while loading, played | No answer while loading, real |
+|---|---|---|---|---|
+| World | 7.7–8.0 s | 8.3, 8.7 s | 5.3–5.4 s | 3.1, 2.1 s |
+| Europe | 9.1–9.3 s | 8.9, 9.2 s | 5.6–6.2 s | 3.9, 3.0 s |
+
+The main content comes within a tenth of the real phone's time, so it is judged on
+the played one. The time without an answer is 1.4 to 2.6 times too long there,
+since the processor draws the map as well, so it is only compared between two
+versions.
+
+A real phone is several phones. Half an hour later, with the saver off and its
+fastest cores let go, the same one measured 464–747, opened Europe by cable in
+1.3–1.6 s in place of 3.9–5.2, and moved the map at 40–50 frames a second in place
+of about 20. A measurement on a phone names its index and the state of its battery
+saver. Airplane mode is no way to quiet it: the streets come from OpenFreeMap, and
+without them the page is lighter than a traveller's.
 
 ## The map screen while it is used
 
@@ -973,7 +996,7 @@ Chrome with an integrated chip (Radeon 890M), on the dev stack's data the same d
 
 The lane draws in software, so its lines for the map's pages are set from this
 map's own figures and watch for the next growth. Whether the map is quick enough is
-judged with a chip (#3692). A real phone is not measured yet (#3717).
+judged with a chip (#3692), and beside a real phone (§ Against a real phone).
 #3718 judges these lines again, with what makes the pages heavy.
 
 ### A region's header paints before its map starts — 2026-12-14
@@ -2130,9 +2153,10 @@ What the lane does not measure, by design or not yet:
 - **Field data.** Everything here is lab data on one machine class; there
   is no real-user monitoring, and there is no production host to attach
   one to (#585).
-- **A real phone or laptop.** The slow devices are played by a browser and
-  have not been checked against a real one yet, and no lane that judges a
-  change measures them (§ A slow phone and a slow laptop, played).
+- **A real phone or laptop.** The slow devices are played by a browser. The
+  phone was checked against a real one once (§ Against a real phone), the laptop
+  never, and no lane that judges a change measures them (§ A slow phone and a
+  slow laptop, played).
 - **A loaded region, in CI.** The fixture is three experiences; the lane
   sees the shell. The local run sees the real catalogue on one machine;
   #647 brings production-like data to CI (a scaled fixture on pull
