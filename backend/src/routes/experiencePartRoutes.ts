@@ -4,7 +4,7 @@
  * sections read, the places a curator may add, a curator's word that a place
  * is a part of a whole or is taken out of it, a list line moved to the
  * place it names (#2527), when a part joined the World Heritage List (#2662), and a curator's no to a place lying within another
- * (#2125), and a curator's answer to the series check, a group of places or
+ * (#2125), and what stands where a place stood (#3022), and a curator's answer to the series check, a group of places or
  * one place, and its take-back (#2126), and a part's Wikidata item named,
  * taken off or handed back to the run (#1944). In a module of its own because the curation routes'
  * file is at the size the development guide allows.
@@ -12,17 +12,18 @@
 
 import { defineRoute } from '../api/route.js';
 import { GroupCertification, PartCandidates, PartLineMoved, PartListingCorrected, PartWordAnswered, PlaceParts } from '../api/responses/parts.js';
-import { LiesWithinRefused, PartItemPreview, PartItemSet, PartItems } from '../api/responses/curation.js';
+import { LiesWithinRefused, PartItemPreview, PartItemSet, PartItems, SuccessorAnswered } from '../api/responses/curation.js';
 import { getSeriesCandidates } from '../controllers/experience/seriesAdditions.js';
 import { SeriesCandidates, SeriesAnswerTakenBack, SeriesQuestionAnswered } from '../api/responses/seriesQuestion.js';
 import { refuseLiesWithinAnswer } from '../controllers/experience/liesWithinController.js';
+import { sayReplacedBy, takeReplacedByOff } from '../controllers/experience/successorController.js';
 import { setGroupCertification, answerSeriesQuestionRoute, takeBackSeriesAnswer } from '../controllers/experience/seriesAnswers.js';
 import {
   addPart, correctPartListing, findPartCandidates, getPartItems, listPlaceParts, previewPartItem, releasePartItem, replacePartPlace, setPartItem,
   takeOutPart,
 } from '../controllers/experience/index.js';
 import { authenticatedLimiter } from '../middleware/rateLimiter.js';
-import { componentRecordParamsSchema, idParamSchema, liesWithinParamsSchema } from '../types/index.js';
+import { componentRecordParamsSchema, idParamSchema, liesWithinParamsSchema, successorParamsSchema } from '../types/index.js';
 import {
   certificationBodySchema, partItemBodySchema, partItemPreviewQuerySchema, partItemReleaseBodySchema,
   partCandidatesQuerySchema, partListingBodySchema, partWordBodySchema, replacePartBodySchema, seriesAnswerBodySchema, seriesTakeBackBodySchema, takeOutPartBodySchema,
@@ -105,6 +106,21 @@ export const experiencePartRoutes = [
     params: liesWithinParamsSchema,
     response: LiesWithinRefused,
     handler: refuseLiesWithinAnswer,
+  }),
+  // What stands where a place stood (#3022): a curator's word on both cards, and its removal.
+  defineRoute({
+    method: 'post', path: '/:id/replaced-by/:successorId', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: 'Say which place stands where this one stood',
+    params: successorParamsSchema,
+    response: SuccessorAnswered,
+    handler: sayReplacedBy,
+  }),
+  defineRoute({
+    method: 'delete', path: '/:id/replaced-by/:successorId', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: 'Take off the word that another place stands where this one stood',
+    params: successorParamsSchema,
+    response: SuccessorAnswered,
+    handler: takeReplacedByOff,
   }),
   defineRoute({
     method: 'get', path: '/:id/series-question/candidates', access: 'curator', cache: 'no-store',

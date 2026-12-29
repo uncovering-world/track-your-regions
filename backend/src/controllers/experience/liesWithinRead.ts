@@ -21,7 +21,7 @@ export function squareSql(place: string): string {
 }
 
 /** The kind a link to the place `place` names: its first kind in display order that offers it, or null. */
-function linkKindSql(place: string): string {
+export function linkKindSql(place: string): string {
   return `(SELECT lk.kind_id FROM ${MEMBERSHIPS} lk JOIN ${KINDS} lkk ON lkk.id = lk.kind_id
             WHERE lk.experience_id = ${place} AND ${membershipOfferedSql('lk')}
             ORDER BY lkk.display_priority, lkk.id LIMIT 1)`;

@@ -91,6 +91,8 @@ const EXPERIENCE_ROW = {
   cast_group: false,
   lies_within: [],
   holds_within: [],
+  replaced_by: [],
+  replaces: [],
   square: false,
   time: null,
 };

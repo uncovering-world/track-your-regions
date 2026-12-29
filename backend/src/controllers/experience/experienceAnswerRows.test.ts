@@ -30,6 +30,8 @@ const ACROPOLIS: ExperienceDetailRow = {
   cast_group: false,
   lies_within: [],
   holds_within: [],
+  replaced_by: [],
+  replaces: [],
   square: false,
   time: null,
   address: null, address_en: null, address_from_map: false, address_typed: false,

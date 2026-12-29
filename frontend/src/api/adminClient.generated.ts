@@ -2430,6 +2430,8 @@ export const CuratorActivityEntryAction = {
   portrait_changed: 'portrait_changed',
   work_placed: 'work_placed',
   work_taken_off: 'work_taken_off',
+  successor_stated: 'successor_stated',
+  successor_removed: 'successor_removed',
 } as const;
 
 /**
@@ -6675,6 +6677,8 @@ export const GetAdminCuratorsByUserIdActivityAction = {
   portrait_changed: 'portrait_changed',
   work_placed: 'work_placed',
   work_taken_off: 'work_taken_off',
+  successor_stated: 'successor_stated',
+  successor_removed: 'successor_removed',
 } as const;
 
 export type GetAdminCuratorsByUserIdActivityWithWords = typeof GetAdminCuratorsByUserIdActivityWithWords[keyof typeof GetAdminCuratorsByUserIdActivityWithWords];
@@ -6784,6 +6788,8 @@ export const GetAdminCurationActivityAction = {
   portrait_changed: 'portrait_changed',
   work_placed: 'work_placed',
   work_taken_off: 'work_taken_off',
+  successor_stated: 'successor_stated',
+  successor_removed: 'successor_removed',
 } as const;
 
 export type GetAdminCurationActivityWithWords = typeof GetAdminCurationActivityWithWords[keyof typeof GetAdminCurationActivityWithWords];

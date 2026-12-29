@@ -231,7 +231,7 @@ export const GOLD_FIELDS: Readonly<Record<string, FieldLine>> = {
   replaced_by: {
     datatype: 'place', scope: 'place', many: false, timed: false,
     goldClass: 'strict', model: 'stores', gold: 'shape', version: 1,
-    live: null, note: 'experience_relations exists and nothing writes it',
+    live: null, note: 'a curator states it (experience_relations, ADR-0351); the comparison does not read it yet',
   },
   replica_of: {
     datatype: 'place', scope: 'place', many: false, timed: false,

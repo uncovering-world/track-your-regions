@@ -14,9 +14,10 @@ import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { MadeDate } from '@tyr/shared/lifetime';
 import { commonsFilePage } from '@tyr/shared/pictures';
 import type {
-  Experience, ExperienceDetail, JoinedList, NoLongerExperience, NoLongerMark, NotYetExperience, ExperienceRegionRef, PlacedRegion, ExperienceSearchResult, ExperienceTreasure,
+  Experience, ExperienceDetail, JoinedList, NoLongerExperience, NoLongerMark, NotYetExperience, PlacedRegion, ExperienceSearchResult, ExperienceTreasure,
   LinkedPlace, PlaceFocus, SiteFind, WorkLeft, WorkVenue,
 } from '../../api/responses/experiences.js';
+import type { ExperienceRegionRef } from '../../api/responses/replacement.js';
 import type { WebsiteAddress } from '../../api/responses/website.js';
 import type { ImageCredit, ListedImageCredit } from '../../api/responses/imageCredit.js';
 import type { RegionWork } from '../../api/responses/regionWorks.js';
@@ -397,13 +398,15 @@ export interface ExperienceDetailRow extends PlacePosition, AddressRow {
   cast_group: boolean;
   lies_within: Omit<ExperienceDetail['lies_within'][number], 'may_refuse'>[];
   holds_within: ExperienceDetail['holds_within'];
+  replaced_by: Omit<ExperienceDetail['replaced_by'][number], 'may_remove'>[];
+  replaces: Omit<ExperienceDetail['replaces'][number], 'may_remove'>[];
   square: boolean;
   time: StoredTime | null;
 }
 
 export function experienceDetailOf(
   row: ExperienceDetailRow, regions: PlacedRegion[], marks: PlaceMarks = NO_MARKS,
-  lines: HeldLines = {}, makers: readonly Maker[] = [], notWithin: ReadonlySet<number> = new Set(),
+  lines: HeldLines = {}, makers: readonly Maker[] = [], curatedWith: ReadonlySet<number> = new Set(),
   joinedList: JoinedList | null = null,
   partTimes: PartTimes = NO_PART_TIMES,
 ): ExperienceDetail {
@@ -463,9 +466,11 @@ export function experienceDetailOf(
     has_own_pin: row.has_own_pin,
     leaf_count: row.leaf_count,
     cast_group: row.cast_group,
-    // Whether the caller may say it is not within each, which the read asked of their scope (#2842).
-    lies_within: row.lies_within.map(outer => ({ ...outer, may_refuse: notWithin.has(outer.id) })),
+    // Whether the caller curates both places, which the read asked of their scope: what it lets them say (#2842, #3022).
+    lies_within: row.lies_within.map(outer => ({ ...outer, may_refuse: curatedWith.has(outer.id) })),
     holds_within: row.holds_within,
+    replaced_by: row.replaced_by.map(place => ({ ...place, may_remove: curatedWith.has(place.id) })),
+    replaces: row.replaces.map(place => ({ ...place, may_remove: curatedWith.has(place.id) })),
     square: row.square,
     time: placeTimeOf(row.time),
     closure: marks.closure,

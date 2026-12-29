@@ -57,6 +57,7 @@ import { castGroupSql, countedWholeSql, leafCountSql } from '../../db/visits.js'
 import { holdsWithinJsonSql, liesWithinJsonSql, squareSql } from './liesWithinRead.js';
 import { listedPortraits, withPortraits } from './personPortraits.js';
 import { notWithinScope } from './liesWithinController.js';
+import { replacedByJsonSql, replacesJsonSql } from './successorRead.js';
 import { joinedListsOf } from './partListingDates.js';
 import { placeLeafRegionNamesSql } from '../../db/placeRegionNames.js';
 
@@ -207,6 +208,9 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       ${liesWithinJsonSql('e')} AS lies_within,
       ${holdsWithinJsonSql('e')} AS holds_within,
       ${squareSql('e.id')} AS square,
+      -- What stands where it stood, and what stood where it stands (#3022).
+      ${replacedByJsonSql('e')} AS replaced_by,
+      ${replacesJsonSql('e')} AS replaces,
       -- Its dates, as the card's dates line writes them (#2649).
       ${placeTimeSql('e')} AS time,
       -- Every kind the place is offered in, none the primary one (#1245).
@@ -277,7 +281,7 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
   const partOf = result.rows[0].part_of_id;
   const detail = experienceDetailOf(
     result.rows[0], regionsResult.rows, await marksOfPlace(id), await placeSubjectLines(pool, id), await placeMakers(pool, id),
-    await notWithinAnswerable(caller, id, result.rows[0].lies_within.map(outer => outer.id)),
+    await curatedWith(caller, id, [...result.rows[0].lies_within, ...result.rows[0].replaced_by, ...result.rows[0].replaces].map(other => other.id)),
     partOf === null ? null : (await joinedListsOf(pool, partOf, id)).get(id) ?? null,
     await partTimesOfPlace(id),
   );
@@ -285,16 +289,17 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
 }
 
 /**
- * The places among `outerIds` the caller may say the place `id` is not within
- * (`notWithinScope`, the endpoint's own rule): none for a reader, so the card
- * offers the no only where it would be taken (#2842).
+ * The places among `otherIds` the caller curates together with the place `id`
+ * (`notWithinScope`, the rule of every endpoint whose answer is said on two
+ * places): none for a reader, so a card offers *not within it* (#2842), and
+ * the dialog the removal of what replaced a place (#3022), only where it would be taken.
  */
-async function notWithinAnswerable(
-  caller: Express.User | undefined, id: number, outerIds: readonly number[],
+async function curatedWith(
+  caller: Express.User | undefined, id: number, otherIds: readonly number[],
 ): Promise<ReadonlySet<number>> {
   if (caller === undefined || (caller.role !== 'curator' && caller.role !== 'admin')) return new Set();
-  const scopes = await Promise.all(outerIds.map(outerId => notWithinScope(caller, id, outerId)));
-  return new Set(outerIds.filter((_, index) => scopes[index].permitted));
+  const scopes = await Promise.all(otherIds.map(otherId => notWithinScope(caller, id, otherId)));
+  return new Set(otherIds.filter((_, index) => scopes[index].permitted));
 }
 
 /**

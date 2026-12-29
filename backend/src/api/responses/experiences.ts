@@ -12,7 +12,7 @@
 import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { TEXT_SOURCES } from '@tyr/shared/textCredits';
-import { DATE_SPANS, LINK_ENDINGS, LISTING_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
+import { LINK_ENDINGS, LISTING_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
 import { ImageCredit, ImageShape, ListedImageCredit } from './imageCredit.js';
 import { PicturedCopy, SharedPicture, WorkArticle } from './workFields.js';
 import { PlaceLine } from './placeCards.js';
@@ -23,6 +23,7 @@ import { ListedKind, PlaceKind } from './placeKind.js';
 import { AddressTyped, PlaceAddress } from './placeAddress.js';
 import { ClosureMark, PartClosure, PartSeason, SeasonMark } from './openingMarks.js';
 import { Websites } from './website.js';
+import { EndDay, ExperienceRegionRef, ReplacementPlace } from './replacement.js';
 
 /** Whose text the description is, which the reader is shown beside it (ADR-0149). */
 export const DescriptionSource = z.enum(TEXT_SOURCES).nullable().describe(
@@ -213,14 +214,6 @@ const Gone = z.boolean().describe(
     + ' (Nelson\'s Pillar, 1809 to 1966) or a curator judged it lost. A place whose opening day is still ahead is not.',
   );
 
-export const ExperienceRegionRef = z.strictObject({
-  id: z.number().int(),
-  name: z.string(),
-  world_view_id: z.number().int(),
-  world_view_name: z.string(),
-}).describe('A region an object can be opened at, in a world view the caller may see.');
-export type ExperienceRegionRef = z.infer<typeof ExperienceRegionRef>;
-
 export const PlacedRegion = ExperienceRegionRef.extend({
   parent_region_id: z.number().int().nullable()
     .describe('The region above it, itself among these unless a curator rejected the place from it. Null at the top of its world view.'),
@@ -257,15 +250,6 @@ export const PlaceFocus = z.strictObject({
   + ' the Struve Geodetic Arc from Hammerfest to the Black Sea. A whole has no coordinate of its own.',
 );
 export type PlaceFocus = z.infer<typeof PlaceFocus>;
-
-/** The day an end falls on, to its precision: a place's or a listing's (`@tyr/shared/lifetime`). */
-const EndDay = z.strictObject({
-  year: z.number().int().describe('A year before the common era is negative.'),
-  month: z.number().int().nullable(),
-  day: z.number().int().nullable(),
-  span: z.enum(DATE_SPANS).nullable().describe('A decade, century or millennium stated by one of its years.'),
-  circa: z.boolean(),
-});
 
 export const ConditionMark = z.strictObject({
   since: EndDay.nullable().describe(
@@ -720,6 +704,14 @@ export const ExperienceDetail = z.strictObject({
   })).describe(
     'The places that lie within this one, by name (#2125): Palace Square holds the Alexander Column. None of them is'
     + ' counted in a "k of N". Only places a reader is shown.',
+  ),
+  replaced_by: z.array(ReplacementPlace).describe(
+    'The places that stand where this one stood, by name (#3022): the Spire of Dublin where Nelson\'s Pillar stood. A'
+    + ' visit to one is none to the other. Only places a reader is shown.',
+  ),
+  replaces: z.array(ReplacementPlace).describe(
+    'The places that stood where this one stands, by name (#3022): Nelson\'s Pillar, 1809 until 1966, for the Spire of'
+    + ' Dublin. Only places a reader is shown.',
   ),
   square: z.boolean().describe('Whether the place is a square by one of its kinds, so what lies within it stands on it.'),
   time: PlaceTime,

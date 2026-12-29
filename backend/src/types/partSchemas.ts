@@ -31,11 +31,12 @@ export const partWordBodySchema = z.object({
  * to add to `:id` as its parts, `whole` for wholes to add `:id` to, and `line`
  * for the place a list line of `:id` moves to (#2527), which may be a part
  * already so long as it holds no line of the list, and `same` for the place
- * `:id` is the same place as, which the series answer merges it with (#2126);
+ * `:id` is the same place as, which the series answer merges it with (#2126),
+ * and `stead` for the place that stands where `:id` stood, or stood where it stands (#3022);
  * with no `q`, the places near it.
  */
 export const partCandidatesQuerySchema = z.object({
-  role: z.enum(['part', 'whole', 'line', 'same']),
+  role: z.enum(['part', 'whole', 'line', 'same', 'stead']),
   q: searchText(2, 100).regex(TWO_SEARCHED).transform(v => v.trim()).pipe(z.string().min(2)).optional(),
 });
 

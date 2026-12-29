@@ -460,7 +460,7 @@
       "gold": "shape",
       "version": 1,
       "live": null,
-      "note": "experience_relations exists and nothing writes it"
+      "note": "a curator states it (experience_relations, ADR-0351); the comparison does not read it yet"
     },
     "replica_of": {
       "datatype": "place",
