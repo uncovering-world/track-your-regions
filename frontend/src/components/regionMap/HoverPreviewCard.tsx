@@ -20,6 +20,9 @@ import { Box, Typography, alpha, keyframes } from '@mui/material';
 import type { MapRef } from 'react-map-gl/maplibre';
 import { useHoverSelector, type HoverPreview } from '../../hooks/useHoverContext';
 import { useWholePreview } from './useWholePreview';
+import { HoverPictures, HoverPicturesCredit } from './HoverPictures';
+import { placePersonOf, type PlacePerson } from '../shared/placePerson';
+import { useExperienceContext } from '../../hooks/useExperienceContext';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
@@ -98,6 +101,17 @@ function useStand(preview: HoverPreview | null, map: maplibregl.Map | undefined)
   return standClearOf(map, map.project([preview.longitude, preview.latitude]), tallest);
 }
 
+/**
+ * Whose face stands for the place named (#3836), from its row in the region's list, or as the world
+ * layer read it with the photo. A part's card is of the part, which is nobody's.
+ */
+function usePerson(preview: HoverPreview | null): PlacePerson | null {
+  const { getExperienceById, portraits } = useExperienceContext();
+  if (!preview || preview.words?.isPart) return null;
+  const row = getExperienceById(preview.experienceId);
+  return preview.person ?? (row ? placePersonOf({ name: row.name, people: row.marked_lives ?? [] }, portraits) : null);
+}
+
 interface HoverPreviewCardProps {
   mapRef: React.RefObject<MapRef | null>;
   mapLoaded: boolean;
@@ -121,6 +135,12 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
     const url = imageUrl ? toThumbnailUrl(imageUrl, 720) : null;
     return url && url !== failedUrl ? url : null;
   }, [hoverPreview, failedUrl]);
+
+  const heldPerson = usePerson(hoverPreview);
+  const [failedFace, setFailedFace] = useState<string | null>(null);
+  const person = heldPerson?.portrait.image_url === failedFace ? null : heldPerson;
+  // Its frame is kept only for a photo the place has.
+  const photoWaits = waits && !image && Boolean(hoverPreview?.apart?.has_picture);
 
   const stand = useStand(hoverPreview, mapLoaded ? mapRef.current?.getMap() : undefined);
   // Put away with Escape for as long as the pointer stays: the preview of the same place may be written
@@ -160,8 +180,18 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
         animation: `${cardIn} 170ms cubic-bezier(0.2, 0.8, 0.2, 1) 100ms backwards`,
       }}
     >
-      {waits && !image && <Box data-frame="" sx={{ height: FRAME, backgroundColor: 'action.hover' }} />}
-      {image && (
+      {person && (
+        <HoverPictures
+          person={person}
+          photo={image}
+          photoWaits={photoWaits}
+          photoAlt={hoverPreview.experienceName}
+          onPhotoFail={() => setFailedUrl(image)}
+          onPortraitFail={() => setFailedFace(person.portrait.image_url)}
+        />
+      )}
+      {!person && waits && !image && <Box data-frame="" sx={{ height: FRAME, backgroundColor: 'action.hover' }} />}
+      {!person && image && (
         <Box
           component="img"
           // Keyed on the address: another object mounts a fresh <img>, which shows
@@ -199,7 +229,9 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
             The whole site's picture; this part has none of its own
           </Typography>
         )}
-        {image && <ImageCreditLine credit={hoverPreview.imageCredit} surface="line" />}
+        {person
+          ? <HoverPicturesCredit person={person} photo={image} photoWaits={photoWaits} photoCredit={hoverPreview.imageCredit} />
+          : image && <ImageCreditLine credit={hoverPreview.imageCredit} surface="line" />}
       </Box>
     </Box>
   );

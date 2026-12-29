@@ -52,6 +52,7 @@ import { fetchExperiencePicture, type ExperiencePicture } from '../../api/experi
 import { queryKeys } from '../../api/queryKeys';
 import { pointPicture } from '../../utils/pointPicture';
 import type { HoverPreview } from '../../hooks/useHoverContext';
+import { isMadeOfLives } from '@tyr/shared/commemorates';
 
 /**
  * How long the pointer stays on a pin before its picture is asked for: the
@@ -166,8 +167,10 @@ export function useWorldPointInteractions({
     /** The card with the object's picture, drawn only while the pointer is still on it. Whoever put it away with Escape keeps it away (`HoverPreviewCard`). */
     const withPicture = (key: string, preview: HoverPreview, answer: ExperiencePicture) => {
       const picture = pointPicture(answer, answer.part);
-      if (hovered !== key || !picture.imageUrl) return;
-      setHoverPreview({ ...preview, ...picture });
+      const person = answer.life && !preview.words?.isPart
+        ? { name: answer.life.label, others: answer.life.others, portrait: answer.life.portrait, leads: isMadeOfLives(preview.experienceName) } : null;
+      if (hovered !== key || !(picture.imageUrl || person)) return;
+      setHoverPreview({ ...preview, ...picture, person });
     };
 
     const fetchPicture = async (key: string, preview: HoverPreview) => {

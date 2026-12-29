@@ -7,7 +7,8 @@
  * 1723–1759". Where the inscription was read as no act, the line says "A place
  * in the life of J. R. R. Tolkien". A list a curator corrected there reads the same way (ADR-0279).
  * Under each stands who they were, "Austrian dramatist and poet (1791–1872)",
- * where Wikidata says it (#3363), and beside both is their portrait (ADR-0313).
+ * where Wikidata says it (#3363), and beside both is their portrait (ADR-0313),
+ * unless the page has it large above (`faceAbove`).
  * On every other place the line is `CommemoratesLine`'s.
  *
  * Under it stands the inscription, in its own language and script, which tells
@@ -26,12 +27,12 @@ import { lifeWords, whoWords } from './lifeWords';
 import { PersonPortrait } from './PersonPortrait';
 
 /** One person: their portrait, what they did here, the name linked to their article as `CommemoratesLine` links it, and who they were under it. */
-function LifeLine({ subject }: { subject: ExperienceDetail['commemorates'][number] }) {
+function LifeLine({ subject, hasFace }: { subject: ExperienceDetail['commemorates'][number]; hasFace: boolean }) {
   const { before, after } = lifeWords({ acts: subject.acts, near: subject.near, from: subject.from_year, until: subject.until_year });
   const href = safeHref(subject.article_url);
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, '& + &': { mt: 1 } }}>
-      <PersonPortrait name={subject.label} portrait={subject.portrait} />
+      {hasFace && <PersonPortrait name={subject.label} portrait={subject.portrait} />}
       <Box sx={{ minWidth: 0 }}>
         <Typography variant="body2">
           {before}
@@ -89,8 +90,10 @@ function Inscription({ text }: { text: string }) {
   );
 }
 
-export function MarkedLives({ details }: {
+export function MarkedLives({ details, faceAbove = false }: {
   details: Pick<ExperienceDetail, 'id' | 'commemorates' | 'metadata' | 'inscription_typed'> | undefined;
+  /** The page opens with the one person's portrait, large, so their line does not repeat it (#3836). */
+  faceAbove?: boolean;
 }) {
   if (!details) return null;
   const lives = details.commemorates.filter(subject => subject.acts);
@@ -100,7 +103,7 @@ export function MarkedLives({ details }: {
     <>
       {lives.length > 0 && (
         <Box sx={{ mb: inscription ? 1 : 1.5 }}>
-          {lives.map(subject => <LifeLine key={subject.qid} subject={subject} />)}
+          {lives.map(subject => <LifeLine key={subject.qid} subject={subject} hasFace={!faceAbove} />)}
         </Box>
       )}
       <CommemoratesLine subjects={others} />
