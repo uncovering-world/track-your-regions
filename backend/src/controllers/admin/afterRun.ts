@@ -99,7 +99,8 @@ import { placesOutlinesSentence, readPlacesOutlines } from '../../services/sync/
 import { drainPairing, pairingSentence } from '../../services/sync/mergeProposalFinder.js';
 import { PLACE_KIND_SOURCES } from '../../services/sync/passes.js';
 import { askSeriesQuestions, seriesSentence } from '../../services/sync/seriesCandidates.js';
-import { writeClosingLine } from '../../services/sync/syncUtils.js';
+import { countingPaidQuestions, paidQuestionsOfRun, togetherPaid } from '../../services/ai/paidQuestions.js';
+import { writeClosingLine, writePaidQuestions } from '../../services/sync/syncUtils.js';
 import { isTerminalSyncStatus, runningSyncs, type SyncProgress } from '../../services/sync/types.js';
 import { joinPlacesClaimingOneItem } from '../experience/equalItemMerges.js';
 import { settleHeldItems } from '../experience/heldItemStep.js';
@@ -407,6 +408,20 @@ function keepClosingLine({ logId, statusMessage }: SyncProgress): void {
 }
 
 /**
+ * Put what the steps' own paid questions cost on the row whose closing line
+ * says what the steps did, beside what that run paid. Nothing waits on it, as
+ * on the line.
+ */
+function keepPaidQuestions(shown: SyncProgress): void {
+  const paid = paidQuestionsOfRun() ?? {};
+  if (!shown.logId || Object.keys(paid).length === 0) return;
+  shown.paidQuestions = togetherPaid(shown.paidQuestions ?? {}, paid);
+  writePaidQuestions(shown.logId, shown.paidQuestions).catch((error: unknown) => {
+    console.error('%s What the steps after the run paid for did not reach the run history:', LOG_PREFIX, error);
+  });
+}
+
+/**
  * Run the after-steps for the pass `pass` started from `startedId`, on the
  * entry the card is still following, and release every entry of the pass when
  * they end. `accept` is the catalogue's own answer to the exact candidates
@@ -414,7 +429,11 @@ function keepClosingLine({ logId, statusMessage }: SyncProgress): void {
  * steps that failed, by name: the panel's card says them, and a run on a copy
  * ends badly by them (`scripts/runOnCopy.ts`).
  */
-export async function afterRun(startedId: number, pass: readonly number[], accept: AcceptExact, jev?: JevSteps): Promise<string[]> {
+export function afterRun(startedId: number, pass: readonly number[], accept: AcceptExact, jev?: JevSteps): Promise<string[]> {
+  return countingPaidQuestions(() => runSteps(startedId, pass, accept, jev));
+}
+
+async function runSteps(startedId: number, pass: readonly number[], accept: AcceptExact, jev: JevSteps | undefined): Promise<string[]> {
   // Every entry read before the first step: a step has no time limit, and
   // meanwhile the writers' release timers run out and, every entry being
   // closed, a new start may replace one.
@@ -504,6 +523,7 @@ export async function afterRun(startedId: number, pass: readonly number[], accep
     shown.status = isTerminalSyncStatus(ended) ? ended : 'complete';
     shown.statusMessage = said.length > 0 ? `${closing}; ${said.join('; ')}` : closing;
     if (said.length > 0) keepClosingLine(shown);
+    keepPaidQuestions(shown);
     for (const run of runs) run.progress.continues = false;
     setTimeout(() => {
       for (const run of runs) {

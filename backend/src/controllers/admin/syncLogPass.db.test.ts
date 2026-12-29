@@ -1,7 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { writeClosingLine } from '../../services/sync/syncUtils.js';
-import { getSyncLogs } from './syncController.js';
+import { updateSyncLog, writeClosingLine, writePaidQuestions } from '../../services/sync/syncUtils.js';
+import { getSyncLogDetails, getSyncLogs } from './syncController.js';
 
 /**
  * The run history reads a pass as one run (ADR-0132), against PostgreSQL.
@@ -70,5 +70,32 @@ describe('the run history', () => {
     // A cancelled run's row keeps the line it closed on.
     const { rows } = await pool.query('SELECT status_message FROM experience_sync_logs WHERE id = $1', [ids.between]);
     expect(rows[0].status_message).toBe('Cancelling...');
+  });
+
+  it('gives what a run asked and paid, the most first, and nothing for a run from before it was kept (#3439)', async () => {
+    const stats = { fetched: 0, created: 0, updated: 0, unchanged: 0, missing: 0, curatedConflicts: 0, held: 0, filtered: 0, errors: 0 };
+    await updateSyncLog(ids.first, 'success', {
+      ...stats,
+      liveRequests: { total: 52, share: 50, stopped: true, byHost: { 'en.wikipedia.org': 2, 'commons.wikimedia.org': 50 } },
+      paidQuestions: { 'jev-1.16.0': { calls: 9, usd: 0.0004 } },
+    });
+    // The run's own cost, before the steps after it add theirs.
+    expect((await getSyncLogDetails({ params: { logId: ids.first } })).paid_questions).toEqual([{ model: 'jev-1.16.0', calls: 9, usd: 0.0004 }]);
+    await writePaidQuestions(ids.first, { 'jev-1.16.0': { calls: 9, usd: 0.0004 }, 'gpt-a': { calls: 1, usd: 0.2 } });
+
+    expect(await getSyncLogDetails({ params: { logId: ids.first } })).toMatchObject({
+      live_requests: {
+        total: 52, share: 50, stopped: true,
+        by_host: [{ host: 'commons.wikimedia.org', requests: 50 }, { host: 'en.wikipedia.org', requests: 2 }],
+      },
+      paid_questions: [{ model: 'gpt-a', calls: 1, usd: 0.2 }, { model: 'jev-1.16.0', calls: 9, usd: 0.0004 }],
+    });
+    expect(await getSyncLogDetails({ params: { logId: ids.between } })).toMatchObject({ live_requests: null, paid_questions: null });
+    // A row no writer could close: a restart's sweep closes it later, and it keeps no cost.
+    const open = await pool.query<{ id: number }>(
+      "INSERT INTO experience_sync_logs (source_id, status, started_at, mode) VALUES (3, 'running', $1, 'preview') RETURNING id", [`${DAY}T10:15:00Z`]);
+    await writePaidQuestions(open.rows[0].id, { 'gpt-a': { calls: 1, usd: 0.2 } });
+    const { rows } = await pool.query('SELECT paid_questions FROM experience_sync_logs WHERE id = $1', [open.rows[0].id]);
+    expect(rows[0].paid_questions).toBeNull();
   });
 });

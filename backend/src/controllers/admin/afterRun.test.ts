@@ -61,6 +61,7 @@ import { runningSyncs, type SyncProgress } from '../../services/sync/types.js';
 import { joinPlacesClaimingOneItem } from '../experience/equalItemMerges.js';
 import { settleHeldItems } from '../experience/heldItemStep.js';
 import { answerSeriesFromTheList } from '../experience/seriesListAnswers.js';
+import { countPaidQuestions } from '../../services/ai/paidQuestions.js';
 import { afterRun } from './afterRun.js';
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
@@ -203,6 +204,20 @@ describe('the steps after a run', () => {
     // World Heritage is no place kind of Wikidata's: its sites are wholes by their list.
     expect(askSeriesQuestions).not.toHaveBeenCalled();
     expect(answerSeriesFromTheList).not.toHaveBeenCalled();
+  });
+
+  it('adds what its own questions cost to what the run paid, on the run\'s row (#3439)', async () => {
+    const run = { ...ended(201), paidQuestions: { 'jev-1.16.0': { calls: 3, usd: 0.5 } } };
+    runningSyncs.set(10, run);
+    vi.mocked(jev.readPairs).mockImplementationOnce(async () => {
+      countPaidQuestions('jev-1.16.0', 1, 0.25);
+      return { read: 1, left: 0, kept: 0, places: 1 };
+    });
+
+    await afterRun(10, [10], accept, jev);
+
+    const written = mockedQuery.mock.calls.filter(([sql]) => String(sql).includes('paid_questions'));
+    expect(written.map(([, params]) => params)).toEqual([[201, JSON.stringify({ 'jev-1.16.0': { calls: 4, usd: 0.75 } })]]);
   });
 
   it("checks the items held by a component's number first, and searches the parts one was taken off (ADR-0301)", async () => {

@@ -9,7 +9,7 @@ const line = (stopped: boolean) => completionMessage(
 
 describe('a run that spent its share of requests (ADR-0303)', () => {
   it('says on its closing line that some answers wait for the next run', () => {
-    expect(line(true)).toMatch(/\. Wikipedia and Commons were asked 50 times, the most this run may, so some answers wait for the next run$/);
+    expect(line(true)).toMatch(/\. Wikipedia, Commons and Wikidata were asked 50 times, the most this run may, so some answers wait for the next run$/);
   });
 
   it('says nothing of it where nothing was left unasked', () => {

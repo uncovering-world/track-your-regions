@@ -11,6 +11,7 @@ vi.mock('../ai/spendingLimit.js', () => ({ assertWithinSpendingLimit: vi.fn(asyn
 import { assertWithinSpendingLimit } from '../ai/spendingLimit.js';
 import { askJevChoice, askJevChoices, jevConfigured, JevAnswerRefused } from './jevClient.js';
 import { userAgent } from '../../config/userAgent.js';
+import { countingPaidQuestions, paidQuestionsOfRun } from '../ai/paidQuestions.js';
 import { countingLiveRequests, liveRequestsOfRun } from '../liveRequests.js';
 
 const QUESTION = {
@@ -56,6 +57,18 @@ describe('the Jev client', () => {
       return liveRequestsOfRun();
     });
     expect(asked).toEqual({ share: 50, total: 2, byHost: { 'api.typesafe.ai': 2 }, stopped: false });
+  });
+
+  it('counts what an answered call cost its run, a refused answer included and an unanswered call not', async () => {
+    const paid = await countingPaidQuestions(async () => {
+      fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({
+        model: 'jev-1.16.0', usage: { input_tokens: 1_000_000 }, answers: { pick: { choice: 'nothing offered', confidence: 0.9 } },
+      }))).mockResolvedValueOnce(new Response(null, { status: 500 }));
+      await askJevChoice(QUESTION).catch(() => undefined);
+      await askJevChoice(QUESTION).catch(() => undefined);
+      return paidQuestionsOfRun();
+    });
+    expect(paid).toEqual({ 'jev-1.16.0': { calls: 1, usd: 0.042 } });
   });
 
   it('is off without a key, and asks nothing', async () => {

@@ -2181,6 +2181,13 @@ COMMENT ON COLUMN experience_sync_logs.admission_sweep_skipped_reason IS 'Why th
 ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS copies_read JSONB;
 COMMENT ON COLUMN experience_sync_logs.copies_read IS 'The dump date of each copy built from a dump that was in place when the run started, by the dump it is built from: {"wikidata-entities": "2026-10-26", "pageviews-user": "2026-09-01#59@2026-10-01×12", ...} (#2415). After a #, what tells two states of a copy apart beyond its dump date: for readership, which redirects builds folded its twelve months, as build@date×months. A copy not built then is left out. NULL is a run from before migration 226.';
 
+-- What a run asked outside and what it cost, written as it closes (#3439): the
+-- backend's log says it too, and goes with its container.
+ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS live_requests JSONB;
+ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS paid_questions JSONB;
+COMMENT ON COLUMN experience_sync_logs.live_requests IS 'How many requests the run sent to outside services (ADR-0303): {"total": 21, "share": 50, "stopped": false, "byHost": {"commons.wikimedia.org": 21}}. share is the most questions it might ask Wikipedia, Commons and Wikidata''s items, and stopped says it asked them all and left some unasked. Without the steps after the run. NULL on a run from before migration 377, and on one a restart stopped.';
+COMMENT ON COLUMN experience_sync_logs.paid_questions IS 'What the run''s paid questions cost, by model: {"jev-1.16.0": {"calls": 12, "usd": 0.0004}}, in US dollars, Jev''s among them. On the last run of a pass, with what the steps after the pass asked. {} where nothing was asked; NULL on a run from before migration 377, and on one a restart stopped.';
+
 -- A run writes where it stands to its row as it goes (#1131), and its running
 -- counts to the total_* columns above: a restart then leaves a row that says
 -- how far the run got, and the status endpoint can read a run this process

@@ -339,7 +339,20 @@ export type ComponentItems = z.infer<typeof ComponentItems>;
 export const SyncLogDetail = SyncLog.extend({
   error_details: z.array(SyncErrorDetail).nullable(),
   component_items: ComponentItems.nullable(),
-}).describe('One run of a source, with the errors it recorded.');
+  live_requests: z.strictObject({
+    total: z.number().int(),
+    share: z.number().int().describe('The most questions the run might ask Wikipedia, Commons and Wikidata\'s items (ADR-0303).'),
+    stopped: z.boolean().describe('Whether it asked them all and left something for the next run.'),
+    by_host: z.array(z.strictObject({ host: z.string(), requests: z.number().int() })).describe('The most asked first.'),
+  }).nullable()
+    .describe('How many requests the run sent to outside services, without the steps after it. Null on a run from before it was kept, and on one a restart stopped.'),
+  paid_questions: z.array(z.strictObject({
+    model: z.string(),
+    calls: z.number().int(),
+    usd: z.number().describe('What the calls cost, in US dollars.'),
+  })).nullable()
+    .describe('What the run\'s paid questions cost, the dearest model first; empty where it asked none. On the last run of a pass, with what the steps after the pass asked. Null as `live_requests` is.'),
+}).describe('One run of a source, with the errors it recorded and what it asked and paid.');
 export type SyncLogDetail = z.infer<typeof SyncLogDetail>;
 
 export const SyncContentItem = z.strictObject({

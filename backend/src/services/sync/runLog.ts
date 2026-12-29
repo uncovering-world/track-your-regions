@@ -113,6 +113,8 @@ export function runCounters(
     detectionSkippedReason: skipped.detection,
     withdrawalSkippedReason: skipped.withdrawal,
     admissionSweepSkippedReason: skipped.admissionSweep,
+    liveRequests: progress.liveRequests,
+    paidQuestions: progress.paidQuestions,
   };
 }
 
@@ -150,7 +152,7 @@ export function completionMessage(
 /** That the run left something unread because it had sent its share of requests (ADR-0303); nothing otherwise. */
 function liveRequestsSentence(asked: SyncProgress['liveRequests']): string {
   if (!asked?.stopped) return '';
-  return `. Wikipedia and Commons were asked ${asked.share} times, the most this run may, so some answers wait for the next run`;
+  return `. Wikipedia, Commons and Wikidata were asked ${asked.share} times, the most this run may, so some answers wait for the next run`;
 }
 
 /**

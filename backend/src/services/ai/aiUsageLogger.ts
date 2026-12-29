@@ -8,6 +8,7 @@
 
 import type { AIUsageSummary } from '../../api/responses/adminAi.js';
 import { pool } from '../../db/index.js';
+import { countPaidQuestions } from './paidQuestions.js';
 
 
 /** Log a completed AI session. Returns the log entry ID. */
@@ -28,6 +29,8 @@ export async function logAIUsage(entry: {
     [entry.feature, entry.model, entry.description ?? null, entry.apiCalls,
      entry.promptTokens, entry.completionTokens, entry.totalCost, entry.durationMs ?? null],
   );
+  // After the write: a caller whose write failed logs the same calls again.
+  countPaidQuestions(entry.model, entry.apiCalls, entry.totalCost);
   return result.rows[0].id as number;
 }
 

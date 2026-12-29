@@ -58883,6 +58883,97 @@
                 "type": "null"
               }
             ]
+          },
+          "live_requests": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "total": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "share": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "description": "The most questions the run might ask Wikipedia, Commons and Wikidata's items (ADR-0303)."
+                  },
+                  "stopped": {
+                    "type": "boolean",
+                    "description": "Whether it asked them all and left something for the next run."
+                  },
+                  "by_host": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "host": {
+                          "type": "string"
+                        },
+                        "requests": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "host",
+                        "requests"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "description": "The most asked first."
+                  }
+                },
+                "required": [
+                  "total",
+                  "share",
+                  "stopped",
+                  "by_host"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How many requests the run sent to outside services, without the steps after it. Null on a run from before it was kept, and on one a restart stopped."
+          },
+          "paid_questions": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "model": {
+                      "type": "string"
+                    },
+                    "calls": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "usd": {
+                      "type": "number",
+                      "description": "What the calls cost, in US dollars."
+                    }
+                  },
+                  "required": [
+                    "model",
+                    "calls",
+                    "usd"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the run's paid questions cost, the dearest model first; empty where it asked none. On the last run of a pass, with what the steps after the pass asked. Null as `live_requests` is."
           }
         },
         "required": [
@@ -58915,10 +59006,12 @@
           "pass_source_name",
           "copies_read",
           "error_details",
-          "component_items"
+          "component_items",
+          "live_requests",
+          "paid_questions"
         ],
         "additionalProperties": false,
-        "description": "One run of a source, with the errors it recorded."
+        "description": "One run of a source, with the errors it recorded and what it asked and paid."
       },
       "SyncLogs": {
         "type": "object",

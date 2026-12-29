@@ -27,6 +27,8 @@ import type { ClosedSyncStatus, SyncRunMode } from '@tyr/shared/runStatuses';
 import { changedFieldOf, type StoredProposal } from '../experience/reviewQueueItem.js';
 import { DUMPS } from '../../services/dumps/catalog.js';
 import { keeperOf } from '../../services/dumps/keepers.js';
+import type { PaidQuestions } from '../../services/ai/paidQuestions.js';
+import type { LiveRequests } from '../../services/liveRequests.js';
 
 function isoOf(value: Date | null): string | null {
   return value === null ? null : value.toISOString();
@@ -167,15 +169,39 @@ function errorDetailOf(entry: unknown): SyncErrorDetail {
   };
 }
 
-export function syncLogDetailOf(
-  row: SyncLogRow & Pick<ExperienceSyncLogsRow, 'error_details' | 'component_items'>,
-): SyncLogDetail {
+/** What a run asked outside services, the most asked first; null on a run from before it was kept. */
+function liveRequestsOf(value: unknown): SyncLogDetail['live_requests'] {
+  if (!isRecord(value)) return null;
+  // The column holds what the run's close wrote (`updateSyncLog`), typed there.
+  const { total, share, stopped, byHost } = value as unknown as LiveRequests;
+  return {
+    total,
+    share,
+    stopped,
+    by_host: Object.entries(byHost).map(([host, requests]) => ({ host, requests }))
+      .sort((a, b) => b.requests - a.requests || a.host.localeCompare(b.host)),
+  };
+}
+
+/** What a run's paid questions cost, the dearest model first; null on a run from before it was kept. */
+function paidQuestionsOf(value: unknown): SyncLogDetail['paid_questions'] {
+  if (!isRecord(value)) return null;
+  return Object.entries(value as PaidQuestions).map(([model, { calls, usd }]) => ({ model, calls, usd }))
+    .sort((a, b) => b.usd - a.usd || a.model.localeCompare(b.model));
+}
+
+/** What a run's details add to its line in the history. */
+export type SyncLogDetailColumns = Pick<ExperienceSyncLogsRow, 'error_details' | 'component_items' | 'live_requests' | 'paid_questions'>;
+
+export function syncLogDetailOf(row: SyncLogRow & SyncLogDetailColumns): SyncLogDetail {
   return {
     ...syncLogOf(row),
     error_details: Array.isArray(row.error_details) ? row.error_details.map(errorDetailOf) : null,
     // Written by the World Heritage run alone, in the shape it declares (#1269).
     // The column holds what `recordComponentItemsReport` wrote, typed from this schema.
     component_items: isRecord(row.component_items) ? row.component_items as SyncLogDetail['component_items'] : null,
+    live_requests: liveRequestsOf(row.live_requests),
+    paid_questions: paidQuestionsOf(row.paid_questions),
   };
 }
 

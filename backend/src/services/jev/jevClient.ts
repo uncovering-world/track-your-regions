@@ -36,6 +36,8 @@ import { ANSWER_MEGABYTES, readJsonAnswer } from '../outsideAnswer.js';
 import { userAgent } from '../../config/userAgent.js';
 import { countLiveRequest } from '../liveRequests.js';
 import { assertWithinSpendingLimit } from '../ai/spendingLimit.js';
+import { countPaidQuestions } from '../ai/paidQuestions.js';
+import { usdOfTokens } from './jevSpend.js';
 
 const ENDPOINT = 'https://api.typesafe.ai/v1/systemone';
 /**
@@ -231,6 +233,7 @@ async function askOneCall(
   // The model's name is Jev's word, held to what the table keeps.
   const model = (typeof body.model === 'string' ? body.model : JEV_MODEL).slice(0, 40);
   const inputTokens = body.usage?.input_tokens ?? 0;
+  countPaidQuestions(model, 1, usdOfTokens(inputTokens));
   const answers = Object.fromEntries(Object.entries(questions).map(([id, asked]) => [id, outcomeOf(asked, body.answers?.[id])]));
   return { answers, model, inputTokens };
 }

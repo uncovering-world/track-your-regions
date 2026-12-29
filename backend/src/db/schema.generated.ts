@@ -910,6 +910,8 @@ export interface ExperienceSyncLogsRow {
   withdrawal_skipped_reason: string | null;
   admission_sweep_skipped_reason: string | null;
   copies_read: unknown | null;
+  live_requests: unknown | null;
+  paid_questions: unknown | null;
   phase: string | null;
   status_message: string | null;
   current_item: string | null;
