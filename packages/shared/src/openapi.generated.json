@@ -32987,6 +32987,9 @@
           },
           "imageUrl": {
             "type": "string"
+          },
+          "copyImageUrl": {
+            "type": "string"
           }
         }
       },
@@ -35146,7 +35149,7 @@
             "items": {
               "type": "string"
             },
-            "description": "The columns a curator has claimed on the work."
+            "description": "The columns a curator has claimed on the work, and `copy_image_url` for the picture of this museum's own copy of a print."
           },
           "venue_count": {
             "type": "integer",
@@ -43566,7 +43569,7 @@
             "items": {
               "type": "string"
             },
-            "description": "The columns a curator has claimed on the work."
+            "description": "The columns a curator has claimed on the work, and `copy_image_url` for the picture of this museum's own copy of a print."
           },
           "venue_count": {
             "type": "integer",
@@ -56569,7 +56572,7 @@
           "image_credit"
         ],
         "additionalProperties": false,
-        "description": "Only where the picture is the museum's own copy's: the one the other museums show, which is what a correction of the work changes."
+        "description": "Only on a print or a cast that several museums hold: the picture they share, which a curator corrects apart from this museum's own."
       },
       "ShownAt": {
         "type": "object",
@@ -62048,10 +62051,22 @@
                 "name",
                 "artists",
                 "made",
-                "image_url"
+                "image_url",
+                "copy_image_url"
               ]
             },
-            "description": "The columns this edit took ownership of, which a later run no longer touches."
+            "description": "The columns this edit took ownership of, which a later run no longer touches: the work's, and the picture of this museum's own copy of a print (#3823)."
+          },
+          "copyImageCredit": {
+            "description": "The same for the picture of this museum's own copy.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageCredit"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "imageCredit": {
             "description": "Who is named under the new picture. Present only where the picture changed, and null where Commons named nobody in time.",

@@ -557,7 +557,7 @@ export interface TreasureRow {
   image_shape?: number | null;
   /** Whose copy of a print the picture is, as `shownPictureColumns` builds it (#1733). */
   pictured_copy?: 'own' | 'another' | null;
-  /** The picture every museum shares, where this one shows its own copy's. */
+  /** The picture every museum shares, where this one holds a copy of a print. */
   shared_picture?: { image_url: string | null; image_credit: ImageCredit | null } | null;
   /** Where it was dug up, as `findSpotJsonSql` builds it. */
   found_at: { qid: string; label: string } | null;

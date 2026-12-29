@@ -2,7 +2,8 @@
  * Writes which copy of a print or a cast each museum holds onto the links
  * between works and museums (`experience_treasures.copy_*`, #1733). Which copy
  * that is comes from `workCopies.ts`. Only a link that changes is written, so a
- * run over unchanged data writes none.
+ * run over unchanged data writes none, and one whose picture a curator chose
+ * (`copy_curated`, #3823) is left whole.
  */
 
 import type { PoolClient } from 'pg';
@@ -33,7 +34,7 @@ export async function writeCopies(
   if (copies.size === 0) return;
   const { rows } = await db.query<Stored>(
     `SELECT treasure_id, holds_copy, copy_item, copy_image_url, copy_image_credit
-       FROM experience_treasures WHERE experience_id = $1 AND treasure_id = ANY($2::int[])`,
+       FROM experience_treasures WHERE experience_id = $1 AND treasure_id = ANY($2::int[]) AND NOT copy_curated`,
     [experienceId, [...copies.keys()]],
   );
   const changed = rows.flatMap((was) => {
@@ -45,7 +46,9 @@ export async function writeCopies(
     `UPDATE experience_treasures et
         SET holds_copy = c.holds_copy, copy_item = c.copy_item, copy_image_url = c.copy_image_url, copy_image_credit = c.copy_image_credit
        FROM jsonb_to_recordset($2::jsonb) AS c(treasure_id int, holds_copy boolean, copy_item text, copy_image_url text, copy_image_credit jsonb)
-      WHERE et.experience_id = $1 AND et.treasure_id = c.treasure_id`,
+      WHERE et.experience_id = $1 AND et.treasure_id = c.treasure_id
+        -- Asked again on the row itself: a curator may have chosen since the read above, under no lock of the run's.
+        AND NOT et.copy_curated`,
     [experienceId, JSON.stringify(changed)],
   );
 }

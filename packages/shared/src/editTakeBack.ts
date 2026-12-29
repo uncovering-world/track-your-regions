@@ -35,6 +35,7 @@ const WORDS: Readonly<Record<string, string>> = {
   description: 'description',
   subtitle: 'subtitle',
   image_url: 'picture',
+  copy_image_url: 'picture of this copy',
   tags: 'tags',
   address: 'address',
   location: 'coordinates',

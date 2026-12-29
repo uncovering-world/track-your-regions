@@ -274,6 +274,30 @@ export async function lockWork(
 /** A work's makers as they are written: the whole list, and the names of it held by attribution (ADR-0320). */
 export interface HeldMakers { artists: string[]; attributed: string[] }
 
+/** What a museum's link says of the copy of a print it holds (#1733), read before a curator corrects its picture (#3823). */
+export interface StoredCopy { copy_image_url: string | null; copy_curated: boolean }
+
+/** The venue's copy of a work `lockWork` locked; null where the work is no print or cast that several museums hold. */
+export async function lockCopy(client: PoolClient, lock: LockedExperience, treasureId: number): Promise<StoredCopy | null> {
+  const { rows } = await client.query<StoredCopy>(
+    `SELECT copy_image_url, copy_curated FROM experience_treasures
+      WHERE experience_id = $1 AND treasure_id = $2 AND holds_copy FOR UPDATE`,
+    [lock.id, treasureId],
+  );
+  return rows[0] ?? null;
+}
+
+/** Write the picture of this museum's own copy, null for none, with whose it is, and whether a curator holds it. */
+export async function correctCopy(
+  client: PoolClient, lock: LockedExperience, treasureId: number, copy: { picture: string | null; credit: unknown; curated: boolean },
+): Promise<void> {
+  await client.query(
+    `UPDATE experience_treasures SET copy_image_url = $3, copy_image_credit = $4::jsonb, copy_curated = $5
+      WHERE experience_id = $1 AND treasure_id = $2`,
+    [lock.id, treasureId, copy.picture, copy.picture && copy.credit ? JSON.stringify(copy.credit) : null, copy.curated],
+  );
+}
+
 /** What a curator's correction changes: each field absent where the request left it alone. */
 export interface WorkCorrection {
   name?: string;
@@ -499,8 +523,10 @@ export async function copyLinksFor(
   const copies: Array<{ from: number; to: number }> = [];
   for (const id of ids) {
     const copied = await client.query<{ id: number }>(
-      `INSERT INTO experience_treasures (experience_id, treasure_id, curation_state, refused_at, missing_since)
-       SELECT $2, treasure_id, curation_state, refused_at, missing_since
+      `INSERT INTO experience_treasures (experience_id, treasure_id, curation_state, refused_at, missing_since,
+                                         holds_copy, copy_item, copy_image_url, copy_image_credit, copy_curated)
+       SELECT $2, treasure_id, curation_state, refused_at, missing_since,
+              holds_copy, copy_item, copy_image_url, copy_image_credit, copy_curated
          FROM experience_treasures WHERE id = $3 AND experience_id = $1
        ON CONFLICT (experience_id, treasure_id) DO NOTHING
        RETURNING id`,

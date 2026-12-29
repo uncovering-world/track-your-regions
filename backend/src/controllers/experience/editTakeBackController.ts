@@ -68,6 +68,7 @@ function madeBody(old: unknown): unknown {
 const workBody = (fields: readonly EditedField[]) => Object.assign({}, ...fields.map(({ field, old, attributed }) => {
   if (field === 'made') return { made: madeBody(old) };
   if (field === 'artists') return { artists: old, attributedArtists: attributed?.old ?? [] };
+  if (field === 'copy_image_url') return { copyImageUrl: old ?? '' };
   return field === 'name' ? { name: old } : { imageUrl: old ?? '' };
 }));
 

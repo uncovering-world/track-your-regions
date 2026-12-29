@@ -19,6 +19,7 @@
  */
 
 import { correctedMade } from '@tyr/shared/lifetime';
+import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { WorkEditResult } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
@@ -30,10 +31,10 @@ import { placedLinkSql } from '../../db/readerPredicates.js';
 import { creditOfChosen } from '../../services/sync/commonsCredits.js';
 import type { ImageCredit } from '../../services/sync/imageCredit.js';
 import type { FieldChange } from '../../services/sync/changeSet.js';
-import { lockExperience } from '../../db/experienceWriter.js';
+import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { releasedBy, requireAsLeft, restoresDetail, valuesOf, withPins, type Restoration } from './editRestoration.js';
-import { correctWork, lockWork, type HeldMakers, type StoredWork } from './workWriter.js';
+import { correctCopy, correctWork, lockCopy, lockWork, type HeldMakers, type StoredCopy, type StoredWork } from './workWriter.js';
 
 /**
  * What a curator may claim on a work — the whole `treasures.curated_fields`
@@ -55,13 +56,17 @@ import { correctWork, lockWork, type HeldMakers, type StoredWork } from './workW
  */
 type Claim = WorkEditResult['claimed'][number];
 
+/** The one claim that is on the museum's link and not on the work: the picture of its own copy of a print (`copy_curated`, #3823). */
+const COPY_CLAIM = 'copy_image_url';
+
 /** The fields a request sent, as the claims it makes. */
-function claimsOf(sent: { name?: unknown; artists?: unknown; made?: unknown; picture?: unknown }): Claim[] {
+function claimsOf(sent: { name?: unknown; artists?: unknown; made?: unknown; picture?: unknown; copyPicture?: unknown }): Claim[] {
   const claims: Claim[] = [];
   if (sent.name !== undefined) claims.push('name');
   if (sent.artists !== undefined) claims.push('artists');
   if (sent.made !== undefined) claims.push('made');
   if (sent.picture !== undefined) claims.push('image_url');
+  if (sent.copyPicture !== undefined) claims.push(COPY_CLAIM);
   return claims;
 }
 
@@ -71,6 +76,35 @@ function makersEdit(before: StoredWork, sent: HeldMakers | undefined): { artists
   const { artists, attributed } = sent;
   const marks = { old: before.attributed_artists, new: attributed };
   return { artists: { old: before.artists, new: artists, ...(marks.old.length > 0 || marks.new.length > 0 ? { attributed: marks } : {}) } };
+}
+
+/** A picture as a form sends it: `''` is "no picture", and undefined an edit that does not touch it. */
+const pictureOf = (sent: string | undefined): string | null | undefined => (sent === undefined ? undefined : (sent || null));
+
+/** Whose photograph a new picture is (`creditOfChosen`); null where the edit touches none. */
+const creditOf = async (picture: string | null | undefined): Promise<ImageCredit | null> => (picture === undefined ? null : creditOfChosen(picture));
+
+/** The museum's copy an edit of its picture is about, refused where the work is no print that several museums hold. */
+async function copyToCorrect(client: PoolClient, lock: LockedExperience, treasureId: number, picture: string | null | undefined): Promise<StoredCopy | null> {
+  if (picture === undefined) return null;
+  const copy = await lockCopy(client, lock, treasureId);
+  if (!copy) throw createError('Only a print or a cast that several museums hold has a picture for each museum', 409);
+  return copy;
+}
+
+/** What a curator holds before the edit: the work's fields, and the picture of the museum's copy where the edit is about it. */
+const claimsHeld = (work: StoredWork, copy: StoredCopy | null): string[] =>
+  [...(work.curated_fields ?? []), ...(copy?.copy_curated ? [COPY_CLAIM] : [])];
+
+/** The copy's entry of the trail, none where the edit left its picture. */
+const copyEdit = (copy: StoredCopy | null, picture: string | null | undefined): { copy_image_url?: Pick<FieldChange, 'old' | 'new'> } =>
+  (copy && picture !== undefined ? { [COPY_CLAIM]: { old: copy.copy_image_url, new: picture } } : {});
+
+/** Write the picture of the museum's copy where the edit sends one, held by a curator unless the edit takes that back. */
+async function writeCopy(
+  client: PoolClient, lock: LockedExperience, treasureId: number, picture: string | null | undefined, credit: ImageCredit | null, held: readonly string[],
+): Promise<void> {
+  if (picture !== undefined) await correctCopy(client, lock, treasureId, { picture, credit, curated: held.includes(COPY_CLAIM) });
 }
 
 /** The claims this edit adds, kept in the order the column already holds. */
@@ -96,7 +130,7 @@ export async function editWork(
  */
 export async function writeWorkEdit(
   experienceId: number, treasureId: number,
-  { name, artists, attributedArtists = [], made: madeDay, imageUrl }: z.output<typeof editWorkBodySchema>, caller: Express.User,
+  { name, artists, attributedArtists = [], made: madeDay, imageUrl, copyImageUrl }: z.output<typeof editWorkBodySchema>, caller: Express.User,
   restoring?: Restoration,
 ): Promise<WorkEditResult> {
   const userId = caller.id;
@@ -105,7 +139,8 @@ export async function writeWorkEdit(
   // gives it (#696). `undefined` still means the edit does not touch the
   // picture at all, and the two must not collapse: one drops a photograph and
   // its credit, the other leaves both alone.
-  const picture = imageUrl === undefined ? undefined : (imageUrl || null);
+  const picture = pictureOf(imageUrl);
+  const copyPicture = pictureOf(copyImageUrl);
 
   // **The work is judged through the experience the curator came from.**
   //
@@ -141,19 +176,17 @@ export async function writeWorkEdit(
 
   // What this edit claims, decided once: the transaction writes it onto the row
   // and the response reports it, and the two must be the same list.
-  const claims = claimsOf({ name, artists, made: madeDay, picture });
+  const claims = claimsOf({ name, artists, made: madeDay, picture, copyPicture });
 
-  // Whose photograph the new one is, asked before the transaction opens: it is
+  // Whose photograph each new one is, asked before the transaction opens: it is
   // a request to somebody else's server, and a lock held across one is a lock
   // held for as long as Commons feels like taking. `null` for anything that is
   // not a Commons file, that answers nothing inside five seconds, or for a
   // picture being removed — and a `null` written is the point rather than a
   // failure to write: a credit belongs to one photograph, so the row must not
   // go on naming whoever took the one this edit replaced.
-  const credit: ImageCredit | null = picture === undefined
-    ? null
-    // A curator's save, not a run: no bot marker on this one (#864).
-    : await creditOfChosen(picture);
+  // A curator's save, not a run: no bot marker on this one (#864).
+  const [credit, copyCredit] = await Promise.all([creditOf(picture), creditOf(copyPicture)]);
 
   const makers = artists && { artists, attributed: attributedArtists };
   const client = await pool.connect();
@@ -179,8 +212,9 @@ export async function writeWorkEdit(
     // an unlocked read and this write would be undone by the rewrite below.
     const before = await lockWork(client, locked.lock, treasureId);
     if (!before) throw notFound('Work not found in this experience');
-    const claimsBefore = before.curated_fields ?? [];
-    await requireAsLeft(client, restoring, { rowPlaceId: experienceId, treasureId }, { values: valuesOf({ ...before }), claims: claimsBefore }, caller);
+    const copy = await copyToCorrect(client, locked.lock, treasureId, copyPicture);
+    const claimsBefore = claimsHeld(before, copy);
+    await requireAsLeft(client, restoring, { rowPlaceId: experienceId, treasureId }, { values: valuesOf({ ...before, ...copy }), claims: claimsBefore }, caller);
     const released = releasedBy(restoring);
     const curatedFields = withClaims(claimsBefore, claims).filter(claim => !released.includes(claim));
 
@@ -188,10 +222,13 @@ export async function writeWorkEdit(
     const made = madeDay && correctedMade(before.made, madeDay);
     if (madeDay && !made) throw createError('The last date is before the first', 400);
 
-    await correctWork(client, locked.lock, treasureId, {
-      name, makers, made, picture, credit,
-      curatedFields,
-    });
+    await writeCopy(client, locked.lock, treasureId, copyPicture, copyCredit, curatedFields);
+    if (claims.some(claim => claim !== COPY_CLAIM)) {
+      await correctWork(client, locked.lock, treasureId, {
+        name, makers, made, picture, credit,
+        curatedFields: curatedFields.filter(claim => claim !== COPY_CLAIM),
+      });
+    }
 
     // Only the keys this edit actually changed. The queue's claim attribution
     // asks `details ? '<column>'` to find who claimed a field, so a key present
@@ -211,6 +248,7 @@ export async function writeWorkEdit(
           ...(picture === undefined
             ? {}
             : { image_url: { old: before.image_url, new: picture } }),
+          ...copyEdit(copy, copyPicture),
         }, claimsBefore, curatedFields),
         ...restoresDetail(restoring),
       },
@@ -234,5 +272,6 @@ export async function writeWorkEdit(
     treasureId,
     claimed: claims,
     imageCredit: picture === undefined ? undefined : credit,
+    copyImageCredit: copyPicture === undefined ? undefined : copyCredit,
   };
 }

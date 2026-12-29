@@ -812,7 +812,7 @@ export const ExperienceTreasure = z.strictObject({
   artists: z.array(z.string()).describe('Every maker the source names (#720).'),
   attributed_artists: AttributedArtists,
   artists_curated: z.boolean().describe('Whether a curator has vouched for the order the makers are stored in (ADR-0040).'),
-  curated_fields: z.array(z.string()).describe('The columns a curator has claimed on the work.'),
+  curated_fields: z.array(z.string()).describe('The columns a curator has claimed on the work, and `copy_image_url` for the picture of this museum\'s own copy of a print.'),
   venue_count: z.number().int().describe('How many museums hang this work (ADR-0025 decision 2).'),
   venues: z.array(WorkVenue).nullable()
     .describe('Those museums, named, for a caller who may correct the work. Null for a reader.'),

@@ -92,7 +92,7 @@ describe('getExperienceTreasures gate', () => {
     await answerRoute(routeAt(experienceReadRoutes, '/:id/treasures'), { params: { id: '6187' } } as never, res as never);
 
     const sql = String(mockedQuery.mock.calls[0][0]);
-    expect(sql).toContain('t.curated_fields,');
+    expect(sql).toContain('ELSE t.curated_fields END AS curated_fields');
     // Only the walls the source still places the work on: a museum the run says
     // no longer shows it is not a museum the correction reaches anyone through.
     expect(sql).toMatch(/venues\.treasure_id = t\.id AND venues\.missing_since IS NULL/);

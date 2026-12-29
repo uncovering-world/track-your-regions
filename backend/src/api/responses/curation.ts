@@ -354,8 +354,10 @@ export type PlaceCorrected = z.infer<typeof PlaceCorrected>;
 export const WorkEditResult = z.strictObject({
   success: z.literal(true),
   treasureId: z.number().int(),
-  claimed: z.array(z.enum(CLAIM_FIELDS.treasures))
-    .describe('The columns this edit took ownership of, which a later run no longer touches.'),
+  claimed: z.array(z.enum([...CLAIM_FIELDS.treasures, 'copy_image_url']))
+    .describe('The columns this edit took ownership of, which a later run no longer touches: the work\'s, and the picture'
+      + ' of this museum\'s own copy of a print (#3823).'),
+  copyImageCredit: ImageCredit.nullable().optional().describe('The same for the picture of this museum\'s own copy.'),
   imageCredit: ImageCredit.nullable().optional().describe(
     'Who is named under the new picture. Present only where the picture changed, and null where Commons named nobody'
     + ' in time.',
