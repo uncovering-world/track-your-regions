@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import {
   List,
   ListItemButton,
@@ -116,17 +116,21 @@ function DivisionRow({ division, placement, onClick, onHoverChange }: DivisionRo
   );
 }
 
+/** Values and settled functions only, so that a row already drawn stays as it is while the list scrolls (`memo`). */
 interface RegionRowProps {
   region: Region;
-  placement: RowPlacement & { index: number };
+  index: number;
+  start: number;
   /** The traveller's own tick is on it. */
   visited: boolean;
   /** How the traveller's visits paint it, ticked or not: counted, somewhere in it, or null. */
   how: RegionVisitHow | null;
   /** The regions directly under it the traveller has been to, of how many; null where there is none to name. */
-  inside: { names: string[]; of: number } | null;
+  insideNames: string[] | null;
+  insideOf: number;
   /** How many places of the kind on the map it holds (`useKindCounts`); null while every kind is shown. */
-  holds: { count: number; kindName: string } | null;
+  holds: number | null;
+  kindName: string | undefined;
   /**
    * What the row asks: where in it the traveller's waiting tick was
    * (`RegionNarrowLine`), and which side of each place lying in two of its
@@ -158,8 +162,8 @@ function regionRowBackground(how: RegionVisitHow | null, isHovered: boolean) {
  * tick, and a ticked one its trips (#2653), opened under the row with the
  * date line a tick opens, the row growing to hold them.
  */
-function RegionRow({
-  region, placement, visited, how, inside, holds, narrow, tripsOpen, onClick, onHoverChange, onToggleVisited, onToggleTrips, measure,
+const RegionRow = memo(function RegionRow({
+  region, index, start, visited, how, insideNames, insideOf, holds, kindName, narrow, tripsOpen, onClick, onHoverChange, onToggleVisited, onToggleTrips, measure,
 }: RegionRowProps) {
   const isHovered = useRegionHoverSelector(id => id === region.id);
   return (
@@ -168,8 +172,8 @@ function RegionRow({
       ref={measure}
       // The list's own index attribute: `data-index` is the experience list's,
       // which a page holding both would otherwise read as one list.
-      data-region-index={placement.index}
-      sx={{ position: 'absolute', top: 0, left: 0, width: '100%', transform: `translateY(${placement.start}px)` }}
+      data-region-index={index}
+      sx={{ position: 'absolute', top: 0, left: 0, width: '100%', transform: `translateY(${start}px)` }}
     >
       {/* The row opens the region, and what is done to it stands beside: a control inside another cannot be told from it by a screen reader. */}
       <Box
@@ -186,7 +190,7 @@ function RegionRow({
             // "Toscana, Umbria" under Italy.
             secondary={region.closed && region.period?.until
               ? closedRegionWords(region.period.until, visited)
-              : inside?.names.join(', ') ?? regionVisitWords(how, region.name)}
+              : insideNames?.join(', ') ?? regionVisitWords(how, region.name)}
             primaryTypographyProps={{
               noWrap: true,
               sx: { fontSize: '1rem', fontWeight: 500 },
@@ -194,15 +198,15 @@ function RegionRow({
             secondaryTypographyProps={{ noWrap: true, variant: 'caption', sx: { display: 'block', lineHeight: 1.3 } }}
             sx={{ my: 0 }}
           />
-          {holds && (
-            <Typography component="span" sx={{ ml: 2, color: holds.count > 0 ? 'text.primary' : 'text.secondary', fontVariantNumeric: 'tabular-nums' }}>
-              {holds.count.toLocaleString()}
-              <Box component="span" sx={SCREEN_READER_ONLY}>{` ${holds.kindName}`}</Box>
+          {holds !== null && (
+            <Typography component="span" sx={{ ml: 2, color: holds > 0 ? 'text.primary' : 'text.secondary', fontVariantNumeric: 'tabular-nums' }}>
+              {holds.toLocaleString()}
+              <Box component="span" sx={SCREEN_READER_ONLY}>{` ${kindName}`}</Box>
             </Typography>
           )}
-          {inside && !holds && (
+          {insideNames && holds === null && (
             <Typography component="span" variant="body2" color="text.secondary" sx={{ ml: 2, flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
-              {`${inside.names.length.toLocaleString()} of ${inside.of.toLocaleString()}`}
+              {`${insideNames.length.toLocaleString()} of ${insideOf.toLocaleString()}`}
               <Box component="span" sx={SCREEN_READER_ONLY}> visited</Box>
             </Typography>
           )}
@@ -225,7 +229,7 @@ function RegionRow({
           </Tooltip>
         )}
         {/* A region already visited through its parts asks for no tick of its own: it would say less than they do. */}
-        {(visited || (region.tickable && !inside)) && (
+        {(visited || (region.tickable && !insideNames)) && (
           <TickButton name={region.name} visited={visited} onClick={() => onToggleVisited(region.id)} />
         )}
       </Box>
@@ -236,7 +240,7 @@ function RegionRow({
       </Box>
     </Box>
   );
-}
+});
 
 /** A row's height while nothing is open under it. */
 const ROW_HEIGHT = 48;
@@ -286,6 +290,11 @@ export function RegionList() {
   const toggleTrips = useCallback((regionId: number) => {
     setTripsOf(open => (open === regionId ? null : regionId));
   }, []);
+
+  // `toggleVisited` is made anew by every render, and a row handed a new function is drawn again.
+  const latestToggle = useRef(toggleVisited);
+  useEffect(() => { latestToggle.current = toggleVisited; });
+  const toggleRegion = useCallback((regionId: number) => latestToggle.current(regionId), []);
 
   const parentRef = useRef<HTMLDivElement>(null);
 
@@ -384,18 +393,24 @@ export function RegionList() {
                 );
               }
               const { region } = line;
+              const inside = region.closed ? null : insideOf(region.id);
+              const asked = askedOn(region.id);
+              const isWaiting = waits(region.id);
               return (
                 <RegionRow
                   key={region.id}
                   region={region}
-                  placement={virtualRow}
+                  index={virtualRow.index}
+                  start={virtualRow.start}
                   visited={isVisited(region.id)}
                   how={howOf(region.id)}
-                  inside={region.closed ? null : insideOf(region.id)}
-                  holds={kindCounts && !region.closed ? { count: kindCounts.of.get(region.id) ?? 0, kindName: kindCounts.kindName } : null}
-                  narrow={(
+                  insideNames={inside?.names ?? null}
+                  insideOf={inside?.of ?? 0}
+                  holds={kindCounts && !region.closed ? kindCounts.of.get(region.id) ?? 0 : null}
+                  kindName={kindCounts?.kindName}
+                  narrow={(isWaiting || asked.length > 0) && (
                     <>
-                      {waits(region.id) && (
+                      {isWaiting && (
                         <Box sx={{ pl: 2 }}>
                           <RegionNarrowLine
                             region={region}
@@ -405,7 +420,7 @@ export function RegionList() {
                           />
                         </Box>
                       )}
-                      {askedOn(region.id).map(place => (
+                      {asked.map(place => (
                         <PlaceSideLine
                           key={place.experienceId}
                           place={place}
@@ -419,7 +434,7 @@ export function RegionList() {
                   tripsOpen={tripsOf === region.id}
                   onClick={handleRegionClick}
                   onHoverChange={setHoveredRegionId}
-                  onToggleVisited={toggleVisited}
+                  onToggleVisited={toggleRegion}
                   onToggleTrips={toggleTrips}
                   measure={virtualizer.measureElement}
                 />
