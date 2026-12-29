@@ -1,5 +1,5 @@
 #!/bin/sh
-# Work out the names of the water and the land's shapes, and the water's lines, anew, in about a minute.
+# Work out the names of the water, the land's shapes and the towns, and the water's lines, anew, in about a minute.
 #
 #   martin/names/build.sh <a folder for the sources, 40 MB> <a folder for the tiles>
 #
@@ -14,13 +14,14 @@ tiles="$(cd "$2" && pwd)"
 
 (
   cd "$sources"
+  mkdir -p physical cultural
   while read -r _ file; do
     [ -f "$file" ] && continue
-    curl -fsSL --retry 5 --retry-delay 10 -A TrackYourRegions-ground/1.0 -o "$file.part" "https://naciscdn.org/naturalearth/10m/physical/$file"
+    curl -fsSL --retry 5 --retry-delay 10 -A TrackYourRegions-ground/1.0 -o "$file.part" "https://naciscdn.org/naturalearth/10m/$file"
     mv "$file.part" "$file"
   done <"$here/sources.sha256"
   sha256sum -c "$here/sources.sha256"
-  for file in ne_10m_*.zip; do unzip -qo "$file"; done
+  for file in physical/*.zip cultural/*.zip; do unzip -qo "$file"; done
 )
 
 "${PYTHON:-python3}" "$here/names.py" lands "$sources" "$sources/lands.json"
