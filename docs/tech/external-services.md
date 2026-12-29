@@ -348,6 +348,8 @@ reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
     User-Agent and no parallel scripts, and a 30 s pause after a 429;
   - private.coffee's own terms: few simultaneous requests, a meaningful User-Agent, notice before
     large operations, attribution.
+- *Also:* `martin/names/spellings.py`, run by hand when a town has been renamed, asks how OpenStreetMap spells
+  some 7,200 towns: 18 questions of 400 Wikidata items each, 10 s apart, a generic User-Agent.
 - *Code:* used when `OSM_READER=overpass` or as the mirror's fallback (ADR-0134, `oneDoorPerRun.ts`),
   and by the card's *Ask OpenStreetMap by name* (`pointNamesakes.ts`):
   - one request at a time for the process, whichever asker sends it, and a 5 s pause after it
@@ -632,7 +634,7 @@ a year: one request for each runtime an image is built on and one for each versi
 traveller's map is drawn and its seas, rivers and mountains are named (ADR-0315).
 - *Code:* the heights in 288 files, 5 GB, and four files of Natural Earth, three at a time, fetched when
   the recipe in `martin/ground/` changes and no release holds its picture yet, and each checked against
-  `sources.sha256`. The names and the water's edges take six files of Natural Earth, some 15 MB, at each run of the workflow. Nothing is
+  `sources.sha256`. The names and the water's edges take seven files of Natural Earth, some 18 MB, at each run of the workflow. Nothing is
   asked by a server or a browser of ours: a stack fetches the finished tiles from this repository's
   releases (`fetch.sh`), once per release.
 - *Rules:* ETOPO 2022 is NOAA's, released under CC0. Natural Earth is in the public domain and asks
