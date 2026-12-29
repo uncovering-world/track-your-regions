@@ -138,7 +138,7 @@ export function completionMessage(
     + `${progress.errors} errors${skipped}${pinsSentence(progress.pins, progress.dryRun)}`
     + visitQuestionsSentence(progress.visitQuestions, progress.dryRun)
     + timeProposalsSentence(progress.timeProposals, progress.dryRun)
-    + (progress.addresses ? addressSentence('Wikidata', progress.addresses) : '')
+    + addressesSentence(progress.addresses)
     + lifeMarkersSentence(progress.lifeMarkers)
     + lifeHomesSentence(progress.lifeHomes)
     + partYearsSentence(progress.partYears)
@@ -324,6 +324,9 @@ function addressSentence(from: string, { gained, changed, lost }: AddressTally):
   return gained + changed + lost === 0 ? '' : `. Addresses from ${from}: ${gained} new, ${changed} changed, ${lost} removed`;
 }
 
+const addressesSentence = (tally: SyncProgress['addresses']): string =>
+  (tally ? addressSentence('Wikidata', tally.wikidata) + addressSentence('the map', tally.osm) : '');
+
 /**
  * What Famous people's houses read of the articles, for the run's closing line,
  * what is left for the next run where anything could not be read (ADR-0293), and
@@ -344,7 +347,7 @@ export function lifeHomesSentence(tally: LifeHomesTally | undefined): string {
   const posts = tally.posts === 0 ? '' : `. Times somebody on no list was left out, as there for a post alone: ${tally.posts}`;
   const undrawn = tally.undrawn === 0 ? '' : `. Houses left out, as nobody there is on a list or draws a traveller by what they did: ${tally.undrawn}`;
   const unknown = tally.unknown === 0 ? '' : `. Linked articles not asked about, as the Wikidata copy does not hold them: ${tally.unknown}`;
-  const addresses = addressSentence('Wikidata', tally.addresses.wikidata) + addressSentence('the map', tally.addresses.osm);
+  const addresses = addressesSentence(tally.addresses);
   return `${read}${unknown}${namesakes}${posts}${undrawn}${studiedSentence(tally.studied)}${standing}${alone}${waiting}${noArticle}${acts}${addresses}${jevCostSentence(tally)}${placePhotosSentence(tally.photos)}`;
 }
 

@@ -29,7 +29,8 @@ export const ARCHAEOLOGY_SOURCE_ID = 5;
 
 /**
  * The sources of the pass whose places get the street address Wikidata states
- * (#1193, `wikidataAddresses.ts`): Art Museums, Public art, Places of worship,
+ * and the one the map gives (#1193, `wikidataAddresses.ts`,
+ * `mapAddresses.ts`): Art Museums, Public art, Places of worship,
  * Archaeology's museums, Monuments & memorials, Towers and Skyscrapers. A
  * bridge, a square and a ruin are found by the map and get none.
  */

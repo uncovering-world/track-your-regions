@@ -276,6 +276,84 @@ describe('the address of a place by its kind\'s run (#1193, ADR-0312)', () => {
   });
 });
 
+/** The layer draws an object that names the item, `east` metres or so from the house's point. */
+async function mapDraws(item: string, tags: Record<string, string>, east = 10): Promise<void> {
+  const { lat, lon } = HOUSES.find(house => house.item === item)!;
+  await pool.query('DELETE FROM osm_objects WHERE wikidata = $1', [item]);
+  await pool.query(
+    "INSERT INTO osm_objects (osm_type, osm_id, tags, wikidata, geom) VALUES ('W', $1, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326))",
+    [Number(item.slice(1)), JSON.stringify({ wikidata: item, ...tags }), item, lon + east / 105_000, lat]);
+}
+const onTheMap = async (item: string) => (await pool.query(
+  `SELECT a.text, a.read_from, a.read_at::text FROM record_addresses a JOIN source_records r ON r.id = a.record_id
+    WHERE r.external_id = $1 AND a.origin = 'osm'`, [item])).rows;
+const mapChanges = (gained: number, changed: number, lost: number) => `Addresses from the map: ${gained} new, ${changed} changed, ${lost} removed`;
+
+describe("the map's address of a place (#1193)", () => {
+  it.each(ADDRESSED_SOURCES)("is shown where Wikidata gives none, comes after Wikidata's, and is gone with the map's: source %i", async (source) => {
+    await mapDraws(CASA_AZUL, { 'addr:street': 'Londres', 'addr:housenumber': '247' });
+    expect(await runs(source, [CASA_AZUL], { dryRun: true })).toBe(mapChanges(1, 0, 0));
+    expect(await onTheMap(CASA_AZUL)).toEqual([]);
+    await runs(source, [CASA_AZUL]);
+    expect(await onTheMap(CASA_AZUL)).toEqual([{ text: 'Londres 247', read_from: `way/${CASA_AZUL.slice(1)}`, read_at: DUMP_DAY }]);
+    expect(await shown(CASA_AZUL)).toBe('Londres 247');
+    expect(await runs(source, [CASA_AZUL])).toBe('');
+
+    await wikidataSays(CASA_AZUL, 'Allende 1');
+    await runs(source, [CASA_AZUL]);
+    expect(await shown(CASA_AZUL)).toBe('Allende 1');
+    await wikidataSays(CASA_AZUL);
+    await mapDraws(CASA_AZUL, { building: 'yes' });
+    await runs(source, [CASA_AZUL]);
+    expect(await shown(CASA_AZUL)).toBeNull();
+  });
+
+  it('is none of an object far from the place, of a village with a number, nor at a World Heritage site', async () => {
+    const address = { 'addr:street': 'Londres', 'addr:housenumber': '247' };
+    await mapDraws(CASA_AZUL, address, 400);
+    await mapDraws(FINCA, { 'addr:place': 'San Francisco de Paula', 'addr:housenumber': '7' });
+    await runs(WORSHIP, [CASA_AZUL, FINCA]);
+    expect([await shown(CASA_AZUL), await shown(FINCA)]).toEqual([null, null]);
+    await mapDraws(CASA_AZUL, address);
+    await runs(WORSHIP, [CASA_AZUL]);
+    expect(await shown(CASA_AZUL)).toBe('Londres 247');
+    await alsoIn(CASA_AZUL, 1, '990033491');
+    await runs(WORSHIP, [CASA_AZUL]);
+    expect(await shown(CASA_AZUL)).toBeNull();
+  });
+
+  it('is a square alone for a monument and not for a church', async () => {
+    await mapDraws(CASA_AZUL, { 'addr:street': 'Plaza Mayor' });
+    await runs(WORSHIP, [CASA_AZUL]);
+    expect(await shown(CASA_AZUL)).toBeNull();
+    await runs(MONUMENTS, [CASA_AZUL]);
+    expect(await shown(CASA_AZUL)).toBe('Plaza Mayor');
+    await mapDraws(CASA_AZUL, { 'addr:street': 'Plaza Mayor', 'addr:housenumber': 's/n' });
+    expect(await runs(MONUMENTS, [CASA_AZUL])).toBe('');
+  });
+
+  it('is written by a run that asks the live Wikidata, which reads no address of the copy', async () => {
+    await wikidataSays(CASA_AZUL, 'Allende 1');
+    await mapDraws(CASA_AZUL, { 'addr:street': 'Londres', 'addr:housenumber': '247' });
+    await pool.query("UPDATE experience_sources SET wikidata_reader = 'live' WHERE id = $1", [ART_MUSEUMS_SOURCE_ID]);
+    expect(await runs(ART_MUSEUMS_SOURCE_ID, [CASA_AZUL])).toBe(mapChanges(1, 0, 0));
+    expect(await shown(CASA_AZUL)).toBe('Londres 247');
+  });
+
+  it("is renewed by the kind's run once the place left it, and stands where no layer is held", async () => {
+    await mapDraws(CASA_AZUL, { 'addr:street': 'Londres', 'addr:housenumber': '247' });
+    await runs(TOWERS, [CASA_AZUL]);
+    expect(await shown(CASA_AZUL)).toBe('Londres 247');
+    await mapDraws(CASA_AZUL, { 'addr:street': 'Londres', 'addr:housenumber': '249' });
+    await leaves(CASA_AZUL, TOWERS);
+    await runs(TOWERS, [KLUSHINO]);
+    expect((await onTheMap(CASA_AZUL))[0].text).toBe('Londres 249');
+    await pool.query('TRUNCATE osm_layer_builds, osm_objects');
+    await runs(TOWERS, [CASA_AZUL]);
+    expect((await onTheMap(CASA_AZUL))[0].text).toBe('Londres 249');
+  });
+});
+
 describe('the address of a place that left its kind', () => {
   it("is renewed by that kind's run, and never by the houses'", async () => {
     await wikidataSays(CASA_AZUL, 'Londres 247');
