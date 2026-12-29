@@ -869,6 +869,12 @@ export type SubregionsItemNameSpot = {
   spacing: number;
   /** The name in the rows it is set in, one to three, the uppermost first. */
   rows: SubregionsItemNameSpotRowsItem[];
+  /**
+     * How far the whole name may move off its place with its middle line inside the land (a letter may reach over the border), across the line it runs along: towards the tops of its letters and towards their feet, in Web Mercator metres.
+     * @minItems 2
+     * @maxItems 2
+     */
+  room: [number, number];
 } | null;
 
 /**
