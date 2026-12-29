@@ -12,7 +12,7 @@ const { run } = vi.hoisted(() => ({ run: { value: {} as unknown } }));
 vi.mock('../../api/admin', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../api/admin')>()),
   getSyncLogs: vi.fn(async () => ({ logs: [run.value], total: 1, limit: 10, offset: 0 })),
-  getSyncLogDetails: vi.fn(async () => ({ ...(run.value as object), error_details: null, component_items: null })),
+  getSyncLogDetails: vi.fn(async () => ({ ...(run.value as object), error_details: null, component_items: null, live_requests: null, paid_questions: null })),
 }));
 
 import { SyncHistoryPanel } from './SyncHistoryPanel';
