@@ -2211,7 +2211,8 @@ Treasures are independently trackable things inside venue experiences. Currently
   statements read, so a work that left can still be asked and published; what hangs there today is
   `offeredLinkSql`, placed and `here_today` (§ When a work was at a place), which every
   reader-facing count and list reads; the two lookups that merely locate a global work through any
-  link (`recordedTreasureSql`, the credit-waiting assertion) deliberately read neither
+  link (`recordedTreasureSql`, the credit-waiting assertion) deliberately read neither. On a print or a
+  cast it also says which copy the venue holds, with that copy's own picture (§ Art Museums)
 - `experience_treasure_placements`: which memberships place a link (ADR-0084, #1252). A place two
   sources fill holds what each source places there — the Louvre's paintings through Art Museums,
   its finds through Archaeology — and a work both place is one link with two placements. A run
@@ -5421,8 +5422,8 @@ painting. See [ADR-0023](../decisions/0023-works-first-museum-selection.md).
   year, makers and picture. The rule reads a pool work typed `painting series` that the run writes
   at two venues or more, the ones it admits and the ones its source holds a record of together. A
   panel form (a triptych, a polyptych, a diptych, an altarpiece) is one object split between
-  museums, and an edition is one work wherever it hangs, so neither is read: the Melun Diptych and
-  *The Great Wave* stay as they are. Its versions are the works it names as parts (`P527`) and
+  museums, and an edition is one work wherever it hangs (the next point), so neither is read: the
+  Melun Diptych and *The Great Wave* stay one work each. Its versions are the works it names as parts (`P527`) and
   those that name it as their whole (`P361`), at best rank (`fetchSeriesVersions`, with a twin in
   the subset). Each is placed by its own statements, on the path a pool work takes, so an ended
   statement places nothing and a lost version is nowhere. At each venue of the series that holds a
@@ -5442,6 +5443,30 @@ painting. See [ADR-0023](../decisions/0023-works-first-museum-selection.md).
   the gate as any new work does. The series' link stays on show while no version of it is readable
   there (`LinkReconciliation.versions`): a curator refused the version at the museum, or its work
   was stored `pending` before. A tick on the series stays on the series
+- **A museum shows its own copy of a print or a cast** (#1733, ADR-0225 decision 26,
+  `workCopies.ts`). *The Great Wave* is one work at each museum that holds an impression, and a tick on
+  it is one tick. Only its picture differs: the Rijksmuseum shows its own impression, where every
+  museum used to show the Library of Congress's. The run reads a pool work with an edition's class
+  (`editionClasses`) that it writes at two venues or more. A museum's own picture is the one that
+  qualifies the work's statement about the museum (`P195` or `P276` with `P18`), else the work's
+  picture that names the museum (`P18` with `P195` or `P276`), else the picture of a copy with an item
+  of its own (`P527`, or `P361` back) that is there. An ended or a deprecated statement gives none,
+  and every other rank counts, since a preferred museum is only the main one. A copy whose item names
+  two museums is the one's the work names beside it, and nobody's where the work names none. A work
+  based on another (`P144`) is no copy of it. Nothing here places a work.
+  The shared picture may itself be of a museum's copy: Dürer's *St. Jerome in His Study* is pictured by
+  the Cleveland Museum of Art's sheet, which only Commons says. So the run asks Commons once what it
+  files the shared pictures under (`pictureHolders.ts`), and a museum whose Commons category (`P373`)
+  ends one of the file's categories shows that picture as its own. Every other museum shows it as
+  another copy. Where Commons does not answer, the links stay as they are.
+  The link holds the result (`experience_treasures.holds_copy`, `copy_item`, `copy_image_url`,
+  `copy_image_credit`, written by `linkCopies.ts`), and it is written with no curator asked. A museum
+  with no picture of its own keeps the work's, and the reader is told that it is of another copy. The
+  two lists that show a work at a museum, the museum's works and a region's, take the picture through
+  `shownPictureColumns` (`controllers/experience/shownPicture.ts`), and say whose copy it is in
+  `pictured_copy`. In a region's list a work that several places show keeps the shared picture and
+  says nothing. A curator's correction changes the shared picture, which the works read sends beside
+  the museum's own (`shared_picture`)
 - **A famous painting series that stands nowhere brings its versions to their museums**
   ([ADR-0347](../decisions/0347-a-famous-series-that-stands-nowhere-brings-its-versions-to-their-museums.md),
   `seriesNowhere` in `seriesVersions.ts`). *The Card Players* is five paintings, and its own item leads

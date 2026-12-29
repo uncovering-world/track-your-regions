@@ -184,6 +184,8 @@ and is switched off in June 2027, and its hostname does not move over.
     people's places asks so about its people's portraits too, ADR-0313, and a curator who chooses a portrait about that
     one file, once and briefly, where no answer is kept, ADR-0316), `sync/visit/commonsPhotos.ts`
     (one category a place, each answer kept two years, what a run's fifty requests leave out read by the next),
+    `sync/museum/pictureHolders.ts` (the categories of the shared pictures of prints several museums hold, 50 titles
+    a call, one call a run of Art Museums),
     `pictureClass/pictureClasses.ts`, `sync/commonsNearby.ts`, `worldViewImport/geoshapeCache.ts`
     (a Commons `.map` file) and `services/pictureFetch.ts`. What Commons says of its files in bulk
     comes from its weekly search index (dumps.wikimedia.org below, ADR-0332)
