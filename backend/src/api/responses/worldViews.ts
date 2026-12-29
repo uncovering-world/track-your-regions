@@ -21,6 +21,8 @@ export const WorldView = z.strictObject({
   isPublic: z.boolean().describe('False for an admin-only world view, which the listing hides from everyone else.'),
   tileVersion: z.number().int()
     .describe('Bumped whenever the world view\'s tiles are rebuilt at unchanged URLs, so a tile URL carrying it misses the stale cache.'),
+  hasHullRegions: z.boolean()
+    .describe('At least one of its regions is drawn as the hull around its members, so the tiles of the islands inside the hulls hold something.'),
   credit: z.strictObject({
     credit: z.string().describe('Whose work the view is taken from, as the licence asks it to be named: "Wikivoyage contributors".'),
     licence: z.string().describe('The licence the work and the view are offered under: "CC BY-SA 4.0".'),

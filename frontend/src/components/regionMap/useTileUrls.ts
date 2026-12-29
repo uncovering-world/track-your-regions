@@ -33,7 +33,12 @@ export function useTileUrls(
     isCustomWorldView,
     regionPending,
     tileVersion,
+    worldViews,
+    worldViewsOutdated,
   } = useNavigation();
+  // Read from the list, which an edit of a region's outline reads again (`invalidateTileCache`). Where that
+  // reading failed, the edit may have made the first hull, so the islands are asked for.
+  const hasHulls = worldViewsOutdated || worldViews.some(view => view.id === selectedWorldViewId && view.hasHullRegions);
 
   // A link to a region, before the region has arrived, has no level to draw
   // yet: without the selection the level reads as the whole world, so no tile
@@ -66,9 +71,9 @@ export function useTileUrls(
     return url;
   }, [selectedWorldViewId, selectedWorldView, isCustomWorldView, waiting, viewingRegionId, viewingParentId, tileVersion]);
 
-  // Island boundaries tile URL (for hull regions)
+  // Island boundaries tile URL: where no region is drawn as a hull, every one of these tiles would be empty.
   const islandTileUrl = useMemo(() => {
-    if (!isCustomWorldView || !selectedWorldViewId || waiting) return null;
+    if (!isCustomWorldView || !selectedWorldViewId || waiting || !hasHulls) return null;
 
     // The world view is not optional here. `tile_region_islands` filters on
     // `uses_hull` alone, so a request carrying no scope answered with the islands
@@ -80,7 +85,7 @@ export function useTileUrls(
     const parentParam = viewingRegionId === 'all-leaf' ? '' : `&parent_id=${viewingRegionId}`;
 
     return `${MARTIN_URL}/tile_region_islands/{z}/{x}/{y}?${scope}${parentParam}&_v=${tileVersion}`;
-  }, [isCustomWorldView, selectedWorldViewId, waiting, viewingRegionId, tileVersion]);
+  }, [isCustomWorldView, selectedWorldViewId, waiting, hasHulls, viewingRegionId, tileVersion]);
 
   // The smallest regions, for the visited ones the open level draws no shape for.
   const leafUrl = isCustomWorldView && selectedWorldViewId && !waiting
