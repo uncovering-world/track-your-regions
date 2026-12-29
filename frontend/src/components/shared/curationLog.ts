@@ -376,6 +376,9 @@ export function logValue(value: unknown, max = 40, attributed: readonly string[]
   return str.length > max ? str.slice(0, max) + '...' : str;
 }
 
+/** An edited field the history names in words. */
+const EDITED_WORDS: Readonly<Record<string, string>> = { copy_image_url: 'Picture of this museum’s own copy' };
+
 function formatEditedChanges(d: Record<string, unknown>): string | null {
   const group = d.groupCertification as { certified?: boolean; members?: unknown[] } | undefined;
   if (group && Array.isArray(group.members)) {
@@ -405,7 +408,7 @@ function formatEditedChanges(d: Record<string, unknown>): string | null {
       continue;
     }
     const { attributed } = change;
-    changes.push(`${field}: "${logValue(change.old, 40, attributed?.old)}" → "${logValue(change.new, 40, attributed?.new)}"`);
+    changes.push(`${EDITED_WORDS[field] ?? field}: "${logValue(change.old, 40, attributed?.old)}" → "${logValue(change.new, 40, attributed?.new)}"`);
   }
   return changes.length > 0 ? changes.join('\n') : null;
 }

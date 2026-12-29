@@ -6,6 +6,7 @@
 
 import { useState } from 'react';
 import { Button, Chip, Stack, TextField, Typography } from '@mui/material';
+import { copyWord } from '../../utils/copyWord';
 import { creatorsBrief } from '../../utils/creatorList';
 import { tidyLabel } from '@tyr/shared/labels';
 import { MakerList, MAX_MAKERS } from './MakerList';
@@ -14,13 +15,13 @@ import { madeWords } from './periodWords';
 import { correctedMade, EARLIEST_MADE_YEAR, type GivenDay, type GivenMade } from '@tyr/shared/lifetime';
 import { PictureWithCredit } from './PictureWithCredit';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
-import type { MadeDate } from '../../api/experiences';
+import type { ImageCredit, MadeDate } from '../../api/experiences';
 import type { WorkToCorrect } from './workToCorrect';
 
 /** What the fields start from. */
-export type EditedWork = Pick<WorkToCorrect, 'name' | 'artists' | 'attributedArtists' | 'artistsCurated' | 'made' | 'imageUrl' | 'imageCredit' | 'ownCopyAt'>;
+export type EditedWork = Pick<WorkToCorrect, 'name' | 'artists' | 'attributedArtists' | 'artistsCurated' | 'made' | 'imageUrl' | 'imageCredit' | 'ownCopy' | 'treasureType'>;
 
-export type Correction = { name?: string; artists?: string[]; attributedArtists?: string[]; made?: GivenMade | null; imageUrl?: string };
+export type Correction = { name?: string; artists?: string[]; attributedArtists?: string[]; made?: GivenMade | null; imageUrl?: string; copyImageUrl?: string };
 
 /**
  * Whether two maker lists are the same names in the same order.
@@ -138,13 +139,22 @@ function useMadeChoice(stored: MadeDate | null) {
   return { first, last, undated, made, incomplete: made === undefined, backwards, redated };
 }
 
+/** A picture's address as a form holds it: what is typed, and whether it is new and one the catalogue may show. */
+function usePictureChoice(stored: string | null) {
+  const [picture, setPicture] = useState(stored ?? '');
+  const typed = picture.trim();
+  const before = (stored ?? '').trim();
+  return { picture, setPicture, typed, stored: before, changed: typed !== before, refused: refusals('', typed).pictureRefused };
+}
+
 /** The work's fields as a form holds them: what was changed, and whether it can be sent. `startName` is a title typed already. */
 export function useWorkFields(work: EditedWork, startName = work.name) {
   const [name, setName] = useState(startName);
   const [makers, setMakers] = useState<string[]>(work.artists);
   const [attributed, setAttributed] = useState<string[]>(work.attributedArtists);
   const madeChoice = useMadeChoice(work.made);
-  const [picture, setPicture] = useState(work.imageUrl ?? '');
+  const picture = usePictureChoice(work.imageUrl);
+  const ownPicture = usePictureChoice(work.ownCopy?.imageUrl ?? null);
   // A claim on the makers with nothing changed: the curator vouching for an
   // order that was already right. Held apart from the list itself, because it
   // is the one thing the list cannot express.
@@ -163,9 +173,7 @@ export function useWorkFields(work: EditedWork, startName = work.name) {
   // the source sent.
   const trimmedName = tidyLabel(name);
   const storedName = tidyLabel(work.name);
-  const typedPicture = picture.trim();
-  const storedPicture = (work.imageUrl ?? '').trim();
-  const { nameCleared, pictureRefused, tooManyMakers } = refusals(trimmedName, typedPicture, makers);
+  const { nameCleared, tooManyMakers } = refusals(trimmedName, '', makers);
   const renamed = !nameCleared && trimmedName !== storedName;
   // The makers by the same rule as the title: the endpoint tidies every one,
   // so a maker re-added off a wrapped line with two spaces is the stored maker,
@@ -177,13 +185,13 @@ export function useWorkFields(work: EditedWork, startName = work.name) {
   const makersEdited = !sameOrder(tidiedMakers, work.artists.map(tidyLabel))
     || !sameNames(tidiedMarks, work.attributedArtists.map(tidyLabel));
   const makersClaimed = makersEdited || vouched;
-  const repictured = typedPicture !== storedPicture;
 
   const correction: Correction = {
     ...(renamed ? { name: trimmedName } : {}),
     ...(makersClaimed ? { artists: tidiedMakers, ...(tidiedMarks.length > 0 ? { attributedArtists: tidiedMarks } : {}) } : {}),
     ...(madeChoice.redated ? { made: madeChoice.made } : {}),
-    ...(repictured ? { imageUrl: typedPicture } : {}),
+    ...(picture.changed ? { imageUrl: picture.typed } : {}),
+    ...(ownPicture.changed ? { copyImageUrl: ownPicture.typed } : {}),
   };
   const nothingToSave = Object.keys(correction).length === 0;
   // **A stored value that is already wrong blocks the field it belongs to and
@@ -204,14 +212,14 @@ export function useWorkFields(work: EditedWork, startName = work.name) {
   // is never sent — an emptied title makes `renamed` false — so "only where it
   // is sent" would silently drop it, which is the bug it was added to fix.
   const refused = nameCleared
-    || (pictureRefused && repictured)
+    || [picture, ownPicture].some(each => each.refused && each.changed)
     || madeChoice.incomplete || madeChoice.backwards
     || (tooManyMakers && makersClaimed);
 
   return {
     correction, nothingToSave, refused,
-    name, setName, makers, setMakers, attributed, setAttributed, madeChoice, picture, setPicture, vouched, setVouched,
-    nameCleared, pictureRefused, tooManyMakers, makersEdited, makersClaimed, repictured, typedPicture, storedPicture,
+    name, setName, makers, setMakers, attributed, setAttributed, madeChoice, picture, ownPicture, vouched, setVouched,
+    nameCleared, tooManyMakers, makersEdited, makersClaimed,
   };
 }
 
@@ -221,14 +229,9 @@ export function useWorkFields(work: EditedWork, startName = work.name) {
  */
 export function WorkFields({ form, work, adding = false }: { form: ReturnType<typeof useWorkFields>; work: EditedWork; adding?: boolean }) {
   const {
-    name, setName, makers, setMakers, attributed, setAttributed, madeChoice, picture, setPicture, vouched, setVouched,
-    nameCleared, pictureRefused, tooManyMakers, makersEdited, makersClaimed, repictured, typedPicture, storedPicture,
+    name, setName, makers, setMakers, attributed, setAttributed, madeChoice, picture, ownPicture, vouched, setVouched,
+    nameCleared, tooManyMakers, makersEdited, makersClaimed,
   } = form;
-  // The credit belongs to the file that is stored, so it is shown only while the
-  // address still names that file. A picture being typed has no credit yet —
-  // the save is what resolves one.
-  const shownCredit = typedPicture === storedPicture ? work.imageCredit : null;
-
   // What the vouch button says, and it says three different things: a claim
   // already staged, an empty list a curator is calling final, and the ordinary
   // "these are right as they stand".
@@ -295,42 +298,60 @@ export function WorkFields({ form, work, adding = false }: { form: ReturnType<ty
         <Typography variant="caption" color="error">The last date is before the first.</Typography>
       )}
 
-      <Stack spacing={0.5}>
-        <TextField
-          label="Picture"
-          value={picture}
-          onChange={(e) => setPicture(e.target.value)}
-          size="small"
-          fullWidth
-          spellCheck={false}
-          placeholder="https://commons.wikimedia.org/wiki/Special:FilePath/…"
-          error={pictureRefused}
-          helperText={pictureRefused
-            ? 'Not a picture this catalogue may show: a Wikimedia Commons file, or a path we host.'
-            : 'A Wikimedia Commons file or a picture we host, or empty for none.'}
-          slotProps={{ htmlInput: { maxLength: 1000 } }}
+      {work.ownCopy && (
+        <PictureField
+          label={`Picture of this museum’s own ${copyWord(work.treasureType)}`}
+          choice={ownPicture} credit={work.ownCopy.imageCredit} alt={`${work.name}, ${work.ownCopy.museum}`}
+          hint="A Wikimedia Commons file that only this museum shows. While this is empty, the museum shows the shared picture."
         />
-        {work.ownCopyAt && (
-          <Typography variant="caption" color="text.secondary">
-            {`This is the picture the other museums show. ${work.ownCopyAt} shows its own copy, which comes from Wikidata.`}
-          </Typography>
-        )}
-        {/* The trimmed value, which is what the refusal beside it is asked and
-            what Save sends. `extractImageUrl` does not trim, so a pasted address
-            with a trailing space — off a wiki page, off a document — draws
-            nothing while the field stays black and Save stays live: the frame is
-            a curator's only signal about an address, so a good one would read as
-            a refused one. The same for a stored value carrying whitespace. */}
-        <PictureWithCredit url={typedPicture} credit={shownCredit} alt={work.name} width={250} />
-        {repictured && typedPicture !== '' && !pictureRefused && (
-          <Typography variant="caption" color="text.secondary">
-            {storedPicture
-              ? 'A new file: its photographer is looked up on Commons when you save, and replaces the old credit.'
-              : 'Its photographer is looked up on Commons when you save.'}
-          </Typography>
-        )}
-      </Stack>
+      )}
+      <PictureField
+        label={work.ownCopy ? 'Shared picture' : 'Picture'}
+        choice={picture} credit={work.imageCredit} alt={work.name}
+        hint={work.ownCopy
+          ? 'Every museum with no picture of its own shows this one.'
+          : 'A Wikimedia Commons file or a picture we host, or empty for none.'}
+      />
     </>
+  );
+}
+
+/** A picture's address with the picture and its credit under it. The credit is the stored file's, so an address being typed has none until the save looks it up. */
+function PictureField({ label, choice, credit, alt, hint }: {
+  label: string; choice: ReturnType<typeof usePictureChoice>; credit?: ImageCredit | null; alt: string; hint: string;
+}) {
+  const { picture, setPicture, typed, stored, changed, refused } = choice;
+  return (
+    <Stack spacing={0.5}>
+      <TextField
+        label={label}
+        value={picture}
+        onChange={(e) => setPicture(e.target.value)}
+        size="small"
+        fullWidth
+        spellCheck={false}
+        placeholder="https://commons.wikimedia.org/wiki/Special:FilePath/…"
+        error={refused}
+        helperText={refused
+          ? 'Not a picture this catalogue may show: a Wikimedia Commons file, or a path we host.'
+          : hint}
+        slotProps={{ htmlInput: { maxLength: 1000 }, inputLabel: { shrink: true } }}
+      />
+      {/* The trimmed value, which is what the refusal beside it is asked and
+          what Save sends. `extractImageUrl` does not trim, so a pasted address
+          with a trailing space — off a wiki page, off a document — draws
+          nothing while the field stays black and Save stays live: the frame is
+          a curator's only signal about an address, so a good one would read as
+          a refused one. The same for a stored value carrying whitespace. */}
+      <PictureWithCredit url={typed} credit={changed ? null : credit} alt={alt} width={250} />
+      {changed && typed !== '' && !refused && (
+        <Typography variant="caption" color="text.secondary">
+          {stored
+            ? 'A new file: its photographer is looked up on Commons when you save, and replaces the old credit.'
+            : 'Its photographer is looked up on Commons when you save.'}
+        </Typography>
+      )}
+    </Stack>
   );
 }
 

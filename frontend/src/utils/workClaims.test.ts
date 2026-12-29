@@ -27,6 +27,10 @@ describe('claimLabel for a work', () => {
     expect(claimLabel(['made', 'image_url', 'name'])).toBe('title, date and picture corrected');
   });
 
+  it('names the picture of one museum\'s copy apart from the one they share (#3823)', () => {
+    expect(claimLabel(['copy_image_url'])).toBe('picture of this copy corrected');
+  });
+
   it('leaves a claim it cannot describe to the claims screen', () => {
     // The credit has no key of its own on a work — the picture's claim covers
     // it — and anything else in the column is not this row's to name.

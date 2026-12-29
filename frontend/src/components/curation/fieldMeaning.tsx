@@ -747,6 +747,11 @@ const MEANINGS: Record<string, FieldMeaning> = {
     what: 'The picture readers see for the work.',
     whenItChanges: 'A different picture on Wikimedia Commons. Its credit is answered with it: each side shows whose photograph it is.',
     render: pictureFact,
+  },  copy_image_url: {
+    label: 'picture of this copy',
+    what: 'The picture of this museum’s own impression of a print, or its own cast. No other museum shows it.',
+    whenItChanges: 'A curator chose another, or said that this museum has none and shows the one all museums share.',
+    render: pictureFact,
   },
 };
 

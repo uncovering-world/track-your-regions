@@ -27,6 +27,7 @@ const CLAIM_WORDS: ReadonlyArray<[key: string, words: string]> = [
   ['artists', 'makers'],
   ['made', 'date'],
   ['image_url', 'picture'],
+  ['copy_image_url', 'picture of this copy'],
 ];
 
 export function claimLabel(curatedFields: ReadonlyArray<string> | null | undefined): string | null {
