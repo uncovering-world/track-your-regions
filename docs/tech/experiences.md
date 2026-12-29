@@ -11694,8 +11694,9 @@ a traveller of 500 places and 50 region ticks over three views, the `user_visits
 statement since dev holds none: 27 ms at p50 on the Wikivoyage view, 92 ms on the Administrative
 view, whose covers of the 25 ticks of the other views take most of it.
 
-Map mode's map and region list, and Discover's region list, read it: a counted region is filled
-strong, one visited somewhere light, its row saying "Visited" or "Somewhere in France", a count over
+Map mode's map and region list, and Discover's region list, read it: a counted region is
+coloured, one that only holds a counted region has a green border and name, and one visited somewhere
+is filled faintly, its row saying "Visited" or "Somewhere in France", a count over
 the level on screen above Map mode's list, and a tick that waits asking where
 (`docs/tech/experience-map-ui.md` § How a traveller's visits paint the regions).
 

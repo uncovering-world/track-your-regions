@@ -41,7 +41,7 @@ import { isWebGLAvailable } from '../utils/webgl';
 import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, PLACES_SLOT } from '../constants/atlasStyle';
 import { useRegionMetadata } from './regionMap/useRegionMetadata';
 import { ROOT_BORDER_TO, useTileUrls } from './regionMap/useTileUrls';
-import { CountedRegions } from './regionMap/CountedRegions';
+import { CountedRegions, CountedWash } from './regionMap/CountedRegions';
 import { countedElsewhere, visitPaints } from './regionMap/visitPaint';
 import { useMapFeatureState } from './regionMap/useMapFeatureState';
 import { openingView, useMapInteractions } from './regionMap/useMapInteractions';
@@ -131,6 +131,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
   const viewingParentId = divisionLevel(selectedDivision);
   const viewingRegionId = regionLevel(selectedRegion);
   const visitPaint = useMemo(() => visitPaints(visitedRegions, visitStates), [visitedRegions, visitStates]);
+  const counted = useMemo(() => [...visitPaint].filter(([, how]) => how === 'counted').map(([id]) => id), [visitPaint]);
   const elsewhere = useMemo(() => countedElsewhere(visitedRegions, visitPaint, viewingRegionId), [visitedRegions, visitPaint, viewingRegionId]);
 
   // Exploration params for outline paint styling
@@ -409,6 +410,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
               filter={['!=', ['get', 'using_hull'], true]}
               paint={regionFillPaint(selectedRegion?.id, colours)}
             />
+            {isCustomWorldView && <CountedWash id="region-wash" ids={counted} shown={!isExploring} overShading={!selectedRegion} colours={colours} />}
             <Layer
               beforeId={PLACES_SLOT}
               id="region-band"
@@ -437,7 +439,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
           </Source>
         )}
 
-        {leafUrl && elsewhere.length > 0 && <CountedRegions url={leafUrl} ids={elsewhere} shown={!isExploring} colours={colours} />}
+        {leafUrl && elsewhere.length > 0 && <CountedRegions url={leafUrl} ids={elsewhere} shown={!isExploring} overShading={!selectedRegion} colours={colours} />}
 
         {/* Island boundaries vector tile source (for hull regions) */}
         {islandTileUrl && isCustomWorldView && (
