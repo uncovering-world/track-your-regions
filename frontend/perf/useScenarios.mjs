@@ -13,7 +13,7 @@ const DOTS_ZOOM = 6;
 const NEAR_ZOOM = 15.5;
 
 const lit = {
-  region: ({ id }) => ({ row: { appears: `[data-region-index="${id}"] .Mui-selected` }, map: { map: 'region' } }),
+  region: ({ id }) => ({ row: { appears: `[data-region-index="${id}"] [data-lit]` }, map: { map: 'region' } }),
   place: ({ id }) => ({ row: { appears: `[data-place="${id}"]:hover` }, map: { map: 'ring' }, card: { changes: HOVER_CARD } }),
   dot: () => ({ map: { map: 'ring' }, card: { changes: HOVER_CARD } }),
 };
@@ -128,6 +128,11 @@ async function useOpenPlace(player) {
   await player.click('close the place', back, { shown: { goes: '[data-place-page]' } });
 }
 
+/** The shading may come a moment after the list, which the page answers with first. */
 async function expectShading(player) {
-  if ((await player.drawn(HEATS)).length === 0) throw new Error('the map drew no shading');
+  for (let look = 0; look < 10; look += 1) {
+    if ((await player.drawn(HEATS)).length > 0) return;
+    await player.settle();
+  }
+  throw new Error('the map drew no shading');
 }
