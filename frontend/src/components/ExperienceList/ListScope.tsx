@@ -55,13 +55,13 @@ function listedWords({ listed, total, isCut, followsMap, withFarIslands }: ListS
 
 function catchUpWords(count: number, withFarIslands?: boolean): string {
   if (withFarIslands) return `List ${places(count)}`;
-  return count === 1 ? 'List the one on it' : `List the ${count.toLocaleString()} on it`;
+  return count === 1 ? 'List the one on the map' : `List the ${count.toLocaleString()} on the map`;
 }
 
 /**
  * How much of the region the list holds, and the way to the other answer: the map's part of it, or all of
  * it. While the list waits for its reader it says so here, and offers what the map shows now. The line
- * stands whatever it says, so nothing under it moves.
+ * stands whatever it says, as high with its ground as without, so nothing under it moves.
  */
 export function ListScope(props: ListScopeProps) {
   const { listed, total, isCut, followsMap, withFarIslands, hidesFolded, onToggle, waiting } = props;
@@ -71,13 +71,19 @@ export function ListScope(props: ListScopeProps) {
   if (isCut) all = 'List the best known';
   const back = withFarIslands ? 'Follow the map' : 'Only those on the map';
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', columnGap: 1, minHeight: 32, mt: 1, mb: -0.5, whiteSpace: 'nowrap' }}>
+    <Box
+      sx={{
+        display: 'flex', alignItems: 'center', flexWrap: 'wrap', columnGap: 1, rowGap: 0.5, minHeight: 40, mt: 0.5, mb: -1, mx: -1, px: 1, py: 0.5, whiteSpace: 'nowrap',
+        // A list that answers an earlier map says so on a ground of its own, or it reads as today's count (#3697).
+        ...(waiting && { bgcolor: 'primary.light', borderRadius: 1 }),
+      }}
+    >
       {/* With nothing to list, the list says why; folded places may still lie off the map. */}
       {total > 0 && <Typography variant="body2" color={waiting ? 'text.primary' : 'text.secondary'} role="status">{scopeWords(props)}</Typography>}
       {waiting && (
         <>
-          {waiting.isAway && waiting.onGoBack && <Button size="small" onClick={waiting.onGoBack}>Go back to them</Button>}
-          {waiting.onMap > 0 && <Button size="small" onClick={waiting.onCatchUp}>{catchUpWords(waiting.onMap, withFarIslands)}</Button>}
+          {waiting.isAway && waiting.onGoBack && <Button size="small" variant="outlined" onClick={waiting.onGoBack}>Go back to them</Button>}
+          {waiting.onMap > 0 && <Button size="small" variant="contained" onClick={waiting.onCatchUp}>{catchUpWords(waiting.onMap, withFarIslands)}</Button>}
         </>
       )}
       {!waiting && canSwitch && (
