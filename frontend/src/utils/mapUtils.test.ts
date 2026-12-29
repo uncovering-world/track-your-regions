@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { focusFromGeoJson, frameFocus, frameGeoJson, onAGlobe, openingBox, smartFitBounds } from './mapUtils';
+import { boxToFrame, focusFromGeoJson, frameFocus, frameGeoJson, onAGlobe, openingBox, smartFitBounds } from './mapUtils';
 import type { MapLike } from './mapUtils';
 
 /**
@@ -291,14 +291,47 @@ describe('frameGeoJson and the zoom floor', () => {
 });
 
 describe('smartFitBounds', () => {
-  it('frames a crossing box at its anchor only when one is given', () => {
-    // Without an anchor there is nowhere to point the camera; the plain path runs.
+  it('frames a crossing box at its anchor, and in its own middle without one', () => {
     const { map, calls } = mockMap();
     smartFitBounds(map, [176.9, -21, -178.2, -12.5], { anchorPoint: [179.34, -16.75] });
     smartFitBounds(map, [176.9, -21, -178.2, -12.5]);
     const flown = calls.flyTo as { center: [number, number] }[];
     expect(flown[0].center).toEqual([179.34, -16.75]);
-    expect(flown[1].center[0]).not.toBeCloseTo(179.34, 1);
+    expect(flown[1].center[0]).toBeCloseTo(179.35, 6);
+  });
+});
+
+describe('a box that reaches a pole', () => {
+  it('is held to where the flat map ends, or Antarctica opens on empty background (#3816)', () => {
+    const { map, calls } = mockMap();
+    smartFitBounds(map, [-180, -90, 180, -59.6]);
+    expect((calls.cameraForBounds[0] as { bounds: unknown }).bounds).toEqual([[-180, -85], [180, -59.6]]);
+    expect(boxToFrame([-20, 60, 30, 90]).bounds).toEqual([[-20, 60], [30, 85]]);
+  });
+
+  it('leaves the box of a place at the pole itself as tight as it is', () => {
+    expect(boxToFrame([0, -89.99, 0, -89.99]).bounds).toEqual([[0, -89.99], [0, -89.99]]);
+    expect(boxToFrame([0, 89.99, 0, 89.99]).bounds).toEqual([[0, 89.99], [0, 89.99]]);
+  });
+
+  it('is framed under zoom 1 where it asks for it, as the globe counts the latitude into the zoom', () => {
+    const { map, calls } = mockMap();
+    smartFitBounds(map, [-180, -90, 180, -59.6], { padding: 30 });
+    smartFitBounds(map, [-180, -84, 180, -59.6], { padding: 30 });
+    const flown = calls.flyTo as { zoom: number }[];
+    expect(flown[0].zoom).toBeLessThan(1);
+    expect(flown[1].zoom).toBe(1);
+  });
+
+  it('is framed by the same rule where it lies over the dateline too', () => {
+    const { map, calls } = mockMap();
+    // All of the coast but the piece south of Africa.
+    smartFitBounds(map, [20, -90, -20, -60], { anchorPoint: [180, -75] });
+    const [{ center: [longitude, latitude], zoom }] = calls.flyTo as { center: [number, number]; zoom: number }[];
+    expect(longitude).toBe(180);
+    expect(latitude).toBeGreaterThan(-85);
+    expect(latitude).toBeLessThan(-75);
+    expect(zoom).toBeLessThan(1);
   });
 
   it("leaves a continent's Arctic islands above the frame where asked, and keeps a northern land whole", () => {
