@@ -7626,7 +7626,9 @@
                 "worship_changed",
                 "portrait_changed",
                 "work_placed",
-                "work_taken_off"
+                "work_taken_off",
+                "successor_stated",
+                "successor_removed"
               ]
             }
           },
@@ -7825,7 +7827,9 @@
                 "worship_changed",
                 "portrait_changed",
                 "work_placed",
-                "work_taken_off"
+                "work_taken_off",
+                "successor_stated",
+                "successor_removed"
               ]
             }
           },
@@ -18148,7 +18152,8 @@
                 "part",
                 "whole",
                 "line",
-                "same"
+                "same",
+                "stead"
               ]
             },
             "required": true
@@ -18418,6 +18423,124 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LiesWithinRefused"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/replaced-by/{successorId}": {
+      "post": {
+        "operationId": "postExperiencesByIdReplacedByBySuccessorId",
+        "summary": "Say which place stands where this one stood",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "successorId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessorAnswered"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteExperiencesByIdReplacedByBySuccessorId",
+        "summary": "Take off the word that another place stands where this one stood",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "successorId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessorAnswered"
                 }
               }
             }
@@ -27029,66 +27152,7 @@
           "since": {
             "anyOf": [
               {
-                "type": "object",
-                "properties": {
-                  "year": {
-                    "type": "integer",
-                    "minimum": -9007199254740991,
-                    "maximum": 9007199254740991,
-                    "description": "A year before the common era is negative."
-                  },
-                  "month": {
-                    "anyOf": [
-                      {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "day": {
-                    "anyOf": [
-                      {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "span": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "enum": [
-                          "decade",
-                          "century",
-                          "millennium"
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ],
-                    "description": "A decade, century or millennium stated by one of its years."
-                  },
-                  "circa": {
-                    "type": "boolean"
-                  }
-                },
-                "required": [
-                  "year",
-                  "month",
-                  "day",
-                  "span",
-                  "circa"
-                ],
-                "additionalProperties": false
+                "$ref": "#/components/schemas/EndDay"
               },
               {
                 "type": "null"
@@ -28955,7 +29019,9 @@
               "worship_changed",
               "portrait_changed",
               "work_placed",
-              "work_taken_off"
+              "work_taken_off",
+              "successor_stated",
+              "successor_removed"
             ]
           },
           "region_id": {
@@ -29302,7 +29368,9 @@
               "worship_changed",
               "portrait_changed",
               "work_placed",
-              "work_taken_off"
+              "work_taken_off",
+              "successor_stated",
+              "successor_removed"
             ]
           },
           "created_at": {
@@ -32993,6 +33061,68 @@
           }
         }
       },
+      "EndDay": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "A year before the common era is negative."
+          },
+          "month": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "day": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "span": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "decade",
+                  "century",
+                  "millennium"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A decade, century or millennium stated by one of its years."
+          },
+          "circa": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "year",
+          "month",
+          "day",
+          "span",
+          "circa"
+        ],
+        "additionalProperties": false
+      },
       "Error": {
         "type": "object",
         "properties": {
@@ -34027,6 +34157,20 @@
             },
             "description": "The places that lie within this one, by name (#2125): Palace Square holds the Alexander Column. None of them is counted in a \"k of N\". Only places a reader is shown."
           },
+          "replaced_by": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReplacementPlace"
+            },
+            "description": "The places that stand where this one stood, by name (#3022): the Spire of Dublin where Nelson's Pillar stood. A visit to one is none to the other. Only places a reader is shown."
+          },
+          "replaces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReplacementPlace"
+            },
+            "description": "The places that stood where this one stands, by name (#3022): Nelson's Pillar, 1809 until 1966, for the Spire of Dublin. Only places a reader is shown."
+          },
           "square": {
             "type": "boolean",
             "description": "Whether the place is a square by one of its kinds, so what lies within it stands on it."
@@ -34120,6 +34264,8 @@
           "cast_group",
           "lies_within",
           "holds_within",
+          "replaced_by",
+          "replaces",
           "square",
           "time",
           "closure",
@@ -34733,66 +34879,7 @@
                   "until": {
                     "anyOf": [
                       {
-                        "type": "object",
-                        "properties": {
-                          "year": {
-                            "type": "integer",
-                            "minimum": -9007199254740991,
-                            "maximum": 9007199254740991,
-                            "description": "A year before the common era is negative."
-                          },
-                          "month": {
-                            "anyOf": [
-                              {
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                              },
-                              {
-                                "type": "null"
-                              }
-                            ]
-                          },
-                          "day": {
-                            "anyOf": [
-                              {
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991
-                              },
-                              {
-                                "type": "null"
-                              }
-                            ]
-                          },
-                          "span": {
-                            "anyOf": [
-                              {
-                                "type": "string",
-                                "enum": [
-                                  "decade",
-                                  "century",
-                                  "millennium"
-                                ]
-                              },
-                              {
-                                "type": "null"
-                              }
-                            ],
-                            "description": "A decade, century or millennium stated by one of its years."
-                          },
-                          "circa": {
-                            "type": "boolean"
-                          }
-                        },
-                        "required": [
-                          "year",
-                          "month",
-                          "day",
-                          "span",
-                          "circa"
-                        ],
-                        "additionalProperties": false
+                        "$ref": "#/components/schemas/EndDay"
                       },
                       {
                         "type": "null"
@@ -40739,66 +40826,7 @@
           },
           "until": {
             "description": "The last date, only where the source dates the work to a range: the Last Supper, 1494 to 1498.",
-            "type": "object",
-            "properties": {
-              "year": {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991,
-                "description": "A year before the common era is negative."
-              },
-              "month": {
-                "anyOf": [
-                  {
-                    "type": "integer",
-                    "minimum": -9007199254740991,
-                    "maximum": 9007199254740991
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "day": {
-                "anyOf": [
-                  {
-                    "type": "integer",
-                    "minimum": -9007199254740991,
-                    "maximum": 9007199254740991
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "span": {
-                "anyOf": [
-                  {
-                    "type": "string",
-                    "enum": [
-                      "decade",
-                      "century",
-                      "millennium"
-                    ]
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "A decade, century or millennium stated by one of its years."
-              },
-              "circa": {
-                "type": "boolean"
-              }
-            },
-            "required": [
-              "year",
-              "month",
-              "day",
-              "span",
-              "circa"
-            ],
-            "additionalProperties": false
+            "$ref": "#/components/schemas/EndDay"
           }
         },
         "required": [
@@ -43447,66 +43475,7 @@
           "until": {
             "anyOf": [
               {
-                "type": "object",
-                "properties": {
-                  "year": {
-                    "type": "integer",
-                    "minimum": -9007199254740991,
-                    "maximum": 9007199254740991,
-                    "description": "A year before the common era is negative."
-                  },
-                  "month": {
-                    "anyOf": [
-                      {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "day": {
-                    "anyOf": [
-                      {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "span": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "enum": [
-                          "decade",
-                          "century",
-                          "millennium"
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ],
-                    "description": "A decade, century or millennium stated by one of its years."
-                  },
-                  "circa": {
-                    "type": "boolean"
-                  }
-                },
-                "required": [
-                  "year",
-                  "month",
-                  "day",
-                  "span",
-                  "circa"
-                ],
-                "additionalProperties": false
+                "$ref": "#/components/schemas/EndDay"
               },
               {
                 "type": "null"
@@ -43969,67 +43938,8 @@
             "type": "object",
             "properties": {
               "from": {
-                "type": "object",
-                "properties": {
-                  "year": {
-                    "type": "integer",
-                    "minimum": -9007199254740991,
-                    "maximum": 9007199254740991,
-                    "description": "A year before the common era is negative."
-                  },
-                  "month": {
-                    "anyOf": [
-                      {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "day": {
-                    "anyOf": [
-                      {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "span": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "enum": [
-                          "decade",
-                          "century",
-                          "millennium"
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ],
-                    "description": "A decade, century or millennium stated by one of its years."
-                  },
-                  "circa": {
-                    "type": "boolean"
-                  }
-                },
-                "required": [
-                  "year",
-                  "month",
-                  "day",
-                  "span",
-                  "circa"
-                ],
-                "additionalProperties": false,
-                "description": "When the list first named it after the year read, to its precision: Machu Picchu, 1983."
+                "description": "When the list first named it after the year read, to its precision: Machu Picchu, 1983.",
+                "$ref": "#/components/schemas/EndDay"
               },
               "extension": {
                 "type": "boolean",
@@ -44351,7 +44261,8 @@
               "part",
               "whole",
               "line",
-              "same"
+              "same",
+              "stead"
             ]
           },
           "near": {
@@ -44391,14 +44302,15 @@
                         "scope",
                         "whole",
                         "one-whole",
-                        "kind"
+                        "kind",
+                        "waiting"
                       ]
                     },
                     {
                       "type": "null"
                     }
                   ],
-                  "description": "Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the place at some level (loop), a part of a whole the place is a part of too, or one in a kind the place stands in already."
+                  "description": "Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the place at some level (loop), a part of a whole the place is a part of too, or one in a kind the place stands in already. For what stands in the place's stead, one no reader is shown yet (waiting)."
                 },
                 "kept_out": {
                   "type": "boolean",
@@ -44436,7 +44348,7 @@
           "candidates"
         ],
         "additionalProperties": false,
-        "description": "Places a curator may add as a part of a place, or wholes to add it to, nearest first (#2118); or the place it is the same place as (#2126)."
+        "description": "Places a curator may add as a part of a place, or wholes to add it to, nearest first (#2118); or the place it is the same place as (#2126), or that stands in its stead (#3022)."
       },
       "PartClosure": {
         "type": "object",
@@ -48046,14 +47958,15 @@
                         "scope",
                         "whole",
                         "one-whole",
-                        "kind"
+                        "kind",
+                        "waiting"
                       ]
                     },
                     {
                       "type": "null"
                     }
                   ],
-                  "description": "Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the place at some level (loop), a part of a whole the place is a part of too, or one in a kind the place stands in already."
+                  "description": "Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the place at some level (loop), a part of a whole the place is a part of too, or one in a kind the place stands in already. For what stands in the place's stead, one no reader is shown yet (waiting)."
                 },
                 "kept_out": {
                   "type": "boolean",
@@ -48590,66 +48503,7 @@
                 "until": {
                   "anyOf": [
                     {
-                      "type": "object",
-                      "properties": {
-                        "year": {
-                          "type": "integer",
-                          "minimum": -9007199254740991,
-                          "maximum": 9007199254740991,
-                          "description": "A year before the common era is negative."
-                        },
-                        "month": {
-                          "anyOf": [
-                            {
-                              "type": "integer",
-                              "minimum": -9007199254740991,
-                              "maximum": 9007199254740991
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "day": {
-                          "anyOf": [
-                            {
-                              "type": "integer",
-                              "minimum": -9007199254740991,
-                              "maximum": 9007199254740991
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "span": {
-                          "anyOf": [
-                            {
-                              "type": "string",
-                              "enum": [
-                                "decade",
-                                "century",
-                                "millennium"
-                              ]
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ],
-                          "description": "A decade, century or millennium stated by one of its years."
-                        },
-                        "circa": {
-                          "type": "boolean"
-                        }
-                      },
-                      "required": [
-                        "year",
-                        "month",
-                        "day",
-                        "span",
-                        "circa"
-                      ],
-                      "additionalProperties": false
+                      "$ref": "#/components/schemas/EndDay"
                     },
                     {
                       "type": "null"
@@ -48775,66 +48629,7 @@
                     "until": {
                       "anyOf": [
                         {
-                          "type": "object",
-                          "properties": {
-                            "year": {
-                              "type": "integer",
-                              "minimum": -9007199254740991,
-                              "maximum": 9007199254740991,
-                              "description": "A year before the common era is negative."
-                            },
-                            "month": {
-                              "anyOf": [
-                                {
-                                  "type": "integer",
-                                  "minimum": -9007199254740991,
-                                  "maximum": 9007199254740991
-                                },
-                                {
-                                  "type": "null"
-                                }
-                              ]
-                            },
-                            "day": {
-                              "anyOf": [
-                                {
-                                  "type": "integer",
-                                  "minimum": -9007199254740991,
-                                  "maximum": 9007199254740991
-                                },
-                                {
-                                  "type": "null"
-                                }
-                              ]
-                            },
-                            "span": {
-                              "anyOf": [
-                                {
-                                  "type": "string",
-                                  "enum": [
-                                    "decade",
-                                    "century",
-                                    "millennium"
-                                  ]
-                                },
-                                {
-                                  "type": "null"
-                                }
-                              ],
-                              "description": "A decade, century or millennium stated by one of its years."
-                            },
-                            "circa": {
-                              "type": "boolean"
-                            }
-                          },
-                          "required": [
-                            "year",
-                            "month",
-                            "day",
-                            "span",
-                            "circa"
-                          ],
-                          "additionalProperties": false
+                          "$ref": "#/components/schemas/EndDay"
                         },
                         {
                           "type": "null"
@@ -48980,66 +48775,7 @@
                 "until": {
                   "anyOf": [
                     {
-                      "type": "object",
-                      "properties": {
-                        "year": {
-                          "type": "integer",
-                          "minimum": -9007199254740991,
-                          "maximum": 9007199254740991,
-                          "description": "A year before the common era is negative."
-                        },
-                        "month": {
-                          "anyOf": [
-                            {
-                              "type": "integer",
-                              "minimum": -9007199254740991,
-                              "maximum": 9007199254740991
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "day": {
-                          "anyOf": [
-                            {
-                              "type": "integer",
-                              "minimum": -9007199254740991,
-                              "maximum": 9007199254740991
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "span": {
-                          "anyOf": [
-                            {
-                              "type": "string",
-                              "enum": [
-                                "decade",
-                                "century",
-                                "millennium"
-                              ]
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ],
-                          "description": "A decade, century or millennium stated by one of its years."
-                        },
-                        "circa": {
-                          "type": "boolean"
-                        }
-                      },
-                      "required": [
-                        "year",
-                        "month",
-                        "day",
-                        "span",
-                        "circa"
-                      ],
-                      "additionalProperties": false
+                      "$ref": "#/components/schemas/EndDay"
                     },
                     {
                       "type": "null"
@@ -49253,66 +48989,7 @@
                 "until": {
                   "anyOf": [
                     {
-                      "type": "object",
-                      "properties": {
-                        "year": {
-                          "type": "integer",
-                          "minimum": -9007199254740991,
-                          "maximum": 9007199254740991,
-                          "description": "A year before the common era is negative."
-                        },
-                        "month": {
-                          "anyOf": [
-                            {
-                              "type": "integer",
-                              "minimum": -9007199254740991,
-                              "maximum": 9007199254740991
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "day": {
-                          "anyOf": [
-                            {
-                              "type": "integer",
-                              "minimum": -9007199254740991,
-                              "maximum": 9007199254740991
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "span": {
-                          "anyOf": [
-                            {
-                              "type": "string",
-                              "enum": [
-                                "decade",
-                                "century",
-                                "millennium"
-                              ]
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ],
-                          "description": "A decade, century or millennium stated by one of its years."
-                        },
-                        "circa": {
-                          "type": "boolean"
-                        }
-                      },
-                      "required": [
-                        "year",
-                        "month",
-                        "day",
-                        "span",
-                        "circa"
-                      ],
-                      "additionalProperties": false
+                      "$ref": "#/components/schemas/EndDay"
                     },
                     {
                       "type": "null"
@@ -49435,66 +49112,7 @@
                 "until": {
                   "anyOf": [
                     {
-                      "type": "object",
-                      "properties": {
-                        "year": {
-                          "type": "integer",
-                          "minimum": -9007199254740991,
-                          "maximum": 9007199254740991,
-                          "description": "A year before the common era is negative."
-                        },
-                        "month": {
-                          "anyOf": [
-                            {
-                              "type": "integer",
-                              "minimum": -9007199254740991,
-                              "maximum": 9007199254740991
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "day": {
-                          "anyOf": [
-                            {
-                              "type": "integer",
-                              "minimum": -9007199254740991,
-                              "maximum": 9007199254740991
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "span": {
-                          "anyOf": [
-                            {
-                              "type": "string",
-                              "enum": [
-                                "decade",
-                                "century",
-                                "millennium"
-                              ]
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ],
-                          "description": "A decade, century or millennium stated by one of its years."
-                        },
-                        "circa": {
-                          "type": "boolean"
-                        }
-                      },
-                      "required": [
-                        "year",
-                        "month",
-                        "day",
-                        "span",
-                        "circa"
-                      ],
-                      "additionalProperties": false
+                      "$ref": "#/components/schemas/EndDay"
                     },
                     {
                       "type": "null"
@@ -49627,66 +49245,7 @@
                       "until": {
                         "anyOf": [
                           {
-                            "type": "object",
-                            "properties": {
-                              "year": {
-                                "type": "integer",
-                                "minimum": -9007199254740991,
-                                "maximum": 9007199254740991,
-                                "description": "A year before the common era is negative."
-                              },
-                              "month": {
-                                "anyOf": [
-                                  {
-                                    "type": "integer",
-                                    "minimum": -9007199254740991,
-                                    "maximum": 9007199254740991
-                                  },
-                                  {
-                                    "type": "null"
-                                  }
-                                ]
-                              },
-                              "day": {
-                                "anyOf": [
-                                  {
-                                    "type": "integer",
-                                    "minimum": -9007199254740991,
-                                    "maximum": 9007199254740991
-                                  },
-                                  {
-                                    "type": "null"
-                                  }
-                                ]
-                              },
-                              "span": {
-                                "anyOf": [
-                                  {
-                                    "type": "string",
-                                    "enum": [
-                                      "decade",
-                                      "century",
-                                      "millennium"
-                                    ]
-                                  },
-                                  {
-                                    "type": "null"
-                                  }
-                                ],
-                                "description": "A decade, century or millennium stated by one of its years."
-                              },
-                              "circa": {
-                                "type": "boolean"
-                              }
-                            },
-                            "required": [
-                              "year",
-                              "month",
-                              "day",
-                              "span",
-                              "circa"
-                            ],
-                            "additionalProperties": false
+                            "$ref": "#/components/schemas/EndDay"
                           },
                           {
                             "type": "null"
@@ -53666,6 +53225,75 @@
           "withId",
           "reference"
         ]
+      },
+      "ReplacementPlace": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string"
+          },
+          "from": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EndDay"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When it first stood, null where that is not known."
+          },
+          "until": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EndDay"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When it last stopped standing, null where it stands or the day is not known."
+          },
+          "kind_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The kind it is shown under, null where it is shown under none."
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExperienceRegionRef"
+            },
+            "description": "The regions a link to it is built from (ADR-0042)."
+          },
+          "may_remove": {
+            "type": "boolean",
+            "description": "Whether the caller may take the word off (DELETE /api/experiences/{id}/replaced-by/{successorId}): a curator whose scope reaches both places, or an admin. False for everyone else."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "from",
+          "until",
+          "kind_id",
+          "regions",
+          "may_remove"
+        ],
+        "additionalProperties": false
       },
       "ResetPasswordBody": {
         "type": "object",
@@ -57809,6 +57437,29 @@
         ],
         "additionalProperties": false,
         "description": "Each division member of a region turned into a subregion holding it."
+      },
+      "SuccessorAnswered": {
+        "type": "object",
+        "properties": {
+          "goneId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The place that stood."
+          },
+          "successorId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The place that stands in its stead."
+          }
+        },
+        "required": [
+          "goneId",
+          "successorId"
+        ],
+        "additionalProperties": false,
+        "description": "A curator's word on what stands where a place stood, said on both cards or taken off both (#3022)."
       },
       "SuggestGroupBody": {
         "type": "object",
@@ -62177,66 +61828,7 @@
           "until": {
             "anyOf": [
               {
-                "type": "object",
-                "properties": {
-                  "year": {
-                    "type": "integer",
-                    "minimum": -9007199254740991,
-                    "maximum": 9007199254740991,
-                    "description": "A year before the common era is negative."
-                  },
-                  "month": {
-                    "anyOf": [
-                      {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "day": {
-                    "anyOf": [
-                      {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "span": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "enum": [
-                          "decade",
-                          "century",
-                          "millennium"
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ],
-                    "description": "A decade, century or millennium stated by one of its years."
-                  },
-                  "circa": {
-                    "type": "boolean"
-                  }
-                },
-                "required": [
-                  "year",
-                  "month",
-                  "day",
-                  "span",
-                  "circa"
-                ],
-                "additionalProperties": false
+                "$ref": "#/components/schemas/EndDay"
               },
               {
                 "type": "null"

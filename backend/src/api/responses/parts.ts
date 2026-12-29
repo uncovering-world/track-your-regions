@@ -78,13 +78,13 @@ const PartCandidate = z.strictObject({
   place: PartPlace,
   distance_m: z.number().nullable().describe('Metres from the nearest of the whole\'s parts, or from the place itself.'),
   near_name: z.string().nullable().describe('The part the distance is measured from; null where it is the place itself.'),
-  taken: z.enum(['self', 'already', 'loop', 'scope', 'whole', 'one-whole', 'kind']).nullable().describe(
+  taken: z.enum(['self', 'already', 'loop', 'scope', 'whole', 'one-whole', 'kind', 'waiting']).nullable().describe(
     'Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line '
     + 'of the list already), a whole of the place at some level, '
     + 'or a place readers are offered outside the caller\'s scope. A place no reader is offered is listed only in scope. '
     + 'For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the '
     + 'place at some level (loop), a part of a whole the place is a part of too, '
-    + 'or one in a kind the place stands in already.',
+    + 'or one in a kind the place stands in already. For what stands in the place\'s stead, one no reader is shown yet (waiting).',
   ),
   kept_out: z.boolean().describe('A curator keeps it out of the whole: choosing it puts it back.'),
   also_part_of: z.string().nullable().describe('Another whole it is a part of, which it stays a part of.'),
@@ -127,11 +127,11 @@ export type PartListingCorrected = z.infer<typeof PartListingCorrected>;
 
 export const PartCandidates = z.strictObject({
   experienceId: z.number().int(),
-  role: z.enum(['part', 'whole', 'line', 'same']),
+  role: z.enum(['part', 'whole', 'line', 'same', 'stead']),
   near: z.boolean().describe('No name was asked: the places nearest the anchor, within a kilometre for parts.'),
   candidates: z.array(PartCandidate),
 }).describe(
-  'Places a curator may add as a part of a place, or wholes to add it to, nearest first (#2118); or the place it is the same place as (#2126).',
+  'Places a curator may add as a part of a place, or wholes to add it to, nearest first (#2118); or the place it is the same place as (#2126), or that stands in its stead (#3022).',
 );
 export type PartCandidates = z.infer<typeof PartCandidates>;
 

@@ -193,6 +193,12 @@ export const liesWithinParamsSchema = z.object({
   outerId: rowIdSchema,
 });
 
+/** A place that stood and the one that stands in its stead (#3022): Nelson's Pillar and the Spire of Dublin. */
+export const successorParamsSchema = z.object({
+  id: rowIdSchema,
+  successorId: rowIdSchema,
+});
+
 /** One work of one experience: the museum a curator is acting from, and the work in it. */
 export const workEditParamsSchema = z.object({
   id: rowIdSchema,

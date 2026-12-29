@@ -2905,19 +2905,16 @@ export interface SeasonMark {
 /**
  * A decade, century or millennium stated by one of its years.
  */
-export type ConditionMarkSinceSpan = typeof ConditionMarkSinceSpan[keyof typeof ConditionMarkSinceSpan] | null;
+export type EndDaySpan = typeof EndDaySpan[keyof typeof EndDaySpan] | null;
 
 
-export const ConditionMarkSinceSpan = {
+export const EndDaySpan = {
   decade: 'decade',
   century: 'century',
   millennium: 'millennium',
 } as const;
 
-/**
- * Its first day, to its precision: "In ruins since 1943" on St. Nicholas in Hamburg, "Not in worship since 1958" on the Old Synagogue in Kraków. Null where it is not known: "In ruins", "Not in worship".
- */
-export type ConditionMarkSince = {
+export interface EndDay {
   /**
      * A year before the common era is negative.
      * @minimum -9007199254740991
@@ -2927,16 +2924,16 @@ export type ConditionMarkSince = {
   month: number | null;
   day: number | null;
   /** A decade, century or millennium stated by one of its years. */
-  span: ConditionMarkSinceSpan;
+  span: EndDaySpan;
   circa: boolean;
-} | null;
+}
 
 /**
  * A ruin or a span not in worship on the list's date, today or a past year (ADR-0267, ADR-0274): the place is open to visit, so its row is not greyed. Its own card says it in its dates line (`time.ruined`, `time.secular`).
  */
 export interface ConditionMark {
   /** Its first day, to its precision: "In ruins since 1943" on St. Nicholas in Hamburg, "Not in worship since 1958" on the Old Synagogue in Kraków. Null where it is not known: "In ruins", "Not in worship". */
-  since: ConditionMarkSince;
+  since: EndDay | null;
 }
 
 /**
@@ -3093,35 +3090,6 @@ export const NoLongerMarkEnding = {
 } as const;
 
 /**
- * A decade, century or millennium stated by one of its years.
- */
-export type NoLongerMarkUntilSpan = typeof NoLongerMarkUntilSpan[keyof typeof NoLongerMarkUntilSpan] | null;
-
-
-export const NoLongerMarkUntilSpan = {
-  decade: 'decade',
-  century: 'century',
-  millennium: 'millennium',
-} as const;
-
-/**
- * When it ended, to its precision; null where that is not known.
- */
-export type NoLongerMarkUntil = {
-  /**
-     * A year before the common era is negative.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-  /** A decade, century or millennium stated by one of its years. */
-  span: NoLongerMarkUntilSpan;
-  circa: boolean;
-} | null;
-
-/**
  * What ended for a place in its kind's section (ADR-0217 decision 7, #2649).
  */
 export interface NoLongerMark {
@@ -3130,7 +3098,7 @@ export interface NoLongerMark {
   /** How it stopped standing, where its source says. On a delisting from a list kept outside the catalogue (`kept_outside`), whether the list struck it off (`delisted`) or gave it under another entry (`dropped`: Château de Chambord, inside the Loire Valley since 2000, #2838); on any other kind a delisting is `dropped`, the record's removal, with no other entry behind it. */
   ending: NoLongerMarkEnding;
   /** When it ended, to its precision; null where that is not known. */
-  until: NoLongerMarkUntil;
+  until: EndDay | null;
   /** Whether a visit can be recorded: the place stood on a day since 1900 (ADR-0225 decision 44), which Old St. Peter's Basilica, demolished in 1505, did not. A membership's own end stops none (ADR-0225 decision 42). */
   tickable: boolean;
   /** Whether the kind's list is kept outside the catalogue (World Heritage): its section is headed "No longer listed", and "No longer there" otherwise. */
@@ -3264,18 +3232,6 @@ export const NotYetExperienceSourceMembership = {
 } as const;
 
 /**
- * A decade, century or millennium stated by one of its years.
- */
-export type NotYetExperienceNotYetFromSpan = typeof NotYetExperienceNotYetFromSpan[keyof typeof NotYetExperienceNotYetFromSpan] | null;
-
-
-export const NotYetExperienceNotYetFromSpan = {
-  decade: 'decade',
-  century: 'century',
-  millennium: 'millennium',
-} as const;
-
-/**
  * Only in a list read as of a past year, on a place that stood at another site all that year (#2893): where it stood then, which the map draws it at instead of where it stands today. The Arch of Neutrality as of 2005.
  */
 export type NotYetExperienceStoodAt = {
@@ -3283,26 +3239,9 @@ export type NotYetExperienceStoodAt = {
   latitude: number;
 };
 
-/**
- * When the list first named it after the year read, to its precision: Machu Picchu, 1983.
- */
-export type NotYetExperienceNotYetFrom = {
-  /**
-     * A year before the common era is negative.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-  /** A decade, century or millennium stated by one of its years. */
-  span: NotYetExperienceNotYetFromSpan;
-  circa: boolean;
-};
-
 export type NotYetExperienceNotYet = {
   /** When the list first named it after the year read, to its precision: Machu Picchu, 1983. */
-  from: NotYetExperienceNotYetFrom;
+  from: EndDay;
   /** The list named the site by the year read, and `from` is when its parts in this region joined (#2662). */
   extension: boolean;
 };
@@ -3914,18 +3853,6 @@ export const ExperienceSearchResultNoLongerEnding = {
 } as const;
 
 /**
- * A decade, century or millennium stated by one of its years.
- */
-export type ExperienceSearchResultNoLongerUntilSpan = typeof ExperienceSearchResultNoLongerUntilSpan[keyof typeof ExperienceSearchResultNoLongerUntilSpan] | null;
-
-
-export const ExperienceSearchResultNoLongerUntilSpan = {
-  decade: 'decade',
-  century: 'century',
-  millennium: 'millennium',
-} as const;
-
-/**
  * A region an object can be opened at, in a world view the caller may see.
  */
 export interface ExperienceRegionRef {
@@ -3944,23 +3871,6 @@ export interface ExperienceRegionRef {
 }
 
 /**
- * When it ended, to its precision; null where that is not known.
- */
-export type ExperienceSearchResultNoLongerUntil = {
-  /**
-     * A year before the common era is negative.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-  /** A decade, century or millennium stated by one of its years. */
-  span: ExperienceSearchResultNoLongerUntilSpan;
-  circa: boolean;
-} | null;
-
-/**
  * Where the place is found only in a kind's section (ADR-0217 decision 7): which kind's, and what ended, as the section marks it. Nelson's Pillar is found under Dublin's Monuments & memorials, "Destroyed in 1966". Null on a place today's lists hold.
  */
 export type ExperienceSearchResultNoLonger = {
@@ -3969,7 +3879,7 @@ export type ExperienceSearchResultNoLonger = {
   /** How it stopped standing, where its source says. On a delisting from a list kept outside the catalogue (`kept_outside`), whether the list struck it off (`delisted`) or gave it under another entry (`dropped`: Château de Chambord, inside the Loire Valley since 2000, #2838); on any other kind a delisting is `dropped`, the record's removal, with no other entry behind it. */
   ending: ExperienceSearchResultNoLongerEnding;
   /** When it ended, to its precision; null where that is not known. */
-  until: ExperienceSearchResultNoLongerUntil;
+  until: EndDay | null;
   /** Whether a visit can be recorded: the place stood on a day since 1900 (ADR-0225 decision 44), which Old St. Peter's Basilica, demolished in 1505, did not. A membership's own end stops none (ADR-0225 decision 42). */
   tickable: boolean;
   /** Whether the kind's list is kept outside the catalogue (World Heritage): its section is headed "No longer listed", and "No longer there" otherwise. */
@@ -4704,6 +4614,25 @@ export interface PlacedRegion {
   parent_region_id: number | null;
 }
 
+export interface ReplacementPlace {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  /** When it first stood, null where that is not known. */
+  from: EndDay | null;
+  /** When it last stopped standing, null where it stands or the day is not known. */
+  until: EndDay | null;
+  /** The kind it is shown under, null where it is shown under none. */
+  kind_id: number | null;
+  /** The regions a link to it is built from (ADR-0042). */
+  regions: ExperienceRegionRef[];
+  /** Whether the caller may take the word off (DELETE /api/experiences/{id}/replaced-by/{successorId}): a curator whose scope reaches both places, or an admin. False for everyone else. */
+  may_remove: boolean;
+}
+
 /**
  * A decade, century or millennium stated by one of its years.
  */
@@ -4711,18 +4640,6 @@ export type PlaceTimeStoodItemFromSpan = typeof PlaceTimeStoodItemFromSpan[keyof
 
 
 export const PlaceTimeStoodItemFromSpan = {
-  decade: 'decade',
-  century: 'century',
-  millennium: 'millennium',
-} as const;
-
-/**
- * A decade, century or millennium stated by one of its years.
- */
-export type PlaceTimeStoodItemUntilSpan = typeof PlaceTimeStoodItemUntilSpan[keyof typeof PlaceTimeStoodItemUntilSpan] | null;
-
-
-export const PlaceTimeStoodItemUntilSpan = {
   decade: 'decade',
   century: 'century',
   millennium: 'millennium',
@@ -4755,18 +4672,6 @@ export const PlaceTimeSitedItemPeriodFromSpan = {
 } as const;
 
 /**
- * A decade, century or millennium stated by one of its years.
- */
-export type PlaceTimeSitedItemPeriodUntilSpan = typeof PlaceTimeSitedItemPeriodUntilSpan[keyof typeof PlaceTimeSitedItemPeriodUntilSpan] | null;
-
-
-export const PlaceTimeSitedItemPeriodUntilSpan = {
-  decade: 'decade',
-  century: 'century',
-  millennium: 'millennium',
-} as const;
-
-/**
  * How a standing period ended, where its source says.
  */
 export type PlaceTimeSitedItemPeriodEnding = typeof PlaceTimeSitedItemPeriodEnding[keyof typeof PlaceTimeSitedItemPeriodEnding] | null;
@@ -4787,18 +4692,6 @@ export type PlaceTimeUsedItemFromSpan = typeof PlaceTimeUsedItemFromSpan[keyof t
 
 
 export const PlaceTimeUsedItemFromSpan = {
-  decade: 'decade',
-  century: 'century',
-  millennium: 'millennium',
-} as const;
-
-/**
- * A decade, century or millennium stated by one of its years.
- */
-export type PlaceTimeUsedItemUntilSpan = typeof PlaceTimeUsedItemUntilSpan[keyof typeof PlaceTimeUsedItemUntilSpan] | null;
-
-
-export const PlaceTimeUsedItemUntilSpan = {
   decade: 'decade',
   century: 'century',
   millennium: 'millennium',
@@ -4843,18 +4736,6 @@ export const PlaceTimeRuinedItemFromSpan = {
 } as const;
 
 /**
- * A decade, century or millennium stated by one of its years.
- */
-export type PlaceTimeRuinedItemUntilSpan = typeof PlaceTimeRuinedItemUntilSpan[keyof typeof PlaceTimeRuinedItemUntilSpan] | null;
-
-
-export const PlaceTimeRuinedItemUntilSpan = {
-  decade: 'decade',
-  century: 'century',
-  millennium: 'millennium',
-} as const;
-
-/**
  * How a standing period ended, where its source says.
  */
 export type PlaceTimeRuinedItemEnding = typeof PlaceTimeRuinedItemEnding[keyof typeof PlaceTimeRuinedItemEnding] | null;
@@ -4881,18 +4762,6 @@ export const PlaceTimeSecularItemFromSpan = {
 } as const;
 
 /**
- * A decade, century or millennium stated by one of its years.
- */
-export type PlaceTimeSecularItemUntilSpan = typeof PlaceTimeSecularItemUntilSpan[keyof typeof PlaceTimeSecularItemUntilSpan] | null;
-
-
-export const PlaceTimeSecularItemUntilSpan = {
-  decade: 'decade',
-  century: 'century',
-  millennium: 'millennium',
-} as const;
-
-/**
  * How a standing period ended, where its source says.
  */
 export type PlaceTimeSecularItemEnding = typeof PlaceTimeSecularItemEnding[keyof typeof PlaceTimeSecularItemEnding] | null;
@@ -4913,18 +4782,6 @@ export type PlaceTimeKindsItemPeriodsItemFromSpan = typeof PlaceTimeKindsItemPer
 
 
 export const PlaceTimeKindsItemPeriodsItemFromSpan = {
-  decade: 'decade',
-  century: 'century',
-  millennium: 'millennium',
-} as const;
-
-/**
- * A decade, century or millennium stated by one of its years.
- */
-export type PlaceTimeKindsItemPeriodsItemUntilSpan = typeof PlaceTimeKindsItemPeriodsItemUntilSpan[keyof typeof PlaceTimeKindsItemPeriodsItemUntilSpan] | null;
-
-
-export const PlaceTimeKindsItemPeriodsItemUntilSpan = {
   decade: 'decade',
   century: 'century',
   millennium: 'millennium',
@@ -4963,29 +4820,12 @@ export type PlaceTimeStoodItemFrom = {
   opening: boolean;
 } | null;
 
-/**
- * When it ended; null on an open period and on one that ended on a day not known.
- */
-export type PlaceTimeStoodItemUntil = {
-  /**
-     * A year before the common era is negative.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-  /** A decade, century or millennium stated by one of its years. */
-  span: PlaceTimeStoodItemUntilSpan;
-  circa: boolean;
-} | null;
-
 export type PlaceTimeStoodItem = {
   /** When it began, to its precision; null where that is not known. */
   from: PlaceTimeStoodItemFrom;
   ended: boolean;
   /** When it ended; null on an open period and on one that ended on a day not known. */
-  until: PlaceTimeStoodItemUntil;
+  until: EndDay | null;
   /** How a standing period ended, where its source says. */
   ending: PlaceTimeStoodItemEnding;
 };
@@ -5009,29 +4849,12 @@ export type PlaceTimeSitedItemPeriodFrom = {
   opening: boolean;
 } | null;
 
-/**
- * When it ended; null on an open period and on one that ended on a day not known.
- */
-export type PlaceTimeSitedItemPeriodUntil = {
-  /**
-     * A year before the common era is negative.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-  /** A decade, century or millennium stated by one of its years. */
-  span: PlaceTimeSitedItemPeriodUntilSpan;
-  circa: boolean;
-} | null;
-
 export type PlaceTimeSitedItemPeriod = {
   /** When it began, to its precision; null where that is not known. */
   from: PlaceTimeSitedItemPeriodFrom;
   ended: boolean;
   /** When it ended; null on an open period and on one that ended on a day not known. */
-  until: PlaceTimeSitedItemPeriodUntil;
+  until: EndDay | null;
   /** How a standing period ended, where its source says. */
   ending: PlaceTimeSitedItemPeriodEnding;
 };
@@ -5065,29 +4888,12 @@ export type PlaceTimeUsedItemFrom = {
   opening: boolean;
 } | null;
 
-/**
- * When it ended; null on an open period and on one that ended on a day not known.
- */
-export type PlaceTimeUsedItemUntil = {
-  /**
-     * A year before the common era is negative.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-  /** A decade, century or millennium stated by one of its years. */
-  span: PlaceTimeUsedItemUntilSpan;
-  circa: boolean;
-} | null;
-
 export type PlaceTimeUsedItem = {
   /** When it began, to its precision; null where that is not known. */
   from: PlaceTimeUsedItemFrom;
   ended: boolean;
   /** When it ended; null on an open period and on one that ended on a day not known. */
-  until: PlaceTimeUsedItemUntil;
+  until: EndDay | null;
   /** How a standing period ended, where its source says. */
   ending: PlaceTimeUsedItemEnding;
   /**
@@ -5140,29 +4946,12 @@ export type PlaceTimeRuinedItemFrom = {
   opening: boolean;
 } | null;
 
-/**
- * When it ended; null on an open period and on one that ended on a day not known.
- */
-export type PlaceTimeRuinedItemUntil = {
-  /**
-     * A year before the common era is negative.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-  /** A decade, century or millennium stated by one of its years. */
-  span: PlaceTimeRuinedItemUntilSpan;
-  circa: boolean;
-} | null;
-
 export type PlaceTimeRuinedItem = {
   /** When it began, to its precision; null where that is not known. */
   from: PlaceTimeRuinedItemFrom;
   ended: boolean;
   /** When it ended; null on an open period and on one that ended on a day not known. */
-  until: PlaceTimeRuinedItemUntil;
+  until: EndDay | null;
   /** How a standing period ended, where its source says. */
   ending: PlaceTimeRuinedItemEnding;
 };
@@ -5186,29 +4975,12 @@ export type PlaceTimeSecularItemFrom = {
   opening: boolean;
 } | null;
 
-/**
- * When it ended; null on an open period and on one that ended on a day not known.
- */
-export type PlaceTimeSecularItemUntil = {
-  /**
-     * A year before the common era is negative.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-  /** A decade, century or millennium stated by one of its years. */
-  span: PlaceTimeSecularItemUntilSpan;
-  circa: boolean;
-} | null;
-
 export type PlaceTimeSecularItem = {
   /** When it began, to its precision; null where that is not known. */
   from: PlaceTimeSecularItemFrom;
   ended: boolean;
   /** When it ended; null on an open period and on one that ended on a day not known. */
-  until: PlaceTimeSecularItemUntil;
+  until: EndDay | null;
   /** How a standing period ended, where its source says. */
   ending: PlaceTimeSecularItemEnding;
 };
@@ -5232,29 +5004,12 @@ export type PlaceTimeKindsItemPeriodsItemFrom = {
   opening: boolean;
 } | null;
 
-/**
- * When it ended; null on an open period and on one that ended on a day not known.
- */
-export type PlaceTimeKindsItemPeriodsItemUntil = {
-  /**
-     * A year before the common era is negative.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-  /** A decade, century or millennium stated by one of its years. */
-  span: PlaceTimeKindsItemPeriodsItemUntilSpan;
-  circa: boolean;
-} | null;
-
 export type PlaceTimeKindsItemPeriodsItem = {
   /** When it began, to its precision; null where that is not known. */
   from: PlaceTimeKindsItemPeriodsItemFrom;
   ended: boolean;
   /** When it ended; null on an open period and on one that ended on a day not known. */
-  until: PlaceTimeKindsItemPeriodsItemUntil;
+  until: EndDay | null;
   /** How a standing period ended, where its source says. */
   ending: PlaceTimeKindsItemPeriodsItemEnding;
 };
@@ -5466,6 +5221,10 @@ export interface ExperienceDetail {
   lies_within: ExperienceDetailLiesWithinItem[];
   /** The places that lie within this one, by name (#2125): Palace Square holds the Alexander Column. None of them is counted in a "k of N". Only places a reader is shown. */
   holds_within: ExperienceDetailHoldsWithinItem[];
+  /** The places that stand where this one stood, by name (#3022): the Spire of Dublin where Nelson's Pillar stood. A visit to one is none to the other. Only places a reader is shown. */
+  replaced_by: ReplacementPlace[];
+  /** The places that stood where this one stands, by name (#3022): Nelson's Pillar, 1809 until 1966, for the Spire of Dublin. Only places a reader is shown. */
+  replaces: ReplacementPlace[];
   /** Whether the place is a square by one of its kinds, so what lies within it stands on it. */
   square: boolean;
   time: PlaceTime;
@@ -5703,35 +5462,6 @@ export const MadeDateSpan = {
 } as const;
 
 /**
- * A decade, century or millennium stated by one of its years.
- */
-export type MadeDateUntilSpan = typeof MadeDateUntilSpan[keyof typeof MadeDateUntilSpan] | null;
-
-
-export const MadeDateUntilSpan = {
-  decade: 'decade',
-  century: 'century',
-  millennium: 'millennium',
-} as const;
-
-/**
- * The last date, only where the source dates the work to a range: the Last Supper, 1494 to 1498.
- */
-export type MadeDateUntil = {
-  /**
-     * A year before the common era is negative.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-  /** A decade, century or millennium stated by one of its years. */
-  span: MadeDateUntilSpan;
-  circa: boolean;
-};
-
-/**
  * When the work was made, as precisely as its source states it (#2651): one date, or the first date of a range and its last (#3354). A range says neither how long the making took nor how sure the date is.
  */
 export interface MadeDate {
@@ -5747,7 +5477,7 @@ export interface MadeDate {
   span: MadeDateSpan;
   circa: boolean;
   /** The last date, only where the source dates the work to a range: the Last Supper, 1494 to 1498. */
-  until?: MadeDateUntil;
+  until?: EndDay;
 }
 
 /**
@@ -5870,42 +5600,13 @@ export const WorkLeftEnding = {
 } as const;
 
 /**
- * A decade, century or millennium stated by one of its years.
- */
-export type WorkLeftUntilSpan = typeof WorkLeftUntilSpan[keyof typeof WorkLeftUntilSpan] | null;
-
-
-export const WorkLeftUntilSpan = {
-  decade: 'decade',
-  century: 'century',
-  millennium: 'millennium',
-} as const;
-
-/**
- * When it left, to its precision.
- */
-export type WorkLeftUntil = {
-  /**
-     * A year before the common era is negative.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-  /** A decade, century or millennium stated by one of its years. */
-  span: WorkLeftUntilSpan;
-  circa: boolean;
-} | null;
-
-/**
  * When and how a work left the place (#2622).
  */
 export interface WorkLeft {
   /** How the work left, where its source says: moved to another place, stolen, lost (where it went is not known), or destroyed. */
   ending: WorkLeftEnding;
   /** When it left, to its precision. */
-  until: WorkLeftUntil;
+  until: EndDay | null;
   /** Whether seeing it here can be recorded: not where it left before 1900 (ADR-0225 decision 44). */
   tickable: boolean;
 }
@@ -12432,7 +12133,7 @@ export type PlacePartsWholesItem = {
 };
 
 /**
- * Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the place at some level (loop), a part of a whole the place is a part of too, or one in a kind the place stands in already.
+ * Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the place at some level (loop), a part of a whole the place is a part of too, or one in a kind the place stands in already. For what stands in the place's stead, one no reader is shown yet (waiting).
  */
 export type PlacePartsOfferedItemTaken = typeof PlacePartsOfferedItemTaken[keyof typeof PlacePartsOfferedItemTaken] | null;
 
@@ -12445,6 +12146,7 @@ export const PlacePartsOfferedItemTaken = {
   whole: 'whole',
   'one-whole': 'one-whole',
   kind: 'kind',
+  waiting: 'waiting',
 } as const;
 
 export type PlacePartsOfferedItem = {
@@ -12459,7 +12161,7 @@ export type PlacePartsOfferedItem = {
      * @nullable
      */
   near_name: string | null;
-  /** Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the place at some level (loop), a part of a whole the place is a part of too, or one in a kind the place stands in already. */
+  /** Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the place at some level (loop), a part of a whole the place is a part of too, or one in a kind the place stands in already. For what stands in the place's stead, one no reader is shown yet (waiting). */
   taken: PlacePartsOfferedItemTaken;
   /** A curator keeps it out of the whole: choosing it puts it back. */
   kept_out: boolean;
@@ -12556,10 +12258,11 @@ export const PartCandidatesRole = {
   whole: 'whole',
   line: 'line',
   same: 'same',
+  stead: 'stead',
 } as const;
 
 /**
- * Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the place at some level (loop), a part of a whole the place is a part of too, or one in a kind the place stands in already.
+ * Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the place at some level (loop), a part of a whole the place is a part of too, or one in a kind the place stands in already. For what stands in the place's stead, one no reader is shown yet (waiting).
  */
 export type PartCandidatesCandidatesItemTaken = typeof PartCandidatesCandidatesItemTaken[keyof typeof PartCandidatesCandidatesItemTaken] | null;
 
@@ -12572,6 +12275,7 @@ export const PartCandidatesCandidatesItemTaken = {
   whole: 'whole',
   'one-whole': 'one-whole',
   kind: 'kind',
+  waiting: 'waiting',
 } as const;
 
 export type PartCandidatesCandidatesItem = {
@@ -12586,7 +12290,7 @@ export type PartCandidatesCandidatesItem = {
      * @nullable
      */
   near_name: string | null;
-  /** Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the place at some level (loop), a part of a whole the place is a part of too, or one in a kind the place stands in already. */
+  /** Why it cannot be chosen: the place itself, a part (or whole) already (for a list line, a place that holds a line of the list already), a whole of the place at some level, or a place readers are offered outside the caller's scope. A place no reader is offered is listed only in scope. For the same place, a place shown only by its parts (whole), which is never merged, a whole or a part of the place at some level (loop), a part of a whole the place is a part of too, or one in a kind the place stands in already. For what stands in the place's stead, one no reader is shown yet (waiting). */
   taken: PartCandidatesCandidatesItemTaken;
   /** A curator keeps it out of the whole: choosing it puts it back. */
   kept_out: boolean;
@@ -12600,7 +12304,7 @@ export type PartCandidatesCandidatesItem = {
 };
 
 /**
- * Places a curator may add as a part of a place, or wholes to add it to, nearest first (#2118); or the place it is the same place as (#2126).
+ * Places a curator may add as a part of a place, or wholes to add it to, nearest first (#2118); or the place it is the same place as (#2126), or that stands in its stead (#3022).
  */
 export interface PartCandidates {
   /**
@@ -12844,6 +12548,24 @@ export interface LiesWithinRefused {
      * @maximum 9007199254740991
      */
   outerId: number;
+}
+
+/**
+ * A curator's word on what stands where a place stood, said on both cards or taken off both (#3022).
+ */
+export interface SuccessorAnswered {
+  /**
+     * The place that stood.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  goneId: number;
+  /**
+     * The place that stands in its stead.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  successorId: number;
 }
 
 export type SeriesCandidatesCandidatesItem = {
@@ -14223,6 +13945,8 @@ export const CurationLogEntryAction = {
   portrait_changed: 'portrait_changed',
   work_placed: 'work_placed',
   work_taken_off: 'work_taken_off',
+  successor_stated: 'successor_stated',
+  successor_removed: 'successor_removed',
 } as const;
 
 /**
@@ -16388,6 +16112,7 @@ export const GetExperiencesByIdPartCandidatesRole = {
   whole: 'whole',
   line: 'line',
   same: 'same',
+  stead: 'stead',
 } as const;
 
 export type GetExperiencesByIdPartItemsByRecordIdPreviewParams = {
@@ -22894,6 +22619,60 @@ export const postExperiencesByIdLiesWithinByOuterIdRefuse = async (id: number,
   {
     ...options,
     method: 'POST'
+
+
+  }
+);}
+
+
+
+export const getPostExperiencesByIdReplacedByBySuccessorIdUrl = (id: number,
+    successorId: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/replaced-by/${encodeURIComponent(String(successorId))}`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Say which place stands where this one stood
+ */
+export const postExperiencesByIdReplacedByBySuccessorId = async (id: number,
+    successorId: number, options?: Parameters<typeof apiFetch>[1]): Promise<SuccessorAnswered> => {
+
+  return apiFetch<SuccessorAnswered>(getPostExperiencesByIdReplacedByBySuccessorIdUrl(id,successorId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export const getDeleteExperiencesByIdReplacedByBySuccessorIdUrl = (id: number,
+    successorId: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/replaced-by/${encodeURIComponent(String(successorId))}`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Take off the word that another place stands where this one stood
+ */
+export const deleteExperiencesByIdReplacedByBySuccessorId = async (id: number,
+    successorId: number, options?: Parameters<typeof apiFetch>[1]): Promise<SuccessorAnswered> => {
+
+  return apiFetch<SuccessorAnswered>(getDeleteExperiencesByIdReplacedByBySuccessorIdUrl(id,successorId),
+  {
+    ...options,
+    method: 'DELETE'
 
 
   }

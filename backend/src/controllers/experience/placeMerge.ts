@@ -4,8 +4,8 @@
  *
  * A merge folds one place into another in one transaction, under both places'
  * locks taken in the place order (`lockTwoExperiences`): the folded place's
- * memberships, work links, changeset rows, answers and part-of relations
- * (ADR-0100 decision 4) move to the survivor, a World Heritage list line
+ * memberships, work links, changeset rows, answers, part-of relations
+ * (ADR-0100 decision 4) and what it is to other places (#3022) move to the survivor, a World Heritage list line
  * among them, so the site's next run finds its component on the survivor
  * (#2652). A link both
  * hold is folded into the survivor's, and every traveller's visit is
@@ -54,6 +54,7 @@ import { reopenSeriesQuestionOfMerge } from '../../db/seriesQuestionWriter.js';
 import { reopenSeparationsUndoneBy } from './separationReopening.js';
 import { moveViewChoices } from './viewChoices.js';
 import { foldLinks, moveLinks, unfoldLinks, type FoldedLinks } from './workWriter.js';
+import { moveRelations, type MovedRelations } from '../../db/relationWriter.js';
 import { shareViewTrees } from '../../db/regionWriter.js';
 import { foldVisits, unfoldVisits, type ReconciledVisits } from '../../db/visitWriter.js';
 
@@ -91,6 +92,8 @@ export interface MergeRecord {
    * instead (`parts`), which moved with the folded place's own records.
    */
   wholeRecords?: number[];
+  /** What the folded place was to other places (#3022): Old St. Peter's, replaced by the basilica. */
+  relations?: MovedRelations;
   /**
    * What the survivor showed where it held no kind's record (#3350): the
    * records the merge brought it name and picture it from then on, and once
@@ -287,10 +290,11 @@ async function moveEverything(client: PoolClient, folded: LockedExperience, surv
   const assignments = await moveManualAssignments(client, folded.id, survivor.id);
   const viewChoices = await moveViewChoices(client, folded, survivor);
   const wholeRecords = await moveWholeRecords(client, folded, survivor);
+  const relations = await moveRelations(client, folded, survivor);
   const visits = await foldVisits(client, folded.id, survivor.id);
   return {
     memberships, links, foldedLinks, changes, heldDecisions, conflictDecisions, rejections,
-    assignments, viewChoices, wholeRecords, visits,
+    assignments, viewChoices, wholeRecords, relations, visits,
     ...(shownBefore ? { shownBefore } : {}),
   };
 }
@@ -492,6 +496,7 @@ async function moveEverythingBack(
   await moveManualAssignments(client, survivor.id, folded.id, record.assignments ?? []);
   await moveViewChoices(client, survivor, folded, record.viewChoices ?? []);
   await moveWholeRecords(client, survivor, folded, record.wholeRecords ?? []);
+  await moveRelations(client, survivor, folded, record.relations ?? { from: [], to: [], exchanged: [] });
   if (record.shownBefore) await showAgain(client, survivor, record.shownBefore);
   // Whichever of the two is a component part again is named and placed for its
   // line: while the merge stood, the site's run may have renamed or moved it,

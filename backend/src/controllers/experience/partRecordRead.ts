@@ -51,6 +51,7 @@ import { listingsOfRecords } from '../../db/listingWriter.js';
 import { lineDates, siteJoinedOf } from './partListingDates.js';
 import { ownPartSql, shownNameSql, standingMergeOntoSql } from '../../db/placeWholes.js';
 import { likeParam } from './reviewQueueKeys.js';
+import { placeInSentence } from '@tyr/shared/commemorates';
 
 /** How far, in metres, the search offers a place near a whole's parts with no name asked. */
 const NEAR_PARTS_M = 1000;
@@ -159,6 +160,12 @@ async function requirePlaceScope(id: number, caller: Express.User): Promise<stri
   const { permitted } = await resolveExperienceScope(caller.id, caller.role, id, 'place');
   if (!permitted) throw createError('You do not have curator permissions for this experience', 403);
   return found.rows[0].name;
+}
+
+/** What stood before or after a place is said on both cards, so nothing is offered to pick for one no reader is shown (#3022). */
+async function requireOffered(id: number, name: string): Promise<void> {
+  const offered = await pool.query(`SELECT 1 FROM experiences e WHERE e.id = $1 AND ${placeOrPartOfferedSql('e')}`, [id]);
+  if (offered.rowCount === 0) throw createError(`${placeInSentence(name, 'start')} is not shown to readers yet. Publish it first.`, 409);
 }
 
 interface PairRow {
@@ -317,6 +324,36 @@ async function offeredParts(id: number, caller: Express.User): Promise<PartCandi
   return read.rows.map(candidateOf);
 }
 
+/** Why the candidate `c` of a search for the place `$1` cannot be chosen, as SQL: null where it can. */
+function takenSql(role: z.output<typeof partCandidatesQuerySchema>['role'], already: string, asked: CallerParams): string {
+  // Offered to readers but outside the caller's scope: the write asks the
+  // caller's scope over both places, so it cannot be chosen.
+  const outside = `WHEN NOT ${inScopeSql('c', asked)} THEN 'scope'`;
+  if (role === 'stead') {
+    // The place in this one's stead (#3022): both cards name the other, so each is a place readers are shown.
+    return `CASE WHEN c.id = $1 THEN 'self' WHEN ${already} THEN 'already' ${outside}
+                 WHEN NOT ${placeOrPartOfferedSql('c')} THEN 'waiting' END`;
+  }
+  if (role === 'same') {
+    // The place the series answer merges with (#2126): what the merge refuses is
+    // said before it is chosen (`mergePlaces`, `partsBarMerge`): a serial object
+    // (`place_is_whole()`), a whole or a part of the place at some level, a part
+    // of a whole the place is a part of too, and one in a kind the place stands
+    // in, which one place cannot hold twice.
+    return `CASE WHEN c.id = $1 THEN 'self'
+                 WHEN place_is_whole(c.id) THEN 'whole'
+                 WHEN ${ownPartSql('$1', 'c.id')} THEN 'loop'
+                 WHEN ${sharesAWholeSql('$1', 'c.id')} THEN 'one-whole'
+                 WHEN EXISTS (SELECT 1 FROM ${MEMBERSHIPS} theirs JOIN ${MEMBERSHIPS} own ON own.kind_id = theirs.kind_id
+                               WHERE theirs.experience_id = c.id AND own.experience_id = $1) THEN 'kind'
+                 ${outside} END`;
+  }
+  return `CASE WHEN c.id = $1 THEN 'self'
+               WHEN ${already} THEN 'already'
+               WHEN c.id IN (SELECT id FROM related) THEN 'loop'
+               ${outside} END`;
+}
+
 /** Another whole the candidate `c` is a part of, besides the place `self`, that the caller may be shown. */
 function alsoPartOfSql(c: string, self: string, asked: CallerParams): string {
   return `(SELECT other.name FROM experience_parts prt JOIN experiences other ON other.id = prt.whole_id
@@ -353,8 +390,11 @@ export async function findPartCandidates(
     caller: Express.User;
   },
 ): Promise<PartCandidates> {
-  await requirePlaceScope(id, caller);
+  const name = await requirePlaceScope(id, caller);
+  if (role === 'stead') await requireOffered(id, name);
   const asPart = role !== 'whole';
+  // The two searches for a place that becomes no part: nothing is said of parts there.
+  const besidesParts = role === 'same' || role === 'stead';
   // The whole and the part of each candidate pair, as SQL over the place ($1)
   // and the candidate (c.id).
   const [whole, part] = asPart ? ['$1::int', 'c.id'] : ['c.id', '$1::int'];
@@ -367,28 +407,13 @@ export async function findPartCandidates(
     already = `EXISTS (SELECT 1 FROM ${MEMBERSHIPS} ln WHERE ln.whole_id = $1 AND ln.experience_id = c.id AND ${componentRecordSql('ln')})`;
   } else if (role === 'same') {
     already = 'FALSE';
+  } else if (role === 'stead') {
+    already = `EXISTS (SELECT 1 FROM experience_relations rel WHERE rel.relation = 'replaced_by' AND rel.state = 'standing'
+                         AND (rel.from_id, rel.to_id) IN (($1::int, c.id), (c.id, $1::int)))`;
   }
   // $4 is the caller, $6 whether the caller is an admin.
   const asked: CallerParams = { user: '$4', admin: '$6::boolean' };
-  // The place the series answer merges with (#2126): what the merge refuses is
-  // said before it is chosen (`mergePlaces`, `partsBarMerge`): a serial object
-  // (`place_is_whole()`), a whole or a part of the place at some level, a part
-  // of a whole the place is a part of too, and one in a kind the place stands
-  // in, which one place cannot hold twice.
-  const taken = role === 'same'
-    ? `CASE WHEN c.id = $1 THEN 'self'
-            WHEN place_is_whole(c.id) THEN 'whole'
-            WHEN ${ownPartSql('$1', 'c.id')} THEN 'loop'
-            WHEN ${sharesAWholeSql('$1', 'c.id')} THEN 'one-whole'
-            WHEN EXISTS (SELECT 1 FROM ${MEMBERSHIPS} theirs JOIN ${MEMBERSHIPS} own ON own.kind_id = theirs.kind_id
-                          WHERE theirs.experience_id = c.id AND own.experience_id = $1) THEN 'kind'
-            WHEN NOT ${inScopeSql('c', asked)} THEN 'scope' END`
-    : `CASE WHEN c.id = $1 THEN 'self'
-            WHEN ${already} THEN 'already'
-            WHEN c.id IN (SELECT id FROM related) THEN 'loop'
-            -- Offered to readers but outside the caller's scope: the write
-            -- asks the caller's scope over both places, so it cannot be chosen.
-            WHEN NOT ${inScopeSql('c', asked)} THEN 'scope' END`;
+  const taken = takenSql(role, already, asked);
   const result = await pool.query<CandidateRow>(
     `WITH RECURSIVE anchors AS (
        -- What a distance is measured from: the whole's parts the caller may be
@@ -466,7 +491,7 @@ export async function findPartCandidates(
      )
      SELECT ${partPlaceSql('c', '$1')} AS place,
             round(f.distance_m)::int AS distance_m, f.near_name, ${taken} AS taken,
-            ${role === 'same' ? 'false' : `EXISTS (SELECT 1 FROM ${MEMBERSHIPS} word
+            ${besidesParts ? 'false' : `EXISTS (SELECT 1 FROM ${MEMBERSHIPS} word
                      WHERE word.source_id = ${CURATOR_SOURCE_ID} AND word.admission = 'refused'
                        AND word.whole_id = ${whole} AND word.experience_id = ${part})`} AS kept_out,
             CASE WHEN $2::boolean AND $7::boolean THEN ${alsoPartOfSql('c', '$1', asked)} END AS also_part_of,
@@ -475,7 +500,7 @@ export async function findPartCandidates(
                                      WHERE sq.experience_id = $1 AND c.id = ANY(sq.offered_ids)) AS named_part
        FROM found f JOIN experiences c ON c.id = f.id
       ORDER BY f.distance_m NULLS LAST, c.name, c.id`,
-    [id, asPart, q ? likeParam(q) : null, caller.id, asPart ? NEAR_PARTS_M : NEAR_WHOLES_M, caller.role === 'admin', role !== 'same'],
+    [id, asPart, q ? likeParam(q) : null, caller.id, asPart ? NEAR_PARTS_M : NEAR_WHOLES_M, caller.role === 'admin', !besidesParts],
   );
   return { experienceId: id, role, near: !q, candidates: result.rows.map(candidateOf) };
 }

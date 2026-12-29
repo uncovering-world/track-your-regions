@@ -615,6 +615,12 @@ export const LiesWithinRefused = z.strictObject({
 );
 export type LiesWithinRefused = z.infer<typeof LiesWithinRefused>;
 
+export const SuccessorAnswered = z.strictObject({
+  goneId: z.number().int().describe('The place that stood.'),
+  successorId: z.number().int().describe('The place that stands in its stead.'),
+}).describe('A curator\'s word on what stands where a place stood, said on both cards or taken off both (#3022).');
+export type SuccessorAnswered = z.infer<typeof SuccessorAnswered>;
+
 export const ViewSuggestions = z.strictObject({
   configured: z.boolean().describe('Whether this deployment asks Jev at all. False: no suggestion, nothing else changes.'),
   suggestions: z.array(z.strictObject({
