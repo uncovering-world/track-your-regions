@@ -69,6 +69,7 @@ vi.mock('./shared/lazyVisitTrips', () => ({ LazyVisitDateLine: ({ at }: { at: nu
 vi.mock('./shared/lazyCurationDialogs', () => ({ LazyAddExperienceDialog: ({ open }: { open: boolean }) => (open ? <div>Add dialog</div> : null) }));
 
 import { ExperienceList } from './ExperienceList';
+import { AWAY_MS } from './ExperienceList/useReading';
 
 // The list is virtualised and the test DOM has no layout: a height mounts its rows.
 const real = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetHeight');
@@ -481,7 +482,7 @@ describe('choosing what to list', () => {
         act(() => reader.moveMap(at(20)));
         expect(listed()).toEqual([1, 2]);
 
-        fireEvent.click(screen.getByRole('button', { name: 'List the 3 on it' }));
+        fireEvent.click(screen.getByRole('button', { name: 'List the 3 on the map' }));
         expect(listed()).toEqual([3, 4, 5]);
         act(() => reader.moveMap(at(10)));
         expect(listed()).toEqual([1, 2]);
@@ -519,6 +520,49 @@ describe('choosing what to list', () => {
       expect(line()).toBe('These places are off the map');
     });
 
+    it('is the map’s again once its reader has stayed away, and not while they only look up at the map', () => {
+      vi.useFakeTimers();
+      try {
+        showAt(TWO_TOWNS, at(20));
+        const list = document.querySelector('[data-place]')!.closest('[tabindex="-1"]')!;
+        const leave = () => { fireEvent.pointerLeave(list); fireEvent.pointerOut(list, { relatedTarget: document.body }); };
+        fireEvent.pointerOver(list);
+        fireEvent.pointerDown(list);
+        // Under the pointer it is read for as long as that stays.
+        act(() => { vi.advanceTimersByTime(AWAY_MS * 2); });
+        act(() => reader.moveMap(at(10)));
+        expect(listed()).toEqual([3, 4, 5]);
+        leave();
+        act(() => { vi.advanceTimersByTime(AWAY_MS - 1); });
+        act(() => reader.moveMap({ ...at(10), zoom: 13 }));
+        expect(listed()).toEqual([3, 4, 5]);
+        // It changes with the map, never by itself.
+        act(() => { vi.advanceTimersByTime(1); });
+        expect(listed()).toEqual([3, 4, 5]);
+        act(() => reader.moveMap(at(10)));
+        expect(listed()).toEqual([1, 2]);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it('is the map’s again ten seconds after the last key of a reader with no pointer on it', () => {
+      vi.useFakeTimers();
+      try {
+        showAt(TWO_TOWNS, at(20));
+        const list = document.querySelector('[data-place]')!.closest('[tabindex="-1"]')!;
+        fireEvent.keyUp(list, { key: 'Tab' });
+        act(() => { vi.advanceTimersByTime(AWAY_MS - 1); });
+        act(() => reader.moveMap(at(10)));
+        expect(listed()).toEqual([3, 4, 5]);
+        act(() => { vi.advanceTimersByTime(1); });
+        act(() => reader.moveMap({ ...at(10), zoom: 13 }));
+        expect(listed()).toEqual([1, 2]);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
     it('says its places are off the map, and offers the way back to them and what the map shows', () => {
       reader.showView.mockClear();
       showAt(TWO_TOWNS, at(20));
@@ -527,7 +571,7 @@ describe('choosing what to list', () => {
       expect(screen.getByRole('status')).toHaveTextContent('These places are off the map');
       fireEvent.click(screen.getByRole('button', { name: 'Go back to them' }));
       expect(reader.showView).toHaveBeenCalledWith(at(20));
-      fireEvent.click(screen.getByRole('button', { name: 'List the 2 on it' }));
+      fireEvent.click(screen.getByRole('button', { name: 'List the 2 on the map' }));
       expect(listed()).toEqual([1, 2]);
       expect(screen.getByRole('status')).toHaveTextContent('2 of 5 places on the map');
     });

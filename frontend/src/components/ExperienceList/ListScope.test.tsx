@@ -10,7 +10,7 @@ const at = (over: Partial<Parameters<typeof ListScope>[0]>) =>
 describe('ListScope', () => {
   it('offers a single place on the moved map in words', () => {
     at({ waiting: { onMap: 1, isAway: false, onCatchUp: vi.fn() } });
-    expect(screen.getByRole('button', { name: 'List the one on it' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'List the one on the map' })).toBeInTheDocument();
   });
 
   it.each([
