@@ -2998,7 +2998,7 @@ CREATE TABLE IF NOT EXISTS experience_curation_log (
 -- schema change and not a code-only one.
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_action_check;
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_action_check
-    CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered', 'time_proposal_answered', 'closure_changed', 'season_changed', 'admission_changed', 'series_question_answered', 'series_question_taken_back', 'border_answered', 'past_position_changed', 'ruin_changed', 'worship_changed', 'portrait_changed', 'work_placed', 'work_taken_off'));
+    CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered', 'time_proposal_answered', 'closure_changed', 'season_changed', 'admission_changed', 'series_question_answered', 'series_question_taken_back', 'border_answered', 'past_position_changed', 'ruin_changed', 'worship_changed', 'portrait_changed', 'work_placed', 'work_taken_off', 'successor_stated', 'successor_removed'));
 
 -- Who acted, and the acts the catalogue takes in its own name, are db/init/02-gate.sql's.
 ALTER TABLE experience_curation_log ALTER COLUMN curator_id DROP NOT NULL;
@@ -6253,15 +6253,14 @@ CREATE TABLE IF NOT EXISTS experience_relations (
     -- visit to the place a visit to the type (Noratus cemetery, the field of khachkars). A proposed pair
     -- starts as can_be_seen; one_of_them is only a curator's answer (ADR-0218 d9, ADR-0224 d1).
     strength           varchar(12) CONSTRAINT experience_relations_strength_check CHECK (strength IN ('one_of_them', 'can_be_seen')),
-    -- proposed: waits for a curator (every replica_of and replaced_by; a held_at from a gated source on
+    -- proposed: waits for a curator (every replica_of and replaced_by a source states; a held_at from a gated source on
     -- a record readers see); standing: a reader sees it (passed unasked, or answered yes); refused: a
     -- curator's no, remembered so the pair is not proposed again (ADR-0053 pattern).
     state              varchar(10) NOT NULL DEFAULT 'proposed'
                        CONSTRAINT experience_relations_state_check CHECK (state IN ('proposed', 'standing', 'refused')),
     -- Who proposed it: the source whose pass read it (a Wikidata statements pass: the Gion Matsuri's P276
-    -- Yasaka Shrine; Nelson's Pillar's P167), or the class object's own source for its instances' places. Never
-    -- 11: a curator answers a source's proposal and does not enter a relation from
-    -- nothing — no card edit adds one today, so none is a kept curator edit.
+    -- Yasaka Shrine; Old St. Peter's Basilica's P167), or the class object's own source for its instances' places.
+    -- 11 on a 'replaced_by' alone, which a curator states by hand (ADR-0351).
     source_id          integer NOT NULL CONSTRAINT experience_relations_source_id_fkey REFERENCES experience_sources(id),
     -- The statement read, where a statement proposed it: P276 (location), P167 (structure replaced by),
     -- P1398 (structure replaces), P144 (based on), P31 (instance of) for an instance's place. Shown on
@@ -6292,7 +6291,8 @@ CREATE TABLE IF NOT EXISTS experience_relations (
     CONSTRAINT experience_relations_not_itself CHECK (from_id IS DISTINCT FROM to_id),
     CONSTRAINT experience_relations_strength_of_met_at CHECK ((relation = 'met_at') = (strength IS NOT NULL)),
     CONSTRAINT experience_relations_one_of_them_answered CHECK (strength IS DISTINCT FROM 'one_of_them' OR decided_at IS NOT NULL),
-    CONSTRAINT experience_relations_from_a_source CHECK (source_id <> 11),
+    -- What replaced a place a curator may state with no source behind it (ADR-0351): Nelson's Pillar and the Spire of Dublin.
+    CONSTRAINT experience_relations_from_a_source CHECK (source_id <> 11 OR (relation = 'replaced_by' AND decided_at IS NOT NULL)),
     CONSTRAINT experience_relations_refused_state CHECK ((state = 'refused') = (refused_at IS NOT NULL)),
     CONSTRAINT experience_relations_proposed_unanswered CHECK (state <> 'proposed' OR decided_at IS NULL),
     CONSTRAINT experience_relations_decided_pair CHECK (decided_by IS NULL OR decided_at IS NOT NULL),
