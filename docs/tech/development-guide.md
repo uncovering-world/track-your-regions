@@ -1292,12 +1292,15 @@ below it, folded (#3372). `.github/PULL_REQUEST_TEMPLATE.md` has the sections in
 - It names no file, function, table or commit, and no number of an issue or a decision record. Where one
   helps, a few words say what it is and link to it: "the wish to delete an account", with the link on the words.
 - It holds no abbreviation, no word of our own and none of a programmer's day. The dev stack is "the test
-  server", a sync run "an update", and "merge" is left out. Where a word cannot be avoided, the text explains
+  server", a sync run "an update", an issue "a task", and "merge" is left out. Where a word cannot be avoided, the text explains
   it at once: "A curator is a person who checks the facts we show about places."
 - Simple is not vague. The title and *What changes* say what was done and why, not the effect alone, and who
   did it. "Get new dates from Wikidata again" fits five different changes. "Make World Heritage dates work with
   Wikidata's new search service" fits one. A detail stays, in plain words, where a reader without
   it would picture another change. Every other detail goes below the fold.
+- Each sentence shows whether it tells of before or of now. "The Theatre of Marcellus was among those left out"
+  reads as if it still is, and "until now the list left out the Theatre of Marcellus" does not.
+- It names what it speaks of. "The page" and "the houses" say nothing to somebody who has not seen them.
 - Its sentences follow the rules of `docs/tech/interface-writing.md`.
 - The title keeps the same rule. It says the result, as an order: "Let a person ask for their account to be
   deleted".
@@ -1322,7 +1325,7 @@ and a tick are no answers. What a hook or CI checks is not asked.
 **Two things hold the form.** `/pr-create` runs both before it opens a pull request:
 
 - `node scripts/pr-description.mjs <file> --title "<title>"` checks what a script can: the sections and the
-  answers are there, the first part keeps its length and names nothing from the code. It compares the branch with `origin/main`
+  answers are there, the first part keeps its length, names nothing from the code, and holds none of a few phrases of a programmer's day, such as "the issue" or "before the merge". It compares the branch with `origin/main`
   (`--base` names another) and asks for *What it did to the lists* where a kind moved or a rule may have changed, and for *Screenshots*
   where a file a screen is drawn from changed. Where pictures are shown, it asks what the design skills said (§ The screen is checked before the pull request). A contribution by hand
   is not held up by it, since no check on GitHub runs it.
