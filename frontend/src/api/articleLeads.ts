@@ -5,11 +5,11 @@
  * Read when the card opens; the server keeps each article's sentences for a day.
  */
 
-import { getExperiencesReviewArticleLeads } from './client.generated';
+import { getExperiencesReviewArticleLeads } from './curatorClient.generated';
 
 // What the call answers is declared once, as a backend schema (ADR-0066).
-export type { ReviewArticleLeadsLeadsItem as ArticleLead } from './client.generated';
-import type { ReviewArticleLeadsLeadsItem } from './client.generated';
+export type { ReviewArticleLeadsLeadsItem as ArticleLead } from './curatorClient.generated';
+import type { ReviewArticleLeadsLeadsItem } from './curatorClient.generated';
 
 /** The place's article and its first two sentences, or null where it has none the server could read. */
 export async function fetchArticleLead(placeId: number): Promise<ReviewArticleLeadsLeadsItem | null> {

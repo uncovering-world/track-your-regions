@@ -2,9 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { API_URL, ApiError, apiFetch, setAccessToken } from './fetchUtils';
 import { readSignUpLink } from './auth';
 import { fetchImageViaProxy } from './admin';
+import { getUsersMeExportCsv } from './client.generated';
 import {
-  getExperiencesReviewQueue, getUsersMeExportCsv, postExperiencesReviewAnswer, putExperiencesReviewSetAsideBySyncLogId,
-} from './client.generated';
+  getExperiencesReviewQueue,
+  postExperiencesReviewAnswer,
+  putExperiencesReviewSetAsideBySyncLogId,
+} from './curatorClient.generated';
 
 /**
  * `apiFetch` is the one fetch the generated client calls (ADR-0073). A call

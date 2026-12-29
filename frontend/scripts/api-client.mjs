@@ -2,7 +2,7 @@
 /**
  * Generate the web's API client from the OpenAPI document (ADR-0073).
  *
- *   node scripts/api-client.mjs           write src/api/client.generated.ts and adminClient.generated.ts
+ *   node scripts/api-client.mjs           write the three clients of CLIENTS
  *   node scripts/api-client.mjs --check   exit 1 when a committed file is not what the document generates
  *
  * Orval renders one plain `fetch` function per operation, with its path and
@@ -15,7 +15,8 @@
  * own, `adminClient.generated.ts`, which only the admin screens' modules
  * import (`src/api/admin/`): Rollup keeps every export something imports in
  * the chunk of the module that defines it, so in one module every admin
- * endpoint would load on every visitor's page (#1850).
+ * endpoint would load on every visitor's page (#1850). The curator's operations
+ * (`x-access: curator`) are in `curatorClient.generated.ts` for the same reason.
  *
  * Orval writes the mutator's import relative to the file it generates, so the
  * check generates beside each committed file, under a scratch name, compares,
@@ -27,18 +28,29 @@ import { fileURLToPath } from 'node:url';
 import { generate } from 'orval';
 
 const frontend = join(dirname(fileURLToPath(import.meta.url)), '..');
+const isCurators = operation => operation['x-access'] === 'curator';
+
 /** Each generated module: the file, its scratch name for the check, and the operations it holds. */
 export const CLIENTS = [
-  { file: 'src/api/client.generated.ts', scratch: 'src/api/client.check.generated.ts', filters: { mode: 'exclude', tags: ['admin'] } },
-  { file: 'src/api/adminClient.generated.ts', scratch: 'src/api/adminClient.check.generated.ts', filters: { mode: 'include', tags: ['admin'] } },
+  { file: 'src/api/client.generated.ts', scratch: 'src/api/client.check.generated.ts', filters: { mode: 'exclude', tags: ['admin'] }, holds: operation => !isCurators(operation) },
+  { file: 'src/api/curatorClient.generated.ts', scratch: 'src/api/curatorClient.check.generated.ts', filters: { mode: 'exclude', tags: ['admin'] }, holds: isCurators },
+  { file: 'src/api/adminClient.generated.ts', scratch: 'src/api/adminClient.check.generated.ts', filters: { mode: 'include', tags: ['admin'] }, holds: () => true },
 ];
 
 /** Orval logs a failed generation and resolves; this makes it fail the command. */
 const THROW = { throwOnError: true };
 
-function options(target, filters) {
+/** The document with the operations of one client alone. */
+const keeping = holds => document => ({
+  ...document,
+  paths: Object.fromEntries(Object.entries(document.paths)
+    .map(([path, item]) => [path, Object.fromEntries(Object.entries(item).filter(([, operation]) => !operation.operationId || holds(operation)))])
+    .filter(([, item]) => Object.values(item).some(operation => operation.operationId))),
+});
+
+function options(target, { filters, holds }) {
   return {
-    input: { target: '../packages/shared/src/openapi.generated.json', filters },
+    input: { target: '../packages/shared/src/openapi.generated.json', filters, override: { transformer: keeping(holds) } },
     output: {
       target,
       mode: 'single',
@@ -57,7 +69,7 @@ function options(target, filters) {
 
 async function main() {
   if (!process.argv.includes('--check')) {
-    for (const client of CLIENTS) await generate(options(client.file, client.filters), frontend, THROW);
+    for (const client of CLIENTS) await generate(options(client.file, client), frontend, THROW);
     return 0;
   }
   let stale = 0;
@@ -66,7 +78,7 @@ async function main() {
     // it goes before a new one is written.
     rmSync(join(frontend, client.scratch), { force: true });
     try {
-      await generate(options(client.scratch, client.filters), frontend, THROW);
+      await generate(options(client.scratch, client), frontend, THROW);
       const generated = readFileSync(join(frontend, client.scratch), 'utf8');
       let committed = '';
       try { committed = readFileSync(join(frontend, client.file), 'utf8'); } catch { /* reported below */ }

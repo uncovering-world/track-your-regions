@@ -6,11 +6,14 @@
  */
 
 import {
-  getExperiencesByIdPastPositions, postExperiencesByIdPastPositions,
-  type ClosuresChanged, type PastPositionChangeBody, type PlacePastPositions,
-} from './client.generated';
+  getExperiencesByIdPastPositions,
+  postExperiencesByIdPastPositions,
+  type ClosuresChanged,
+  type PastPositionChangeBody,
+  type PlacePastPositions,
+} from './curatorClient.generated';
 
-export type { PastPosition, PastPositionChangeBody, PastSite, PlacePastPositions } from './client.generated';
+export type { PastPosition, PastPositionChangeBody, PastSite, PlacePastPositions } from './curatorClient.generated';
 
 /** The place's past positions, in time order, each with the region its site lies in and whose word it is. */
 export async function fetchPastPositions(experienceId: number): Promise<PlacePastPositions> {
