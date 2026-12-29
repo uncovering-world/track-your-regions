@@ -183,6 +183,10 @@ The relief is 512-pixel WebP tiles, and the names are vector tiles, both of zoom
 draws the last of them larger beyond that (ADR-0315). From zoom 6 the relief holds no line, since the
 water's edges and the rivers are lines of the names' file there (ADR-0346). They hold public data only: ETOPO 2022 (NOAA, CC0) and Natural Earth (public domain).
 
+A relief tile is drawn with a margin, so that the light and the shores at its edge match its neighbour's. At the
+180th meridian the neighbour is the other side of the world, and its land is drawn into the margin too:
+without it the picture has a shore there, a line across Chukotka.
+
 The names are made in `names/`, in the same way and by the same workflow, in a minute: `build.sh` takes
 Natural Earth's outlines (`names.py`), finds the line each name lies on (`spots.mts`, by the backend's own
 `nameSpots`) and writes the tiles, with the water's lines. Their release is named after the file itself, and a new one is
