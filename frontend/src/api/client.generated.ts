@@ -13204,8 +13204,8 @@ export type WorkCandidatesItems = ({
      * @nullable
      */
   description: string | null;
-  /** Why it cannot be added: a person or an animal, or a page that lists what shares a name. Only for an item asked for by its id. */
-  notWork: 'living' | 'namesakes' | null;
+  /** Why it cannot be added: a person or an animal, a page that lists what shares a name, or a museum, a company or a band. Only for an item asked for by its id. */
+  notWork: 'living' | 'namesakes' | 'body' | null;
 })[] | null;
 
 /**

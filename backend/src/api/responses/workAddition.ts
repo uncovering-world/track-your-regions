@@ -18,8 +18,8 @@ export const WorkCandidates = z.strictObject({
     item: z.string().describe('The Wikidata item: "Q12418", the Mona Lisa.'),
     label: z.string(),
     description: z.string().nullable().describe('What Wikidata says of it in a line, else what it is: "painting".'),
-    notWork: z.enum(['living', 'namesakes']).nullable()
-      .describe('Why it cannot be added: a person or an animal, or a page that lists what shares a name. Only for an item asked for by its id.'),
+    notWork: z.enum(['living', 'namesakes', 'body']).nullable()
+      .describe('Why it cannot be added: a person or an animal, a page that lists what shares a name, or a museum, a company or a band. Only for an item asked for by its id.'),
   })).nullable().describe('What the name finds on Wikidata and the catalogue does not hold as a work; null where Wikidata did not answer.'),
 }).describe('The works a name finds, for a curator who adds one to a place (#3741).');
 export type WorkCandidates = z.infer<typeof WorkCandidates>;

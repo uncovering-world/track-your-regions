@@ -133,7 +133,9 @@ function heldDetail(work: HeldWorkCandidate): string {
 }
 
 /** Why an entry a curator named by its link cannot be added. */
-const NOT_WORK = { living: 'A person or an animal, not a work', namesakes: 'A list of namesakes, not a work' };
+const NOT_WORK = {
+  living: 'A person or an animal, not a work', namesakes: 'A list of namesakes, not a work', body: 'A museum, a company or a band, not a work',
+};
 
 /** What the search has to say in a line: read out as it changes, since the focus stays in the field. */
 function searchSays(failed: boolean, held: number, items: WorkItemCandidate[] | null | undefined): string {

@@ -74,7 +74,8 @@ describe('AddWork', () => {
     await waitFor(() => expect(addWork).toHaveBeenCalledWith(CAIRO, { name: 'A stone' }));
   });
 
-  it.each([['living', 'A person or an animal, not a work'], ['namesakes', 'A list of namesakes, not a work']] as const)('says why an entry named by a link cannot be added, and offers no button: %s', async (notWork, words) => {
+  it.each([['living', 'A person or an animal, not a work'], ['namesakes', 'A list of namesakes, not a work'],
+    ['body', 'A museum, a company or a band, not a work']] as const)('says why an entry named by a link cannot be added, and offers no button: %s', async (notWork, words) => {
     vi.mocked(searchWorksToAdd).mockResolvedValue({ held: [], items: [{ item: 'Q746710', label: 'Prince Rahotep', description: 'prince of Ancient Egypt', notWork }] });
     open('Q746710');
     expect(await screen.findByText(words)).toBeInTheDocument();

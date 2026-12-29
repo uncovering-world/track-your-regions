@@ -33,12 +33,13 @@ type AddWorkBody = z.output<typeof addWorkBodySchema>;
 
 /** How many works of the catalogue a search answers, beside every one Wikidata found too. */
 const HELD_CANDIDATES = 6;
-/** How many hits of Wikidata's are read: people and animals often carry a work's name, and are left out. */
+/** How many hits of Wikidata's are read: people and companies often carry a work's name, and are left out. */
 const ITEMS_READ = 20;
 
 const NOT_WORK = {
   living: 'This is a person or an animal, not a work',
   namesakes: 'This is a list of namesakes, not a work',
+  body: 'This is a museum, a company or a band, not a work',
 };
 
 /** The region the caller's word on the place comes from; refuses a caller with none. */

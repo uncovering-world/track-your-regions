@@ -61903,14 +61903,15 @@
                           "type": "string",
                           "enum": [
                             "living",
-                            "namesakes"
+                            "namesakes",
+                            "body"
                           ]
                         },
                         {
                           "type": "null"
                         }
                       ],
-                      "description": "Why it cannot be added: a person or an animal, or a page that lists what shares a name. Only for an item asked for by its id."
+                      "description": "Why it cannot be added: a person or an animal, a page that lists what shares a name, or a museum, a company or a band. Only for an item asked for by its id."
                     }
                   },
                   "required": [
