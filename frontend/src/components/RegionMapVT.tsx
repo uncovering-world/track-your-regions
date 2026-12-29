@@ -55,6 +55,7 @@ import {
   regionFillPaint,
   regionOutlinePaint,
   visitedBandPaint,
+  visitedEdgePaint,
   contextFillPaint,
   contextOutlinePaint,
   islandFillPaint,
@@ -420,6 +421,10 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
               layout={{ 'line-join': 'round' }}
               paint={visitedBandPaint(colours)}
             />
+            {isCustomWorldView && !selectedRegion && (
+              <Layer beforeId="region-band" id="region-edge" type="line" source-layer={sourceLayerName}
+                filter={['!=', ['get', 'using_hull'], true]} layout={{ 'line-join': 'round' }} paint={visitedEdgePaint(colours)} />
+            )}
             <Layer
               beforeId={PLACES_SLOT}
               id="region-outline"

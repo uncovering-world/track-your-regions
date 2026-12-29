@@ -13,6 +13,7 @@ import {
   islandOutlinePaint,
   rootRegionBorderPaint,
   visitedBandPaint,
+  visitedEdgePaint,
   type ExploringParams,
 } from './layerStyles';
 import { MAP } from '../../theme/tokens';
@@ -268,10 +269,35 @@ describe('contextOutlinePaint', () => {
 // ── visitedBandPaint ─────────────────────────────────────────────────
 
 describe('visitedBandPaint', () => {
+  /** What an `interpolate` over the zoom ends at from this zoom on, or starts from below its first stop. */
+  const drawnAt = (value: unknown, zoom: number) => {
+    const [, , , ...stops] = value as [string, unknown, unknown, ...unknown[]];
+    let drawn = stops[1];
+    for (let i = 0; i < stops.length; i += 2) if ((stops[i] as number) <= zoom) drawn = stops[i + 1];
+    return drawn;
+  };
+
+  it('is a sharp deeper line from afar, where a small region is little but its border, and the wash by a country', () => {
+    for (const paint of [visitedBandPaint(), countedBandPaint()]) {
+      expect(drawnAt(paint!['line-color'], 2)).toBe(MAP.light.been);
+      expect(drawnAt(paint!['line-color'], 5)).toBe(MAP.light.wash);
+      expect(drawnAt(paint!['line-blur'], 2) as number).toBeLessThan(drawnAt(paint!['line-blur'], 5) as number);
+    }
+    expect(drawnAt(countedBandPaint()!['line-opacity'], 2) as number).toBeGreaterThan(drawnAt(countedBandPaint()!['line-opacity'], 5) as number);
+  });
+
+  it('has an edge of bare land on the map of the world, wider than itself, round a counted region alone', () => {
+    const edge = visitedEdgePaint()!;
+    expect(edge['line-width'] as number).toBeGreaterThan(drawnAt(visitedBandPaint()!['line-width'], 3) as number);
+    expect(fallbackValue(drawnAt(edge['line-opacity'], 2))).toBe(0);
+    expect(JSON.stringify(edge['line-opacity'])).not.toContain('holds');
+    expect(drawnAt(edge['line-opacity'], 5)).toBe(0);
+  });
+
   it('bands a visited region only, in the green of its theme', () => {
-    expect(fallbackValue(visitedBandPaint()!['line-opacity'])).toBe(0);
+    for (const zoom of [2, 5]) expect(fallbackValue(drawnAt(visitedBandPaint()!['line-opacity'], zoom))).toBe(0);
     expect(JSON.stringify(visitedBandPaint()!['line-opacity'])).toContain('"somewhere"');
-    expect(visitedBandPaint(MAP.dark)!['line-color']).toBe(MAP.dark.wash);
+    expect(drawnAt(visitedBandPaint(MAP.dark)!['line-color'], 5)).toBe(MAP.dark.wash);
   });
 
   it('lies on the border, so that an islet narrower than the band stays an islet', () => {
