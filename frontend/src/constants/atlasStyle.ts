@@ -15,6 +15,8 @@ export const WATER_FACE = ['Atlas Serif Italic', 'Atlas Serif', 'Georgia', 'seri
 /** The deepest zoom the relief is drawn for, and where the streets take over from it. */
 const RELIEF_TO = 7;
 export const STREETS_FROM = 8;
+/** Up to here names keep off the dots. From here on streets are named, and a street's name cannot step aside. */
+export const DOTS_GIVEN_ROOM_TO = 15;
 
 /**
  * Layers that draw nothing and hold a place, in whatever order the rest arrives: from afar the heat lies
@@ -75,6 +77,26 @@ export function streetLayers(mode: keyof typeof MAP): LayerSpecification[] {
   return layers.map(layer => ({ ...layer, minzoom: Math.max(STREETS_FROM, layer.minzoom ?? 0) }) as LayerSpecification);
 }
 
+/** Where a name may stand `far` letters from its own spot: above, below, beside and at the corners. */
+const around = (far: number) => {
+  const side = far * 0.7;
+  return ['top', [0, far], 'bottom', [0, -far], 'left', [far, 0], 'right', [-far, 0],
+    'top-left', [side, side], 'top-right', [-side, side], 'bottom-left', [side, -side], 'bottom-right', [-side, -side]];
+};
+
+/**
+ * A name stands on its own spot, and where a dot or another name is there it steps aside, as in an atlas:
+ * the nearest free place first. A name that finds none is left out until the map comes closer.
+ * It lies on the ground, not on the screen: MapLibre places a name on the screen as if the globe were flat
+ * already, and between zooms 8 and 12 that is up to 27 pixels off its spot.
+ */
+const STEPS_ASIDE = {
+  'text-variable-anchor-offset': ['center', [0, 0], ...around(0.4), ...around(1.1), ...around(1.9)] as never,
+  'text-justify': 'auto' as const,
+  'text-pitch-alignment': 'map' as const,
+  'text-rotation-alignment': 'viewport' as const,
+};
+
 /**
  * The names of the water, the towns and the streets, from close by. They and the seas' stand apart from
  * the style: MapLibre keeps the first drawing of a letter, so they wait for their face (`AtlasLayers.tsx`).
@@ -99,10 +121,10 @@ export function nearNames(mode: keyof typeof MAP): SymbolLayerSpecification[] {
       layout: { 'symbol-placement': 'line', 'text-field': ['coalesce', ['get', 'name:latin'], ['get', 'name']], 'text-font': ['Alegreya Sans Medium', 'Alegreya Sans', 'sans-serif'], 'text-size': 12, 'symbol-spacing': 380 },
       paint: { 'text-color': c.border, ...halo, 'text-halo-color': c.road } },
     { id: 'quarter-names', ...of, 'source-layer': 'place', filter: oneOf('class', 'suburb', 'quarter', 'neighbourhood'), minzoom: 12, maxzoom: 16,
-      layout: { 'text-field': name, 'text-font': LAND_FACE, 'text-size': 14, 'text-letter-spacing': 0.1, 'text-max-width': 8 },
+      layout: { ...STEPS_ASIDE, 'text-field': name, 'text-font': LAND_FACE, 'text-size': 14, 'text-letter-spacing': 0.1, 'text-max-width': 8 },
       paint: { 'text-color': c.name, 'text-opacity': 0.75, ...halo } },
     { id: 'town-names', ...of, 'source-layer': 'place', filter: ['all', oneOf('class', 'city', 'town', 'village'), ['<=', ['coalesce', ['get', 'rank'], 20], ['step', ['zoom'], 7, 9, 10, 10, 13, 11, 20]]], minzoom: STREETS_FROM, maxzoom: 14,
-      layout: { 'text-field': name, 'text-font': LAND_FACE, 'text-size': zoomed([8, ['match', ['get', 'class'], 'city', 14, 12]], [12, ['match', ['get', 'class'], 'city', 22, 14]]), 'text-max-width': 8 },
+      layout: { ...STEPS_ASIDE, 'text-field': name, 'text-font': LAND_FACE, 'text-size': zoomed([8, ['match', ['get', 'class'], 'city', 14, 12]], [12, ['match', ['get', 'class'], 'city', 22, 14]]), 'text-max-width': 8 },
       paint: { 'text-color': c.ink, ...halo } },
   ];
 }
