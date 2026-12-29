@@ -39,6 +39,7 @@ import { LoadingSpinner } from '../shared/LoadingSpinner';
 import { SyncChangeList } from './SyncChangeList';
 import { dumpDate } from './DumpBuildProgress';
 import { ComponentItemsSummary } from './ComponentItemsSummary';
+import { RunAskedSummary } from './RunAskedSummary';
 import { leadingNameOf } from '../../utils/displayName';
 import { queryKeys } from '../../api/queryKeys';
 
@@ -396,7 +397,8 @@ function SyncLogDialog({ logId, onClose }: SyncLogDialogProps) {
   return (
     <Dialog open={!!logId} onClose={onClose} maxWidth="md" fullWidth>
       <DialogTitle>Sync Log Details</DialogTitle>
-      <DialogContent>
+      {/* In the tab order, so that the keyboard scrolls a long run's details. */}
+      <DialogContent tabIndex={0}>
         {isLoading && <LoadingSpinner padding={4} />}
         {!isLoading && log && (
           <Box>
@@ -451,6 +453,8 @@ function SyncLogDialog({ logId, onClose }: SyncLogDialogProps) {
                 {label}: {reason}
               </Typography>
             ))}
+
+            <RunAskedSummary log={log} />
 
             {log.component_items && <ComponentItemsSummary items={log.component_items} />}
 
