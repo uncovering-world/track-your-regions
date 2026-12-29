@@ -10728,6 +10728,19 @@ Maggiore, and crowds out 51 more of its churches.
   That function scores every candidate of a kind with the rule as the mean of three percentiles among its kind and type
   worldwide — readers, whether a guide uses the item (a presence, not a count, [ADR-0177](../decisions/0177-a-crowded-city-reads-a-guides-use-as-a-presence.md)),
   and Wikipedia editions — then recounts the catalogue.
+- **A World Heritage Site is counted by the readers of the place, not of its name on the List** (#3797,
+  `services/sync/heritageFame.ts`). The item its number leads to is often about the listing, which
+  few read: "Mont-Saint-Michel and its Bay" had 24 thousand readers a year, the island's article two
+  million. So each signal is the best of the site's own items and of three more groups: the items
+  Wikidata ties to it by its number (`P757`) or as a part (`P527`, `P361`); the English articles whose
+  title is a run of words of its name and which stand near it; and the catalogue's places inside it,
+  by its outline, or by a circle of its area where it has none or one far smaller than the area the
+  List gives. An item with no place on the Earth is not read, nor a country, a river, a town of more
+  than 200,000 people or an island or district of more than 50,000. A larger city counts where the
+  site is named after it and has room for all of it, as Venice's lagoon has. A town its name holds
+  counts for a cultural site of three hectares or more: San Gimignano's old town is known by San
+  Gimignano, Speyer Cathedral is not known by Speyer. These are found in the Wikidata subset, so
+  without it a site keeps all it was measured at last, and the run's line says so.
 - **A place holding works is always shown** ([ADR-0173](../decisions/0173-a-place-holding-works-is-never-crowded-out.md), #2245).
   A place that holds a work a reader is shown is never crowded out and takes none of the ten:
   the link is one the source still places, and neither it nor the work is unread

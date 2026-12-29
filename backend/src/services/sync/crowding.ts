@@ -19,10 +19,11 @@
  */
 
 import { pool } from '../../db/index.js';
-import { MEMBERSHIPS } from '../../db/membership.js';
+import { MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID } from '../../db/membership.js';
 import { latestSubset, entitiesAreHeld } from '../dumps/wikidata/subsetTables.js';
 import { readershipYear, readWorks } from '../dumps/readership/workReadership.js';
 import { guideEditions, latestUsage } from '../dumps/wikivoyage/usageTables.js';
+import { heritageKnownBy } from './heritageFame.js';
 import { subsetWikipediaEditions } from './subset/kit.js';
 
 /** What one refresh did, for the run's closing line. */
@@ -47,23 +48,29 @@ export function measurableSql(alias: string): string {
 /**
  * Every membership with an item, whatever its kind: the item a source knows
  * the place by, or, where its own id is another list's (a World Heritage
- * site's number), the items the record names.
+ * site's number), the items the record names, and those it is known by
+ * (`heritageKnownBy`). Those are found in the subset: without it a site
+ * `waits`, and keeps what was measured last.
  */
-export async function measuredMemberships(): Promise<Array<{ id: number; qids: string[] }>> {
-  const members = await pool.query<{ id: number; qids: string[] }>(
-    `SELECT m.id, CASE WHEN ${measurableSql('m')} THEN ARRAY[m.external_id::text] ELSE m.wikidata_items::text[] END AS qids
+export async function measuredMemberships(subset: boolean): Promise<Array<{ id: number; qids: string[]; waits: boolean }>> {
+  const members = await pool.query<{ id: number; qids: string[]; heritage: boolean }>(
+    `SELECT m.id, m.source_id = ${WORLD_HERITAGE_SOURCE_ID} AS heritage, CASE WHEN ${measurableSql('m')} THEN ARRAY[m.external_id::text] ELSE m.wikidata_items::text[] END AS qids
        FROM ${MEMBERSHIPS} m
       WHERE ${measurableSql('m')} OR cardinality(m.wikidata_items) > 0`,
   );
-  return members.rows;
+  const known = subset ? await heritageKnownBy() : null;
+  return members.rows.map(({ id, qids, heritage }) => ({
+    id, qids: [...new Set([...qids, ...known?.get(id) ?? []])], waits: heritage && known === null,
+  }));
 }
 
 /** Measure every membership with an item, then score the kinds that declare the rule and recount the catalogue. */
 export async function refreshCrowding(): Promise<CrowdingRefresh> {
-  const members = await measuredMemberships();
+  const subset = (await latestSubset()) !== null && await entitiesAreHeld();
+  const held = await measuredMemberships(subset);
+  const members = held.filter(row => !row.waits);
   const qids = [...new Set(members.flatMap(row => row.qids))];
   const year = await readershipYear();
-  const subset = (await latestSubset()) && (await entitiesAreHeld());
   const usage = await latestUsage();
   const [readers, editions, guides] = await Promise.all([
     year ? readWorks(year, qids).then(read => read.views) : null,
@@ -102,7 +109,7 @@ export async function refreshCrowding(): Promise<CrowdingRefresh> {
       [ids, read(readers), read(guides), read(editions)],
     );
     // A membership whose item went.
-    await client.query('DELETE FROM membership_fame WHERE membership_id <> ALL($1::int[])', [ids]);
+    await client.query('DELETE FROM membership_fame WHERE membership_id <> ALL($1::int[])', [held.map(row => row.id)]);
     const refreshed = await client.query<{ crowded: number }>('SELECT refresh_crowding() AS crowded');
     await client.query('COMMIT');
     return { measured: ids.length, stale, crowded: refreshed.rows[0].crowded };
@@ -119,5 +126,7 @@ export function crowdingSentence(refresh: CrowdingRefresh): string {
   const hidden = `${refresh.crowded} place${refresh.crowded === 1 ? '' : 's'} crowded out of crowded cities`;
   if (refresh.stale.length === 0) return hidden;
   const names = { readers: 'readers', guides: 'Wikivoyage use', editions: 'Wikipedia editions' };
-  return `${hidden}, with ${refresh.stale.map(signal => names[signal]).join(' and ')} as last measured, since that source is not in place`;
+  const kept = `${hidden}, with ${refresh.stale.map(signal => names[signal]).join(' and ')} as last measured, since that source is not in place`;
+  // The Wikipedia editions are read in the subset, where a World Heritage Site's known places are found too.
+  return refresh.stale.includes('editions') ? `${kept}. Nothing new was measured for World Heritage Sites` : kept;
 }
