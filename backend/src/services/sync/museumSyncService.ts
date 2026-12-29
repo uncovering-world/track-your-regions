@@ -55,6 +55,7 @@ import {
   type StoredCredit,
 } from './imageCredit.js';
 import { creditsForRun } from './commonsCredits.js';
+import { commonsFileCategories } from './museum/pictureHolders.js';
 import { makeWikidataPictureRepair } from './wikidataPictureRepair.js';
 import { readHandOvers } from './handOvers.js';
 import { articleHoldingsReader } from './museum/articleHoldings.js';
@@ -283,6 +284,8 @@ async function fetchMuseumItems(
     articleHoldings: await articleHoldingsReader(LOG_PREFIX),
     // A work below the line the world reads (ADR-0056); what it alone admits arrives held (ADR-0258).
     openDoor: readershipDoorFor(MUSEUM_SOURCE_ID, ICONIC_SITELINKS, LOG_PREFIX, ART_MUSEUM_DOOR),
+    // Whose sheet of a print its picture shows (#1733).
+    fileCategories: commonsFileCategories(new WaitBudget(SPARQL_WAIT_BUDGET_MS), () => progress.cancel),
     onPhase: (message) => { progress.statusMessage = message; },
     checkCancel: () => {
       if (progress.cancel) throw new Error('Sync cancelled');
@@ -355,7 +358,7 @@ async function fetchMuseumItems(
   // photographer's name, and the run cannot know which is which without asking.
   imageCredits = await creditsForRun([
     ...items.map((m) => m.details?.imageUrl),
-    ...[...items, ...unwrittenVenues].flatMap((m) => m.artworks.map((a) => a.imageUrl)),
+    ...[...items, ...unwrittenVenues].flatMap((m) => m.artworks.flatMap((a) => [a.imageUrl, a.copy?.imageUrl])),
     ...(unplacedThisRun?.works ?? []).map((work) => work.imageUrl),
   ], progress);
   await addresses.read(items.map(({ qid, details }) => ({ item: qid, lon: details!.lon!, lat: details!.lat! })), readsSubset(sparql), progress);

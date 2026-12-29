@@ -75,6 +75,7 @@ const OUTSIDE: Record<string, string> = {
   'chosenItemWebsites.ts:fillChosenItemWebsites': 'fills a website where the part shows none, off the item a curator chose, never over a curator\'s own (#3650); a published kind\'s record of the item decides (ADR-0287)',
   'componentLineWriter.ts:clearLineItems': 'takes off the items `releaseNumberItems` asked the gate about (ADR-0298)',
 
+  'museum/linkCopies.ts:writeCopies': 'which copy of a print a museum holds, a value no curator can claim: the maintainer decided that nobody is asked (#1733)',
   'lifetimeWrites.ts:settleRoles': 'keeps every kind\'s standing as it was once one was decided (ADR-0273)',
   'spotStanding.ts:openTheSpot': 'a place whose spot is offered is open, whatever another kind\'s end says (ADR-0293)',
   'componentItemJob.ts:runComponentItemSearch': 'the catalogue\'s own answer to a candidate, never over a curator\'s (ADR-0141, ADR-0264, ADR-0271), and parts a record from a part whose item is another place, moving what it brought (ADR-0301), in the step before it (`settleFirst`)',

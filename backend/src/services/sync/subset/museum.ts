@@ -15,6 +15,7 @@
 import { pool } from '../../../db/index.js';
 import type { CompactStatement, CompactValue } from '../../dumps/wikidata/compactEntity.js';
 import type { EntityDetails, EntityEdges, MuseumPart, PoolWork, RawStatement } from '../museum/queries.js';
+import type { StatedCopy } from '../museum/workCopies.js';
 import type { VenueHolding, WorkDetails } from '../museum/venueSideQueries.js';
 import { MUSEUM_CLASS_ROOTS } from '../museum/venueTest.js';
 import { isQid, parseWktPoint, preferredCoordinate } from '../wikidataUtils.js';
@@ -22,7 +23,7 @@ import { BEST, entitiesOf, STANDING, termsOf, type Kept, type Terms } from './en
 import { namedTermsOf } from './names.js';
 import { subsetClassTree } from './kit.js';
 import {
-  articleUrl, bestStatements, hasEnded, isNoValue, itemOf, itemsOf, natureOf, pictureOf, picturesOf, standingStatements,
+  articleUrl, bestStatements, hasEnded, isNoValue, itemOf, itemsOf, natureOf, pictureOf, picturesOf, qualifierItemsOf, standingStatements,
   websiteOf, websitesOf, wktOf,
 } from './values.js';
 import { JULIAN_CALENDAR, statedDateOf, statedTime } from './standing.js';
@@ -328,4 +329,46 @@ export async function subsetSeriesVersions(series: string[]): Promise<Array<{ se
     [series],
   );
   return result.rows;
+}
+
+/** The pictures a statement's qualifiers name, as addresses. */
+const qualifiedPictures = (statement: CompactStatement): string[] =>
+  picturesOf((statement.qualifiers?.P18 ?? []).map((value) => ({ ...statement, value })));
+
+/** What Wikidata ties to a place of each work's copies (`fetchWorkCopies`), in the order a museum's own is chosen. */
+export async function subsetWorkCopies(works: string[]): Promise<StatedCopy[]> {
+  const kept = await entitiesOf(works);
+  const parts = await subsetSeriesVersions(works);
+  const copies = await entitiesOf([...new Set(parts.map((part) => part.version))]);
+  // Every museum's statement counts, not the best-ranked alone: a preferred one says which museum is the main one.
+  const held = (statements: CompactStatement[] | undefined) =>
+    (statements ?? []).filter((statement) => statement.rank !== 'deprecated' && !hasEnded(statement));
+  const at = (claims: Kept['entity']['claims'] | undefined) => [...held(claims?.P195), ...held(claims?.P276)];
+  const inOrder = (found: StatedCopy[]) => found.sort((a, b) =>
+    (a.item ?? '').localeCompare(b.item ?? '', 'en', { numeric: true }) || (a.imageUrl ?? '').localeCompare(b.imageUrl ?? '', 'en'));
+  return works.flatMap((work) => {
+    const claims = kept.get(work)?.entity.claims;
+    return [
+      ...inOrder(at(claims).flatMap((statement) => itemsOf([statement]).flatMap((venue) =>
+        qualifiedPictures(statement).map((imageUrl) => ({ work, venue, item: null, imageUrl }))))),
+      ...inOrder(held(claims?.P18).flatMap((statement) => qualifierItemsOf(statement, ['P195', 'P276']).flatMap((venue) =>
+        picturesOf([statement]).map((imageUrl) => ({ work, venue, item: null, imageUrl }))))),
+      ...inOrder(parts.filter((part) => part.series === work && part.version !== work).flatMap(({ version }) => {
+        const own = copies.get(version)?.entity.claims;
+        const named = held(claims?.P527).filter((statement) => itemOf(statement.value) === version)
+          .flatMap((statement) => qualifierItemsOf(statement, ['P195', 'P276']));
+        return itemsOf(at(own)).map((venue) => ({ work, venue, item: version, imageUrl: pictureOf(own?.P18), named: named.includes(venue) }));
+      })),
+    ];
+  });
+}
+
+/** Each museum's category on Commons (`fetchCommonsCategories`): the first in name order where it names several. */
+export async function subsetCommonsCategories(venues: string[]): Promise<Map<string, string>> {
+  const kept = await entitiesOf(venues);
+  return new Map(venues.flatMap((venue) => {
+    const [category] = bestStatements(kept.get(venue)?.entity.claims.P373)
+      .flatMap(({ value }) => (typeof value === 'string' ? [value] : [])).sort((a, b) => a.localeCompare(b, 'en'));
+    return category ? [[venue, category] as const] : [];
+  }));
 }

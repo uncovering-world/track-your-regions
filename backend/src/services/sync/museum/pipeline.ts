@@ -34,6 +34,8 @@ import {
   type WorksCollectorOptions,
 } from './worksCollector.js';
 import { doorOver, previousLessSwapped, swapSeriesForVersions, timesOver, type SeriesSwap } from './seriesVersions.js';
+import { copiesOf, type CopyAt } from './workCopies.js';
+import type { FileCategories } from './pictureHolders.js';
 import { withArticles } from './workArticles.js';
 import { withPlaceArticles } from '../articleChoice.js';
 import type { SharedWorks } from './worksGather.js';
@@ -72,6 +74,8 @@ export interface PipelineDeps {
    * (`readHandOvers`); the test passes none.
    */
   handOvers?: ReadonlyMap<string, HandOver>;
+  /** What Commons files a picture under, which says whose sheet of a print it shows (#1733); a test that passes none reads none. */
+  fileCategories?: FileCategories;
   /** What English Wikipedia files in the admitted venues' collections (ADR-0166), or none without a copy of its structure. */
   articleHoldings?: ArticleHoldingsReader;
   /**
@@ -201,13 +205,14 @@ function artworksOf(
   door: ReadershipDoor | null,
   times: LinkTimes,
   versionOf: SeriesSwap['versionOf'],
+  copyAt: CopyAt,
 ): ArtworksAt {
   const held = heldBy(pool, placements);
   const left = leftBy(pool, times);
   return (venue) => [
     ...(held.get(venue) ?? []).map((work) => {
       const series = versionOf(work.qid, venue);
-      return { ...readContent(work, door), linkPeriods: times.at(work.qid, venue), ...(series.length ? { versionOf: series } : {}) };
+      return { ...readContent(work, door), linkPeriods: times.at(work.qid, venue), copy: copyAt(work.qid, venue), ...(series.length ? { versionOf: series } : {}) };
     }),
     ...(left.get(venue) ?? []).map(({ work, periods }) => ({ ...readContent(work, door), linkPeriods: periods })),
   ];
@@ -509,7 +514,13 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
     venues: new Set([...admitted, ...recorded]),
   }), swap.inPlace);
   const shownDoor = doorOver(door, swap.seriesOf);
-  const contentsAt = (at: Record<string, string[]>) => artworksOf(swap.pool, at, shownDoor, times, swap.versionOf);
+  // Which copy of a print each museum holds (#1733), of all the run writes works at.
+  const copyAt = await copiesOf(run, {
+    collection: side.collection, resolver: swap.resolver, logPrefix: LOG_PREFIX,
+    fileCategories: deps.fileCategories ?? (async () => new Map()),
+    writtenAt: (work) => [...swap.current[work] ?? [], ...(swap.placedAt[work] ?? []).filter((venue) => recorded.has(venue))],
+  });
+  const contentsAt = (at: Record<string, string[]>) => artworksOf(swap.pool, at, shownDoor, times, swap.versionOf, copyAt);
   const items = buildItems(tier, pool, graph, door, contentsAt(swap.current));
   const written = new Set(items.map((item) => item.qid));
   const unwritten = unwrittenVenuesOf(recorded, written, contentsAt(swap.placedAt), EDITORIAL_OUT);

@@ -5,7 +5,7 @@ import {
   fetchVenueStatements,
 } from '../museum/queries.js';
 import { fetchVenueHoldings, fetchWorksByIds } from '../museum/venueSideQueries.js';
-import { fetchSeriesVersions } from '../museum/seriesVersionQueries.js';
+import { fetchCommonsCategories, fetchSeriesVersions, fetchWorkCopies } from '../museum/seriesVersionQueries.js';
 import { closedForGood } from './museum.js';
 import { subsetOnlyDoor } from './reader.js';
 
@@ -168,6 +168,39 @@ describe('Art Museums read from the subset (#1460)', () => {
       expect(await fetchSeriesVersions(door, [dance, bedroom, MONA_LISA])).toEqual(new Map([[dance, [danceI, danceII]], [bedroom, [outranked]]]));
     } finally {
       await pool.query("DELETE FROM wikidata_claims WHERE statement_id = ANY('{S1,S2,S3,S4,S5,S6,S7}')");
+    }
+  });
+
+  it('names what each museum holds of a print, the museum\'s own picture first and at any rank that stands (#1733)', async () => {
+    const [wave, met, lacma, rijks, chicago] = ['Q252485', 'Q28912605', 'Q28924776', 'Q190804', 'Q239303'];
+    const [METROPOLITAN, LACMA] = ['Q160236', 'Q1641836'];
+    const file = (name: string) => `http://commons.wikimedia.org/wiki/Special:FilePath/${name}.jpg`;
+    const keep = (id: string, claims: Record<string, unknown>) => pool.query(
+      'INSERT INTO wikidata_entities (id, sitelink_count, entity) VALUES ($1, 1, $2)', [id, JSON.stringify({ id, labels: {}, descriptions: {}, claims })]);
+    try {
+      await keep(wave, {
+        P195: [statement('W1', METROPOLITAN, { rank: 'preferred' }), statement('W2', rijks, { qualifiers: { P18: ['Rijks.jpg'] } }),
+          statement('W3', chicago, { qualifiers: { P18: ['Sold.jpg'], ...ENDED } })],
+        P18: [statement('W4', 'Library.jpg', { rank: 'preferred' }), statement('W5', 'Chicago.jpg', { qualifiers: { P195: [chicago] } }),
+          statement('W6', 'Wrong.jpg', { rank: 'deprecated', qualifiers: { P195: [chicago] } })],
+        P527: [statement('W7', met, { qualifiers: { P195: [METROPOLITAN] } })],
+      });
+      await keep(met, { P195: [statement('W8', METROPOLITAN), statement('W9', chicago)], P18: [statement('W10', 'Met.jpg')] });
+      await keep(lacma, { P276: [statement('W11', LACMA)], P373: [statement('W13', 'The Great Wave (LACMA)')] });
+      await pool.query(
+        `INSERT INTO wikidata_claims (subject, property, statement_id, rank, value_item, value, qualifiers) VALUES
+           ($1, 'P527', 'W7', 0, $2, NULL, NULL), ($3, 'P361', 'W12', 0, $1, NULL, NULL)`, [wave, met, lacma]);
+      expect(await fetchCommonsCategories(door, [lacma, met])).toEqual(new Map([[lacma, 'The Great Wave (LACMA)']]));
+      expect(await fetchWorkCopies(door, [wave, MONA_LISA])).toEqual([
+        { work: wave, venue: rijks, item: null, imageUrl: file('Rijks') },
+        { work: wave, venue: chicago, item: null, imageUrl: file('Chicago') },
+        { work: wave, venue: METROPOLITAN, item: met, imageUrl: file('Met'), named: true },
+        { work: wave, venue: chicago, item: met, imageUrl: file('Met'), named: false },
+        { work: wave, venue: LACMA, item: lacma, imageUrl: null, named: false },
+      ]);
+    } finally {
+      await pool.query("DELETE FROM wikidata_claims WHERE statement_id = ANY('{W7,W12}')");
+      await pool.query('DELETE FROM wikidata_entities WHERE id = ANY($1)', [[wave, met, lacma]]);
     }
   });
 
