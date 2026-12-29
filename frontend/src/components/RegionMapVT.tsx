@@ -43,7 +43,7 @@ import { isWebGLAvailable } from '../utils/webgl';
 import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, PLACES_SLOT } from '../constants/atlasStyle';
 import { useRegionMetadata } from './regionMap/useRegionMetadata';
 import { ROOT_BORDER_TO, useTileUrls } from './regionMap/useTileUrls';
-import { CountedRegions, CountedWash } from './regionMap/CountedRegions';
+import { CountedRegions, CountedWash, isLand } from './regionMap/CountedRegions';
 import { countedElsewhere, visitPaints } from './regionMap/visitPaint';
 import { useMapFeatureState } from './regionMap/useMapFeatureState';
 import { openingView, useMapInteractions } from './regionMap/useMapInteractions';
@@ -141,6 +141,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
   const viewingParentId = divisionLevel(selectedDivision);
   const viewingRegionId = regionLevel(selectedRegion);
   const visitPaint = useMemo(() => visitPaints(visitedRegions, visitStates), [visitedRegions, visitStates]);
+  const visited = useMemo(() => [...visitPaint.keys()], [visitPaint]);
   const counted = useMemo(() => [...visitPaint].filter(([, how]) => how === 'counted').map(([id]) => id), [visitPaint]);
   const elsewhere = useMemo(() => countedElsewhere(visitedRegions, visitPaint, viewingRegionId), [visitedRegions, visitPaint, viewingRegionId]);
 
@@ -431,13 +432,13 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
               id="region-band"
               type="line"
               source-layer={sourceLayerName}
-              filter={['!=', ['get', 'using_hull'], true]}
+              filter={isLand(visited)}
               layout={{ 'line-join': 'round' }}
               paint={visitedBandPaint(colours)}
             />
             {isCustomWorldView && !selectedRegion && (
               <Layer beforeId="region-band" id="region-edge" type="line" source-layer={sourceLayerName}
-                filter={['!=', ['get', 'using_hull'], true]} layout={{ 'line-join': 'round' }} paint={visitedEdgePaint(colours)} />
+                filter={isLand(counted)} layout={{ 'line-join': 'round' }} paint={visitedEdgePaint(colours)} />
             )}
             <Layer
               beforeId={PLACES_SLOT}
