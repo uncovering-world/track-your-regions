@@ -11,6 +11,7 @@ import type { ImageCredit } from '../../services/sync/imageCredit.js';
 import { refreshPortraits } from '../../services/sync/places/personPortraits.js';
 import { makeProgress } from '../../services/sync/syncOrchestrator.fixtures.js';
 import { experiencePeopleRoutes } from '../../routes/experiencePeopleRoutes.js';
+import { getExperiencePicture } from './experiencePictureController.js';
 import { getExperience, readRegionList } from './experienceQueryController.js';
 
 /**
@@ -125,6 +126,17 @@ describe('the portraits a run brings up to date (ADR-0313)', () => {
       // Commons said nothing of this one: its own page is the credit.
       { item: KAFKA, image_url: at('Kafka.jpg'), image_credit: onPage('Kafka.jpg'), statement: `${KAFKA}$0` },
     ]);
+  });
+
+  it('gives the world map the face of the person a place names first, and none where it is of nobody\'s life', async () => {
+    commonsSays({ 'Schubert.jpg': by('W. A. Rieder', 'Schubert.jpg') });
+    await refresh();
+    const life = async (id: number) => (await getExperiencePicture({ params: { id }, query: {} })).life;
+    expect(await life(P.alone)).toMatchObject({ label: SCHUBERT, others: 0, portrait: { image_url: at('Schubert.jpg'), image_credit: { author: 'W. A. Rieder' } } });
+    expect(await life(P.shared)).toMatchObject({ label: SCHUBERT, others: 1, portrait: { image_url: at('Schubert.jpg') } });
+    expect(await life(P.monument)).toBeNull();
+    await pool.query('DELETE FROM person_portraits WHERE item = $1', [SCHUBERT]);
+    expect(await life(P.alone)).toBeNull();
   });
 
   it('writes nothing where all is the same', async () => {
