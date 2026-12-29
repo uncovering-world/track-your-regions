@@ -1087,7 +1087,7 @@ Context layers are hidden while the places have the map (`areRegionsHidden`, `Re
 
 ### Stale hover clearing
 
-A native `mouseleave` listener is attached to the map container in `useMapInteractions.ts` to reliably clear hover state when the cursor exits the map box. react-map-gl's `onMouseLeave` only fires when leaving interactive layers, which leaves hover stuck when the cursor exits through empty space.
+A native `mouseout` listener on the map container (`useMapInteractions.ts`) clears the hover when the cursor exits the map box. It runs before the row of the list the cursor went to is marked, as `mouseleave` would not (`maplibre-patterns.md` § react-map-gl onMouseLeave limitation). react-map-gl's `onMouseLeave` only fires when leaving interactive layers, which leaves hover stuck when the cursor exits through empty space.
 
 ### Region outline during exploration
 

@@ -247,17 +247,21 @@ react-map-gl's `onMouseLeave` callback only fires when the cursor **leaves an in
 
 ### The fix
 
-Attach a native `mouseleave` event listener to the map container element:
+Attach a native `mouseout` listener to the map container element, and act only when the pointer goes outside it:
 
 ```ts
 useEffect(() => {
   if (!mapLoaded || !mapRef.current) return;
   const container = mapRef.current.getMap().getContainer();
-  const onLeave = () => setHoveredRegionId(null);
-  container.addEventListener('mouseleave', onLeave);
-  return () => container.removeEventListener('mouseleave', onLeave);
+  const onOut = ({ relatedTarget }: MouseEvent) => {
+    if (!(relatedTarget instanceof Node && container.contains(relatedTarget))) setHoveredRegionId(null);
+  };
+  container.addEventListener('mouseout', onOut);
+  return () => container.removeEventListener('mouseout', onOut);
 }, [mapLoaded, setHoveredRegionId, mapRef]);
 ```
+
+Not `mouseleave`: the browser sends `mouseout` first, React calls the `onMouseEnter` of what the pointer went to on that same event, and `mouseleave` comes last. Clearing on it takes away the mark a list's row has just set.
 
 ## Source key stability in react-map-gl
 
