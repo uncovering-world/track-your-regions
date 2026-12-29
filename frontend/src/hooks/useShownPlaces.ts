@@ -6,21 +6,33 @@ import { useExperienceContext } from './useExperienceContext';
 import { useWorkVenueIds } from './useRegionWorks';
 import { useVisitedExperiences } from './useVisitedExperiences';
 
+/** The open place's id where the choice would leave it out: it stays, since the reader is on its page. */
+function useSpared(keeps: (place: Experience) => boolean): number | null {
+  const { selectedExperienceId, getExperienceById } = useExperienceContext();
+  const open = selectedExperienceId === null ? undefined : getExperienceById(selectedExperienceId);
+  return open !== undefined && !keeps(open) ? open.id : null;
+}
+
 /**
  * Whether what the reader chose apart from the kinds leaves a place: what they have not seen, what
  * is new, a name, by what the chosen kind calls the place. It holds for the folded places too, on the
- * map as in the list. The open place always passes, since the reader is on its page. While works are
- * listed, only the places that show one pass, whatever was chosen among the places.
+ * map as in the list. The open place always passes. While works are listed, only the places that show
+ * one pass, whatever was chosen among the places.
+ *
+ * The map builds every dot on this function, so another open place changes it only where that place
+ * would not pass by itself.
  */
 export function usePassesFilter(): (place: Experience) => boolean {
-  const { placeFilter: { kindId, notSeen, onlyNew, name }, selectedExperienceId } = useExperienceContext();
+  const { placeFilter: { kindId, notSeen, onlyNew, name } } = useExperienceContext();
   const { visitedStatusOf } = useVisitedExperiences();
   const workVenues = useWorkVenueIds();
-  return useCallback(place => place.id === selectedExperienceId || (workVenues?.has(place.id) ?? (
+  const fits = useCallback((place: Experience) => workVenues?.has(place.id) ?? (
     (!notSeen || visitedStatusOf(place.id) !== 'visited')
     && (!onlyNew || place.is_new === true)
     && (name.trim() === '' || nameHolds((kindId !== null && shownInKind(place, kindId)) || place, name))
-  )), [workVenues, kindId, notSeen, onlyNew, name, selectedExperienceId, visitedStatusOf]);
+  ), [workVenues, kindId, notSeen, onlyNew, name, visitedStatusOf]);
+  const spared = useSpared(fits);
+  return useCallback(place => place.id === spared || fits(place), [spared, fits]);
 }
 
 /**
@@ -28,8 +40,11 @@ export function usePassesFilter(): (place: Experience) => boolean {
  * every one, as it is narrowed, less what `usePassesFilter` leaves out. The open place stays.
  */
 export function useShownPlaces(places: readonly Experience[]): Experience[] {
-  const { placeFilter, kindNarrowings, selectedExperienceId } = useExperienceContext();
+  const { placeFilter: { kindId }, kindNarrowings } = useExperienceContext();
   const passes = usePassesFilter();
-  return useMemo(() => places.filter(place => place.id === selectedExperienceId
-    || (isPlaceShown(place, placeFilter.kindId, kindNarrowings) && passes(place))), [places, placeFilter.kindId, kindNarrowings, selectedExperienceId, passes]);
+  const fits = useCallback(
+    (place: Experience) => isPlaceShown(place, kindId, kindNarrowings) && passes(place), [kindId, kindNarrowings, passes],
+  );
+  const spared = useSpared(fits);
+  return useMemo(() => places.filter(place => place.id === spared || fits(place)), [places, spared, fits]);
 }

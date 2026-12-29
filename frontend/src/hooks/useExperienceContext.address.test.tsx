@@ -73,6 +73,17 @@ describe('the open card is in the address', () => {
     expect(result.current.ctx.selectedExperienceId).toBe(1234);
   });
 
+  it('finds places by the same function while a card opens and the map moves', async () => {
+    const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737-europe') });
+    await waitFor(() => expect(result.current.ctx.experiences).toHaveLength(1));
+    const before = result.current.ctx.getExperienceById;
+    act(() => { result.current.ctx.toggleSelectedExperience(1234); });
+    await waitFor(() => expect(result.current.ctx.selectedExperienceId).toBe(1234));
+    act(() => { result.current.ctx.setViewBounds({ west: -5, south: 50, east: 1, north: 53, zoom: 7 } as never); });
+    expect(result.current.ctx.viewBounds).not.toBeNull();
+    expect(result.current.ctx.getExperienceById).toBe(before);
+  });
+
   it('takes the map to a place the address opened, and not to one the reader opened on it', async () => {
     const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737-europe/e/1234') });
     await waitFor(() => expect(result.current.ctx.flyToExperienceId).toBe(1234));

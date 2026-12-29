@@ -244,6 +244,25 @@ export function buildExperienceMarkers(
 }
 
 /**
+ * The pins built on `held`, each with the outline or line its ground has in `read`. A pin stands where it
+ * stood; the one whose ground is unchanged is the same object, so what is kept by pin holds.
+ */
+export function withOutlines(
+  pins: MarkerData[], held: Readonly<Record<number, HeldGround>>, read: Readonly<Record<number, HeldGround>>,
+): MarkerData[] {
+  const outlined = new Map<HeldGround, HeldGround>();
+  for (const [id, ground] of Object.entries(held)) {
+    const now = read[Number(id)];
+    if (now && now !== ground) outlined.set(ground, now);
+  }
+  if (outlined.size === 0) return pins;
+  return pins.map((pin) => {
+    const ground = pin.ground && outlined.get(pin.ground);
+    return ground ? { ...pin, ground } : pin;
+  });
+}
+
+/**
  * The places drawn as their outline or line (#2652), under the same rule as
  * their pins (`isPlaceShown`).
  * A whole of parts is drawn as its own outline where it holds one, its parts'

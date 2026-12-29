@@ -81,5 +81,5 @@ export function useNoLonger(opts: {
     setOpen(key, true);
   }, [card, selectedExperienceId, setOpen]);
 
-  return { rows, open, toggle, shown, find };
+  return useMemo(() => ({ rows, open, toggle, shown, find }), [rows, open, toggle, shown, find]);
 }

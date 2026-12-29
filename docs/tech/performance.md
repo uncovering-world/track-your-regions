@@ -552,9 +552,9 @@ version of the same build. The two came out as *overlap* on all 31 lines. The wo
 | | all | row lit, lit on the map, card there | | 13–30 ms | 13–30 ms | can block, 100 ms |
 | | all | sweep, scroll, drag, zoom | script a frame | 0.7–4.6 ms | 0.7–4.7 ms | can block, 10 ms |
 
-**On an inexpensive laptop's processor** (`--profile laptop`, 2026-12-29, slowed 4.24 times, two runs) Europe is slow: the
-Places tab answers in 600 ms, a kind in 296 ms and a place opens in 748 ms, of which 625 ms is the page's own code. A row still
-lights in 44 ms. No browser with a chip has been measured.
+**On an inexpensive laptop's processor** (`--profile laptop`, 2026-12-29, slowed 4.2 times, three runs) Europe's
+Places tab answers in 336 ms, a kind in 104 ms, and a place opens in 144 ms, of which 81 ms is the page's own code. A step of a
+scroll through the places costs 34 ms of script a frame, most of it the tiles that come. No browser with a chip has been measured.
 
 **A slower version is told apart.** The same build was played against itself with 25 ms of work added to every pointer move
 over a row (2026-12-29, Vienna, three runs a side). Every hover and sweep of the two

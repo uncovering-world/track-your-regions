@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { buildExperienceMarkers } from './buildMarkers';
-import type { Experience, ExperienceLocation } from '../../api/experiences';
+import { buildExperienceMarkers, withOutlines } from './buildMarkers';
+import type { Experience, ExperienceLocation, HeldGround } from '../../api/experiences';
 
 /**
  * The marker set is what the list-to-map hover resolves an experience against:
@@ -354,5 +354,21 @@ describe("a place marker's name (#1268)", () => {
   it("leaves a museum's one unnamed point to the museum's own name", () => {
     const markers = buildExperienceMarkers([appia], { 1045: [{ ...part(11562, 'Q185382') }] });
     expect(markers[0].locationName).toBeNull();
+  });
+});
+
+describe('the outlines a view brings', () => {
+  const ground = { pin: [16.31, 48.18], shape_min_zoom: 14 } as unknown as HeldGround;
+  const outline = { ...ground, geometry: { type: 'Point' } } as unknown as HeldGround;
+  const pins = buildExperienceMarkers([makeExperience(1), makeExperience(2)], {}, null, undefined, { 1: ground });
+
+  it('puts an outline on the pin of its place and leaves the other pins as they are', () => {
+    const [garden, palace] = withOutlines(pins, { 1: ground }, { 1: outline });
+    expect(garden).toEqual({ ...pins[0], ground: outline });
+    expect(palace).toBe(pins[1]);
+  });
+
+  it('hands back the same pins where the view brings none', () => {
+    expect(withOutlines(pins, { 1: ground }, { 1: ground })).toBe(pins);
   });
 });

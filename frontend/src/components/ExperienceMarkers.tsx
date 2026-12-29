@@ -38,11 +38,11 @@
  *   - Click list item      → fly-to marker location(s), or frame the outline
  */
 
-import { useEffect, useMemo, useRef, useCallback } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef } from 'react';
 import { useMap, Source, Layer } from 'react-map-gl/maplibre';
 import * as maplibregl from 'maplibre-gl';
 import { useTheme } from '@mui/material/styles';
-import { buildExperienceMarkers, buildGroundedPlaces, representablePlaces } from './experienceMarkers/buildMarkers';
+import { buildExperienceMarkers, buildGroundedPlaces, representablePlaces, withOutlines } from './experienceMarkers/buildMarkers';
 import { buildGroundFeatures, GROUND_ORDER, GROUND_PROMOTE_ID, SOURCE_GROUND } from './experienceMarkers/groundLayers';
 import { markHoveredGround } from './experienceMarkers/groundPointer';
 import { GroundChooser } from './experienceMarkers/GroundChooser';
@@ -199,6 +199,7 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
   // once opened, as a listed one is (#2652). A listed place's outline or line
   // is read for the view (ADR-0241); a tail card's own read carries its own.
   const shapesInView = useGroundsInView(mapRef?.getMap(), regionId);
+  const heldGrounds = useMemo(() => ({ ...tailGrounds, ...regionGrounds }), [tailGrounds, regionGrounds]);
   const groundsByExperience = useMemo(
     () => ({ ...tailGrounds, ...withShapes(regionGrounds, shapesInView) }),
     [tailGrounds, regionGrounds, shapesInView],
@@ -256,20 +257,31 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
     // The folded places pass the reader's choice as the listed ones did (`useShownPlaces`).
     return [...listed, ...tailPins(listed, new Map([[0, [...noLonger.shown]]]))].filter(passes);
   }, [experiences, shownPlaces, tail.places, noLonger.shown, passes]);
-  const markers = useMemo(
-    () => buildExperienceMarkers(drawnPlaces, locationsByExperience, placeFilter.kindId, kindNarrowings, groundsByExperience),
-    [drawnPlaces, locationsByExperience, placeFilter.kindId, kindNarrowings, groundsByExperience],
-  );
-
+  const { kindId } = placeFilter;
   // Famous people kept to those known worldwide, as the list opens, is no narrowing here: of the 4,887
   // places Europe's list had no row for, 702 were people's (2026-12-26), too few to move a step of the heat.
   // The points are today's, so of a past year they say nothing of a place without a row.
   const year = usePastYear();
   const narrowed = listsWorks || placeFilter.kindId !== null || [...kindNarrowings.values()].some(({ type }) => type !== null)
     || placeFilter.notSeen || placeFilter.onlyNew || placeFilter.name.trim() !== '';
+
+  // Thousands of dots take longer to work out than a press may wait: the list answers first, and they follow.
+  const restCounts = regionCut && year === null && !narrowed;
+  const drawn = useDeferredValue(useMemo(
+    () => ({ drawnPlaces, shownPlaces, kindId, kindNarrowings, locationsByExperience, heldGrounds, regionPoints, getExperienceById, restCounts }),
+    [drawnPlaces, shownPlaces, kindId, kindNarrowings, locationsByExperience, heldGrounds, regionPoints, getExperienceById, restCounts],
+  ));
+  // A view that brings outlines moves no pin, so what is counted over all the pins is not counted again for it.
+  const pins = useMemo(
+    () => buildExperienceMarkers(drawn.drawnPlaces, drawn.locationsByExperience, drawn.kindId, drawn.kindNarrowings, drawn.heldGrounds),
+    [drawn],
+  );
+  const markers = useMemo(() => withOutlines(pins, drawn.heldGrounds, groundsByExperience), [pins, drawn, groundsByExperience]);
   const heatGeoJson = useMemo(
-    () => heatFeatures({ markers, points: regionPoints, hasRow: id => getExperienceById(id) !== undefined, restCounts: regionCut && year === null && !narrowed }),
-    [markers, regionPoints, getExperienceById, regionCut, year, narrowed],
+    () => heatFeatures({
+      markers: pins, points: drawn.regionPoints, hasRow: id => drawn.getExperienceById(id) !== undefined, restCounts: drawn.restCounts,
+    }),
+    [pins, drawn],
   );
 
   const heatPlaces = useMemo(() => placesInHeat(heatGeoJson), [heatGeoJson]);
@@ -302,7 +314,7 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
 
   // Ranked as the list is, so the two open on the same places.
   const leading = useMemo(
-    () => leadingPins(markers, bestFirst(shownPlaces, placeFilter.kindId)), [markers, shownPlaces, placeFilter.kindId],
+    () => leadingPins(pins, bestFirst(drawn.shownPlaces, drawn.kindId)), [pins, drawn],
   );
 
   // Keep a ref so map callbacks can access the latest markers
@@ -505,8 +517,9 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
   //
   // To the *target* only. `updateHoverFromList` writes the preview card, and a
   // subscriber that heard that write would answer it by writing again — see
-  // `subscribeToHoverTarget`. Subscribed again when the grounds change, which
-  // draws a row still hovered once more over an outline that just arrived.
+  // `subscribeToHoverTarget`. Subscribed again when the grounds or the dots change,
+  // which draws a row still hovered once more over an outline or a dot that just arrived: the dots
+  // follow the list, and the pointer may be on a new row before its dot is there.
   useEffect(() => subscribeToHoverTarget(hoverStore, (
     { hoveredExperienceId, hoveredLocationId, hoverSource, hoveredTogether },
   ) => {
@@ -518,7 +531,7 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
     if (hoverSource === null && hoveredExperienceId === null) {
       updateHoverFromList(null, null);
     }
-  }), [hoverStore, updateHoverFromList, markTogether, groundsByExperience]);
+  }), [hoverStore, updateHoverFromList, markTogether, groundsByExperience, markers]);
 
   // No auto-fit on a marker click. Framing every place of the object clicked is
   // the whole content of that click only while an object is one dot: "show me

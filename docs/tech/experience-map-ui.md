@@ -262,6 +262,8 @@ For an experience with no in-region place at all, every place it has is drawn in
 
 The map builds a marker for every place the reader asked to see (`useShownPlaces`), in `buildExperienceMarkers()` of `components/experienceMarkers/buildMarkers.ts`, a pure function of the places, their pins, the kind chosen and what each kind is narrowed to. The set has no cap: the list→map hover resolves a place through the marker set, so a place left out of it would answer no hover.
 
+Europe has some ten thousand dots, so what they are built on keeps its identity until it changes (#3692): `getExperienceById` while the list holds the same places, `usePassesFilter` and `useShownPlaces` while the open place would be shown anyway, and the pins (`buildExperienceMarkers`) while a view only brings outlines, which `withOutlines` puts on them. A value made anew at each render among these works every dot out again at each press. The dots also follow the list: they are built on a deferred copy of what is shown, so a press on a tab or a kind is answered by the list first.
+
 ### How an outline and a line are drawn
 
 They are drawn as an atlas draws them, in the colours of the ground under them (#3738, `groundLayers.ts`). A city is read street by street from zoom 14 (`NEAR`); what is said *from afar* holds below it.

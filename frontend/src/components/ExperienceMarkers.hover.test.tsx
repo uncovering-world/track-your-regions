@@ -40,31 +40,32 @@ vi.mock('./experienceMarkers/GroundCredit', () => ({ GroundCredit: () => null })
 vi.mock('../hooks/useVisitedExperiences', () => ({
   useVisitedExperiences: () => ({ visitedStatusOf: () => 'not_visited' }), usePinVisits: () => ({ isPinTicked: () => false }),
 }));
+// Held from render to render as the provider holds it, so that nothing but the list changes with the list.
+const held = vi.hoisted(() => ({
+  experiencesLoading: false,
+  selectedExperienceId: null,
+  toggleSelectedExperience: () => {},
+  setSelectedExperienceId: () => {},
+  flyToExperienceId: null,
+  flyToPointId: null,
+  selectedPointId: null,
+  clearFlyTo: () => {},
+  getExperienceById: (id: number): unknown => [MEIDAN_EMAM, SHAH_MOSQUE].find(place => place.id === id),
+  placeFilter: { kindId: null, notSeen: false, onlyNew: false, name: '' },
+  kindNarrowings: new Map(),
+  noLonger: { shown: [] },
+  tail: { places: new Map() },
+  tailPoints: {},
+  tailGrounds: {},
+}));
 vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../hooks/useExperienceContext')>()),
-  useExperienceContext: () => ({
-    experiences: [MEIDAN_EMAM, SHAH_MOSQUE],
-    experiencesLoading: false,
-    selectedExperienceId: null,
-    toggleSelectedExperience: () => {},
-    setSelectedExperienceId: () => {},
-    flyToExperienceId: null,
-    flyToPointId: null,
-    selectedPointId: null,
-    clearFlyTo: () => {},
-    getExperienceById: (id: number) => [MEIDAN_EMAM, SHAH_MOSQUE].find(place => place.id === id),
-    placeFilter: { kindId: null, notSeen: false, onlyNew: false, name: '' },
-    kindNarrowings: new Map(),
-    noLonger: { shown: [] },
-    tail: { places: new Map() },
-    tailPoints: {},
-    tailGrounds: {},
-  }),
+  useExperienceContext: () => ({ ...held, experiences: listed }),
 }));
-vi.mock('../hooks/useGroundsInView', () => ({ useGroundsInView: () => ({ [MEIDAN_EMAM.id]: SQUARE_SHAPE }) }));
+vi.mock('../hooks/useGroundsInView', () => ({ useGroundsInView: () => SHAPES }));
 vi.mock('../hooks/useRegionLocations', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../hooks/useRegionLocations')>()),
-  useRegionLocations: () => ({ locationsByExperience: PARTS, groundsByExperience: { [MEIDAN_EMAM.id]: SQUARE_GROUND } }),
+  useRegionLocations: () => ({ locationsByExperience: PARTS, groundsByExperience: GROUNDS }),
 }));
 
 import { ExperienceMarkers } from './ExperienceMarkers';
@@ -85,6 +86,11 @@ const SQUARE_SHAPE: GroundShape = {
   coordinates: [[[[51.6760, 32.6550], [51.6786, 32.6550], [51.6786, 32.6600], [51.6760, 32.6600], [51.6760, 32.6550]]]],
 };
 
+// One object each, as the reads hold them: a render brings no new outline.
+const SHAPES = { [MEIDAN_EMAM.id]: SQUARE_SHAPE };
+const GROUNDS = { [MEIDAN_EMAM.id]: SQUARE_GROUND };
+let listed = [MEIDAN_EMAM, SHAH_MOSQUE];
+
 /** The square's list row unfolded: a part of it with its own name. */
 const PARTS = { 591: [{ id: 700, experience_id: 591, name: 'Ali Qapu', external_ref: null, longitude: 51.6767, latitude: 32.6573, in_region: true }] };
 
@@ -96,19 +102,22 @@ function GrabActions() {
 
 function mount() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  render(
+  const tree = () => (
     <QueryClientProvider client={client}>
       <HoverProvider>
         <GrabActions />
         <ExperienceMarkers regionId={5456} />
       </HoverProvider>
-    </QueryClientProvider>,
+    </QueryClientProvider>
   );
+  const { rerender } = render(tree());
+  return () => rerender(tree());
 }
 
 const lastRing = () => (map.hover.setData.mock.lastCall?.[0] as GeoJSON.FeatureCollection).features.map(f => f.properties);
 
 beforeEach(() => {
+  listed = [MEIDAN_EMAM, SHAH_MOSQUE];
   map.hover.setData.mockClear();
   map.calls.setFeatureState = [];
 });
@@ -128,6 +137,16 @@ describe("a row's hover on the map (#2772)", () => {
     mount();
     act(() => actions.setHoveredFromList(MEIDAN_EMAM.id, 700));
     expect(actions.store.getState().hoverPreview?.words).toEqual({ title: 'Ali Qapu', under: 'Part of Meidan Emam, Esfahan', isPart: true });
+  });
+
+  it('rings a place whose row the pointer reached before its dot was drawn', () => {
+    listed = [MEIDAN_EMAM];
+    const draw = mount();
+    act(() => actions.setHoveredFromList(SHAH_MOSQUE.id));
+    expect(lastRing()).toEqual([]);
+    listed = [MEIDAN_EMAM, SHAH_MOSQUE];
+    draw();
+    expect(lastRing()).toEqual([{}]);
   });
 
   it('rings the Shah Mosque at every zoom, and marks no outline', () => {
