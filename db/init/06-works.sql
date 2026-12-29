@@ -113,6 +113,21 @@ CREATE TABLE IF NOT EXISTS experience_treasures (
     here_today boolean NOT NULL DEFAULT true,
     CONSTRAINT experience_treasures_experience_id_treasure_id_key UNIQUE (experience_id, treasure_id)
 );
+-- What the place holds of a work made in several copies from one matrix, a print or a cast (#1733).
+-- holds_copy says that the work is one and that the place's is one copy of several; copy_item is that
+-- copy's own Wikidata item, and copy_image_url its own picture with whose it is. The Rijksmuseum shows
+-- its own Great Wave; the MAK has no picture of its own, so its row says holds_copy alone and shows the
+-- work's. Writer: services/sync/museum/linkCopies.ts, for the Art Museums run. Reader:
+-- controllers/experience/shownPicture.ts.
+ALTER TABLE experience_treasures ADD COLUMN IF NOT EXISTS holds_copy boolean NOT NULL DEFAULT false;
+ALTER TABLE experience_treasures ADD COLUMN IF NOT EXISTS copy_item varchar(20);
+ALTER TABLE experience_treasures ADD COLUMN IF NOT EXISTS copy_image_url varchar(1000);
+ALTER TABLE experience_treasures ADD COLUMN IF NOT EXISTS copy_image_credit jsonb;
+ALTER TABLE experience_treasures DROP CONSTRAINT IF EXISTS experience_treasures_copy_check;
+ALTER TABLE experience_treasures ADD CONSTRAINT experience_treasures_copy_check CHECK (
+    (holds_copy OR (copy_item IS NULL AND copy_image_url IS NULL))
+    AND (copy_image_url IS NOT NULL OR copy_image_credit IS NULL)
+    AND copy_item ~ '^Q[1-9][0-9]*$');
 CREATE INDEX IF NOT EXISTS idx_experience_treasures_experience ON experience_treasures (experience_id);
 CREATE INDEX IF NOT EXISTS idx_experience_treasures_treasure ON experience_treasures (treasure_id);
 -- The turned-down list, asked per place (#859).
