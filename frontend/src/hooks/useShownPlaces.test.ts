@@ -10,12 +10,14 @@ const chosen = vi.hoisted(() => ({
   kindNarrowings: new Map<string, { type: string | null }>(),
   selectedExperienceId: null as number | null,
   workVenues: null as ReadonlySet<number> | null,
+  getExperienceById: (_id: number): Experience | undefined => undefined,
 }));
 vi.mock('./useRegionWorks', () => ({ useWorkVenueIds: () => chosen.workVenues }));
 vi.mock('./useExperienceContext', () => ({ useExperienceContext: () => chosen }));
-vi.mock('./useVisitedExperiences', () => ({
-  useVisitedExperiences: () => ({ visitedStatusOf: (id: number) => (id === 1 ? 'visited' : 'not_visited') }),
-}));
+vi.mock('./useVisitedExperiences', () => {
+  const visits = { visitedStatusOf: (id: number) => (id === 1 ? 'visited' : 'not_visited') };
+  return { useVisitedExperiences: () => visits };
+});
 
 const place = (id: number, name: string, kindId: number, type: string | null, isNew = false) => ({
   id, name, kind_id: kindId, type, is_new: isNew,
@@ -27,6 +29,7 @@ const VIENNA = [
   place(2, "St. Stephen's Cathedral", 4, 'cathedral', true),
   place(3, 'Albertina', 2, null),
 ];
+chosen.getExperienceById = id => VIENNA.find(each => each.id === id);
 const shown = () => renderHook(() => useShownPlaces(VIENNA)).result.current.map(each => each.id);
 
 beforeEach(() => {
@@ -46,6 +49,14 @@ describe('useShownPlaces', () => {
       marked_lives: [{ label: 'Isaac Newton', acts: ['born'] }],
     } as unknown as Experience;
     expect(renderHook(() => useShownPlaces([manor])).result.current).toHaveLength(1);
+  });
+
+  it('hands back the same list as another place opens, so no dot is worked out again', () => {
+    const { result, rerender } = renderHook(() => useShownPlaces(VIENNA));
+    const before = result.current;
+    chosen.selectedExperienceId = 2;
+    rerender();
+    expect(result.current).toBe(before);
   });
 
   it('shows every place until the reader chooses', () => { expect(shown()).toEqual([1, 2, 3]); });

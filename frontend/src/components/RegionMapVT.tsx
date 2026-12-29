@@ -17,7 +17,7 @@
  * - useMapInteractions.ts — click/hover handlers, fly-to, navigation
  */
 
-import { useCallback, useEffect, useRef, useState, useMemo } from 'react';
+import { useCallback, useDeferredValue, useEffect, useRef, useState, useMemo } from 'react';
 import Map, { Source, Layer, NavigationControl, type MapRef } from 'react-map-gl/maplibre';
 import { Box, CircularProgress, Typography, IconButton, Tooltip, useTheme } from '@mui/material';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
@@ -135,6 +135,8 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
   // Vienna lists its places and no regions, so the regions round it stay on the map, to be gone to
   // from there. With a place open the map is the place's.
   const areRegionsHidden = isExploring && (!selectedRegion || hasRegions(selectedRegion) || isOnPlace || selectedExperienceId !== null);
+  // A region's dots are drawn after the press that lists its places has been answered, never before.
+  const drawsPlaces = useDeferredValue(isExploring);
 
   const viewingParentId = divisionLevel(selectedDivision);
   const viewingRegionId = regionLevel(selectedRegion);
@@ -514,7 +516,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
         )}
 
         {/* Experience markers - only shown in explore mode */}
-        {isCustomWorldView && selectedRegion && isExploring && (
+        {isCustomWorldView && selectedRegion && isExploring && drawsPlaces && (
           <ExperienceMarkers
             isMapLoaded={mapLoaded}
             openedOn={openedOn}

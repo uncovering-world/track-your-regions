@@ -300,9 +300,13 @@ export function ExperienceProvider({ regionId, isExploring, listsWorks = false, 
   // Keyed once per list: the pin batch asks for every place it holds, which on
   // Europe is about 8,000 asks against 5,000 rows.
   const listedById = useMemo(() => new Map(experiences.map(exp => [exp.id, exp])), [experiences]);
+  // The list and the map build all they draw on this function, so it keeps its identity while a card
+  // opens or the map moves: only another list changes it.
+  const { find: findNoLonger } = noLonger;
+  const { find: findInTail } = tail;
   const placeById = useCallback(
-    (id: number): Experience | undefined => listedById.get(id) ?? noLonger.find(id) ?? tail.find(id),
-    [listedById, noLonger, tail],
+    (id: number): Experience | undefined => listedById.get(id) ?? findNoLonger(id) ?? findInTail(id),
+    [listedById, findNoLonger, findInTail],
   );
   const placeByIdRef = useRef(placeById);
   placeByIdRef.current = placeById;
