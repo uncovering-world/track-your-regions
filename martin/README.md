@@ -177,11 +177,11 @@ malformed values.
 |----------|------|-------------|
 | `/ground-light/{z}/{x}/{y}` | `ground/light.mbtiles` | Relief, sea depths, lakes and rivers for the light theme |
 | `/ground-dark/{z}/{x}/{y}` | `ground/dark.mbtiles` | The same for the dark theme |
-| `/ground-names/{z}/{x}/{y}` | `ground/names.mbtiles` | Names of seas, rivers, lakes, mountains and deserts, and from zoom 5 the coasts, the lakes' edges and the rivers, as vector tiles |
+| `/ground-names/{z}/{x}/{y}` | `ground/names.mbtiles` | Names of seas, rivers, lakes, mountains, deserts and towns, and from zoom 5 the coasts, the lakes' edges and the rivers, as vector tiles |
 
 The relief is 512-pixel WebP tiles, and the names are vector tiles, both of zooms 0 to 7; MapLibre
 draws the last of them larger beyond that (ADR-0315). From zoom 6 the relief holds no line, since the
-water's edges and the rivers are lines of the names' file there (ADR-0346). They hold public data only: ETOPO 2022 (NOAA, CC0) and Natural Earth (public domain).
+water's edges and the rivers are lines of the names' file there (ADR-0346). They hold public data only: ETOPO 2022 (NOAA, CC0), Natural Earth (public domain) and, for the spelling of some towns, OpenStreetMap (ODbL).
 
 A relief tile is drawn with a margin, so that the light and the shores at its edge match its neighbour's. At the
 180th meridian the neighbour is the other side of the world, and its land is drawn into the margin too:
@@ -191,6 +191,11 @@ The names are made in `names/`, in the same way and by the same workflow, in a m
 Natural Earth's outlines (`names.py`), finds the line each name lies on (`spots.mts`, by the backend's own
 `nameSpots`) and writes the tiles, with the water's lines. Their release is named after the file itself, and a new one is
 published only when the names differ from those in use (`names.py same`).
+
+The towns are Natural Earth's too, each from the zoom its size asks for, or the sooner one Natural Earth gives a
+capital or a lone town. A port states the corner where its name lies on the water (`sea`), read off the coasts. `spellings.json` holds the names
+OpenStreetMap writes otherwise ("New York" for "New York City"), since from zoom 8 the street tiles name the same
+towns. `spellings.py` asks for them anew. It is run by hand when a town has been renamed, and no workflow runs it.
 
 The files of the relief are 164 MB and are not in the repository, which holds how they are made, in `ground/`:
 
