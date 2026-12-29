@@ -9,6 +9,8 @@ const mockNavigation = {
   isCustomWorldView: false,
   regionPending: false,
   tileVersion: 1,
+  worldViewsOutdated: false,
+  worldViews: [{ id: 1, hasHullRegions: true }, { id: 2, hasHullRegions: true }, { id: 3, hasHullRegions: false }, { id: 5, hasHullRegions: true }],
 };
 
 vi.mock('../../hooks/useNavigation', () => ({
@@ -25,6 +27,7 @@ beforeEach(() => {
   mockNavigation.isCustomWorldView = false;
   mockNavigation.regionPending = false;
   mockNavigation.tileVersion = 1;
+  mockNavigation.worldViewsOutdated = false;
 });
 
 describe('useTileUrls — a link to a region before it resolves', () => {
@@ -399,6 +402,26 @@ describe('useTileUrls — islandTileUrl', () => {
     const { result } = renderHook(() => useTileUrls('all-leaf', 'root'));
 
     expect(result.current.islandTileUrl).toBeNull();
+  });
+
+  it('asks for no islands where the world view has no region drawn as a hull', () => {
+    mockNavigation.selectedWorldViewId = 3;
+    mockNavigation.isCustomWorldView = true;
+
+    const { result } = renderHook(() => useTileUrls('all-leaf', 'root'));
+
+    expect(result.current.islandTileUrl).toBeNull();
+    expect(result.current.tileUrl).not.toBeNull();
+  });
+
+  it('asks for the islands where the list could not be read again after an edit', () => {
+    mockNavigation.selectedWorldViewId = 3;
+    mockNavigation.isCustomWorldView = true;
+    mockNavigation.worldViewsOutdated = true;
+
+    const { result } = renderHook(() => useTileUrls('all-leaf', 'root'));
+
+    expect(result.current.islandTileUrl).toContain('tile_region_islands');
   });
 
   it('scopes the root island layer to the world view being viewed', () => {

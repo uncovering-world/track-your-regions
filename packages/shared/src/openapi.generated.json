@@ -62329,6 +62329,10 @@
             "maximum": 9007199254740991,
             "description": "Bumped whenever the world view's tiles are rebuilt at unchanged URLs, so a tile URL carrying it misses the stale cache."
           },
+          "hasHullRegions": {
+            "type": "boolean",
+            "description": "At least one of its regions is drawn as the hull around its members, so the tiles of the islands inside the hulls hold something."
+          },
           "credit": {
             "anyOf": [
               {
@@ -62369,6 +62373,7 @@
           "isDefault",
           "isPublic",
           "tileVersion",
+          "hasHullRegions",
           "credit"
         ],
         "additionalProperties": false,

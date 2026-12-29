@@ -19,7 +19,7 @@ const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 function worldViewRow(overrides: Record<string, unknown> = {}) {
   return {
     id: 5, name: 'Travel regions', description: null, source: null,
-    is_default: false, is_public: false, tile_version: 7,
+    is_default: false, is_public: false, tile_version: 7, has_hull_regions: false,
     source_credit: null, source_licence: null, source_adapted: false, ...overrides,
   };
 }
@@ -58,12 +58,12 @@ describe('getWorldViews visibility', () => {
   // writes and api/route.test.ts holds.
 
   it('answers with each world view\'s visibility and tile version', async () => {
-    mockedQuery.mockResolvedValueOnce({ rows: [worldViewRow({ is_default: true, is_public: true, tile_version: null })] });
+    mockedQuery.mockResolvedValueOnce({ rows: [worldViewRow({ is_default: true, is_public: true, tile_version: null, has_hull_regions: false })] });
     const res = makeRes();
     await answerRoute(getWorldViewsRoute, {} as never, res as never);
 
     expect(res.json).toHaveBeenCalledWith([{
-      id: 5, name: 'Travel regions', description: null, source: null, isDefault: true, isPublic: true, tileVersion: 0,
+      id: 5, name: 'Travel regions', description: null, source: null, isDefault: true, isPublic: true, tileVersion: 0, hasHullRegions: false,
       credit: null,
     }]);
   });
@@ -72,7 +72,7 @@ describe('getWorldViews visibility', () => {
 describe('createWorldView', () => {
   beforeEach(() => {
     mockedQuery.mockClear();
-    mockedQuery.mockResolvedValue({ rows: [worldViewRow({ id: 9, tile_version: 0 })] });
+    mockedQuery.mockResolvedValue({ rows: [worldViewRow({ id: 9, tile_version: 0, has_hull_regions: false })] });
   });
 
   it('answers with the world view the list would show, visibility and tile version included', async () => {
@@ -83,7 +83,7 @@ describe('createWorldView', () => {
     );
 
     expect(res.status).toHaveBeenCalledWith(201);
-    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ id: 9, isPublic: false, tileVersion: 0 }));
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ id: 9, isPublic: false, tileVersion: 0, hasHullRegions: false }));
   });
 });
 
@@ -104,7 +104,7 @@ describe('updateWorldView visibility', () => {
       res as never,
     );
 
-    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ id: 5, tileVersion: 7 }));
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ id: 5, tileVersion: 7, hasHullRegions: false }));
   });
 
   // What the refusal answers is publishNeedsGeometry.db.test.ts's, against

@@ -738,10 +738,12 @@ describe('invalidateTileCache', () => {
     mockFetchWorldViews.mockResolvedValue([{ ...HIDDEN_WV, tileVersion: 3 }]);
     const { result } = renderHook(() => useNavigation(), { wrapper: makeWrapper() });
     await waitFor(() => expect(result.current.tileVersion).toBe(3));
+    expect(result.current.worldViewsOutdated).toBe(false);
 
     mockFetchWorldViews.mockRejectedValue(new Error('offline'));
     await act(() => result.current.invalidateTileCache());
     await waitFor(() => expect(result.current.tileVersion).toBe(4));
+    expect(result.current.worldViewsOutdated).toBe(true);
   });
 });
 

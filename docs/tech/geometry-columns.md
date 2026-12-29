@@ -215,6 +215,10 @@ No cheap rung here, deliberately: this layer exists to draw the small parts
 budget is orthogonal to that and applies as it does everywhere else — these rows
 are hull regions, whose real geometry is every island they are made of.
 
+The map asks for these tiles only where the world view has a region drawn as a hull
+(`WorldView.hasHullRegions`, read again after every edit that rebuilds tiles), or where that last reading
+failed. In any other every one of them is empty.
+
 `world_view_id` is required on this source, the way `parent_id` is on
 `tile_region_subregions` and `tile_division_subdivisions`: `uses_hull` is the only other thing it filters on, so a
 request that named no world view answered with the islands of every hull region

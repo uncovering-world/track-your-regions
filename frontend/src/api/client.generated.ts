@@ -441,6 +441,8 @@ export interface WorldView {
      * @maximum 9007199254740991
      */
   tileVersion: number;
+  /** At least one of its regions is drawn as the hull around its members, so the tiles of the islands inside the hulls hold something. */
+  hasHullRegions: boolean;
   /** The credit the view is shown with wherever it is offered or read (ADR-0248); null for a view of our own. */
   credit: WorldViewCredit;
 }

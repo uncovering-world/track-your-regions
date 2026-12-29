@@ -44,6 +44,8 @@ interface NavigationContextType {
   isLoading: boolean;
   /** The list of world views was asked for and never came, so an empty `worldViews` says nothing of the server's. */
   worldViewsFailed: boolean;
+  /** The list was read before and could not be read again, so what it says may be out of date. */
+  worldViewsOutdated: boolean;
   retryWorldViews: () => void;
   rootRegionsLoading: boolean;
 }
@@ -114,6 +116,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     isSuccess: worldViewsLoaded,
     isFetching: worldViewsFetching,
     isLoadingError: worldViewsFailed,
+    isRefetchError: worldViewsOutdated,
     refetch: refetchWorldViews,
   } = useQuery({
     // Keyed by who is asking, because that is what the answer depends on. One
@@ -483,6 +486,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     invalidateTileCache,
     isLoading: worldViewsLoading,
     worldViewsFailed,
+    worldViewsOutdated,
     retryWorldViews,
     rootRegionsLoading,
   }), [
@@ -503,6 +507,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     invalidateTileCache,
     worldViewsLoading,
     worldViewsFailed,
+    worldViewsOutdated,
     retryWorldViews,
     rootRegionsLoading,
   ]);
