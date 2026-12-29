@@ -174,6 +174,14 @@ describe('the search for a work to add', () => {
     expect((await search(namesakes.item)).items).toMatchObject([{ item: namesakes.item, notWork: 'namesakes' }]);
   });
 
+  it('finds a held work by its words in any order, and by none where one is missing', async () => {
+    await add({ name: 'Mask of Nofret (test)' }, OTHER);
+    vi.mocked(wikidataItemsNamed).mockResolvedValue([]);
+    expect((await search(' nofret  mask (test) ')).held).toMatchObject([{ name: 'Mask of Nofret (test)' }]);
+    expect((await search('nofret mask_ (test)')).held).toEqual([]);
+    expect((await search('nofret crown (test)')).held).toEqual([]);
+  });
+
   it('says so where Wikidata does not answer, and still searches the catalogue', async () => {
     await add({ name: 'A stone (test)' }, OTHER);
     vi.mocked(wikidataItemsNamed).mockRejectedValue(new Error('timed out'));

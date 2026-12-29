@@ -5,15 +5,16 @@
  * of one name can be told apart, and its English Wikipedia article, which the
  * card links the name to.
  *
- * Two requests to Wikidata's Action API, as the curator's other lookups make
+ * Requests to Wikidata's Action API, as the curator's other lookups make
  * them (`lookupByName` and `lookupByQid` in `geocodeController.ts`): the search
  * by name (`wbsearchentities`), then the candidates' English labels,
- * descriptions and English Wikipedia sitelinks in one read (`wbgetentities`).
- * Both are sent in the process's turn for that API (`actionApiFetch`), under
+ * descriptions and English Wikipedia sitelinks in one read (`wbgetentities`),
+ * and between them, for a work, the full-text search where no name was found
+ * (`searchWords`). All are sent in the process's turn for that API (`actionApiFetch`), under
  * the product's User-Agent without the bot marker, since a curator is waiting
- * on them, and under one deadline for the pair. The second read is not
+ * on them, and under one deadline for them all. The read of the items is not
  * optional: a candidate stored without the article it has would be a card line
- * with a name and no link, so a failure of either answers no candidates.
+ * with a name and no link, so a failure of any answers no candidates.
  */
 
 import { z } from 'zod/v4';
@@ -31,7 +32,7 @@ const USER_AGENT = userAgent();
 const WIKIDATA_API = 'https://www.wikidata.org/w/api.php';
 /** How many candidates a search answers: a list a curator reads at a glance. */
 export const SUBJECT_CANDIDATES = 8;
-/** How long the two requests may take together: past this the curator has typed on. */
+/** How long the requests of one search may take together: past this the curator has typed on. */
 const SUBJECT_SEARCH_TIMEOUT_MS = 10000;
 /** A Wikidata item's id, the only kind of entity a subject is. */
 const ITEM = /^Q[1-9]\d*$/;
@@ -58,6 +59,7 @@ const itemFactsSchema = z.object({
 });
 type ItemFacts = z.output<typeof itemFactsSchema>;
 
+const wordsAnswerSchema = z.object({ query: z.object({ search: z.array(z.object({ title: z.unknown().optional() })).optional() }).optional() });
 const searchAnswerSchema = z.object({ search: z.array(searchHitSchema).optional() });
 const factsAnswerSchema = z.object({ entities: z.record(z.string(), itemFactsSchema).optional() });
 
@@ -81,6 +83,24 @@ async function searchItems(name: string, limit: number, signal: AbortSignal): Pr
   return (data.search ?? [])
     .filter((hit): hit is SearchHit & { id: string } => typeof hit.id === 'string' && ITEM.test(hit.id))
     .slice(0, limit);
+}
+
+/**
+ * The items that hold every word of the name, in any order, at most `limit`:
+ * `wbsearchentities` finds only a name that begins with what was typed, so
+ * "Tutankhamun mask" finds no Mask of Tutankhamun there.
+ */
+async function searchWords(name: string, limit: number, signal: AbortSignal): Promise<Array<SearchHit & { id: string }>> {
+  const data = await askWikidata({
+    action: 'query', list: 'search', srsearch: name, srnamespace: '0', srlimit: String(limit),
+  }, signal, wordsAnswerSchema);
+  return (data.query?.search ?? []).flatMap(({ title }) => (typeof title === 'string' && ITEM.test(title) ? [{ id: title, display: undefined }] : []));
+}
+
+/** What a name finds; where that is nothing and `anyOrder` asks, what its words find in any order. */
+async function hitsOf(q: string, limit: number, anyOrder: boolean, signal: AbortSignal): Promise<Array<SearchHit & { id: string }>> {
+  const named = await searchItems(q, limit, signal);
+  return named.length === 0 && anyOrder && /\S\s+\S/.test(q) ? searchWords(q, limit, signal) : named;
 }
 
 /**
@@ -118,20 +138,22 @@ export const pastedItem = (q: string): string | null => PASTED_ITEM.exec(q.trim(
  * The Wikidata items a name finds, best match first, each with its English
  * label, description and article, for a curator who names one: whom a place
  * commemorates, or the place a famous work is shown at (#1751). A Wikidata id,
- * or a link that holds one, finds that item.
+ * or a link that holds one, finds that item. Where no name
+ * begins so, `anyOrder` finds the words in any order, for one request more.
  */
-export async function wikidataItemsNamed(q: string, limit = SUBJECT_CANDIDATES): Promise<CommemorationCandidate[]> {
+export async function wikidataItemsNamed(q: string, limit = SUBJECT_CANDIDATES, anyOrder = false): Promise<CommemorationCandidate[]> {
   const signal = AbortSignal.timeout(SUBJECT_SEARCH_TIMEOUT_MS);
   const pasted = pastedItem(q);
-  const hits = pasted ? [{ id: pasted }] : await searchItems(q, limit, signal);
-  const facts = await factsOf(hits.map((hit) => hit.id), signal, pasted !== null);
-  // An item with no English name is still the one the curator pasted: its name for every language, else its first.
+  const hits: Array<SearchHit & { id: string }> = pasted ? [{ id: pasted, display: undefined }] : await hitsOf(q, limit, anyOrder, signal);
+  const unnamed = hits.some((hit) => hit.label === undefined);
+  const facts = await factsOf(hits.map((hit) => hit.id), signal, unnamed);
+  // A pasted item and one its words found come with no name: with none in English, its name for every language, else its first.
   const named = (id: string) => {
     const labels = facts[id]?.labels ?? {};
     return (labels.mul ?? Object.values(labels)[0])?.value;
   };
   return hits
-    .map((hit) => candidateOf(pasted ? { ...hit, label: named(hit.id) } : hit, facts[hit.id]))
+    .map((hit) => candidateOf({ ...hit, label: hit.label ?? named(hit.id) }, facts[hit.id]))
     .filter((candidate): candidate is CommemorationCandidate => candidate !== null);
 }
 

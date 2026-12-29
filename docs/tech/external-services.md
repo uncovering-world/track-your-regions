@@ -163,7 +163,8 @@ and is switched off in June 2027, and its hostname does not move over.
     `worldViewImport/pointMatcher.ts` `fetchWikidataP625Batch`, `geocodeController.ts`
     (`wbsearchentities`, a curator's click), `controllers/experience/commemorationSearch.ts`
     (`wbsearchentities` + `wbgetentities`, a curator's typing, for whom a place commemorates and for the
-    place that shows a famous work, #1751, and for a work to add to a place, #3741),
+    place that shows a famous work, #1751, and for a work to add to a place, #3741;
+    for that last one a full-text `list=search` too, where no name begins with the typed words),
     `controllers/experience/workItemFacts.ts` (`wbgetentities` twice, the work and the labels of its
     makers and classes, as a curator chooses it and again as they add it; and as they type, the
     statements of up to 20 found items, and the labels and the classes above of their classes) and

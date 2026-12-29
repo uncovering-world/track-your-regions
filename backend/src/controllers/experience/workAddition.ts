@@ -59,7 +59,7 @@ const answered = <T>(asked: Promise<T>): Promise<T | null> => asked.catch((error
 
 /** What Wikidata finds, each with why it is no work and, where nothing describes it, what it is. */
 async function itemsFound(q: string): Promise<Array<NonNullable<WorkCandidates['items']>[number]>> {
-  const hits = await wikidataItemsNamed(q, ITEMS_READ);
+  const hits = await wikidataItemsNamed(q, ITEMS_READ, true);
   const natures = await readNatures(hits);
   return hits.map(({ item, label, description }) => ({
     item, label, description: description ?? natures.get(item)?.type ?? null, notWork: natures.get(item)?.notWork ?? null,
@@ -82,9 +82,9 @@ export async function searchWorksToAdd({ params: { id }, query: { q }, caller }:
             EXISTS (SELECT 1 FROM experience_treasures et
                      WHERE et.treasure_id = t.id AND et.experience_id = $1 AND ${offeredLinkSql('et')} AND et.refused_at IS NULL) AS here
        FROM treasures t
-      WHERE t.name ILIKE $2 ESCAPE '\\' OR t.external_id = ANY($3::text[])
+      WHERE t.name ILIKE ALL($2::text[]) OR t.external_id = ANY($3::text[])
       ORDER BY (t.external_id = ANY($3::text[])) DESC, t.sitelinks_count DESC, t.id LIMIT $4`,
-    [id, likeParam(q), foundItems, HELD_CANDIDATES + foundItems.length],
+    [id, q.trim().split(/\s+/).map(likeParam), foundItems, HELD_CANDIDATES + foundItems.length],
   );
   const held = new Set(rows.map((work) => work.item));
   return {
