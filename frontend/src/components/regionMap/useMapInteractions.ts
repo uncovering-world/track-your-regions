@@ -458,12 +458,16 @@ export function useMapInteractions({
   // Clear hover when cursor leaves the map container entirely.
   // react-map-gl's onMouseLeave only fires when leaving interactive layers,
   // not when the cursor exits the map canvas — so hover can get stuck.
+  // On `mouseout`, not `mouseleave`: React marks the row the pointer went to
+  // between the two, and the later one would take that mark away.
   useEffect(() => {
     if (!mapLoaded || !mapRef.current) return;
     const container = mapRef.current.getMap().getContainer();
-    const onLeave = () => setHoveredRegionId(null);
-    container.addEventListener('mouseleave', onLeave);
-    return () => container.removeEventListener('mouseleave', onLeave);
+    const onOut = ({ relatedTarget }: MouseEvent) => {
+      if (!(relatedTarget instanceof Node && container.contains(relatedTarget))) setHoveredRegionId(null);
+    };
+    container.addEventListener('mouseout', onOut);
+    return () => container.removeEventListener('mouseout', onOut);
   }, [mapLoaded, setHoveredRegionId, mapRef]);
 
   // Navigate to parent
