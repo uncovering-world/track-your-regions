@@ -256,13 +256,31 @@ function spotIn(name: string, rings: Point[][]): NameSpot | null {
   const { way, size, rows } = chosen;
   const letters = longest(rows);
   const length = letters * (LETTER + spread(letters)) * size;
+  const ways = rows.map((_, row) => ({ ...way, y: way.y + ((rows.length - 1) / 2 - row) * LEADING * size }));
   return {
     point: onTheGround([way.x, way.y]), size: Math.round(size), spacing: Math.round(spread(letters) * 100) / 100,
-    rows: rows.map((text, row) => {
-      const y = way.y + ((rows.length - 1) / 2 - row) * LEADING * size;
-      return { text, line: Array.from({ length: ARC_POINTS }, (_, i) => onTheGround(on({ ...way, y }, length, i / (ARC_POINTS - 1) - 0.5))) };
-    }),
+    rows: rows.map((text, row) => (
+      { text, line: Array.from({ length: ARC_POINTS }, (_, i) => onTheGround(on(ways[row], length, i / (ARC_POINTS - 1) - 0.5))) })),
+    room: roomToMove(room.at, ways, length, size),
   };
+}
+
+/** What a name moved off its place keeps from the edge, beside the size of its letters, and the most it moves. */
+const [KEPT, FARTHEST] = [0.1, 4];
+/** The part of a line the letters stand on: a map may set them smaller than the land has room for. */
+const LETTERED = 0.75;
+
+/** How far a name's rows may move together across their own line, to each side of it, and stand inside the land. */
+function roomToMove(at: Room['at'], rows: readonly Way[], length: number, size: number): [up: number, down: number] {
+  const [dx, dy] = [-Math.sin(radians(rows[0].slope)), Math.cos(radians(rows[0].slope))];
+  const isInside = (by: number) => rows.every(way =>
+    SAMPLES.every(along => at(...on({ ...way, x: way.x + dx * by, y: way.y + dy * by }, length * LETTERED, along)) >= KEPT * size));
+  const reach = (side: number) => {
+    let far = 0;
+    while (far < FARTHEST && isInside(side * (far + 0.125) * size)) far += 0.125;
+    return Math.round(far * size);
+  };
+  return [reach(1), reach(-1)];
 }
 
 /** Of Web Mercator's metres, the longitude and latitude, to some ten metres. */

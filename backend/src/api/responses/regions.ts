@@ -65,6 +65,8 @@ export const Subregions = z.array(Region.extend({
       text: z.string(),
       line: z.array(AnchorPoint).describe('What the row runs along, from its first letter to its last: a parallel, or an arc where the land is long and slants or bends.'),
     })).describe('The name in the rows it is set in, one to three, the uppermost first.'),
+    room: z.tuple([z.number().int(), z.number().int()])
+      .describe('How far the whole name may move off its place and stay inside the land, across the line it runs along: towards the tops of its letters and towards their feet, in Web Mercator metres.'),
   }).nullable().describe('Where the region\'s name is written on a map: inside its largest land, as an atlas sets it. Null while it has no outline, or where the land is too narrow to write on.'),
 }).describe('A region, with where its name goes on a map.')).describe('The regions directly under one, by name.');
 export type Subregions = z.infer<typeof Subregions>;

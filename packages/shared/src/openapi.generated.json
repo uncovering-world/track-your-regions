@@ -57436,13 +57436,33 @@
                         "additionalProperties": false
                       },
                       "description": "The name in the rows it is set in, one to three, the uppermost first."
+                    },
+                    "room": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": "How far the whole name may move off its place and stay inside the land, across the line it runs along: towards the tops of its letters and towards their feet, in Web Mercator metres."
                     }
                   },
                   "required": [
                     "point",
                     "size",
                     "spacing",
-                    "rows"
+                    "rows",
+                    "room"
                   ],
                   "additionalProperties": false
                 },

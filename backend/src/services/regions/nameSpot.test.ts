@@ -35,6 +35,17 @@ describe('nameSpots', () => {
     expect(east).toBeLessThan(8.2);
   });
 
+  it('says how far the name may move off a town and stay in its land', async () => {
+    const wide = land([0, 0], [8, 0], [8, 6], [0, 6]);
+    const { room: [up, down] } = await spotOf('Aragon', wide);
+    const half = (6 / 360) * 40075017 / 2;
+    // The middle of the letters stops a little before the edge on each side.
+    expect(up + down).toBeGreaterThan(half);
+    expect(up + down).toBeLessThan(2 * half);
+    const { room: narrow } = await spotOf('Aragon', land([0, 0], [8, 0], [8, 1], [0, 1]));
+    expect(Math.max(...narrow)).toBeLessThan(half / 4);
+  });
+
   it('spreads a short name more than a long one', async () => {
     const [chad, long] = await Promise.all([spotOf('Chad', FRANCE), spotOf('Turkmenistan', FRANCE)]);
     expect(chad.spacing).toBeGreaterThan(long.spacing * 2);
