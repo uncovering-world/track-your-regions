@@ -2182,6 +2182,17 @@ relations to the survivor (`moveRelations`), save one between the two, one the s
 already and one whose opposite stands there, and its undo moves back those it moved. Where the folded place's stands and the survivor's is
 unanswered or refused, the two rows exchange what they say, and exchange it back in the undo.
 
+**What Wikidata states is proposed, and a curator answers.** The end of every real run (`keepSubsetCopies`)
+asks `proposeStatedSuccessors` (`services/sync/successorProposals.ts`): *structure replaced by* (P167)
+on the gone place's item and *structure replaces* (P1398) on its successor's, read from
+`workbench.wikidata_entities`, where an item is kept whole. A deprecated statement is not read, and nor is
+*replaced by* (P1366), which joins Hadrian's Wall and the Antonine Wall. Both places are ones
+readers are offered in a kind of their own, and the item is the place itself (`place_identifiers.identifies`), not
+one a site only refers to. A pair or its opposite that the table holds in any state is left alone, so an answered one is not
+asked again. A proposal is a row in state `proposed` from the *Wikidata part-of statements* source, on no card, and
+a row of the queue, `successors` (`reviewQueueSuccessors.ts`): one a gone place, with each successor the curator holds as well, its first year and the statement. `SuccessorsCard` answers through the two endpoints above:
+yes makes the pair stand, no keeps it as refused, and both are logged with `proposed`. No batch answers it.
+
 ### Treasures (artworks/artifacts)
 
 Treasures are independently trackable things inside venue experiences. Currently implemented for museum artworks. Treasures have a many-to-many relationship with venues via `experience_treasures` junction table; iconic treasures are called **highlights** (`is_iconic` flag). See [`EXPERIENCES-OVERVIEW.md`](../vision/EXPERIENCES-OVERVIEW.md) for the full concept.
