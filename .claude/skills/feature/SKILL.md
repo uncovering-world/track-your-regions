@@ -138,6 +138,8 @@ Where it waits, say in the chat what will be built, the way that section's *How 
 
 ### 5. Implement
 
+**Wikidata silent or wrong**, met while measuring or building, is written down with `node scripts/wikidata-finding.mjs add` (`docs/tech/work-tracking.md` § What Wikidata lacks or has wrong).
+
 - **If a screen that exists will change, take its *before* picture first** (`docs/tech/development-guide.md` § Screenshots in a pull request) and keep it in a scratch directory of your own, outside the checkout, where `/pr-create` finds it
 - **If the look of a screen is still to be chosen**, choose it first, as step 1 of § The screen is checked before the pull request there says
 - **If a rule of the catalogue changes** (what a run admits, matches, joins or writes, or what a reader is offered), the plan names the sources it reaches and the comparison with the lists, `/lists-compare`, which is made before the pull request opens (ADR-0308)

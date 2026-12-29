@@ -34,6 +34,7 @@ $ARGUMENTS holds one of these; empty means `start`.
   they filed it.
 - **Only Agent-ready tickets.** A Pair or Human-led one is never yours, whoever offers it. Neither
   is a new kind of place, whatever its mark says: it needs the maintainer all along.
+- **What Wikidata lacks or has wrong**, met in any ticket, is written down with `node scripts/wikidata-finding.mjs add` (`docs/tech/work-tracking.md` § What Wikidata lacks or has wrong), not left in a comment.
 - **A talk is not a task.** When the maintainer thinks aloud here, answer, file what they ask to
   have filed (`/issue-create`), and go back to your tickets. A ticket born that way is built only if
   it passes the check below like any other.

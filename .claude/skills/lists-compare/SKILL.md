@@ -62,7 +62,7 @@ Drop the copy as soon as the second state is read, however the run ended. While 
 ### 4. Judge it
 
 - **Each entry lost gets a word**: meant, and why; or a defect, fixed on the branch or owned by an issue. Read its reason in the report. A lost top of a calibration list that is meant is put to the maintainer before the merge, with the place named.
-- **Read a few of the places outside the lists by eye**, five or more, as a traveller who stood there: is the place still what the catalogue says?
+- **Read a few of the places outside the lists by eye**, five or more, as a traveller who stood there: is the place still what the catalogue says? A mistake that is Wikidata's is written down with `node scripts/wikidata-finding.mjs add` (`docs/tech/work-tracking.md` § What Wikidata lacks or has wrong).
 - **A difference never blocks the merge by itself.** A loss without a word does.
 
 ### 5. Write the section

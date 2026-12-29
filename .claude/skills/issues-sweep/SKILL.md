@@ -49,6 +49,8 @@ Give a batch of ten to an `issue-reader`, two helpers at a time at most. Its bri
 node scripts/issues-sweep.mjs record <batch.json>
 ```
 
+Where an issue read here shows Wikidata silent or wrong, the session, not the helper, writes it down with `node scripts/wikidata-finding.mjs add` (`docs/tech/work-tracking.md` § What Wikidata lacks or has wrong).
+
 ### 4. Read a second time
 
 Every `done`, `duplicate` and `obsolete` goes to an `issue-second-reader`, with the same brief. Mix in about as many issues with other verdicts, and say nothing of the first answers: a reader who knows that each one was judged closable looks for the reason to agree.

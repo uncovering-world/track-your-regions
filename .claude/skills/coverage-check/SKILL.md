@@ -42,6 +42,8 @@ Each line of that section is a place a live kind should hold, absent by identifi
 - **A named point of a serial World Heritage row** (one temple of a city's monuments). The place has no card of its own. It stays as it is: the report keeps showing it until the kind it is filed under holds it.
 - **A neighbour.** Nothing to change.
 
+Where the place is absent because Wikidata has its point, class or name wrong, that is written down with `node scripts/wikidata-finding.mjs add` (`docs/tech/work-tracking.md` § What Wikidata lacks or has wrong).
+
 Do not decide by distance alone. Show the user the ones you could not settle.
 
 ### 4. What each live kind lacks

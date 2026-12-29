@@ -97,6 +97,8 @@ The board update is best-effort: if it fails because the token lacks the `projec
 - Identify the root cause of the bug
 - Check related tests if they exist
 
+Where the cause, or a part of it, is that Wikidata is silent or wrong, it is written down with `node scripts/wikidata-finding.mjs add` (`docs/tech/work-tracking.md` § What Wikidata lacks or has wrong), whatever is mended here.
+
 ### 5. Explain your findings
 
 Before making any changes, settle for yourself what the bug is, where in the code it occurs, what its root cause is and what the fix will be. Then, as `docs/tech/work-tracking.md` § What the maintainer looks at says:
