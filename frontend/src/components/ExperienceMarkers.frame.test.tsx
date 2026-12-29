@@ -16,6 +16,7 @@ import type { OpenedOn } from './experienceMarkers/useTakeToPlace';
 
 const camera = vi.hoisted(() => ({ cameraForBounds: [] as unknown[], flyTo: [] as unknown[], moving: false, at: { x: -50, y: 300 }, waiting: null as (() => void) | null }));
 const map = vi.hoisted(() => ({
+  hasImage: () => true,
   cameraForBounds: (bounds: [[number, number], [number, number]]) => {
     camera.cameraForBounds.push(bounds);
     const [[w, s], [e, n]] = bounds;

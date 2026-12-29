@@ -62,6 +62,7 @@ import { heatFeatures } from './experienceMarkers/heatFeatures';
 import { HEAT_SLOT } from '../constants/atlasStyle';
 import { buildHighlightData, buildMarkerFeatures, groundPinPlace } from './experienceMarkers/scene';
 import { bestFirst } from './ExperienceList/wallRows';
+import { DOT_AND_RING, DotRoom, LAYER_OPEN_DOT_ROOM } from './experienceMarkers/DotRoom';
 import { sceneMarkerLayer } from './experienceMarkers/scene';
 import type { MarkerData } from './experienceMarkers/buildMarkers';
 import { leadingPins } from './experienceMarkers/leadingPins';
@@ -643,12 +644,14 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
         data={markersGeoJson}
       >
         <Layer {...sceneMarkerLayer} />
+        <DotRoom />
       </Source>
 
       {/* Highlight source — selected experience locations (red dots/rings) */}
       <Source id={SOURCE_HIGHLIGHT} type="geojson" data={highlightGeoJson}>
         <Layer {...highlightRingLayer} />
         <Layer {...highlightPointLayer} />
+        <DotRoom id={LAYER_OPEN_DOT_ROOM} size={DOT_AND_RING} />
       </Source>
 
       {/* Hover source — orange ring/glow on the hovered marker */}
