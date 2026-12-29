@@ -34,7 +34,7 @@ beforeEach(() => {
   vi.mocked(fetchWorkItemFacts).mockReset().mockResolvedValue(FACTS);
   vi.mocked(searchWorksToAdd).mockReset().mockResolvedValue({
     held: [NEFERTITI, { ...NEFERTITI, treasureId: 6, name: 'Narmer Palette', type: 'palette', here: true }],
-    items: [{ item: 'Q2', label: 'Rahotep and Nofret', description: 'statues in Cairo' }],
+    items: [{ item: 'Q2', label: 'Rahotep and Nofret', description: 'statues in Cairo', notWork: null }],
   });
 });
 
@@ -72,6 +72,13 @@ describe('AddWork', () => {
     fireEvent.change(title, { target: { value: 'A stone' } });
     await press('Add to Egyptian Museum');
     await waitFor(() => expect(addWork).toHaveBeenCalledWith(CAIRO, { name: 'A stone' }));
+  });
+
+  it.each([['living', 'A person or an animal, not a work'], ['namesakes', 'A list of namesakes, not a work']] as const)('says why an entry named by a link cannot be added, and offers no button: %s', async (notWork, words) => {
+    vi.mocked(searchWorksToAdd).mockResolvedValue({ held: [], items: [{ item: 'Q746710', label: 'Prince Rahotep', description: 'prince of Ancient Egypt', notWork }] });
+    open('Q746710');
+    expect(await screen.findByText(words)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Choose/ })).toBeNull();
   });
 
   it('takes the words as they stand, not as they were last searched for', async () => {

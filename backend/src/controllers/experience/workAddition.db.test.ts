@@ -11,10 +11,10 @@ import { addWorkBodySchema } from '../../types/workSchemas.js';
 import { wikidataItemsNamed } from './commemorationSearch.js';
 import { takeBackEdit } from './editTakeBackController.js';
 import { addWork, searchWorksToAdd } from './workAddition.js';
-import { readWorkFacts, type WorkFacts } from './workItemFacts.js';
+import { readNatures, readWorkFacts, type WorkFacts } from './workItemFacts.js';
 
 vi.mock('./commemorationSearch.js', async (original) => ({ ...await original<object>(), wikidataItemsNamed: vi.fn() }));
-vi.mock('./workItemFacts.js', async (original) => ({ ...await original<object>(), readWorkFacts: vi.fn() }));
+vi.mock('./workItemFacts.js', async (original) => ({ ...await original<object>(), readWorkFacts: vi.fn(), readNatures: vi.fn() }));
 vi.mock('../../services/sync/commonsCredits.js', async (original) => ({ ...await original<object>(), creditForSave: vi.fn() }));
 
 const [MUSEUM, OTHER, HIDDEN] = [939730, 939731, 939732];
@@ -22,7 +22,7 @@ const STATUES = 'Q939730001';
 const PICTURE = 'http://commons.wikimedia.org/wiki/Special:FilePath/Rahotep%20and%20Nofret.jpg';
 const CREDIT = { author: 'Djehouty', license: 'CC BY-SA 4.0', licenseUrl: null, detailsUrl: null };
 const FACTS: WorkFacts = {
-  item: STATUES, name: 'Rahotep and Nofret (test)', type: 'statue', makers: ['A sculptor'], attributedMakers: [],
+  item: STATUES, name: 'Rahotep and Nofret (test)', type: 'statue', notWork: null, makers: ['A sculptor'], attributedMakers: [],
   made: { year: -2600, month: null, day: null, span: 'century', circa: false }, imageUrl: PICTURE, sitelinks: 5, wikipediaUrl: null,
 };
 const USERS = ['works-admin@example.test', 'works-nobody@example.test'];
@@ -60,6 +60,7 @@ beforeEach(async () => {
   vi.mocked(readWorkFacts).mockReset().mockResolvedValue(FACTS);
   vi.mocked(creditForSave).mockReset().mockResolvedValue(CREDIT);
   vi.mocked(wikidataItemsNamed).mockReset().mockResolvedValue([]);
+  vi.mocked(readNatures).mockReset().mockResolvedValue(new Map());
 });
 afterAll(async () => {
   await clear();
@@ -128,6 +129,12 @@ describe('a work added by hand', () => {
     await expect(add({ item: STATUES })).rejects.toMatchObject({ statusCode: 404 });
     await expect(add({ item: STATUES })).rejects.toMatchObject({ statusCode: 502 });
   });
+
+  it.each(['living', 'namesakes'] as const)('is refused where the entry is no work: %s', async (notWork) => {
+    vi.mocked(readWorkFacts).mockResolvedValue({ ...FACTS, notWork });
+    await expect(add({ item: STATUES })).rejects.toMatchObject({ statusCode: 400 });
+    expect(await works()).toEqual([]);
+  });
 });
 
 describe('the search for a work to add', () => {
@@ -138,7 +145,7 @@ describe('the search for a work to add', () => {
     vi.mocked(wikidataItemsNamed).mockResolvedValue([hit, { ...hit, item: 'Q939730002', label: 'Rahotep' }]);
     expect(await search('nofret (test')).toEqual({
       held: [expect.objectContaining({ item: STATUES, shownAt: [`Museum ${OTHER}`], here: false })],
-      items: [{ item: 'Q939730002', label: 'Rahotep', description: 'statues' }],
+      items: [{ item: 'Q939730002', label: 'Rahotep', description: 'statues', notWork: null }],
     });
     await add({ treasureId: (await works(OTHER))[0].id });
     expect((await search('nofret (test')).held).toMatchObject([{ here: true }]);
@@ -152,6 +159,19 @@ describe('the search for a work to add', () => {
     const { held, items } = await search('nofret (test');
     expect(held.map((work) => work.item)).toEqual([STATUES, null, null, null, null, null, null]);
     expect(items).toEqual([]);
+  });
+
+  it('leaves out the people and the lists of namesakes a name finds, says what one with no description is, and says why one named by a link is no work', async () => {
+    const namesakes = { ...hit, item: 'Q939730005', label: 'Rahotep' };
+    const [prince, painting] = [{ ...hit, item: 'Q939730003', label: 'Prince Rahotep' }, { ...hit, item: 'Q939730004', label: 'Rahotep', description: null }];
+    vi.mocked(readNatures).mockResolvedValue(new Map([[prince.item, { notWork: 'living', type: null }], [painting.item, { notWork: null, type: 'painting' }],
+      [namesakes.item, { notWork: 'namesakes', type: null }]]));
+    vi.mocked(wikidataItemsNamed).mockResolvedValue([prince, namesakes, painting]);
+    expect((await search('rahotep (test')).items).toEqual([{ item: painting.item, label: 'Rahotep', description: 'painting', notWork: null }]);
+    vi.mocked(wikidataItemsNamed).mockResolvedValue([prince]);
+    expect((await search(prince.item)).items).toMatchObject([{ item: prince.item, notWork: 'living' }]);
+    vi.mocked(wikidataItemsNamed).mockResolvedValue([namesakes]);
+    expect((await search(namesakes.item)).items).toMatchObject([{ item: namesakes.item, notWork: 'namesakes' }]);
   });
 
   it('says so where Wikidata does not answer, and still searches the catalogue', async () => {

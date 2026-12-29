@@ -72,15 +72,15 @@ export async function askWikidata<S extends z.ZodType>(params: Record<string, st
   return readActionApiAnswer(response, { service: 'Wikidata', schema, megabytes: ANSWER_MEGABYTES.actionApi });
 }
 
-/** The items the name finds, best match first, at most `SUBJECT_CANDIDATES`. */
-async function searchItems(name: string, signal: AbortSignal): Promise<Array<SearchHit & { id: string }>> {
+/** The items the name finds, best match first, at most `limit`. */
+async function searchItems(name: string, limit: number, signal: AbortSignal): Promise<Array<SearchHit & { id: string }>> {
   const data = await askWikidata({
     action: 'wbsearchentities', search: name, type: 'item',
-    language: 'en', uselang: 'en', limit: String(SUBJECT_CANDIDATES),
+    language: 'en', uselang: 'en', limit: String(limit),
   }, signal, searchAnswerSchema);
   return (data.search ?? [])
     .filter((hit): hit is SearchHit & { id: string } => typeof hit.id === 'string' && ITEM.test(hit.id))
-    .slice(0, SUBJECT_CANDIDATES);
+    .slice(0, limit);
 }
 
 /**
@@ -120,10 +120,10 @@ export const pastedItem = (q: string): string | null => PASTED_ITEM.exec(q.trim(
  * commemorates, or the place a famous work is shown at (#1751). A Wikidata id,
  * or a link that holds one, finds that item.
  */
-export async function wikidataItemsNamed(q: string): Promise<CommemorationCandidate[]> {
+export async function wikidataItemsNamed(q: string, limit = SUBJECT_CANDIDATES): Promise<CommemorationCandidate[]> {
   const signal = AbortSignal.timeout(SUBJECT_SEARCH_TIMEOUT_MS);
   const pasted = pastedItem(q);
-  const hits = pasted ? [{ id: pasted }] : await searchItems(q, signal);
+  const hits = pasted ? [{ id: pasted }] : await searchItems(q, limit, signal);
   const facts = await factsOf(hits.map((hit) => hit.id), signal, pasted !== null);
   // An item with no English name is still the one the curator pasted: its name for every language, else its first.
   const named = (id: string) => {

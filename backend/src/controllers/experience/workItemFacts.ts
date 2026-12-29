@@ -7,6 +7,9 @@
  * Two requests to Wikidata's Action API in the process's turn for it
  * (`askWikidata`), under one deadline: the item, then the names of its makers
  * and its classes.
+ *
+ * And what tells a person or an animal from a work, for the search a curator
+ * finds the item by (`readNatures`).
  */
 
 import { z } from 'zod/v4';
@@ -37,6 +40,7 @@ export interface WorkFacts {
   item: string;
   name: string;
   type: string;
+  notWork: NotWork;
   makers: string[];
   attributedMakers: string[];
   made: MadeDate | null;
@@ -51,6 +55,26 @@ export interface WorkFacts {
 const nameIn = (labels: Record<string, { value: string }> | undefined): string | null =>
   [...LANGUAGES, ...Object.keys(labels ?? {})].map((language) => labels?.[language]?.value.trim()).find(Boolean) ?? null;
 
+/** Why an item is no work: a person or an animal, or a page that lists what shares a name. */
+export type NotWork = 'living' | 'namesakes' | null;
+
+const HUMAN = 'Q5';
+/** A page of Wikipedia's that lists what shares a name, and one that lists the people who do. */
+const DISAMBIGUATIONS = ['Q4167410', 'Q22808320'];
+
+/**
+ * Why the item is no work, null where nothing says so. A person, a god or an
+ * animal is a human or whatever has a sex (P21). One that a collection (P195) or
+ * a place (P276) holds is on show itself: Lindow Man in the British Museum is
+ * typed as a human.
+ */
+function notWork({ P31, P21, P195, P276 }: CompactEntity['claims']): NotWork {
+  const classes = itemsOf(bestStatements(P31));
+  if (classes.some((cls) => DISAMBIGUATIONS.includes(cls))) return 'namesakes';
+  const living = classes.includes(HUMAN) || bestStatements(P21).length > 0;
+  return living && bestStatements(P195).length + bestStatements(P276).length === 0 ? 'living' : null;
+}
+
 /** The facts of a read item; `names` holds its makers' and classes' names. */
 export function factsOfEntity(entity: CompactEntity, name: string, names: ReadonlyMap<string, string>): WorkFacts {
   const { claims, sitelinks } = entity;
@@ -62,6 +86,7 @@ export function factsOfEntity(entity: CompactEntity, name: string, names: Readon
     item: entity.id,
     name,
     type: itemsOf(bestStatements(claims.P31)).map((cls) => names.get(cls)).find(Boolean) ?? UNNAMED_TYPE,
+    notWork: notWork(claims),
     makers: creators,
     attributedMakers: attributedCreators,
     made: madeDatesOf(bestStatements(claims.P571).map(statedDateOf))[0] ?? null,
@@ -71,23 +96,53 @@ export function factsOfEntity(entity: CompactEntity, name: string, names: Readon
   };
 }
 
+type Ask = (ids: readonly string[], props: string, languages?: string) => Promise<Record<string, z.output<typeof entitySchema>>>;
+
+/** Reads items under one deadline for all of its requests. */
+function asker(): Ask {
+  const signal = AbortSignal.timeout(FACTS_TIMEOUT_MS);
+  return async (ids, props, languages) => (ids.length === 0 ? {} : (await askWikidata({
+    action: 'wbgetentities', ids: ids.join('|'), props, ...(languages ? { languages } : {}),
+  }, signal, answerSchema)).entities ?? {});
+}
+
+/** The names of `ids`, by id; one with no name is left out. */
+async function namesOf(ask: Ask, ids: readonly string[]): Promise<Map<string, string>> {
+  const read = await ask([...new Set(ids)].slice(0, MOST_IDS), 'labels', LANGUAGES.join('|'));
+  return new Map(Object.entries(read).flatMap(([id, { labels }]) => {
+    const label = nameIn(labels);
+    return label ? [[id, label] as const] : [];
+  }));
+}
+
+/**
+ * Which of the found items are no works (`notWork`), and what those with no
+ * description are: "painting", so that three of one name can be told apart.
+ * Throws where Wikidata does not answer.
+ */
+export async function readNatures(
+  found: ReadonlyArray<{ item: string; description: string | null }>,
+): Promise<Map<string, { notWork: NotWork; type: string | null }>> {
+  const ask = asker();
+  const read = await ask(found.map(({ item }) => item), 'claims');
+  const natures = found.map(({ item, description }) => {
+    const claims = read[item]?.id ? compactEntity(read[item] as unknown as DumpEntity).claims : {};
+    const why = notWork(claims);
+    return { item, why, cls: description === null && !why ? itemsOf(bestStatements(claims.P31))[0] : undefined };
+  });
+  const names = await namesOf(ask, natures.flatMap(({ cls }) => cls ?? []));
+  return new Map(natures.map(({ item, why, cls }) => [item, { notWork: why, type: (cls && names.get(cls)) ?? null }]));
+}
+
 /** The work the item is, or null where Wikidata holds no such item or gives it no name. Throws where Wikidata does not answer. */
 export async function readWorkFacts(item: string): Promise<WorkFacts | null> {
-  const signal = AbortSignal.timeout(FACTS_TIMEOUT_MS);
-  const ask = async (ids: readonly string[], props: string, languages?: string) => (await askWikidata({
-    action: 'wbgetentities', ids: ids.join('|'), props, ...(languages ? { languages } : {}),
-  }, signal, answerSchema)).entities ?? {};
+  const ask = asker();
   const [read] = Object.values(await ask([item], 'labels|claims|sitelinks'));
   if (!read?.id || read.missing !== undefined) return null;
   const name = nameIn(read.labels);
   if (!name) return null;
   // PHP writes an empty map as a list, which holds nothing to read either way.
   const entity = compactEntity(read as unknown as DumpEntity);
-  const named = [...new Set([...itemsOf(bestStatements(entity.claims.P31)), ...itemsOf(bestStatements(entity.claims.P170))])].slice(0, MOST_IDS);
-  const labels = named.length > 0 ? await ask(named, 'labels', LANGUAGES.join('|')) : {};
-  const names = new Map(Object.entries(labels).flatMap(([id, { labels: own }]) => {
-    const label = nameIn(own);
-    return label ? [[id, label] as const] : [];
-  }));
+  const names = await namesOf(ask, [...itemsOf(bestStatements(entity.claims.P31)), ...itemsOf(bestStatements(entity.claims.P170))]);
   return factsOfEntity(entity, name, names);
 }
