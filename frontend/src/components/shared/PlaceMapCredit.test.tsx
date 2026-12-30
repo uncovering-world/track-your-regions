@@ -7,7 +7,7 @@ const MONUMENTS = {
   kind_id: 6, kind_name: 'Monuments & memorials', kind_priority: 6, type: 'memorial', source_membership: 'present',
 } as const;
 const place = (firstId: string, ...others: { source_id: number; external_id: string }[]) => ({
-  external_id: firstId, area_km2: null, metadata: null, kinds: others.map(other => ({ ...MONUMENTS, ...other })) as ExperienceDetail['kinds'],
+  external_id: firstId, area_km2: null, outline: null, metadata: null, kinds: others.map(other => ({ ...MONUMENTS, ...other })) as ExperienceDetail['kinds'],
 });
 
 describe('PlaceMapCredit', () => {

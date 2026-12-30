@@ -11,17 +11,24 @@
  * set over the basemap's attribution, so on a phone, where that attribution
  * spans the map's width, the two stack rather than one covering the other.
  *
+ * An outline a curator took from a Commons map file is credited by that file
+ * and its licence (`OutlineCredit`, ADR-0354), beside OpenStreetMap's credit
+ * where both are on screen and alone where no other ground is.
+ *
  * It asks the map what is drawn each time the map comes to rest (`idle`), so a
  * pan or a zoom that takes the last outline off screen takes the credit too.
  * Its own component with its own state: the map's sources are rendered by the
  * parent, and a credit that re-rendered them would rebuild every layer.
  */
 
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Box, Link, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
+import type { CommonsOutline } from '@tyr/shared/outlineCredits';
 import { mapOverlaySurface } from '../../theme/mapOverlay';
 import type * as maplibregl from 'maplibre-gl';
+import { OsmCreditLink } from '../shared/OsmCreditLink';
+import { OutlineCredit } from '../shared/OutlineCredit';
 import { GROUND_LAYERS } from './groundLayers';
 
 /** What is drawn: how many outlines and how many lines are on screen. */
@@ -37,16 +44,24 @@ export function groundCreditWords({ areas, lines }: Drawn): string | null {
   return words === '' ? null : words.charAt(0).toUpperCase() + words.slice(1);
 }
 
-/** How many places' outlines and lines the map draws in view. */
-function drawnOn(map: maplibregl.Map): Drawn {
+/** The credit in the corner: its words, whether OpenStreetMap drew any of it, and the Commons files that drew the rest. */
+interface Credit { words: string; osm: boolean; files: CommonsOutline[] }
+
+/** The credit of what the map draws in view, or null where it draws no outline and no line. */
+function creditOn(map: maplibregl.Map): Credit | null {
   const layers = GROUND_LAYERS.filter(id => map.getLayer(id));
-  if (layers.length === 0) return { areas: 0, lines: 0 };
+  if (layers.length === 0) return null;
   const areas = new Set<unknown>();
   const lines = new Set<unknown>();
-  for (const feature of map.queryRenderedFeatures({ layers })) {
-    (feature.properties?.shape === 'line' ? lines : areas).add(feature.properties?.experienceId);
+  const files = new Map<string, CommonsOutline>();
+  let osm = false;
+  for (const { properties } of map.queryRenderedFeatures({ layers })) {
+    (properties?.shape === 'line' ? lines : areas).add(properties?.experienceId);
+    if (properties?.commonsFile) files.set(properties.commonsFile, { file: properties.commonsFile, licence: properties.commonsLicence });
+    else osm = true;
   }
-  return { areas: areas.size, lines: lines.size };
+  const words = groundCreditWords({ areas: areas.size, lines: lines.size });
+  return words === null ? null : { words, osm, files: [...files.values()].sort((a, b) => a.file.localeCompare(b.file)) };
 }
 
 /** A control in the map's bottom-right corner that holds whatever is portalled into it. */
@@ -61,7 +76,7 @@ function cornerControl(): maplibregl.IControl & { element: HTMLDivElement } {
 }
 
 export function GroundCredit({ map }: { map: maplibregl.Map | null | undefined }) {
-  const [words, setWords] = useState<string | null>(null);
+  const [credit, setCredit] = useState<Credit | null>(null);
   const [corner, setCorner] = useState<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -69,7 +84,11 @@ export function GroundCredit({ map }: { map: maplibregl.Map | null | undefined }
     const control = cornerControl();
     map.addControl(control, 'bottom-right');
     setCorner(control.element);
-    const look = () => setWords(groundCreditWords(drawnOn(map)));
+    // The credit already shown is kept, so a pan that changes nothing draws nothing again.
+    const look = () => setCredit((shown) => {
+      const now = creditOn(map);
+      return JSON.stringify(now) === JSON.stringify(shown) ? shown : now;
+    });
     look();
     map.on('idle', look);
     return () => {
@@ -79,23 +98,21 @@ export function GroundCredit({ map }: { map: maplibregl.Map | null | undefined }
     };
   }, [map]);
 
-  if (words === null || corner === null) return null;
+  if (credit === null || corner === null) return null;
   return createPortal(
     // The theme's surface under the theme's text, as the attribution beside it
     // (#2774): a fixed white ground under the dark theme's light text was a
     // credit nobody could read, and this one must be read without a click.
     <Box sx={{ px: '5px', borderRadius: '3px', bgcolor: mapOverlaySurface(0.85) }}>
       <Typography variant="caption" color="text.secondary">
-        {`${words} `}
-        <Link
-          href="https://www.openstreetmap.org/copyright"
-          target="_blank"
-          rel="noopener noreferrer"
-          color="inherit"
-          underline="hover"
-        >
-          © OpenStreetMap contributors
-        </Link>
+        {`${credit.words} `}
+        {credit.osm && <OsmCreditLink />}
+        {credit.files.map((commons, index) => (
+          <Fragment key={commons.file}>
+            {(credit.osm || index > 0) && ' · '}
+            <OutlineCredit commons={commons} />
+          </Fragment>
+        ))}
       </Typography>
     </Box>,
     corner,

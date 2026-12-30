@@ -58,7 +58,7 @@ const item = (id: number, name: string, kindId: number, kindName: string, kindTy
 const KHAJURAHO = item(13685, 'Khajuraho Group of Monuments', 4, 'Places of worship', 'temple', [
   pair(901, 170, 'Khajuraho Group of Monuments', {
     item: 'Q167298', label: 'Khajuraho Group of Monuments', description: 'historical temples located in India',
-    wholeKinds: ['World Heritage Sites'], wholeRef: '240', placeHasPin: true, placeAreaKm2: null, placeOutline: null,
+    wholeKinds: ['World Heritage Sites'], wholeRef: '240', placeHasPin: true, placeAreaKm2: null, placeOutline: null, placeOutlineLicence: null,
     partsSpreadM: 3868, parts: KHAJURAHO_PARTS, partsInKind: 6, partsInKindWaiting: 6,
   }),
 ]);
@@ -66,7 +66,7 @@ const KHAJURAHO = item(13685, 'Khajuraho Group of Monuments', 4, 'Places of wors
 const BAALBEK = item(14736, 'Baalbek (Baalbek-Hermel)', 5, 'Archaeology', 'site', [
   pair(902, 644, 'Baalbek', {
     item: 'Q178835', label: 'Baalbek', description: 'city in Baalbek-Hermel, Lebanon',
-    wholeKinds: ['World Heritage Sites'], wholeRef: '294', placeHasPin: true, placeAreaKm2: null, placeOutline: null,
+    wholeKinds: ['World Heritage Sites'], wholeRef: '294', placeHasPin: true, placeAreaKm2: null, placeOutline: null, placeOutlineLicence: null,
     partsSpreadM: 808, partsInKind: 0, partsInKindWaiting: 0,
     parts: [
       part(37301, 'Monumental sanctuary complex', '294-001', 436),
@@ -79,7 +79,7 @@ const BAALBEK = item(14736, 'Baalbek (Baalbek-Hermel)', 5, 'Archaeology', 'site'
 const MAUSOLEUM = item(15044, 'Mausoleum of the First Qin Emperor', 5, 'Archaeology', 'site', [
   pair(903, 481, 'Mausoleum of the First Qin Emperor', {
     item: 'Q910180', label: 'Mausoleum of the First Qin Emperor', description: 'mausoleum',
-    wholeKinds: ['World Heritage Sites'], wholeRef: '441', placeHasPin: true, placeAreaKm2: 0.1275, placeOutline: 'way/257071487',
+    wholeKinds: ['World Heritage Sites'], wholeRef: '441', placeHasPin: true, placeAreaKm2: 0.1275, placeOutline: 'way/257071487', placeOutlineLicence: null,
     partsSpreadM: 1851, partsInKind: 0, partsInKindWaiting: 0,
     parts: [
       part(37374, 'Mausoleum of the First Qin Emperor (Lintong)', '441-001', 0, { holdsPin: true, sameOutline: true }),
@@ -168,6 +168,15 @@ describe('a kind’s place and a World Heritage site that share one Wikidata ite
     expect(mockedAnswer).toHaveBeenCalledWith(14736, [{ proposalId: 902, answer: 'part_of', partId: 14736 }]);
   });
 
+  it('credits an outline a curator took from Commons to its file, never to OpenStreetMap', () => {
+    const one = structuredClone(MAUSOLEUM);
+    Object.assign(one.merge_group!.pairs[0].sharedItem!, { placeOutline: 'Data:Lintong.map', placeOutlineLicence: 'CC-BY-SA-4.0' });
+    show(one, vi.fn());
+    expect(cells('Its outline')).toEqual(['Its outline', 'One area of 13 ha', 'Wikimedia Commons ↗']);
+    expect(screen.getByRole('link', { name: 'Data:Lintong.map' })).toHaveAttribute('href', 'https://commons.wikimedia.org/wiki/Data:Lintong.map');
+    expect(screen.queryByText(/OpenStreetMap/)).toBeNull();
+  });
+
   it('shows the outline with its OpenStreetMap credit, and asks which part before the same place as one of its parts', async () => {
     mockedAnswer.mockResolvedValue({ ...ANSWERED, merged: [{ proposalId: 903, mergeId: 6 }] });
     show(MAUSOLEUM, vi.fn());
@@ -206,7 +215,7 @@ describe('a kind’s place and a World Heritage site that share one Wikidata ite
     const catacombs = item(16020, 'Catacombs of Rome', 4, 'Places of worship', 'church', [
       pair(904, 13534, 'Catacombs of Rome', {
         item: 'Q741051', label: 'Catacombs of Rome', description: 'ancient underground burial places in Rome',
-        wholeKinds: ['Archaeology'], wholeRef: null, placeHasPin: true, placeAreaKm2: null, placeOutline: null,
+        wholeKinds: ['Archaeology'], wholeRef: null, placeHasPin: true, placeAreaKm2: null, placeOutline: null, placeOutlineLicence: null,
         partsSpreadM: 7000, partsInKind: 0, partsInKindWaiting: 0,
         parts: [part(15436, 'Catacomb of Callixtus', null, 2600), part(42028, 'Catacomb of Priscilla', null, 3100)],
       }),

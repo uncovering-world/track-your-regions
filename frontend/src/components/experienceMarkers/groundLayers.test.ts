@@ -75,6 +75,14 @@ describe('a place standing on its own outline or line', () => {
     expect(outline.properties).toMatchObject({ fromZoom: 11, shape: 'area' });
   });
 
+  it('carries the Commons file its outline is from, and nothing of the kind where it is OpenStreetMap\'s (ADR-0354)', () => {
+    const commons = { file: 'Data:Isfahan.map', licence: 'CC-BY-4.0' };
+    const [theirs] = buildGroundFeatures(buildGroundedPlaces([square], { [square.id]: { ...SQUARE_GROUND, commons } }, {})).features;
+    expect(theirs.properties).toMatchObject({ commonsFile: commons.file, commonsLicence: commons.licence });
+    const [osm] = buildGroundFeatures(buildGroundedPlaces([square], grounds, {})).features;
+    expect(osm.properties).not.toHaveProperty('commonsFile');
+  });
+
   it('stays its pin at every zoom, and draws no ground, until its outline is read for the view (ADR-0241)', () => {
     const standing = { ...SQUARE_GROUND, geometry: undefined };
     const waiting = { [square.id]: standing };

@@ -35,10 +35,12 @@ import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { extentLabel } from '../shared/ExtentLine';
+import { OutlineCredit } from '../shared/OutlineCredit';
 import { ChoiceButton, NotSure, saveLabel } from '../shared/ReasonPick';
 import { ReadFold, type ReadRow } from './ReadFold';
 import { ItemHeader } from './queueCard';
 import { isMadeOfLives, placeInSentence } from '@tyr/shared/commemorates';
+import { commonsDataPage } from '@tyr/shared/outlineCredits';
 import { SentenceWithPlaces } from '../shared/PlaceTitle';
 
 type Pair = NonNullable<ReviewQueueItem['merge_group']>['pairs'][number];
@@ -154,11 +156,16 @@ function ReadTable({ item, pair, shared }: { item: ReviewQueueItem; pair: Pair; 
     { label: 'This place', cells: [thisPlace(item, shared)], source: wikidata },
   ];
   const outlined = shared.placeAreaKm2 !== null && shared.placeOutline !== null;
+  // A curator's outline from a Commons file carries that file's credit (ADR-0354).
+  const commons = shared.placeOutline !== null && shared.placeOutlineLicence !== null
+    ? { file: shared.placeOutline, licence: shared.placeOutlineLicence } : null;
   if (outlined) {
     rows.push({
       label: 'Its outline',
       cells: [`One area of ${extentLabel(shared.placeAreaKm2!)}`],
-      source: <Source href={`https://www.openstreetmap.org/${shared.placeOutline}`}>OpenStreetMap</Source>,
+      source: commons
+        ? <Source href={commonsDataPage(commons.file)}>Wikimedia Commons</Source>
+        : <Source href={`https://www.openstreetmap.org/${shared.placeOutline}`}>OpenStreetMap</Source>,
     });
   }
   rows.push({
@@ -177,9 +184,10 @@ function ReadTable({ item, pair, shared }: { item: ReviewQueueItem; pair: Pair; 
       footer={(
         <Typography sx={{ ...QUIET, mt: 0.75 }}>
           Read {formatDayMonth(pair.proposedAt)}. Until you answer, visitors see {seen}.
-          {outlined && (
+          {outlined && !commons && (
             <> <Link href={OSM_COPYRIGHT} target="_blank" rel="noopener noreferrer" color="inherit">© OpenStreetMap contributors</Link></>
           )}
+          {outlined && commons && <> The outline is from <OutlineCredit commons={commons} />.</>}
         </Typography>
       )}
     />

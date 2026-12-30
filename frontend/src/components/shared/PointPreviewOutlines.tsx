@@ -2,7 +2,7 @@
  * The outlines of the places a point dialog pins (#2205).
  *
  * Where the catalogue holds a place's outline (OpenStreetMap's polygon,
- * ADR-0059), the place's own card draws it (`useExtentLayer`); a curator judging
+ * ADR-0059, or one a curator named, ADR-0354), the place's own card draws it (`useExtentLayer`); a curator judging
  * on a review card whether a proposed point is inside a site needs it there too.
  * The near pair of Bisotun and its caravanserai asks exactly that: does the
  * caravanserai stand within the site.
@@ -22,7 +22,9 @@ import { Layer, Source, type LayerProps } from 'react-map-gl/maplibre';
 import { experienceDetailsQuery } from '../../api/experienceCardQueries';
 import { experienceColor } from '../../utils/kindColors';
 import { extentCasingLayer, extentFillLayer, extentLineLayer } from '../experienceMarkers/layers';
+import type { CommonsOutline } from '@tyr/shared/outlineCredits';
 import { ExtentLine } from './ExtentLine';
+import { commonsOf } from './OutlineCredit';
 import { frameGeoJson, type MapLike } from '../../utils/mapUtils';
 
 const SOURCE = 'point-dialog-extent';
@@ -35,6 +37,8 @@ export interface PlaceOutline {
   id: number;
   name: string;
   areaKm2: number | null | undefined;
+  /** The Commons file it is from; null for OpenStreetMap's. */
+  commons: CommonsOutline | null;
   feature: GeoJSON.Feature;
 }
 
@@ -51,7 +55,7 @@ export function usePlaceOutlines(placeIds: readonly number[], enabled: boolean):
       geometry: detail.boundary_geojson,
       properties: { color: experienceColor(detail.kind_id, detail.type) },
     };
-    return [{ id: detail.id, name: detail.name, areaKm2: detail.area_km2, feature }];
+    return [{ id: detail.id, name: detail.name, areaKm2: detail.area_km2, commons: commonsOf(detail.outline), feature }];
   }), [details]);
 }
 
@@ -82,7 +86,7 @@ export function OutlineCredits({ outlines }: { outlines: readonly PlaceOutline[]
           {outlines.length > 1 && (
             <Typography variant="caption" color="text.secondary" sx={{ flexShrink: 0 }}>{`${outline.name}:`}</Typography>
           )}
-          <ExtentLine areaKm2={outline.areaKm2} />
+          <ExtentLine areaKm2={outline.areaKm2} commons={outline.commons} />
         </Box>
       ))}
     </Box>
