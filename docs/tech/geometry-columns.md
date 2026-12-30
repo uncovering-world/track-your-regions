@@ -616,7 +616,8 @@ A place in the catalogue (`experiences`) holds its ground in the columns of the 
 |--------|-------|------------|
 | `shape` | `point`, `area`, `line` or `none` | `place_ground()`, by `default_shape()` unless a curator pinned it |
 | `location` | the claimed coordinate (a source's or a curator's); none on `none`, and none on an area or a line standing on its own outline or line | the runs and the curator's writers; emptied by `place_ground()` |
-| `claimed_location` | a curator's coordinate the place gave up, to an own outline or line or as a record of shape `none`, taken back first when that goes; dropped when the curator's claim is released | `place_ground()` alone |
+| `boundary`, `boundary_view_id`, `area_km2` | the outline the place shows, a copy of its view in `record_geometries`: a source's record's, or the one a curator named, which no record holds (ADR-0354) | `place_ground_views()` alone |
+| `claimed_location` | a coordinate the place gave up and would lose: a curator's, to an own outline or line or as a record of shape `none`, dropped when the curator's claim is released; or one no source gives, to an outline a curator named (ADR-0354), dropped once a source gives a point. Taken back first when the outline goes | `place_ground()` alone |
 | `pin` | where every reader of where the place is stands: the coordinate, else `ST_PointOnSurface` of the outline, else the point of the line nearest its centroid; none on `none` | `place_ground()` alone |
 | `extent` | `[west, south, east, north]` from `geometry_focus()`, on a place standing on its own outline or line; none on `none` | `place_ground()` alone |
 | `shape_min_zoom` | the zoom from which the place is drawn as its ground, a pin below it: for a line, the zoom from which the extent's longer side spans 16 pixels on 512-pixel tiles (`extent_min_zoom()`); for an outline, the least such zoom over its pieces (`outline_min_zoom()`, ADR-0239); none without an `extent` (`experiences_min_zoom_ok`), so none on `none`: a serial site's parts are drawn, each on its own ground (ADR-0242) | `place_ground()` alone |
@@ -627,7 +628,8 @@ shape is a function of what the place holds as it stands, never of the order it 
 (ADR-0255): `shape_rule()` reads it and names the rule that decided it. A
 write elsewhere that changes the default (a part gained or lost, a kind record's type) rewrites
 the shape through `settle_place_shapes()`, which fires it. An outline is the place's own within
-1 km of its point (`outline_reaches_place()`, 01-schema.sql), a line within 5 km
+1 km of its point (`outline_reaches_place()`, 01-schema.sql), or at any distance under a curator's claim on
+`boundary` (`outline_makes_an_area()` and `ground_is_own()` read the place's claims, ADR-0354), a line within 5 km
 (`line_reaches_place()`, the reach `db/pathWriter.ts` gathers a bridge's line in). Readers ask
 `hasPinSql` and `shownByPartsSql` (`backend/src/db/readerPredicates.ts`); crowding, the near-place
 searches and the distance checks measure the pin, through its GiST index `idx_experiences_pin`.
