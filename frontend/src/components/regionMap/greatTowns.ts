@@ -44,6 +44,24 @@ const pixels = (scale: number) => {
   return ([lng, lat]: readonly number[]) => [lng * scale, down(lat) * scale] as const;
 };
 
+/**
+ * The towns near enough to a name's lines to move it at `zoom` or closer by, `room` being how far it may move there
+ * in pixels. Without this every name is held against every town the map has met, some thousands after a long look round.
+ */
+export function townsBeside(towns: readonly GreatTown[], lines: readonly Line[], { zoom, shown, letters, room }: { zoom: number; shown: number; letters: number; room: number }): readonly GreatTown[] {
+  const at = pixels(((512 * 2 ** zoom) / 360) * shown);
+  const held = lines.map(line => line.map(at));
+  // A town is held against the nearest point of a line, so it may stand as far off as two of them are apart.
+  const step = Math.max(0, ...held.flatMap(line => line.slice(1).map(([x, y], i) => Math.hypot(x - line[i][0], y - line[i][1]))));
+  const far = room + OVER + clearance(letters) + RING + step;
+  const [xs, ys] = [0, 1].map(side => held.flatMap(line => line.map(point => point[side])));
+  const [west, east, north, south] = [Math.min(...xs) - far, Math.max(...xs) + far, Math.min(...ys) - far, Math.max(...ys) + far];
+  return towns.filter((town) => {
+    const [x, y] = at(town.at);
+    return x >= west && x <= east && y >= north && y <= south;
+  });
+}
+
 /** Where along its line a name begins and ends: a line is cut for the largest letters, and runs on past smaller ones. */
 const lettersOf = (line: number[][]) => {
   const [start, end] = [line[0][0], line[line.length - 1][0]];
