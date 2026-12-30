@@ -10,6 +10,7 @@ import { usePlaceCard } from '../../hooks/usePlaceCard';
 import { usePinVisits, useVisitedExperiences, useVisitWritePending } from '../../hooks/useVisitedExperiences';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { scrollToCenter } from '../../utils/scrollUtils';
+import { CuratePlaceButton } from '../curation/CuratePlaceButton';
 import type { LocationRowData } from '../ExperienceList/LocationRow';
 import { PointCard } from '../shared/PointCard';
 import type { Reasoned } from '../shared/reasonList';
@@ -23,6 +24,14 @@ const curatorsCalls = () => import('../../api/curation');
 
 /** What ended, where the place is held by its kind's section alone. */
 const markOf = (place: Experience): SectionMark | undefined => ('no_longer' in place ? place.no_longer as SectionMark : undefined);
+
+/** A curator's way into a part from its card; nothing for everybody else. */
+function partCurator(place: Experience, partId: number, onClosed: () => void) {
+  if (!place.can_curate) return undefined;
+  return function CuratePart(label: string) {
+    return <CuratePlaceButton key={partId} placeId={partId} name={label} onClosed={onClosed} />;
+  };
+}
 
 /** What an open place shows: its page, or the card of one part of it, and the dialogs a curator opens from either. */
 export function OpenPlace({ place: listed, scrollRef }: { place: Experience; scrollRef: RefObject<HTMLDivElement | null> }) {
@@ -92,6 +101,7 @@ export function OpenPlace({ place: listed, scrollRef }: { place: Experience; scr
             disabled: visitWritePending,
           } : null}
           sidesIn={sidesIn}
+          curate={partCurator(place, selectedPointId, () => invalidateExperiences(queryClient, { regionId, experienceId: place.id }))}
         />
       ) : (
         <PlacePage

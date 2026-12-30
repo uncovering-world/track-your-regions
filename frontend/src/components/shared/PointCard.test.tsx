@@ -98,6 +98,15 @@ beforeEach(() => {
 });
 
 describe('PointCard', () => {
+  it("shows a curator's way into the part beside its name, and nobody else one", async () => {
+    renderCard(8189, { curate: label => <button>Curate {label}</button> });
+    expect(await screen.findByRole('button', { name: 'Curate Riesi' })).toBeInTheDocument();
+    cleanup();
+    renderCard(8189);
+    await screen.findByRole('heading', { name: 'Riesi' });
+    expect(screen.queryByRole('button', { name: /Curate/ })).toBeNull();
+  });
+
   it("shows a part's own picture, credit, description and links, and names its object", async () => {
     renderCard(8189);
     expect(await screen.findByRole('heading', { name: 'Riesi' })).toBeInTheDocument();
