@@ -13,6 +13,7 @@ import { aiRoutes } from './aiRoutes.js';
 import { authRoutes } from './authRoutes.js';
 import { divisionRoutes } from './divisionRoutes.js';
 import { experienceCurationRoutes, experienceReadRoutes } from './experienceRoutes.js';
+import { experienceOutlineRoutes } from './experienceOutlineRoutes.js';
 import { experiencePartRoutes } from './experiencePartRoutes.js';
 import { experienceSuggestionRoutes } from './experienceSuggestionRoutes.js';
 import { experienceEvidenceRoutes } from './experienceEvidenceRoutes.js';
@@ -48,6 +49,6 @@ export const MOUNTS: readonly Mount[] = [
   // The reads first: none of them is a route of a method and a shape a
   // curation route shares, and `routerOf` refuses any order in which one would
   // answer for another.
-  { prefix: '/api/experiences', routes: [...experienceReadRoutes, ...experienceRegionRoutes, ...experienceCurationRoutes, ...experiencePartRoutes, ...experienceUnplacedWorkRoutes, ...experienceWorkRoutes, ...experienceSuggestionRoutes, ...experienceEvidenceRoutes, ...experienceHistoryRoutes, ...experienceHeritageRoutes, ...experienceTimeRoutes, ...experiencePlacementRoutes, ...experiencePeopleRoutes] },
+  { prefix: '/api/experiences', routes: [...experienceReadRoutes, ...experienceRegionRoutes, ...experienceCurationRoutes, ...experiencePartRoutes, ...experienceOutlineRoutes, ...experienceUnplacedWorkRoutes, ...experienceWorkRoutes, ...experienceSuggestionRoutes, ...experienceEvidenceRoutes, ...experienceHistoryRoutes, ...experienceHeritageRoutes, ...experienceTimeRoutes, ...experiencePlacementRoutes, ...experiencePeopleRoutes] },
   { prefix: '/api/geocode', routes: geocodeRoutes },
 ];

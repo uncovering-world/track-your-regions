@@ -85,14 +85,17 @@ describe("the downloads of a traveller's own data", () => {
     const row = {
       experience_id: 1, treasure_id: null, region_id: null, marked_at: new Date('2026-11-02T09:00:00Z'), notes: null, rating: null,
       former_region_name: null, source_credit: null, source_licence: null, source_adapted: false, name: 'Angkor Wat', part_of: null, kinds: [],
-      longitude: 103.867, latitude: 13.4125, pin_from: 'outline', wikidata: null, whc: null, makers: null, makers_by_attribution: null, world_view: null, how: null, trips: [],
+      longitude: 103.867, latitude: 13.4125, pin_from: 'outline', commons: null, wikidata: null, whc: null, makers: null, makers_by_attribution: null, world_view: null, how: null, trips: [],
     } satisfies ExportVisitRow;
     const artsakh: ExportVisitRow = {
       ...row, experience_id: null, region_id: 5, name: 'Artsakh', longitude: null, latitude: null, pin_from: null, world_view: 'Our own', how: 'closed',
     };
     mockedRows.mockResolvedValue({
       ...await travellerExportRows(7, false),
-      visits: [row, { ...row, name: 'A site of parts', longitude: null, latitude: null }, artsakh],
+      visits: [
+        row, { ...row, name: 'A site of parts', longitude: null, latitude: null }, artsakh,
+        { ...row, name: 'Ayutthaya', commons: { file: 'Data:Ayutthaya.map', licence: 'CC-BY-SA-4.0' } },
+      ],
       views: [{
         id: 1, name: 'Our own', source_credit: null, source_licence: null, source_adapted: false,
         states: [{
@@ -104,6 +107,7 @@ describe("the downloads of a traveller's own data", () => {
     const body = await (await get('/me/export', 't')).json() as MyExport;
     expect(body.visits.map(visit => [visit.name, 'credit' in visit && visit.credit])).toEqual([
       ['Angkor Wat', '© OpenStreetMap contributors'], ['A site of parts', null], ['Artsakh', null],
+      ['Ayutthaya', 'Wikimedia Commons, Data:Ayutthaya.map, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/Data:Ayutthaya.map'],
     ]);
     expect(body.visits[2]).toMatchObject({ how: 'closed', within: ['Asia'] });
     expect(body.regionsVisited).toEqual([]);
@@ -113,7 +117,7 @@ describe("the downloads of a traveller's own data", () => {
     const colossus = {
       experience_id: null, treasure_id: 3, region_id: null, marked_at: new Date('2026-11-02T09:00:00Z'), notes: null, rating: null,
       former_region_name: null, source_credit: null, source_licence: null, source_adapted: false, name: 'The Colossus', part_of: null, kinds: [],
-      longitude: null, latitude: null, pin_from: null, wikidata: 'Q2413468', whc: null, makers: ['Francisco Goya'],
+      longitude: null, latitude: null, pin_from: null, commons: null, wikidata: 'Q2413468', whc: null, makers: ['Francisco Goya'],
       makers_by_attribution: ['Francisco Goya'], world_view: null, how: null, trips: [],
     } satisfies ExportVisitRow;
     mockedRows.mockResolvedValue({ ...await travellerExportRows(7, false), visits: [colossus] });

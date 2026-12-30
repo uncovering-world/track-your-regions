@@ -13,6 +13,8 @@
  * later visit's rating. The folded place is kept, marked `merged_into_id`, at
  * its own coordinate; it keeps no membership, so no reader offers it, and the
  * survivor keeps its own coordinate, its records holding their views of it.
+ * A curator's word on the folded place's outline is copied to a survivor whose
+ * outline nobody spoke of (ADR-0354).
  * What moved is the merge's record (`experience_merges.moved`), and the undo
  * moves exactly that back: anything written to the survivor after the merge
  * stays with it.
@@ -49,10 +51,11 @@ import { partsBarMerge } from './partWriter.js';
 import { SAME_GROUP } from '../../db/placeWholes.js';
 import { separatedRecordsSql } from '../../db/separations.js';
 import { followTheirRecords } from '../../db/partFieldsWriter.js';
+import { carryOutlineWord, handOutlineBack } from '../../db/recordGeometryWriter.js';
 import { reopenMergedPair } from './mergeProposalAnswers.js';
 import { reopenSeriesQuestionOfMerge } from '../../db/seriesQuestionWriter.js';
 import { reopenSeparationsUndoneBy } from './separationReopening.js';
-import { moveViewChoices } from './viewChoices.js';
+import { dropViewChoice, keepShownOutline, moveViewChoices } from './viewChoices.js';
 import { foldLinks, moveLinks, unfoldLinks, type FoldedLinks } from './workWriter.js';
 import { moveRelations, type MovedRelations } from '../../db/relationWriter.js';
 import { shareViewTrees } from '../../db/regionWriter.js';
@@ -102,6 +105,10 @@ export interface MergeRecord {
    * was derived.
    */
   shownBefore?: ShownFields;
+  /** The survivor took a curator's word on the folded place's outline (ADR-0354 decision 6). Absent where it did not. */
+  outlineWord?: true;
+  /** The choice that keeps the survivor's own outline before the one a curator took off the folded place. */
+  outlineKept?: number;
   /**
    * The visits a folded visit was copied in as, and the survivor's visits it
    * reconciled, before and after: the undo takes back only what nobody has
@@ -280,6 +287,8 @@ async function partAtAnyDepth(client: PoolClient, a: number, b: number): Promise
 async function moveEverything(client: PoolClient, folded: LockedExperience, survivor: LockedExperience): Promise<MergeRecord> {
   await lockPartsAndRegionKeys(client, [folded, survivor]);
   const shownBefore = await shownWithoutAKind(client, survivor);
+  const outline = await carryOutlineWord(client, folded, survivor);
+  const outlineKept = outline?.word === 'other' ? await keepShownOutline(client, survivor, outline.keeps) : null;
   const foldedLinks = await foldLinks(client, folded, survivor);
   const links = await moveLinks(client, folded, survivor);
   const memberships = await moveMemberships(client, folded, survivor);
@@ -296,7 +305,29 @@ async function moveEverything(client: PoolClient, folded: LockedExperience, surv
     memberships, links, foldedLinks, changes, heldDecisions, conflictDecisions, rejections,
     assignments, viewChoices, wholeRecords, relations, visits,
     ...(shownBefore ? { shownBefore } : {}),
+    ...(outline?.word === 'taken' ? { outlineWord: true } : {}),
+    ...(outlineKept === null ? {} : { outlineKept }),
   };
+}
+
+/**
+ * The word on the folded place's outline off the survivor again, unless a
+ * curator has spoken of the survivor's own since the merge.
+ */
+async function takeOutlineWordBack(client: PoolClient, survivor: LockedExperience, mergeId: number): Promise<void> {
+  const since = await client.query(
+    // By the order the history was written in, under the place's lock: a time is when its transaction began.
+    `SELECT 1 FROM experience_curation_log l
+      WHERE COALESCE((l.details->>'placeId')::int, l.experience_id) = $1
+        AND l.id > (SELECT m.id FROM experience_curation_log m
+                     WHERE m.experience_id = $1 AND m.action = 'merged' AND (m.details->>'mergeId')::int = $2)
+        AND l.action IN ('outline_replaced', 'outline_removed', 'outline_handed_back') LIMIT 1`,
+    [survivor.id, mergeId],
+  );
+  if ((since.rowCount ?? 0) > 0) return;
+  await handOutlineBack(client, survivor);
+  // A part in no kind stands on the outline it has back.
+  await followTheirRecords(client, survivor, null);
 }
 
 /** A region's refusal of the folded place, where the survivor has none in that region. */
@@ -451,6 +482,8 @@ export async function undoMerge(
       });
     }
     await moveEverythingBack(client, merge.moved, folded.lock, survivor.lock);
+    if (merge.moved.outlineWord) await takeOutlineWordBack(client, survivor.lock, mergeId);
+    if (merge.moved.outlineKept !== undefined) await dropViewChoice(client, survivor.lock, merge.moved.outlineKept);
     await markFolded(client, folded.lock, null);
     // A pair a curator answered *one place* ran this merge (#1249): apart
     // again, the two are a question again, or the record would say one place

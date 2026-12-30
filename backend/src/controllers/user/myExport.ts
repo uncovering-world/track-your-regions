@@ -10,6 +10,7 @@
 
 import { exportFileName } from '@tyr/shared/accountExport';
 import type { AuthProvider } from '@tyr/shared/auth';
+import { commonsOutlineCredit, type CommonsOutline } from '@tyr/shared/outlineCredits';
 import type { ExportedVisit, ExportedWorldView, MyExport } from '../../api/responses/myExport.js';
 import type { RouteExchange } from '../../api/route.js';
 import {
@@ -31,6 +32,11 @@ const NOT_INCLUDED = [
 ];
 
 const OSM_CREDIT = '© OpenStreetMap contributors';
+
+/** Whose outline or line a place's point came from: a curator's file from Commons, else OpenStreetMap's. */
+function groundCredit(commons: CommonsOutline | null): string {
+  return commons ? commonsOutlineCredit(commons) : OSM_CREDIT;
+}
 
 /** A trip's date as precisely as it was given: 2015, 2019-03, 2022-08-14, or null for none. */
 function dateOf({ year, month, day }: TripDate): string | null {
@@ -66,7 +72,7 @@ function visitOf(row: ExportVisitRow, regions: TravellerExportRows['regions']): 
     on: 'place', ...common, trips,
     partOf: row.part_of, kinds: row.kinds.map(kind => kind.kind_name), latitude: row.latitude, longitude: row.longitude,
     wikidata: row.wikidata, worldHeritage: row.whc,
-    credit: row.latitude !== null && row.pin_from !== null ? OSM_CREDIT : null,
+    credit: row.latitude !== null && row.pin_from !== null ? groundCredit(row.commons) : null,
   };
 }
 

@@ -32,6 +32,7 @@ import { TODAY } from '../../db/readDays.js';
 import { namingLivesSql } from '../../db/lifePlaceNames.js';
 import { shownNameSql, wholeOfSql } from '../../db/placeWholes.js';
 import { claimedSql } from '../../db/claims.js';
+import { shownOutlineSql } from '../../db/shownOutline.js';
 import { inscribedYearSql } from '../../db/inscription.js';
 import { countedMembershipSql, countedMembershipsSql, kindCountSql } from './experienceCounts.js';
 import { buildRegionQueries } from './experienceRegionQuery.js';
@@ -179,6 +180,9 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
                         THEN ST_Multi(ST_SimplifyPreserveTopology(e.boundary, 0.0002))
                         ELSE e.boundary END)::json as boundary_geojson,
       e.area_km2,
+      -- Whose outline it is, for its credit, and whether a curator spoke of it (ADR-0354).
+      ${shownOutlineSql('e')} AS outline,
+      ${claimedSql('e', 'boundary')} AS outline_claimed,
       COALESCE(m.kind_id, wm.kind_id) AS kind_id,
       COALESCE(k.name, wk.name) AS kind_name,
       COALESCE(k.display_priority, wk.display_priority) AS kind_priority,
@@ -226,7 +230,7 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
     FROM experiences e
     -- The point shape_rule() tests an outline and a line against: the coordinate, else the reference point.
     CROSS JOIN LATERAL (SELECT COALESCE(e.location, place_reference_point(e.id, e.claimed_location)) AS point) here
-    CROSS JOIN LATERAL shape_rule(e.id, e.boundary, e.path, here.point, e.shape, e.shape_pinned_at IS NOT NULL) ruled
+    CROSS JOIN LATERAL shape_rule(e.id, e.boundary, e.path, here.point, e.shape, e.shape_pinned_at IS NOT NULL, e.curated_fields) ruled
     ${rowKindJoinSql('e', 'm', 'k', TODAY)}
     LEFT JOIN experiences pw ON pw.id = ${wholeOfSql('e.id')}
     ${rowKindJoinSql('pw', 'wm', 'wk', TODAY)}

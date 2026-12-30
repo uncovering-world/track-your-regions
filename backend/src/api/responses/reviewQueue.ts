@@ -25,6 +25,7 @@ import { SeriesQuestion } from './seriesQuestion.js';
 import { UnplacedWorkCard } from './unplacedWork.js';
 import { BorderAsk } from './borderAsk.js';
 import { MergeGroup } from './mergeGroup.js';
+import { CommonsCredit } from './placeOutline.js';
 import { PastSite, Period } from './periods.js';
 import { SuccessorProposal } from './replacement.js';
 import { PartsAnItemHolds } from './parts.js';
@@ -546,7 +547,8 @@ const queueItem = z.strictObject({
   image_credit: ImageCredit.nullable().optional(),
   latitude: z.number().nullable().optional(),
   longitude: z.number().nullable().optional(),
-  pin_from: z.enum(['outline', 'line']).nullable().optional().describe("Where `latitude` and `longitude` come from when the place holds no coordinate of its own: the pin of its outline or its line, OpenStreetMap's (ADR-0235); null where they are its coordinate."),
+  pin_from: z.enum(['outline', 'line']).nullable().optional().describe("Where `latitude` and `longitude` come from when the place holds no coordinate of its own: the pin of its outline or its line, OpenStreetMap's (ADR-0235) unless `pin_commons` names a file; null where they are its coordinate."),
+  pin_commons: CommonsCredit.optional().describe('The Commons file the outline that pin stands on is from, where it is one.'),
   website_url: z.string().nullable().optional(),
   unesco_url: z.string().nullable().optional().describe("UNESCO's page about a World Heritage site, apart from the site's own website (#1538)."),
   wikipedia_url: z.string().nullable().optional(),

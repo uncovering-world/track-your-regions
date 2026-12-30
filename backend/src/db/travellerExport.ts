@@ -11,11 +11,13 @@
  */
 
 import type { PoolClient } from 'pg';
+import type { CommonsOutline } from '@tyr/shared/outlineCredits';
 import type { RegionVisitHow } from '@tyr/shared/visits';
 import { inTransaction } from './index.js';
 import { placeKindsSql } from './membership.js';
 import { partOfNameSql, shownNameSql } from './placeWholes.js';
 import { countedRegionSql, pinGroundSql } from './readerPredicates.js';
+import { commonsGroundSql } from './shownOutline.js';
 import { regionVisitStates, type RegionVisitStateRow } from './regionVisits.js';
 import type { AuthProvider, TreasuresRow, UsersRow, UserVisitsRow, WorldViewsRow } from './schema.generated.js';
 import { liveVisitSql, tripOrderSql, type TripDate } from './visits.js';
@@ -38,6 +40,7 @@ export type ExportVisitRow =
     longitude: number | null;
     latitude: number | null;
     pin_from: string | null;
+    commons: CommonsOutline | null;
     wikidata: string | null;
     whc: string | null;
     makers: TreasuresRow['artists'] | null;
@@ -91,6 +94,7 @@ const VISITS_SQL = `
          round(ST_X(place.pin)::numeric, 6)::float8 AS longitude,
          round(ST_Y(place.pin)::numeric, 6)::float8 AS latitude,
          ${pinGroundSql('place')} AS pin_from,
+         ${commonsGroundSql('place')} AS commons,
          COALESCE(${identifierSql('wikidata')}, work.external_id) AS wikidata,
          ${identifierSql('whc')} AS whc,
          work.artists AS makers, work.attributed_artists AS makers_by_attribution,

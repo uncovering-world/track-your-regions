@@ -66,6 +66,26 @@ export async function recordTakenViews(
 }
 
 /**
+ * The outline of the record `membershipId` kept as the one the place shows, on
+ * a merge that brings one a curator took off the folded place (ADR-0354
+ * decision 6). A choice the place already holds stands. Answers the row made,
+ * which the undo takes back (`dropViewChoice`), or null.
+ */
+export async function keepShownOutline(client: PoolClient, lock: LockedExperience, membershipId: number): Promise<number | null> {
+  const { rows } = await client.query<{ id: number }>(
+    `INSERT INTO experience_view_choices (experience_id, field, chosen_membership_id, views) VALUES ($1, 'outline', $2, '{}')
+     ON CONFLICT (experience_id, field) DO NOTHING RETURNING id`,
+    [lock.id, membershipId],
+  );
+  return rows[0]?.id ?? null;
+}
+
+/** Take back the choice a merge made of the place, on its undo. */
+export async function dropViewChoice(client: PoolClient, lock: LockedExperience, id: number): Promise<void> {
+  await client.query('DELETE FROM experience_view_choices WHERE id = $1 AND experience_id = $2', [id, lock.id]);
+}
+
+/**
  * Move a place's choices to another place on a merge, or the ones a merge moved
  * back on its undo (ADR-0086). Where the survivor already holds one for the
  * field, the survivor's stands. A choice that names no source is about the value

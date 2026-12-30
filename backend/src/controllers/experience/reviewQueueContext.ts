@@ -10,6 +10,7 @@
  */
 
 import { offeredLinkSql, partRecordShownSql, pinGroundSql } from '../../db/readerPredicates.js';
+import { commonsGroundSql } from '../../db/shownOutline.js';
 import {
   admissionWhySql, descriptionAdaptedSql, descriptionSourceSql, MEMBERSHIPS, partRecordSql, recordsAnsweredUnderSql,
 } from '../../db/membership.js';
@@ -91,6 +92,7 @@ export function objectContextSelectSql(alias = 'e'): string {
           -- own outline or line, OpenStreetMap's, which the card credits
           -- rather than citing the coordinate it no longer holds.
           ${pinGroundSql(alias)} AS pin_from,
+          ${commonsGroundSql(alias)} AS pin_commons,
           ${alias}.metadata->>'website' AS website_url,
           ${alias}.metadata->>'unescoUrl' AS unesco_url,
           ${alias}.metadata->>'wikipediaUrl' AS wikipedia_url,

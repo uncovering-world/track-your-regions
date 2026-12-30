@@ -7628,7 +7628,10 @@
                 "work_placed",
                 "work_taken_off",
                 "successor_stated",
-                "successor_removed"
+                "successor_removed",
+                "outline_replaced",
+                "outline_removed",
+                "outline_handed_back"
               ]
             }
           },
@@ -7829,7 +7832,10 @@
                 "work_placed",
                 "work_taken_off",
                 "successor_stated",
-                "successor_removed"
+                "successor_removed",
+                "outline_replaced",
+                "outline_removed",
+                "outline_handed_back"
               ]
             }
           },
@@ -18987,6 +18993,174 @@
         }
       }
     },
+    "/api/experiences/{id}/outline/preview": {
+      "post": {
+        "operationId": "postExperiencesByIdOutlinePreview",
+        "summary": "Read the outline of an OpenStreetMap object or a Commons map file, to look at before a place takes it",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutlinePreviewBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutlinePreview"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/outline": {
+      "put": {
+        "operationId": "putExperiencesByIdOutline",
+        "summary": "Replace a place's outline by a named object's, or remove it, as a curator's word no run undoes",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutlineBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutlineAnswered"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteExperiencesByIdOutline",
+        "summary": "Hand a place's outline back to its sources, which draw it again",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutlineAnswered"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/experiences/review/unplaced-works/venues": {
       "get": {
         "operationId": "getExperiencesReviewUnplacedWorksVenues",
@@ -26458,6 +26632,25 @@
         "additionalProperties": false,
         "description": "The Wikidata items a name finds, for a curator's list of whom a place commemorates."
       },
+      "CommonsCredit": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "The file's page, 'Data:Ayutthaya.map'."
+          },
+          "licence": {
+            "type": "string",
+            "description": "The code of the licence the file states, 'CC-BY-SA-4.0': a key of OUTLINE_LICENCES (@tyr/shared/outlineCredits), or one with a + after it."
+          }
+        },
+        "required": [
+          "file",
+          "licence"
+        ],
+        "additionalProperties": false,
+        "description": "The map file of Wikimedia Commons an outline was taken from, which is its credit: the page names who drew it."
+      },
       "ComponentItemProposal": {
         "type": "object",
         "properties": {
@@ -29021,7 +29214,10 @@
               "work_placed",
               "work_taken_off",
               "successor_stated",
-              "successor_removed"
+              "successor_removed",
+              "outline_replaced",
+              "outline_removed",
+              "outline_handed_back"
             ]
           },
           "region_id": {
@@ -29370,7 +29566,10 @@
               "work_placed",
               "work_taken_off",
               "successor_stated",
-              "successor_removed"
+              "successor_removed",
+              "outline_replaced",
+              "outline_removed",
+              "outline_handed_back"
             ]
           },
           "created_at": {
@@ -31813,6 +32012,10 @@
             "maximum": 9007199254740991,
             "description": "The zoom from which the outline or line is drawn: that of the piece of an outline that reads first. A pin below it."
           },
+          "commons": {
+            "description": "The Commons file the outline is from. Absent where it is OpenStreetMap's, as nearly every ground is.",
+            "$ref": "#/components/schemas/CommonsCredit"
+          },
           "geometry": {
             "$ref": "#/components/schemas/GroundShape"
           }
@@ -33935,13 +34138,28 @@
                 "type": "null"
               }
             ],
-            "description": "The site's extent from OpenStreetMap, simplified past 5,000 vertices (ADR-0059)."
+            "description": "The place's outline, simplified past 5,000 vertices (ADR-0059). `outline` says whose it is."
           },
           "area_km2": {
             "type": [
               "number",
               "null"
             ]
+          },
+          "outline": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ShownOutline"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Whose outline it is; null where the place shows none."
+          },
+          "outline_claimed": {
+            "type": "boolean",
+            "description": "Whether a curator removed or replaced the outline, so no source's is shown until it is handed back (ADR-0354)."
           },
           "kind_id": {
             "type": "integer",
@@ -34269,6 +34487,8 @@
           "holds_line",
           "boundary_geojson",
           "area_km2",
+          "outline",
+          "outline_claimed",
           "kind_id",
           "kind_name",
           "kind_priority",
@@ -37013,7 +37233,7 @@
             "$ref": "#/components/schemas/MultiLineString"
           }
         ],
-        "description": "The outline or the line, from OpenStreetMap (ADR-0059), without the vertices that move it by less than half a pixel where its frame spans 1,024 pixels, nor less than half a pixel at the zoom it is read for (zoom 18 on a card), cut coarser where that leaves over 800 vertices, and with six decimals."
+        "description": "The outline or the line, from OpenStreetMap (ADR-0059) or a Commons file (`PlaceGround.commons`), without the vertices that move it by less than half a pixel where its frame spans 1,024 pixels, nor less than half a pixel at the zoom it is read for (zoom 18 on a card), cut coarser where that leaves over 800 vertices, and with six decimals."
       },
       "GroupCertification": {
         "type": "object",
@@ -44203,6 +44423,134 @@
         "additionalProperties": false,
         "description": "The world view's last undoable tree edit, reverted."
       },
+      "OutlineAnswered": {
+        "type": "object",
+        "properties": {
+          "placeId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "drawn": {
+            "type": "boolean",
+            "description": "Whether the place shows an outline now: false after a removal, and after a hand back where no source draws one."
+          }
+        },
+        "required": [
+          "placeId",
+          "drawn"
+        ],
+        "additionalProperties": false,
+        "description": "A curator's word on a place's outline, written."
+      },
+      "OutlineBody": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The object whose outline the place shows from now on, read again by the server; null to show none."
+          }
+        },
+        "required": [
+          "object"
+        ]
+      },
+      "OutlinePreview": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "enum": [
+              "osm",
+              "commons"
+            ],
+            "description": "Whose it is: OpenStreetMap's, credited \"© OpenStreetMap contributors\", or a file's of Wikimedia Commons, credited by its page and licence."
+          },
+          "object": {
+            "type": "string",
+            "description": "The object, as it would be kept: 'way/1155256213', 'Data:Ayutthaya.map'."
+          },
+          "name": {
+            "description": "What its service calls it, in English where it can; null where it has no name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "licence": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "The code of the licence the file states, 'CC-BY-SA-4.0': a key of OUTLINE_LICENCES (@tyr/shared/outlineCredits), or one with a + after it."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The licence a Commons file states; null for OpenStreetMap's."
+          },
+          "areaKm2": {
+            "type": "number"
+          },
+          "distanceKm": {
+            "description": "How far the outline is from the place's coordinate, 0 where it holds it; null for a place with none.",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "pin": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnchorPoint"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "That coordinate, [lng, lat]: of an area that stands on its outline, the point its records give."
+          },
+          "geometry": {
+            "description": "The outline, simplified past 5,000 vertices.",
+            "$ref": "#/components/schemas/MultiPolygon"
+          }
+        },
+        "required": [
+          "origin",
+          "object",
+          "name",
+          "licence",
+          "areaKm2",
+          "distanceKm",
+          "pin",
+          "geometry"
+        ],
+        "additionalProperties": false,
+        "description": "The outline a curator named, read and not yet kept."
+      },
+      "OutlinePreviewBody": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "The object by its id or its page's address: 'way/1155256213', 'Data:Ayutthaya.map'."
+          }
+        },
+        "required": [
+          "object"
+        ]
+      },
       "OverlapChildren": {
         "type": "object",
         "properties": {
@@ -47294,6 +47642,10 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
             "description": "The zoom from which the outline or line is drawn: that of the piece of an outline that reads first. A pin below it."
+          },
+          "commons": {
+            "description": "The Commons file the outline is from. Absent where it is OpenStreetMap's, as nearly every ground is.",
+            "$ref": "#/components/schemas/CommonsCredit"
           }
         },
         "required": [
@@ -54424,7 +54776,7 @@
             ]
           },
           "pin_from": {
-            "description": "Where `latitude` and `longitude` come from when the place holds no coordinate of its own: the pin of its outline or its line, OpenStreetMap's (ADR-0235); null where they are its coordinate.",
+            "description": "Where `latitude` and `longitude` come from when the place holds no coordinate of its own: the pin of its outline or its line, OpenStreetMap's (ADR-0235) unless `pin_commons` names a file; null where they are its coordinate.",
             "anyOf": [
               {
                 "type": "string",
@@ -54437,6 +54789,10 @@
                 "type": "null"
               }
             ]
+          },
+          "pin_commons": {
+            "description": "The Commons file the outline that pin stands on is from, where it is one.",
+            "$ref": "#/components/schemas/CommonsCredit"
           },
           "website_url": {
             "type": [
@@ -56168,7 +56524,14 @@
             ]
           },
           "placeOutline": {
-            "description": "The OpenStreetMap object that outline was read from, 'way/257071487'.",
+            "description": "The object that outline was read from: OpenStreetMap's 'way/257071487', or a Commons file 'Data:Ayutthaya.map'.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "placeOutlineLicence": {
+            "description": "The licence that Commons file states, by its code; null for OpenStreetMap's.",
             "type": [
               "string",
               "null"
@@ -56226,7 +56589,7 @@
                 },
                 "sameOutline": {
                   "type": "boolean",
-                  "description": "The part and the card's place show the one OpenStreetMap outline."
+                  "description": "The part and the card's place show the one outline."
                 },
                 "imageUrl": {
                   "type": [
@@ -56284,6 +56647,7 @@
           "placeHasPin",
           "placeAreaKm2",
           "placeOutline",
+          "placeOutlineLicence",
           "partsSpreadM",
           "parts",
           "partsInKind",
@@ -56366,6 +56730,50 @@
         ],
         "additionalProperties": false,
         "description": "The museum readers already see an unread work in, other than this one, with what a link to its card is built from (#2207)."
+      },
+      "ShownOutline": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "enum": [
+              "osm",
+              "commons"
+            ],
+            "description": "Whose it is: OpenStreetMap's, credited \"© OpenStreetMap contributors\", or a file's of Wikimedia Commons, credited by its page and licence."
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What it was read from: 'way/1155256213', or the one 'Data:Ayutthaya.map'."
+          },
+          "licence": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "The code of the licence the file states, 'CC-BY-SA-4.0': a key of OUTLINE_LICENCES (@tyr/shared/outlineCredits), or one with a + after it."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The licence a Commons file states; null for OpenStreetMap's."
+          },
+          "by_curator": {
+            "type": "boolean",
+            "description": "Whether a curator named it, rather than a source."
+          }
+        },
+        "required": [
+          "origin",
+          "objects",
+          "licence",
+          "by_curator"
+        ],
+        "additionalProperties": false,
+        "description": "Where the outline a place shows comes from."
       },
       "SiblingRegionGeometry": {
         "type": "object",

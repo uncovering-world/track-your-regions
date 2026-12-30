@@ -214,6 +214,20 @@ export const dataExportLimiter = rateLimit({
   message: { error: 'Too many downloads, please try again in a minute' },
 });
 
+/**
+ * A curator reading an outline off OpenStreetMap or Commons (#2471), for its
+ * preview and again for its save: each may send one request to a service that
+ * asks for restraint, and repairs a shape of up to a quarter of a million
+ * vertices. Twenty a minute is ten outlines looked at and saved.
+ */
+export const outlineReadLimiter = rateLimit({
+  windowMs: 60 * 1000, // 1 minute
+  max: 20,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Too many outlines at once. Try again in a minute.' },
+});
+
 // =============================================================================
 // Expensive Admin Operation Rate Limiter
 // =============================================================================

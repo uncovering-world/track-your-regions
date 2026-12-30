@@ -2432,6 +2432,9 @@ export const CuratorActivityEntryAction = {
   work_taken_off: 'work_taken_off',
   successor_stated: 'successor_stated',
   successor_removed: 'successor_removed',
+  outline_replaced: 'outline_replaced',
+  outline_removed: 'outline_removed',
+  outline_handed_back: 'outline_handed_back',
 } as const;
 
 /**
@@ -6679,6 +6682,9 @@ export const GetAdminCuratorsByUserIdActivityAction = {
   work_taken_off: 'work_taken_off',
   successor_stated: 'successor_stated',
   successor_removed: 'successor_removed',
+  outline_replaced: 'outline_replaced',
+  outline_removed: 'outline_removed',
+  outline_handed_back: 'outline_handed_back',
 } as const;
 
 export type GetAdminCuratorsByUserIdActivityWithWords = typeof GetAdminCuratorsByUserIdActivityWithWords[keyof typeof GetAdminCuratorsByUserIdActivityWithWords];
@@ -6790,6 +6796,9 @@ export const GetAdminCurationActivityAction = {
   work_taken_off: 'work_taken_off',
   successor_stated: 'successor_stated',
   successor_removed: 'successor_removed',
+  outline_replaced: 'outline_replaced',
+  outline_removed: 'outline_removed',
+  outline_handed_back: 'outline_handed_back',
 } as const;
 
 export type GetAdminCurationActivityWithWords = typeof GetAdminCurationActivityWithWords[keyof typeof GetAdminCurationActivityWithWords];

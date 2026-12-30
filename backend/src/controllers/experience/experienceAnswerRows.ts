@@ -385,6 +385,8 @@ export interface ExperienceDetailRow extends PlacePosition, AddressRow {
   holds_line: boolean;
   boundary_geojson: ExperienceDetail['boundary_geojson'];
   area_km2: number | null;
+  outline: ExperienceDetail['outline'];
+  outline_claimed: boolean;
   kind_id: number;
   kind_name: string;
   kind_priority: number;
@@ -456,6 +458,8 @@ export function experienceDetailOf(
     holds_line: row.holds_line,
     boundary_geojson: row.boundary_geojson,
     area_km2: row.area_km2,
+    outline: row.outline,
+    outline_claimed: row.outline_claimed,
     kind_id: row.kind_id,
     kind_name: row.kind_name,
     kind_priority: row.kind_priority,
