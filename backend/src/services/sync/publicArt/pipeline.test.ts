@@ -149,6 +149,7 @@ describe('collectPublicArt', () => {
       externalId: 'Q18003128', name: 'The Thinker',
       why: why('inside-a-venue', { container: 'Q650519', containerLabel: 'Musée Rodin', holder: 'museum', takenAtOtherCasts: true }),
       heldIn: ['Q650519', 'Q845468'],
+      heldCasts: [castKeyOf('Q900200')],
     }]);
 
     // A group the source held that fell below the stay line is refused, and the museum
@@ -164,6 +165,7 @@ describe('collectPublicArt', () => {
       externalId: 'Q18003128', name: 'The Thinker',
       why: why('inside-a-venue', { container: 'Q650519', containerLabel: 'Musée Rodin', holder: 'museum' }),
       heldIn: ['Q650519', 'Q845468'],
+      heldCasts: [castKeyOf('Q900200')],
     }]);
 
     const held = await collectPublicArt(doorTo(worldWith(
@@ -175,6 +177,7 @@ describe('collectPublicArt', () => {
       why: why('inside-a-venue', { container: 'Q650519', containerLabel: 'Musée Rodin', holder: 'museum', casts: 2, everyCast: true }),
       // The casts' holders, then the places the group's own statements name, for a museum's run to take it (ADR-0102).
       heldIn: ['Q650519', 'Q147286', 'Q845468'],
+      heldCasts: [castKeyOf('Q900200'), castKeyOf('Q130544842')],
     }]);
     expect(held.handOvers).toEqual([]);
   });

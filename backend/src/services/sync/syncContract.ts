@@ -32,6 +32,11 @@ export interface FilteredEntity {
    */
   heldIn?: string[];
   /**
+   * On a work cast more than once, the keys of the casts those places hold
+   * (`castKey`), whose visits go to the museum's work (ADR-0355 decision 4).
+   */
+  heldCasts?: string[];
+  /**
    * The type the kind's rule reads from the candidate's classes, which decide
    * nothing about admission: a refusal a curator put back is filed under it
    * (`filePutBackTypes`, ADR-0135). Absent from a source whose kind declares

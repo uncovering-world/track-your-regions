@@ -16,6 +16,7 @@ import { openWhenHostIsFree } from './runStartWait.js';
 import { startProgressWriter } from './syncProgressWriter.js';
 import type { ChangeRecord } from './changeRecorder.js';
 import { countAdmitted, filePutBackTypes, markRefused } from './admission.js';
+import { moveCastVisits } from '../../db/visitWriter.js';
 import { recordHandOvers } from './handOvers.js';
 import {
   missingDetectionSkipReason,
@@ -36,7 +37,7 @@ import {
   recordSyncFailure,
   runCounters,
 } from './runLog.js';
-import type { SyncRunContext, SyncServiceConfig } from './syncContract.js';
+import type { FilteredEntity, SyncRunContext, SyncServiceConfig } from './syncContract.js';
 import type { SyncProgress, RunVerdict, ErrorDetail, SyncRunOptions } from './types.js';
 import { runningSyncs, isTerminalSyncStatus } from './types.js';
 import { passOf } from './passes.js';
@@ -268,6 +269,14 @@ function noteWhatItAsked(progress: SyncProgress): void {
   progress.paidQuestions = paidQuestionsOfRun();
 }
 
+/** A cast that gave its pin up to a museum leaves its visits to the museum's work (ADR-0355), once no reader is shown it. */
+async function leaveCastVisits(dryRun: boolean, refused: readonly FilteredEntity[] = [], handOvers: readonly FilteredEntity[] = []): Promise<void> {
+  if (dryRun) return;
+  for (const { externalId, heldCasts } of [...refused, ...handOvers]) {
+    if (heldCasts?.length) await moveCastVisits(externalId, heldCasts);
+  }
+}
+
 async function runSource<T>(
   config: SyncServiceConfig<T>,
   triggeredBy: number | null,
@@ -403,6 +412,7 @@ async function runSource<T>(
       (filtered ?? []).map((entity) => entity.externalId),
     );
     skipped.admissionSweep = sweep.skipReason;
+    await leaveCastVisits(dryRun, filtered, fetched.handOvers);
     if (sweep.skipReason !== null) {
       console.log(`${logPrefix} Admission sweep skipped: ${sweep.skipReason}`);
     }

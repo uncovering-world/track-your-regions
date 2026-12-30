@@ -285,6 +285,12 @@ export function publicArtVerdictOf(
   }, trees, rule, offered, filed);
 }
 
+/** The keys of the casts a group's verdict found at a place the catalogue offers, by their positions. */
+function heldCastsOf(entity: PoolEntity, castsHeld: readonly number[] = []): { heldCasts?: string[] } {
+  const held = (entity.casts ?? []).filter((cast, i) => cast.placements && castsHeld.includes(i));
+  return held.length ? { heldCasts: held.map((cast) => cast.key) } : {};
+}
+
 /**
  * The casts a group of casts is judged at (#2036): every cast item, in the
  * entity's order, with what its own placements stand in — a cast placed nowhere
@@ -371,14 +377,16 @@ function kindDecision(
     return { refused: {
       externalId: entity.qid, name: entity.label, why: verdict.why, ...type, ...naming,
       // Where it is held, for the kind that holds that place to take it (ADR-0102).
-      ...(verdict.heldIn ? { heldIn: verdict.heldIn } : {}),
+      ...(verdict.heldIn ? { heldIn: verdict.heldIn, ...heldCastsOf(entity, verdict.castsHeld) } : {}),
     } };
   }
   // The verdict refused anything placeless above; this narrows the type,
   // it cannot fire.
   if (entity.lat === null || entity.lon === null) return null;
   // A cast in a museum is the museum's whatever the bars say of the group.
-  const handOver = verdict.handOver ? { handOver: { externalId: entity.qid, name: entity.label, ...verdict.handOver } } : null;
+  const handOver = verdict.handOver ? { handOver: {
+    externalId: entity.qid, name: entity.label, why: verdict.handOver.why, heldIn: verdict.handOver.heldIn, ...heldCastsOf(entity, verdict.handOver.castsHeld),
+  } } : null;
   const stands = tier.standing(c, held);
   if (stands === 'out') return handOver;
   if ('fell' in stands) {

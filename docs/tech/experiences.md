@@ -5977,7 +5977,8 @@ question (ADR-0030), wired in `publicArt/pipeline.ts`:
    card names the museums that hold one (`cast_museums`), and the museum's work says it is one of the
    casts and where the others stand (`other_casts`): both are read through the work's item
    (`castLinks.ts`), and nothing is stored for them. Where a museum joins, the run ends the cast's pin and
-   moves its visits to the museum's work (`moveCastVisits`, over the `heldCasts` the verdict names). The
+   moves its visits to the museum's work (`moveCastVisits`, over the `heldCasts` the verdict names: a cast
+   whose place could not be read in a run gives up nothing). The
    held casts are handed over all the same (`handOver` on the verdict, `CollectedPublicArt.handOvers`,
    `FetchResult.handOvers`), to their holders and then to the places the group's own statements
    name, so the museum keeps the work as its own while the casts outdoors stay public art: neither

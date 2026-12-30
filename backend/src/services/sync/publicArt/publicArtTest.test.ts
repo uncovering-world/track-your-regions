@@ -576,6 +576,7 @@ describe('publicArtVerdict — a group of casts is judged at each cast (#2036)',
       // The cast in the museum is the museum's, and so is the group its statements place there.
       handOver: {
         why: why('inside-a-venue', { container: 'Q650519', containerLabel: 'Musée Rodin', holder: 'museum' }), heldIn: ['Q650519'],
+        castsHeld: [0],
       },
     });
   });
@@ -608,6 +609,14 @@ describe('publicArtVerdict — a group of casts is judged at each cast (#2036)',
     expect(publicArtVerdict(thinker([[NORTON_SIMON, unread]]), trees, art, offered)).toMatchObject({ pass: false });
   });
 
+  it('names as held only the casts at an offered museum, so one nobody could read this time keeps its visits', () => {
+    const unread = { ...inside('Q900201', 'Q900201', []), unknown: true as const };
+    expect(publicArtVerdict(thinker([[unread], [RODIN], [NORTON_SIMON]]), trees, art, offered)).toMatchObject({
+      pass: true, openCasts: [2], handOver: { castsHeld: [1] },
+    });
+    expect(publicArtVerdict(thinker([[unread], [RODIN]]), trees, art, offered)).toMatchObject({ pass: false, castsHeld: [1] });
+  });
+
   it('admits the group when a cast stands nowhere its item names: it stands where its point is', () => {
     expect(publicArtVerdict(thinker([[KYOTO], []]), trees, art)).toMatchObject({
       pass: true, openCasts: [1], handOver: { heldIn: ['Q147286', 'Q650519'] },
@@ -623,6 +632,7 @@ describe('publicArtVerdict — a group of casts is judged at each cast (#2036)',
     expect(v).toEqual({
       pass: false, why: why('inside-a-venue', { container: 'Q147286', containerLabel: 'Kyoto National Museum', holder: 'museum' }),
       heldIn: ['Q147286', 'Q650519'],
+      castsHeld: [0],
     });
   });
 
@@ -635,6 +645,7 @@ describe('publicArtVerdict — a group of casts is judged at each cast (#2036)',
         container: 'Q650519', containerLabel: 'Musée Rodin', holder: 'museum', casts: 2, everyCast: true,
       }),
       heldIn: ['Q650519', 'Q147286'],
+      castsHeld: [0, 1],
     });
   });
 
