@@ -7666,7 +7666,7 @@ declared in the register (`ARCHAEOLOGY_SURROUNDINGS_REGISTER`):
   A site neither shown by its item nor listed passes where the local layer maps a ruin or dig within
   `namedRuinWithinMetres` (2 km) under its name: a whole word of four letters or more of any of its
   Wikidata labels that is not one every site's name carries in the subset's languages
-  (`namedRuinsNear`, `GENERIC_WORDS`, ADR-0188), so Abellinum enters by *Area archeologica
+  (`namedRuinsNear`, `generic_site_words()`, ADR-0188), so Abellinum enters by *Area archeologica
   dell'antica Abellinum*; never for an archaeology museum (`namedByARuin`).
   Its card names the ruin (`namedRuinNote`). With no layer in place nothing
   is read: no new site enters by a name, and a held one keeps its standing;
