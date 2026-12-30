@@ -39,7 +39,7 @@ import {
 } from '@mui/material';
 import SaveIcon from '@mui/icons-material/Save';
 import UndoIcon from '@mui/icons-material/Undo';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useIsMutating, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   fetchExperience,
   type Experience,
@@ -82,6 +82,7 @@ import { ClosuresSection } from './ClosuresSection';
 import { ReplacementSection } from './ReplacementSection';
 import { PlaceKinds } from './PlaceKinds';
 import { PlaceParts } from '../curation/parts/PlaceParts';
+import { OutlineField } from './OutlineField';
 import { PlaceShapeField } from './PlaceShapeField';
 import { AddressField } from './AddressField';
 import type { Reasoned } from './reasonList';
@@ -236,6 +237,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
   const typeErrorId = useId();
 
   // Fetch full experience detail to get metadata.website
+  const outlineBusy = useIsMutating({ mutationKey: queryKeys.experience.outlineWrite }) > 0;
   const detailQuery = useQuery({
     queryKey: queryKeys.experience.one(experience?.id),
     queryFn: () => fetchExperience(experience!.id),
@@ -360,7 +362,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
   // Every write from this dialog, including the lifecycle correction: they all
   // act on the same row, and one left enabled while another is in flight is an
   // invitation to send two verdicts about the same object.
-  const isPending = edit.busy || addressBack.busy || region.busy || lifecycle.busy;
+  const isPending = edit.busy || addressBack.busy || region.busy || lifecycle.busy || outlineBusy;
 
   return (
     <Dialog
@@ -498,6 +500,10 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
             detail={detailQuery.data}
             kinds={experience.kinds ?? [{ kind_id: experience.kind_id, type: experience.type }]}
             disabled={isPending}
+          />
+          <OutlineField
+            key={`outline-${experience.id}`} experienceId={experience.id} detail={detailQuery.data}
+            busy={isPending} onAnswered={invalidateCaches}
           />
           <Box>
             <TextField

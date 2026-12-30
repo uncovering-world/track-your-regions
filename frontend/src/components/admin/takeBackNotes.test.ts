@@ -37,6 +37,11 @@ describe('how an act of the trail is taken back', () => {
       .toBe('The old date was approximate, and only an exact date can be restored.');
   });
 
+  it("sends an act on a part's outline to the part's own card", () => {
+    expect(note('outline_removed', { placeId: 202 })).toBe("Take it back on the place's card: Curate, under Outline.");
+    expect(note('outline_removed', { placeId: 9, placeName: 'Aalto Centre' })).toBe('Take it back on the card of its part Aalto Centre: Curate, under Outline.');
+  });
+
   it('says that nothing takes back a publication', () => {
     expect(note('published', { fields: ['name'] })).toBe('No button takes this back.');
   });

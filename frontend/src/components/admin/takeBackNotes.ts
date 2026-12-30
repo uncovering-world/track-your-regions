@@ -21,6 +21,9 @@ const KINDS = onCard('Kinds');
 const PARTS = onCard('Parts or Part of');
 const CLOSURES = onCard('Closures and seasons');
 const REPLACEMENT = onCard('What stood here before or after');
+/** An act on a part in no kind is in the history of its site, whose own card has no outline to correct. */
+const OUTLINE = ({ placeName }: Details) => (placeName === undefined ? onCard('Outline')
+  : `Take it back on the card of its part ${String(placeName)}: Curate, under Outline.`);
 const KEPT_OUT = 'Take it back on the review page, under “what you have kept out”.';
 const LOST_PLACES = 'Take it back on the review page, under “the lost places you have answered”.';
 const ASKED_AGAIN = 'It put the question back on the review page. Answer it there.';
@@ -107,6 +110,9 @@ const NOTES: Record<CurationLogAction, string | null | ((d: Details) => string)>
   part_taken_out: PARTS,
   successor_stated: REPLACEMENT,
   successor_removed: REPLACEMENT,
+  outline_replaced: OUTLINE,
+  outline_removed: OUTLINE,
+  outline_handed_back: OUTLINE,
   part_replaced: "Move the line back on the card of the place it is part of: Curate, under Parts.",
 
   // Answers to what a source proposed.

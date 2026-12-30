@@ -202,6 +202,10 @@ export const ACTION_LABELS: Record<CurationLogAction, { label: string; color: st
   // What stands where a place stood (#3022), on both places' histories.
   successor_stated: { label: 'Replacement stated', color: GREEN },
   successor_removed: { label: 'Replacement removed', color: RED },
+  // A curator's word on the place's outline (#2471, ADR-0354).
+  outline_replaced: { label: 'Outline replaced', color: BLUE },
+  outline_removed: { label: 'Outline removed', color: RED },
+  outline_handed_back: { label: 'Outline handed back', color: AMBER },
   // A pin released, with the rule's verdict written in its place: one an
   // unread batch answer made (#1365, ADR-0096), or one a curator let the rule
   // decide once a run asked about it again (#1367). Red like a kept-out row,
@@ -724,6 +728,9 @@ const PLACE_ACT_DETAILS: Record<string, (d: Record<string, unknown>, entry: Cura
   part_taken_out: d => formatPartWord(d),
   part_put_back: d => formatPartWord(d),
   part_replaced: d => formatLineMoved(d),
+  outline_replaced: d => formatOutline(d),
+  outline_removed: d => formatOutline(d),
+  outline_handed_back: d => formatOutline(d),
   successor_stated: d => formatSuccessor(d, 'stands'),
   successor_removed: d => formatSuccessor(d, d.proposed === true ? 'does not stand' : 'is no longer said to stand'),
 };
@@ -746,6 +753,23 @@ function formatPartWord(d: Record<string, unknown>): string | null {
 function formatSuccessor(d: Record<string, unknown>, stands: string): string | null {
   if (typeof d.goneName !== 'string' || typeof d.successorName !== 'string') return null;
   return `${placeInSentence(d.successorName, 'start')} ${stands} where ${placeInSentence(d.goneName)} stood`;
+}
+
+/** The objects an outline was read from, as an act kept them: "way/1155256213", or none. */
+function outlineObjects(value: unknown): string {
+  return Array.isArray(value) && value.length > 0 ? value.map(String).join(', ') : 'none';
+}
+
+/**
+ * A curator's word on a place's outline (ADR-0354): "way/1155256213 → Al-Hirah, relation/94710001",
+ * "way/1155256213 → none", and of a site's part the part first. An outline from Commons names its licence.
+ */
+function formatOutline(d: Record<string, unknown>): string {
+  const named = typeof d.object === 'string'
+    ? [d.name, d.object, d.licence].filter(word => typeof word === 'string' && word !== '').join(', ')
+    : outlineObjects(d.shows);
+  const of = typeof d.placeName === 'string' ? `${placeInSentence(d.placeName, 'start')}: ` : '';
+  return `${of}${outlineObjects(d.was)} → ${named}`;
 }
 
 /** "Rotunda (456-011) in Paleochristian … · from Arch of Galerius and Rotunda to Rotunda". */
