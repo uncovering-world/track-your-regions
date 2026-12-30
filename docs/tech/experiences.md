@@ -2067,7 +2067,7 @@ trusting that reading the first fix would be enough to generalise it.
 decision 6, [ADR-0246](../decisions/0246-a-no-to-lying-within-is-a-pair-answer-and-a-claimed-part-is-counted-by-no-list.md)).
 The Alexander Column stands on Palace Square, Old Faithful lies within Yellowstone, the
 James-Simon-Galerie within Museum Island. `experience_lies_within` holds each pair (`inner_id`,
-`outer_id`, `basis`), and `refresh_lies_within(places)` (`db/init/08-ground.sql`) is its one
+`outer_id`, `basis`), and `refresh_lies_within(places)` (`db/init/09-lies-within.sql`) is its one
 writer: it derives the pairs of the places named, as the inner place or the outer, or of every
 place when given none, and writes only what changed. The rule (`lies_within_basis()`):
 
