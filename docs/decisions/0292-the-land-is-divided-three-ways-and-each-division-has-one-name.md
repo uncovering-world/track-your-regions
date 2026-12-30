@@ -1,7 +1,7 @@
 # ADR-0292: The land is divided three ways, and each division has one name
 
 **Date:** 2026-12-22
-**Status:** Accepted — the maintainer's decision of 2026-12-22
+**Status:** Accepted — the maintainer's decision of 2026-12-22; decision 3 narrowed by [ADR-0356](0356-empty-disputed-land-joins-a-neighbouring-travel-region.md)
 **Issue:** [#3395](https://github.com/uncovering-world/track-your-regions/issues/3395), a slice of [#587](https://github.com/uncovering-world/track-your-regions/issues/587)
 
 ---
