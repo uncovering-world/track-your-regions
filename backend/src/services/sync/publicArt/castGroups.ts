@@ -9,7 +9,7 @@
  * (`castKey`).
  *
  * A cast is a part, an item naming the group by `P361`, or one naming it by
- * `P144` with the group's creator (`castPattern`), that has a coordinate of
+ * `P144`, `P629` or `P179` with the group's creator (`castPattern`), that has a coordinate of
  * its own and a placement that has not ended: a part with no
  * coordinate — the study of one figure — is no cast, and a cast whose every
  * `P276` carries an end time has left. It is called by where it stands, the
@@ -27,6 +27,7 @@ import {
   extractQid, isQid, parseWktPoint, preferredCoordinate, statementIdOf, withCoordinate, LABEL_LANGS, type SparqlBinding,
 } from '../wikidataUtils.js';
 import type { CastItemReading } from '../subset/castGroups.js';
+import { KILL_CLASSES, VETO_CLASSES } from './classes.js';
 import { castKey, namingPart } from './castNaming.js';
 import type { EntityFacts, PoolEntity } from './queries.js';
 
@@ -122,14 +123,21 @@ function readCastRows(rows: SparqlBinding[]): Map<string, Map<string, CastReadin
 
 /**
  * The pattern binding `?cast` to a cast of `group`, a SPARQL term: a part, an
- * item naming it as what it is part of, or an item naming it as what it is
- * based on that has the group's creator. A work based on *The Thinker* by no
- * one, or by someone else — the parody in Greenwich — is another work (#2092,
- * ADR-0155).
+ * item naming it as what it is part of, or an item with the group's creator
+ * naming it as what it is based on, what it is an edition of or the series it
+ * is in (`P144`, `P629`, `P179`): *The Thinker* in Buenos Aires names it by
+ * `P629` alone, the one on Laeken Cemetery by `P179` (#2869, ADR-0355). A work
+ * based on *The Thinker* by no one, or by someone else — the parody in
+ * Greenwich — is another work (#2092, ADR-0155). One branch a property and
+ * the maker joined, a row for each maker they share: over six groups the live
+ * service answers this in a second, runs past its minute on the same test
+ * written as `FILTER EXISTS`, and fails on a path of alternatives (2026-12-30).
  */
 export function castPattern(group: string): string {
+  const byItsCreator = ['P144', 'P629', 'P179'].map((property) =>
+    `UNION { ?cast wdt:${property} ${group} ; wdt:P170 ?maker . ${group} wdt:P170 ?maker }`);
   return `{ ${group} wdt:P527 ?cast } UNION { ?cast wdt:P361 ${group} }
-      UNION { ?cast wdt:P144 ${group} . FILTER EXISTS { ?cast wdt:P170 ?maker . ${group} wdt:P170 ?maker } }`;
+      ${byItsCreator.join('\n      ')}`;
 }
 
 /** The casts of each of `groups`, by group; a group with none has no entry. */
@@ -166,7 +174,7 @@ export async function fetchCastItems(door: Door, groups: string[]): Promise<Map<
 /**
  * Write a group's casts onto its pool entity: every cast a `PoolCast`, the
  * casts' classes onto the group's facts (so the rule reads the Burghers as the
- * sculptures its casts are), and the first cast's point where the group has
+ * sculptures its casts are, but never as what would refuse it), and the first cast's point where the group has
  * none of its own, since the verdict reads a point.
  * Casts follow numeric item order so an equal-distance anchor is stable. The
  * group's own coordinate is not a cast: it stands on one of them.
@@ -185,6 +193,8 @@ export function attachCasts(entity: PoolEntity, facts: EntityFacts | undefined, 
   }
   if (facts) {
     for (const cls of ordered.flatMap(cast => cast.classes)) {
+      // What one cast is as well is no refusal of the work: *The Thinker* on a grave in Laeken is typed a tomb.
+      if (KILL_CLASSES[cls] || VETO_CLASSES[cls]) continue;
       if (!facts.classes.includes(cls)) facts.classes.push(cls);
     }
   }

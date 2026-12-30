@@ -1,8 +1,9 @@
 /**
  * The casts of a group of casts, read from the local Wikidata subset (#880,
  * ADR-0145 decision 2b): the group's parts (`P527`) and the items that name the
- * group as what they are part of (`P361`) or based on (`P144`, only with the
- * group's creator: `NAMES_AS_CAST`), each with a coordinate of its own and a
+ * group as what they are part of (`P361`) or, only with the group's creator,
+ * as what they are based on, an edition of or in the series of (`P144`,
+ * `P629`, `P179`: `NAMES_AS_CAST`), each with a coordinate of its own and a
  * placement that has not ended. The live reader's twin is `fetchCastItems` in `publicArt/castGroups.ts`; the two answer alike.
  */
 
@@ -29,11 +30,12 @@ export interface CastItemReading {
 
 /**
  * Whether the claim `ref` names its group as a cast does: as what it is part
- * of, or as what it is based on by the group's own creator. A work based on
+ * of, or, by the group's own creator, as what it is based on, an edition of or
+ * in the series of (#2869, ADR-0355). A work based on
  * *The Thinker* by no one, or by someone else — the parody in Greenwich — is
  * another work (#2092, ADR-0155). The live reader's twin is `castPattern`.
  */
-const NAMES_AS_CAST = `(ref.property = 'P361' OR (ref.property = 'P144' AND EXISTS (
+const NAMES_AS_CAST = `(ref.property = 'P361' OR (ref.property IN ('P144', 'P629', 'P179') AND EXISTS (
   SELECT 1 FROM wikidata_claims made
     JOIN wikidata_claims maker ON maker.value_item = made.value_item AND maker.subject = ref.value_item
      AND maker.property = 'P170' AND maker.rank >= 0 AND ${BEST('maker')}

@@ -5932,12 +5932,14 @@ question (ADR-0030), wired in `publicArt/pipeline.ts`:
    root, so the kind asks for the class itself (`poolClasses`) and, for a group with no point of its
    own, `fetchCastGroupPool` names it placeless (`PlaceKind.editions.enter`); after the facts are read,
    `readCastGroups` fetches each group's casts (`fetchCastItems` live, `subsetCastItems` off the
-   subset: a part, an item naming the group by `P361`, or one naming it by `P144` that has the
-   group's creator (`castPattern` live, `NAMES_AS_CAST` on the subset), with a coordinate of its own
+   subset: a part, an item naming the group by `P361`, or one naming it by `P144`, `P629` or `P179`
+   that has the group's creator (`castPattern` live, `NAMES_AS_CAST` on the subset), with a coordinate of its own
    and a placement that has not ended — a part with no coordinate, the study of one figure, is no
    cast, and neither is a work based on the group by no one or by someone else: the parody in
    Greenwich based on *The Thinker* names no creator and stands for no cast of it, #2092,
-   [ADR-0155](../decisions/0155-a-work-based-on-a-group-of-casts-is-its-cast-only-by-the-groups-creator.md))
+   [ADR-0155](../decisions/0155-a-work-based-on-a-group-of-casts-is-its-cast-only-by-the-groups-creator.md);
+   *The Thinker* in Buenos Aires names its group by `P629` alone, the one on a grave in Laeken by
+   `P179`, #2869, [ADR-0355](../decisions/0355-every-cast-of-a-work-is-on-its-card-and-a-museum-we-hold-shows-its-own.md))
    and `attachCasts` writes them onto the group: its `casts`, the casts' classes onto its facts (the
    rule reads the Burghers as the sculptures its casts are), and the first cast's point and country
    where it had no point. Casts follow numeric item order, so the first cast, whose point a group
@@ -5949,9 +5951,9 @@ question (ADR-0030), wired in `publicArt/pipeline.ts`:
    the same placement is still standing when any of its best-rank statements says so.
    Every nonempty cast list is written through `writeCasts`, one surviving cast included, each
    cast a place of its own with its own name and coordinate rather than the group's (**A work
-   cast more than once is a whole of its casts**, below). The subset keeps and derives P144 links (`scope.PLACE_PROPERTIES`,
-   `subsetTables.CLAIM_PROPERTIES`); an older copy asks for a rebuild before P144-only groups
-   can be read. The group carries the fame, the casts carry the points.
+   cast more than once is a whole of its casts**, below). The subset keeps and derives P144, P629 and P179 links
+   (`scope.PLACE_PROPERTIES`, `scope.CAST_PROPERTIES`, `subsetTables.CLAIM_PROPERTIES`); an older copy
+   answers without the links it lacks, and asks for a rebuild. The group carries the fame, the casts carry the points.
    **A group with cast items is judged at each cast** (#2036): every cast is the whole work
    (ADR-0145 decision 5), so the group's own containers and owners say nothing — Wikidata
    places *The Thinker* in Musée Rodin, Strasbourg's museum of modern art and Buenos Aires at
@@ -5961,14 +5963,21 @@ question (ADR-0030), wired in `publicArt/pipeline.ts`:
    `publicArtTest.ts`) judges each cast by where it stands as it would a work in one place — a
    museum, a place of worship, a room or a site, a stranded colossal statue excepted, read off
    the cast item's own classes (`PoolCast.classes`), since the group's carry every cast's —
-   without reading a cast's collection. The group is refused only when every cast is held, and the
+   without reading a cast's collection. A museum, a church or a room holds a cast only where it, or a
+   place around it, is one some kind offers a reader (`castHeldBy`, ADR-0355): the Burghers in the garden
+   of the Norton Simon Museum in Pasadena, which the catalogue lacks, have a pin named for it. The
+   group is refused only when every cast is held, and the
    reason names each holder (`every cast is held — inside Musée Rodin: …; inside Kyoto National
    Museum: …`, one cast's reason as it is). Its `heldIn` lists every cast's holders, then the
    places the group's own statements name, so the museum Wikidata places the group in still
-   takes it as its work (ADR-0102): Musée Rodin keeps *The Thinker* while the one cast item
-   Wikidata keeps stands at the Kyoto National Museum. A cast placed nowhere
-   stands where its point is. An admitted group is shown only at the casts a passer-by can walk
-   up to (the maintainer's call of 2026-10-26, recorded in PR #2082's description): the verdict names them (`openCasts`) and the row carries no point at a held cast. The
+   takes it as its work (ADR-0102): Musée Rodin keeps *The Thinker* while other casts of it stand in
+   Buenos Aires and Kyoto. A cast placed nowhere
+   stands where its point is. An admitted group has a pin only at the casts no place we offer
+   holds: the verdict names them (`openCasts`) and the row carries no point at a held cast. The work's
+   card names the museums that hold one (`cast_museums`), and the museum's work says it is one of the
+   casts and where the others stand (`other_casts`): both are read through the work's item
+   (`castLinks.ts`), and nothing is stored for them. Where a museum joins, the run ends the cast's pin and
+   moves its visits to the museum's work (`moveCastVisits`, over the `heldCasts` the verdict names). The
    held casts are handed over all the same (`handOver` on the verdict, `CollectedPublicArt.handOvers`,
    `FetchResult.handOvers`), to their holders and then to the places the group's own statements
    name, so the museum keeps the work as its own while the casts outdoors stay public art: neither
