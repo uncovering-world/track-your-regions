@@ -15,6 +15,12 @@
  * lists both, and a click asks which. One feature per place, however many
  * tiles cut its outline or layers draw its line.
  *
+ * **A ground answers a little beyond its edge**, as a dot does beyond its own
+ * (`sceneReachLayer`): a place is drawn as its outline from 14 pixels on, and a
+ * street's band is thinner still, too small to hit with a finger (ADR-0330).
+ * Asked only where nothing is right under the pointer, so it takes nothing from
+ * a pin, a town's circle or a ground the pointer is on.
+ *
  * One listener on the map rather than one per layer, so a move over the
  * outline's wash and its edge at once runs once; layers the style does not
  * hold yet are left out of the query, as the pins' own gestures leave them.
@@ -32,6 +38,11 @@ import { isFingerTouch } from '../../utils/finger';
  */
 export type GroundUnder = PlaceHere & { placeId: number };
 
+/** How far beyond its edge a ground answers: with it the smallest one drawn, 14 pixels long, is a target of 24, as a dot is. */
+const REACH = 5;
+
+const reachRound = ({ x, y }: maplibregl.Point): [[number, number], [number, number]] => [[x - REACH, y - REACH], [x + REACH, y + REACH]];
+
 /** The layers among `ids` the style holds. */
 function present(map: QueryableMap, ids: readonly string[]): string[] {
   return ids.filter(id => map.getLayer(id));
@@ -44,15 +55,16 @@ function pinOver(map: QueryableMap, point: maplibregl.Point): boolean {
 }
 
 /**
- * The places whose ground is under `point`, smallest first, each once; none
- * where a pin is over it or no ground is there.
+ * The places whose ground is under `point`, or within reach of it where none is,
+ * smallest first, each once; none where a pin is over it.
  */
 export function groundsUnderPointer(map: QueryableMap, point: maplibregl.Point): GroundUnder[] {
   if (pinOver(map, point)) return [];
   const grounds = present(map, GROUND_LAYERS);
   if (grounds.length === 0) return [];
+  const under = map.queryRenderedFeatures(point, { layers: grounds });
   const byPlace = new Map<number, GroundUnder & { size: number }>();
-  for (const feature of map.queryRenderedFeatures(point, { layers: grounds })) {
+  for (const feature of under.length > 0 ? under : map.queryRenderedFeatures(reachRound(point), { layers: grounds })) {
     const props = feature.properties ?? {};
     const { placeId, experienceId, locationId } = props;
     if (typeof placeId !== 'number' || typeof experienceId !== 'number' || byPlace.has(placeId)) continue;

@@ -3,7 +3,7 @@ import { act, render } from '@testing-library/react';
 import { featureFilter } from '@maplibre/maplibre-gl-style-spec';
 import { DOTS_GIVEN_ROOM_TO, nearNames, STREETS_FROM } from '../../constants/atlasStyle';
 import { DotRoom, LAYER_DOT_ROOM } from './DotRoom';
-import { sceneMarkerLayer } from './scene';
+import { sceneMarkerLayer, STANDS_FOR_ITSELF } from './scene';
 
 interface Drawn { id: string; source?: string; filter: unknown[]; minzoom?: number; maxzoom?: number; layout: Record<string, unknown> }
 const drawn = vi.hoisted(() => [] as Drawn[]);
@@ -31,6 +31,8 @@ describe('the room of a dot among the names', () => {
     const layer = drawn.at(-1)!;
     expect(layer).toMatchObject({ id: LAYER_DOT_ROOM, source: 'exp-markers', minzoom: 0, maxzoom: DOTS_GIVEN_ROOM_TO });
     expect(layer.filter[1]).toEqual(sceneMarkerLayer.filter);
+    render(<DotRoom source="exp-turning" turns />);
+    expect(drawn.at(-1)!.filter[1]).toEqual(STANDS_FOR_ITSELF);
     expect(layer.layout['icon-overlap']).toBe('always');
     expect(held.images.has(layer.layout['icon-image'] as string)).toBe(true);
   });

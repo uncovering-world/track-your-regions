@@ -140,12 +140,12 @@ describe('what the map frames of it', () => {
     expect(placeFrame(site, 2)).toEqual({ box: [14.35, 40.81, 14.35, 40.81], maxZoom: 14, isPart: true });
     expect(placeFrame(site, 9)).toEqual(placeFrame(site));
     const grounds = { ...site, partGrounds: { 2: { extent: [14.34, 40.8, 14.36, 40.82], shape_min_zoom: 13 } } } as unknown as ExperienceLocationsResponse;
-    expect(placeFrame(grounds, 2)).toEqual({ box: [14.34, 40.8, 14.36, 40.82], maxZoom: 13, isPart: true });
+    expect(placeFrame(grounds, 2)).toEqual({ box: [14.34, 40.8, 14.36, 40.82], maxZoom: 14, isPart: true });
   });
 
   it('is an outline or a line whole, and nothing for a place without a point', () => {
     const ground = { shape: 'line', pin: [12.8216, 55.5764], extent: [12.77, 55.563, 12.896, 55.5855], shape_min_zoom: 13 };
-    expect(placeFrame(answer([], { ground }))).toEqual({ box: ground.extent, maxZoom: 13, isPart: false });
+    expect(placeFrame(answer([], { ground }))).toEqual({ box: ground.extent, maxZoom: 14, isPart: false });
     expect(placeFrame(answer([]))).toBeNull();
   });
 

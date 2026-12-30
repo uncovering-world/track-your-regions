@@ -25,6 +25,7 @@
  */
 
 import type { Experience, ExperienceLocation, GroundShape, HeldGround } from '../../api/experiences';
+import { isDrawnAsItself } from '@tyr/shared/drawnZoom';
 import { representablePlaces } from '../experienceMarkers/buildMarkers';
 import { ownPoint } from '../../utils/placePosition';
 import { pointInView, type ViewBounds } from '../../utils/viewBounds';
@@ -46,7 +47,7 @@ const NO_GROUNDS: Readonly<Record<number, HeldGround>> = {};
  *
  * And the map's hand-over from a pin to its ground (`groundLayers.ts`): a
  * place standing on its outline or line is drawn as one pin at its `pin`, and
- * from the whole zoom its ground is drawn at, as the ground, so it is in view
+ * from the zoom its ground is drawn at, as the ground, so it is in view
  * where that ground meets the view. A whole is drawn by its parts, each part
  * standing on its own ground asked the same way (ADR-0242): the Berlin
  * Modernism Housing Estates are in view where one estate's outline is.
@@ -87,8 +88,8 @@ export function pointCount(
 /**
  * Whether a place standing on its own ground is in view, as the map draws it:
  * its outline or line from the zoom it is drawn at, once the view's read has
- * brought it, and its pin otherwise. The map's filters read the tile's whole
- * zoom. Null for a place drawn by its points.
+ * brought it, and its pin otherwise. The zoom is read as the map's filters read
+ * it (`isDrawnAsItself`). Null for a place drawn by its points.
  */
 function groundInView(ground: HeldGround | undefined, exp: Experience, bounds: ViewBounds & { zoom?: number }): boolean | null {
   if (exp.has_parts || !ground) return null;
@@ -97,7 +98,7 @@ function groundInView(ground: HeldGround | undefined, exp: Experience, bounds: V
 
 /** Whether a ground is in view as the map draws it: its shape from its zoom, its pin below. */
 function onGroundInView(ground: HeldGround, bounds: ViewBounds & { zoom?: number }): boolean {
-  if (ground.geometry && bounds.zoom != null && Math.floor(bounds.zoom) >= ground.shape_min_zoom) {
+  if (ground.geometry && bounds.zoom != null && isDrawnAsItself(ground.shape_min_zoom, bounds.zoom)) {
     return shapeMeetsView(ground.geometry, bounds);
   }
   return pointInView(ground.pin[0], ground.pin[1], bounds);

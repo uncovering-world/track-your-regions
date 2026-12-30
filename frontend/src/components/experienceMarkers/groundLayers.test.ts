@@ -1,16 +1,18 @@
 import { describe, it, expect, vi } from 'vitest';
 import type * as maplibregl from 'maplibre-gl';
+import { featureFilter } from '@maplibre/maplibre-gl-style-spec';
+import { drawnZoom } from '@tyr/shared/drawnZoom';
 import type { DrawnGround, Experience, ExperienceLocation } from '../../api/experiences';
 import { GROUND, OPEN_CASING, OPEN_PLACE } from '../../theme/tokens';
 import { buildExperienceMarkers, buildGroundedPlaces } from './buildMarkers';
 import {
-  buildGroundFeatures, GROUND_ORDER, GROUND_PROMOTE_ID, groundSize, LAYER_GROUND_FILL, LAYER_GROUND_LINE, UNTIL_ITS_GROUND,
+  buildGroundFeatures, DRAWN_ZOOM_STATE, GROUND_ORDER, GROUND_PROMOTE_ID, groundSize, LAYER_GROUND_FILL, LAYER_GROUND_LINE, UNTIL_ITS_GROUND,
   GROUND_LAYERS, groundBeenLineLayer, groundEdgeLayer, groundFillLayer, groundLineLayer, groundSelectedCasingLayer,
   groundSelectedEdgeLayer, groundSelectedLineLayer, groundSoftLayer,
 } from './groundLayers';
 import {
   buildHighlightData, buildMarkerFeatures, buildPointsHoverData, groundPinPlace, sceneHighlightPointLayer, sceneHighlightRingLayer,
-  sceneHoverGlowLayer, sceneHoverRingLayer, sceneMarkerLayer,
+  sceneHoverGlowLayer, sceneHoverRingLayer, sceneMarkerLayer, sceneTurningLayers,
 } from './scene';
 import { groundsUnderPointer } from './groundPointer';
 import { groundCreditWords } from './GroundCredit';
@@ -220,6 +222,39 @@ describe('a place standing on its ground that a whole lists as its part', () => 
   });
 });
 
+describe('the moment a dot becomes its outline (ADR-0330)', () => {
+  // Gartenstadt Falkenberg in Berlin, 362 m, is as long as its dot at zoom 10.85, and is drawn from the next quarter.
+  const falkenberg: DrawnGround = { ...SQUARE_GROUND, shape_min_zoom: 11 };
+  const siemensstadt: DrawnGround = { ...SQUARE_GROUND, shape_min_zoom: 10.25 };
+  /** What MapLibre's own filter keeps of the pin and of the outline, on a tile of the view's whole zoom. */
+  const drawnAt = (ground: DrawnGround, zoom: number, globalState: Record<string, unknown> = { [DRAWN_ZOOM_STATE]: drawnZoom(zoom) }) => {
+    const [pin] = buildMarkerFeatures(buildExperienceMarkers([square], {}, null, undefined, { [square.id]: ground })).features;
+    const [outline] = buildGroundFeatures(buildGroundedPlaces([square], { [square.id]: ground }, {})).features;
+    const isKept = (layer: { filter?: unknown }, properties: unknown) =>
+      featureFilter(layer.filter as never, 'layer.filter' as never, globalState).filter({ zoom: Math.floor(zoom) } as never, { type: 1, properties } as never);
+    return { dot: isKept(sceneTurningLayers.full, pin.properties), outline: isKept(groundFillLayer, outline.properties) };
+  };
+
+  it('comes at a quarter of a zoom, not at the whole one the tile is of', () => {
+    expect(drawnAt(siemensstadt, 10.24)).toEqual({ dot: true, outline: false });
+    expect(drawnAt(siemensstadt, 10.25)).toEqual({ dot: false, outline: true });
+    expect(drawnAt(falkenberg, 10.99)).toEqual({ dot: true, outline: false });
+    expect(drawnAt(falkenberg, 11)).toEqual({ dot: false, outline: true });
+  });
+
+  it('never draws both and never neither, at any zoom', () => {
+    for (let zoom = 9; zoom < 12; zoom += 0.01) {
+      const { dot, outline } = drawnAt(siemensstadt, zoom);
+      expect(dot).toBe(!outline);
+    }
+  });
+
+  it('is read off the tile on a map that keeps no such number', () => {
+    expect(drawnAt(siemensstadt, 10.9, {})).toEqual({ dot: true, outline: false });
+    expect(drawnAt(siemensstadt, 11, {})).toEqual({ dot: false, outline: true });
+  });
+});
+
 describe('the grounds drawn', () => {
   it('follow the kind rule of their pins', () => {
     const drawn = buildGroundedPlaces([square, bridge, mosque], grounds, {});
@@ -254,7 +289,9 @@ describe('the grounds drawn', () => {
   });
 
   it('stop the pin layer at its ground', () => {
-    expect(sceneMarkerLayer.filter).toEqual(['all', UNTIL_ITS_GROUND, expect.anything()]);
+    for (const { filter } of Object.values(sceneTurningLayers)) expect(JSON.stringify(filter)).toContain(JSON.stringify(UNTIL_ITS_GROUND));
+    // MapLibre lays out a whole source again as the number changes, so the thousands of other pins do not read it.
+    expect(JSON.stringify(sceneMarkerLayer)).not.toContain('global-state');
     expect(GROUND_ORDER.map(l => l.source)).toEqual(GROUND_ORDER.map(() => 'exp-ground'));
   });
 });
@@ -268,15 +305,17 @@ function stepAt(x: number, [first, ...stops]: unknown[]): unknown {
 
 /**
  * The few expression operators the ground and the selection layers are written
- * in, evaluated for one feature at one zoom as MapLibre does, so a spec can ask
- * what is drawn where rather than how the expression is spelled.
+ * in, evaluated for one feature at one zoom of the view as MapLibre does, so a
+ * spec can ask what is drawn where rather than how the expression is spelled.
  */
 function evaluate(expr: unknown, properties: Record<string, unknown>, zoom: number, state: Record<string, unknown> = {}): unknown {
   if (!Array.isArray(expr)) return expr;
   const [op, ...args] = expr as [string, ...unknown[]];
   const at = (arg: unknown) => evaluate(arg, properties, zoom, state);
   switch (op) {
-    case 'zoom': return zoom;
+    case 'zoom': return Math.floor(zoom);
+    case 'global-state': return args[0] === DRAWN_ZOOM_STATE ? drawnZoom(zoom) : null;
+    case 'number': return args.map(at).find(value => typeof value === 'number');
     case 'get': return properties[args[0] as string] ?? null;
     case 'feature-state': return state[args[0] as string] ?? null;
     case 'boolean': return typeof at(args[0]) === 'boolean' ? at(args[0]) : at(args[1]);
@@ -402,9 +441,9 @@ describe('a street and a small square from afar and from close by (#3738)', () =
     for (const opacity of at('line-opacity')) expect(opacity).toBeLessThan(0.5);
   });
 
-  it("draws the square as a tone alone while it is small, and gives it its edge once it is 64 pixels long or the streets are near", () => {
+  it("draws the square as a tone alone while it is small, and gives it its edge once it is two zooms in or the streets are near", () => {
     const [area] = featuresOf(false);
-    // Naqsh-e Jahan Square, its outline from zoom 11 at 16 pixels.
+    // Naqsh-e Jahan Square, its outline from zoom 11 at 16 pixels: 64 pixels long at 13.
     expect([11, 12].map(zoom => drawnFor(area, zoom))).toEqual(Array(2).fill([LAYER_GROUND_FILL, groundSoftLayer.id]));
     expect([13, 14, 18].map(zoom => drawnFor(area, zoom))).toEqual(Array(3).fill([LAYER_GROUND_FILL, groundEdgeLayer.id]));
     // A courtyard drawn from zoom 14 has its edge at once.

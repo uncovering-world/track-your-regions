@@ -47,7 +47,7 @@ export const POINTER_LAYERS = [...MARKER_LAYERS, LAYER_HIGHLIGHT_POINT] as const
 /** What is asked of the map: whether a layer is on it, and what is drawn at a point. */
 export interface QueryableMap {
   getLayer(id: string): unknown;
-  queryRenderedFeatures(point: Point, options: { layers: string[] }): MapGeoJSONFeature[];
+  queryRenderedFeatures(at: Point | [[number, number], [number, number]], options: { layers: string[] }): MapGeoJSONFeature[];
   project(place: [number, number]): { x: number; y: number };
   unproject(point: Point): { lng: number };
 }

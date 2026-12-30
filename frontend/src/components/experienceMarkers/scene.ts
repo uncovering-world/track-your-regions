@@ -15,9 +15,14 @@ import type { MarkerData } from './buildMarkers';
 import { UNTIL_ITS_GROUND } from './groundLayers';
 import { HOVERED_PLACE, OPEN_PLACE, PIN, SPECK } from '../../theme/tokens';
 
-/** The three GeoJSON sources the scene is drawn from, by role. */
+/**
+ * The GeoJSON sources the scene is drawn from, by role. The pins of places that stand on an outline or a
+ * line are a source of their own (`turning`): MapLibre lays a whole source out again when a number its
+ * filters read changes (`UNTIL_ITS_GROUND`), and a continent's thousands of other pins read none.
+ */
 export const SCENE_SOURCES = {
   markers: 'exp-markers',
+  turning: 'exp-turning',
   highlight: 'exp-highlight',
   hover: 'exp-hover',
 } as const;
@@ -25,8 +30,9 @@ export const SCENE_SOURCES = {
 // Layer ids
 export const LAYER_MARKERS = 'exp-markers-points';
 const LAYER_REACH = 'exp-markers-reach';
+const LAYER_TURNING_REACH = 'exp-turning-reach';
 /** The layers a pointer over a pin is asked of. */
-export const MARKER_LAYERS = [LAYER_REACH] as const;
+export const MARKER_LAYERS = [LAYER_REACH, LAYER_TURNING_REACH] as const;
 export const LAYER_HOVER_GLOW = 'exp-hover-glow';
 export const LAYER_HOVER_RING = 'exp-hover-ring';
 export const LAYER_HIGHLIGHT_RING = 'exp-highlight-ring';
@@ -40,8 +46,10 @@ const LEADS_FROM: ExpressionSpecification = ['coalesce', ['get', 'leads'], 0];
 const insideOf = (zooms: readonly number[]) => `|${zooms.join('|')}|`;
 /** Read by a filter, whose zoom is the tile's whole one, as the circles' own is: the circle and its pins change places at once. */
 const IS_INSIDE: ExpressionSpecification = ['in', ['concat', '|', ['to-string', ['zoom']], '|'], ['coalesce', ['get', 'inside'], '']];
-/** Neither its ground nor its town's circle stands for the pin. */
-export const STANDS_FOR_ITSELF: ExpressionSpecification = ['all', UNTIL_ITS_GROUND, ['!', IS_INSIDE]];
+/** Its town's circle does not stand for the pin. */
+export const OUT_OF_ITS_TOWN: ExpressionSpecification = ['!', IS_INSIDE];
+/** Neither its ground nor its town's circle stands for the pin: a place on an outline or a line of its own. */
+export const STANDS_FOR_ITSELF: ExpressionSpecification = ['all', UNTIL_ITS_GROUND, OUT_OF_ITS_TOWN];
 
 type Value = number | string | ExpressionSpecification;
 /**
@@ -71,15 +79,12 @@ const HEAT_STANDS_TO = 4;
 const small = (size: (zoom: number) => Value) => (zoom: number): Value =>
   (zoom <= HEAT_STANDS_TO ? ['case', ['==', ['get', zoom === HEAT_STANDS_TO ? 'heated' : 'crowded'], true], 0, size(zoom)] as unknown as ExpressionSpecification : size(zoom));
 
-/**
- * One pin per place, until the place is drawn as its outline or line
- * (`UNTIL_ITS_GROUND`, `groundLayers.ts`).
- */
+/** One pin per place that has no ground to turn into (`sceneTurningLayers`). */
 export const sceneMarkerLayer: CircleLayerSpecification = {
   id: LAYER_MARKERS,
   type: 'circle',
   source: SCENE_SOURCES.markers,
-  filter: STANDS_FOR_ITSELF,
+  filter: OUT_OF_ITS_TOWN,
   // The places the traveller has been to lie on top, and the best known over the rest.
   layout: { 'circle-sort-key': ['case', ['==', ['get', 'color'], PIN.been], 1, ['-', 0, LEADS_FROM]] },
   paint: {
@@ -104,9 +109,22 @@ export const sceneReachLayer: CircleLayerSpecification = {
   id: LAYER_REACH,
   type: 'circle',
   source: SCENE_SOURCES.markers,
-  filter: STANDS_FOR_ITSELF,
+  filter: OUT_OF_ITS_TOWN,
   layout: sceneMarkerLayer.layout,
   paint: { 'circle-opacity': 0, 'circle-radius': byZoom(() => 12, small(() => 12)) },
+};
+
+const IS_FULL: ExpressionSpecification = ['<=', LEADS_FROM, ['zoom']];
+const turning = { source: SCENE_SOURCES.turning };
+/**
+ * The pins of places standing on an outline or a line, each until the place is drawn as that
+ * (`UNTIL_ITS_GROUND`, `groundLayers.ts`): the scene's pin in all else. The small ones lie under every
+ * other pin and the full ones over, so a small dot never covers a full one.
+ */
+export const sceneTurningLayers: { small: CircleLayerSpecification; full: CircleLayerSpecification; reach: CircleLayerSpecification } = {
+  small: { ...sceneMarkerLayer, ...turning, id: 'exp-turning-small', filter: ['all', STANDS_FOR_ITSELF, ['!', IS_FULL]] },
+  full: { ...sceneMarkerLayer, ...turning, id: 'exp-turning-full', filter: ['all', STANDS_FOR_ITSELF, IS_FULL] },
+  reach: { ...sceneReachLayer, ...turning, id: LAYER_TURNING_REACH, filter: STANDS_FOR_ITSELF },
 };
 
 /**
@@ -270,7 +288,7 @@ export function buildHighlightData(places: ReadonlyArray<HighlightPlace>): GeoJS
 }
 
 /**
- * The markers source's payload: one feature per pin the builder made
+ * The payload of the two sources of pins: one feature per pin the builder made
  * (`buildExperienceMarkers`).
  */
 export function buildMarkerFeatures(

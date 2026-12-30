@@ -317,7 +317,7 @@ export async function fetchRegionExperienceLocations(regionId: number): Promise<
 /** A box as the API spells it. */
 const bboxOf = ({ west, south, east, north }: GroundsQuery['box']) => `${west},${south},${east},${north}`;
 
-/** What the map asks of a region's outlines and lines: a box, `west > east` across the antimeridian, and the whole zoom it draws at. */
+/** What the map asks of a region's outlines and lines: a box, `west > east` across the antimeridian, and the zoom it draws them up to before it asks again. */
 export interface GroundsQuery {
   box: { west: number; south: number; east: number; north: number };
   zoom: number;
@@ -325,7 +325,7 @@ export interface GroundsQuery {
 
 /**
  * The outlines and lines of a region's places in view (ADR-0241): those its
- * points read answers for, drawn as their ground at `zoom`, meeting `box`.
+ * points read answers for, drawn as their ground by `zoom`, meeting `box`.
  * With the session's token, as the points read, whose scope it shares.
  */
 export async function fetchRegionGrounds(

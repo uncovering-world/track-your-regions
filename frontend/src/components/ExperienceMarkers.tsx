@@ -3,13 +3,13 @@
  *
  * Uses react-map-gl's declarative <Source> and <Layer> components.
  *
- * 6 GeoJSON sources:
+ * 7 GeoJSON sources:
  *   exp-extent    — the outline of the place the reader is hovering or has
  *                   selected, where the catalogue holds one (an archaeology
  *                   site's, from OpenStreetMap); painted under the markers
  *   exp-ground    — an area or a line standing on its own outline or line,
  *                   drawn as it from its zoom (`shape_min_zoom`), its pin in
- *                   exp-markers below that zoom (#2652); the outlines and
+ *                   exp-turning below that zoom (#2652); the outlines and
  *                   lines are read for the view (`useGroundsInView`, ADR-0241)
  *   exp-markers   — a marker per in-region place, one for a point two listed
  *                   objects show, or one at a place's own coordinate while the
@@ -17,6 +17,8 @@
  *                   parts); where dots crowd the lesser-known are small until
  *                   the map comes closer
  *                   (`leadingPins`)
+ *   exp-turning   — of those, the markers of places standing on an outline or
+ *                   a line, which MapLibre lays out again as the zoom moves
  *   exp-heat      — the same places and those a cut list has no row for, each
  *                   weighing one; the heat below HEATMAP_MAX_ZOOM (`heatFeatures`)
  *   exp-highlight  — what the selected experience *shows* (`shownPlacesFor()`):
@@ -62,13 +64,13 @@ import { heatFeatures } from './experienceMarkers/heatFeatures';
 import { HEAT_SLOT } from '../constants/atlasStyle';
 import { buildHighlightData, buildMarkerFeatures, groundPinPlace } from './experienceMarkers/scene';
 import { bestFirst } from './ExperienceList/wallRows';
-import { DOT_AND_RING, DotRoom, LAYER_OPEN_DOT_ROOM } from './experienceMarkers/DotRoom';
-import { sceneMarkerLayer, sceneReachLayer } from './experienceMarkers/scene';
+import { DOT_AND_RING, DotRoom, LAYER_OPEN_DOT_ROOM, LAYER_TURNING_DOT_ROOM } from './experienceMarkers/DotRoom';
+import { LAYER_MARKERS, SCENE_SOURCES, sceneMarkerLayer, sceneReachLayer, sceneTurningLayers } from './experienceMarkers/scene';
 import type { MarkerData } from './experienceMarkers/buildMarkers';
 import { isCrowd, leadingPins } from './experienceMarkers/leadingPins';
 import { usePhotos, useTownRule } from './experienceMarkers/laterCode';
 import { useGreatTowns } from './regionMap/greatTowns';
-import { afterTheFrame, canBeTold, type OpenedOn, useWayBack, zoomToTellApart } from './experienceMarkers/useTakeToPlace';
+import { afterTheFrame, canBeTold, closestOnGround, type OpenedOn, useWayBack, zoomToTellApart } from './experienceMarkers/useTakeToPlace';
 import { previewOfMarker, useMarkerInteractions } from './experienceMarkers/useMarkerInteractions';
 import { useExtentLayer } from './experienceMarkers/useExtentLayer';
 import { usePassesFilter, useShownPlaces } from '../hooks/useShownPlaces';
@@ -80,6 +82,7 @@ import { subscribeToHoverTarget, useHoverActions, type HoverPreview } from '../h
 import { useRegionLocations } from '../hooks/useRegionLocations';
 import { movedPlaceIds, pinsWhereTheyStood, withoutMovedPlaces } from '../utils/pastSites';
 import { useGroundsInView } from '../hooks/useGroundsInView';
+import { useDrawnZoom } from './experienceMarkers/useDrawnZoom';
 import { listedPinsBy, withShapes } from '../api/experiences';
 import type { Experience, ExperienceLocation, HeldGround } from '../api/experiences';
 import { locationLabel, pinLabel, pointOfRow } from '../utils/locationLabel';
@@ -200,6 +203,7 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
   // And their grounds the same way: a tail card's square is drawn as its outline
   // once opened, as a listed one is (#2652). A listed place's outline or line
   // is read for the view (ADR-0241); a tail card's own read carries its own.
+  useDrawnZoom(mapRef?.getMap());
   const shapesInView = useGroundsInView(mapRef?.getMap(), regionId);
   const heldGrounds = useMemo(() => ({ ...tailGrounds, ...regionGrounds }), [tailGrounds, regionGrounds]);
   const groundsByExperience = useMemo(
@@ -331,15 +335,14 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
 
   // Main markers source data (excludes selected experience — shown via highlight
   // instead — and a point it shows that another object lists too)
-  const markersGeoJson = useMemo<GeoJSON.FeatureCollection>(() => buildMarkerFeatures(
-    selectedExperienceId != null
+  // Whether a place turns into a ground is known before its outline is read, so no pin changes source as one arrives.
+  const [markersGeoJson, turningGeoJson] = useMemo<GeoJSON.FeatureCollection[]>(() => {
+    const unselected = selectedExperienceId != null
       ? markers.filter(m => !m.experienceIds.includes(selectedExperienceId))
-      : markers,
-    isPinTicked,
-    leading,
-    isCrowd(pins),
-    circled?.inside,
-  ), [markers, selectedExperienceId, isPinTicked, leading, pins, circled]);
+      : markers;
+    return [unselected.filter(m => !m.ground), unselected.filter(m => m.ground)]
+      .map(some => buildMarkerFeatures(some, isPinTicked, leading, isCrowd(pins), circled?.inside));
+  }, [markers, selectedExperienceId, isPinTicked, leading, pins, circled]);
 
   /**
    * The places an object shows on the map, or `null` for "draw its own point":
@@ -547,7 +550,7 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
   // this". A pin is one named place, and framing all of them takes the place
   // the reader clicked off the screen — at zoom 12 over Aragón, clicking one of
   // the Rock Art's 734 shelters would throw the view out across three provinces
-  // with that shelter's own pin gone from `exp-markers`, so nothing to click
+  // with that shelter's own pin gone from its source, so nothing to click
   // back to. A click on the map means "this one, here"; a click in the list
   // means "take me to it", and the fly-to below answers that one.
 
@@ -588,7 +591,7 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
       if (ground) {
         leaveFor(part !== undefined);
         smartFitBounds(map, ground.extent, {
-          anchorPoint: ground.pin, padding: 80, duration: 800, minZoom: 0, maxZoom: Math.max(ground.shape_min_zoom, 12),
+          anchorPoint: ground.pin, padding: 80, duration: 800, minZoom: 0, maxZoom: closestOnGround(ground),
         });
       } else if (flyLocs.length > 1) {
         leaveFor(part !== undefined);
@@ -668,6 +671,12 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
         <Layer {...sceneReachLayer} />
         <DotRoom />
       </Source>
+      <Source id={SCENE_SOURCES.turning} type="geojson" data={turningGeoJson}>
+        <Layer {...sceneTurningLayers.small} beforeId={LAYER_MARKERS} />
+        <Layer {...sceneTurningLayers.full} />
+        <Layer {...sceneTurningLayers.reach} />
+        <DotRoom id={LAYER_TURNING_DOT_ROOM} turns />
+      </Source>
 
       {photos && mapRef && <photos.PhotosOnMap map={mapRef.getMap()} pins={pins} bestFirst={ranked} openId={selectedExperienceId} open={openGround} grounds={groundsByExperience} setHoverData={setHoverData} mark={markHoveredGround} previewOf={previewOfMarker} />}
 
@@ -677,7 +686,7 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
       <Source id={SOURCE_HIGHLIGHT} type="geojson" data={highlightGeoJson}>
         <Layer {...highlightRingLayer} />
         <Layer {...highlightPointLayer} />
-        <DotRoom id={LAYER_OPEN_DOT_ROOM} size={DOT_AND_RING} />
+        <DotRoom id={LAYER_OPEN_DOT_ROOM} size={DOT_AND_RING} turns />
       </Source>
 
       {/* Hover source — orange ring/glow on the hovered marker */}

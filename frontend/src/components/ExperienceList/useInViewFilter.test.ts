@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { useInViewFilter } from './useInViewFilter';
+import { askAhead, askForOpening } from '../experienceMarkers/groundsView';
 import type { MapView } from '../../utils/viewBounds';
 import type { Experience } from '../../api/experiences';
 
@@ -14,7 +15,6 @@ vi.mock('../../hooks/useGroundsInView', () => ({
     return {};
   },
 }));
-
 
 const exp = (id: number, longitude: number, latitude: number, kind = 'UNESCO') =>
   ({ id, name: `E${id}`, longitude, latitude, kind_name: kind } as Experience);
@@ -95,17 +95,21 @@ describe('useInViewFilter', () => {
     expect(listed(render(PRAGUE, 7, 2))).toEqual([1, 2, 3]);
   });
 
-  it('asks for the outlines by the question the map holds, so a zoom-in within its whole zoom asks nothing new', () => {
+  it('asks for the outlines by the question the map holds, so a zoom-in within its whole zoom asks nothing past what the map asked as the zoom started', () => {
     vi.useFakeTimers();
     try {
       asked.queries = [];
       const { rerender } = render(PRAGUE);
       act(() => { vi.advanceTimersByTime(150); });
-      const held = asked.queries.at(-1);
-      expect(held).not.toBeNull();
-      // Half a zoom closer, about the same centre: the map keeps its question, and so does the list.
+      const opening = askForOpening(PRAGUE.zoom, PRAGUE);
+      expect(asked.queries.at(-1)).toEqual(opening.question);
+      // Half a zoom closer, about the same centre: the map holds what it asked as the zoom started, and the list comes to it.
       const closer: MapView = { west: 14.39, south: 50.07, east: 14.46, north: 50.10, zoom: 12.5 };
       rerender({ bounds: closer, regionId: 7, selected: null });
+      act(() => { vi.advanceTimersByTime(150); });
+      const held = asked.queries.at(-1);
+      expect(held).toEqual(askAhead(opening).question);
+      rerender({ bounds: { ...closer, zoom: 12.9 }, regionId: 7, selected: null });
       act(() => { vi.advanceTimersByTime(150); });
       expect(asked.queries.at(-1)).toBe(held);
     } finally {

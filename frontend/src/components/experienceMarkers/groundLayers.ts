@@ -4,14 +4,16 @@
  * from, beside the scene's pins (`scene.ts`).
  *
  * A place that stands on its own outline or line in place of a coordinate is a
- * pin while it would read as a speck, and itself from the zoom at which its
- * longer side reaches 16 pixels (`shape_min_zoom`, measured by the database):
- * Naqsh-e Jahan Square, 560 m long, is a pin at zoom 10 and its outline from
- * zoom 11; the Øresund Bridge is its 8 km line. The two hand over at one zoom,
- * read off the feature on both sides: the pin's layers keep a feature only
- * below its `untilZoom` (`UNTIL_ITS_GROUND`), and these keep one only from its
- * `fromZoom`. MapLibre evaluates a zoom in a filter at the tile's whole zoom,
- * so both sides switch at the same step and the place is never both or neither.
+ * pin while it is smaller than the pin, and itself from the zoom at which its
+ * largest piece is as long as it, 14 pixels (`shape_min_zoom`, measured by the
+ * database, ADR-0330): Naqsh-e Jahan Square, 560 m long, is a pin at zoom 10.75
+ * and its outline from zoom 11; the Øresund Bridge is its 8 km line. The two
+ * hand over at one zoom, read off the feature on both sides: the pin's layers
+ * keep a feature only below its `untilZoom` (`UNTIL_ITS_GROUND`), and these keep
+ * one only from its `fromZoom`. A place doubles in size within one zoom, and
+ * MapLibre evaluates a zoom in a filter at the tile's whole zoom, so both sides
+ * compare with the quarter the view is at (`VIEW_ZOOM`): they switch at the same
+ * step and the place is never both or neither, whichever way the view came.
  *
  * The ground is the place, so it answers the pointer as a pin does (#2776):
  * a hover shows the pin's hover card, and the hovered place is drawn stronger,
@@ -50,17 +52,22 @@ const LAYER_GROUND_SELECTED_LINE = 'exp-ground-selected-line';
  */
 export const GROUND_LAYERS = [LAYER_GROUND_FILL, LAYER_GROUND_LINE, LAYER_GROUND_SELECTED_LINE] as const;
 
+/** The map's own number its places are drawn by: the camera's zoom down to a quarter, kept by `useDrawnZoom`. */
+export const DRAWN_ZOOM_STATE = 'drawnZoom';
+/** That number for a filter; the tile's whole zoom on a map that keeps none, which draws no place as its ground. */
+const VIEW_ZOOM: ExpressionSpecification = ['number', ['global-state', DRAWN_ZOOM_STATE], ['zoom']];
+
 /**
  * A pin is drawn while the place it stands for is not yet drawn as itself: a
  * pin of a place with no ground carries no `untilZoom` and is drawn at every
  * zoom.
  */
 export const UNTIL_ITS_GROUND: ExpressionSpecification = [
-  'any', ['!', ['has', 'untilZoom']], ['<', ['zoom'], ['get', 'untilZoom']],
+  'any', ['!', ['has', 'untilZoom']], ['<', VIEW_ZOOM, ['get', 'untilZoom']],
 ];
 
 /** A place's ground is drawn from its zoom on. */
-const FROM_ITS_ZOOM: ExpressionSpecification = ['>=', ['zoom'], ['get', 'fromZoom']];
+const FROM_ITS_ZOOM: ExpressionSpecification = ['>=', VIEW_ZOOM, ['get', 'fromZoom']];
 /** An area's outline. */
 const AN_OUTLINE: ExpressionSpecification = ['all', ['==', ['get', 'shape'], 'area'], FROM_ITS_ZOOM];
 const A_LINE: ExpressionSpecification = ['all', ['==', ['get', 'shape'], 'line'], FROM_ITS_ZOOM];
@@ -95,13 +102,13 @@ const HOVERED: ExpressionSpecification = ['boolean', ['feature-state', 'hovered'
 const IS_BEEN: ExpressionSpecification = ['==', ['get', 'been'], true];
 
 /**
- * A square still small on screen from afar, its longer side under 64 pixels: a
+ * A square still small on screen from afar, its longer side under about 60 pixels: a
  * tone without an edge, as a street is a soft band there, since a fine line
  * round so few pixels of a ragged square reads as a scribble. One the traveller
  * has been to keeps its edge, which is what tells it.
  */
 const IS_SOFT: ExpressionSpecification = [
-  'all', ['<', ['zoom'], NEAR], ['<', ['zoom'], ['+', ['get', 'fromZoom'], 2]], ['!', IS_BEEN], ['!', SELECTED],
+  'all', ['<', ['zoom'], NEAR], ['<', VIEW_ZOOM, ['+', ['get', 'fromZoom'], 2]], ['!', IS_BEEN], ['!', SELECTED],
 ];
 
 /**
