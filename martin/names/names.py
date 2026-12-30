@@ -561,11 +561,16 @@ def seaward(land, lng, lat):
     return None
 
 
-#: The towns a region's name steps off say where they stand, since a far zoom's tile rounds it off (`greatTowns.ts`).
-GREAT_FROM = 5
+#: From this zoom a tile holds every town, also those the map does not name yet: a country's map marks the ones with places.
+COUNTRY = 4
+#: A town of fewer than some 30,000 people comes a zoom later there, for its circle would be a speck: Assisi, in a tile of all Italy.
+LESSER = 700
 
 #: The last letter of the font file every page has. A town spelled with one past it, Łódź, waits for a larger file.
 LATIN = 0xFF
+
+#: Natural Earth's own zoom of a town it does not hold: later than any.
+LATEST = 99
 
 #: How near a greater town keeps a town from coming in before its size asks, in kilometres.
 BESIDE = 60
@@ -592,9 +597,15 @@ def write_towns(tiles, sources):
     """The towns, each from the zoom an atlas of that scale has room for it at, spelled as the near map spells it."""
     spelled = json.loads((Path(__file__).parent / "spellings.json").read_text(encoding="utf-8"))
     land = Land(sources)
-    towns = list(rows(sources, TOWNS))
-    beside = beside_a_greater([(a["pop_max"], *shape.points[0]) for a, shape in towns])
-    for (a, shape), is_beside in zip(towns, beside, strict=True):
+    towns = [(a, tuple(shape.points[0])) for a, shape in rows(sources, TOWNS)]
+    # The towns a traveller knows and Natural Earth leaves out, Trier and Assisi (`towns.py`).
+    more = json.loads((Path(__file__).parent / "towns.json").read_text(encoding="utf-8"))
+    towns += [
+        ({"pop_max": people, "min_zoom": LATEST, "adm0cap": 0, "wikidataid": item, "name_en": name}, (lng, lat))
+        for item, name, people, lng, lat in more
+    ]
+    beside = beside_a_greater([(a["pop_max"], *point) for a, point in towns])
+    for (a, point), is_beside in zip(towns, beside, strict=True):
         # A town of a million comes in at zoom 4, one of three at zoom 3. Natural Earth's own zoom, counted in
         # tiles of 256 pixels where the map's are of 512, may be sooner: a capital's, a lone town's in a desert.
         # A town beside a greater one waits its turn: Nancy and Exeter came in before Strasbourg.
@@ -603,16 +614,25 @@ def write_towns(tiles, sources):
         enters = round(max(0, min(by_size, by_atlas)), 1)
         # Of the towns on the map together the greater takes its room first: Strasbourg before Nancy.
         order = round(100 * (enters if a["adm0cap"] else by_size))
-        turn = faces(*shape.points[0])
+        turn = faces(*point)
         name = spelled.get(a["wikidataid"]) or a["name_en"] or a["name"]
-        sea = seaward(land, *shape.points[0])
-        town = {"name": name, "enters": enters, "order": order, **({"sea": sea} if sea else {}), **turn}
+        sea = seaward(land, *point)
+        # Where it stands, since a far zoom's tile rounds it off (`greatTowns.ts`).
+        lng, lat = (round(side, 3) for side in point)
+        town = {
+            "name": name,
+            "enters": enters,
+            "order": order,
+            "lng": lng,
+            "lat": lat,
+            **({"sea": sea} if sea else {}),
+            **turn,
+        }
         if any(ord(letter) > LATIN for letter in name):
             town["rare"] = 1
-        if enters <= GREAT_FROM:
-            town |= {"lng": round(shape.points[0][0], 3), "lat": round(shape.points[0][1], 3)}
-        for zoom in range(math.ceil(enters - EARLY), NEAREST + 1):
-            tiles.stand(zoom, mercator(shape.points[0]), town)
+        country = COUNTRY if order <= LESSER else COUNTRY + 1
+        for zoom in range(min(country, math.ceil(enters - EARLY)), NEAREST + 1):
+            tiles.stand(zoom, mercator(point), town)
 
 
 def held(path):
