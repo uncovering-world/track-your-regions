@@ -5,7 +5,7 @@ import { pool } from './index.js';
 /**
  * The point a part of a serial site holding no coordinate is tested and
  * placed by (`place_reference_point()`, `db/init/08-ground.sql`), against
- * PostgreSQL: where `part_stands_at()` stands the point the order of its
+ * PostgreSQL: where `place_stands_at()` stands the point the order of its
  * sources gives it (ADR-0244 decision 1, ADR-0287, #2652).
  *
  * The fixture is Suyab as the development catalogue held it: a part of the
@@ -63,7 +63,7 @@ async function kindRecord(
 async function ground(part: number, point: { lon: number; lat: number }) {
   return (await pool.query<{ shape: string; located: boolean; off_ruins: number; from_point: number }>(
     `SELECT e.shape, e.location IS NOT NULL AS located,
-            ST_Distance(ref.point::geography, (part_own_outline(e.id)).outline::geography) AS off_ruins,
+            ST_Distance(ref.point::geography, (place_own_outline(e.id)).outline::geography) AS off_ruins,
             ST_Distance(ref.point::geography, ${at(point)}::geography) AS from_point
        FROM experiences e
       CROSS JOIN LATERAL (SELECT place_reference_point(e.id, e.claimed_location) AS point) ref

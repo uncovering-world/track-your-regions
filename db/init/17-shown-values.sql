@@ -250,7 +250,7 @@ $$;
 -- coordinate of another source comes before the list's within 3 km of the list's point and after it
 -- beyond: Maijishan stands where Wikidata puts it, 304 m from the list's point; Trelleborg in Denmark,
 -- whose record carries the item of the Trelleborg in Sweden, where the list does, 119 km away. The
--- coordinate is then stood on the part's own outline (part_stands_at(), tested_beside(), ADR-0244),
+-- coordinate is then stood on the part's own outline (place_stands_at(), tested_beside(), ADR-0244),
 -- and on_outline says it was. One of a source a curator chose is not: the answer names whose point is
 -- right, and the outline would give the place back to the other source's. A field a curator's answer keeps is the place's own, and so is one that
 -- waits (keeps_field()); a name or a coordinate no source gives always stays, another is empty.
@@ -320,7 +320,7 @@ LANGUAGE sql STABLE AS $$
    CROSS JOIN kept_as_held(place, brought) kept
    CROSS JOIN LATERAL (SELECT keeps_field('imageUrl', kept, b.picture ->> 'url', b.picture_waits) AS picture) held
    LEFT JOIN listed ON true
-   LEFT JOIN LATERAL part_stands_at(place, b.points[1], tested_beside(b.points, listed.point)) stood ON b.point_rank IS DISTINCT FROM 0
+   LEFT JOIN LATERAL place_stands_at(place, b.points[1], tested_beside(b.points, listed.point)) stood ON b.point_rank IS DISTINCT FROM 0
 $$;
 
 -- Class (b): a value under its metadata key, or nothing where there is none.
@@ -539,7 +539,7 @@ CREATE TRIGGER trg_shown_follows_place
     EXECUTE FUNCTION shown_follows_place();
 
 -- Class (b): a part in a kind stands on the outline of its own the OpenStreetMap layer draws, changes or
--- takes away (part_stands_at(), ADR-0244), as a part in no kind does once the layer's build has it
+-- takes away (place_stands_at(), ADR-0244), as a part in no kind does once the layer's build has it
 -- follow its line. It fires after trg_ground_follows_views, so the place's outline is already the new one.
 CREATE OR REPLACE FUNCTION shown_follows_outlines() RETURNS trigger
 LANGUAGE plpgsql AS $$

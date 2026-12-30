@@ -394,7 +394,7 @@ listed, nor is a `place=region`: the part takes its item's area by itself where 
 names a third case with them, `far` too (`PART_POINTS_HELD_SQL`, #2816): a part
 whose own outline, read from an area only one of its ids names, lies over 500 m
 from its pin, so it keeps its pin rather than stand on the area unasked
-(`part_stands_at()`). A part a kind offers is measured from the pin its kind's
+(`place_stands_at()`). A part a kind offers is measured from the pin its kind's
 run last wrote, so one whose run's own view lies on the area is named until that
 run stands it there. The row gives the distance, the pin and a
 point on the outline, the two places a curator chooses between: Susan-ri Tomb,

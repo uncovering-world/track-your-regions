@@ -71,7 +71,7 @@ async function outline(tagRead: string): Promise<void> {
 async function ground(id: number) {
   return (await pool.query<{ from_church: number; on_walls: boolean; reported_from_church: number }>(
     `SELECT ST_Distance(e.pin::geography, ST_SetSRID(ST_MakePoint($2, $3), 4326)::geography) AS from_church,
-            ST_DWithin(e.pin::geography, (part_own_outline(e.id)).outline::geography, 1) AS on_walls,
+            ST_DWithin(e.pin::geography, (place_own_outline(e.id)).outline::geography, 1) AS on_walls,
             ST_Distance(r.reported_location::geography, ST_SetSRID(ST_MakePoint($2, $3), 4326)::geography) AS reported_from_church
        FROM experiences e JOIN source_records r ON r.experience_id = e.id AND r.source_id = $4
       WHERE e.id = $1`,

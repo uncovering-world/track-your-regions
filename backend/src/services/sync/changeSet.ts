@@ -61,7 +61,7 @@ export interface ExperienceSnapshot {
   shortMovePasses?: boolean;
   /**
    * On an incoming record: the coordinate is a part's own ground, on the
-   * OpenStreetMap area its own outline was read from (`part_stands_at()`,
+   * OpenStreetMap area its own outline was read from (`place_stands_at()`,
    * `asShown`, `acceptedRunWrite.ts`): one naming the part by its component's
    * reference or its site's number and its item too, or by one id within 500 m. It passes the
    * gate as `named-object`: the object is the part, and a curator asked about

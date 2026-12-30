@@ -320,8 +320,8 @@ $$;
 -- it names the part no longer; or where a curator removed or replaced the part's outline (ADR-0354):
 -- the part does not stand on ground a curator said is not its own.
 -- PL/pgSQL, so record_geometries, made further down this file, is read at call time.
-CREATE OR REPLACE FUNCTION part_own_outline(place integer, OUT outline geometry, OUT named boolean,
-                                            OUT objects text[])
+CREATE OR REPLACE FUNCTION place_own_outline(place integer, OUT outline geometry, OUT named boolean,
+                                             OUT objects text[])
 LANGUAGE plpgsql STABLE AS $$
 BEGIN
   SELECT g.geom, coalesce(g.tag_read LIKE 'ref:whc=% wikidata=%', false), g.object_refs
@@ -349,7 +349,7 @@ $$;
 -- check part-outline-held), with both points and the distance between them (metres). Susan-ri Tomb,
 -- which OpenStreetMap tags with its component's reference alone, lies 981 m from the list's point.
 -- A curator's coordinate is asked before this, by each writer.
-CREATE OR REPLACE FUNCTION part_stands_at(place integer, here geometry, seen geometry,
+CREATE OR REPLACE FUNCTION place_stands_at(place integer, here geometry, seen geometry,
                                           OUT point geometry, OUT stands boolean, OUT far boolean,
                                           OUT on_outline geometry, OUT metres double precision,
                                           OUT objects text[])
@@ -364,7 +364,7 @@ LANGUAGE sql STABLE AS $$
              ORDER BY least(ST_Distance(piece.geom::geography, here::geography),
                             ST_Distance(piece.geom::geography, seen::geography)), piece.path
              LIMIT 1) AS on_piece
-      FROM part_own_outline(place) o
+      FROM place_own_outline(place) o
      WHERE o.outline IS NOT NULL),
   verdict AS (
     SELECT own.*, CASE WHEN own.here_on THEN 'here' WHEN own.seen_on THEN 'seen'
@@ -388,7 +388,7 @@ SET check_function_bodies = off;
 -- whose every kind refused it, the point its kind records report, an admitted record's before a
 -- refused one's, the kind with the lowest id first; and for a part of a serial site that no kind
 -- offers, the point the site's list gives its line, on its record in the whole (source 10, ADR-0198,
--- ADR-0242). Either point is stood by part_stands_at(), as each writer of a part's coordinate asks it
+-- ADR-0242). Either point is stood by place_stands_at(), as each writer of a part's coordinate asks it
 -- (ADR-0244 decision 1), but for one whose source a curator chose, which stays (ADR-0287 decision 3): a place with no outline of its own stands at the point given; a part with one
 -- stands on the object naming it by its component's reference or its site's number and its item too, at
 -- any distance, or on an outline of its own within 500 m, a point given on it staying where it is. Suyab, whose Archaeology
@@ -410,12 +410,12 @@ LANGUAGE sql STABLE AS $$
                WHERE r.experience_id = place AND r.source_id = 10 AND r.whole_id <> place AND r.reported_location IS NOT NULL
                ORDER BY r.whole_id, r.id
                LIMIT 1)) AS point) given
-     CROSS JOIN LATERAL part_stands_at(place, given.point, NULL) stood
+     CROSS JOIN LATERAL place_stands_at(place, given.point, NULL) stood
      WHERE given.point IS NOT NULL))
 $$;
 RESET check_function_bodies;
 
--- What part_stands_at() and part_own_outline() replaced (#2816).
+-- What place_stands_at() and place_own_outline() replaced (#2816).
 DROP FUNCTION IF EXISTS part_named_point(integer);
 DROP FUNCTION IF EXISTS part_named_outline(integer);
 
