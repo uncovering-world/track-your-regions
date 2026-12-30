@@ -9,6 +9,7 @@ in and made again by hand, when a town is renamed. It holds a small part of Open
 """
 
 import json
+import re
 import sys
 import time
 import urllib.parse
@@ -53,6 +54,12 @@ def spelling(tags):
     return own if english.endswith(" River") and not own.endswith(" River") else english or own
 
 
+def holds(name, ours):
+    """Whether a name is several in one, ours among them: "Tàttari/Sassari", "Cottbus - Chóśebuz", "Pond Inlet (Mittimatalik)"."""
+    parts = [part.strip() for part in re.split(r"[/()]| [-–] ", name)]
+    return name != ours and ours in parts
+
+
 def main():
     sources = Path(sys.argv[1])
     towns = {a["wikidataid"]: a["name_en"] or a["name"] for a, _ in rows(sources, TOWNS) if a["wikidataid"]}
@@ -65,7 +72,8 @@ def main():
     differ = {}
     for item in ids:
         name = spelling(held.get(item, {}))
-        if name and name != towns[item] and is_latin(name):
+        # Two languages at once is how a road sign writes it. The atlas keeps the one it has.
+        if name and name != towns[item] and is_latin(name) and not holds(name, towns[item]):
             differ[item] = name
     lines = ",\n".join(f"  {json.dumps(item)}: {json.dumps(name, ensure_ascii=False)}" for item, name in differ.items())
     (Path(__file__).parent / "spellings.json").write_text(f"{{\n{lines}\n}}\n", encoding="utf-8")
