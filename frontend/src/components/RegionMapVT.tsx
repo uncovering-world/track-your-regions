@@ -38,17 +38,17 @@ import { WorldLayerControls } from './regionMap/WorldLayerControls';
 import { MapUnavailable } from './shared/MapUnavailable';
 import { MapFailure } from './regionMap/MapFailure';
 import { hasRegions } from './panelTabs';
-import { NORTH_UP, openingBox } from '../utils/mapUtils';
+import { NORTH_UP } from '../utils/mapUtils';
 import { MAP_LIBRARY } from '../utils/mapLibrary';
-import { isWebGLAvailable } from '../utils/webgl';
 import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, PLACES_SLOT } from '../constants/atlasStyle';
 import { useRegionMetadata } from './regionMap/useRegionMetadata';
 import { ROOT_BORDER_TO, useTileUrls } from './regionMap/useTileUrls';
 import { CountedRegions, CountedWash, isLand } from './regionMap/CountedRegions';
 import { countedElsewhere, visitPaints } from './regionMap/visitPaint';
 import { useMapFeatureState } from './regionMap/useMapFeatureState';
-import { openingView, useMapInteractions } from './regionMap/useMapInteractions';
-import { OpeningFrame } from './regionMap/OpeningFrame';
+import { useMapInteractions } from './regionMap/useMapInteractions';
+import { useDrawingFailure } from './regionMap/useDrawingFailure';
+import { firstFrame, OpeningFrame } from './regionMap/OpeningFrame';
 import { useMapStart, useOpenedOn } from './regionMap/openingPlace';
 import { useWorldLayer } from './regionMap/useWorldLayer';
 import { mapOverlaySurface } from '../theme/mapOverlay';
@@ -113,6 +113,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
   const areaRef = useRef<HTMLDivElement>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [isPartMissing, setIsPartMissing] = useState(false);
+  const { cannotDraw, handleMapError } = useDrawingFailure();
   const { mode } = useTheme().palette;
   const colours = MAP[mode];
 
@@ -246,12 +247,9 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
     publishViewBounds();
   }, [publishViewBounds, noteLoad]);
 
-  // Asked before `<Map>` is mounted, not after it fails. react-map-gl builds
-  // the map inside its own effect, where MapLibre's `Failed to initialize
-  // WebGL` throw would unwind past this component instead of arriving as an
-  // error state we could render — there is no error boundary above us to stop
-  // it. Every hook above still runs, so this early return does not reorder any.
-  if (!isWebGLAvailable()) {
+  const { framed, viewIn } = firstFrame(selectedRegion, isOnPlace, builtOn);
+
+  if (cannotDraw) {
     return (
       <Box sx={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
         <MapUnavailable detail="Choosing regions and browsing their experiences still work — the map is the only part that needs WebGL." />
@@ -369,7 +367,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
       {builtOn !== undefined && <Map
         ref={mapRef}
         mapLib={MAP_LIBRARY}
-        initialViewState={openingView(areaRef.current, builtOn?.box ?? openingBox(selectedRegion), covered, builtOn?.maxZoom)}
+        initialViewState={viewIn(areaRef.current, covered)}
         style={{ width: '100%', height: '100%', background: colours.space }}
         mapStyle={ATLAS_MAP_STYLES[mode]}
         attributionControl={ATLAS_ATTRIBUTION_CONTROL}
@@ -378,11 +376,12 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
         onMouseLeave={handleMouseLeave}
         onMoveEnd={publishViewBounds}
         onLoad={handleMapLoad}
+        onError={handleMapError}
         interactiveLayerIds={interactiveLayerIds}
       >
         <MapFailure onChange={setIsPartMissing} />
         <NavigationControl position="top-right" showCompass={false} />
-        {!isOnPlace && !builtOn && <OpeningFrame box={openingBox(selectedRegion)} />}
+        {!isOnPlace && !builtOn && <OpeningFrame box={framed} />}
 
         {/* Ancestor context layers (dimmed ancestor-level tiles behind children) */}
         {isCustomWorldView && contextLayers.map((layer, i) => (

@@ -437,13 +437,12 @@ renders as a temporary one is the expensive kind: the user waits.
 
 ### The fix pattern
 
-Ask before constructing, never after — there is no "after" to catch.
-`isWebGLAvailable()` (`utils/webgl.ts`) probes the same context MapLibre asks
+Ask before constructing. `isWebGLAvailable()` (`utils/webgl.ts`) probes the same context MapLibre asks
 for — `webgl2`, and only that, since 6.x asks for nothing else — so it cannot
 answer yes where the library would fail, and caches, since the answer cannot
 change without a page reload.
 
-Two shapes, and the choice between them is not stylistic:
+Three shapes, and the choice between them is not stylistic:
 
 - **`GuardedMap`** — `react-map-gl`'s `<Map>` with the check already inside.
   Alias it to whatever local name the file uses
@@ -454,8 +453,15 @@ Two shapes, and the choice between them is not stylistic:
 - **An early return** in the component. Use where overlays, hover cards,
   legends or toolbars are positioned *over* the map — they describe or drive it,
   so they have to disappear with it rather than float above an explanation.
-  `RegionMapVT`, `CvMatchMap` and `GapContextMap` take this shape, and `LocationPicker`
+  `CvMatchMap` and `GapContextMap` take this shape, and `LocationPicker`
   does the equivalent for its imperative map.
+- **The map's own failure**, on the main map only (`useDrawingFailure`, `regionMap/`).
+  react-map-gl catches what the constructor throws and hands it to `onError` with no map as
+  its `target`, and that puts up the same explanation, as an early return: MapLibre throws a
+  `GPUInitializationError` where the context is refused, and passes on what a browser throws. Asking
+  first opens a second context and closes it, which takes a cheap phone 40 ms of the
+  time the page opens in. `onError` also receives every other error of the map, so the
+  handler writes those to the console, as react-map-gl does without one.
 
 The same reasoning covers overlays that are *about* the map without driving it.
 The image dialog's "Upload an image to see preview" is absolutely positioned over

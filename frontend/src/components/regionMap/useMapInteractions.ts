@@ -81,6 +81,15 @@ export function openingView(area: HTMLElement | null, box: FocusBbox | null | un
   return { bounds, fitBoundsOptions: { padding: { top: high, bottom: high, left: room, right: room }, maxZoom: closest ?? maxZoom }, padding };
 }
 
+/**
+ * The view the map is built with where `OpeningFrame` stands it on the box before anything is drawn: the box's middle,
+ * unframed, since the constructor would reckon a flat map's frame for nobody.
+ */
+export function unframedView(box: FocusBbox, covered = 0) {
+  const [[west, south], [east, north]] = boxToFrame(onAGlobe(box)).bounds;
+  return { longitude: (west + east) / 2, latitude: (south + north) / 2, zoom: WORLD_ZOOM, padding: { top: 0, right: 0, left: 0, bottom: covered } };
+}
+
 /** On the events of a step `regionView` takes: the map has not moved for whoever looks at it. */
 export const RECKONED = { isReckoned: true } as const;
 
@@ -89,23 +98,20 @@ export const RECKONED = { isReckoned: true } as const;
  * closed. A region with no box, which only lists places, is seen on the whole world.
  *
  * On the globe a fit is reckoned from where the map stands: from a street of Madrid, Europe came out too
- * near and too low, its south cut off. So the map steps out to the world, fits the region twice, as a map
- * opened on it does, and steps back, all before a frame is drawn. The steps are told from the reader's
- * moves by `RECKONED`, which their events carry.
+ * near and too low, its south cut off. So the map steps to where a map opened on the region is built
+ * (`unframedView`), fits it once from there, as `OpeningFrame` does, and steps back, all before a frame is
+ * drawn. The steps are told from the reader's moves by `RECKONED`, which their events carry.
  */
-export function regionView(map: maplibregl.Map, box: FocusBbox | null | undefined) {
+export function regionView(map: maplibregl.Map, box: FocusBbox | null | undefined): { center: maplibregl.LngLat; zoom: number } {
   const world = { center: new maplibregl.LngLat(WORLD_MIDDLE.longitude, WORLD_MIDDLE.latitude), zoom: wholeWorldZoom(map.getContainer(), map.getPadding().bottom) };
   if (!box) return world;
   const { bounds, maxZoom } = boxToFrame(onAGlobe(box));
   const here = { center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() };
-  let from: { center: maplibregl.LngLat; zoom: number } = world;
-  for (let fits = 0; fits < 2; fits++) {
-    map.jumpTo({ ...NORTH_UP, ...from }, RECKONED);
-    const view = map.cameraForBounds(bounds, { padding: framePadding(map, 60), maxZoom });
-    if (view?.center && view.zoom !== undefined) from = { center: maplibregl.LngLat.convert(view.center), zoom: view.zoom };
-  }
+  const { longitude, latitude, zoom } = unframedView(box);
+  map.jumpTo({ ...NORTH_UP, center: [longitude, latitude], zoom }, RECKONED);
+  const view = map.cameraForBounds(bounds, { padding: framePadding(map, 60), maxZoom });
   map.jumpTo(here, RECKONED);
-  return from;
+  return view?.center && view.zoom !== undefined ? { center: maplibregl.LngLat.convert(view.center), zoom: view.zoom } : world;
 }
 
 interface ClickMeta {
@@ -271,7 +277,7 @@ export function useMapInteractions({
   // Track if the last selection was from a map click (to avoid double fly-to)
   const lastMapClickIdRef = useRef<number | null>(null);
 
-  // The map opens on the addressed region (`openingView`), so the framing at its load only settles
+  // The map opens on the addressed region (`OpeningFrame`), so the framing at its load only settles
   // that view and is never a flight. Cleared below the framing effects, which run in order.
   const openingRef = useRef(true);
   // Read as the map loads, never a reason to frame: closing the place is `useWayBack`'s.

@@ -69,10 +69,7 @@ describe('a map built on a place', () => {
   const steps: unknown[] = [];
   const map = {
     getCenter: () => at.center, getZoom: () => at.zoom, getBearing: () => 0, getPitch: () => 0, jumpTo: (to: typeof at, event?: object) => { at = to; steps.push(event); },
-    cameraForBounds: () => {
-      if (at.zoom > 10) return { center: [17, 58], zoom: 3.6 };
-      return at.zoom > 3 ? { center: [17, 53], zoom: 3 } : { center: [17, 54], zoom: 3.2 };
-    },
+    cameraForBounds: () => (at.zoom > 10 ? { center: [17, 58], zoom: 3.6 } : { center: [17, 54], zoom: 3.2 }),
     getContainer: () => ({ clientWidth: 800, clientHeight: 600 }), getPadding: () => ({ bottom: 0 }),
   } as unknown as Parameters<ReturnType<typeof useOpenedOn>['noteLoad']>[0];
   const on = () => renderHook(({ region }) => useOpenedOn(builtOn, region), { initialProps: { region: EUROPE as typeof EUROPE | null } });
@@ -82,10 +79,10 @@ describe('a map built on a place', () => {
     const { result, rerender } = on();
     expect(result.current.isOnPlace).toBe(true);
     act(() => result.current.noteLoad(map));
-    expect(result.current.openedOn).toMatchObject({ placeId: 21796, region: { center: { lng: 17, lat: 53 }, zoom: 3 } });
+    expect(result.current.openedOn).toMatchObject({ placeId: 21796, region: { center: { lng: 17, lat: 54 }, zoom: 3.2 } });
     expect(at).toEqual({ ...PRADO_VIEW, bearing: 0, pitch: 0 });
     // None of the steps is the reader's own move.
-    expect(steps).toEqual([RECKONED, RECKONED, RECKONED]);
+    expect(steps).toEqual([RECKONED, RECKONED]);
     state.address = { regionId: null, experienceId: null };
     rerender({ region: null });
     expect(result.current.openedOn).toBeNull();

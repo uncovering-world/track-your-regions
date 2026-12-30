@@ -247,14 +247,23 @@ export function smartFitBounds(
 }
 
 /**
- * Settle a map on the box it was built with (`openingView`), once it is loaded, by the rule its
- * constructor framed it by, so the frame does not move: `smartFitBounds` centres a box over the
- * dateline on its anchor and never goes under zoom 1, save over a pole.
+ * Settle a map on the box it opens on, as soon as its style is read and again at the load, where a map
+ * that has not moved or turned since is left alone. By the rule the constructor frames a place by (`boxToFrame`):
+ * `smartFitBounds` centres a box over the dateline on its anchor and never goes under zoom 1, save over a pole.
  */
 export function settleFrame(mapLike: MapLike, box: [number, number, number, number], padding: number): void {
   const { bounds, maxZoom } = boxToFrame(box);
+  const stands = () => {
+    const [{ lng, lat }, area] = [mapLike.getCenter(), mapLike.getContainer()];
+    return JSON.stringify([bounds, padding, lng, lat, mapLike.getZoom(), mapLike.getBearing(), mapLike.getPadding(), area.clientWidth, area.clientHeight]);
+  };
+  // Asked as the style is read and again at the load: reckoning a globe's frame takes a cheap phone 30 ms.
+  if (settledAt.get(mapLike.getContainer()) === stands()) return;
   mapLike.fitBounds(bounds, { padding, maxZoom, duration: 0 });
+  settledAt.set(mapLike.getContainer(), stands());
 }
+/** Where a map stood once it was settled, and on what, by the element it is drawn in. */
+const settledAt = new WeakMap<HTMLElement, string>();
 
 /**
  * Frame a shape: measure it with `focusFromGeoJson` and fly with
