@@ -128,6 +128,11 @@ beforeEach(async () => {
     `INSERT INTO experience_merges (survivor_id, folded_id, merged_by, reason, moved, undone_by, undone_at)
      VALUES ($2, $3, $1, 'curator', '{}', $1, NOW()) RETURNING id`, [leaver, ART, FOLDED],
   );
+  await pool.query(
+    `INSERT INTO record_geometries (experience_id, role, geom, origin, object_refs, door, read_at, curated_at, curated_by)
+     VALUES ($2, 'outline', ST_GeomFromText('MULTIPOLYGON(((13 52, 13.01 52, 13.01 52.01, 13 52)))', 4326), 'osm', '{way/912711001}', 'local', NOW(), NOW(), $1)`,
+    [leaver, OTHER],
+  );
   await pool.query(`INSERT INTO experience_planned_kind_answers (experience_id, planned_kind, belongs, curator_id) VALUES ($2, 'fixture', true, $1)`, [leaver, ART]);
   await pool.query(
     `INSERT INTO experience_point_name_asks (record_id, asked_name, asked_location, asked_by)
