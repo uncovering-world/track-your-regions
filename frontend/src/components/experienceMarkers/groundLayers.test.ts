@@ -254,7 +254,7 @@ describe('the grounds drawn', () => {
   });
 
   it('stop the pin layer at its ground', () => {
-    expect(sceneMarkerLayer.filter).toEqual(UNTIL_ITS_GROUND);
+    expect(sceneMarkerLayer.filter).toEqual(['all', UNTIL_ITS_GROUND, expect.anything()]);
     expect(GROUND_ORDER.map(l => l.source)).toEqual(GROUND_ORDER.map(() => 'exp-ground'));
   });
 });

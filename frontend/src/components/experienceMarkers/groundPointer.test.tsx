@@ -7,6 +7,7 @@ import type { MarkerData } from './buildMarkers';
 import { LAYER_GROUND_FILL, LAYER_GROUND_LINE, SOURCE_GROUND } from './groundLayers';
 import { groundsUnderPointer, markHoveredGround, wireGroundHover } from './groundPointer';
 import { GroundChooser, GroundPlacesList } from './GroundChooser';
+import { LAYER_TOWNS } from './markerUnderPointer';
 import { LAYER_HIGHLIGHT_POINT, MARKER_LAYERS, EMPTY_FC } from './scene';
 import { useMarkerInteractions } from './useMarkerInteractions';
 
@@ -63,7 +64,7 @@ function fakeMap() {
       const k = typeof a === 'string' ? `${event}:${a}` : event;
       handlers.get(k)?.delete((typeof a === 'string' ? b : a) as Handler);
     }),
-    getLayer: vi.fn((id: string) => ({ id })),
+    getLayer: vi.fn((id: string) => (id === LAYER_TOWNS && !pins.some(pin => pin.layer.id === id) ? undefined : { id })),
     queryRenderedFeatures: vi.fn((_point: unknown, { layers }: { layers: string[] }) => [
       ...pins.filter(f => layers.includes(f.layer.id)),
       ...grounds.filter(f => layers.includes(f.layer.id)),
@@ -99,12 +100,14 @@ function fakeMap() {
 const ON_THE_SQUARE: [number, number] = [51.6777, 32.6571];
 const IN_RED_SQUARE: [number, number] = [37.6208, 55.7539];
 
+const HERE = { x: 1, y: 1 } as maplibregl.Point;
+
 describe('the places under the pointer', () => {
   it('names every ground there once, smallest first: Red Square before the Kremlin it lies in', () => {
     const { map, under } = fakeMap();
     // The Kremlin's outline is cut by a tile edge under the pointer, and comes back twice.
     under({ grounds: [groundFeature(KREMLIN), groundFeature(RED_SQUARE), groundFeature(KREMLIN)] });
-    expect(groundsUnderPointer(map as unknown as maplibregl.Map, [1, 1])).toEqual([
+    expect(groundsUnderPointer(map as unknown as maplibregl.Map, HERE)).toEqual([
       {
         placeId: RED_SQUARE.id, experienceId: RED_SQUARE.id, locationId: null,
         name: RED_SQUARE.name, kindName: RED_SQUARE.kindName, color: RED_SQUARE.color,
@@ -120,7 +123,14 @@ describe('the places under the pointer', () => {
     const { map, under } = fakeMap();
     const bridge = { ...MEIDAN_EMAM, id: 1235, name: 'The Forth Bridge', size: 0 };
     under({ grounds: [groundFeature(bridge, LAYER_GROUND_LINE), groundFeature(bridge, 'exp-ground-selected-line')] });
-    expect(groundsUnderPointer(map as unknown as maplibregl.Map, [1, 1]).map(p => p.experienceId)).toEqual([1235]);
+    expect(groundsUnderPointer(map as unknown as maplibregl.Map, HERE).map(p => p.experienceId)).toEqual([1235]);
+  });
+
+  it('names none under a town\'s circle, so that a press there only goes to the town', () => {
+    const { map, under } = fakeMap();
+    const circle = { ...pinFeature(0, [12.33, 45.44]), layer: { id: LAYER_TOWNS }, properties: { name: 'Venice', places: 60, been: 0 } } as unknown as maplibregl.MapGeoJSONFeature;
+    under({ pins: [circle], grounds: [groundFeature(KREMLIN)] });
+    expect(groundsUnderPointer(map as unknown as maplibregl.Map, HERE)).toEqual([]);
   });
 });
 

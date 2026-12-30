@@ -22,7 +22,7 @@
 
 import type * as maplibregl from 'maplibre-gl';
 import { GROUND_LAYERS, SOURCE_GROUND } from './groundLayers';
-import { POINTER_LAYERS } from './markerUnderPointer';
+import { POINTER_LAYERS, type QueryableMap, townUnderPointer } from './markerUnderPointer';
 import type { PlaceHere } from '../../hooks/useHoverContext';
 import { isFingerTouch } from '../../utils/finger';
 
@@ -32,25 +32,22 @@ import { isFingerTouch } from '../../utils/finger';
  */
 export type GroundUnder = PlaceHere & { placeId: number };
 
-/** What is asked of the map: whether a layer is on it, and what is drawn at a point. */
-type QueryableMap = Pick<maplibregl.Map, 'getLayer' | 'queryRenderedFeatures'>;
-
 /** The layers among `ids` the style holds. */
 function present(map: QueryableMap, ids: readonly string[]): string[] {
   return ids.filter(id => map.getLayer(id));
 }
 
-/** Whether a pin or a dot, drawn over the grounds, is under `point`. */
-function pinOver(map: QueryableMap, point: maplibregl.PointLike): boolean {
+/** Whether a pin, a dot or a town's circle, drawn over the grounds, is under `point`. */
+function pinOver(map: QueryableMap, point: maplibregl.Point): boolean {
   const pins = present(map, POINTER_LAYERS);
-  return pins.length > 0 && map.queryRenderedFeatures(point, { layers: pins }).length > 0;
+  return (pins.length > 0 && map.queryRenderedFeatures(point, { layers: pins }).length > 0) || townUnderPointer(map, point) !== null;
 }
 
 /**
  * The places whose ground is under `point`, smallest first, each once; none
  * where a pin is over it or no ground is there.
  */
-export function groundsUnderPointer(map: QueryableMap, point: maplibregl.PointLike): GroundUnder[] {
+export function groundsUnderPointer(map: QueryableMap, point: maplibregl.Point): GroundUnder[] {
   if (pinOver(map, point)) return [];
   const grounds = present(map, GROUND_LAYERS);
   if (grounds.length === 0) return [];

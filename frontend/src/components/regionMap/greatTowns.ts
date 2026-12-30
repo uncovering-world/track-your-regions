@@ -171,11 +171,12 @@ export function withTowns(held: readonly GreatTown[], met: readonly TownInTile[]
 const AT_LATEST = 2000;
 
 /**
- * The large towns the map has met so far, those in by zoom 5, the greatest first. They are read out of the
- * tiles, some hundred points at a time, so only once `isAsked`: the whole world from afar names no region.
- * Undefined until the first tiles are in: laid out sooner, the names would be set twice and jump off the towns.
+ * The large towns the map has met so far, those in by zoom 5, the greatest first, or with `least` the smaller ones
+ * too. They are read out of the tiles, some hundred points at a time, so only once `isAsked`: the whole world from
+ * afar names no region. Undefined until the first tiles are in: laid out sooner, the names would be set twice and
+ * jump off the towns.
  */
-export function useGreatTowns(isAsked: boolean): readonly GreatTown[] | undefined {
+export function useGreatTowns(isAsked: boolean, least = LEAST): readonly GreatTown[] | undefined {
   const { current: map } = useMap();
   const [towns, setTowns] = useState<readonly GreatTown[]>();
   useEffect(() => {
@@ -183,7 +184,7 @@ export function useGreatTowns(isAsked: boolean): readonly GreatTown[] | undefine
     const look = (event?: MapSourceDataEvent) => {
       if (event && (event.sourceId !== NAMES_SOURCE || !event.isSourceLoaded)) return;
       if (!map.getSource(NAMES_SOURCE) || !map.isSourceLoaded(NAMES_SOURCE)) return;
-      const met = map.querySourceFeatures(NAMES_SOURCE, { sourceLayer: 'towns', filter: ['<=', ['get', 'enters'], LEAST] });
+      const met = map.querySourceFeatures(NAMES_SOURCE, { sourceLayer: 'towns', filter: ['<=', ['get', 'enters'], least] });
       // A source is loaded before it has asked for its first tile too.
       if (event || met.length > 0) setTowns(held => withTowns(held ?? [], met.map(({ properties }) => properties as TownInTile)));
     };
@@ -191,6 +192,6 @@ export function useGreatTowns(isAsked: boolean): readonly GreatTown[] | undefine
     map.on('sourcedata', look);
     const timer = window.setTimeout(() => setTowns(held => held ?? []), AT_LATEST);
     return () => { map.off('sourcedata', look); window.clearTimeout(timer); };
-  }, [map, isAsked]);
+  }, [map, isAsked, least]);
   return towns;
 }
