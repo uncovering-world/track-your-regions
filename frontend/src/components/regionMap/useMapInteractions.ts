@@ -10,7 +10,7 @@ import { useRegionHoverActions } from '../../hooks/useRegionHover';
 import { fetchDivision } from '../../api';
 import { boxToFrame, NORTH_UP, onAGlobe, openingBox, settleFrame, smartFitBounds } from '../../utils/mapUtils';
 import { groundsUnderPointer } from '../experienceMarkers/groundPointer';
-import { markerUnderPointer } from '../experienceMarkers/markerUnderPointer';
+import { markerUnderPointer, townUnderPointer } from '../experienceMarkers/markerUnderPointer';
 import { WORLD_MARKER_LAYERS } from '../experienceMarkers/worldPointLayers';
 import { isAnswerablePin } from '../../api/worldPoints';
 import type { Region } from '../../types';
@@ -239,7 +239,7 @@ function onAWorldPoint(map: MapRef | null, at: MapLayerMouseEvent['point']): boo
 /** The same of the places of an open region: a dot, or a place's own outline, answers before the region next door. */
 function onAPlace(map: MapRef | null, at: MapLayerMouseEvent['point']): boolean {
   if (!map) return false;
-  return onAWorldPoint(map, at) || markerUnderPointer(map.getMap(), at) !== null || groundsUnderPointer(map.getMap(), at).length > 0;
+  return onAWorldPoint(map, at) || townUnderPointer(map.getMap(), at) !== null || markerUnderPointer(map.getMap(), at) !== null || groundsUnderPointer(map.getMap(), at).length > 0;
 }
 
 /** The region a pointer is on: the open level's own (region-fill, region-hull) before one of a level above, whose ground covers it. */

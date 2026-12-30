@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import type { MapGeoJSONFeature, Point } from 'maplibre-gl';
-import { hoverKeyOf, markerUnderPointer, POINTER_LAYERS, type QueryableMap } from './markerUnderPointer';
+import { hoverKeyOf, LAYER_TOWNS, markerUnderPointer, POINTER_LAYERS, type QueryableMap, townUnderPointer } from './markerUnderPointer';
 import { LAYER_HIGHLIGHT_POINT, LAYER_MARKERS, MARKER_LAYERS } from './scene';
 
 /**
@@ -27,7 +27,8 @@ const pillarPin = feature(LAYER_MARKERS, {
 
 /** A map that holds `present` of the layers and answers the query with `under`, top first. */
 function fakeMap(present: readonly string[], under: MapGeoJSONFeature[]) {
-  const queryRenderedFeatures = vi.fn(() => under);
+  const queryRenderedFeatures = vi.fn((_point: unknown, { layers }: { layers: string[] }) =>
+    under.filter(({ layer }) => layers.includes(layer.id) || (layer.id === LAYER_MARKERS && layers.includes(MARKER_LAYERS[0]))));
   const map: QueryableMap = {
     getLayer: (id: string) => (present.includes(id) ? { id } : undefined),
     queryRenderedFeatures,
@@ -68,6 +69,22 @@ describe('markerUnderPointer', () => {
     const [taveuni, vanuaBalavu] = [feature(LAYER_MARKERS, { experienceId: 1, name: 'Taveuni' }, [-179.99, 0]), feature(LAYER_MARKERS, { experienceId: 2, name: 'Vanua Balavu' }, [-179.98, 0])];
     const { map } = fakeMap(POINTER_LAYERS, [vanuaBalavu, taveuni]);
     expect(markerUnderPointer(map, { x: 180.01, y: 0 } as Point)).toMatchObject({ experienceId: 1 });
+  });
+
+  it('answers no pin where a town\'s circle is, and the nearest of the circles', () => {
+    const circle = (name: string, at: [number, number]) => feature(LAYER_TOWNS, { name, places: 20, been: 0 }, at);
+    const [cologne, bonn] = [circle('Cologne', [2, 3]), circle('Bonn', [8, 9])];
+    expect(markerUnderPointer(fakeMap(POINTER_LAYERS, [pillarPin]).map, point)).toMatchObject({ kind: 'pin' });
+    expect(markerUnderPointer(fakeMap([...POINTER_LAYERS, LAYER_TOWNS], [pillarPin, cologne]).map, point)).toBeNull();
+    expect(townUnderPointer(fakeMap([LAYER_TOWNS], [cologne, bonn]).map, point)).toMatchObject({ name: 'Bonn', places: 20, at: [8, 9] });
+    expect(townUnderPointer(fakeMap(POINTER_LAYERS, [pillarPin]).map, point)).toBeNull();
+  });
+
+  it('answers the open place\'s dot before the circle it lies on, for both gestures', () => {
+    const circle = feature(LAYER_TOWNS, { name: 'Cologne', places: 20, been: 0 }, [2, 3]);
+    const { map } = fakeMap([...POINTER_LAYERS, LAYER_TOWNS], [serapeumDot, circle]);
+    expect(townUnderPointer(map, point)).toBeNull();
+    expect(markerUnderPointer(map, point)).toMatchObject({ kind: 'highlight' });
   });
 
   it('names only the layers the style holds, and asks nothing when it holds none', () => {

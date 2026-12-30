@@ -66,6 +66,8 @@ import { DOT_AND_RING, DotRoom, LAYER_OPEN_DOT_ROOM } from './experienceMarkers/
 import { sceneMarkerLayer, sceneReachLayer } from './experienceMarkers/scene';
 import type { MarkerData } from './experienceMarkers/buildMarkers';
 import { isCrowd, leadingPins } from './experienceMarkers/leadingPins';
+import { useTownRule } from './experienceMarkers/useTownRule';
+import { useGreatTowns } from './regionMap/greatTowns';
 import { afterTheFrame, canBeTold, type OpenedOn, useWayBack, zoomToTellApart } from './experienceMarkers/useTakeToPlace';
 import { useMarkerInteractions } from './experienceMarkers/useMarkerInteractions';
 import { useExtentLayer } from './experienceMarkers/useExtentLayer';
@@ -312,9 +314,14 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
     drawnAsItself,
   });
 
+  // A crowd's towns stand for their places over a country (ADR-0353). A short list shows every place by itself.
+  const townRule = useTownRule(isCrowd(pins));
+  const towns = useDeferredValue(useGreatTowns(townRule !== null, Infinity));
+  const circled = useMemo(() => towns && townRule?.townMarks(pins, towns, isPinTicked), [townRule, pins, towns, isPinTicked]);
+
   // Ranked as the list is, so the two open on the same places.
   const leading = useMemo(
-    () => leadingPins(pins, bestFirst(drawn.shownPlaces, drawn.kindId)), [pins, drawn],
+    () => leadingPins(pins, bestFirst(drawn.shownPlaces, drawn.kindId), circled?.inside), [pins, drawn, circled],
   );
 
   // Keep a ref so map callbacks can access the latest markers
@@ -332,7 +339,8 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
     isPinTicked,
     leading,
     isCrowd(pins),
-  ), [markers, selectedExperienceId, isPinTicked, leading, pins]);
+    circled?.inside,
+  ), [markers, selectedExperienceId, isPinTicked, leading, pins, circled]);
 
   /**
    * The places an object shows on the map, or `null` for "draw its own point":
@@ -648,7 +656,7 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
       {/* The heat from afar, under the pins. Points of its own: it counts a
           place once and also those the list has no row for. */}
       <Source id={SOURCE_HEAT} type="geojson" data={heatGeoJson}>
-        <Layer {...onGround(heatmapLayer, mode, heatPlaces)} beforeId={HEAT_SLOT} />
+        <Layer {...onGround(townRule && circled?.marks.length ? townRule.heatBeforeTowns : heatmapLayer, mode, heatPlaces)} beforeId={HEAT_SLOT} />
       </Source>
 
       <Source
@@ -660,6 +668,8 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
         <Layer {...sceneReachLayer} />
         <DotRoom />
       </Source>
+
+      {townRule && circled && <townRule.TownCircles marks={circled.marks} />}
 
       {/* Highlight source — selected experience locations (red dots/rings) */}
       <Source id={SOURCE_HIGHLIGHT} type="geojson" data={highlightGeoJson}>
