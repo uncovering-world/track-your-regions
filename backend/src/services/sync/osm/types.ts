@@ -260,8 +260,13 @@ export function foldOsmDigRows(rows: SparqlBinding[]): OsmDigs {
  * inside it. Anything that is not polygonal covers nothing.
  */
 export function wktAreaOf(wkt: string | null): number {
-  if (!wktIsPolygonal(wkt) || !wkt) return 0;
-  let area = 0;
+  return ringsOf(wkt).reduce((area, ring) => area + (ring.hole ? -ringArea(ring.text) : ringArea(ring.text)), 0);
+}
+
+/** Each ring of a polygonal WKT, as its text, and whether it is a hole. */
+function ringsOf(wkt: string | null): Array<{ text: string; hole: boolean }> {
+  if (!wktIsPolygonal(wkt) || !wkt) return [];
+  const rings: Array<{ text: string; hole: boolean }> = [];
   // A walk over the parentheses rather than a regular expression: each
   // polygon is `((outer), (hole), …)`, so a ring opened straight after a `(`
   // is an outer ring and adds, and one opened after a `,` is a hole and takes
@@ -280,18 +285,48 @@ export function wktAreaOf(wkt: string | null): number {
     if (close === -1) break;
     let before = open - 1;
     while (before >= 0 && wkt[before] === ' ') before -= 1;
-    const ring = ringArea(wkt.slice(open + 1, close));
-    area += wkt[before] === '(' ? ring : -ring;
+    rings.push({ text: wkt.slice(open + 1, close), hole: wkt[before] !== '(' });
     at = close + 1;
   }
-  return area;
+  return rings;
+}
+
+const vertices = (ring: string): Array<readonly [number, number]> => ring.split(',').map((pair) => {
+  const [lon, lat] = pair.trim().split(' ').filter(Boolean).map(Number);
+  return [lon, lat] as const;
+});
+
+/** Metres in one degree of latitude, on the sphere of `distanceMeters` (`@tyr/shared/moves`). */
+const DEGREE_METRES = (Math.PI / 180) * 6_371_000;
+
+/**
+ * How far a point lies from the ground a polygonal WKT covers, in metres: 0 on
+ * it, a hole being no ground, and infinite where the WKT is not polygonal. Flat
+ * around the point, so good near it and only a rough size far away.
+ */
+export function wktDistance(wkt: string | null, at: { lat: number; lon: number }): number {
+  const scale = Math.cos((at.lat * Math.PI) / 180);
+  let nearest = Infinity;
+  let inside = false;
+  for (const { text } of ringsOf(wkt)) {
+    const ring = vertices(text);
+    // East and north of the point in metres, the ring as a whole taken the short way round the globe.
+    const turns = Math.round((ring[0][0] - at.lon) / 360) * 360;
+    const points = ring.map(([lon, lat]) => [(lon - turns - at.lon) * scale * DEGREE_METRES, (lat - at.lat) * DEGREE_METRES]);
+    for (let i = 1; i < points.length; i++) {
+      const [x1, y1] = points[i - 1];
+      const [x2, y2] = points[i];
+      if ((y1 > 0) !== (y2 > 0) && x1 - (y1 * (x2 - x1)) / (y2 - y1) > 0) inside = !inside;
+      const length = (x2 - x1) ** 2 + (y2 - y1) ** 2;
+      const along = length === 0 ? 0 : Math.min(1, Math.max(0, -(x1 * (x2 - x1) + y1 * (y2 - y1)) / length));
+      nearest = Math.min(nearest, Math.hypot(x1 + along * (x2 - x1), y1 + along * (y2 - y1)));
+    }
+  }
+  return inside ? 0 : nearest;
 }
 
 function ringArea(ring: string): number {
-  const points = ring.split(',').map((pair) => {
-    const [lon, lat] = pair.trim().split(' ').filter(Boolean).map(Number);
-    return [lon, lat] as const;
-  });
+  const points = vertices(ring);
   if (points.length < 3 || points.some(([lon, lat]) => !Number.isFinite(lon) || !Number.isFinite(lat))) {
     return 0;
   }

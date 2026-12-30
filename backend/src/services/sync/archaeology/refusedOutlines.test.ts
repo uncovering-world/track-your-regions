@@ -23,7 +23,7 @@ const area = (ref: string, tags: Record<string, string>, wkt: string, source?: O
 const TEMPLE_AREA = 'POLYGON((12.4868 41.892, 12.4876 41.892, 12.4876 41.8928, 12.4868 41.8928, 12.4868 41.892))';
 const MINAR_AREA = 'POLYGON((52.53 28.86, 52.531 28.86, 52.531 28.861, 52.53 28.861, 52.53 28.86))';
 
-const judged = (objects: OsmObject[]): JudgedSite => ({ verdict: { pass: false, out: true }, objects });
+const judged = (objects: OsmObject[], at: JudgedSite['at'] = null): JudgedSite => ({ verdict: { pass: false, out: true }, objects, at });
 const refusal = (externalId: string): FilteredEntity => ({ externalId, name: externalId, why: why('below-world-bars', {}) });
 
 describe('refusedOutlinesOf (ADR-0236)', () => {
@@ -44,6 +44,14 @@ describe('refusedOutlinesOf (ADR-0236)', () => {
       // A ruin mapped as a point draws no area.
       { qid: 'Q3', extent: null, readAt: RUN_READ_AT },
     ]);
+  });
+
+  it('takes the ruin at the point of the site before a larger one far away, as an admitted site does (ADR-0352)', () => {
+    const far = 'POLYGON((12.6 41.8,12.7 41.8,12.7 41.9,12.6 41.9,12.6 41.8))';
+    const world = new Map([['Q1', judged(
+      [area('way/2', { historic: 'ruins' }, far), area('relation/1841167', { historic: 'ruins' }, TEMPLE_AREA)], { lat: 41.8925, lon: 12.487 },
+    )]]);
+    expect(refusedOutlinesOf([refusal('Q1')], [world], RUN_READ_AT)[0].extent?.ref).toBe('relation/1841167');
   });
 
   it('names no refusal the site door never judged, and each refusal once', () => {
