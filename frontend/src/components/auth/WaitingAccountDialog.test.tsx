@@ -24,7 +24,7 @@ async function sendForm(answers: Record<string, Answer> = {}) {
   calls = authServer({ 'POST /login': [200, WAITING], ...answers });
   renderTab(<UserMenu />, '/');
   fireEvent.click(await screen.findByRole('button', { name: 'Sign In' }));
-  fireEvent.change(screen.getByLabelText(/email/i), { target: { value: marta.email } });
+  fireEvent.change(await screen.findByLabelText(/email/i), { target: { value: marta.email } });
   fireEvent.change(screen.getByLabelText(/^password/i), { target: { value: 'warsaw-1998' } });
   const login = holdAnswer('/login');
   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Sign In' }));
