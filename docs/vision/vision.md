@@ -280,7 +280,7 @@ For the complete experience vision — kinds of place, classification, user inte
 
 Regions are the geographic building blocks. The system supports multiple ways of dividing the world.
 
-Three divisions of the land stand behind them, and each answers a question of its own: the *base substrate* (what the map is assembled from), the *political territory set* (whose land it is, under any point of view) and the *travel canon* (where people travel: the one flat list of regions a traveller ticks). The last two are not in the product yet; until the travel canon is, the smallest regions of the world view on screen are the ones counted. The terms are defined in [`domain-model.md`](../tech/domain-model.md) § Ubiquitous Language.
+Three divisions of the land stand behind them, and each answers a question of its own: the *base substrate* (what the map is assembled from), the *political territory set* (whose land it is, under any point of view) and the *travel canon* (where people travel: the one flat list of regions a traveller ticks). The last two are not in the product yet; until the travel canon is, the smallest regions of the world view on screen are the ones counted. The terms are defined in [`domain-model.md`](../tech/domain-model.md) § Ubiquitous Language, and what the product needs from the political territory set is [`political-territory-set.md`](political-territory-set.md).
 
 ### Administrative Divisions (GADM)
 

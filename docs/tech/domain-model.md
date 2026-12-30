@@ -28,23 +28,26 @@ For an overview of Domain-Driven Design (DDD) and key terms used in this documen
   ([`world-views.md`](world-views.md) § Base Layer Import).
 - **Political territory set** and **political territory**: Whose land it is. A
   political territory is a piece of land that belongs whole to one country, or to
-  none, under every point of view we support, and that every travel region stays
-  inside. Each of these is one: an ISO 3166-1 entry (Italy, Greenland); land that
-  is held, claimed or entered under different rules from its surroundings (Kosovo,
-  Crimea); land no state claims (Bir Tawil). There are two exceptions. Antarctica
-  is one territory in spite of the claims to it. A paper claim, a disputed islet, a
-  dispute about where a line runs, a zone without a single holder or a leased site
-  gets a territory of its own only if civilians live there, and is a special place
-  otherwise (Shaksgam). **A separate political territory does not mean a separate
-  country.** A country is all the political territories attributed to it under one
-  point of view. The set is never a list to tick.
+  none, under every point of view we support. Each of these is one: an ISO 3166-1
+  entry (Italy, Greenland); land that two states call their own, however small
+  (Kosovo, Crimea, the Senkaku Islands), where an authority that calls its land a
+  state of its own counts as one (Somaliland); land no state claims (Bir Tawil).
+  Antarctica is one territory in spite of the claims to it, and disputed land
+  without a known outline, which holds no place and none that is expected, stays
+  with whoever runs it. What a release has to hold is
+  [`political-territory-set.md`](../vision/political-territory-set.md).
+  **A separate political territory does not mean a separate country.** A country is
+  all the political territories attributed to it under one point of view. The set is
+  never a list to tick.
 - **Travel canon** and **travel region**: Where people travel. The travel canon is
   one flat list of travel regions that covers the world, the list a traveller ticks
   and visits are counted on (ADR-0219 decision 3). A travel region is one entry of
-  it, for example Tuscany, and lies in one political territory. Groupings above it
-  and divisions below it are optional. It does not exist yet: until it does, the
-  leaves of a world view are the regions counted. "Canon" alone names nothing: say
-  which division is meant (ADR-0292).
+  it, for example Tuscany, and lies in one political territory. The exception is
+  disputed land that holds no place, and none that is expected: it joins a
+  neighbouring region, which then spans both territories (ADR-0356).
+  Groupings above it and divisions below it are optional. It does not exist yet:
+  until it does, the leaves of a world view are the regions counted. "Canon" alone
+  names nothing: say which division is meant (ADR-0292).
 - **Calibration list**: The famous places a kind's rule is checked against
   ([`catalogue-coverage.md`](catalogue-coverage.md)). It is never called a canon.
 - **Experience**: An activity or sight that can be completed or seen in a
