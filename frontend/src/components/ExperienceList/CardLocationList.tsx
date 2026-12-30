@@ -11,7 +11,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Box, Button, Chip, List, TextField, Typography } from '@mui/material';
-import { CastGroupHint } from '../shared/CastGroupNote';
+import { CastGroupHint, CastMuseumRow } from '../shared/CastGroupNote';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import ChevronRight from '@mui/icons-material/ChevronRight';
 import { foldLabel } from '@tyr/shared/labels';
@@ -24,6 +24,7 @@ import {
   OUT_OF_REGION_INITIAL,
   hoverRevealsCappedPlace,
 } from './utils';
+import type { LinkedPlace } from '../../api/experiences';
 import { plural } from '../../utils/plural';
 import { onRevealPlaces } from '../shared/wholeAsk';
 
@@ -157,8 +158,9 @@ export interface CardLocationListProps {
   /**
    * A work cast more than once (ADR-0232 decision 4), and whether the traveller has seen it: the list is
    * where it stands, each cast the work, so no count of it is read and a line says what a tick means.
+   * Under the casts with a pin come the museums that hold one among their works (ADR-0355).
    */
-  castGroup?: { seen: boolean };
+  castGroup?: { seen: boolean; museums?: readonly LinkedPlace[] };
 }
 
 export function CardLocationList({
@@ -349,6 +351,7 @@ export function CardLocationList({
             onCorrect={onCorrect}
           />
         ))}
+        {castGroup?.museums?.map((museum) => <CastMuseumRow key={museum.id} museum={museum} />)}
         {!castGroup && !filtering && inRegionLocs.length > IN_REGION_INITIAL && (
           <ShowMoreRow
             tone="background.shade50"

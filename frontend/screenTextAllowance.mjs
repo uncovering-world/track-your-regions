@@ -9,12 +9,10 @@ export const SCREEN_TEXT_ALLOWANCE = {
   // #2443: the visitor's screens
   'src/components/RegionMapVT.tsx': { breaches: 1, slice: '#2443' },
   'src/components/auth/MapsAppSetting.tsx': { breaches: 2, slice: '#2443' },
-  'src/components/regionMap/HoverPreviewCard.tsx': { breaches: 1, slice: '#2443' },
   'src/components/shared/ChunkBoundary.tsx': { breaches: 1, slice: '#2443' },
   'src/components/shared/CopyButton.tsx': { breaches: 1, slice: '#2443' },
   'src/components/shared/DenseThumbnail.tsx': { breaches: 1, slice: '#2443' },
   'src/components/shared/MakerList.tsx': { breaches: 1, slice: '#2443' },
-  'src/components/shared/PointCard.tsx': { breaches: 1, slice: '#2443' },
   'src/utils/approximateLocation.ts': { breaches: 1, slice: '#2443' },
   // #2444: the curator's screens
   'src/components/curation/ApproximatePointsCard.tsx': { breaches: 3, slice: '#2444' },

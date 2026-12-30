@@ -3,6 +3,7 @@ import { memo, type ReactNode } from 'react';
 import { Box, ButtonBase, Tooltip, styled } from '@mui/material';
 import type { ExperienceTreasure } from '../../api/experiences';
 import { creatorsBrief } from '../../utils/creatorList';
+import { OtherCastsLine } from '../shared/OtherCastsLine';
 import { FindOriginLine } from '../shared/FindOriginLine';
 import { madeWords } from '../shared/periodWords';
 import { WallTile, type Pointed } from '../shared/PictureWall';
@@ -11,7 +12,7 @@ import { TickCircle } from './PlaceTick';
 /** A work as a wall shows it: a place's own holds more of it than a region's wall reads. */
 export type WallWork =
   & Pick<ExperienceTreasure, 'id' | 'name' | 'treasure_type' | 'artists' | 'attributed_artists' | 'artists_curated' | 'made' | 'image_url' | 'image_credit' | 'image_shape' | 'wikipedia_url'>
-  & Partial<Pick<ExperienceTreasure, 'found_at' | 'found_at_site' | 'from_site' | 'curated_fields' | 'pictured_copy'>>;
+  & Partial<Pick<ExperienceTreasure, 'found_at' | 'found_at_site' | 'from_site' | 'curated_fields' | 'pictured_copy' | 'other_casts'>>;
 
 /** What a work says of itself: its makers, then when it was made (`madeWords`) and what it is. */
 export const workLines = (work: WallWork): string[] =>
@@ -72,6 +73,7 @@ function WorkWords<W extends WallWork>({ work, onOpen, children }: Pick<WorkProp
         {otherCopy && <Box sx={{ typography: 'caption', color: 'text.secondary', lineHeight: 1.35, ...upTo(2) }}>{otherCopy}</Box>}
       </Open>
       <FindOriginLine content={work} />
+      <OtherCastsLine content={work} />
       {children}
     </>
   );

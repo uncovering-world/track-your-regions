@@ -18,6 +18,13 @@ export interface PointPicture {
   pictureOfObject: boolean;
 }
 
+/** Says that a card's photograph is not of the part it names; `part` is the surface's own word for one. */
+export function pictureOfObjectWords(isCast: boolean, part: 'part' | 'place'): string {
+  return isCast
+    ? 'A picture of the work. This cast has none of its own'
+    : `The whole site's picture. This ${part} has none of its own`;
+}
+
 export function pointPicture(
   object: { image_url?: string | null; image_credit?: ImageCredit | null },
   point: Pick<ExperienceLocation, 'image_url' | 'image_credit'> | null | undefined,

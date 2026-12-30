@@ -383,7 +383,7 @@ export function PlacePage({
           showCheckbox={showCheckbox}
           isAuthenticated={isAuthenticated}
           inRegionVisitedCount={inRegionVisitedCount}
-          castGroup={experience.cast_group ? { seen: visitedStatus === 'visited' } : undefined}
+          castGroup={experience.cast_group ? { seen: visitedStatus === 'visited', museums: details?.cast_museums } : undefined}
           {...inRegionActions}
           visitWritePending={visitWritePending}
           onLocationHover={onLocationHover}

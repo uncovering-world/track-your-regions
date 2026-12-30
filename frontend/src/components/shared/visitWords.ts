@@ -142,6 +142,11 @@ export function castGroupCount(places: number | null): VisitCount | null {
   return places != null && places > 1 ? placesCount(places) : null;
 }
 
+/** Before the work's name on a cast's own card: "One of 5 casts of", or "A cast of" where no other is known. */
+export function castOfWords(casts: number): string {
+  return casts > 1 ? `One of ${casts.toLocaleString()} casts of` : 'A cast of';
+}
+
 /** What a work cast more than once says once the traveller stood under one cast: "You have seen Maman". */
 export function seenWorkWords(name: string): string {
   return `You have seen ${name}`;
@@ -191,4 +196,16 @@ export function regionVisitCount(hows: (RegionVisitHow | null)[]): string {
   const notPlaced = hows.filter(how => how === 'somewhere').length;
   const count = `Visited ${visited.toLocaleString()} of ${hows.length.toLocaleString()}`;
   return notPlaced > 0 ? `${count} · ${notPlaced.toLocaleString()} not yet placed` : count;
+}
+
+/** How many of the other casts a line names before it counts the rest. */
+const CASTS_NAMED = 4;
+
+/** Where the other casts of a museum's work stand: "The others: Calais, Stanford University, and 7 more.". */
+export function otherCastsWords(standsAt: readonly string[]): string {
+  const named = standsAt.slice(0, CASTS_NAMED);
+  const rest = standsAt.length - named.length;
+  const word = standsAt.length === 1 ? 'The other' : 'The others';
+  const more = rest > 0 ? `, and ${rest} more` : '';
+  return `${word}: ${named.join(', ')}${more}.`;
 }

@@ -35,7 +35,7 @@ import { fetchExperienceLocations, type ImageCredit } from '../../api/experience
 import { queryKeys } from '../../api/queryKeys';
 import { experienceDetailsQuery } from '../../api/experienceCardQueries';
 import { locationLabel, pointFullName } from '../../utils/locationLabel';
-import { pointPicture } from '../../utils/pointPicture';
+import { pictureOfObjectWords, pointPicture } from '../../utils/pointPicture';
 import { wikidataItemUrl, wikipediaWords } from '../../utils/wikidataLinks';
 import { useReadingLanguages } from '../../hooks/useReadingLanguages';
 import { safeHref } from '../../utils/safeHref';
@@ -46,12 +46,35 @@ import { InscribedLine } from './InscribedLine';
 import { OpenInMapsLink } from './OpenInMapsLink';
 import { LazyTripsSection, LazyVisitDateLine } from './lazyVisitTrips';
 import { pinRowKey } from './visitRemovals';
+import { castOfWords } from './visitWords';
 import { ApproximateLocationNote } from './ApproximateLocationNote';
 import { ImageCreditLine } from './ImageCreditLine';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import { useReaderEdition } from './WikipediaArticleLink';
 import { PlaceSidesOnCard } from './PlaceSidesOnCard';
+
+interface WholeLineProps {
+  name: string;
+  /** How many of its parts a visitor sees. */
+  places: number;
+  /** How many casts are known, those among a museum's works too (ADR-0355); null where the whole is no work cast more than once. */
+  casts: number | null;
+  onOpen: () => void;
+}
+
+/** What the part belongs to: "Part of <the site> · 111 places", and for a cast "One of 5 casts of <the work>". */
+function WholeLine({ name, places, casts, onOpen }: WholeLineProps) {
+  return (
+    <Typography variant="body2">
+      {casts === null ? 'Part of' : castOfWords(casts)}{' '}
+      <Link component="button" variant="body2" onClick={onOpen} sx={{ verticalAlign: 'baseline' }}>
+        {name}
+      </Link>
+      {casts === null && places > 1 ? ` · ${places} places` : ''}
+    </Typography>
+  );
+}
 
 /** The object the part belongs to, as the surface that opened the card knows it. */
 interface PointCardObject {
@@ -235,7 +258,7 @@ export function PointCard({
         )}
         {pictureSrc && failedSrc !== pictureSrc && picture.pictureOfObject && (
           <Typography variant="caption" color="text.secondary" sx={{ fontStyle: 'italic' }}>
-            The whole site's picture; this place has none of its own
+            {pictureOfObjectWords(details?.cast_group === true, 'place')}
           </Typography>
         )}
 
@@ -262,13 +285,12 @@ export function PointCard({
           </Typography>
         )}
 
-        <Typography variant="body2">
-          Part of{' '}
-          <Link component="button" variant="body2" onClick={onBack} sx={{ verticalAlign: 'baseline' }}>
-            {object.name}
-          </Link>
-          {parts.length > 1 ? ` · ${parts.length} places` : ''}
-        </Typography>
+        <WholeLine
+          name={object.name}
+          places={parts.length}
+          casts={details?.cast_group ? parts.length + (details.cast_museums?.length ?? 0) : null}
+          onOpen={onBack}
+        />
         <InscribedLine details={point} mb={0} />
         {/* Each kind has its own word in the line, so its name is not sent with a part. */}
         {point.time && (
