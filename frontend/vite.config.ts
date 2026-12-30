@@ -1,6 +1,7 @@
 import { defineConfig, type PluginOption } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import compression from 'compression';
+import { readFileSync } from 'node:fs';
 import path from 'path';
 
 /**
@@ -58,6 +59,20 @@ function sharedExportsRestart(): PluginOption {
   };
 }
 
+/**
+ * The first letters of the published sum of a file of the ground (`martin/`), for its tiles' address. The tile
+ * server lets a browser draw a tile it holds before it asks for a newer one, so with one address for every
+ * release a map would be pieced together from two after each.
+ */
+function sumOf(sums: string, file: string): string {
+  const line = sums.split('\n').find(one => one.endsWith(` ${file}`));
+  if (!line) throw new Error(`martin/ holds no sum of ${file}`);
+  return line.slice(0, 12);
+}
+
+const NAMES_SUMS = readFileSync(path.resolve(__dirname, '../martin/names/names.sha256'), 'utf8');
+const RELIEF_SUMS = readFileSync(path.resolve(__dirname, '../martin/ground/ground.sha256'), 'utf8');
+
 const MAPLIBRE = /node_modules[\\/]maplibre-gl[\\/]/;
 const STYLESHEET = /\.css(\?|$)/;
 /** The map screen's map, a chunk of its own beside the shell (`MainDisplay`). */
@@ -110,6 +125,13 @@ function sharedWithAPlace(id: string, graph: ModuleGraph): boolean {
 }
 
 export default defineConfig({
+  define: {
+    __GROUND_SUMS__: JSON.stringify({
+      names: sumOf(NAMES_SUMS, 'names.mbtiles'),
+      light: sumOf(RELIEF_SUMS, 'light.mbtiles'),
+      dark: sumOf(RELIEF_SUMS, 'dark.mbtiles'),
+    }),
+  },
   plugins: [react(), previewCompression(), devServerTitle(), sharedExportsRestart()],
   resolve: {
     alias: {

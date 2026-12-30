@@ -62,6 +62,9 @@ export const LANES = {
     config: [
       'scripts/test-report.mjs',
       'frontend/vite.config.ts',
+      // Read by vite.config.ts: the sums stand in the address of the ground's tiles.
+      'martin/names/names.sha256',
+      'martin/ground/ground.sha256',
       'frontend/src/test/setup.ts',
       'frontend/package.json',
       'frontend/package-lock.json',

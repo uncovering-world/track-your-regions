@@ -100,7 +100,9 @@ export const INPUTS = [
     paths: ['martin/'],
     note:
       "Martin's configuration. The backend unit lane asserts on the tile"
-      + ' sources it publishes, and the smoke and Lighthouse lanes draw them.',
+      + ' sources it publishes, and the smoke and Lighthouse lanes draw them.'
+      + " The web's build reads the sums of the ground's files, which stand in"
+      + " its tiles' address (`sumOf`, `frontend/vite.config.ts`).",
   },
   {
     id: 'scripts',
@@ -526,7 +528,7 @@ export const GATES = [
   { id: 'security:py:bandit', tier: 'check', inputs: ['python', 'db-python', 'martin-python'], command: ['npm', 'run', 'security:py:bandit'], job: 'check', setup: 'python', config: ['scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },
   { id: 'security:py:deps', tier: 'check', inputs: ['python', 'db-python', 'martin-python', 'db-image'], command: ['npm', 'run', 'security:py:deps'], job: 'check', setup: 'python', uncached: ADVISORIES, config: ['scripts/audit-python.sh', 'scripts/lock-python.sh', 'scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },
   { id: 'test:backend', tier: 'test', inputs: ['backend', 'web', 'shared', 'database', 'tiles', 'scripts', 'compose', 'coverage', 'gold'], command: ['node', 'scripts/test-report.mjs', 'backend-unit'], job: 'test', setup: 'node', config: ['.github/workflows/ci.yml', 'docs/tech/gates.md', 'package.json'] },
-  { id: 'test:frontend', tier: 'test', inputs: ['web', 'shared', 'runners', 'compose'], command: ['node', 'scripts/test-report.mjs', 'frontend-unit'], job: 'test', setup: 'node' },
+  { id: 'test:frontend', tier: 'test', inputs: ['web', 'shared', 'runners', 'compose', 'tiles'], command: ['node', 'scripts/test-report.mjs', 'frontend-unit'], job: 'test', setup: 'node' },
   { id: 'test:py', tier: 'test', inputs: ['python', 'db-python'], command: ['npm', 'run', 'test:py'], job: 'python-tests', setup: 'python', config: ['scripts/require-py-tools.sh', 'scripts/require-python-312.sh'] },
   // The Node scan is pointed at the whole checkout, and its rule packs
   // (`p/default`, `p/owasp-top-ten`, `p/secrets`) carry Python rules, so
@@ -538,7 +540,7 @@ export const GATES = [
   { id: 'security:image', tier: 'scan', inputs: ['python', 'docker', 'db-image'], command: ['npm', 'run', 'security:image'], job: 'trivy', setup: 'docker', uncached: VULNERABILITY_DATABASE, config: ['scripts/scan-image.sh'] },
   // The stack tier is printed and never spawned, so this one line is two
   // commands: it is what a person types, not an argv the runner passes on.
-  { id: 'build', tier: 'stack', inputs: ['backend', 'web', 'shared'], command: ['npm', 'run', 'build', '&&', 'npm', '--prefix', 'frontend', 'run', 'size'], job: 'build', setup: 'node' },
+  { id: 'build', tier: 'stack', inputs: ['backend', 'web', 'shared', 'tiles'], command: ['npm', 'run', 'build', '&&', 'npm', '--prefix', 'frontend', 'run', 'size'], job: 'build', setup: 'node' },
   { id: 'test:e2e:smoke', tier: 'stack', inputs: ['backend', 'web', 'shared', 'database', 'tiles', 'runners', 'compose'], command: ['npm', 'run', 'test:e2e:smoke'], job: 'smoke', setup: 'docker' },
   // The database-backed backend specs (#522): the ones that need a real
   // Postgres, by the criterion in docs/tech/development-guide.md § Tests that

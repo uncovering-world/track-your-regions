@@ -282,6 +282,9 @@ services:
       # image, so an edit reaches Vite's watcher the way ./frontend/src does,
       # its exports map included (#1706, the backend's mount above).
       - ./packages/shared:/packages/shared:ro,z
+      # The sums of the ground's tiles, which stand in their address (`sumOf`,
+      # frontend/vite.config.ts).
+      - ./martin:/martin:ro,z
       # The unit lane's container shape runs Vitest here, and its include list
       # reaches perf/ and tests/ as well as src/. Their report-parser specs
       # import the parsers from the repository's own scripts/ (`../../scripts/`),
