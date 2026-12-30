@@ -277,11 +277,16 @@ describe('requests-except', () => {
 });
 
 describe('gotRateLimited', () => {
-  const answered = (...codes) => ({ audits: { 'network-requests': { details: { items: codes.map((statusCode) => ({ statusCode })) } } } });
+  const from = (url, ...codes) => ({ audits: { 'network-requests': { details: { items: codes.map((statusCode) => ({ url, statusCode })) } } } });
+  const answered = (...codes) => from('http://localhost:3001/api/experiences/21796', ...codes);
 
   it('tells a page the backend turned away from one a visitor merely may not read all of', () => {
     expect(gotRateLimited(answered(200, 429))).toBe(true);
     expect(gotRateLimited(answered(200, 401, 404, -1))).toBe(false);
     expect(gotRateLimited({})).toBe(false);
+  });
+
+  it('leaves out a picture whose own host refused it', () => {
+    expect(gotRateLimited(from('https://commons.wikimedia.org/wiki/Special:FilePath/Prado.jpg', 429))).toBe(false);
   });
 });
