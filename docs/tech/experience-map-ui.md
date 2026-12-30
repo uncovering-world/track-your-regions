@@ -202,7 +202,7 @@ asks for nothing new, and a place the list shows always has its pins. See `docs/
 rule itself.
 
 **As of a past year** (#2653, mock V4). A moved place's card offers a year of its own, the last year the place stood at its old site all year ("See it in 2009", `PastSitesLine`, #3044), which sets the same setting and flies to the old site, only where the open region's list as of that year still draws the place (`useSeeInYear`). A signed-in traveller sets *Places as of: Today ▾* above
-the list of places, where *More choices* → *As of a past year* opens it and a year set keeps it
+the list of places, where *More choices* → *As of a past year* opens it and a year set keeps it, as does *Back to today* after it
 (`PlaceFilters`): `PastYearControl` (`components/shared/`) over one setting for
 the tab (`pastYear.ts`, a module store read with `usePastYear`). The list, its counts,
 the counts on the region rows (`useKindCounts`) and the map follow it, and the visits do not change. Its menu holds

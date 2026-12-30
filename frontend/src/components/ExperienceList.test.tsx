@@ -457,7 +457,12 @@ describe('choosing what to list', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Only those on the map' }));
     expect(listed()).toEqual([1]);
 
-    choose(/More/, /Find by name/);
+    // The menu gives the focus back to its button as it closes, on every pick; the words belong to the field.
+    for (let pick = 0; pick < 2; pick++) {
+      screen.getByRole('button', { name: /More/ }).focus();
+      choose(/More/, /Find by name/);
+      expect(screen.getByRole('textbox', { name: 'Find by name' })).toHaveFocus();
+    }
     fireEvent.change(screen.getByRole('textbox', { name: 'Find by name' }), { target: { value: 'karls' } });
     expect(listed()).toEqual([3]);
     expect(screen.getByText('1 place found')).toBeVisible();
