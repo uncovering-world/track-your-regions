@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import type { LayerProps } from 'react-map-gl/maplibre';
 import { buildExtentData, extentCasingLayer, extentFillLayer, extentLineLayer, EMPTY_FC } from './layers';
-import { groundFillLayer, groundSelectedCasingLayer, groundSelectedEdgeLayer } from './groundLayers';
+import { groundFillLayer, groundSelectedCasingLayer, groundSelectedEdgeLayer, OPEN_TONE } from './groundLayers';
 
 const POLYGON: GeoJSON.Geometry = {
   type: 'Polygon',
@@ -45,9 +45,10 @@ describe('the extent layers', () => {
     for (const key of ['line-color', 'line-width'] as const) {
       expect(spec(extentCasingLayer).paint?.[key]).toBe(groundSelectedCasingLayer.paint?.[key]);
     }
-    expect(JSON.stringify(groundFillLayer.paint?.['fill-opacity'])).toContain(`["==",["get","selected"],true],${spec(extentFillLayer).paint?.['fill-opacity']}`);
+    expect(JSON.stringify(groundFillLayer.paint?.['fill-opacity'])).toContain(`["==",["get","selected"],true],${OPEN_TONE}`);
+    expect(spec(extentFillLayer).paint?.['fill-opacity']).toEqual(['case', ['has', 'name'], OPEN_TONE, OPEN_TONE]);
     // Under 30%, at which the basemap's own names stopped being readable inside Pompeii.
-    expect(spec(extentFillLayer).paint?.['fill-opacity']).toBeLessThan(0.3);
+    expect(OPEN_TONE).toBeLessThan(0.3);
   });
 
   it('reads from the extent source and from nothing else', () => {

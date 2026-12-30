@@ -180,10 +180,3 @@ const atlas = (mode: 'light' | 'dark') => {
 
 /** The traveller's map in each theme; the visited regions and the pins go over it. */
 export const ATLAS_MAP_STYLES = { light: atlas('light'), dark: atlas('dark') };
-
-/**
- * One value for every name, written as if each had its own. MapLibre prepares a drawing program for every
- * pattern of values a layer's paint takes from its features, over a tenth of a second each without a video
- * card. The names of regions, seas and towns keep to one pattern, and are drawn with one program.
- */
-export const ofEachName = (value: string | number): ExpressionSpecification => ['case', ['has', 'name'], value, value] as ExpressionSpecification;

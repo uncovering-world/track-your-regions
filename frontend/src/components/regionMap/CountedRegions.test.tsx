@@ -23,7 +23,7 @@ describe('a visited region the open level does not draw', () => {
     for (const overShading of [true, false]) {
       const hull = draw(overShading).find(({ id }) => id === 'counted-region-hull')!;
       const own = (hullFillPaint(overShading ? undefined : 1)!['fill-opacity'] as unknown[])[2];
-      expect(hull.paint).toEqual({ 'fill-color': MAP.light.been, 'fill-opacity': own });
+      expect(hull.paint).toEqual({ 'fill-antialias': false, 'fill-color': MAP.light.been, 'fill-opacity': own });
     }
   });
 

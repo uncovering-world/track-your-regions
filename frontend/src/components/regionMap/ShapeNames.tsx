@@ -8,7 +8,8 @@ import { useMemo } from 'react';
 import { Layer, Source } from 'react-map-gl/maplibre';
 import type { ExpressionSpecification, LineLayerSpecification, SymbolLayerSpecification } from 'maplibre-gl';
 import { useTheme } from '@mui/material/styles';
-import { FAR_NAMES_TO, groundTiles, HEAT_SLOT, NAMES_SLOT, ofEachName, STREETS_FROM, WATER_FACE } from '../../constants/atlasStyle';
+import { FAR_NAMES_TO, groundTiles, HEAT_SLOT, NAMES_SLOT, STREETS_FROM, WATER_FACE } from '../../constants/atlasStyle';
+import { ofEach } from '../../constants/paintPattern';
 import { MAP } from '../../theme/tokens';
 import { FarTowns } from './FarTowns';
 import { type Middle, cos, facingFrom, useMiddle, useBeenNear } from './middle';
@@ -51,7 +52,7 @@ export function shapeNames(mode: keyof typeof MAP, [lng, lat]: Middle, of: 'wate
     paint: {
       'text-opacity': ['interpolate', ['linear'], ['zoom'], ...dawning] as unknown as ExpressionSpecification,
       'text-color': ['match', ['get', 'kind'], 'relief', c.shape, c.water],
-      'text-halo-color': ofEachName(c.halo), 'text-halo-width': 1, 'text-halo-blur': 0.8,
+      'text-halo-color': ofEach(c.halo), 'text-halo-width': 1, 'text-halo-blur': 0.8,
     },
   };
 }
