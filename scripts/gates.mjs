@@ -100,7 +100,9 @@ export const INPUTS = [
     paths: ['martin/'],
     note:
       "Martin's configuration. The backend unit lane asserts on the tile"
-      + ' sources it publishes, and the smoke and Lighthouse lanes draw them.',
+      + ' sources it publishes, and the smoke and Lighthouse lanes draw them.'
+      + " The web's build reads the sums of the ground's files, which stand in"
+      + " its tiles' address (`sumOf`, `frontend/vite.config.ts`).",
   },
   {
     id: 'scripts',
@@ -538,7 +540,7 @@ export const GATES = [
   { id: 'security:image', tier: 'scan', inputs: ['python', 'docker', 'db-image'], command: ['npm', 'run', 'security:image'], job: 'trivy', setup: 'docker', uncached: VULNERABILITY_DATABASE, config: ['scripts/scan-image.sh'] },
   // The stack tier is printed and never spawned, so this one line is two
   // commands: it is what a person types, not an argv the runner passes on.
-  { id: 'build', tier: 'stack', inputs: ['backend', 'web', 'shared'], command: ['npm', 'run', 'build', '&&', 'npm', '--prefix', 'frontend', 'run', 'size'], job: 'build', setup: 'node' },
+  { id: 'build', tier: 'stack', inputs: ['backend', 'web', 'shared', 'tiles'], command: ['npm', 'run', 'build', '&&', 'npm', '--prefix', 'frontend', 'run', 'size'], job: 'build', setup: 'node' },
   { id: 'test:e2e:smoke', tier: 'stack', inputs: ['backend', 'web', 'shared', 'database', 'tiles', 'runners', 'compose'], command: ['npm', 'run', 'test:e2e:smoke'], job: 'smoke', setup: 'docker' },
   // The database-backed backend specs (#522): the ones that need a real
   // Postgres, by the criterion in docs/tech/development-guide.md § Tests that

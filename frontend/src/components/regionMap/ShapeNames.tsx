@@ -8,8 +8,7 @@ import { useMemo } from 'react';
 import { Layer, Source } from 'react-map-gl/maplibre';
 import type { ExpressionSpecification, LineLayerSpecification, SymbolLayerSpecification } from 'maplibre-gl';
 import { useTheme } from '@mui/material/styles';
-import { MARTIN_URL } from '../../api/fetchUtils';
-import { FAR_NAMES_TO, HEAT_SLOT, NAMES_SLOT, ofEachName, STREETS_FROM, WATER_FACE } from '../../constants/atlasStyle';
+import { FAR_NAMES_TO, groundTiles, HEAT_SLOT, NAMES_SLOT, ofEachName, STREETS_FROM, WATER_FACE } from '../../constants/atlasStyle';
 import { MAP } from '../../theme/tokens';
 import { FarTowns } from './FarTowns';
 import { type Middle, cos, facingFrom, useMiddle, useBeenNear } from './middle';
@@ -100,7 +99,7 @@ export function ShapeNames({ parentId }: { parentId?: number | null }) {
   const towns = useGreatTowns(cities.length > 0);
   const named = useMemo(() => namedFrom(cities, middle, towns), [cities, middle, towns]);
   return (
-    <Source id="shape-names" type="vector" tiles={[`${MARTIN_URL}/ground-names/{z}/{x}/{y}`]} maxzoom={NAMES_TO}>
+    <Source id="shape-names" type="vector" tiles={[groundTiles('names')]} maxzoom={NAMES_TO}>
       {waterLines(mode).map(layer => <Layer key={layer.id} {...layer} beforeId={HEAT_SLOT} />)}
       {hasShapes && <Layer {...shapeNames(mode, middle, 'land')} beforeId={NAMES_SLOT} />}
       {hasShapes && <Layer {...shapeNames(mode, middle, 'water')} beforeId={NAMES_SLOT} />}

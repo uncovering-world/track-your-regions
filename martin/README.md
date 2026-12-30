@@ -179,6 +179,11 @@ malformed values.
 | `/ground-dark/{z}/{x}/{y}` | `ground/dark.mbtiles` | The same for the dark theme |
 | `/ground-names/{z}/{x}/{y}` | `ground/names.mbtiles` | Names of seas, rivers, lakes, mountains, deserts and towns, and from zoom 5 the coasts, the lakes' edges and the rivers, as vector tiles |
 
+The map asks for each with `?v=` and the first letters of the file's published sum (`groundTiles`,
+`frontend/src/constants/atlasStyle.ts`; the build reads the sums, `sumOf` in `frontend/vite.config.ts`).
+Martin lets a browser draw a tile it holds before it asks for a newer one, so with one address for every
+release a returning visitor would see a map pieced together from two.
+
 The relief is 512-pixel WebP tiles, and the names are vector tiles, both of zooms 0 to 7; MapLibre
 draws the last of them larger beyond that (ADR-0315). From zoom 6 the relief holds no line, since the
 water's edges and the rivers are lines of the names' file there (ADR-0346). They hold public data only: ETOPO 2022 (NOAA, CC0), Natural Earth (public domain) and, for the spelling of some towns, OpenStreetMap (ODbL).
@@ -195,7 +200,7 @@ published only when the names differ from those in use (`names.py same`).
 The towns are Natural Earth's too, each from the zoom its size asks for, or the sooner one Natural Earth gives a
 capital or a lone town. A port states the corner where its name lies on the water (`sea`), read off the coasts. `spellings.json` holds the names
 OpenStreetMap writes otherwise ("New York" for "New York City"), since from zoom 8 the street tiles name the same
-towns. `spellings.py` asks for them anew. It is run by hand when a town has been renamed, and no workflow runs it.
+towns. A name OpenStreetMap writes in two languages at once ("Tàttari/Sassari") is left as Natural Earth has it. `spellings.py` asks for them anew. It is run by hand when a town has been renamed, and no workflow runs it.
 
 The files of the relief are 164 MB and are not in the repository, which holds how they are made, in `ground/`:
 
