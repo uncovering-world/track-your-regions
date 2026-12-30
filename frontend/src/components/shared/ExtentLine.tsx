@@ -7,7 +7,9 @@
  * "© OpenStreetMap contributors", visible without interaction, near the thing
  * it produced. So the extent and its credit are one line that renders together
  * or not at all: a credit beside nothing credits nobody, which is the same rule
- * `ImageCreditLine` follows under a picture that failed to load.
+ * `ImageCreditLine` follows under a picture that failed to load. An outline a
+ * curator took from a Commons map file carries that file's credit instead
+ * (`OutlineCredit`, ADR-0354).
  *
  * The map's own attribution corner already carries OpenStreetMap through the
  * basemap, and this is deliberately not that: the corner credits the tiles, and
@@ -18,7 +20,8 @@
  */
 
 import { Typography } from '@mui/material';
-import { OsmCreditLink } from './OsmCreditLink';
+import type { CommonsOutline } from '@tyr/shared/outlineCredits';
+import { OutlineCredit } from './OutlineCredit';
 
 /**
  * The area as a traveller would say it: hectares up to a square kilometre,
@@ -46,13 +49,17 @@ export function extentLabel(areaKm2: number): string {
   return `${Number(oneDecimal) < 10 ? oneDecimal : Math.round(amount)} ${unit}`;
 }
 
-export function ExtentLine({ areaKm2 }: { areaKm2: number | null | undefined }) {
+export function ExtentLine({ areaKm2, commons }: {
+  areaKm2: number | null | undefined;
+  /** The Commons file the outline is from; none for OpenStreetMap's. */
+  commons?: CommonsOutline | null;
+}) {
   // No extent, no line — and so no credit standing beside nothing.
   if (areaKm2 == null || areaKm2 <= 0) return null;
   return (
     <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5 }}>
       {`Extent ${extentLabel(areaKm2)} · `}
-      <OsmCreditLink />
+      <OutlineCredit commons={commons} />
     </Typography>
   );
 }

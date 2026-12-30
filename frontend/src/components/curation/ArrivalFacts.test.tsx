@@ -43,4 +43,11 @@ describe("an arrival's location row", () => {
     render(<PlaceFacts item={{ ...BELLECOUR, pin_from: 'line' }} why={null} />);
     expect(screen.getByText('its line · © OpenStreetMap contributors')).toBeInTheDocument();
   });
+
+  it("credits the pin of an outline from Commons to its file, never to OpenStreetMap", () => {
+    const item = { ...BELLECOUR, pin_from: 'outline' as const, pin_commons: { file: 'Data:Bellecour.map', licence: 'CC-BY-4.0' } };
+    render(<PlaceFacts item={item} why={null} />);
+    expect(screen.getByText(/^its outline/)).toHaveTextContent('its outline · Wikimedia Commons, Data:Bellecour.map, CC BY 4.0');
+    expect(screen.queryByText(/OpenStreetMap/)).not.toBeInTheDocument();
+  });
 });

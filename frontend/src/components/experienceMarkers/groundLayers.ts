@@ -366,6 +366,8 @@ export function buildGroundFeatures(
         been: isBeen(place.placeId),
         shape: place.ground.shape,
         fromZoom: place.ground.shape_min_zoom,
+        // The Commons file an outline is from, for its credit (`GroundCredit`); none on OpenStreetMap's.
+        ...(place.ground.commons ? { commonsFile: place.ground.commons.file, commonsLicence: place.ground.commons.licence } : {}),
         selected: isSelected(place),
         size: groundSize(place.ground.geometry),
       },

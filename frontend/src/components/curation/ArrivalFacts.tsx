@@ -25,6 +25,7 @@ import { queryKeys } from '../../api/queryKeys';
 import { crowdedPlaceUrl } from '../../utils/appUrl';
 import { kindWithType, typeNoun } from '../../utils/experienceTypes';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
+import { OutlineCredit } from '../shared/OutlineCredit';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 import { circleLine } from './crowding/crowdingWords';
 import { HelpHint } from './HelpHint';
@@ -122,12 +123,19 @@ function Where({ item, onMap }: { item: ReviewQueueItem; onMap: () => void }) {
 }
 
 /**
- * Whose point the location row shows: the ground's, OpenStreetMap's, where the place's own outline
+ * Whose point the location row shows: the ground's, OpenStreetMap's or a Commons file's, where the place's own outline
  * or line took its coordinate (ADR-0235); else the catalogue's where another kind may have brought it
  * or a curator pinned it; else this record's, Wikidata's.
  */
 function WhereFrom({ item }: { item: ReviewQueueItem }) {
-  if (item.pin_from) return <Box component="span" sx={SMALL}>{`its ${item.pin_from} · © OpenStreetMap contributors`}</Box>;
+  if (item.pin_from) {
+    return (
+      <Box component="span" sx={SMALL}>
+        {`its ${item.pin_from} · ${item.pin_commons ? '' : '© OpenStreetMap contributors'}`}
+        {item.pin_commons && <OutlineCredit commons={item.pin_commons} />}
+      </Box>
+    );
+  }
   if ((item.seen_in ?? []).length > 0) return <Box component="span" sx={SMALL}>the catalogue</Box>;
   return <WikidataSource item={item.external_id} property="P625" words="coordinates" />;
 }

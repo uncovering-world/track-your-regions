@@ -17,7 +17,7 @@ const LISTED = THIRD_PARTIES.flatMap(({ hosts }) => hosts);
  */
 const ONLY_LINKED = [
   'artlibre.org', 'cloudless.eox.at', 'creativecommons.org', 'data.unesco.org', 'en.wikipedia.org', 'en.wikivoyage.org',
-  'github.com', 'maplibre.org', 'maps.apple.com', 'openfreemap.org', 'whc.unesco.org', 'www.google.com', 'www.openmaptiles.org', 'www.openstreetmap.org', 'www.wikidata.org',
+  'github.com', 'maplibre.org', 'maps.apple.com', 'opendatacommons.org', 'openfreemap.org', 'whc.unesco.org', 'www.google.com', 'www.govdata.de', 'www.openmaptiles.org', 'www.openstreetmap.org', 'www.wikidata.org',
 ];
 
 /**
