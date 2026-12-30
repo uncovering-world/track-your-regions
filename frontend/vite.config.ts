@@ -77,8 +77,8 @@ const MAPLIBRE = /node_modules[\\/]maplibre-gl[\\/]/;
 const STYLESHEET = /\.css(\?|$)/;
 /** The map screen's map, a chunk of its own beside the shell (`MainDisplay`). */
 const REGION_MAP = /[\\/]components[\\/]RegionMapVT\.tsx$/;
-/** The circles of the towns, which only the map asks for, once it is there: what the two share is the map's own. */
-const TOWN_CIRCLES = /[\\/]experienceMarkers[\\/]TownCircles\.tsx$/;
+/** The circles of the towns and the photographs by the streets, which only the map asks for, once it is there: what they share with it is the map's own. */
+const LATER_ON_THE_MAP = /[\\/]experienceMarkers[\\/](?:TownCircles|PlacePhotos)\.tsx$/;
 /** The page of an open place, code of its own that is fetched once a region is open (`placePageAhead`). */
 const OPEN_PLACE = /[\\/]place[\\/]OpenPlace\.tsx$/;
 /**
@@ -116,7 +116,7 @@ function askedForBy(id: string, graph: ModuleGraph): { module: string; isEntry: 
 
 /** Whether the map screen's map and another screen, the shell included, both import the module. */
 function sharedWithTheMap(id: string, graph: ModuleGraph): boolean {
-  const by = askedForBy(id, graph).filter(one => !TOWN_CIRCLES.test(one.module));
+  const by = askedForBy(id, graph).filter(one => !LATER_ON_THE_MAP.test(one.module));
   return by.length > 1 && by.some(one => REGION_MAP.test(one.module));
 }
 
