@@ -5,8 +5,10 @@ import { MemoryRouter, useLocation, useNavigate, useNavigationType } from 'react
 import type { ReactNode } from 'react';
 import type { Region } from '../types';
 
-const { mockFetchRegionAncestors, mockFetchWorldViews, authState } = vi.hoisted(() => ({
+const { mockFetchRegionAncestors, mockFetchSubregions, mockFetchPlaces, mockFetchWorldViews, authState } = vi.hoisted(() => ({
   mockFetchRegionAncestors: vi.fn(),
+  mockFetchSubregions: vi.fn(),
+  mockFetchPlaces: vi.fn(),
   mockFetchWorldViews: vi.fn(),
   authState: { isLoading: false, isAdmin: false, user: null as { id: number } | null },
 }));
@@ -18,6 +20,9 @@ vi.mock('../api', () => ({
   fetchRegionAncestors: mockFetchRegionAncestors,
 }));
 
+vi.mock('../api/regions', () => ({ fetchSubregions: mockFetchSubregions }));
+vi.mock('../api/experiences', () => ({ fetchExperiencesByRegion: mockFetchPlaces, fetchPastRegionList: vi.fn() }));
+
 const WV5 = { id: 5, name: 'Administrative', isDefault: false, isPublic: true };
 const WV7 = { id: 7, name: 'Cultural Regions', isDefault: false, isPublic: true };
 
@@ -28,7 +33,7 @@ vi.mock('./useAuth', () => ({
 import { NavigationProvider, useNavigation } from './useNavigation';
 
 function makeWrapper(entry = '/wv/5') {
-  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1, retryDelay: 0 } } });
   return function Wrapper({ children }: { children: ReactNode }) {
     return (
       <MemoryRouter initialEntries={[entry]}>
@@ -64,6 +69,8 @@ describe('useNavigation — completing a region selected from the map', () => {
   beforeEach(() => {
     mockFetchRegionAncestors.mockReset();
     mockFetchRegionAncestors.mockResolvedValue([EUROPE, MALTA]);
+    mockFetchSubregions.mockReset().mockResolvedValue([]);
+    mockFetchPlaces.mockReset().mockResolvedValue({ experiences: [], total: 0 });
     mockFetchWorldViews.mockReset();
     mockFetchWorldViews.mockResolvedValue([WV5]);
     authState.isLoading = false;
@@ -154,6 +161,8 @@ describe('useNavigation — the region the address names', () => {
   beforeEach(() => {
     mockFetchRegionAncestors.mockReset();
     mockFetchRegionAncestors.mockResolvedValue([EUROPE, MALTA]);
+    mockFetchSubregions.mockReset().mockResolvedValue([]);
+    mockFetchPlaces.mockReset().mockResolvedValue({ experiences: [], total: 0 });
     mockFetchWorldViews.mockReset();
     mockFetchWorldViews.mockResolvedValue([WV5]);
     authState.isLoading = false;
@@ -184,6 +193,23 @@ describe('useNavigation — the region the address names', () => {
     expect(mockFetchRegionAncestors).toHaveBeenCalledExactlyOnceWith(7100);
   });
 
+  it('asks for the regions inside and the places while the region itself is still being read', async () => {
+    mockFetchRegionAncestors.mockReturnValue(new Promise(() => {}));
+    const { result } = renderAt('/wv/5/r/7100');
+
+    await waitFor(() => expect(mockFetchPlaces).toHaveBeenCalledExactlyOnceWith(7100, expect.anything()));
+    expect(mockFetchSubregions).toHaveBeenCalledExactlyOnceWith(7100);
+    expect(result.current.nav.selectedRegion).toBeNull();
+  });
+
+  it('tries a read asked for ahead again when the network drops it, for the list that waits on it', async () => {
+    mockFetchRegionAncestors.mockReturnValue(new Promise(() => {}));
+    mockFetchSubregions.mockRejectedValueOnce(new Error('network'));
+    renderAt('/wv/5/r/7100');
+
+    await waitFor(() => expect(mockFetchSubregions).toHaveBeenCalledTimes(2));
+  });
+
   it('brings the slug up to date in place once the name is known', async () => {
     // Ids decide, slugs decorate: a link made before a rename, or with a slug
     // typed by hand, still opens the region — and the address bar is corrected
@@ -204,6 +230,8 @@ describe('useNavigation — the region the address names', () => {
 
     await new Promise(resolve => setTimeout(resolve, 30));
     expect(mockFetchRegionAncestors).not.toHaveBeenCalled();
+    expect(mockFetchSubregions).not.toHaveBeenCalled();
+    expect(mockFetchPlaces).not.toHaveBeenCalled();
 
     authState.isLoading = false;
     rerender();
