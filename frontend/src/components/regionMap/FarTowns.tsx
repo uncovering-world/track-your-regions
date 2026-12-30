@@ -29,7 +29,8 @@ export function townRing(ink: string, land: string): ImageData | null {
   const canvas = document.createElement('canvas');
   canvas.width = RING * FINE;
   canvas.height = RING * FINE;
-  const pen = canvas.getContext('2d');
+  // Read back at once, so it is drawn without the graphics chip: from there the reading takes a phone 50 ms.
+  const pen = canvas.getContext('2d', { willReadFrequently: true });
   if (!pen) return null;
   pen.scale(FINE, FINE);
   pen.arc(RING / 2, RING / 2, 2.6, 0, 2 * Math.PI);
