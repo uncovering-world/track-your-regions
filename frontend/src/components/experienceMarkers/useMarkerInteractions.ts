@@ -153,7 +153,7 @@ export function useMarkerInteractions({
       setHoverPreview(null);
     };
 
-    // Hover and click read the same feature, the topmost under the pointer,
+    // Hover and click read the same feature, the one that answers there,
     // through `markerUnderPointer` (#1916): where the selected object's dot
     // lies over another place's pin, a click opens what the hover card names.
     const onMarkerClick = (e: maplibregl.MapMouseEvent) => {
@@ -286,7 +286,7 @@ export function useMarkerInteractions({
     };
 
     // One move handler for the pins and the dots alike: registered per layer,
-    // so a move over either calls it, and it answers for whatever is topmost —
+    // so a move over either calls it, and it answers for whatever is meant there —
     // which is what keeps the order the layers were registered in out of what
     // the card names where a dot and a pin overlap.
     const onPointerMove = (e: maplibregl.MapMouseEvent) => {
@@ -304,7 +304,6 @@ export function useMarkerInteractions({
 
     /**
      * What is under a point, in the same key space as `mapCurrentHoveredKey`.
-     * Topmost feature wins, which is the one the reader sees.
      */
     const hoverKeyAt = (point: maplibregl.Point): string | null =>
       hoverKeyOf(markerUnderPointer(map, point)) ?? groundHoverKey(groundsUnderPointer(map, point));

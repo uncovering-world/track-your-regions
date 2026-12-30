@@ -4,7 +4,7 @@ import type { MapRef } from 'react-map-gl/maplibre';
 import type { MapGeoJSONFeature } from 'maplibre-gl';
 import type { Experience } from '../../api/experiences';
 import type { MarkerData } from './buildMarkers';
-import { LAYER_HIGHLIGHT_POINT, LAYER_MARKERS } from './scene';
+import { LAYER_HIGHLIGHT_POINT, LAYER_MARKERS, MARKER_LAYERS } from './scene';
 import { useMarkerInteractions } from './useMarkerInteractions';
 
 /**
@@ -93,7 +93,7 @@ describe('useMarkerInteractions', () => {
 
   it("names the dot's place on hover and keeps it on click where the dot covers a pin", () => {
     const { emit } = mount(() => [serapeumDot, pillarPin]);
-    emit('mousemove', LAYER_MARKERS, event);
+    emit('mousemove', MARKER_LAYERS[0], event);
     expect(setHoveredFromMarker).toHaveBeenCalledWith(13926, 501);
     expect(setHoverPreview).toHaveBeenCalledWith(expect.objectContaining({
       experienceId: 13926, experienceName: 'Serapeum of Alexandria', subtitle: 'temple in Alexandria', locationId: 501,
@@ -106,12 +106,12 @@ describe('useMarkerInteractions', () => {
   it('rings nothing for the move a browser makes up after a tap, and still opens the place', () => {
     const { emit } = mount(() => [pillarPin]);
     document.body.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'touch' }));
-    emit('mousemove', LAYER_MARKERS, event);
+    emit('mousemove', MARKER_LAYERS[0], event);
     expect(setHoverData).not.toHaveBeenCalledWith(expect.objectContaining({ features: [expect.anything()] }));
     emit('click', undefined, event);
     expect(toggleSelectedExperience).toHaveBeenCalledWith(11671);
     document.body.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
-    emit('mousemove', LAYER_MARKERS, event);
+    emit('mousemove', MARKER_LAYERS[0], event);
     expect(setHoverData).toHaveBeenLastCalledWith(expect.objectContaining({ features: [expect.anything()] }));
   });
 
@@ -137,7 +137,7 @@ describe('useMarkerInteractions', () => {
 
     const closure = { until: null, why: null };
     const pin = mount(() => [pillarPin], [{ ...markers[0], experience: { ...pillar, closure } }]);
-    pin.emit('mousemove', LAYER_MARKERS, event);
+    pin.emit('mousemove', MARKER_LAYERS[0], event);
     expect(setHoverPreview).toHaveBeenLastCalledWith(expect.objectContaining({ experienceId: 11671, marks: expect.objectContaining({ closure }) }));
   });
 
@@ -162,7 +162,7 @@ describe('useMarkerInteractions', () => {
       id: '1581:901', experienceId: 1581, experienceIds: [1581], locationId: 901, experience: maman,
       longitude: BILBAO[0], latitude: BILBAO[1], locationName: 'Bilbao', words: { title: 'Maman', under: 'Bilbao', isPart: false },
     }]);
-    emit('mousemove', LAYER_MARKERS, event);
+    emit('mousemove', MARKER_LAYERS[0], event);
     expect(setHoverPreview).toHaveBeenCalledWith(expect.objectContaining({
       experienceId: 1581, experienceName: 'Maman', locationName: 'Bilbao', castGroup: true,
     }));
@@ -177,7 +177,7 @@ describe('useMarkerInteractions', () => {
       id: '22069-22878', experienceId: 22069, experienceIds: [22069], locationId: 22878, experience: sisters,
       longitude: KUDRINSKAYA[0], latitude: KUDRINSKAYA[1], locationName: words.title, words,
     }]);
-    emit('mousemove', LAYER_MARKERS, event);
+    emit('mousemove', MARKER_LAYERS[0], event);
     expect(setHoverPreview).toHaveBeenCalledWith(expect.objectContaining({ words }));
     expect(setHoverPreview.mock.lastCall?.[0]).not.toHaveProperty('subtitle');
   });
@@ -204,7 +204,7 @@ describe('useMarkerInteractions', () => {
 
   it('does nothing over empty map', () => {
     const { emit } = mount(() => []);
-    emit('mousemove', LAYER_MARKERS, event);
+    emit('mousemove', MARKER_LAYERS[0], event);
     emit('click', undefined, event);
     expect(setHoverPreview).not.toHaveBeenCalled();
     expect(openPart).not.toHaveBeenCalled();

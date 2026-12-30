@@ -3,7 +3,7 @@
  * sources (`experienceMarkers/layers.ts`), the heat below `HEATMAP_MAX_ZOOM` and the pin
  * fading in across the same band, spread with only their id and their source changed: a
  * question's colour rides on the feature as a kind's does there (#814), and the paint is
- * shared rather than restated. The count badge is this map's own: it counts the questions
+ * shared rather than restated, all but the pin's size. The count badge is this map's own: it counts the questions
  * a place holds.
  *
  * The open question's place has a source of its own, without the fade: it is drawn as
@@ -36,8 +36,14 @@ export const questionHeatLayer: HeatmapLayerProps = {
   ...heatmapLayer, id: 'review-questions-heat', source: SOURCE_QUESTIONS,
 };
 
+/** Drawn at the size a pointer finds, since a click here is read off the pin itself and not off a reach round it. */
+const PRESSED = {
+  'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 3, 8, 5, 11, 6],
+  'circle-stroke-width': 2,
+} as const satisfies CircleLayerProps['paint'];
+
 export const questionPinLayer: CircleLayerProps = {
-  ...markerLayer, id: LAYER_PIN, source: SOURCE_QUESTIONS,
+  ...markerLayer, id: LAYER_PIN, source: SOURCE_QUESTIONS, paint: { ...markerLayer.paint, ...PRESSED },
 };
 
 /**
@@ -91,7 +97,7 @@ export const selectedRingLayer: CircleLayerProps = {
 };
 
 export const selectedPinLayer: CircleLayerProps = {
-  ...sceneMarkerLayer, id: LAYER_SELECTED_PIN, source: SOURCE_SELECTED,
+  ...sceneMarkerLayer, id: LAYER_SELECTED_PIN, source: SOURCE_SELECTED, paint: { ...sceneMarkerLayer.paint, ...PRESSED },
 };
 
 /**

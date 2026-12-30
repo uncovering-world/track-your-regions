@@ -46,6 +46,7 @@ import type * as maplibregl from 'maplibre-gl';
 import { buildPointHoverData, EMPTY_FC } from './layers';
 import { locationLabel } from '../../utils/locationLabel';
 import { namedApart, wordsOfPart } from './dotWords';
+import { nearestPin } from './markerUnderPointer';
 import { WORLD_MARKER_LAYERS } from './worldPointLayers';
 import { isAnswerablePin } from '../../api/worldPoints';
 import { fetchExperiencePicture, type ExperiencePicture } from '../../api/experiences';
@@ -213,7 +214,7 @@ export function useWorldPointInteractions({
       if (layers.length === 0) return null;
       const features = map.queryRenderedFeatures(at, { layers });
       if (features.length === 0) return null;
-      const point = pointOf(features[0]);
+      const point = pointOf(nearestPin(map, at, features));
       return point ? { point, key: hoverKey(point) } : null;
     };
 

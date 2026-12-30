@@ -35,11 +35,11 @@ describe('the room of a dot among the names', () => {
     expect(held.images.has(layer.layout['icon-image'] as string)).toBe(true);
   });
 
-  it('stands from afar only at the places a country is known for, not at the specks', () => {
+  it('stands from afar only at the full dots, not at the small ones', () => {
     render(<DotRoom source="exp-markers" />);
     const { filter } = featureFilter(drawn.at(-1)!.filter as never, 'layer.filter' as never);
-    const isGiven = (zoom: number, minor: boolean) => filter({ zoom } as never, { type: 1, properties: { minor } } as never);
-    expect([isGiven(5, false), isGiven(5, true), isGiven(STREETS_FROM, true)]).toEqual([true, false, true]);
+    const isGiven = (zoom: number, leads: number) => filter({ zoom } as never, { type: 1, properties: { leads } } as never);
+    expect([isGiven(5, 4), isGiven(5, 12), isGiven(STREETS_FROM, 99)]).toEqual([true, false, true]);
   });
 
   it('ends where streets are named, whose names cannot step aside', () => {

@@ -88,16 +88,13 @@ describe('the layer ids', () => {
     }
   });
 
-  it('names every pin layer this module can draw, so none is left unanswerable', () => {
-    // Derived from the module's exports rather than written out, because the
-    // failure this guards is exactly a layer being added and not listed: the
-    // capped layer was, and in the truncated state it is the only visible pin
-    // layer, so every pin would have fallen through to the region under it.
-    // `useMapInteractions` returns false when nothing listed here is drawn,
-    // which is what lets a click reach the map.
-    const pinLayers = [worldMarkerLayer, worldCappedMarkerLayer]
-      .map(layer => String(asRecord(layer).id));
-    expect([...WORLD_MARKER_LAYERS].sort()).toEqual(pinLayers.sort());
+  it('has the reach of its pins wherever pins are drawn, from the zoom they are drawn at, and nowhere else', () => {
+    // It is all that answers a pointer: without it every pin would fall through to the region under it.
+    const reachOf = (answer: Parameters<typeof worldLayersFor>[0]) =>
+      worldLayersFor(answer).filter(layer => WORLD_MARKER_LAYERS.includes(asRecord(layer).id as never)).map(layer => asRecord(layer).minzoom);
+    expect(reachOf({ detail: 'markers' })).toEqual([MARKER_FADE_START]);
+    expect(reachOf({ detail: 'markers', truncated: true })).toEqual([0]);
+    expect(reachOf({ detail: 'overview', truncated: true })).toEqual([]);
   });
 
   it('names no layer a pointer is never over', () => {
@@ -145,6 +142,7 @@ describe('worldLayersFor', () => {
   const heat = String(asRecord(worldHeatmapLayer).id);
   const pins = String(asRecord(worldMarkerLayer).id);
   const capped = String(asRecord(worldCappedMarkerLayer).id);
+  const [reach] = WORLD_MARKER_LAYERS;
 
   it('draws an overview through the heat alone — its features have no identity to pin', () => {
     expect(ids({ detail: 'overview' })).toEqual([heat]);
@@ -153,11 +151,11 @@ describe('worldLayersFor', () => {
   it('draws a markers answer through the heat and the pins, so the band cross-fades', () => {
     // Both span MARKER_FADE_START → HEATMAP_MAX_ZOOM on purpose; dropping either
     // inside the band makes the handover a cutoff instead of a fade.
-    expect(ids({ detail: 'markers' })).toEqual([heat, pins]);
+    expect(ids({ detail: 'markers' })).toEqual([heat, pins, reach]);
   });
 
   it('replaces the heat with the capped pins when a marker read was capped, never an overview (#3100)', () => {
-    expect(ids({ detail: 'markers', truncated: true })).toEqual([capped, pins]);
+    expect(ids({ detail: 'markers', truncated: true })).toEqual([capped, pins, reach]);
     // The overview's points carry no identity, only their cell's weight, so a pin drawn from one would answer nothing.
     expect(ids({ detail: 'overview', truncated: true })).toEqual([heat]);
   });

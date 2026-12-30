@@ -7,7 +7,7 @@ import type { MarkerData } from './buildMarkers';
 import { LAYER_GROUND_FILL, LAYER_GROUND_LINE, SOURCE_GROUND } from './groundLayers';
 import { groundsUnderPointer, markHoveredGround, wireGroundHover } from './groundPointer';
 import { GroundChooser, GroundPlacesList } from './GroundChooser';
-import { LAYER_HIGHLIGHT_POINT, LAYER_MARKERS, EMPTY_FC } from './scene';
+import { LAYER_HIGHLIGHT_POINT, MARKER_LAYERS, EMPTY_FC } from './scene';
 import { useMarkerInteractions } from './useMarkerInteractions';
 
 /**
@@ -39,7 +39,7 @@ const dotFeature = (coordinates: [number, number]) => ({
   geometry: { type: 'Point', coordinates },
 } as unknown as maplibregl.MapGeoJSONFeature);
 const pinFeature = (experienceId: number, coordinates: [number, number]) => ({
-  layer: { id: LAYER_MARKERS },
+  layer: { id: MARKER_LAYERS[0] },
   properties: { experienceId, locationId: null, experienceName: 'Shah Mosque' },
   geometry: { type: 'Point', coordinates },
 } as unknown as maplibregl.MapGeoJSONFeature);

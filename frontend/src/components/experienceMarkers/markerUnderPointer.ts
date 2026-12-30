@@ -8,8 +8,9 @@
  * city zoom — both gestures answer the dot. A gesture that queried the layers
  * on its own could prefer them differently, which is why neither does.
  *
- * The topmost drawn feature wins, which is the one the reader sees under the
- * pointer. `queryRenderedFeatures` lists what it finds in rendering order, top
+ * A pin answers a little beyond its dot (`sceneReachLayer`), so in a crowd several
+ * may, and the nearest wins. A dot of the selected object wins over them all: it is
+ * what the reader sees under the pointer. `queryRenderedFeatures` lists what it finds in rendering order, top
  * first, when asked across layers at once (`docs/tech/maplibre-patterns.md`
  * § Overlapping interactive layers has the counterpart rule for the region
  * tiles, where the order is settled by a preference instead). A layer the
@@ -47,6 +48,8 @@ export const POINTER_LAYERS = [...MARKER_LAYERS, LAYER_HIGHLIGHT_POINT] as const
 export interface QueryableMap {
   getLayer(id: string): unknown;
   queryRenderedFeatures(point: Point, options: { layers: string[] }): MapGeoJSONFeature[];
+  project(place: [number, number]): { x: number; y: number };
+  unproject(point: Point): { lng: number };
 }
 
 function readFeature(feature: MapGeoJSONFeature): MarkerUnderPointer | null {
@@ -67,8 +70,21 @@ function readFeature(feature: MapGeoJSONFeature): MarkerUnderPointer | null {
   };
 }
 
+/** Of the pins that answer at `point`, the one whose middle is nearest to it. */
+export function nearestPin(map: Pick<QueryableMap, 'project' | 'unproject'>, point: Point, pins: readonly MapGeoJSONFeature[]): MapGeoJSONFeature {
+  if (pins.length === 1) return pins[0];
+  const { lng: pointed } = map.unproject(point);
+  const away = (pin: MapGeoJSONFeature) => {
+    const [lng, lat] = (pin.geometry as GeoJSON.Point).coordinates;
+    // A map turned past 180° still tells a pin by the longitude its place has: Fiji's would be a world away.
+    const at = map.project([lng + 360 * Math.round((pointed - lng) / 360), lat]);
+    return Math.hypot(at.x - point.x, at.y - point.y);
+  };
+  return pins.map(pin => ({ pin, away: away(pin) })).reduce((best, next) => (next.away < best.away ? next : best)).pin;
+}
+
 /**
- * The topmost pin or highlight dot under `point`, or null where there is none —
+ * The highlight dot under `point`, else the nearest pin that answers there, or null where there is none —
  * or where none of the layers is on the map yet.
  */
 export function markerUnderPointer(map: QueryableMap, point: Point): MarkerUnderPointer | null {
@@ -76,7 +92,7 @@ export function markerUnderPointer(map: QueryableMap, point: Point): MarkerUnder
   if (layers.length === 0) return null;
   const under = map.queryRenderedFeatures(point, { layers });
   if (under.length === 0) return null;
-  return readFeature(under[0]);
+  return readFeature(under[0].layer.id === LAYER_HIGHLIGHT_POINT ? under[0] : nearestPin(map, point, under));
 }
 
 /**

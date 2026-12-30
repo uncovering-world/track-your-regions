@@ -30,6 +30,8 @@ function fakeMap() {
     off: vi.fn(),
     getLayer: vi.fn((id: string) => ({ id })),
     queryRenderedFeatures: vi.fn(() => under),
+    project: ([lng, lat]: [number, number]) => ({ x: lng, y: lat }),
+    unproject: ({ x }: { x: number }) => ({ lng: x }),
     getCanvas: () => ({ style: {} as CSSStyleDeclaration }),
   };
   /** Moves the pointer onto `features`, or off every pin with none. */
@@ -102,6 +104,12 @@ describe('useWorldPointInteractions — the hover card picture', () => {
     moveOnto(cologne);
     expect(lastPreview()).toBeNull();
     document.body.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
+  });
+
+  it('names the nearest of the pins that answer, though another lies on top', () => {
+    const moveOnto = mount();
+    moveOnto(tartu, cologne);
+    expect(lastPreview()).toMatchObject({ experienceId: 77 });
   });
 
   it('asks nothing while the pointer only crosses pins', async () => {

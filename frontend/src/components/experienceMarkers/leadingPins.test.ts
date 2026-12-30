@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { MarkerData } from './buildMarkers';
-import { leadingPins } from './leadingPins';
+import { isCrowd, leadingPins, NEVER_LEADS } from './leadingPins';
 
 const pin = (id: number, longitude: number, latitude: number, experienceIds = [id]) =>
   ({ id: `${id}-null`, experienceId: id, experienceIds, locationId: null, longitude, latitude }) as unknown as MarkerData;
@@ -8,55 +8,61 @@ const pin = (id: number, longitude: number, latitude: number, experienceIds = [i
 const COLOSSEUM = pin(1, 12.4922, 41.8902);
 const PANTHEON = pin(2, 12.4769, 41.8986);
 const NURAGHE = pin(3, 8.9912, 39.7058);
-/** A crowd round Milan, which makes the country's list long enough for some to give way. */
+/** A crowd round Milan, which makes the country's list a long one. */
 const MILAN = Array.from({ length: 120 }, (_, i) => pin(100 + i, 9.19 + i * 0.001, 45.46));
 const ITALY = [PANTHEON, COLOSSEUM, NURAGHE, ...MILAN];
 const inOrder = (...pins: MarkerData[]) => pins.map(p => ({ id: p.experienceId }));
+/** The pins drawn full at a zoom. */
+const fullAt = (zoom: number, leads: ReadonlyMap<string, number>) => [...leads].filter(([, from]) => from <= zoom).map(([id]) => id).sort();
 
 describe('leadingPins', () => {
-  it('gives each neighbourhood its best known, and a far corner its own however low it ranks', () => {
-    const leading = leadingPins(ITALY, inOrder(COLOSSEUM, PANTHEON, ...MILAN, NURAGHE));
-    expect([...leading!].sort()).toEqual([COLOSSEUM.id, MILAN[0].id, NURAGHE.id].sort());
+  it('gives each neighbourhood of a country its best known, and a far corner its own however low it ranks', () => {
+    const leads = leadingPins(ITALY, inOrder(COLOSSEUM, PANTHEON, ...MILAN, NURAGHE));
+    expect(fullAt(6, leads)).toEqual([COLOSSEUM.id, MILAN[0].id, NURAGHE.id].sort());
+  });
+
+  it('keeps no two full dots over each other in a town, and a full one full closer by', () => {
+    const leads = leadingPins(ITALY, inOrder(...MILAN, COLOSSEUM, PANTHEON, NURAGHE));
+    // At zoom 12 a thousandth of a degree is 5.8 pixels, so two full dots stand three places of the row apart.
+    const row = fullAt(12, leads).map(id => MILAN.findIndex(held => held.id === id)).filter(at => at >= 0).sort((a, b) => a - b);
+    expect(row.length).toBeGreaterThan(MILAN.length / 5);
+    expect(Math.min(...row.slice(1).map((at, i) => at - row[i]))).toBe(3);
+    expect(fullAt(14, leads)).toEqual(expect.arrayContaining(fullAt(12, leads)));
+    expect(fullAt(14, leads)).toHaveLength(ITALY.length);
+  });
+
+  it('keeps the order of a list longer than the pins, whose sites without a place on the map hold their rows', () => {
+    const [better, lesser] = [pin(7, 12.5, 41.9), pin(8, 12.5, 41.9)];
+    const leads = leadingPins([lesser, better], [{ id: 91 }, { id: 92 }, { id: 93 }, ...inOrder(better, lesser)]);
+    expect([leads.get(better.id), leads.get(lesser.id)]).toEqual([2, NEVER_LEADS]);
+  });
+
+  it('leaves the lesser of two places on one spot small at every zoom', () => {
+    const second = pin(5, COLOSSEUM.longitude, COLOSSEUM.latitude);
+    const leads = leadingPins([second, COLOSSEUM], inOrder(COLOSSEUM, second));
+    expect([leads.get(COLOSSEUM.id), leads.get(second.id)]).toEqual([2, NEVER_LEADS]);
   });
 
   it('ranks a point several objects list by the best known of them', () => {
     const shared = pin(4, 12.4923, 41.8903, [4, 1]);
-    const leading = leadingPins([...ITALY.filter(p => p !== COLOSSEUM), shared], inOrder(COLOSSEUM, PANTHEON, ...MILAN));
-    expect(leading!.has(shared.id)).toBe(true);
-    expect(leading!.has(PANTHEON.id)).toBe(false);
+    const leads = leadingPins([PANTHEON, shared], inOrder(COLOSSEUM, PANTHEON));
+    expect(leads.get(shared.id)!).toBeLessThan(leads.get(PANTHEON.id)!);
   });
 
-  it('leaves a place outside the ranked list to the specks', () => {
-    expect(leadingPins(ITALY, inOrder(COLOSSEUM, ...MILAN))!.has(NURAGHE.id)).toBe(false);
+  it('ranks a place outside the list after those on it', () => {
+    const leads = leadingPins([PANTHEON, COLOSSEUM], inOrder(COLOSSEUM));
+    expect(leads.get(COLOSSEUM.id)!).toBeLessThan(leads.get(PANTHEON.id)!);
   });
 
   it('measures across the antimeridian as across any other line', () => {
-    const suva = Array.from({ length: 120 }, (_, i) => pin(100 + i, 178.44 + i * 0.001, -18.14));
-    const levuka = pin(1, 178.84, -17.68);
-    const taveuni = pin(2, -179.98, -16.8);
-    const leading = leadingPins([...suva, levuka, taveuni], inOrder(suva[0], levuka, taveuni));
-    expect([...leading!].sort()).toEqual([suva[0].id, levuka.id, taveuni.id].sort());
+    const [west, east, far] = [pin(1, 179.99, -13.3), pin(2, -179.99, -13.3), pin(3, 170, -13.3)];
+    const leads = leadingPins([west, east, far], inOrder(west, east, far));
+    // 0.02 degrees are 17 pixels from between zooms 9 and 10 on, whichever side of the line they lie.
+    expect([leads.get(west.id), leads.get(east.id)]).toEqual([2, 10]);
+    expect(leads.get(far.id)!).toBeLessThan(5);
   });
 
-  it('keeps two places either side of the antimeridian one neighbourhood in a list that starts at Greenwich', () => {
-    const greenwich = Array.from({ length: 120 }, (_, i) => pin(100 + i, i * 0.001, 51.48));
-    const [west, east] = [pin(1, 179.99, -13.3), pin(2, -179.99, -13.3)];
-    const leading = leadingPins([...greenwich, west, east], inOrder(...greenwich, west, east))!;
-    expect(leading.has(west.id)).toBe(true);
-    expect(leading.has(east.id)).toBe(false);
-  });
-
-  it('lets pins along one line, or on one spot, give way as any others do', () => {
-    const leading = leadingPins(MILAN, inOrder(...MILAN))!;
-    expect(leading.has(MILAN[0].id)).toBe(true);
-    expect(leading.has(MILAN[1].id)).toBe(false);
-    expect(leading.size).toBeLessThan(MILAN.length / 2);
-
-    const oneSpot = Array.from({ length: 120 }, (_, i) => pin(1 + i, 9.19, 45.46));
-    expect([...leadingPins(oneSpot, inOrder(...oneSpot))!]).toEqual([oneSpot[0].id]);
-  });
-
-  it('makes nobody give way on a short list', () => {
-    expect(leadingPins([COLOSSEUM, PANTHEON], inOrder(COLOSSEUM, PANTHEON))).toBeUndefined();
+  it('calls a list of more than a hundred a crowd', () => {
+    expect([isCrowd(ITALY), isCrowd([COLOSSEUM, PANTHEON])]).toEqual([true, false]);
   });
 });

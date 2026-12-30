@@ -24,8 +24,9 @@ export const SCENE_SOURCES = {
 
 // Layer ids
 export const LAYER_MARKERS = 'exp-markers-points';
-/** The layers a pin is drawn with, which a pointer over it is asked of. */
-export const MARKER_LAYERS = [LAYER_MARKERS] as const;
+const LAYER_REACH = 'exp-markers-reach';
+/** The layers a pointer over a pin is asked of. */
+export const MARKER_LAYERS = [LAYER_REACH] as const;
 export const LAYER_HOVER_GLOW = 'exp-hover-glow';
 export const LAYER_HOVER_RING = 'exp-hover-ring';
 export const LAYER_HIGHLIGHT_RING = 'exp-highlight-ring';
@@ -33,8 +34,33 @@ export const LAYER_HIGHLIGHT_POINT = 'exp-highlight-point';
 
 // ── Layers ──
 
-/** The pin of one of a long list's lesser-known places (`buildMarkerFeatures`). */
-const MINOR: ExpressionSpecification = ['==', ['get', 'minor'], true];
+const ROUGH: ExpressionSpecification = ['==', ['get', 'approximate'], true];
+const LEADS_FROM: ExpressionSpecification = ['coalesce', ['get', 'leads'], 0];
+
+type Value = number | string | ExpressionSpecification;
+/**
+ * A value of the full dots and one of the small, at every whole zoom from the world to the streets. A dot is
+ * full from its own zoom on (`leadingPins`), and grows into it on the way there.
+ */
+const byZoom = (full: (zoom: number) => Value, small: (zoom: number) => Value): ExpressionSpecification => [
+  'interpolate', ['linear'], ['zoom'],
+  ...[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    .flatMap(zoom => [zoom, ['case', ['<=', LEADS_FROM, zoom], full(zoom), small(zoom)]]),
+] as unknown as ExpressionSpecification;
+/** Between two zooms a size goes evenly from one to the other. */
+const from = (start: number, first: number, end: number, last: number) => (zoom: number) =>
+  first + (last - first) * Math.min(1, Math.max(0, (zoom - start) / (end - start)));
+
+const FULL = from(2, 3, 5, 4);
+const CLOSE_BY = from(14, 0, 17, 1);
+const SMALL = from(5, 1.75, 17, 2.75);
+/**
+ * From afar the heat stands for a crowd's small dots: with no size they neither show nor answer the pointer. A whole
+ * zoom, since MapLibre draws between two whole zooms and answers a pointer at the very zoom: the two would come apart.
+ */
+const HEAT_STANDS_TO = 4;
+const small = (size: (zoom: number) => Value) => (zoom: number): Value =>
+  (zoom <= HEAT_STANDS_TO ? ['case', ['==', ['get', 'crowded'], true], 0, size(zoom)] as unknown as ExpressionSpecification : size(zoom));
 
 /**
  * One pin per place, until the place is drawn as its outline or line
@@ -45,32 +71,33 @@ export const sceneMarkerLayer: CircleLayerSpecification = {
   type: 'circle',
   source: SCENE_SOURCES.markers,
   filter: UNTIL_ITS_GROUND,
-  // Where pins crowd, the places the traveller has been to lie on top, and the lesser-known under the rest.
-  layout: { 'circle-sort-key': ['case', ['==', ['get', 'color'], PIN.been], 1, MINOR, -1, 0] },
+  // The places the traveller has been to lie on top, and the best known over the rest.
+  layout: { 'circle-sort-key': ['case', ['==', ['get', 'color'], PIN.been], 1, ['-', 0, LEADS_FROM]] },
   paint: {
     // Ink, or green once the traveller has been (ADR-0314): the kind is the list's and the hover card's to say.
+    // Over a country a small dot is grey, so that hundreds of them stay behind the best known.
     //
     // A pin the source placed only roughly (#1853) is a ring in its colour
     // rather than a disc (#1912): "about here", so a traveller does not
     // navigate to it as if it were exact. The point's card says why.
-    'circle-color': ['interpolate', ['linear'], ['zoom'],
-      8, ['case', ['==', ['get', 'approximate'], true], '#ffffff', MINOR, SPECK, ['get', 'color']],
-      10, ['case', ['==', ['get', 'approximate'], true], '#ffffff', ['get', 'color']]],
-    // Small over a country, where hundreds stand side by side, and full size over a city. The
-    // lesser-known are specks over a country and catch up on the way in, so a country opens on
-    // the places it is known for with the rest still there. From afar, where the heat stands for
-    // them (`MARKER_FADE_START`), a speck has no size, so it neither shows nor answers the pointer.
-    'circle-radius': ['interpolate', ['linear'], ['zoom'],
-      2, ['case', MINOR, 0, 3], 4.5, ['case', MINOR, 0, 4.25], 5, ['case', MINOR, 2, 4.5], 8, ['case', MINOR, 3, 5], 11, 6],
-    'circle-stroke-width': ['interpolate', ['linear'], ['zoom'],
-      4.5, ['case', MINOR, 0, ['==', ['get', 'approximate'], true], 2, 1.5],
-      5, ['case', ['==', ['get', 'approximate'], true], ['case', MINOR, 1, 2], MINOR, 0, 1.5], 11, ['case', ['==', ['get', 'approximate'], true], 3, 2]],
-    // A speck has no white edge: on the dark ground hundreds of them would be all edge. One placed only
-    // roughly is a small ring, as its pin is a ring, from the zoom a speck shows at.
-    'circle-stroke-color': ['interpolate', ['linear'], ['zoom'],
-      8, ['case', MINOR, SPECK, ['==', ['get', 'approximate'], true], ['get', 'color'], '#ffffff'],
-      10, ['case', ['==', ['get', 'approximate'], true], ['get', 'color'], '#ffffff']],
+    'circle-color': byZoom(() => ['case', ROUGH, '#ffffff', ['get', 'color']], zoom => ['case', ROUGH, '#ffffff', zoom < 10 ? SPECK : ['get', 'color']]),
+    'circle-radius': byZoom(zoom => FULL(zoom) + CLOSE_BY(zoom), small(SMALL)),
+    'circle-stroke-width': byZoom(() => ['case', ROUGH, 2, 1.5], small(zoom => ['case', ROUGH, 1, from(8, 0, 11, 0.8)(zoom)])),
+    'circle-stroke-color': byZoom(() => ['case', ROUGH, ['get', 'color'], '#ffffff'], zoom => ['case', ROUGH, zoom < 10 ? SPECK : ['get', 'color'], '#ffffff']),
   },
+};
+
+/**
+ * How far from its middle a pin answers the pointer, whatever its size: a target of 24 pixels across, which
+ * WCAG 2.2 asks for. Nothing is drawn of it. A small dot the heat stands for does not answer.
+ */
+export const sceneReachLayer: CircleLayerSpecification = {
+  id: LAYER_REACH,
+  type: 'circle',
+  source: SCENE_SOURCES.markers,
+  filter: UNTIL_ITS_GROUND,
+  layout: sceneMarkerLayer.layout,
+  paint: { 'circle-opacity': 0, 'circle-radius': byZoom(() => 12, small(() => 12)) },
 };
 
 /**
@@ -241,8 +268,10 @@ export function buildMarkerFeatures(
   markers: ReadonlyArray<MarkerData>,
   /** Whether the traveller has been to the place a pin stands for. */
   isBeen: (placeId: number) => boolean = () => false,
-  /** The pins drawn at full size over a country (`leadingPins`); left out where every one is. */
-  leading?: ReadonlySet<string>,
+  /** The zoom each pin is a full dot from (`leadingPins`); left out where every one always is. */
+  leading?: ReadonlyMap<string, number>,
+  /** Whether the pins are a crowd, whose small dots the heat stands for from afar. */
+  crowded = false,
 ): GeoJSON.FeatureCollection<GeoJSON.Point> {
   return {
     type: 'FeatureCollection',
@@ -265,8 +294,8 @@ export function buildMarkerFeatures(
         name: m.locationName || m.experience.name,
         experienceName: m.experience.name,
         color: isBeen(m.locationId ?? m.experienceId) ? PIN.been : PIN.place,
-        // A place the traveller has been to is never one of the specks: it is what the map is read for.
-        ...(leading && !leading.has(m.id) && !isBeen(m.locationId ?? m.experienceId) ? { minor: true } : {}),
+        // A place the traveller has been to is always a full dot: it is what the map is read for.
+        ...(leading && !isBeen(m.locationId ?? m.experienceId) ? { leads: leading.get(m.id) ?? 0, crowded } : {}),
         // Whether the source placed the point only roughly (#1853), which the
         // pin shows as a ring rather than a disc (#1912).
         approximate: m.location?.approximate != null,
