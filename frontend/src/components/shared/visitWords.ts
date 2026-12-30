@@ -1,4 +1,5 @@
 import type { RegionVisitHow, VisitedStatus, WholeProgress } from '@tyr/shared/visits';
+import type { Experience } from '../../api/experiences';
 import { formatApproximateDate, type ApproximateDay } from '../../utils/dateFormat';
 
 /**
@@ -51,6 +52,33 @@ export interface VisitCount {
 export function placesCount(total: number): VisitCount {
   const text = `${total.toLocaleString()} places`;
   return { text, name: text, share: 0 };
+}
+
+/** What the visit read answers of one place (`useVisitedExperiences`). */
+interface VisitsRead {
+  progressOf: (placeId: number) => WholeProgress | undefined;
+  visitedStatusOf: (placeId: number) => VisitedStatus;
+  isWholeTicked: (placeId: number) => boolean;
+}
+
+/**
+ * How far through a whole the traveller is, over the places its row holds. The
+ * visit read answers over today's places; a row of a list as of a past year
+ * names the counted ones that joined it later (`later_counted`, #3775), which
+ * are in neither number: somebody who saw Casa Milà and the Church of Colònia Güell is
+ * at 1 of 3 of Works of Antoni Gaudí as of 1995, and at 2 of 7 today.
+ */
+export function progressInRow(
+  place: Pick<Experience, 'id' | 'leaf_count' | 'later_counted'>, visits: VisitsRead,
+): WholeProgress | undefined {
+  const progress = visits.progressOf(place.id);
+  if (!progress || !place.later_counted) return progress;
+  const total = place.leaf_count ?? 0;
+  if (progress.visited === null) return { visited: null, total };
+  const seenLater = place.later_counted.filter(id => visits.visitedStatusOf(id) === 'visited').length;
+  const visited = Math.min(Math.max(progress.visited - seenLater, 0), total);
+  // Their own tick on the whole, which names no place, still says they were at some of it.
+  return { visited: visited === 0 && visits.isWholeTicked(place.id) ? null : visited, total };
 }
 
 /**

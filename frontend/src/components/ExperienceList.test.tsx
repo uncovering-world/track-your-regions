@@ -258,6 +258,19 @@ describe('a place made of parts (#3268)', () => {
     expect(screen.getByRole('button', { name: 'Hilton' })).toBeInTheDocument();
   });
 
+  it('leaves out a place that joined later than the year shown, which stands on the list by itself (#3775)', () => {
+    // As of 1995 the church had not joined the site; the region's pins are today's and still hold it there.
+    reader.pins = { 50: [pin(51, 'Park Güell'), pin(52, 'Palacio Güell'), pin(53, 'Church of Colònia Güell')], 53: [pin(53, 'Church of Colònia Güell')] };
+    show([
+      place(50, 'Works of Antoni Gaudí', towers, { has_parts: true, leaf_count: 2, later_parts: [53] }), place(53, 'Church of Colònia Güell', towers, { fame: 0.5 }),
+    ]);
+    expect([...listed()].sort((a, b) => a - b)).toEqual([50, 53]);
+    expect(screen.getByRole('status')).toHaveTextContent('All 2 places on the map, at 3 points');
+    fireEvent.click(screen.getByRole('button', { name: /: Works of Antoni Gaudí/, expanded: false }));
+    expect(screen.getByRole('heading', { name: 'The 2 places of Works of Antoni Gaudí' })).toBeInTheDocument();
+    expect(document.querySelector('[data-part="53"]')).toBeNull();
+  });
+
   it('opens and ticks a part from its row: one the list holds by itself as itself', () => {
     show(MOSCOW);
     fireEvent.click(screen.getByRole('button', { name: /: Seven Sisters/, expanded: false }));

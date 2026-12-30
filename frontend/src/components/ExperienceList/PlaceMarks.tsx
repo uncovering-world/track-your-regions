@@ -11,7 +11,7 @@ import { NoLongerChip } from '../shared/NoLongerChip';
 import { OpeningMarks } from '../shared/OpeningMarks';
 import { KnownWorldwideChip } from '../shared/KnownWorldwideChip';
 import type { SectionMark } from '../shared/sectionMarks';
-import { castGroupCount, placesCount, wholeCountLabel } from '../shared/visitWords';
+import { castGroupCount, placesCount, progressInRow, wholeCountLabel } from '../shared/visitWords';
 
 /** What ended, where the place is held by its kind's section alone. */
 export const endingOf = (place: object): SectionMark | undefined =>
@@ -28,9 +28,9 @@ interface PlaceMarksProps {
 /** What a reader should know of a place before opening it: what is new, closed or gone, and how much there is to see. */
 export function PlaceMarks({ place, worldwideSaid, parts }: PlaceMarksProps) {
   const { isAuthenticated } = useAuth();
-  const { progressOf } = useVisitedExperiences();
+  const visits = useVisitedExperiences();
   const ending = endingOf(place);
-  const partsSaid = partsWords(place, isAuthenticated, progressOf);
+  const partsSaid = partsWords(place, isAuthenticated, visits);
   const holds = [
     place.in_danger ? inDangerLabel(place.danger_since) : null,
     place.treasure_count ? plural(place.treasure_count, 'work') : null,
@@ -60,9 +60,12 @@ export function PlaceMarks({ place, worldwideSaid, parts }: PlaceMarksProps) {
 
 /** How many parts a place has, or how many of them the traveller saw: "34 places", "1 of 34" (ADR-0206). */
 function partsWords(
-  place: ListedPlace, isAuthenticated: boolean, progressOf: ReturnType<typeof useVisitedExperiences>['progressOf'],
+  place: ListedPlace, isAuthenticated: boolean,
+  visits: ReturnType<typeof useVisitedExperiences>,
 ): string | null {
   if (place.cast_group) return castGroupCount(place.leaf_count)?.text ?? null;
-  if (place.has_parts) return wholeCountLabel(place.leaf_count, progressOf(place.id), isAuthenticated)?.text ?? null;
+  if (place.has_parts) {
+    return wholeCountLabel(place.leaf_count, progressInRow(place, visits), isAuthenticated)?.text ?? null;
+  }
   return (place.location_count ?? 0) > 1 ? placesCount(place.location_count).text : null;
 }

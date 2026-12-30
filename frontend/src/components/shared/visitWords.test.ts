@@ -4,8 +4,9 @@
  */
 
 import { describe, expect, it } from 'vitest';
+import type { WholeProgress } from '@tyr/shared/visits';
 import {
-  cardVisitCount, closedRegionWords, offersWholeTick, regionVisitCount, regionVisitWords, seenWorkWords, standsInWords, wholeCountLabel,
+  cardVisitCount, closedRegionWords, offersWholeTick, progressInRow, regionVisitCount, regionVisitWords, seenWorkWords, standsInWords, wholeCountLabel,
 } from './visitWords';
 import { formatApproximateDate } from '../../utils/dateFormat';
 
@@ -71,6 +72,44 @@ describe("a whole's count", () => {
   it('is not shown for a whole of one offered place, as Prague, nor of none, as Wudang', () => {
     expect(wholeCountLabel(1, { visited: 1, total: 1 }, true)).toBeNull();
     expect(wholeCountLabel(null, undefined, true)).toBeNull();
+  });
+});
+
+describe('how far through a whole a past year finds the traveller (#3775)', () => {
+  // Works of Antoni Gaudí as of 1995: 3 of its 7 places, four of which joined in 2005.
+  const in1995 = { id: 6504, leaf_count: 3, later_counted: [6506, 6507, 6510, 6511] };
+  const read = (progress: WholeProgress | undefined, seen: number[], wholeTicked = false) => ({
+    progressOf: () => progress,
+    visitedStatusOf: (id: number) => (seen.includes(id) ? 'visited' as const : 'not_visited' as const),
+    isWholeTicked: () => wholeTicked,
+  });
+
+  it('counts neither the places that joined later nor a visit to one', () => {
+    expect(progressInRow(in1995, read({ visited: 2, total: 7 }, [6509, 6510]))).toEqual({ visited: 1, total: 3 });
+    expect(progressInRow(in1995, read({ visited: 1, total: 7 }, [6510]))).toEqual({ visited: 0, total: 3 });
+    expect(progressInRow(in1995, read({ visited: null, total: 7 }, []))).toEqual({ visited: null, total: 3 });
+  });
+
+  it('takes a later place off once, however many points it holds: the Nativity Façade and Crypt, told apart into two', () => {
+    // Casa Milà, and both points of the later place, which the visit read holds visited with them.
+    const toldApart = { id: 9975, leaf_count: 3, later_counted: [6509, 6510] };
+    expect(progressInRow(toldApart, read({ visited: 2, total: 5 }, [9977, 9978, 6509]))).toEqual({ visited: 1, total: 3 });
+  });
+
+  it('keeps "Some of 3 places" of a traveller who ticked the whole site and named only a later place', () => {
+    expect(progressInRow(in1995, read({ visited: 1, total: 7 }, [6510], true))).toEqual({ visited: null, total: 3 });
+    expect(progressInRow(in1995, read({ visited: 2, total: 7 }, [6509, 6510], true))).toEqual({ visited: 1, total: 3 });
+  });
+
+  it('shows no count of a site none of whose places was its yet, the Routes of Santiago as of 2010', () => {
+    const routes = { id: 5340, leaf_count: null, later_counted: [5359] };
+    expect(wholeCountLabel(null, progressInRow(routes, read({ visited: 1, total: 20 }, [5359])), true)).toBeNull();
+  });
+
+  it("is the visit read's own on a row that leaves nothing out", () => {
+    const progress = { visited: 1, total: 34 };
+    expect(progressInRow({ id: 1, leaf_count: 34 }, read(progress, []))).toBe(progress);
+    expect(progressInRow(in1995, read(undefined, []))).toBeUndefined();
   });
 });
 

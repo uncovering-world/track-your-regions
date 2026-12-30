@@ -227,7 +227,12 @@ says so above its sections ("None was listed here in 1980. Those listed later ar
 reader's choices leave. The locations batch stays today's: it holds every past screen's pins already,
 since what a past list or section offers is offered today or in today's sections, and neither
 the past list nor its sections hold a place a crowded city crowds out today, whose pins the
-batch leaves to its tail. The year is
+batch leaves to its tail. A whole's row names the places that joined it later than the year (`later_parts`,
+#3775), and `listedPinsBy` leaves their pins out of it, so the list, the map, the outlines and the page of
+Works of Antoni Gaudí as of 1995 hold 3 places and the Church of Colònia Güell keeps its own pin. Its count
+over them is `progressInRow` (`visitWords.ts`), and its page offers no *Mark all in region*, which would
+write a visit to today's places. The tail, and what a page reads of the place itself (*Part of Works of
+Antoni Gaudí*), stay today's. The year is
 in no address and no browser storage, and a change of who is signed in forgets it
 (`forgetPastYear`, from `forgetTraveller`).
 

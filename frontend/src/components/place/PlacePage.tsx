@@ -68,7 +68,7 @@ import { SiteFinds } from '../shared/SiteFinds';
 import { PersonPictures } from './PersonPictures';
 import { PlaceActions } from './PlaceActions';
 import { placePersonOf, type PlacePerson } from '../shared/placePerson';
-import { cardVisitCount } from '../shared/visitWords';
+import { cardVisitCount, progressInRow } from '../shared/visitWords';
 import { CastGroupLine } from '../shared/CastGroupNote';
 import { PlaceSidesOnCard } from '../shared/PlaceSidesOnCard';
 import { LazyTripsSection, LazyVisitDateLine } from '../shared/lazyVisitTrips';
@@ -217,11 +217,11 @@ export function PlacePage({
 
   // The place's own state, the one read its row draws from too (#2120).
   const visitedLocations = locationsWithRegionInfo.filter(l => l.isVisited).length;
-  const { visitedStatusOf, progressOf } = useVisitedExperiences();
-  const visitedStatus: VisitedStatus = visitedStatusOf(experience.id);
+  const visits = useVisitedExperiences();
+  const visitedStatus: VisitedStatus = visits.visitedStatusOf(experience.id);
   // The count its row shows, a whole's over its leaves (ADR-0206).
   const visitCount = cardVisitCount(
-    experience, progressOf(experience.id), { visited: visitedLocations, total: totalLocations },
+    experience, progressInRow(experience, visits), { visited: visitedLocations, total: totalLocations },
   );
 
   const ready = useExperienceCardReady(
@@ -231,8 +231,9 @@ export function PlacePage({
   const placesFailed = listsPlaces && placesQuery.isError;
 
   // A whole's places in this region, marked or unmarked together; its places
-  // elsewhere are left alone (#2120).
-  const inRegionActions = experience.has_parts && !experience.cast_group
+  // elsewhere are left alone (#2120). The write marks today's places, so a page
+  // of a past year that leaves some of them out marks each by itself (#3775).
+  const inRegionActions = experience.has_parts && !experience.cast_group && !experience.later_parts
     ? {
       onMarkAllInRegion: () => onToggleAllLocations(experience.id, true),
       onUnmarkAllInRegion: () => onToggleAllLocations(experience.id, false),
