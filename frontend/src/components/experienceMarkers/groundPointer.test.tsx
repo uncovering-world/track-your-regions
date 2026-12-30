@@ -51,6 +51,7 @@ type Handler = (e: unknown) => void;
 function fakeMap() {
   let pins: maplibregl.MapGeoJSONFeature[] = [];
   let grounds: maplibregl.MapGeoJSONFeature[] = [];
+  let nearby: maplibregl.MapGeoJSONFeature[] = [];
   const handlers = new Map<string, Set<Handler>>();
   const canvas = { style: {} as CSSStyleDeclaration, getBoundingClientRect: () => ({ left: 0, top: 0 }) };
   const map = {
@@ -65,9 +66,9 @@ function fakeMap() {
       handlers.get(k)?.delete((typeof a === 'string' ? b : a) as Handler);
     }),
     getLayer: vi.fn((id: string) => (id === LAYER_TOWNS && !pins.some(pin => pin.layer.id === id) ? undefined : { id })),
-    queryRenderedFeatures: vi.fn((_point: unknown, { layers }: { layers: string[] }) => [
+    queryRenderedFeatures: vi.fn((at: unknown, { layers }: { layers: string[] }) => [
       ...pins.filter(f => layers.includes(f.layer.id)),
-      ...grounds.filter(f => layers.includes(f.layer.id)),
+      ...[...grounds, ...(Array.isArray(at) ? nearby : [])].filter(f => layers.includes(f.layer.id)),
     ]),
     getCanvas: () => canvas,
     getSource: vi.fn((id: string) => (id === SOURCE_GROUND ? {} : undefined)),
@@ -82,9 +83,11 @@ function fakeMap() {
   return {
     map,
     canvas,
-    under: (next: { pins?: maplibregl.MapGeoJSONFeature[]; grounds?: maplibregl.MapGeoJSONFeature[] }) => {
+    /** `nearby` is what a box round the pointer meets and the pointer does not. */
+    under: (next: { pins?: maplibregl.MapGeoJSONFeature[]; grounds?: maplibregl.MapGeoJSONFeature[]; nearby?: maplibregl.MapGeoJSONFeature[] }) => {
       pins = next.pins ?? [];
       grounds = next.grounds ?? [];
+      nearby = next.nearby ?? [];
     },
     move: (x: number, lngLat: [number, number]) => emit('mousemove', at(x, lngLat)),
     /** A move onto a layer: its own handlers, registered with the pins before the grounds', run first. */
@@ -131,6 +134,27 @@ describe('the places under the pointer', () => {
     const circle = { ...pinFeature(0, [12.33, 45.44]), layer: { id: LAYER_TOWNS }, properties: { name: 'Venice', places: 60, been: 0 } } as unknown as maplibregl.MapGeoJSONFeature;
     under({ pins: [circle], grounds: [groundFeature(KREMLIN)] });
     expect(groundsUnderPointer(map as unknown as maplibregl.Map, HERE)).toEqual([]);
+  });
+});
+
+describe('a ground just beside the pointer (ADR-0330)', () => {
+  it('answers, so that a shape 14 pixels long is a target of 24, as a dot is', () => {
+    const { map, under } = fakeMap();
+    under({ nearby: [groundFeature(RED_SQUARE)] });
+    expect(groundsUnderPointer(map as unknown as maplibregl.Map, { x: 100, y: 60 } as maplibregl.Point).map(p => p.experienceId)).toEqual([RED_SQUARE.id]);
+    expect(map.queryRenderedFeatures.mock.lastCall?.[0]).toEqual([[95, 55], [105, 65]]);
+  });
+
+  it('gives way to the ground the pointer is on, to a pin and to a town\'s circle', () => {
+    const { map, under } = fakeMap();
+    const answered = () => groundsUnderPointer(map as unknown as maplibregl.Map, HERE).map(p => p.experienceId);
+    under({ grounds: [groundFeature(KREMLIN)], nearby: [groundFeature(RED_SQUARE)] });
+    expect(answered()).toEqual([KREMLIN.id]);
+    under({ pins: [pinFeature(14860, [51.6772, 32.6548])], nearby: [groundFeature(MEIDAN_EMAM)] });
+    expect(answered()).toEqual([]);
+    const circle = { ...pinFeature(0, [12.33, 45.44]), layer: { id: LAYER_TOWNS }, properties: { name: 'Venice', places: 60, been: 0 } } as unknown as maplibregl.MapGeoJSONFeature;
+    under({ pins: [circle], nearby: [groundFeature(KREMLIN)] });
+    expect(answered()).toEqual([]);
   });
 });
 

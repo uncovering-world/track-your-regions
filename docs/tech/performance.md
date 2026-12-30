@@ -1808,6 +1808,9 @@ The map asks it on each pan or zoom that leaves the held view.
 | Potsdam | Europe (6737) | 12 | a city where outlines draw |
 | Barcelona's centre | Europe (6737) | 15 | a dense view |
 
+The map asks one to two zooms past its view once it has zoomed (ADR-0330), so a row is the read of a map
+that opened at its zoom, or of one zoomed to one or two short of it.
+
 The table names the regions by their ids in world view 5, on the database of that day. Each box
 belongs to its region. Since the dev database was built fresh from the schema on 2026-12-15
 (#2129), the three rows in Europe read `--region`, whose default is Europe (2428 in world view

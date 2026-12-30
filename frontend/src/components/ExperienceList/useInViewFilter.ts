@@ -5,11 +5,11 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { withShapes } from '../../api/experiences';
-import type { Experience, ExperienceLocation, GroundsQuery, PlaceGround } from '../../api/experiences';
+import type { Experience, ExperienceLocation, PlaceGround } from '../../api/experiences';
 import { experienceIdsInView } from './inView';
 import type { MapView } from '../../utils/viewBounds';
 import { GROUNDS_SETTLE_MS, useGroundShapes } from '../../hooks/useGroundsInView';
-import { questionForView } from '../experienceMarkers/groundsView';
+import { type AskedGrounds, askForView } from '../experienceMarkers/groundsView';
 
 const NO_GROUNDS: Readonly<Record<number, PlaceGround>> = {};
 
@@ -26,12 +26,12 @@ export function useIdsInView(
   // fling's several views ask nothing of either in between. A view widened to
   // far islands asks for what the map shows of it: the places out there are
   // asked at their pins.
-  const [groundsQuery, setGroundsQuery] = useState<GroundsQuery | null>(null);
+  const [asked, setAsked] = useState<AskedGrounds | null>(null);
   useEffect(() => {
-    const timer = setTimeout(() => setGroundsQuery(held => (view ? questionForView(held, view.zoom, view.shown ?? view) : null)), GROUNDS_SETTLE_MS);
+    const timer = setTimeout(() => setAsked(held => (view ? askForView(held, view.zoom, view.shown ?? view) : null)), GROUNDS_SETTLE_MS);
     return () => clearTimeout(timer);
   }, [view]);
-  const shapes = useGroundShapes(regionId, groundsQuery);
+  const shapes = useGroundShapes(regionId, asked?.question ?? null);
   const grounds = useMemo(() => withShapes(groundsByExperience, shapes), [groundsByExperience, shapes]);
   return useMemo(
     () => (view === null ? null : experienceIdsInView(places, locationsByExperience, view, grounds)), [view, places, locationsByExperience, grounds],

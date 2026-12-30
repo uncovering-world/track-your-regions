@@ -151,6 +151,12 @@ describe('a place standing on its own outline (#2782)', () => {
     expect(experienceIdsInView([delta], {}, overThePin, grounds).has(36)).toBe(true);
   });
 
+  it('changes from its pin to its outline at the quarter of a zoom the map changes it at (ADR-0330)', () => {
+    const from = { 36: { ...DELTA_GROUND, shape_min_zoom: 11.5 } };
+    const at = (zoom: number) => experienceIdsInView([delta], {}, { ...MAUN, zoom }, from).has(36);
+    expect([11.25, 11.49, 11.5, 11.9].map(at)).toEqual([false, false, true, true]);
+  });
+
   it('is its pin until the view has read its outline', () => {
     const waiting: HeldGround = { ...DELTA_GROUND, geometry: undefined };
     expect(experienceIdsInView([delta], {}, MAUN, { 36: waiting }).has(36)).toBe(false);

@@ -10,7 +10,7 @@ vi.mock('../../api/experiences', async original => ({
 }));
 import { useTailCountsInView } from './useTailCountsInView';
 
-const PRAGUE: MapView = { west: 14.35, south: 50.05, east: 14.50, north: 50.11, zoom: 12.5 };
+const PRAGUE: MapView = { west: 14.35, south: 50.05, east: 14.50, north: 50.11, zoom: 12.6 };
 const PARIS: MapView = { west: 2.28, south: 48.82, east: 2.42, north: 48.88, zoom: 12 };
 const answer = { counts: [{ kindId: 4, type: 'church', count: 2 }], ids: [3, 4] };
 function wrapper({ children }: { children: ReactNode }) {
@@ -20,13 +20,13 @@ function wrapper({ children }: { children: ReactNode }) {
 beforeEach(() => { fetchCounts.mockReset(); });
 
 describe('counts before a tail opens', () => {
-  it('asks only for counts in the exact box and whole zoom', async () => {
+  it('asks only for counts in the exact box and the quarter of a zoom the map draws at', async () => {
     fetchCounts.mockResolvedValue(answer);
     const { result } = renderHook(() => useTailCountsInView(7, PRAGUE, true), { wrapper });
     await waitFor(() => expect(result.current.data).toEqual(answer));
     expect(fetchCounts).toHaveBeenCalledWith(7, { box: {
       west: expect.closeTo(14.35), south: 50.05, east: 14.5, north: 50.11,
-    }, zoom: 12 });
+    }, zoom: 12.5 });
   });
 
   it('never shows the previous box’s number during a pan or a failed recount', async () => {

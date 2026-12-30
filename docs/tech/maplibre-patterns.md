@@ -151,6 +151,22 @@ Two consequences worth keeping:
   inside that window still counts. What helped was removing a pass that drew
   nothing, not moving one that drew something.
 
+## A filter sees the tile's whole zoom, and a global state sees more
+
+`['zoom']` in a filter is the zoom of the tile, a whole number, so nothing switched by a filter changes between two whole zooms. A
+number of the map's own does: `map.setGlobalStateProperty(name, value)`, read in the filter as `['global-state', name]`. MapLibre then
+hands it to the worker and lays out again **every tile of every source** one of whose filters, layouts or data-driven paints reads it.
+A value in place of the filter is no cheaper where it also reads the feature.
+
+What that costs is the features of the source, not the ones that change. With the three layers of the pins, over Germany's 1,634 pins at
+zoom 5 it was 20 ms of the worker, and over Europe's 13,658 it was 132 ms (6.23.0, the worker's own tile code run in Node, 2026-12-30).
+So the features the number is about are a source of their own (`exp-turning`, 3 ms and 23 ms), and the number is written only when it
+changes (`useDrawnZoom`). A feature belongs to that source by something that does not change as the map moves, or it is missing for the
+time between the two sources' layouts.
+
+A map takes no state before its style is read (`setGlobalStateProperty` throws), and a style read anew starts without it. An expression
+reads a state nobody set as `null`: give it a fallback, `['number', ['global-state', name], ['zoom']]`.
+
 ## A drawing program is prepared for each pattern of paint, not for each look
 
 MapLibre compiles a WebGL program per kind of layer **and** per way its paint is said: a value from the

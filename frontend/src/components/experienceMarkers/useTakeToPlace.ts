@@ -46,6 +46,12 @@ export function zoomToTellApart(place: Point, others: readonly Point[], now: num
 }
 
 /**
+ * The closest a place standing on its outline or line is framed at. At least a zoom past the one it is drawn from,
+ * so that a reader taken to a small square meets its shape, not a speck as long as the dot was (ADR-0330).
+ */
+export const closestOnGround = ({ shape_min_zoom: drawnFrom }: { shape_min_zoom: number }): number => Math.max(drawnFrom + 1, 12);
+
+/**
  * Goes once the region is framed: its own flight starts from an effect of the same commit, so the
  * map is asked a tick later whether it is on its way. Answers with the way to call it off.
  */

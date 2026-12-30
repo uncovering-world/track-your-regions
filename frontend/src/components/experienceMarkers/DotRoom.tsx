@@ -7,20 +7,30 @@ import { useEffect, useState } from 'react';
 import { Layer, useMap } from 'react-map-gl/maplibre';
 import type { ExpressionSpecification } from 'maplibre-gl';
 import { DOTS_GIVEN_ROOM_TO, STREETS_FROM } from '../../constants/atlasStyle';
-import { STANDS_FOR_ITSELF } from './scene';
+import { OUT_OF_ITS_TOWN, STANDS_FOR_ITSELF } from './scene';
 
 export const LAYER_DOT_ROOM = 'exp-dot-room';
+export const LAYER_TURNING_DOT_ROOM = 'exp-turning-dot-room';
 export const LAYER_OPEN_DOT_ROOM = 'exp-open-dot-room';
 export const LAYER_WORLD_DOT_ROOM = 'world-dot-room';
 /** The small dots are read through a name until the streets: with room of their own they would leave no town a free place. */
-const GIVEN_ROOM: ExpressionSpecification = ['all', STANDS_FOR_ITSELF, ['any', ['>=', ['zoom'], STREETS_FROM], ['<=', ['coalesce', ['get', 'leads'], 0], ['zoom']]]];
+const givenRoom = (whereDrawn: ExpressionSpecification): ExpressionSpecification => ['all', whereDrawn, ['any', ['>=', ['zoom'], STREETS_FROM], ['<=', ['coalesce', ['get', 'leads'], 0], ['zoom']]]];
 /** The dot of a city view with its white edge, in pixels. */
 const DOT = 12;
 /** The open place's dot with the ring round it. */
 export const DOT_AND_RING = 34;
 
+interface DotRoomProps {
+  id?: string;
+  size?: number;
+  from?: number;
+  /** Whether a dot of this source may turn into its outline or line, which needs no room. */
+  turns?: boolean;
+  source?: string;
+}
+
 /** A child of the dots' `<Source>`, which hands it `source` and draws it only once the map has its style. */
-export function DotRoom({ id = LAYER_DOT_ROOM, size = DOT, from = 0, source }: { id?: string; size?: number; from?: number; source?: string }) {
+export function DotRoom({ id = LAYER_DOT_ROOM, size = DOT, from = 0, turns = false, source }: DotRoomProps) {
   const map = useMap().current?.getMap();
   const [isReady, setIsReady] = useState(false);
   useEffect(() => {
@@ -38,7 +48,7 @@ export function DotRoom({ id = LAYER_DOT_ROOM, size = DOT, from = 0, source }: {
   if (!isReady) return null;
   return (
     <Layer
-      id={id} type="symbol" source={source} filter={GIVEN_ROOM} minzoom={from} maxzoom={DOTS_GIVEN_ROOM_TO}
+      id={id} type="symbol" source={source} filter={givenRoom(turns ? STANDS_FOR_ITSELF : OUT_OF_ITS_TOWN)} minzoom={from} maxzoom={DOTS_GIVEN_ROOM_TO}
       layout={{ 'icon-image': `dot-room-${size}`, 'icon-padding': 0, 'icon-overlap': 'always' }}
     />
   );

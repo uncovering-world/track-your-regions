@@ -11,7 +11,7 @@ export function instrument() {
   /** What a hovered place's ring is drawn from, on a region's map and on the world's. */
   const RINGS = ['exp-hover', 'world-hover'];
   /** The layers a place's dot is drawn by. */
-  const DOTS = ['exp-markers-points', 'world-points-markers', 'world-points-capped'];
+  const DOTS = ['exp-markers-points', 'exp-turning-small', 'exp-turning-full', 'world-points-markers', 'world-points-capped'];
   /** How long an answer is waited for before the page counts as not having given one. */
   const PATIENCE_MS = 3000;
 

@@ -11,7 +11,7 @@ import { useAppAddress } from '../../hooks/useAppAddress';
 import { asRegionPins } from '../../hooks/useTailLocations';
 import { focusFromGeoJson, openingBox } from '../../utils/mapUtils';
 import { representablePlaces } from '../experienceMarkers/buildMarkers';
-import type { OpenedOn } from '../experienceMarkers/useTakeToPlace';
+import { closestOnGround, type OpenedOn } from '../experienceMarkers/useTakeToPlace';
 import { regionView } from './useMapInteractions';
 
 /** The streets round one building. Its neighbours, which say how near it is told apart, are not read yet. */
@@ -39,7 +39,7 @@ export function placeFrame(answer: ExperienceLocationsResponse, partId: number |
   // A part the place does not hold is dropped from the address, and the place is framed.
   const isPart = part !== undefined;
   const ground = part ? answer.partGrounds?.[part.id] : answer.ground;
-  if (ground) return { box: ground.extent, maxZoom: Math.max(ground.shape_min_zoom, SEVERAL), isPart };
+  if (ground) return { box: ground.extent, maxZoom: closestOnGround(ground), isPart };
   const pins = part ? [part] : shown;
   const focus = focusFromGeoJson({ type: 'MultiPoint', coordinates: pins.map(pin => [pin.longitude, pin.latitude]) });
   return focus && { box: focus.bbox, maxZoom: pins.length === 1 ? ONE_PLACE : SEVERAL, isPart };

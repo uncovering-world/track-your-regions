@@ -29,7 +29,7 @@ vi.mock('react-map-gl/maplibre', () => ({
   Source: ({ id, children }: { id: string; children?: ReactNode }) => (
     <div data-source={id}>{children}</div>
   ),
-  Layer: ({ id }: { id: string }) => <div data-layer={id} />,
+  Layer: ({ id, beforeId }: { id: string; beforeId?: string }) => <div data-layer={id} data-before={beforeId} />,
 }));
 
 vi.mock('../hooks/useVisitedExperiences', () => ({
@@ -74,14 +74,15 @@ function draw() {
   );
   const order = (attribute: string) => [...container.querySelectorAll(`[${attribute}]`)]
     .map(element => element.getAttribute(attribute));
-  return { sources: order('data-source'), layers: order('data-layer') };
+  const before = (id: string) => container.querySelector(`[data-layer="${id}"]`)?.getAttribute('data-before');
+  return { sources: order('data-source'), layers: order('data-layer'), before };
 }
 
 describe('the order the map mounts its sources in', () => {
   it('puts the extent first, so every pin and badge paints over it', () => {
     const { sources } = draw();
     expect(sources[0]).toBe('exp-extent');
-    expect(sources).toEqual(['exp-extent', 'exp-ground', 'exp-heat', 'exp-markers', 'exp-highlight', 'exp-hover']);
+    expect(sources).toEqual(['exp-extent', 'exp-ground', 'exp-heat', 'exp-markers', 'exp-turning', 'exp-highlight', 'exp-hover']);
   });
 
   it('puts an area\'s outline and a line under every pin, so a place on a square\'s edge keeps its pin (#2652)', () => {
@@ -110,9 +111,13 @@ describe('the order the map mounts its sources in', () => {
 });
 
 describe('the scene layers the map mounts', () => {
+  it('put the small dot of a place that turns into its outline under every full dot (ADR-0330)', () => {
+    expect(draw().before('exp-turning-small')).toBe('exp-markers-points');
+  });
+
   it('are the pins, then the selection, then the hover, which answers a pointer over a selected place too', () => {
     const { layers } = draw();
-    const scene = ['exp-markers-points', 'exp-highlight-ring', 'exp-highlight-point', 'exp-hover-glow', 'exp-hover-ring'];
+    const scene = ['exp-markers-points', 'exp-turning-full', 'exp-highlight-ring', 'exp-highlight-point', 'exp-hover-glow', 'exp-hover-ring'];
     expect(layers.filter(id => id != null && scene.includes(id))).toEqual(scene);
   });
 });
