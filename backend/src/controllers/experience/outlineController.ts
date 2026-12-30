@@ -79,7 +79,8 @@ export async function previewOutline(
             ST_AsGeoJSON(CASE WHEN ST_NPoints(o.geom) > 5000 THEN ST_Multi(ST_SimplifyPreserveTopology(o.geom, 0.0002))
                               ELSE o.geom END, 6)::json AS geometry
        FROM experiences e
-      -- Its coordinate; for an area that stands on its outline, the point its records give, else a point of the outline.
+      -- Its coordinate; for an area that stands on its outline, the point it is tested by, which is its records' or,
+      -- where that outline carries its name or a curator named it, one on the outline (place_reference_point()).
       CROSS JOIN LATERAL (SELECT COALESCE(e.location, place_reference_point(e.id, e.claimed_location), e.pin) AS point) at
       CROSS JOIN (SELECT $2::geometry AS geom) o
       WHERE e.id = $1`,

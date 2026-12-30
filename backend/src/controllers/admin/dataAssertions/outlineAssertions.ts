@@ -49,14 +49,18 @@ const latLonSql = (point: string) =>
 /**
  * A source's outline of a place lying more than a kilometre from its point.
  *
- * One of the two is wrong, and a row does not say which. Most often it is the
- * point: Ayla's stands at a border crossing, 4.4 km from the ruins. Else the
- * outline is one piece of a serial or long place, or another object the source
- * matched by the item, as the ancient city in Izmir was for the Pergamon Altar
- * in Berlin. The outline places nothing and does not take the place's coordinate (`outline_reaches_place()`, ADR-0207, ADR-0218
- * decision 6), but the place still draws it while it is the one shown. The
- * point is the place's coordinate, else the one it would take back
- * (`place_reference_point()`).
+ * A place stands on the outline it shows where the outline carries the
+ * place's own name (`place_stands_at()`, ADR-0352), so what is left is an
+ * outline of another name or of none, one the place does not show, or one on a
+ * place whose point a curator set. One of the two is wrong, and a row does not
+ * say which: the outline is one piece of a serial or long place, a tower of the
+ * Limes Tripolitanus; or another object the source matched by the item, as the
+ * ancient city in Izmir was for the Pergamon Altar in Berlin; or the place
+ * under a name the catalogue does not hold, El-Lahun as "El-Lahuun". The
+ * outline places nothing and does not take the place's coordinate
+ * (`outline_reaches_place()`, ADR-0207, ADR-0218 decision 6), but the place
+ * still draws it while it is the one shown. The point is the place's
+ * coordinate, else the one it would take back (`place_reference_point()`).
  */
 const outlineAwayFromItsPlace: CatalogueAssertion = {
   id: 'outline-away-from-its-place',
@@ -64,9 +68,9 @@ const outlineAwayFromItsPlace: CatalogueAssertion = {
   title: 'A place whose outline lies away from its point',
   kind: 'invariant',
   meaning:
-    'An outline a source gives this place lies more than 1 km from its point, and most often the point is the '
-    + 'wrong one. The map draws the outline while the place shows it, though it does not decide where the place is '
-    + 'listed. A developer looks at which of the two is wrong.',
+    'An outline a source gives this place lies more than 1 km from its point, and the point did not move onto it. '
+    + 'The outline carries another name or none, or the place does not show it, or a curator set the point. '
+    + 'A developer looks at which of the two is wrong.',
   sql: `SELECT e.id AS experience_id,
                e.name AS experience_name,
                s.name AS source_name,

@@ -83,10 +83,10 @@ async function object(ref: string, wkt: string, tags: Record<string, string> = {
 }
 
 /** One pass of Archaeology's run over the dig: the point its item gives, and the outline the map draws for it. */
-const digRun = (outline: string | null, at = HIRAH) => upsertExperienceRecord({
+const digRun = (outline: string | null, at = HIRAH, tags: Record<string, string> | null = null) => upsertExperienceRecord({
   sourceId: ARCHAEOLOGY, externalId: DIG_ITEM, name: 'Al-Hirah (fixture)', nameLocal: {}, subtitle: null, description: null,
   type: 'site', tags: [], ...at, imageUrl: null, metadata: outline ? { osm: { extentFrom: 'way/1155256213', verdict: 'ruin' } } : {},
-  boundaryWkt: outline, readsExtents: true,
+  boundaryWkt: outline, boundaryTags: tags, readsExtents: true,
 });
 
 interface Ground { lon: number | null; lat: number | null; shape: string; ref: string | null; claims: string[]; curated: number }
@@ -99,6 +99,10 @@ const ground = async (id: number): Promise<Ground> => (await pool.query<Ground>(
           (SELECT count(*)::int FROM record_geometries g WHERE g.experience_id = e.id AND g.record_id IS NULL) AS curated
      FROM experiences e WHERE e.id = $1`, [id],
 )).rows[0];
+/** How many metres the pin lies off the outline the place shows. */
+const offOutline = async (id: number): Promise<number> => (await pool.query<{ metres: number }>(
+  'SELECT round(ST_Distance(pin::geography, boundary::geography))::int AS metres FROM experiences WHERE id = $1', [id],
+)).rows[0].metres;
 const rounded = ({ lon, lat }: { lon: number; lat: number }) => ({ lon: Number(lon.toFixed(5)), lat: Number(lat.toFixed(5)) });
 
 const say = (id: number, named: string | null, caller = admin) => correctOutline({ params: { id }, body: { object: named }, caller });
@@ -228,8 +232,38 @@ describe("a curator's word on an outline (ADR-0354 decision 2)", () => {
     expect(await ground(DIG)).toMatchObject({ shape: 'area', ref: 'way/94710004', lon: null });
     // A shape a curator pinned still decides.
     await pool.query("UPDATE experiences SET shape = 'point', shape_pinned_at = now() WHERE id = $1", [DIG]);
-    expect(await ground(DIG)).toMatchObject({ shape: 'point', ref: 'way/94710004', ...rounded(HIRAH) });
+    expect(await ground(DIG)).toMatchObject({ shape: 'point', ref: 'way/94710004' });
+    expect(await offOutline(DIG)).toBe(0);
   });
+
+  it('stands the pin on an outline too small for an area, 5 km off and of another name, and takes it back with it (ADR-0352)', async () => {
+    await dig(null);
+    await object('way/94710005', square(north(5000), 60), { name: 'A mound' });
+    await say(DIG, 'way/94710005');
+    expect(await ground(DIG)).toMatchObject({ shape: 'point', ref: 'way/94710005' });
+    expect(await offOutline(DIG)).toBe(0);
+    await digRun(null);
+    expect(await offOutline(DIG)).toBe(0);
+    await say(DIG, null);
+    expect(await ground(DIG)).toMatchObject({ shape: 'point', ref: null, ...rounded(HIRAH) });
+  });
+
+  it.each([['small', 60], ['of 70 ha', 840]])(
+    "sends the pin back to its source's point where the outline %s that carries the place's name is taken off (ADR-0352)",
+    async (_what, side) => {
+      await dig(null);
+      const named = () => digRun(square(north(7800), side), HIRAH, { name: 'Ruins of Al-Hirah Kingdom' });
+      await named();
+      expect(await offOutline(DIG)).toBe(0);
+      await say(DIG, null);
+      const without = { shape: 'point', ref: null, claims: ['boundary'], curated: 0, ...rounded(HIRAH) };
+      expect(await ground(DIG)).toEqual(without);
+      await named();
+      expect(await ground(DIG)).toEqual(without);
+      await handBack(DIG);
+      expect(await offOutline(DIG)).toBe(0);
+    },
+  );
 
   it('gives back the point it replaced where no source holds one', async () => {
     const at = 'ST_SetSRID(ST_MakePoint($3, $4), 4326)';

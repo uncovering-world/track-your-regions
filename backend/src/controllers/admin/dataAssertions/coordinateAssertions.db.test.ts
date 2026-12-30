@@ -134,6 +134,21 @@ describe("the checks on a place's coordinate", () => {
       expect(await listed()).toEqual([]);
     });
 
+    it('leaves a place that stands on the outline carrying its name, and lists one beside an outline of another name', async () => {
+      await bare(FAR, away);
+      const record = await kindRecord(FAR, archaeology, 'Q9623001', here);
+      const draw = (names: string[]) => pool.query(
+        `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, object_names, door, read_at)
+         VALUES ($1, $2, 'outline', ST_Multi(ST_Buffer(ST_SetSRID(ST_MakePoint($3, $4), 4326)::geography, 20)::geometry), '{way/9623}', $5, 'local', now())
+         ON CONFLICT (record_id, role) DO UPDATE SET object_names = excluded.object_names`,
+        [record, FAR, away.lon, away.lat, names],
+      );
+      await draw(['Rwindi']);
+      expect((await listed()).map(row => row.experience_id)).toEqual([FAR]);
+      await draw([`Coordinate fixture ${FAR}`]);
+      expect(await listed()).toEqual([]);
+    });
+
     it('leaves a view a curator weighed, until its source sends another', async () => {
       await bare(FAR, here);
       const kept = await kindRecord(FAR, archaeology, 'Q9623001', here);

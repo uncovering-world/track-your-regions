@@ -630,7 +630,11 @@ write elsewhere that changes the default (a part gained or lost, a kind record's
 the shape through `settle_place_shapes()`, which fires it. An outline is the place's own within
 1 km of its point (`outline_reaches_place()`, 01-schema.sql), or at any distance under a curator's claim on
 `boundary` (`outline_makes_an_area()` and `ground_is_own()` read the place's claims, ADR-0354), a line within 5 km
-(`line_reaches_place()`, the reach `db/pathWriter.ts` gathers a bridge's line in). Readers ask
+(`line_reaches_place()`, the reach `db/pathWriter.ts` gathers a bridge's line in). One whose object carries
+the place's own name is its own at any distance ([ADR-0352](../decisions/0352-a-place-stands-on-the-outline-that-carries-its-name.md)):
+`place_own_outline()` compares the names kept with the outline (`record_geometries.object_names`) with
+the place's, and `place_stands_at()` puts the point on it before that test is asked. An outline a curator
+named needs no name to do the same. Readers ask
 `hasPinSql` and `shownByPartsSql` (`backend/src/db/readerPredicates.ts`); crowding, the near-place
 searches and the distance checks measure the pin, through its GiST index `idx_experiences_pin`.
 
