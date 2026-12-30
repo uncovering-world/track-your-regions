@@ -8,10 +8,11 @@ import { subscribeToHoverTarget, useHoverActions } from '../../hooks/useHoverCon
 import { useNavigation } from '../../hooks/useNavigation';
 import { usePlaceCard } from '../../hooks/usePlaceCard';
 import { usePinVisits, useVisitedExperiences, useVisitWritePending } from '../../hooks/useVisitedExperiences';
-import { invalidateExperiences } from '../../utils/queryInvalidation';
+import { invalidateExperiences, invalidateVisitedStatus } from '../../utils/queryInvalidation';
 import { scrollToCenter } from '../../utils/scrollUtils';
 import { CuratePlaceButton } from '../curation/CuratePlaceButton';
 import type { LocationRowData } from '../ExperienceList/LocationRow';
+import { LazyAddCastMuseumButton } from '../curation/LazyAddCastMuseumButton';
 import { PointCard } from '../shared/PointCard';
 import type { Reasoned } from '../shared/reasonList';
 import type { SectionMark } from '../shared/sectionMarks';
@@ -26,10 +27,17 @@ const curatorsCalls = () => import('../../api/curation');
 const markOf = (place: Experience): SectionMark | undefined => ('no_longer' in place ? place.no_longer as SectionMark : undefined);
 
 /** A curator's way into a part from its card; nothing for everybody else. */
-function partCurator(place: Experience, partId: number, onClosed: () => void) {
+function partCurator(place: Experience, partId: number, onClosed: () => void, casts: { worldViewId: number | undefined; onAdded: () => void }) {
   if (!place.can_curate) return undefined;
   return function CuratePart(label: string) {
-    return <CuratePlaceButton key={partId} placeId={partId} name={label} onClosed={onClosed} />;
+    return (
+      <>
+        <CuratePlaceButton key={partId} placeId={partId} name={label} onClosed={onClosed} />
+        {place.cast_group && casts.worldViewId !== undefined && (
+          <LazyAddCastMuseumButton key={`museum-${partId}`} castId={partId} name={label} worldViewId={casts.worldViewId} onAdded={casts.onAdded} />
+        )}
+      </>
+    );
   };
 }
 
@@ -79,6 +87,7 @@ export function OpenPlace({ place: listed, scrollRef }: { place: Experience; scr
   const handleCorrectPart = useCallback((part: LocationRowData) => correctPart(place, part), [correctPart, place]);
   const handleCorrectWork = useCallback((work: ExperienceTreasure) => correctWork(place, work), [correctWork, place]);
 
+  const refreshPlace = () => { invalidateExperiences(queryClient, { regionId, experienceId: place.id }); };
   const sidesIn = isCustomWorldView ? selectedWorldView?.id : undefined;
   const isRejected = place.is_rejected === true;
   const answersRejection = isRejected && !!isCurator && curatesRegion && regionId !== null;
@@ -101,7 +110,10 @@ export function OpenPlace({ place: listed, scrollRef }: { place: Experience; scr
             disabled: visitWritePending,
           } : null}
           sidesIn={sidesIn}
-          curate={partCurator(place, selectedPointId, () => invalidateExperiences(queryClient, { regionId, experienceId: place.id }))}
+          curate={partCurator(place, selectedPointId, refreshPlace, {
+            worldViewId: selectedWorldView?.id, // The curator's own visit on the cast is on the museum's work now.
+            onAdded: () => { dropPoint(selectedPointId); refreshPlace(); invalidateVisitedStatus(queryClient); },
+          })}
         />
       ) : (
         <PlacePage

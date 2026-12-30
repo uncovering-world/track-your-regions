@@ -19270,6 +19270,66 @@
         }
       }
     },
+    "/api/experiences/{id}/cast-museum": {
+      "get": {
+        "operationId": "getExperiencesByIdCastMuseum",
+        "summary": "Read which museum a cast of a work stands at, to add that museum from the cast",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "worldViewId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CastMuseum"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/experiences/{id}/works/search": {
       "get": {
         "operationId": "getExperiencesByIdWorksSearch",
@@ -24732,6 +24792,97 @@
         "additionalProperties": false,
         "description": "How crowded a membership's city is (ADR-0172, ADR-0180): on a review card, and on a kind of a place's curation dialog."
       },
+      "CastMuseum": {
+        "type": "object",
+        "properties": {
+          "museum": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "item": {
+                    "type": "string",
+                    "description": "Its Wikidata item: \"Q1752085\", the Norton Simon Museum."
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "latitude": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "longitude": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "known": {
+                    "type": "boolean",
+                    "description": "The catalogue holds it already, shown to visitors or not, so it cannot be added again."
+                  }
+                },
+                "required": [
+                  "item",
+                  "name",
+                  "latitude",
+                  "longitude",
+                  "known"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null where Wikidata places the cast at no museum."
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The smallest region of the world view that the cast stands in, where the museum goes; null where it stands in none."
+          },
+          "kinds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "description": "The kinds the museum can be filed under, Art Museums first."
+          }
+        },
+        "required": [
+          "museum",
+          "region",
+          "kinds"
+        ],
+        "additionalProperties": false,
+        "description": "The museum a cast of a work stands at, as Wikidata says, for the form that adds it (ADR-0355)."
+      },
       "CatalogueRefusalTakenBack": {
         "type": "object",
         "properties": {
@@ -28014,6 +28165,26 @@
             "description": "The curator's words beside the reason, kept in the log entry.",
             "type": "string",
             "maxLength": 1000
+          },
+          "museumOfCast": {
+            "description": "The cast this museum holds: it becomes the museum's work and gives up its pin (ADR-0355).",
+            "type": "object",
+            "properties": {
+              "castId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              },
+              "item": {
+                "type": "string",
+                "pattern": "^Q[1-9]\\d{0,11}$",
+                "description": "The museum's Wikidata item, which it is filed under."
+              }
+            },
+            "required": [
+              "castId",
+              "item"
+            ]
           }
         },
         "required": [
