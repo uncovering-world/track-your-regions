@@ -83,10 +83,13 @@ describe('an outline cut on the 180th meridian', () => {
     expect(rows[0].same).toBe(true);
   });
 
-  it('is asked by every tile source that draws an outline', async () => {
+  it('is asked by every tile source that draws an outline, with the rule for the poles', async () => {
     const { rows } = await client.query<{ name: string }>(
       `SELECT proname AS name FROM pg_proc
-        WHERE proname LIKE 'tile\\_%' AND prosrc LIKE '%ST_AsMVTGeom(%' AND prosrc NOT LIKE '%tile_past_the_meridian(%'`);
+        WHERE proname LIKE 'tile\\_%' AND prosrc LIKE '%ST_AsMVT(%' AND prosrc NOT LIKE '%tile_shapes(%'`);
     expect(rows.map(row => row.name)).toEqual([]);
+    const { rows: shapes } = await client.query<{ asks: boolean }>(
+      `SELECT prosrc LIKE '%tile_past_the_meridian(%' AS asks FROM pg_proc WHERE proname = 'tile_shapes'`);
+    expect(shapes).toEqual([{ asks: true }]);
   });
 });

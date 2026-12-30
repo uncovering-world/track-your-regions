@@ -43,7 +43,7 @@ import { MAP_LIBRARY } from '../utils/mapLibrary';
 import { ATLAS_ATTRIBUTION_CONTROL, ATLAS_MAP_STYLES, PLACES_SLOT } from '../constants/atlasStyle';
 import { useRegionMetadata } from './regionMap/useRegionMetadata';
 import { ROOT_BORDER_TO, useTileUrls } from './regionMap/useTileUrls';
-import { CountedRegions, CountedWash, isLand } from './regionMap/CountedRegions';
+import { BORDER, CountedRegions, CountedWash, IS_HULL, isLand, LAND } from './regionMap/CountedRegions';
 import { countedElsewhere, visitPaints } from './regionMap/visitPaint';
 import { useMapFeatureState } from './regionMap/useMapFeatureState';
 import { useMapInteractions } from './regionMap/useMapInteractions';
@@ -397,6 +397,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
               id={`context-${i}-fill`}
               type="fill"
               source-layer={REGIONS_SOURCE_LAYER}
+              filter={LAND}
               paint={contextFillPaint(layer.highlightId, colours)}
             />
             <Layer
@@ -404,6 +405,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
               id={`context-${i}-outline`}
               type="line"
               source-layer={REGIONS_SOURCE_LAYER}
+              filter={BORDER}
               paint={contextOutlinePaint(layer.highlightId, colours)}
             />
           </Source>
@@ -423,7 +425,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
               id="region-hull"
               type="fill"
               source-layer={sourceLayerName}
-              filter={['==', ['get', 'using_hull'], true]}
+              filter={['all', LAND, IS_HULL]}
               paint={hullFillPaint(selectedRegion?.id, colours)}
             />
             <Layer
@@ -431,7 +433,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
               id="region-fill"
               type="fill"
               source-layer={sourceLayerName}
-              filter={['!=', ['get', 'using_hull'], true]}
+              filter={['all', LAND, ['!', IS_HULL]]}
               paint={regionFillPaint(selectedRegion?.id, colours)}
             />
             {isCustomWorldView && <CountedWash id="region-wash" ids={counted} shown={!areRegionsHidden} overShading={!selectedRegion} colours={colours} />}
@@ -453,7 +455,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
               id="region-outline"
               type="line"
               source-layer={sourceLayerName}
-              filter={['!=', ['get', 'using_hull'], true]}
+              filter={['all', BORDER, ['!', IS_HULL]]}
               paint={regionOutlinePaint(selectedRegion?.id, exploringParams, colours)}
             />
             <Layer
@@ -461,7 +463,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
               id="hull-outline"
               type="line"
               source-layer={sourceLayerName}
-              filter={['==', ['get', 'using_hull'], true]}
+              filter={['all', BORDER, IS_HULL]}
               paint={hullOutlinePaint(selectedRegion?.id, exploringParams, colours)}
             />
           </Source>
@@ -483,6 +485,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
               id="island-fill"
               type="fill"
               source-layer={ISLANDS_SOURCE_LAYER}
+              filter={LAND}
               paint={islandFillPaint(colours)}
             />
             <Layer
@@ -490,6 +493,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
               id="island-outline"
               type="line"
               source-layer={ISLANDS_SOURCE_LAYER}
+              filter={BORDER}
               paint={islandOutlinePaint(colours)}
             />
           </Source>
@@ -511,6 +515,7 @@ export function RegionMapVT({ covered = 0 }: { covered?: number }) {
               // Nearer than this no continent is pointed at, and its tiles are not asked for.
               maxzoom={ROOT_BORDER_TO}
               source-layer={REGIONS_SOURCE_LAYER}
+              filter={BORDER}
               paint={rootRegionBorderPaint(colours)}
             />
           </Source>

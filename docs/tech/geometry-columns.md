@@ -135,6 +135,13 @@ draws nothing. The provider's cut stands up to 233 m short of the meridian, so a
 counts as the cut, and so do the last 250 m of a coast that meets it, as Taveuni's does. The cut has steps of
 its own that lean as a coast does, so the lean cannot tell the two apart. `backend/src/db/tilePastTheMeridian.db.test.ts` holds the tile functions to it.
 
+**Land that reaches a pole is two rows of its tile.** The flat map ends at 85.05°, and on the globe MapLibre carries
+a fill from the tile's own edge there to the pole. In the first and the last row of tiles `tile_shapes()` therefore
+ends the land on that edge and marks it `at_pole`, and gives its border beside it as a line without the edge. Land
+that went on into the margin was carried to the pole from both sides of the edge, and Antarctica had a disc and a
+ring on its pole. So a layer that fills a region reads `LAND`, and one that draws its border reads `BORDER`
+(`CountedRegions.tsx`): without them a fill would close the line into a shape, and a line would follow the edge.
+
 A row whose 250 m outline is not computed is drawn from the 1 km one. One place is over the limit: from zoom 9
 on, a row over the display budget, which is the continents and the heaviest countries and provinces, such as
 the United Kingdom, Canada and Chile. 250 m is 3.3 pixels just before zoom 10, and twice that a zoom later.

@@ -276,6 +276,48 @@ $$;
 COMMENT ON FUNCTION tile_past_the_meridian IS 'The outline a tile draws, its land carried past the 180th meridian in the tiles at the edge of the world, so that the cut there is not drawn as a border (#3771)';
 
 -- -----------------------------------------------------------------------------
+-- Function: tile_shapes
+-- Class (d): what a tile holds of one outline, in the tile's own units
+-- -----------------------------------------------------------------------------
+-- The flat map ends at 85.05 degrees, and on the globe the map carries a fill from the tile's own edge there
+-- to the pole. Land that goes on into the margin is carried from both sides of that edge, so its fill lay on the
+-- pole twice, and the end of the margin was drawn as a ring round it (#3816). In the first and the last row the
+-- land therefore ends on the edge itself, marked at_pole for the lines of the map to leave out, and
+-- its border comes beside it as a line without that edge. Everywhere else an outline is one row.
+CREATE OR REPLACE FUNCTION tile_shapes(outline geometry, bounds geometry)
+RETURNS TABLE (geom geometry, at_pole boolean)
+LANGUAGE plpgsql
+IMMUTABLE
+PARALLEL SAFE
+ROWS 1
+AS $$
+DECLARE
+    -- Half the world's height in SRID 3857, less a metre.
+    pole constant double precision := 20037507::double precision;
+    -- A tile counts its rows from the north: the first row's edge is at 0, the last one's at 4096.
+    north constant integer := CASE WHEN ST_YMax(bounds) > pole THEN 0 ELSE -64 END;
+    south constant integer := CASE WHEN ST_YMin(bounds) < -pole THEN 4096 ELSE 4160 END;
+    drawn constant geometry := ST_AsMVTGeom(tile_past_the_meridian(outline, bounds), bounds, 4096, 64, true);
+    kept geometry;
+BEGIN
+    IF drawn IS NULL OR NOT (north = 0 AND ST_YMin(drawn) <= 0 OR south = 4096 AND ST_YMax(drawn) >= 4096) THEN
+        RETURN QUERY SELECT drawn, NULL::boolean;
+        RETURN;
+    END IF;
+
+    kept := ST_MakeEnvelope(-64, north, 4160, south, ST_SRID(drawn));
+    RETURN QUERY
+    SELECT shape.part, shape.is_land
+      FROM (VALUES (ST_CollectionExtract(ST_Intersection(ST_MakeValid(drawn), kept), 3), true),
+                   (ST_CollectionExtract(ST_Intersection(ST_Boundary(drawn), ST_Expand(kept, 0, -1)), 2), NULL)
+           ) AS shape(part, is_land)
+     WHERE NOT ST_IsEmpty(shape.part);
+END;
+$$;
+
+COMMENT ON FUNCTION tile_shapes IS 'The rows a tile holds of one outline: the outline, and in the rows at the poles its land up to the edge of the flat map with its border beside it as a line (#3816)';
+
+-- -----------------------------------------------------------------------------
 -- Function: tile_world_view_root_regions
 -- Class (d): a tile source Martin publishes. Returns root-level regions for a world view as MVT
 -- -----------------------------------------------------------------------------
@@ -326,31 +368,30 @@ BEGIN
             r.uses_hull,
             EXISTS(SELECT 1 FROM regions c WHERE c.parent_region_id = r.id LIMIT 1) as has_subregions,
             (r.uses_hull AND r.hull_geom IS NOT NULL) as using_hull,
-            ST_AsMVTGeom(
-                tile_past_the_meridian(CASE
-                    -- Precomputed; see simplify_for_overview(). A NULL here
-                    -- means "not computed yet" and falls through to the low rung
-                    -- so an un-backfilled database renders as it always did.
-                    WHEN tolerance >= 25000 AND r.geom_overview IS NOT NULL
-                        THEN r.geom_overview
-                    WHEN tolerance >= 10000 AND r.geom_simplified_coarse IS NOT NULL
-                        THEN r.geom_simplified_coarse
-                    WHEN tolerance >= 5000 AND r.geom_simplified_low IS NOT NULL THEN r.geom_simplified_low
-                    WHEN tolerance >= 1000 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
-                    -- Display budget. What a tile costs is dominated by what it
-                    -- has to read: the eight root divisions weigh 386 MB and take
-                    -- 1.9 s to detoast, which is the floor under every tile that
-                    -- touches them, at any zoom, even one answering 62 bytes.
-                    -- pg_column_size() reads the TOAST header rather than the
-                    -- geometry (0.4 ms for those same 386 MB), so a feature too
-                    -- heavy to serve at full resolution is served one outline down.
-                    WHEN tolerance >= 250 OR pg_column_size(r.geom_3857) > 10485760
-                        THEN COALESCE(r.geom_simplified_fine, r.geom_simplified_medium, r.geom_3857)
-                    ELSE r.geom_3857
-                END, bounds),
-                bounds, 4096, 64, true
-            ) AS geom
+            shape.geom,
+            shape.at_pole
         FROM regions r
+        CROSS JOIN LATERAL tile_shapes(CASE
+            -- Precomputed; see simplify_for_overview(). A NULL here
+            -- means "not computed yet" and falls through to the low rung
+            -- so an un-backfilled database renders as it always did.
+            WHEN tolerance >= 25000 AND r.geom_overview IS NOT NULL
+                THEN r.geom_overview
+            WHEN tolerance >= 10000 AND r.geom_simplified_coarse IS NOT NULL
+                THEN r.geom_simplified_coarse
+            WHEN tolerance >= 5000 AND r.geom_simplified_low IS NOT NULL THEN r.geom_simplified_low
+            WHEN tolerance >= 1000 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
+            -- Display budget. What a tile costs is dominated by what it
+            -- has to read: the eight root divisions weigh 386 MB and take
+            -- 1.9 s to detoast, which is the floor under every tile that
+            -- touches them, at any zoom, even one answering 62 bytes.
+            -- pg_column_size() reads the TOAST header rather than the
+            -- geometry (0.4 ms for those same 386 MB), so a feature too
+            -- heavy to serve at full resolution is served one outline down.
+            WHEN tolerance >= 250 OR pg_column_size(r.geom_3857) > 10485760
+                THEN COALESCE(r.geom_simplified_fine, r.geom_simplified_medium, r.geom_3857)
+            ELSE r.geom_3857
+            END, bounds) AS shape
         WHERE r.parent_region_id IS NULL
           AND r.world_view_id = p_world_view_id
           AND NOT r.ended
@@ -407,31 +448,30 @@ BEGIN
             r.uses_hull,
             EXISTS(SELECT 1 FROM regions c WHERE c.parent_region_id = r.id LIMIT 1) as has_subregions,
             (r.uses_hull AND r.hull_geom IS NOT NULL) as using_hull,
-            ST_AsMVTGeom(
-                tile_past_the_meridian(CASE
-                    -- Precomputed; see simplify_for_overview(). A NULL here
-                    -- means "not computed yet" and falls through to the low rung
-                    -- so an un-backfilled database renders as it always did.
-                    WHEN tolerance >= 25000 AND r.geom_overview IS NOT NULL
-                        THEN r.geom_overview
-                    WHEN tolerance >= 10000 AND r.geom_simplified_coarse IS NOT NULL
-                        THEN r.geom_simplified_coarse
-                    WHEN tolerance >= 5000 AND r.geom_simplified_low IS NOT NULL THEN r.geom_simplified_low
-                    WHEN tolerance >= 1000 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
-                    -- Display budget. What a tile costs is dominated by what it
-                    -- has to read: the eight root divisions weigh 386 MB and take
-                    -- 1.9 s to detoast, which is the floor under every tile that
-                    -- touches them, at any zoom, even one answering 62 bytes.
-                    -- pg_column_size() reads the TOAST header rather than the
-                    -- geometry (0.4 ms for those same 386 MB), so a feature too
-                    -- heavy to serve at full resolution is served one outline down.
-                    WHEN tolerance >= 250 OR pg_column_size(r.geom_3857) > 10485760
-                        THEN COALESCE(r.geom_simplified_fine, r.geom_simplified_medium, r.geom_3857)
-                    ELSE r.geom_3857
-                END, bounds),
-                bounds, 4096, 64, true
-            ) AS geom
+            shape.geom,
+            shape.at_pole
         FROM regions r
+        CROSS JOIN LATERAL tile_shapes(CASE
+            -- Precomputed; see simplify_for_overview(). A NULL here
+            -- means "not computed yet" and falls through to the low rung
+            -- so an un-backfilled database renders as it always did.
+            WHEN tolerance >= 25000 AND r.geom_overview IS NOT NULL
+                THEN r.geom_overview
+            WHEN tolerance >= 10000 AND r.geom_simplified_coarse IS NOT NULL
+                THEN r.geom_simplified_coarse
+            WHEN tolerance >= 5000 AND r.geom_simplified_low IS NOT NULL THEN r.geom_simplified_low
+            WHEN tolerance >= 1000 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
+            -- Display budget. What a tile costs is dominated by what it
+            -- has to read: the eight root divisions weigh 386 MB and take
+            -- 1.9 s to detoast, which is the floor under every tile that
+            -- touches them, at any zoom, even one answering 62 bytes.
+            -- pg_column_size() reads the TOAST header rather than the
+            -- geometry (0.4 ms for those same 386 MB), so a feature too
+            -- heavy to serve at full resolution is served one outline down.
+            WHEN tolerance >= 250 OR pg_column_size(r.geom_3857) > 10485760
+                THEN COALESCE(r.geom_simplified_fine, r.geom_simplified_medium, r.geom_3857)
+            ELSE r.geom_3857
+            END, bounds) AS shape
         WHERE r.parent_region_id = p_parent_id
           AND NOT r.ended
           AND r.geom_3857 IS NOT NULL
@@ -471,26 +511,26 @@ AS $$
                 d.name,
                 d.parent_id,
                 d.has_children,
-                ST_AsMVTGeom(
-                    tile_past_the_meridian(CASE
-                        -- Precomputed; see simplify_for_overview(). NULL here means
-                        -- "not computed yet" and falls through to the low rung.
-                        WHEN tolerance >= 25000 AND d.geom_overview_3857 IS NOT NULL THEN d.geom_overview_3857
-                        WHEN tolerance >= 10000 AND d.geom_simplified_coarse_3857 IS NOT NULL
-                            THEN d.geom_simplified_coarse_3857
-                        WHEN tolerance >= 5000 AND d.geom_simplified_low_3857 IS NOT NULL THEN d.geom_simplified_low_3857
-                        WHEN tolerance >= 1000 AND d.geom_simplified_medium_3857 IS NOT NULL THEN d.geom_simplified_medium_3857
-                        -- Display budget, as in tile_world_view_root_regions: North
-                        -- America's division weighs 86 MB, and a zoom-9 tile over
-                        -- Lisbon spent 2,746 ms reading rows like it to answer 62
-                        -- bytes. One rung down answers the same tile in 83 ms.
-                        WHEN tolerance >= 250 OR pg_column_size(d.geom_3857) > 10485760
-                            THEN COALESCE(d.geom_simplified_fine_3857, d.geom_simplified_medium_3857, d.geom_3857)
-                        ELSE d.geom_3857
-                    END, ST_TileEnvelope(z, x, y)),
-                    ST_TileEnvelope(z, x, y), 4096, 64, true
-                ) AS geom
-            FROM administrative_divisions d, tile_outline_tolerance(z) AS tolerance
+                shape.geom,
+                shape.at_pole
+            FROM administrative_divisions d
+            CROSS JOIN tile_outline_tolerance(z) AS tolerance
+            CROSS JOIN LATERAL tile_shapes(CASE
+                -- Precomputed; see simplify_for_overview(). NULL here means
+                -- "not computed yet" and falls through to the low rung.
+                WHEN tolerance >= 25000 AND d.geom_overview_3857 IS NOT NULL THEN d.geom_overview_3857
+                WHEN tolerance >= 10000 AND d.geom_simplified_coarse_3857 IS NOT NULL
+                    THEN d.geom_simplified_coarse_3857
+                WHEN tolerance >= 5000 AND d.geom_simplified_low_3857 IS NOT NULL THEN d.geom_simplified_low_3857
+                WHEN tolerance >= 1000 AND d.geom_simplified_medium_3857 IS NOT NULL THEN d.geom_simplified_medium_3857
+                -- Display budget, as in tile_world_view_root_regions: North
+                -- America's division weighs 86 MB, and a zoom-9 tile over
+                -- Lisbon spent 2,746 ms reading rows like it to answer 62
+                -- bytes. One rung down answers the same tile in 83 ms.
+                WHEN tolerance >= 250 OR pg_column_size(d.geom_3857) > 10485760
+                    THEN COALESCE(d.geom_simplified_fine_3857, d.geom_simplified_medium_3857, d.geom_3857)
+                ELSE d.geom_3857
+                END, ST_TileEnvelope(z, x, y)) AS shape
             WHERE d.parent_id IS NULL
               AND d.geom_3857 IS NOT NULL
               AND d.geom_3857 && ST_TileEnvelope(z, x, y)
@@ -539,26 +579,25 @@ BEGIN
             d.name,
             d.parent_id,
             d.has_children,
-            ST_AsMVTGeom(
-                tile_past_the_meridian(CASE
-                    -- Precomputed; see simplify_for_overview(). NULL here means
-                    -- "not computed yet" and falls through to the low rung.
-                    WHEN tolerance >= 25000 AND d.geom_overview_3857 IS NOT NULL THEN d.geom_overview_3857
-                    WHEN tolerance >= 10000 AND d.geom_simplified_coarse_3857 IS NOT NULL
-                        THEN d.geom_simplified_coarse_3857
-                    WHEN tolerance >= 5000 AND d.geom_simplified_low_3857 IS NOT NULL THEN d.geom_simplified_low_3857
-                    WHEN tolerance >= 1000 AND d.geom_simplified_medium_3857 IS NOT NULL THEN d.geom_simplified_medium_3857
-                    -- Display budget, as in tile_world_view_root_regions: North
-                    -- America's division weighs 86 MB, and a zoom-9 tile over
-                    -- Lisbon spent 2,746 ms reading rows like it to answer 62
-                    -- bytes. One rung down answers the same tile in 83 ms.
-                    WHEN tolerance >= 250 OR pg_column_size(d.geom_3857) > 10485760
-                        THEN COALESCE(d.geom_simplified_fine_3857, d.geom_simplified_medium_3857, d.geom_3857)
-                    ELSE d.geom_3857
-                END, bounds),
-                bounds, 4096, 64, true
-            ) AS geom
+            shape.geom,
+            shape.at_pole
         FROM administrative_divisions d
+        CROSS JOIN LATERAL tile_shapes(CASE
+            -- Precomputed; see simplify_for_overview(). NULL here means
+            -- "not computed yet" and falls through to the low rung.
+            WHEN tolerance >= 25000 AND d.geom_overview_3857 IS NOT NULL THEN d.geom_overview_3857
+            WHEN tolerance >= 10000 AND d.geom_simplified_coarse_3857 IS NOT NULL
+                THEN d.geom_simplified_coarse_3857
+            WHEN tolerance >= 5000 AND d.geom_simplified_low_3857 IS NOT NULL THEN d.geom_simplified_low_3857
+            WHEN tolerance >= 1000 AND d.geom_simplified_medium_3857 IS NOT NULL THEN d.geom_simplified_medium_3857
+            -- Display budget, as in tile_world_view_root_regions: North
+            -- America's division weighs 86 MB, and a zoom-9 tile over
+            -- Lisbon spent 2,746 ms reading rows like it to answer 62
+            -- bytes. One rung down answers the same tile in 83 ms.
+            WHEN tolerance >= 250 OR pg_column_size(d.geom_3857) > 10485760
+                THEN COALESCE(d.geom_simplified_fine_3857, d.geom_simplified_medium_3857, d.geom_3857)
+            ELSE d.geom_3857
+            END, bounds) AS shape
         WHERE d.parent_id = p_parent_id
           AND d.geom_3857 IS NOT NULL
           AND d.geom_3857 && bounds
@@ -627,23 +666,22 @@ BEGIN
             r.id as region_id,
             r.name,
             r.color,
-            ST_AsMVTGeom(
-                tile_past_the_meridian(CASE
-                    -- No cheap rung here on purpose: this layer exists to draw
-                    -- the small parts drop_small_parts() throws away.
-                    WHEN tolerance >= 5000 AND r.geom_simplified_low_real IS NOT NULL THEN r.geom_simplified_low_real
-                    WHEN tolerance >= 1000 AND r.geom_simplified_medium_real IS NOT NULL THEN r.geom_simplified_medium_real
-                    -- The display budget is orthogonal to that, and applies as
-                    -- it does in the other five functions: the rows this layer
-                    -- serves are hull regions, whose real geometry is every
-                    -- island they are made of.
-                    WHEN tolerance >= 250 OR pg_column_size(r.geom_3857) > 10485760
-                        THEN COALESCE(r.geom_simplified_fine_real, r.geom_simplified_medium_real, r.geom_3857)
-                    ELSE r.geom_3857
-                END, bounds),
-                bounds, 4096, 64, true
-            ) AS geom
+            shape.geom,
+            shape.at_pole
         FROM regions r
+        CROSS JOIN LATERAL tile_shapes(CASE
+            -- No cheap rung here on purpose: this layer exists to draw
+            -- the small parts drop_small_parts() throws away.
+            WHEN tolerance >= 5000 AND r.geom_simplified_low_real IS NOT NULL THEN r.geom_simplified_low_real
+            WHEN tolerance >= 1000 AND r.geom_simplified_medium_real IS NOT NULL THEN r.geom_simplified_medium_real
+            -- The display budget is orthogonal to that, and applies as
+            -- it does in the other five functions: the rows this layer
+            -- serves are hull regions, whose real geometry is every
+            -- island they are made of.
+            WHEN tolerance >= 250 OR pg_column_size(r.geom_3857) > 10485760
+                THEN COALESCE(r.geom_simplified_fine_real, r.geom_simplified_medium_real, r.geom_3857)
+            ELSE r.geom_3857
+            END, bounds) AS shape
         WHERE r.world_view_id = p_world_view_id
           AND r.uses_hull = true
           AND NOT r.ended
@@ -707,31 +745,30 @@ BEGIN
             r.uses_hull,
             false as has_subregions,
             (r.uses_hull AND r.hull_geom IS NOT NULL) as using_hull,
-            ST_AsMVTGeom(
-                tile_past_the_meridian(CASE
-                    -- Precomputed; see simplify_for_overview(). A NULL here
-                    -- means "not computed yet" and falls through to the low rung
-                    -- so an un-backfilled database renders as it always did.
-                    WHEN tolerance >= 25000 AND r.geom_overview IS NOT NULL
-                        THEN r.geom_overview
-                    WHEN tolerance >= 10000 AND r.geom_simplified_coarse IS NOT NULL
-                        THEN r.geom_simplified_coarse
-                    WHEN tolerance >= 5000 AND r.geom_simplified_low IS NOT NULL THEN r.geom_simplified_low
-                    WHEN tolerance >= 1000 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
-                    -- Display budget. What a tile costs is dominated by what it
-                    -- has to read: the eight root divisions weigh 386 MB and take
-                    -- 1.9 s to detoast, which is the floor under every tile that
-                    -- touches them, at any zoom, even one answering 62 bytes.
-                    -- pg_column_size() reads the TOAST header rather than the
-                    -- geometry (0.4 ms for those same 386 MB), so a feature too
-                    -- heavy to serve at full resolution is served one outline down.
-                    WHEN tolerance >= 250 OR pg_column_size(r.geom_3857) > 10485760
-                        THEN COALESCE(r.geom_simplified_fine, r.geom_simplified_medium, r.geom_3857)
-                    ELSE r.geom_3857
-                END, bounds),
-                bounds, 4096, 64, true
-            ) AS geom
+            shape.geom,
+            shape.at_pole
         FROM regions r
+        CROSS JOIN LATERAL tile_shapes(CASE
+            -- Precomputed; see simplify_for_overview(). A NULL here
+            -- means "not computed yet" and falls through to the low rung
+            -- so an un-backfilled database renders as it always did.
+            WHEN tolerance >= 25000 AND r.geom_overview IS NOT NULL
+                THEN r.geom_overview
+            WHEN tolerance >= 10000 AND r.geom_simplified_coarse IS NOT NULL
+                THEN r.geom_simplified_coarse
+            WHEN tolerance >= 5000 AND r.geom_simplified_low IS NOT NULL THEN r.geom_simplified_low
+            WHEN tolerance >= 1000 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
+            -- Display budget. What a tile costs is dominated by what it
+            -- has to read: the eight root divisions weigh 386 MB and take
+            -- 1.9 s to detoast, which is the floor under every tile that
+            -- touches them, at any zoom, even one answering 62 bytes.
+            -- pg_column_size() reads the TOAST header rather than the
+            -- geometry (0.4 ms for those same 386 MB), so a feature too
+            -- heavy to serve at full resolution is served one outline down.
+            WHEN tolerance >= 250 OR pg_column_size(r.geom_3857) > 10485760
+                THEN COALESCE(r.geom_simplified_fine, r.geom_simplified_medium, r.geom_3857)
+            ELSE r.geom_3857
+            END, bounds) AS shape
         WHERE r.world_view_id = p_world_view_id
           AND r.geom_3857 IS NOT NULL
           AND r.geom_3857 && bounds
