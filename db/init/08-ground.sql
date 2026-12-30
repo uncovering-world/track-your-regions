@@ -80,9 +80,10 @@ ALTER TABLE experiences ADD CONSTRAINT experiences_min_zoom_ok
 -- A curator's coordinate the place gave up (ADR-0218 decision 5), to an outline or a line of its own
 -- or as a record of shape none: kept here while the claim stays in curated_fields, and the first
 -- point the place takes back when that goes. A curator who moved the Øresund Bridge's point onto its
--- deck gets that point back.
+-- deck gets that point back. So is the point no source gives, where a curator's outline replaces it
+-- (ADR-0354 decision 5): that of The Burghers of Calais at Stanford University is held nowhere else.
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS claimed_location geometry(Point,4326);
-COMMENT ON COLUMN experiences.claimed_location IS 'A curator''s coordinate the place gave up (ADR-0218 decision 5): to its own outline or line, or as a record of shape none. Taken back first when that goes, and dropped when the curator''s claim is released. Written by place_ground() alone.';
+COMMENT ON COLUMN experiences.claimed_location IS 'A coordinate the place gave up that no source would give back: a curator''s (ADR-0218 decision 5), given up to its own outline or line, or as a record of shape none, or one no source holds, given up to a curator''s outline (ADR-0354 decision 5). Taken back first when that goes, and dropped once no curator claims it and a source gives a point. Written by place_ground() alone.';
 ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_claimed_location_held;
 ALTER TABLE experiences ADD CONSTRAINT experiences_claimed_location_held CHECK (claimed_location IS NULL OR location IS NULL);
 
@@ -180,28 +181,34 @@ BEGIN
 END;
 $$;
 
+-- One outline_makes_an_area(), not a second beside it with the arguments it had.
+DROP FUNCTION IF EXISTS outline_makes_an_area(integer, geometry, geometry);
+
 -- Class (b): whether the outline a place holds makes it an area by default (ADR-0239): its own
 -- outline, holding its point or within 1 km of it (outline_reaches_place(), as the check
 -- outline-away-from-its-place asks), of 1 ha or more, and not a buffer zone or a park around a World
 -- Heritage property (outline_over_its_property()). The Palaces and Parks of Potsdam hold 644 ha; a
 -- parish church's 0.1 ha footprint, Cologne Cathedral's 0.8 ha and Skara Brae's 0.2 ha stay drawings
--- on a pin. `point` is the place's coordinate, else its reference point; with none to test by, the
--- outline is its own, as ground_is_own() has it.
-CREATE OR REPLACE FUNCTION outline_makes_an_area(place integer, outline geometry, point geometry) RETURNS boolean
+-- on a pin. `point` is the place's coordinate, else its reference point; with none to test by, or
+-- under a curator's claim on the outline (`claimed`, ADR-0354), the outline is its own at any distance,
+-- as ground_is_own() has it.
+CREATE OR REPLACE FUNCTION outline_makes_an_area(place integer, outline geometry, point geometry, claimed boolean) RETURNS boolean
 LANGUAGE plpgsql STABLE AS $$
 BEGIN
   IF outline IS NULL OR ST_Area(outline::geography) < 10000 THEN
     RETURN false;
   END IF;
-  IF point IS NOT NULL AND NOT outline_reaches_place(outline, point) THEN
+  IF NOT claimed AND point IS NOT NULL AND NOT outline_reaches_place(outline, point) THEN
     RETURN false;
   END IF;
   RETURN NOT outline_over_its_property(place, outline);
 END;
 $$;
 
--- One default_shape(): CREATE OR REPLACE with other arguments would leave a second beside it.
+-- One default_shape() and one shape_rule(): CREATE OR REPLACE with other arguments would leave a second beside it.
 DROP FUNCTION IF EXISTS default_shape(integer, geometry, text, boolean);
+DROP FUNCTION IF EXISTS default_shape(integer, geometry, geometry, geometry, text, boolean);
+DROP FUNCTION IF EXISTS shape_rule(integer, geometry, geometry, geometry, text, boolean);
 
 -- Class (b): what the place's kinds say of its type, a line over an area over a point (ADR-0218
 -- decision 3, ADR-0232 decision 1): a street or a promenade is a line (Nevsky Prospect); a bridge, a
@@ -268,9 +275,10 @@ $$;
 -- reads it: components, casts, curator, kinds, line, outline or parts, and kinds where no rule
 -- decided. The type words are the type vocabularies of @tyr/shared/placeTypes. `outline` and `line`
 -- are what the write holds, which may be new; `point` is the place's coordinate, else its reference
--- point.
+-- point; `claims` are the place's claims, whose 'boundary' makes the outline its own at any distance.
 CREATE OR REPLACE FUNCTION shape_rule(place integer, outline geometry, line geometry, point geometry,
-                                      stated text, pinned boolean, OUT shape text, OUT decided_by text)
+                                      stated text, pinned boolean, claims varchar[],
+                                      OUT shape text, OUT decided_by text)
 LANGUAGE sql STABLE AS $$
   WITH made AS MATERIALIZED (
     SELECT count(*) > 0 AS of_parts, coalesce(bool_or(p.reason = 'copy'), false) AS copies,
@@ -287,7 +295,7 @@ LANGUAGE sql STABLE AS $$
       WHEN pinned THEN 'curator'
       WHEN typed.by_type IS NOT NULL THEN 'kinds'
       WHEN made.of_parts AND line_reaches_place(line, coalesce(point, ST_StartPoint(ST_GeometryN(line, 1)))) THEN 'line'
-      WHEN outline_makes_an_area(place, outline, point) THEN 'outline'
+      WHEN outline_makes_an_area(place, outline, point, 'boundary' = ANY (claims)) THEN 'outline'
       WHEN made.of_parts THEN 'parts' END AS rule
       FROM made, typed
   )
@@ -299,9 +307,9 @@ $$;
 -- Class (b): the shape shape_rule() gives, which place_ground(), settle_place_shapes() and the
 -- catalogue check whole-shape-drift compare a place's shape with.
 CREATE OR REPLACE FUNCTION default_shape(place integer, outline geometry, line geometry, point geometry,
-                                         stated text, pinned boolean) RETURNS text
+                                         stated text, pinned boolean, claims varchar[]) RETURNS text
 LANGUAGE sql STABLE AS $$
-  SELECT r.shape FROM shape_rule(place, outline, line, point, stated, pinned) r
+  SELECT r.shape FROM shape_rule(place, outline, line, point, stated, pinned, claims) r
 $$;
 
 -- Class (b): the outline a part of a serial site holds of its own (ADR-0242 decision 2), read on its
@@ -309,7 +317,8 @@ $$;
 -- component's reference or its site's number and its own Wikidata item (tier 1, named; ADR-0286). A
 -- named outline comes first, then the first whole's, where the part is a part of two. NULL where none
 -- is held, or where the one held is a curator's kept outline the layer no longer reads (missing_since):
--- it names the part no longer.
+-- it names the part no longer; or where a curator removed or replaced the part's outline (ADR-0354):
+-- the part does not stand on ground a curator said is not its own.
 -- PL/pgSQL, so record_geometries, made further down this file, is read at call time.
 CREATE OR REPLACE FUNCTION part_own_outline(place integer, OUT outline geometry, OUT named boolean,
                                             OUT objects text[])
@@ -319,6 +328,8 @@ BEGIN
     INTO outline, named, objects
     FROM source_records r JOIN record_geometries g ON g.record_id = r.id AND g.role = 'outline'
    WHERE r.experience_id = place AND r.source_id = 10 AND r.whole_id <> place AND g.missing_since IS NULL
+     AND NOT EXISTS (SELECT 1 FROM experiences e WHERE e.id = place AND 'boundary' = ANY (e.curated_fields)
+                        AND e.boundary_view_id IS DISTINCT FROM g.id)
    ORDER BY coalesce(g.tag_read LIKE 'ref:whc=% wikidata=%', false) DESC, r.whole_id
    LIMIT 1;
 END;
@@ -509,9 +520,10 @@ $$;
 -- the place's coordinate, else its reference point), and a place no curator pinned that has no point
 -- to stand at takes the shape what it holds allows (unlocated_shape()), so no write leaves a point
 -- with no point. A record of shape none holds no coordinate; an area or a line whose own outline or
--- line it holds gives its coordinate up for it, a curator's to claimed_location, which goes once the
--- curator's claim on it is released; anything else keeps its coordinate, or takes back its reference
--- point where it holds none. The pin, the box and the zoom are derived last from what stays, and no
+-- line it holds gives its coordinate up for it, to claimed_location where it is a curator's, or where
+-- a curator's outline replaces a point no source gives (ADR-0354 decision 5), which goes
+-- once no curator claims it and a source gives a point; anything else keeps its coordinate, or takes
+-- back its reference point where it holds none. The pin, the box and the zoom are derived last from what stays, and no
 -- other writer sets them: an outline's zoom is its first piece's (outline_min_zoom()), a line's its
 -- box's. A serial object holds none of them: its parts are drawn, each as its own ground (ADR-0242).
 -- The Øresund Bridge holds its line and no coordinate; Palace Square holds its coordinate until its
@@ -522,16 +534,19 @@ DECLARE
   point geometry;
   own geometry;
 BEGIN
-  IF NOT 'location' = ANY (NEW.curated_fields) THEN
+  IF NEW.claimed_location IS NOT NULL AND NOT 'location' = ANY (NEW.curated_fields)
+     AND place_reference_point(NEW.id, NULL) IS NOT NULL THEN
     NEW.claimed_location := NULL;
   END IF;
   point := coalesce(NEW.location, place_reference_point(NEW.id, NEW.claimed_location));
-  NEW.shape := default_shape(NEW.id, NEW.boundary, NEW.path, point, NEW.shape, NEW.shape_pinned_at IS NOT NULL);
+  NEW.shape := default_shape(NEW.id, NEW.boundary, NEW.path, point, NEW.shape, NEW.shape_pinned_at IS NOT NULL,
+                             NEW.curated_fields);
   IF point IS NULL AND NEW.shape <> 'none' AND NEW.shape_pinned_at IS NULL THEN
     NEW.shape := unlocated_shape(NEW.shape, NEW.boundary, NEW.path);
   END IF;
   IF NEW.shape = 'none' OR ground_is_own(NEW.shape, NEW.boundary, NEW.path, NEW.curated_fields, point) THEN
-    IF NEW.location IS NOT NULL AND 'location' = ANY (NEW.curated_fields) THEN
+    IF NEW.location IS NOT NULL AND ('location' = ANY (NEW.curated_fields)
+         OR ('boundary' = ANY (NEW.curated_fields) AND place_reference_point(NEW.id, NULL) IS NULL)) THEN
       NEW.claimed_location := NEW.location;
     END IF;
     NEW.location := NULL;
@@ -600,7 +615,8 @@ LANGUAGE sql AS $$
                       THEN unlocated_shape(d.shape, x.boundary, x.path) ELSE d.shape END AS settled
             FROM experiences x
            CROSS JOIN LATERAL (SELECT coalesce(x.location, place_reference_point(x.id, x.claimed_location)) AS point) here
-           CROSS JOIN LATERAL shape_rule(x.id, x.boundary, x.path, here.point, x.shape, x.shape_pinned_at IS NOT NULL) d
+           CROSS JOIN LATERAL shape_rule(x.id, x.boundary, x.path, here.point, x.shape, x.shape_pinned_at IS NOT NULL,
+                                        x.curated_fields) d
            WHERE x.id = ANY (places)) a
    WHERE e.id = a.id AND e.shape IS DISTINCT FROM a.settled
 $$;
@@ -781,19 +797,21 @@ LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
      AND coalesce((SELECT bool_and(coalesce(public.source_id_fits_scheme('osm-object', r), false)) FROM unnest(refs) r), false)
 $$;
 
--- One source's outline or line of a place (ADR-0232 decision 2). Writer: db/recordGeometryWriter.ts,
+-- One source's outline or line of a place (ADR-0232 decision 2), or the outline a curator named for it
+-- (ADR-0354), which is on no source's record. Writer: db/recordGeometryWriter.ts,
 -- for Archaeology's run (its dig outline), the layer build's lines (db/pathWriter.ts), the layer
 -- build's site outlines (services/sync/osm/siteOutlines.ts) and its outlines of a serial site's parts
--- on their records in the site (services/sync/osm/partOutlines.ts, ADR-0242). Read by
--- place_ground_views(), which copies the view a place shows into experiences.boundary or path.
+-- on their records in the site (services/sync/osm/partOutlines.ts, ADR-0242), and for a curator's
+-- (controllers/experience/outlineController.ts). Read by place_ground_views(), which copies the view a place shows into experiences.boundary or path.
 CREATE TABLE IF NOT EXISTS record_geometries (
     id            serial CONSTRAINT record_geometries_pkey PRIMARY KEY,
     -- The source record whose view this is; its source owns it (ADR-0146): Archaeology's (5)
     -- record of Pompeii holds the excavation polygon, Bridges' (8) record of the Øresund Bridge its
-    -- line. A separation or a merge moves the record, and the view with it.
-    record_id     integer NOT NULL,
+    -- line. A separation or a merge moves the record, and the view with it. NULL on the outline a
+    -- curator named for the place, which no source owns and no run reads or writes (ADR-0354).
+    record_id     integer,
     -- The record's place, carried with the record by the composite key below (ON UPDATE CASCADE),
-    -- so a place shows only a view of one of its own records.
+    -- so a place shows only a view of one of its own records or its curator's.
     experience_id integer NOT NULL,
     -- 'outline' (the thing itself: a property's inscribed area, a square's surface, a dig),
     -- 'buffer' (a World Heritage buffer zone: kept, never shown as the outline, ADR-0218 decision 6;
@@ -801,9 +819,11 @@ CREATE TABLE IF NOT EXISTS record_geometries (
     role          varchar(7) NOT NULL CONSTRAINT record_geometries_role_check CHECK (role IN ('outline', 'buffer', 'line')),
     geom          geometry(Geometry, 4326) NOT NULL,
     -- Whose data it is, for the credit and the separable extract: 'osm', "© OpenStreetMap
-    -- contributors", ODbL (ADR-0059 decision 3).
-    origin        varchar(8) NOT NULL DEFAULT 'osm' CONSTRAINT record_geometries_origin_check CHECK (origin IN ('osm')),
-    -- The objects it was read from: {relation/15540548} for Naqsh-e Jahan Square's surface.
+    -- contributors", ODbL (ADR-0059 decision 3); 'commons', a map file of Wikimedia Commons a curator
+    -- named, credited by its page and its own licence (ADR-0354).
+    origin        varchar(8) NOT NULL DEFAULT 'osm' CONSTRAINT record_geometries_origin_check CHECK (origin IN ('osm', 'commons')),
+    -- The objects it was read from: {relation/15540548} for Naqsh-e Jahan Square's surface; the one
+    -- file of a Commons outline, {Data:Ayutthaya.map}.
     object_refs   text[] NOT NULL,
     -- The tag that made the object count, 'historic=archaeological_site'; NULL where the source read
     -- the object by its item or its number alone. On a part's record in its serial site, the tags it
@@ -811,8 +831,9 @@ CREATE TABLE IF NOT EXISTS record_geometries (
     -- component's reference and its item, or 'ref:whc=1053 wikidata=Q11747061' the site's number and the
     -- item (ADR-0286), which moves the part's point onto it.
     tag_read      varchar(100),
-    -- The door OpenStreetMap answered through (ADR-0134): 'local' (the layer), 'qlever', 'overpass'.
-    door          varchar(8) NOT NULL CONSTRAINT record_geometries_door_check CHECK (door IN ('local', 'qlever', 'overpass')),
+    -- The door it was read through (ADR-0134): OpenStreetMap's 'local' (the layer), 'qlever' and
+    -- 'overpass'; 'commons' is Wikimedia Commons' own.
+    door          varchar(8) NOT NULL CONSTRAINT record_geometries_door_check CHECK (door IN ('local', 'qlever', 'overpass', 'commons')),
     -- The instant the data was current to: the layer's replication timestamp, or the live read.
     read_at       timestamptz NOT NULL,
     -- The source no longer finds the objects, but the place shows this view under a curator's claim
@@ -821,32 +842,52 @@ CREATE TABLE IF NOT EXISTS record_geometries (
     missing_since timestamptz,
     created_at    timestamptz NOT NULL DEFAULT now(),
     updated_at    timestamptz NOT NULL DEFAULT now(),
+    -- The licence a Commons file states for itself, as its code, 'CC-BY-SA-4.0': one whose words and
+    -- link OUTLINE_LICENCES (@tyr/shared/outlineCredits) holds, so it can be credited. NULL on
+    -- OpenStreetMap's, which is under one licence.
+    licence       varchar(20) CONSTRAINT record_geometries_licence_free CHECK (
+        licence ~ '^(CC0-1\.0|CC-BY(-SA)?-(1\.0|2\.0|2\.5|3\.0|4\.0)|ODbL-1\.0|dl-de-zero-2\.0|dl-de-by-[12]\.0)\+?$'),
+    -- When a curator named it, and who: an act, which outlives the account (ADR-0354).
+    curated_at    timestamptz,
+    curated_by    integer CONSTRAINT record_geometries_curated_by_fkey REFERENCES users(id) ON DELETE SET NULL,
     -- One view per record and role: no history of lines.
     CONSTRAINT record_geometries_one_per_role UNIQUE (record_id, role),
     CONSTRAINT record_geometries_id_experience UNIQUE (id, experience_id),
     CONSTRAINT record_geometries_of_record FOREIGN KEY (record_id, experience_id)
         REFERENCES source_records (id, experience_id) ON UPDATE CASCADE ON DELETE CASCADE,
+    CONSTRAINT record_geometries_experience_id_fkey FOREIGN KEY (experience_id) REFERENCES experiences (id) ON DELETE CASCADE,
+    -- A view is a source's, on its record, or a curator's outline, on none.
+    CONSTRAINT record_geometries_a_source_or_a_curator CHECK (
+        (record_id IS NULL) = (curated_at IS NOT NULL) AND (curated_by IS NULL OR curated_at IS NOT NULL)
+        AND (record_id IS NOT NULL OR role = 'outline')),
+    -- Only a curator names a Commons file, one a place, under the licence it states.
+    CONSTRAINT record_geometries_commons_file CHECK (
+        (origin = 'commons') = (door = 'commons') AND (origin = 'commons') = (licence IS NOT NULL)
+        AND (origin <> 'commons' OR (record_id IS NULL AND cardinality(object_refs) = 1 AND object_refs[1] ~ '^Data:.+\.map$'))),
     CONSTRAINT record_geometries_type_fits_role CHECK (
         CASE role WHEN 'line' THEN public.GeometryType(geom) = 'MULTILINESTRING'
                   ELSE public.GeometryType(geom) = 'MULTIPOLYGON' END),
     CONSTRAINT record_geometries_valid CHECK (public.ST_IsValid(geom) AND NOT public.ST_IsEmpty(geom)),
     CONSTRAINT record_geometries_osm_refs CHECK (origin <> 'osm' OR public.osm_objects_named(object_refs))
 );
-COMMENT ON TABLE record_geometries IS 'One source''s outline or line of a place, on that source''s record (ADR-0232 decision 2, ADR-0146). Written by db/recordGeometryWriter.ts for Archaeology''s run, the layer build''s lines, its site outlines and its outlines of a serial site''s parts (ADR-0242); read by place_ground_views(), which copies the view a place shows into experiences.boundary or path.';
+COMMENT ON TABLE record_geometries IS 'One source''s outline or line of a place, on that source''s record (ADR-0232 decision 2, ADR-0146), or the outline a curator named for the place, on none (ADR-0354). Written by db/recordGeometryWriter.ts for Archaeology''s run, the layer build''s lines, its site outlines and its outlines of a serial site''s parts (ADR-0242); read by place_ground_views(), which copies the view a place shows into experiences.boundary or path.';
 
 -- The views a place holds in a role, on every pick of the view it shows.
 CREATE INDEX IF NOT EXISTS idx_record_geometries_experience ON record_geometries (experience_id, role);
+-- A place holds one curator's outline at most.
+CREATE UNIQUE INDEX IF NOT EXISTS record_geometries_one_curators ON record_geometries (experience_id) WHERE record_id IS NULL;
+CREATE INDEX IF NOT EXISTS idx_record_geometries_curated_by ON record_geometries (curated_by) WHERE curated_by IS NOT NULL;
 -- The views a source lost while a curator's claim keeps them.
 CREATE INDEX IF NOT EXISTS idx_record_geometries_missing ON record_geometries (record_id) WHERE missing_since IS NOT NULL;
 -- What lies within a view: the checks that compare two sources' outlines, and lies within (#2125).
 CREATE INDEX IF NOT EXISTS idx_record_geometries_geom ON record_geometries USING gist (geom);
 
 -- The views a place shows: its boundary and path are copies of them, and the key is (view, place),
--- so a place shows only a view of its own records. Deferred, so place_ground_views() re-points a
+-- so a place shows only a view of its own records or its curator's. Deferred, so place_ground_views() re-points a
 -- shown view before commit when its record is deleted, merged or separated away.
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS boundary_view_id integer;
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS path_view_id integer;
-COMMENT ON COLUMN experiences.boundary_view_id IS 'The outline view the place shows (record_geometries, role outline), copied into boundary and area_km2 by place_ground_views() alone (ADR-0232 decision 2).';
+COMMENT ON COLUMN experiences.boundary_view_id IS 'The outline view the place shows (record_geometries, role outline), copied into boundary and area_km2 by place_ground_views() alone (ADR-0232 decision 2). NULL under a claim on boundary: a curator removed the outline (ADR-0354).';
 COMMENT ON COLUMN experiences.path_view_id IS 'The line view the place shows (record_geometries, role line), copied into path by place_ground_views() alone (ADR-0232 decision 2).';
 CREATE UNIQUE INDEX IF NOT EXISTS experiences_boundary_view_once ON experiences (boundary_view_id) WHERE boundary_view_id IS NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS experiences_path_view_once ON experiences (path_view_id) WHERE path_view_id IS NOT NULL;
@@ -865,8 +906,9 @@ ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_line_has_view;
 ALTER TABLE experiences ADD CONSTRAINT experiences_line_has_view CHECK ((path IS NULL) = (path_view_id IS NULL));
 
 -- Class (b): the view a place shows in a role, 'outline' or 'line' (ADR-0232 decision 2, ADR-0146
--- decisions 3 and 4). Under a curator's claim on the place's outline or line, the view it shows
--- while that view is still one of its own, even one its source lost, and none once it is gone; else
+-- decisions 3 and 4). Under a curator's claim on the place's outline or line, the outline a curator
+-- named (ADR-0354), else the view it shows while that view is still one of its own, even one its
+-- source lost, and none once it is gone, or where the curator removed the outline; else
 -- the view of the record a curator chose (experience_view_choices); else the view of the source of
 -- the lowest display_priority that still finds it, a record in a kind before a record in a whole.
 -- The Qutb complex shows the World Heritage list's outline before Archaeology's dig of the same way.
@@ -878,9 +920,11 @@ LANGUAGE sql STABLE AS $$
            (CASE view_role WHEN 'outline' THEN 'boundary' ELSE 'path' END) = ANY (e.curated_fields) AS claimed
       FROM experiences e WHERE e.id = place
   )
-  SELECT CASE WHEN held.claimed THEN (
-           SELECT g.id FROM record_geometries g
-            WHERE g.id = held.shown AND g.experience_id = place AND g.role = view_role)
+  SELECT CASE WHEN held.claimed THEN coalesce(
+           (SELECT g.id FROM record_geometries g
+             WHERE g.experience_id = place AND g.role = view_role AND g.record_id IS NULL),
+           (SELECT g.id FROM record_geometries g
+             WHERE g.id = held.shown AND g.experience_id = place AND g.role = view_role))
          ELSE coalesce(
            (SELECT g.id FROM experience_view_choices c
               JOIN record_geometries g ON g.record_id = c.chosen_membership_id AND g.role = view_role
@@ -895,20 +939,26 @@ LANGUAGE sql STABLE AS $$
     FROM held
 $$;
 
+-- One place_ground_views(), not a second beside it with the arguments it had.
+DROP FUNCTION IF EXISTS place_ground_views(integer);
+
 -- Class (b): the place shows the views shown_view() names, and boundary, area_km2 and path hold
 -- copies of them (ADR-0232 decision 2): written where the view or its geometry changed, so
 -- place_ground() settles the place's shape and coordinate in the same write. The only writer of
--- those five columns. A place that no longer exists writes nothing. The place's row is locked
+-- those five columns. `outline_off` takes the outline off whatever the sources draw: the first half
+-- of a curator's removal (ADR-0354), as of Al-Hirah's, which was another site's 10 km off. The claim
+-- written next in the same transaction keeps it off, since shown_view() keeps under a claim the view
+-- shown, here none. A place that no longer exists writes nothing. The place's row is locked
 -- before its views are read, so the views are read from the row as committed: a writer that waits
 -- on a curator's claim on the outline or line reads the claim once it commits, and never writes
 -- the view the claim keeps out. The lock is OBJECT_LOCK's (backend/src/db/locks.ts): it leaves the key
 -- share a region edit's new row asks for free, while this write waits for the edit's tree.
-CREATE OR REPLACE FUNCTION place_ground_views(place integer) RETURNS void
+CREATE OR REPLACE FUNCTION place_ground_views(place integer, outline_off boolean DEFAULT false) RETURNS void
 LANGUAGE plpgsql AS $$
 BEGIN
   PERFORM 1 FROM experiences e WHERE e.id = place FOR NO KEY UPDATE;
   WITH chosen AS MATERIALIZED (
-    SELECT shown_view(place, 'outline') AS outline, shown_view(place, 'line') AS line
+    SELECT CASE WHEN NOT outline_off THEN shown_view(place, 'outline') END AS outline, shown_view(place, 'line') AS line
   ),
   copies AS MATERIALIZED (
     SELECT chosen.outline, chosen.line,
@@ -971,9 +1021,13 @@ CREATE TRIGGER trg_ground_follows_view_choices
 
 -- Class (b): a place's copies follow a curator's claim on its outline or line, made or released
 -- (ADR-0146 decision 4): a claim keeps the view shown, a release lets the source order choose again.
+-- The outline a curator named stands by the claim alone, so it goes with it, whoever releases it (ADR-0354).
 CREATE OR REPLACE FUNCTION ground_follows_claims() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
+  IF NOT 'boundary' = ANY (NEW.curated_fields) THEN
+    DELETE FROM record_geometries g WHERE g.experience_id = NEW.id AND g.record_id IS NULL;
+  END IF;
   PERFORM place_ground_views(NEW.id);
   RETURN NULL;
 END;

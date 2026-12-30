@@ -75,6 +75,9 @@ export const CURATION_LOG_ACTIONS = [
   'work_taken_off',
   'successor_stated',
   'successor_removed',
+  'outline_replaced',
+  'outline_removed',
+  'outline_handed_back',
 ] as const;
 
 /** One act of the curation log. */

@@ -1664,7 +1664,7 @@ export interface RecordDangerPeriodsRow {
 /** The table `record_geometries`. */
 export interface RecordGeometriesRow {
   id: number;
-  record_id: number;
+  record_id: number | null;
   experience_id: number;
   role: string;
   geom: string;
@@ -1676,6 +1676,9 @@ export interface RecordGeometriesRow {
   missing_since: Date | null;
   created_at: Date;
   updated_at: Date;
+  licence: string | null;
+  curated_at: Date | null;
+  curated_by: number | null;
 }
 
 /** The table `record_heritage_inscriptions`. */
@@ -3010,6 +3013,7 @@ export const COLUMN_WIDTHS = {
     origin: 8,
     tag_read: 100,
     door: 8,
+    licence: 20,
   },
   record_heritage_inscriptions: {
     criteria: 6,
@@ -3201,7 +3205,7 @@ export const CHECK_VALUES = {
     judgement: ["same", "other", "part_of", "contains", "unsure"],
   },
   experience_curation_log: {
-    action: ["created", "rejected", "unrejected", "edited", "added_to_region", "removed_from_region", "marked_former", "marked_lost", "state_restored", "accepted_source", "declined_source", "declined_held", "missing_dismissed", "admission_confirmed", "admission_overridden", "published", "location_marked_former", "location_marked_lost", "location_state_restored", "location_missing_dismissed", "location_edited", "work_edited", "arrival_refused", "contents_refused", "contents_unrefused", "merged", "merge_undone", "views_chosen", "component_items_answered", "component_item_taken_back", "admission_pin_released", "admission_pin_kept", "admission_pin_handed_back", "merge_proposal_answered", "visit_question_answered", "identifier_settled", "separated", "kept_out", "merge_proposal_taken_back", "kind_added", "find_site_answered", "crowding_answered", "part_added", "part_taken_out", "part_put_back", "part_replaced", "held_period_answered", "time_proposal_answered", "closure_changed", "season_changed", "admission_changed", "series_question_answered", "series_question_taken_back", "border_answered", "past_position_changed", "ruin_changed", "worship_changed", "portrait_changed", "work_placed", "work_taken_off", "successor_stated", "successor_removed"],
+    action: ["created", "rejected", "unrejected", "edited", "added_to_region", "removed_from_region", "marked_former", "marked_lost", "state_restored", "accepted_source", "declined_source", "declined_held", "missing_dismissed", "admission_confirmed", "admission_overridden", "published", "location_marked_former", "location_marked_lost", "location_state_restored", "location_missing_dismissed", "location_edited", "work_edited", "arrival_refused", "contents_refused", "contents_unrefused", "merged", "merge_undone", "views_chosen", "component_items_answered", "component_item_taken_back", "admission_pin_released", "admission_pin_kept", "admission_pin_handed_back", "merge_proposal_answered", "visit_question_answered", "identifier_settled", "separated", "kept_out", "merge_proposal_taken_back", "kind_added", "find_site_answered", "crowding_answered", "part_added", "part_taken_out", "part_put_back", "part_replaced", "held_period_answered", "time_proposal_answered", "closure_changed", "season_changed", "admission_changed", "series_question_answered", "series_question_taken_back", "border_answered", "past_position_changed", "ruin_changed", "worship_changed", "portrait_changed", "work_placed", "work_taken_off", "successor_stated", "successor_removed", "outline_replaced", "outline_removed", "outline_handed_back"],
     actor: ["curator", "catalogue"],
     reason_code: ["not-this-kind", "not-worth-a-visit", "not-one-place", "wrong-place", "duplicate", "gone", "source-text", "missing-from-rule", "never-gone", "rebuilt", "source-page", "place-history", "own-website", "official-notice", "reopened", "never-closed", "no-longer-seasonal", "never-seasonal", "same-spot", "never-there", "never-ruined", "services-held", "other"],
   },
@@ -3381,7 +3385,8 @@ export const CHECK_VALUES = {
     until_span: ["decade", "century", "millennium"],
   },
   record_geometries: {
-    door: ["local", "qlever", "overpass"],
+    door: ["local", "qlever", "overpass", "commons"],
+    origin: ["osm", "commons"],
     role: ["outline", "buffer", "line"],
   },
   record_listings: {

@@ -426,12 +426,12 @@ describe('the Canal du Midi as a line with its sections, and a whole with an out
       await client.query('BEGIN');
       await client.query(`
         CREATE OR REPLACE FUNCTION default_shape(place integer, outline geometry, line geometry, point geometry,
-                                                 stated text, pinned boolean) RETURNS text
+                                                 stated text, pinned boolean, claims varchar[]) RETURNS text
         LANGUAGE sql STABLE AS $$
           SELECT CASE WHEN r.decided_by IN ('line', 'outline', 'parts') AND stated IN ('area', 'none')
                            AND EXISTS (SELECT 1 FROM experience_parts p WHERE p.whole_id = place)
                       THEN stated ELSE r.shape END
-            FROM shape_rule(place, outline, line, point, stated, pinned) r
+            FROM shape_rule(place, outline, line, point, stated, pinned, claims) r
         $$`);
       const [altes, pergamon] = MUSEUMS[ISLAND.UNDER_THE_OLD_RULE];
       for (const [id, name, lon, lat] of [[altes, 'Altes Museum', 13.3985, 52.5195], [pergamon, 'Pergamon Museum', 13.3967, 52.5212]] as const) {
