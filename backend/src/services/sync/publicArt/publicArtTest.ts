@@ -423,13 +423,29 @@ function placedElsewhere(
   return venue ?? unreadLink(places, 'where it stands');
 }
 
-/** What holds each cast of a group of casts, by where it stands; null for a cast a traveller can walk up to. */
+/**
+ * What holds a cast, or nothing: a museum, a church or a room counts only where
+ * `offered` names it or a place around it (ADR-0355 decision 3). The Burghers in
+ * the garden of the Norton Simon Museum, which no kind holds, keep their own
+ * pin; the ones at the Musée Rodin are the museum's work. A site's part and a
+ * place nobody could read hold it all the same.
+ */
+function castHeldBy(
+  places: ContainerFact[], classes: string[], trees: PublicArtTrees, offered?: ReadonlySet<string>,
+): HeldElsewhere | null {
+  const held = placedElsewhere(places, classes, trees, offered);
+  if (!held || !offered || held.why.code !== 'inside-a-venue' || held.heldIn.some((qid) => offered.has(qid))) return held;
+  const around = heldElsewhere(places.filter((c) => !c.classes.some((k) => INDOOR_CLASSES[k])), trees, false);
+  return around ?? unreadLink(places, 'where it stands');
+}
+
+/** What holds each cast of a group of casts, by where it stands; null for a cast with a pin of its own. */
 function castHolders(
   casts: { containers: ContainerFact[]; classes?: string[] }[], classes: string[], trees: PublicArtTrees, offered?: ReadonlySet<string>,
 ): (HeldElsewhere | null)[] {
   // Each cast by its own classes: the group's carry every cast's, and one cast
   // being a colossal statue must not keep another off a museum's grounds.
-  return casts.map((cast) => placedElsewhere(placesAndOwners(cast.containers, trees).places, cast.classes ?? classes, trees, offered));
+  return casts.map((cast) => castHeldBy(placesAndOwners(cast.containers, trees).places, cast.classes ?? classes, trees, offered));
 }
 
 /**
