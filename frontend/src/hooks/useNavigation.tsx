@@ -372,7 +372,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
 
     // Nor against a settled answer that is already known to be out of date.
     // invalidateQueries keeps status 'success' and the previous data while it
-    // refetches, and HierarchySwitcher's create flow invalidates and then selects
+    // refetches, and WorldViewActions' create flow invalidates and then selects
     // the new world view in the same batch — an id the stale list cannot contain.
     // Reconciling there would bounce the admin off the world view they just made.
     if (worldViewsFetching) return;
