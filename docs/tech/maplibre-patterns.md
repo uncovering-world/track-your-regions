@@ -170,6 +170,16 @@ tone is too faint for the edge to be seen, the fill says `BARE_EDGE` and does wi
 A picture beside a name is a program of its own whatever its paint, a single-colour (SDF) one included:
 MapLibre keys an icon's paint and a text's apart.
 
+## A layer is checked against the whole style each time it is added
+
+`addLayer`, `setPaintProperty` and `setFilter` hold what they are given against the
+style specification, and for a layer they first write the whole style out to do it.
+The map screen adds its layers one by one, so on a cheap phone that takes some 40 ms
+while the page opens. In the production build the main map therefore takes them
+unchecked (`MAP_LIBRARY` in `utils/mapLibrary.ts`, passed as `mapLib`). The dev server
+still checks them: a refused layer is reported there, never on the site. Another map
+that adds many layers takes the same library.
+
 ## Where a feature's id comes from, and the two ways it goes wrong
 
 `map.setFeatureState` and `['feature-state', …]` are keyed on the feature's
