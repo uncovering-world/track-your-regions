@@ -11500,8 +11500,30 @@ Compostela is why: its listed parts all joined in 2015 and the French Way of 199
 so as of 2010 it is in Galicia's list, as it was then, and in Asturias's too, which the French Way
 does not cross. A part a curator took out of the site is not asked, though its list line's record
 stays (`heldPartSql`). The rule is asked of the place and not of one membership, since no serial site
-is in a second kind. What a past list draws of such a site stays today's: its "k of N" and its pins are
-those of every part. `partListings.db.test.ts` holds the run and the lists.
+is in a second kind. `partListings.db.test.ts` holds the run and the lists.
+
+And a whole holds, in a list read as of a past year, the places that belonged to it then (#3775,
+`db/partsOnDays.ts`). *Works of Antoni Gaudí* was inscribed in 1984 and extended in 2005: as of 1995 it is
+Park Güell, Palacio Güell and Casa Milà, 3 of today's 7 places, and the Church of Colònia Güell, a place of
+worship, is a place of its own and no part of it. One set, `laterLeavesCte`, says which of today's places
+(`whole_leaves`) each whole did not hold yet, and everything a row says of a whole reads it: its wholes
+(`part_of`, `wholesOfPinSql`), its N (`leafCountSql`), its `location_count` (`pinsShownSql`) and its frame
+(`readerPositionSql`). The site's own line decides (`listedOnlyAfterSql`), and a place below a part joined
+with that part, in the site and in every whole above it. A line whose year is not known, and a part no list
+dates (a Wikidata statement's, a curator's, a cast), was always one. A site none of whose parts was listed
+yet shows none of them: the Routes of Santiago de Compostela as of 2010 has no count, and Lugo Cathedral is
+on the list by itself. `has_parts` stays today's, since it says how a visit is ticked, which no year changes.
+
+The region's batch of pins stays today's too: the row names the places to leave out of its whole
+(`later_parts`), so the year is asked once, in the body the list is read with, and the web takes them out
+where it joins a pin to its row (`listedPinsBy`). A traveller's k is counted over today's places too, so the
+row also names the counted places that joined later (`later_counted`, `laterCountedSql`): one of them may hold
+several of `later_parts`, as the Nativity Façade and Crypt told apart into two would. A counted place that joined later is not counted though it shares a
+point with one held then (`countedLaterSql`). A whole in a section is read as today's: *Not yet listed*
+shows the site as it became. How well known a whole is, which orders the list (`listFameSql`), is read off
+its places of today, as every reader and article it counts is today's. A place with no kind of its own that joined later, such as Casa Batlló as
+of 1995, is on no row of that year. Today's list asks none of this, and its statement is the same text.
+`partsOfAPastYear.db.test.ts` holds the lists, the counts and the pins to one answer.
 
 A place that moved is where it stood then (#2893, `db/pastPositions.ts`). A past read's
 placements (`placementsOnDaysSql`) are today's, less the places a past position held on every day

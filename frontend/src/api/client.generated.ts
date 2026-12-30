@@ -3016,11 +3016,23 @@ export interface Experience {
   /** The N of a whole's "k of N" (ADR-0206): its offered leaves at any depth with a point a reader is shown, each counted once and each a component the World Heritage list names for a site in the whole's line; the Struve Geodetic Arc counts 34. A leaf a statement or a curator claims is not counted (ADR-0246 decision 3): Hagia Sophia leaves the Historic Areas of Istanbul at 4. Null on a place with none, a whole whose parts all wait for a curator, or one whose parts are only claimed. A work cast more than once counts its casts (`cast_group`). */
   leaf_count: number | null;
   /**
-     * The places it is a part of, whose pins include its own (#3268): the Kotelnicheskaya Embankment Building is in Seven Sisters. A list that holds both reads it under the whole. Absent on a place in none.
+     * The places it is a part of, whose pins include its own (#3268): the Kotelnicheskaya Embankment Building is in Seven Sisters. A list that holds both reads it under the whole. Absent on a place in none. As of a past year, the places it was a part of then.
      * @items.minimum -9007199254740991
      * @items.maximum 9007199254740991
      */
   part_of?: number[];
+  /**
+     * As of a past year, the places that joined the whole later: the region's pins still hold them under it and the map leaves them out. The Church of Colònia Güell, of 2005, on Works of Antoni Gaudí as of 1995.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  later_parts?: number[];
+  /**
+     * Beside later_parts, the places leaf_count counts today that the whole did not hold yet, which a traveller's count leaves out. One of them may hold several of later_parts.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  later_counted?: number[];
   /**
      * Offered and published links to works.
      * @minimum -9007199254740991
@@ -3185,11 +3197,23 @@ export interface NoLongerExperience {
   /** The N of a whole's "k of N" (ADR-0206): its offered leaves at any depth with a point a reader is shown, each counted once and each a component the World Heritage list names for a site in the whole's line; the Struve Geodetic Arc counts 34. A leaf a statement or a curator claims is not counted (ADR-0246 decision 3): Hagia Sophia leaves the Historic Areas of Istanbul at 4. Null on a place with none, a whole whose parts all wait for a curator, or one whose parts are only claimed. A work cast more than once counts its casts (`cast_group`). */
   leaf_count: number | null;
   /**
-     * The places it is a part of, whose pins include its own (#3268): the Kotelnicheskaya Embankment Building is in Seven Sisters. A list that holds both reads it under the whole. Absent on a place in none.
+     * The places it is a part of, whose pins include its own (#3268): the Kotelnicheskaya Embankment Building is in Seven Sisters. A list that holds both reads it under the whole. Absent on a place in none. As of a past year, the places it was a part of then.
      * @items.minimum -9007199254740991
      * @items.maximum 9007199254740991
      */
   part_of?: number[];
+  /**
+     * As of a past year, the places that joined the whole later: the region's pins still hold them under it and the map leaves them out. The Church of Colònia Güell, of 2005, on Works of Antoni Gaudí as of 1995.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  later_parts?: number[];
+  /**
+     * Beside later_parts, the places leaf_count counts today that the whole did not hold yet, which a traveller's count leaves out. One of them may hold several of later_parts.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  later_counted?: number[];
   /**
      * Offered and published links to works.
      * @minimum -9007199254740991
@@ -3318,11 +3342,23 @@ export interface NotYetExperience {
   /** The N of a whole's "k of N" (ADR-0206): its offered leaves at any depth with a point a reader is shown, each counted once and each a component the World Heritage list names for a site in the whole's line; the Struve Geodetic Arc counts 34. A leaf a statement or a curator claims is not counted (ADR-0246 decision 3): Hagia Sophia leaves the Historic Areas of Istanbul at 4. Null on a place with none, a whole whose parts all wait for a curator, or one whose parts are only claimed. A work cast more than once counts its casts (`cast_group`). */
   leaf_count: number | null;
   /**
-     * The places it is a part of, whose pins include its own (#3268): the Kotelnicheskaya Embankment Building is in Seven Sisters. A list that holds both reads it under the whole. Absent on a place in none.
+     * The places it is a part of, whose pins include its own (#3268): the Kotelnicheskaya Embankment Building is in Seven Sisters. A list that holds both reads it under the whole. Absent on a place in none. As of a past year, the places it was a part of then.
      * @items.minimum -9007199254740991
      * @items.maximum 9007199254740991
      */
   part_of?: number[];
+  /**
+     * As of a past year, the places that joined the whole later: the region's pins still hold them under it and the map leaves them out. The Church of Colònia Güell, of 2005, on Works of Antoni Gaudí as of 1995.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  later_parts?: number[];
+  /**
+     * Beside later_parts, the places leaf_count counts today that the whole did not hold yet, which a traveller's count leaves out. One of them may hold several of later_parts.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  later_counted?: number[];
   /**
      * Offered and published links to works.
      * @minimum -9007199254740991

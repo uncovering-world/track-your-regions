@@ -24,7 +24,8 @@ import type { VisitReferent } from '@tyr/shared/visits';
 import {
   FIRST_VISIT_DAY_SQL, hasPinSql, linkSeenOnVisitSql, placeClaimableSql, placeClosedSql, publishedContentSql,
 } from './readerPredicates.js';
-import { stoodPeriodSql } from './readDays.js';
+import { joinedLaterSql } from './partsOnDays.js';
+import { TODAY, stoodPeriodSql, type ReadDays } from './readDays.js';
 import { placeStandsAtSql } from './placePins.js';
 
 /** A trip's date as the traveller gave it: a year, a month within it and a day within that, each optional. */
@@ -77,6 +78,16 @@ export function showsPartsSql(place: string): string {
 }
 
 /**
+ * The counted row `row` (`countedRowsSql`) was not its whole's on the days of
+ * the statement's `laterLeavesCte` (#3775): its leaf was not, or the counted
+ * place itself was not, though a place held then stands with the same leaf.
+ */
+function countedLaterSql(row: string): string {
+  const leaf = `${row}_wl`;
+  return `(${joinedLaterSql(leaf)} OR ${joinedLaterSql(row, 'place_id')})`;
+}
+
+/**
  * The N of a whole's "k of N" (ADR-0206, ADR-0259 decision 5): how many of the
  * places its count counts a reader is shown at, read off the stored rows
  * (`countedRowsSql`). Null on a place with none, the one test of whether a
@@ -85,10 +96,25 @@ export function showsPartsSql(place: string): string {
  * statement or a curator only claims, as the Town Hall and Roland on the
  * Marketplace of Bremen holds the Roland (ADR-0246 decision 3). A work cast
  * more than once counts its casts, the "stands in 4 places" of *Maman*, never
- * a "k of N" (`castGroupSql`).
+ * a "k of N" (`castGroupSql`). In a list read as of past `days`, of the places
+ * the whole held then: Works of Antoni Gaudí is 3 places as of 1995 and 7 today.
  */
-export function leafCountSql(place: string): string {
-  return `(SELECT NULLIF(count(DISTINCT lc.place_id), 0)::int FROM ${countedRowsSql(place, 'lc')})`;
+export function leafCountSql(place: string, days: ReadDays = TODAY): string {
+  const held = days === TODAY ? '' : ` AND NOT ${countedLaterSql('lc')}`;
+  return `(SELECT NULLIF(count(DISTINCT lc.place_id), 0)::int FROM ${countedRowsSql(place, 'lc')}${held})`;
+}
+
+/**
+ * The places today's count of the whole `place` counts that were not yet its on
+ * the days of the statement's `laterLeavesCte` (#3775), by id, or NULL where
+ * none is: what a traveller's "k", counted over today's, is less by. One counted
+ * place may stand for several leaves (`countedRowsSql`): it joined later where
+ * each of them did, or where it did itself (`countedLaterSql`), and is named once.
+ */
+export function laterCountedSql(place: string): string {
+  return `(SELECT array_agg(later_counted.place_id ORDER BY later_counted.place_id)
+             FROM (SELECT ln.place_id FROM ${countedRowsSql(place, 'ln')}
+                    GROUP BY ln.place_id HAVING bool_and(${countedLaterSql('ln')})) later_counted)`;
 }
 
 /**

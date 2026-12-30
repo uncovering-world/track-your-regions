@@ -31,7 +31,8 @@ import {
   MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID, componentRecordSql, kindRecordSql, membershipAdmittedSql,
 } from './membership.js';
 import { hasPinSql, shownByPartsSql } from './readerPredicates.js';
-import { TODAY, placeStandsSql } from './readDays.js';
+import { andHeldOnDaysSql } from './partsOnDays.js';
+import { TODAY, placeStandsSql, type ReadDays } from './readDays.js';
 
 /** One way a place shows a pin: the tables it is read from, the place it is shown by, and the place it is the pin of. */
 export interface PlacePinArm {
@@ -124,8 +125,9 @@ export function placePinsSql(): string {
  * curator in scope is shown, a reader's and the unread ones too, never a
  * withdrawn one (`leafPinnedSql`): the leaves their list of the place shows
  * (`PlacePinArm.where` or `pinned`), so the frame covers every listed pin.
+ * In a list read as of past `days`, the leaves the place held then.
  */
-export function pinsShownSql(place: string, alias: string, leaves: 'offered' | 'pinned' = 'offered'): string {
+export function pinsShownSql(place: string, alias: string, leaves: 'offered' | 'pinned' = 'offered', days: ReadDays = TODAY): string {
   const own = `${alias}_own`;
   const link = `${alias}_wl`;
   const leaf = `${alias}_leaf`;
@@ -135,7 +137,7 @@ export function pinsShownSql(place: string, alias: string, leaves: 'offered' | '
         UNION ALL
         SELECT ${leaf}.* FROM whole_leaves ${link}
           JOIN experiences ${leaf} ON ${leaf}.id = ${link}.leaf_id
-         WHERE ${link}.whole_id = ${place} AND ${shown}) AS ${alias}`;
+         WHERE ${link}.whole_id = ${place} AND ${shown}${andHeldOnDaysSql(link, days)}) AS ${alias}`;
 }
 
 /**
@@ -151,12 +153,12 @@ export function pinsShownSql(place: string, alias: string, leaves: 'offered' | '
  * (`regionFocusAntimeridian.test.ts`). Its degrees are sent to six places,
  * about 11 cm.
  */
-export function wholeFocusSql(place: string, leaves: 'offered' | 'pinned' = 'offered'): string {
+export function wholeFocusSql(place: string, leaves: 'offered' | 'pinned' = 'offered', days: ReadDays = TODAY): string {
   const degrees = (value: string) => `round(${value}::numeric, 6)`;
   return `(SELECT json_build_object(
              'bbox', json_build_array(${['west', 'south', 'east', 'north'].map(edge => degrees(`wf.${edge}`)).join(', ')}),
              'anchorPoint', json_build_array(${degrees('wf.center_lng')}, ${degrees('wf.center_lat')}))
-           FROM geometry_focus((SELECT ST_Collect(wf_pin.pin) FROM ${pinsShownSql(place, 'wf_pin', leaves)})) wf
+           FROM geometry_focus((SELECT ST_Collect(wf_pin.pin) FROM ${pinsShownSql(place, 'wf_pin', leaves, days)})) wf
           WHERE wf.west IS NOT NULL)`;
 }
 
@@ -174,11 +176,12 @@ export function pinOfPartSql(pin: string): string {
 /**
  * The wholes a reader is shown the place `place` in, by id: those whose arm of
  * `PLACE_PIN_ARMS` draws its pin, so what a list says is a part of what is what
- * the map draws. NULL on a place in none.
+ * the map draws. NULL on a place in none. As of past days, the wholes that held
+ * it then: none, for the Church of Colònia Güell as of 1995.
  */
-export function wholesOfPinSql(place: string): string {
+export function wholesOfPinSql(place: string, days: ReadDays): string {
   return `(SELECT array_agg(wp.whole_id ORDER BY wp.whole_id) FROM whole_leaves wp
-            WHERE wp.leaf_id = ${place}.id AND wp.offered AND ${hasPinSql(place)})`;
+            WHERE wp.leaf_id = ${place}.id AND wp.offered AND ${hasPinSql(place)}${andHeldOnDaysSql('wp', days)})`;
 }
 
 /**
@@ -335,12 +338,13 @@ export function placeStandsAtSql(e: string): string {
  * `maySeeUnreadParam` names the placeholder the caller binds `maySeeUnread`
  * to: a curator whose scope reaches the whole (ADR-0025) is framed by its
  * unread leaves too and never by a withdrawn one, as their read lists them.
+ * A list read as of past `days` frames a whole by the places it held then.
  */
-export function readerPositionSql(alias = 'e', maySeeUnreadParam?: string): string {
+export function readerPositionSql(alias = 'e', maySeeUnreadParam?: string, days: ReadDays = TODAY): string {
   const place = `${alias}.id`;
   const focus = maySeeUnreadParam
-    ? `CASE WHEN ${maySeeUnreadParam}::boolean THEN ${wholeFocusSql(place, 'pinned')} ELSE ${wholeFocusSql(place)} END`
-    : wholeFocusSql(place);
+    ? `CASE WHEN ${maySeeUnreadParam}::boolean THEN ${wholeFocusSql(place, 'pinned', days)} ELSE ${wholeFocusSql(place, 'offered', days)} END`
+    : wholeFocusSql(place, 'offered', days);
   return `ST_X(${alias}.pin) as longitude,
       ST_Y(${alias}.pin) as latitude,
       CASE WHEN ${shownByPartsSql(alias)} THEN ${focus} END as focus`;

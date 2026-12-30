@@ -32,8 +32,9 @@ import { dangerSelectSql } from './experienceDanger.js';
 import { findsOnViewCountSql } from './siteFinds.js';
 import { shownAddressSql } from './shownAddress.js';
 import { bboxIntersectsSql, type Bbox } from '../../db/bboxEnvelopes.js';
+import { laterLeavesCte, laterPartsSql } from '../../db/partsOnDays.js';
 import { pinsShownSql, readerPositionSql, wholesOfPinSql } from '../../db/placePins.js';
-import { castGroupSql, leafCountSql, showsPartsSql } from '../../db/visits.js';
+import { castGroupSql, laterCountedSql, leafCountSql, showsPartsSql } from '../../db/visits.js';
 import { namingLivesSql } from '../../db/lifePlaceNames.js';
 import { namesALifeSql } from '../../db/lifeSubjects.js';
 import { placedOnDaysInReaderRegionsSql, placementsOnDaysSql, stoodAtOnDaysSql } from '../../db/pastPositions.js';
@@ -90,6 +91,11 @@ function groupedRejectionColumns(showRejected: boolean): { rejectionAggregate: s
   };
 }
 
+/** As of past `days`, the whole's places of today that joined it later, which the map leaves out of it, and those its count is less by (#3775); no column today. */
+const laterPartsColumn = (place: string, days: ReadDays): string =>
+  (days === TODAY ? '' : `\n        ${laterPartsSql(place)} AS later_parts,
+        ${laterCountedSql(place)} AS later_counted,`);
+
 /**
  * The columns of one row of a region's list, over `e` and the row's kind as
  * `m` and `k` (`rowKindJoinSql`): what a row of the list, of its tail
@@ -101,10 +107,16 @@ function groupedRejectionColumns(showRejected: boolean): { rejectionAggregate: s
  * `everyKind` names every kind the place is offered in, for a tail's row, which
  * no list groups by kind; a list's row names the kinds that show it on the
  * list's `days`.
+ *
+ * A list's row reads a whole by the places it held on the `days` (#3775). A
+ * section's reads it by today's: *Not yet listed* shows the site as it became,
+ * whose places joined it later by the section's own meaning. A past list's
+ * statement declares `laterLeavesCte`, which those columns read.
  */
 export function rowColumnsSql(
   readerParam: NewBadgeReaderParam, rejectionSelect: string, canCurateSelect: string, everyKind: boolean, days: ReadDays,
 ): string {
+  const wholeDays = everyKind ? TODAY : days;
   return `
       SELECT
         e.id,
@@ -124,16 +136,16 @@ export function rowColumnsSql(
         -- read from them: its row shows the state and ticks nothing (#2120).
         ${showsPartsSql('e.id')} AS has_parts,
         -- The N of its "k of N": its offered leaves, null on a place with none (ADR-0206).
-        ${leafCountSql('e.id')} AS leaf_count,
+        ${leafCountSql('e.id', wholeDays)} AS leaf_count,
         -- The wholes that draw its pin among their places, so a list that holds both reads it under one (#3268).
-        ${wholesOfPinSql('e')} AS part_of,
+        ${wholesOfPinSql('e', wholeDays)} AS part_of,${laterPartsColumn('e.id', wholeDays)}
         e.image_url,
         -- Beside the picture, always: these are hosted by UNESCO and Wikimedia
         -- Commons, and the licences most of them carry ask one thing of a page
         -- showing a picture: that whoever took it is named wherever it appears.
         e.metadata->'imageCredit' as image_credit,
         ${pictureShapeSql('e')} AS image_shape,
-      ${readerPositionSql('e')},
+      ${readerPositionSql('e', undefined, wholeDays)},
         -- As of a past date, where it stood then if it has moved since (#2893); NULL today.
         ${days === TODAY ? 'NULL::jsonb' : stoodAtOnDaysSql('e', days)} AS stood_at,
         ${dangerSelectSql('e', days)},
@@ -141,7 +153,7 @@ export function rowColumnsSql(
         -- leaves' (ADR-0232 decision 3). With no curator relaxation, unlike
         -- the place's own read (ADR-0025): this number answers what the
         -- catalogue offers, the same for every caller of a region's list.
-        (SELECT COUNT(*)::int FROM ${pinsShownSql('e.id', 'lc_pin')}) as location_count,
+        (SELECT COUNT(*)::int FROM ${pinsShownSql('e.id', 'lc_pin', 'offered', wholeDays)}) as location_count,
         -- What a reader can look at inside: the offered, published works of
         -- the place (ADR-0044's offeredLinkSql, ADR-0025's published state on
         -- the link and on the work). A church admitted for its own fame counts
@@ -217,13 +229,15 @@ function bindView(box: Bbox, ...statements: (number | string)[][]): string[] {
  * per membership the planner cannot estimate, and left to it, it walked every
  * place in the catalogue before it joined the region (the United Kingdom as
  * of 2015 on the development catalogue, 2026-12-08: 54 ms, 24 to 31 ms read
- * this way, against 11 to 15 ms for today's list).
+ * this way, against 11 to 15 ms for today's list). Beside them, the places its
+ * wholes did not hold yet, which the row's columns read (`laterLeavesCte`).
  */
 function placementsSql(listDays: ReadDays, membershipFilter: string): { cte: string; from: string } {
   if (listDays === TODAY) return { cte: '', from: 'experiences e JOIN experience_regions er ON e.id = er.experience_id' };
   // A place that moved is where it stood then (#2893, `placementsOnDaysSql`).
   return {
-    cte: `region_rows AS MATERIALIZED (
+    cte: `${laterLeavesCte(listDays)},
+      region_rows AS MATERIALIZED (
         SELECT er.* FROM ${placementsOnDaysSql('SELECT id FROM read_regions', REGION_WORLD_VIEW, listDays)} er
         WHERE TRUE ${membershipFilter}
       ),`,

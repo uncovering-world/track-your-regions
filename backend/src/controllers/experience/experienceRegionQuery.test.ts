@@ -12,6 +12,7 @@ import { membershipAdmittedSql, placeShownInKindSql } from '../../db/membership.
 import { TODAY } from '../../db/readDays.js';
 import { placedInReaderRegionsSql } from '../../db/readerPredicates.js';
 import { buildRegionQueries, notRejectedInSql } from './experienceRegionQuery.js';
+import { noLongerQuery } from './noLongerSection.js';
 
 /**
  * The `(SELECT COUNT(*) ... ) as location_count` subquery, whole. A single
@@ -232,5 +233,21 @@ describe('the places in one view (#3658)', () => {
   it('asks no box of a whole region', () => {
     const { query, countQuery } = buildRegionQueries({ ...view, bbox: undefined });
     expect(query + countQuery).not.toContain('ST_MakeEnvelope');
+  });
+});
+
+describe("a whole's places as of a past year (#3775)", () => {
+  const read = { regionId: 7, showRejected: false, limit: 20, offset: 0 };
+
+  it('are read off one set the statement declares, and today\'s list reads none', () => {
+    const { query } = buildRegionQueries({ ...read, year: 1995 });
+    expect(query.match(/later_leaves \(whole_id, leaf_id\) AS MATERIALIZED/g)).toHaveLength(1);
+    expect(query).toContain('AS later_parts');
+    expect(buildRegionQueries(read).query).not.toMatch(/later_(leaves|parts)/);
+  });
+
+  it("are today's in a section, which shows a site as it became", () => {
+    const { query } = noLongerQuery({ regionId: 7, read: { section: 'not-yet', year: 1995 } });
+    expect(query).not.toMatch(/later_(leaves|parts)/);
   });
 });

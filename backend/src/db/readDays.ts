@@ -175,8 +175,7 @@ export function listedSql(membership: string, days: ReadDays): string {
   if (days === TODAY) return `${membership}.source_membership = 'present'`;
   return `((${listKeptOutsideSql(membership)}
            AND (NOT EXISTS (SELECT 1 FROM ${listingsOfSql(membership)})
-                OR EXISTS (SELECT 1 FROM ${listingsOfSql(membership)}
-                             AND period_meets(rl.from_first, rl.ended, rl.until_last, ${days.first}, ${days.last}))))
+                OR ${listingMeetsSql(membership, days)}))
           OR (NOT ${listKeptOutsideSql(membership)} AND ${listedSql(membership, TODAY)}))`;
 }
 
@@ -188,6 +187,22 @@ export function delistedBeforeSql(alias: string, days: PastDays): string {
 /** A listing of record `alias` begins after the past days: Machu Picchu's of 1983, read as of 1980. */
 export function listedAfterSql(alias: string, days: PastDays): string {
   return `EXISTS (SELECT 1 FROM ${listingsOfSql(alias)} AND rl.from_first > ${days.last})`;
+}
+
+/** A listing of record `alias` may meet the past days, by its outer days. */
+const listingMeetsSql = (alias: string, days: PastDays): string =>
+  `EXISTS (SELECT 1 FROM ${listingsOfSql(alias)}
+                             AND period_meets(rl.from_first, rl.ended, rl.until_last, ${days.first}, ${days.last}))`;
+
+/**
+ * The line `line`, a part's record in its site, was not the site's on the past
+ * days and joined it after them (#2662, #3775): the Church of Colònia Güell's
+ * in Works of Antoni Gaudí, of 2005, read as of 1995. One with no listing, or
+ * whose start is not known, never says so. `listedSql` does not answer for a
+ * line: it asks the kind, and a line is in none.
+ */
+export function listedOnlyAfterSql(line: string, days: PastDays): string {
+  return `(${listedAfterSql(line, days)} AND NOT ${listingMeetsSql(line, days)})`;
 }
 
 /**
