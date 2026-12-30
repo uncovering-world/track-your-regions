@@ -37,10 +37,10 @@ import { spawn } from 'node:child_process';
 import { createReadStream, createWriteStream } from 'node:fs';
 import { readFile, rename, rm } from 'node:fs/promises';
 import { join } from 'node:path';
-import { createInterface } from 'node:readline';
 import { pipeline as connect, Duplex, Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { createGunzip, createGzip } from 'node:zlib';
+import { streamLines } from '../services/dumps/streamLines.js';
 
 /**
  * A row line of a dump's `INSERT`: an opening parenthesis, ended by `),` or `);`.
@@ -218,8 +218,7 @@ async function cutOne(dumpsDir: string, cut: Cut): Promise<string> {
   async function* cutText(): AsyncGenerator<string> {
     // Joined by a pipeline rather than `.pipe()`, so a missing dump fails the read instead of the process.
     const input = connect(createReadStream(join(dumpsDir, cut.file)), decode.stream, () => {});
-    const reader = createInterface({ input, crlfDelay: Infinity });
-    for await (const line of reader) {
+    for await (const line of streamLines(input)) {
       if (lines.isRow(line)) read += 1;
       const out = lines.line(line);
       kept += rows(out);

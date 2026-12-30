@@ -100,7 +100,7 @@ killed rather than left to notice its closed pipes) and calls
 what of its work survives is its own call (the subset build keeps pass 2's
 for the next build to pick up after, ADR-0107). The
 read rejects with that failure: stopping the decoder breaks the text stream
-the line reader was reading, and the reader's late `error` is listened to and
+the lines were read from (`streamLines.ts`), and that stream's late `error` is listened to and
 dropped, since an `error` nobody listens to ends the whole process and loses
 the failure that stopped the read.
 

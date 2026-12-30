@@ -27,7 +27,6 @@ import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
-import { createInterface } from 'node:readline';
 import { PassThrough, Readable, Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { createGunzip } from 'node:zlib';
@@ -36,6 +35,7 @@ import { bodyFailure, downloadTo, downloadWhole, networkFailure, openStream, typ
 import { freeBytes, olderCopies, removeCopies } from './localCopies.js';
 import { bytesHeld, RangeEndedEarly } from './rangedDownload.js';
 import type { RunsWait } from './swapGuard.js';
+import { streamLines } from './streamLines.js';
 
 /** What a build does with the lines: kept only after `commit`, dropped by `abort`. */
 export interface DumpConsumer {
@@ -436,21 +436,18 @@ async function decode(
 /** Hand the consumer every line, one call each; answers how many there were. */
 async function feedLines(text: Readable, consumer: DumpConsumer, progress: (lines: number) => void): Promise<number> {
   let lines = 0;
-  const reader = createInterface({ input: text, crlfDelay: Infinity });
   try {
-    for await (const line of reader) {
+    for await (const line of streamLines(text)) {
       await consumer.line(line);
       lines += 1;
       if (lines % PROGRESS_EVERY === 0) progress(lines);
     }
   } finally {
     // A loop left early (a consumer that threw, a cancel) is followed by the
-    // decoder being stopped, which breaks the text stream; the line reader
-    // re-emits that as 'error' with nobody listening any more, and an
-    // unheard 'error' ends the process with the error that stopped the read
-    // unrecorded. The error that counts is the one already thrown.
-    reader.on('error', () => undefined);
-    reader.close();
+    // decoder being stopped, which breaks the text stream, and an 'error' of
+    // it nobody listens for ends the process with the error that stopped the
+    // read unrecorded. The error that counts is the one already thrown.
+    text.on('error', () => undefined);
   }
   return lines;
 }
