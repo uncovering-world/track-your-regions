@@ -250,6 +250,8 @@ outline of a place that lies more than 1 km from its point, the one the place
 shows or not (`record_geometries`, ADR-0232 decision 2; `outline_reaches_place()`,
 the test placement asks before an outline places anything). The point is the
 place's coordinate, else the one it would take back (`place_reference_point()`).
+A place whose outline a curator removed or replaced is answered, and no check
+that asks whether an outline is right lists it, here or below (ADR-0354).
 It places nothing, but it is drawn while it is the one shown. A row says that
 one of the two is wrong, not which. Read by cause on the development catalogue
 on 2026-12-26 (#2765), 85 rows on 83 places:

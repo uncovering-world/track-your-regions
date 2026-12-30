@@ -1,7 +1,7 @@
 # ADR-0239: A place holding an outline of a hectare or more is an area, drawn from the zoom its first piece reads at
 
 **Date:** 2026-12-03
-**Status:** Accepted — decision 4 narrowed by [ADR-0241](0241-the-map-reads-a-regions-outlines-and-lines-for-its-view.md); decision 3 narrowed by [ADR-0242](0242-each-part-of-a-serial-site-holds-its-own-outline-and-the-site-holds-none.md): a serial site holds no outline, each part holds its own
+**Status:** Accepted — decision 4 narrowed by [ADR-0241](0241-the-map-reads-a-regions-outlines-and-lines-for-its-view.md); decision 3 narrowed by [ADR-0242](0242-each-part-of-a-serial-site-holds-its-own-outline-and-the-site-holds-none.md): a serial site holds no outline, each part holds its own; decision 1 narrowed by [ADR-0354](0354-a-curators-outline-is-a-view-of-the-place-no-source-holds-kept-by-a-claim.md): a curator's outline is the place's own at any distance
 **Issue:** [#2652](https://github.com/uncovering-world/track-your-regions/issues/2652), queue #2458
 **Narrows:** [ADR-0232](0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md)
 decision 1 (the default rule's table, `shape_min_zoom` read off the box of the whole outline, and

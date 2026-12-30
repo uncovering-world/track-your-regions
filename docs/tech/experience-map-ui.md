@@ -680,7 +680,7 @@ the site: Bisotun's outline beside its caravanserai's pin. The card names the pl
 place, and a move's row names the place that moves. Each is read the way the place's card reads it
 (`experienceDetailsQuery`, the same cache entry), once the dialog opens, never on hover
 (`PointPreviewOutlines.tsx`). Under the map each drawn outline gets its extent and
-"© OpenStreetMap contributors" through `ExtentLine`, named by place where there are several, visible
+"© OpenStreetMap contributors", or the credit of the Commons file a curator took it from (ADR-0354), through `ExtentLine`, named by place where there are several, visible
 without interaction (ADR-0059 decision 3); a place with no outline draws nothing and credits nobody.
 Once the outlines arrive the map frames them with the pins by the one rule (`frameGeoJson`), since
 an outline read after the map loaded would stand half off the pins' frame.

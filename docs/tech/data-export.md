@@ -60,7 +60,7 @@ and what its sort needs:
 | | `kinds` | The kinds it is listed under today; empty for a part listed under its site |
 | | `latitude`, `longitude` | Its pin, to six decimals; null for a site that stands only at its parts |
 | | `wikidata`, `worldHeritage` | Its Wikidata item, and its World Heritage number or component number; null where it has none |
-| | `credit` | `© OpenStreetMap contributors` where the coordinate is read off an OpenStreetMap outline or line, else null |
+| | `credit` | `© OpenStreetMap contributors` where the coordinate is read off an OpenStreetMap outline or line; `Wikimedia Commons, Data:Ayutthaya.map, CC BY-SA 4.0` and the file's address where it is read off a Commons map file a curator named (ADR-0354); else null |
 | `work` | `makers`, `wikidata` | Who made it, and its Wikidata item |
 | | `makersByAttribution` | Those of `makers` who are named by attribution alone (ADR-0320): Francisco Goya for *The Colossus* |
 | | `trips[].seenAt` | The place it was seen at on that trip, or null where the trip names none |

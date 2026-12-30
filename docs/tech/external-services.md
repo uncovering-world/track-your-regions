@@ -186,8 +186,10 @@ and is switched off in June 2027, and its hostname does not move over.
     (one category a place, each answer kept two years, what a run's fifty requests leave out read by the next),
     `sync/museum/pictureHolders.ts` (the categories of the shared pictures of prints several museums hold, 50 titles
     a call, one call a run of Art Museums),
-    `pictureClass/pictureClasses.ts`, `sync/commonsNearby.ts`, `worldViewImport/geoshapeCache.ts`
-    (a Commons `.map` file) and `services/pictureFetch.ts`. What Commons says of its files in bulk
+    `pictureClass/pictureClasses.ts`, `sync/commonsNearby.ts`, `services/commonsMap.ts`
+    (a Commons `.map` file of the `Data:` namespace, whole, one a request, no redirect followed: the import's,
+    60 MB at most, kept by `worldViewImport/geoshapeCache.ts`, and one a curator names for a place's outline, 20 MB at most, read once to look at and
+    once to save, ADR-0354) and `services/pictureFetch.ts`. What Commons says of its files in bulk
     comes from its weekly search index (dumps.wikimedia.org below, ADR-0332)
     The size of a shown picture (`size`, #3700) comes with its credit, which no dump holds, so a new picture
     costs no request more. The 8,354 of the 22,588 shown on 2026-12-27 that our copy of that index does not hold are
@@ -366,7 +368,9 @@ reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
 - *Code:* batches of 100 with a pause, bot UA, a day's cache. The shapes of the objects the layer was
   not cut for (`services/sync/osm/liveOutlines.ts`, ADR-0278) are asked by object, only for the
   bridges, streets and squares a run admitted or a curator moved, in the same batches; they are not
-  cached, since each becomes its record's view at once.
+  cached, since each becomes its record's view at once. One object a curator names for a place's outline
+  (`askQleverOnce`, `services/outlines/readOutline.ts`, ADR-0354) is one question with no retry, asked only
+  where the layer does not hold it as an area, at most 20 a minute an address.
 - *Complies.*
 
 **OpenFreeMap** (`tiles.openfreemap.org`). Two uses:
@@ -432,7 +436,7 @@ diffs, `dumps/osm/planetCurrent.ts`).
   (`db/pathWriter.ts`, `services/sync/osm/streetLines.ts`, `services/sync/osm/siteOutlines.ts`,
   ADR-0232 decision 2, ADR-0240), read after each build from `osm_objects` with no request; an
   outline is credited by `ExtentLine` on a card, and an outline or a line drawn on the map by
-  `GroundCredit`. A marker of a famous person's life, read from `osm_objects` the same way, is
+  `GroundCredit`; both credit an outline taken from a Commons file by that file (ADR-0354). A marker of a famous person's life, read from `osm_objects` the same way, is
   credited on its card by `PlaceMapCredit`. So is the address the build reads for it (ADR-0312),
   which a list credits once, in a line over the people's places (`ExperienceList`), and so is the
   address of a church or a tower, read off the object that names its item
