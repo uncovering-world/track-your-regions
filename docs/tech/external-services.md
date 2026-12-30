@@ -170,6 +170,9 @@ and is switched off in June 2027, and its hostname does not move over.
     statements of up to 20 found items, and the labels and the classes above of their classes) and
     `scripts/catalogueCoverageLookup.ts` `apiGet` (`wbgetentities`, 50 ids a call: `facts`, and
     `statements` with a second call for the labels of the items its statements name, #3183).
+  - The query service, once at a curator's press: `controllers/experience/castMuseum.ts` asks which
+    museum a cast stands at (ADR-0355), in the turn and pace every run's queries take (`sparqlQuery`),
+    with no retry, and gives up after 20 s.
   - Wikipedia: `sync/wikipediaCategories.ts` `askWikipediaOnce` → `postWikipedia` (categories,
     articles, extracts), `sync/plainLeads.ts` `fetchPlainLeads` (extracts with each article's
     revision, twenty titles an ask, one ask at a time), which the check of a *Commemorates* line and
