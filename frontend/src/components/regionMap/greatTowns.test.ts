@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clearOf, spreadRound, type GreatTown, withTowns } from './greatTowns';
+import { clearOf, spreadRound, townsBeside, type GreatTown, withTowns } from './greatTowns';
 
 const PARIS: GreatTown = { name: 'Paris', at: [2.35, 48.86], enters: 0.7, order: 70 };
 /** Two rows of a name a little apart round Paris, as Île-de-France's are at zoom 6. */
@@ -111,5 +111,28 @@ describe('withTowns', () => {
     const held = withTowns([], [valencia, valencia]);
     expect(held).toHaveLength(1);
     expect(withTowns(held, [valencia])).toBe(held);
+  });
+});
+
+describe('the towns a name is held against', () => {
+  // A grid of towns over France and round it, great and small.
+  const grid = Array.from({ length: 900 }, (_, i): GreatTown => ({
+    name: `T${i}`, at: [-3 + (i % 30) * 0.37, 43 + Math.floor(i / 30) * 0.31], enters: i % 6, order: i,
+  }));
+
+  it('leaves out the ones too far off to move it', () => {
+    const near = townsBeside(grid, ROWS, { zoom: 6, shown: 1, letters: 13, room: 40 });
+    expect(near.length).toBeGreaterThan(0);
+    expect(near.length).toBeLessThan(grid.length / 4);
+  });
+
+  it('gives each name the place it has beside all of them, at its zoom and nearer', () => {
+    for (const [up, down] of [[40, 40], [0, 60], [5, 5]]) {
+      const near = townsBeside(grid, ROWS, { zoom: 6, shown: 1, letters: 13, room: Math.max(up, down) });
+      for (const zoom of [6, 7, 8]) {
+        const where = { zoom, shown: 1, letters: 9, room: [up * 2 ** (zoom - 6), down * 2 ** (zoom - 6)] as [number, number] };
+        expect(clearOf(near, ROWS, where)).toEqual(clearOf(grid, ROWS, where));
+      }
+    }
   });
 });

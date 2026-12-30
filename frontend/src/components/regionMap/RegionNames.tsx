@@ -15,7 +15,7 @@ import { LAND_FACE, REGION_NAMES_SLOT } from '../../constants/atlasStyle';
 import { useNavigation } from '../../hooks/useNavigation';
 import { queryKeys } from '../../api/queryKeys';
 import { MAP } from '../../theme/tokens';
-import { clearOf, spreadRound, type GreatTown, useGreatTowns } from './greatTowns';
+import { clearOf, spreadRound, townsBeside, type GreatTown, useGreatTowns } from './greatTowns';
 import { type Middle, cos, sin, useMiddle } from './middle';
 import { canWrite, useLettersIn } from './nameFont';
 
@@ -134,9 +134,14 @@ export function regionNames(
       const longest = Math.max(...rows.map(row => row.text.length));
       const each = rows.map(({ line }) => setAtEachZoom(longest, size * shown, spacing, line, lengthOf(line) * shown));
       // Berlin's own name stands for the town, from the zoom it is read at. Fading in, it would leave no room for either.
-      const others = size > CITY ? towns : towns.filter(town => town.name !== whole || facing(town.at, point) < BESIDE);
-      const isTown = others.length < towns.length;
+      const itself = size > CITY ? undefined : towns.find(town => town.name === whole && facing(town.at, point) >= BESIDE);
+      const isTown = itself !== undefined;
       const pixelsAt = (zoom: number, metres: number) => (metres * shown * 2 ** zoom) / METRES_PER_PIXEL;
+      const [farthest] = each[0];
+      if (!farthest) return [];
+      const others = townsBeside(towns, [...each.map(sets => sets[0].line), ...rows.map(row => row.line.map(at => [...at]))], {
+        zoom: farthest.zoom, shown, letters: LARGEST, room: pixelsAt(farthest.zoom, Math.max(...room)),
+      }).filter(town => !isTown || town.name !== whole || facing(town.at, point) < BESIDE);
       const tall = (zoom: number) => Math.max(SMALLEST, Math.min(LARGEST, pixelsAt(zoom, size)));
       // One of several rows is moved with the others, and never spread.
       const alone = rows.length === 1 ? { line: rows[0].line.map(at => [...at]), text: rows[0].text.toUpperCase(), length: lengthOf(rows[0].line) } : null;
