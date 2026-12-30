@@ -24,6 +24,7 @@ import type * as maplibregl from 'maplibre-gl';
 import { GROUND_LAYERS, SOURCE_GROUND } from './groundLayers';
 import { POINTER_LAYERS } from './markerUnderPointer';
 import type { PlaceHere } from '../../hooks/useHoverContext';
+import { isFingerTouch } from '../../utils/finger';
 
 /**
  * A place whose ground is under the pointer, as its feature names it: what a
@@ -97,7 +98,8 @@ export function wireGroundHover(map: maplibregl.Map, hover: GroundHover): () => 
   // own gestures set and clear theirs.
   let on = false;
   const onMove = (e: maplibregl.MapMouseEvent) => {
-    const places = groundsUnderPointer(map, e.point);
+    // A tap is over nothing: what the mouse left hovered goes.
+    const places = isFingerTouch() ? [] : groundsUnderPointer(map, e.point);
     if (places.length > 0) {
       map.getCanvas().style.cursor = 'pointer';
       on = true;

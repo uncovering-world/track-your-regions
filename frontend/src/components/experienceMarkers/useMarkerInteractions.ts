@@ -35,6 +35,7 @@ import { placeKindNames } from '../../utils/placeKinds';
 import { pointPicture } from '../../utils/pointPicture';
 import { subtitleOf } from '../shared/lifeWords';
 import { marksOfRow } from '../shared/OpeningMarks';
+import { isFingerTouch } from '../../utils/finger';
 
 /** The pin's hover card for a marker, described at `at`: its own point, or the pointer on its ground. */
 function previewOfMarker(marker: MarkerData, at: [number, number]): HoverPreview {
@@ -289,6 +290,8 @@ export function useMarkerInteractions({
     // which is what keeps the order the layers were registered in out of what
     // the card names where a dot and a pin overlap.
     const onPointerMove = (e: maplibregl.MapMouseEvent) => {
+      // A tap is over nothing: what the mouse left hovered goes.
+      if (isFingerTouch()) return clearHoverState();
       const under = markerUnderPointer(map, e.point);
       if (!under) return;
       map.getCanvas().style.cursor = 'pointer';

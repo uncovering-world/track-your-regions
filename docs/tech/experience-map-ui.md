@@ -79,6 +79,10 @@ These rules follow, and each is load-bearing:
   of the list carries `data-hovered`, written on its element by its own subscription
   (`usePlaceHover` in `ExperienceList/PlaceTile.tsx`) and styled beside `&:hover`, so a pin under the
   pointer marks its photograph without a render.
+- **A finger hovers nothing.** A browser follows a tap with a mouse's events and no leave, so the
+  tapped place's card would stay over the map. `isFingerTouch()` (`frontend/src/utils/finger.ts`) says
+  what the last pointer was. The store refuses a hover a finger made, and so do the map's own move
+  handlers, which draw the ring.
 - **The map is still while the list scrolls.** Rows pass under a resting pointer, and each would light
   its place and show its card. `ExperienceList` holds the list's hover for as long as it scrolls
   (`holdListHover`), and the row the pointer stands on at the end is the one lit (#3692).

@@ -22,6 +22,7 @@
  */
 
 import { createContext, useContext, useMemo, useRef, useSyncExternalStore, type ReactNode } from 'react';
+import { isFingerTouch } from '../utils/finger';
 import type { Experience, ImageCredit } from '../api/experiences';
 import type { PlacePerson } from '../components/shared/placePerson';
 import type { RowMarks } from '../components/shared/OpeningMarks';
@@ -154,6 +155,7 @@ export function HoverProvider({ children }: { children: ReactNode }) {
       experienceId: number | null,
       locationId: number | null,
     ) => {
+      if (experienceId !== null && isFingerTouch()) return;
       const prev = stateRef.current;
       const next: HoverState = {
         hoveredExperienceId: experienceId,
@@ -197,11 +199,11 @@ export function HoverProvider({ children }: { children: ReactNode }) {
         waiting = null;
       },
       setHoveredTogether: (experienceIds) => {
-        if (stateRef.current.hoveredTogether !== experienceIds) emit({ ...EMPTY_HOVER, hoverSource: 'list', hoveredTogether: experienceIds });
+        if (!isFingerTouch() && stateRef.current.hoveredTogether !== experienceIds) emit({ ...EMPTY_HOVER, hoverSource: 'list', hoveredTogether: experienceIds });
       },
       setHoverPreview: (preview) => {
         const prev = stateRef.current;
-        if (prev.hoverPreview === preview) return;
+        if (prev.hoverPreview === preview || (preview && isFingerTouch())) return;
         emit({ ...prev, hoverPreview: preview });
       },
     };
