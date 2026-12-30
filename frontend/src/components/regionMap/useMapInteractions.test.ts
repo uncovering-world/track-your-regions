@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { renderHook } from '@testing-library/react';
 import type { MapLayerMouseEvent, MapRef } from 'react-map-gl/maplibre';
-import { openingView, selectionDuration, useMapInteractions, wholeWorldZoom, WORLD_MIDDLE, WORLD_ZOOM } from './useMapInteractions';
+import { openingView, unframedView, selectionDuration, useMapInteractions, wholeWorldZoom, WORLD_MIDDLE, WORLD_ZOOM } from './useMapInteractions';
 
 const mockNavigation = {
   selectedDivision: null,
@@ -29,6 +29,8 @@ const mockedFit = smartFitBounds as unknown as ReturnType<typeof vi.fn>;
 /** A map whose camera stands at `zoom` in a container of these CSS pixels. */
 const at = (zoom: number, height = 800, width = 900, covered = 0) => ({
   getZoom: () => zoom,
+  getBearing: () => 0,
+  getCenter: () => ({ lng: 15, lat: 45 }),
   getContainer: () => ({ clientHeight: height, clientWidth: width }) as HTMLElement,
   getPadding: () => ({ top: 0, right: 0, bottom: covered, left: 0 }),
 });
@@ -113,6 +115,10 @@ describe('the region a page is opened on', () => {
       fitBoundsOptions: { padding: { top: 60, right: 60, bottom: 60, left: 60 }, maxZoom: 12 },
       padding: { top: 0, right: 0, bottom: 0, left: 0 },
     });
+  });
+
+  it('is only the middle of its box where the map is framed once it is a globe', () => {
+    expect(unframedView([10, 40, 20, 50], 300)).toEqual({ longitude: 15, latitude: 45, zoom: WORLD_ZOOM, padding: { top: 0, right: 0, bottom: 300, left: 0 } });
   });
 
   it("fits the box to what a phone's sheet leaves of the map", () => {

@@ -4,11 +4,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from '@testing-library/react';
 import { OpeningFrame } from './OpeningFrame';
 
-const fitBounds = vi.fn();
+const area = { clientWidth: 900, clientHeight: 800 };
+let stands = 0;
+let turned = 0;
+// As the map's own does, it moves the map: what is remembered is where it stands after.
+const fitBounds = vi.fn(() => { stands += 0.5; turned = 0; });
 let read: boolean;
 const heard = new Map<string, () => void>();
 const map = {
-  fitBounds, getContainer: () => ({ clientWidth: 900, clientHeight: 800 }),
+  fitBounds, getContainer: () => area, getCenter: () => ({ lng: stands, lat: 40 }), getZoom: () => 5, getBearing: () => turned, getPadding: () => ({}),
   getProjection: () => (read ? { type: 'globe' } : undefined),
   once: (event: string, fn: () => void) => heard.set(event, fn), off: (event: string) => heard.delete(event),
 };
@@ -18,7 +22,7 @@ vi.mock('react-map-gl/maplibre', () => ({ useMap: () => ({ current: mapRef }) })
 const ITALY: [number, number, number, number] = [6.63, 35.49, 18.52, 47.09];
 
 describe('OpeningFrame', () => {
-  beforeEach(() => { fitBounds.mockClear(); heard.clear(); read = false; });
+  beforeEach(() => { fitBounds.mockClear(); stands += 1; heard.clear(); read = false; });
 
   it('waits for the style, which makes the map a globe, and frames the region at once then', () => {
     render(<OpeningFrame box={ITALY} />);
@@ -40,5 +44,18 @@ describe('OpeningFrame', () => {
     expect(fitBounds).toHaveBeenCalledOnce();
     render(<OpeningFrame box={null} />);
     expect(fitBounds).toHaveBeenCalledOnce();
+  });
+
+  it('frames it again only where the map has moved or turned since', () => {
+    read = true;
+    render(<OpeningFrame box={ITALY} />);
+    render(<OpeningFrame box={ITALY} />);
+    expect(fitBounds).toHaveBeenCalledOnce();
+    stands += 1;
+    render(<OpeningFrame box={ITALY} />);
+    expect(fitBounds).toHaveBeenCalledTimes(2);
+    turned = 30;
+    render(<OpeningFrame box={ITALY} />);
+    expect(fitBounds).toHaveBeenCalledTimes(3);
   });
 });
