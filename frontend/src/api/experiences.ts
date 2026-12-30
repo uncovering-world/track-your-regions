@@ -108,13 +108,22 @@ function listedPins(row: Pick<Experience, 'name'> | undefined, pins: readonly Re
  * (`listedPins`), the row `rowOf` finds for it: the list's, a section's, or
  * the open card's. An own pin of an object no row is found for is named
  * nothing: no surface draws a pin without its row.
+ *
+ * The batch is today's, and in a list read as of a past year a row names the
+ * places that joined it later (`later_parts`, #3775), whose pins it does not
+ * hold: the Church of Colònia Güell's under Works of Antoni Gaudí as of 1995.
+ * The church's own row keeps its own pin.
  */
 export function listedPinsBy(
   pinsByExperience: Readonly<Record<number, readonly RegionExperienceLocation[]>>,
-  rowOf: (experienceId: number) => Pick<Experience, 'name'> | undefined,
+  rowOf: (experienceId: number) => Pick<Experience, 'name' | 'later_parts'> | undefined,
 ): Record<number, ExperienceLocation[]> {
   const listed: Record<number, ExperienceLocation[]> = {};
-  for (const [id, pins] of Object.entries(pinsByExperience)) listed[Number(id)] = listedPins(rowOf(Number(id)), pins);
+  for (const [id, pins] of Object.entries(pinsByExperience)) {
+    const row = rowOf(Number(id));
+    const later = row?.later_parts && new Set(row.later_parts);
+    listed[Number(id)] = listedPins(row, later ? pins.filter(pin => !later.has(pin.id)) : pins);
+  }
   return listed;
 }
 

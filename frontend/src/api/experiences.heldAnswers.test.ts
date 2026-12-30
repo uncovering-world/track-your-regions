@@ -72,6 +72,21 @@ describe("an object's own pin, joined to its row", () => {
     expect(listed[1][0]).toMatchObject({ name: null, external_ref: '383-001', image_url: PICTURE });
   });
 
+  it('leaves out of a whole the places its row of a past year says joined later, and never their own rows (#3775)', () => {
+    const CHURCH = 6510;
+    const SITE = 6504;
+    const batch = {
+      [SITE]: [6505, 6508, CHURCH].map(id => pin({ id, experience_id: SITE, name: String(id), own_pin: undefined })),
+      [CHURCH]: [pin({ id: CHURCH, experience_id: CHURCH })],
+    };
+    const held = (site: { name: string; later_parts?: number[] }) => {
+      const listed = listedPinsBy(batch, id => (id === SITE ? site : { name: 'Church of Colònia Güell' }));
+      return [listed[SITE].map(({ id }) => id), listed[CHURCH].map(({ id }) => id)];
+    };
+    expect(held({ name: 'Works of Antoni Gaudí', later_parts: [CHURCH] })).toEqual([[6505, 6508], [CHURCH]]);
+    expect(held({ name: 'Works of Antoni Gaudí' })).toEqual([[6505, 6508, CHURCH], [CHURCH]]);
+  });
+
   it('names nothing for an object no row is found for, which no surface draws', () => {
     expect(listedPinsBy({ 9: [pin({ id: 9, experience_id: 9 })] }, () => undefined)[9][0].name).toBeNull();
   });
