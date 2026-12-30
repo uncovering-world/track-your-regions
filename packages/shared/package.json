@@ -29,6 +29,7 @@
     "./makers": "./src/makers.ts",
     "./missingKinds": "./src/missingKinds.ts",
     "./moves": "./src/moves.ts",
+    "./outlineCredits": "./src/outlineCredits.ts",
     "./paragraphs": "./src/paragraphs.ts",
     "./openapi": "./src/openapi.generated.json",
     "./pictures": "./src/pictures.ts",
