@@ -2,7 +2,8 @@ import { describe, it, expect, vi } from 'vitest';
 import { render } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { MAP } from '../../theme/tokens';
-import { CountedRegions } from './CountedRegions';
+import mapSource from '../RegionMapVT.tsx?raw';
+import { BORDER, CountedRegions, LAND } from './CountedRegions';
 import { hullFillPaint } from './layerStyles';
 
 interface Drawn { id: string; type: string; filter: unknown; paint: Record<string, unknown> }
@@ -33,5 +34,22 @@ describe('a visited region the open level does not draw', () => {
     expect(land.map(({ id }) => id)).toEqual(['counted-region-wash', 'counted-region-band']);
     for (const { filter } of land) expect(JSON.stringify(filter)).toContain('["!",["==",["get","using_hull"],true]]');
     for (const { filter } of [hull, ...land]) expect(JSON.stringify(filter)).toContain('3505');
+  });
+
+  it('is filled by its land and lined by its border, which a tile at a pole holds apart', () => {
+    for (const { type, filter } of draw(false)) expect(JSON.stringify(filter)).toContain(JSON.stringify(type === 'fill' ? LAND : BORDER));
+  });
+});
+
+describe('the map of regions', () => {
+  // The map itself is not drawn here: what each of its layers of regions says of the poles is read from its source.
+  const layers = [...mapSource.matchAll(/<Layer\b[\s\S]*?\/>/g)].map(([layer]) => layer).filter(layer => layer.includes('source-layer='));
+
+  it('fills land and lines borders in every layer, or a ring stands round the pole', () => {
+    expect(layers.length).toBeGreaterThan(5);
+    // `isLand(ids)` holds the border by itself.
+    const wrong = layers.filter(layer => !(layer.includes('type="fill"')
+      ? /filter=\{.*\bLAND\b/ : /filter=\{(.*\bBORDER\b|isLand\(\w+\)\})/).test(layer));
+    expect(wrong).toEqual([]);
   });
 });

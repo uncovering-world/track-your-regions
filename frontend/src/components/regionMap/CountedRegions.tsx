@@ -16,13 +16,19 @@ interface CountedProps {
 }
 
 const isOneOf = (ids: readonly number[]): ExpressionSpecification => ['in', ['get', 'region_id'], ['literal', [...ids]]];
+/**
+ * What a layer reads of a region in the tiles at the poles, which hold its land and its border apart
+ * (`tile_shapes()`, #3816): the land ends on the edge of the flat map, and that edge is no border.
+ */
+export const LAND: ExpressionSpecification = ['==', ['geometry-type'], 'Polygon'];
+export const BORDER: ExpressionSpecification = ['!', ['has', 'at_pole']];
 /** A region drawn by its hull, the simple shape round an archipelago, which also covers the water between its islands. */
-const IS_HULL: ExpressionSpecification = ['==', ['get', 'using_hull'], true];
+export const IS_HULL: ExpressionSpecification = ['==', ['get', 'using_hull'], true];
 /**
  * These regions, where their own shape is drawn. What marks a visit is laid out for them alone: a layer that
  * merely shows nothing for the rest is laid out for every region of the world, and costs what it would if it showed.
  */
-export const isLand = (ids: readonly number[]): ExpressionSpecification => ['all', ['!', IS_HULL], isOneOf(ids)];
+export const isLand = (ids: readonly number[], part: ExpressionSpecification = BORDER): ExpressionSpecification => ['all', part, ['!', IS_HULL], isOneOf(ids)];
 const seen = (shown: boolean) => ({ visibility: shown ? 'visible' as const : 'none' as const });
 
 /** The watercolour over the counted regions of the source it stands in, which hands it `source`. A pattern cannot follow a feature state, so the ids are its filter. */
@@ -38,7 +44,7 @@ export function CountedWash({ id, ids, shown, overShading, colours, source }: Co
   }, [current]);
   return (
     <Layer beforeId={PLACES_SLOT} id={id} type="fill" source={source} source-layer="regions"
-      filter={isLand(ids)} layout={seen(shown)} paint={countedWashPaint(overShading, colours)} />
+      filter={isLand(ids, LAND)} layout={seen(shown)} paint={countedWashPaint(overShading, colours)} />
   );
 }
 
@@ -46,7 +52,7 @@ export function CountedWash({ id, ids, shown, overShading, colours, source }: Co
 export function CountedRegions({ url, ...props }: CountedProps & { url: string }) {
   return (
     <Source key={url} id="counted-regions-vt" type="vector" tiles={[url]}>
-      <Layer beforeId={PLACES_SLOT} id="counted-region-hull" type="fill" source-layer="regions" filter={['all', IS_HULL, isOneOf(props.ids)]}
+      <Layer beforeId={PLACES_SLOT} id="counted-region-hull" type="fill" source-layer="regions" filter={['all', LAND, IS_HULL, isOneOf(props.ids)]}
         layout={seen(props.shown)} paint={countedHullPaint(props.overShading, props.colours)} />
       <CountedWash id="counted-region-wash" {...props} />
       <Layer beforeId={PLACES_SLOT} id="counted-region-band" type="line" source-layer="regions" filter={isLand(props.ids)}
