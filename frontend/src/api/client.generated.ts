@@ -5942,6 +5942,8 @@ export interface RegionWorkVenue {
      * @maximum 9007199254740991
      */
   works: number;
+  /** Whether the view asked about shows the place; absent where none was asked about. */
+  in_view?: boolean;
 }
 
 /**
@@ -5961,6 +5963,12 @@ export interface RegionWorksResponse {
      * @maximum 9007199254740991
      */
   famous: number;
+  /**
+     * How many it names in the whole region, whatever the view: `total` where no view was asked about.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  region_total: number;
   /** Every place of the region that shows a work, the richest first, whatever was asked of the works. */
   venues: RegionWorkVenue[];
 }
@@ -6356,6 +6364,18 @@ export type GetExperiencesByRegionByRegionIdWorksParams = {
    * @pattern ^[^\u0000]*$
    */
   search?: string;
+  /**
+   * Only the works of places in this view, `west,south,east,north`, at `zoom`; the whole region's where absent.
+   * @maxLength 100
+   * @pattern ^-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?$
+   */
+  bbox?: string;
+  /**
+   * The zoom of that view, in quarters: a place that stands on its outline is asked by its dot until the zoom it is drawn from.
+   * @minimum 0
+   * @maximum 24
+   */
+  zoom?: number;
   /**
    * @minimum 1
    * @maximum 200

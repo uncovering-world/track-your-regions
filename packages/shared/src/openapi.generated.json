@@ -14205,6 +14205,30 @@
           },
           {
             "in": "query",
+            "name": "bbox",
+            "schema": {
+              "description": "Only the works of places in this view, `west,south,east,north`, at `zoom`; the whole region's where absent.",
+              "type": "string",
+              "maxLength": 100,
+              "pattern": "^-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?$"
+            },
+            "description": "Only the works of places in this view, `west,south,east,north`, at `zoom`; the whole region's where absent."
+          },
+          {
+            "in": "query",
+            "name": "zoom",
+            "schema": {
+              "default": 0,
+              "description": "The zoom of that view, in quarters: a place that stands on its outline is asked by its dot until the zoom it is drawn from.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 24,
+              "multipleOf": 0.25
+            },
+            "description": "The zoom of that view, in quarters: a place that stands on its outline is asked by its dot until the zoom it is drawn from."
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 60,
@@ -53485,6 +53509,10 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
             "description": "How many works it shows."
+          },
+          "in_view": {
+            "description": "Whether the view asked about shows the place; absent where none was asked about.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -53516,6 +53544,12 @@
             "maximum": 9007199254740991,
             "description": "How many of those are famous (`is_iconic`); they come first."
           },
+          "region_total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "How many it names in the whole region, whatever the view: `total` where no view was asked about."
+          },
           "venues": {
             "type": "array",
             "items": {
@@ -53528,6 +53562,7 @@
           "works",
           "total",
           "famous",
+          "region_total",
           "venues"
         ],
         "additionalProperties": false,
