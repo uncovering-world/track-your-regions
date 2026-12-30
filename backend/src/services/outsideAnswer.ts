@@ -36,6 +36,8 @@ export const ANSWER_MEGABYTES = {
   oneItem: 20,
   /** A Commons map file, whose outline is drawn vertex by vertex. */
   commonsMap: 60,
+  /** One outline a curator names, from either service: past the vertices one may have (`OUTLINE_VERTICES`). */
+  curatorOutline: 20,
   /** A run's question to a query service or to Overpass: every row or object of a kind, whole. */
   runQuestion: 256,
   /** A curator's question to the query service, five rows. */
