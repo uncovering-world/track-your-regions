@@ -13,6 +13,8 @@ vi.mock('../../api/experiences', () => ({ fetchExperienceLocations: vi.fn() }));
 const details = vi.hoisted(() => ({
   metadata: { unescoUrl: 'https://whc.unesco.org/en/list/1363' } as Record<string, unknown>,
   websites: undefined as { url: string; languages: string[] }[] | undefined,
+  /** What the read says of a work cast more than once. */
+  cast: undefined as { cast_group: boolean; cast_museums: { id: number; name: string }[] } | undefined,
   /** The places whose own read was asked for. */
   asked: [] as number[],
 }));
@@ -21,7 +23,7 @@ vi.mock('../../api/experienceCardQueries', () => ({
     queryKey: ['experience', id],
     queryFn: async () => {
       details.asked.push(id);
-      return { id, metadata: details.metadata, websites: details.websites, date_inscribed: '2011', joined_list: null };
+      return { id, metadata: details.metadata, websites: details.websites, date_inscribed: '2011', joined_list: null, ...details.cast };
     },
   }),
 }));
@@ -89,6 +91,7 @@ function renderCard(pointId: number, extra: Partial<Parameters<typeof PointCard>
 beforeEach(() => {
   details.metadata = { unescoUrl: 'https://whc.unesco.org/en/list/1363' };
   details.websites = undefined;
+  details.cast = undefined;
   details.asked = [];
   mockedLocations.mockReset();
   mockedLocations.mockResolvedValue({
@@ -264,10 +267,19 @@ describe('PointCard', () => {
   it("shows the whole site's picture, said to be the site's, for a part with none", async () => {
     renderCard(8192);
     expect(await screen.findByRole('heading', { name: 'Spitz' })).toBeInTheDocument();
-    expect(screen.getByText("The whole site's picture; this place has none of its own")).toBeInTheDocument();
+    expect(screen.getByText("The whole site's picture. This place has none of its own")).toBeInTheDocument();
     // The site's picture is public domain, which asks for no credit (ADR-0182).
     expect(screen.queryByText(/Gerhard Schauber/)).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Wikidata/ })).not.toBeInTheDocument();
+  });
+
+  it("calls a cast one of the work's casts, counting one among a museum's works, and never a part of a site", async () => {
+    details.cast = { cast_group: true, cast_museums: [{ id: 21831, name: 'Musée Rodin (Paris)' }] };
+    renderCard(8192);
+    // Three pins a visitor sees, and the museum's.
+    expect(await screen.findByText(/^One of 4 casts of/)).toBeInTheDocument();
+    expect(screen.getByText('A picture of the work. This cast has none of its own')).toBeInTheDocument();
+    expect(screen.queryByText(/Part of|whole site|3 places/)).not.toBeInTheDocument();
   });
 
   it("mounts a fresh picture when the card steps to another part, so the last part's photograph is not drawn under it (#844)", async () => {

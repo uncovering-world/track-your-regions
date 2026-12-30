@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from '@mui/material';
 import { placeInSentence } from '@tyr/shared/commemorates';
 import type { LinkedPlace } from '../../api/experiences';
@@ -21,14 +22,16 @@ import { openableRegion } from '../../utils/openableRegion';
  * is worded as a phrase there, "Within the place where Franz Kafka lived"
  * (`docs/tech/interface-writing.md` § 14).
  *
+ * `children` are its words where the sentence calls the place by something else, "one of 5 casts".
+ *
  * It names no kind: a museum reached from a site among World Heritage Sites is not one of them.
  */
-export function PlaceLink({ place }: { place: LinkedPlace }) {
+export function PlaceLink({ place, children }: { place: LinkedPlace; children?: ReactNode }) {
   const { selectedWorldView, isCustomWorldView } = useNavigation();
   const { address, go } = useAppAddress();
   const worldViewId = isCustomWorldView ? selectedWorldView?.id ?? null : null;
   const region = openableRegion(place.regions, worldViewId);
-  const name = placeInSentence(place.name);
+  const name = children ?? placeInSentence(place.name);
 
   if (!region || address === null) return <>{name}</>;
 

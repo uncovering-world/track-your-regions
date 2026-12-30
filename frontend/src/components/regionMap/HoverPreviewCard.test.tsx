@@ -54,7 +54,7 @@ const preview = {
   longitude: 9.0,
   latitude: 47.5,
 };
-const NOTE = "The whole site's picture; this part has none of its own";
+const NOTE = "The whole site's picture. This part has none of its own";
 
 describe('HoverPreviewCard of a famous person\'s place', () => {
   const credit = (author: string) => ({ author, license: 'CC BY-SA 4.0', licenseUrl: null, detailsUrl: null, attributionRequired: true });
@@ -190,6 +190,13 @@ describe("a cast's pin of a work cast more than once (ADR-0232 decision 4)", () 
     ...preview, experienceId: 1581, experienceName: 'Maman', locationName: 'Minato', kindName: 'Public art', kindId: 3,
     imageUrl: null, castGroup: true,
   };
+
+  it('says of the work\'s picture that it shows the work, not this cast', () => {
+    renderCard();
+    act(() => actions.setHoverPreview({ ...minato, imageUrl: preview.imageUrl, pictureOfObject: true }));
+    expect(screen.getByText('A picture of the work. This cast has none of its own')).toBeInTheDocument();
+    expect(screen.queryByText(NOTE)).not.toBeInTheDocument();
+  });
 
   it('carries the work\'s name, the place it stands at under it, and that the traveller has seen it', () => {
     renderCard();

@@ -9,6 +9,7 @@ import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { safeHref } from '../../utils/safeHref';
 import { wikipediaWords } from '../../utils/wikidataLinks';
 import { claimLabel } from '../../utils/workClaims';
+import { OtherCastsLine } from '../shared/OtherCastsLine';
 import { FindOriginLine } from '../shared/FindOriginLine';
 import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { LazyTripsSection, LazyVisitDateLine } from '../shared/lazyVisitTrips';
@@ -59,6 +60,7 @@ export function WorkDialog<W extends WallWork>({ works, total = works.length, wo
         <Typography id={`work-${work.id}`} variant="h5" component="h2" sx={{ textWrap: 'balance' }}>{work.name}</Typography>
         <Typography color="text.secondary" sx={{ mt: 0.25 }}>{workLines(work).join(' · ')}</Typography>
         <FindOriginLine content={work} />
+        <OtherCastsLine content={work} whole />
         {children}
         {claim && <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>{claim}</Typography>}
         <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1.5, mt: 2 }}>

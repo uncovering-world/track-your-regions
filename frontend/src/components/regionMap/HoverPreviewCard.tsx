@@ -24,6 +24,7 @@ import { HoverPictures, HoverPicturesCredit } from './HoverPictures';
 import { placePersonOf, type PlacePerson } from '../shared/placePerson';
 import { useExperienceContext } from '../../hooks/useExperienceContext';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
+import { pictureOfObjectWords } from '../../utils/pointPicture';
 import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
 import { PlaceTitleLine } from '../shared/PlaceTitle';
@@ -226,7 +227,7 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
           // so where the credit is read (#1270): one pile dwelling's photograph
           // standing for another's is the claim this would otherwise make.
           <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1.2 }}>
-            The whole site's picture; this part has none of its own
+            {pictureOfObjectWords(hoverPreview.castGroup === true, 'part')}
           </Typography>
         )}
         {person
