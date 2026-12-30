@@ -68,13 +68,20 @@ const ofCircle = (value: (wide: number, size: number) => unknown): ExpressionSpe
 
 /** The line of a name is taller than its letters by this much of their size, which MapLibre takes off a name over or under its point. */
 const LEADING = 0.3;
-/** Where a name may stand round its circle, clear of the circle's room, the first free place of these. */
+/** How far a name moves along its circle's side where the middle of the side is taken, in ems. */
+const ALONG = { aside: 0.5, over: 1.2 };
+/**
+ * Where a name may stand round its circle, clear of the circle's room, the first free place of these. The places
+ * a little off the usual ones come last, for a circle with lesser ones on every side of it.
+ */
 function placesRound(wide: number, size: number) {
   const [aside, corner, above] = [(wide / 2 + 3) / size, (wide / 3) / size, (wide / 2 + 1.5) / size + LEADING].map(em => Math.round(em * 100) / 100);
   return ['literal', [
     'left', [aside, 0], 'right', [-aside, 0],
     'bottom-left', [corner, -above], 'top-left', [corner, above], 'bottom-right', [-corner, -above], 'top-right', [-corner, above],
     'bottom', [0, -above], 'top', [0, above],
+    'left', [aside, -ALONG.aside], 'left', [aside, ALONG.aside], 'right', [-aside, -ALONG.aside], 'right', [-aside, ALONG.aside],
+    'bottom', [ALONG.over, -above], 'top', [ALONG.over, above], 'bottom', [-ALONG.over, -above], 'top', [-ALONG.over, above],
   ]];
 }
 
@@ -91,6 +98,8 @@ export function townNames(mode: keyof typeof MAP): SymbolLayerSpecification[] {
     id: 'exp-towns-names', ...drawn,
     layout: {
       'text-field': ['get', 'name'], 'text-font': LAND_FACE, 'text-size': ofCircle((_, size) => size), 'text-padding': 0, 'text-justify': 'auto',
+      // The room a name asks for is as tall as this, and air above its letters would keep it off where circles crowd.
+      'text-line-height': 0.9,
       'text-variable-anchor-offset': ofCircle(placesRound) as never,
       'symbol-sort-key': ['-', 0, ['get', 'places']],
     },
