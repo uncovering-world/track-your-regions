@@ -4301,11 +4301,7 @@ export interface PlaceGround {
   pin: AnchorPoint;
   /** The frame of the outline or line, which a fly-to fits. */
   extent: FocusBbox;
-  /**
-     * The zoom from which the outline or line is drawn: that of the piece of an outline that reads first. A pin below it.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
+  /** The zoom from which the outline or line is drawn, in quarters: there its largest piece is as long as the pin. A pin below it. */
   shape_min_zoom: number;
   /** The Commons file the outline is from. Absent where it is OpenStreetMap's, as nearly every ground is. */
   commons?: CommonsCredit;
@@ -5277,7 +5273,10 @@ export interface ExperienceDetail {
   pin: AnchorPoint | null;
   /** The frame of the outline or line an area or a line stands on in place of a coordinate; null on every other place. */
   extent: FocusBbox | null;
-  /** The zoom from which that outline or line reads on screen, and a pin below it. Null on every other place. */
+  /**
+     * The zoom from which that outline or line is drawn, in quarters of a zoom, and a pin below it. Null on every other place.
+     * @nullable
+     */
   shape_min_zoom: number | null;
   /** What set the shape (ADR-0218 decision 3, ADR-0255): `kinds`, the rule of the place's kinds for its type (a square is an area); `parts`, where its parts lie; `line`, a line of its own on a place with parts (the Canal du Midi and its sections); `outline`, an outline of its own of 1 ha or more (ADR-0239: the Palaces and Parks of Potsdam); `curator`, a curator's choice, which stands over every run; `components`, a World Heritage site with components, which is shown by its parts whatever a curator chooses; `casts`, a work cast more than once (ADR-0232 decision 4), which is shown by its casts whatever a curator chooses. */
   shape_by: ExperienceDetailShapeBy;
@@ -5361,11 +5360,7 @@ export interface DrawnGround {
   pin: AnchorPoint;
   /** The frame of the outline or line, which a fly-to fits. */
   extent: FocusBbox;
-  /**
-     * The zoom from which the outline or line is drawn: that of the piece of an outline that reads first. A pin below it.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
+  /** The zoom from which the outline or line is drawn, in quarters: there its largest piece is as long as the pin. A pin below it. */
   shape_min_zoom: number;
   /** The Commons file the outline is from. Absent where it is OpenStreetMap's, as nearly every ground is. */
   commons?: CommonsCredit;

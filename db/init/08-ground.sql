@@ -69,7 +69,7 @@ CREATE INDEX IF NOT EXISTS idx_experiences_pin ON experiences USING gist (pin) W
 -- place traded its coordinate for its own outline or line, NULL everywhere else. A serial object holds
 -- neither: it has no ground of its own, and each of its parts is drawn as its own (ADR-0242).
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS extent double precision[];
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS shape_min_zoom smallint;
+ALTER TABLE experiences ADD COLUMN IF NOT EXISTS shape_min_zoom double precision;
 ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_extent_ok;
 ALTER TABLE experiences ADD CONSTRAINT experiences_extent_ok CHECK (extent IS NULL OR array_length(extent, 1) = 4);
 ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_min_zoom_ok;
@@ -100,10 +100,11 @@ LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
   SELECT ST_DWithin(line::geography, point::geography, 5000)
 $$;
 
--- Class (c): geometry. The first zoom at which a box's longer side reaches 16 CSS pixels on 512-pixel
--- tiles, in Web Mercator: Naqsh-e Jahan Square, 560 m long, reads from zoom 11 and is a pin below
--- it. A west > east box crosses the antimeridian. NULL with no box.
-CREATE OR REPLACE FUNCTION extent_min_zoom(box double precision[]) RETURNS smallint
+-- Class (c): geometry. The zoom, to its fraction, at which a box's longer side is 14 CSS pixels long on
+-- 512-pixel tiles, in Web Mercator: as long as the dot the place is until then (ADR-0330). Naqsh-e
+-- Jahan Square, 560 m long, reaches it at zoom 10.8. A west > east box crosses the antimeridian. NULL
+-- with no box.
+CREATE OR REPLACE FUNCTION extent_min_zoom(box double precision[]) RETURNS double precision
 LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE AS $$
 DECLARE
   dlon double precision;
@@ -119,10 +120,10 @@ BEGIN
   -- the longer side, as a share of the world's width
   side := GREATEST(dlon / 360, dy / (2 * pi()));
   IF side <= 0 THEN
-    RETURN 22::smallint;
+    RETURN 22::double precision;
   END IF;
-  -- 512 * 2^z * side >= 16, so z >= log2(1 / (32 * side))
-  RETURN LEAST(22, GREATEST(0, ceil(ln(1 / (32 * side)) / ln(2))))::smallint;
+  -- 512 * 2^z * side = 14, so z = log2(14 / (512 * side))
+  RETURN LEAST(22, GREATEST(0, ln(14 / (512 * side)) / ln(2)));
 END;
 $$;
 
@@ -528,12 +529,12 @@ $$;
 
 -- Class (c): geometry. The zoom from which an outline reads on screen (ADR-0239): that of the piece
 -- that reads first, by extent_min_zoom() of its own box, rather than of the box around every piece.
--- The Palaces and Parks of Potsdam are six parks over 8 km, whose box reads from zoom 7, when each
--- park is 3 to 13 pixels across; Sanssouci, the largest, reads from zoom 9, and so does the place.
+-- The Palaces and Parks of Potsdam are six parks over 8 km, whose box is as long as a dot when each
+-- park is a speck of it; the place is drawn from the zoom at which Sanssouci, the largest, is.
 -- NULL with no outline.
-CREATE OR REPLACE FUNCTION outline_min_zoom(outline geometry) RETURNS smallint
+CREATE OR REPLACE FUNCTION outline_min_zoom(outline geometry) RETURNS double precision
 LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
-  SELECT min(extent_min_zoom(ground_extent(piece.geom)))::smallint FROM ST_Dump(outline) piece
+  SELECT min(extent_min_zoom(ground_extent(piece.geom))) FROM ST_Dump(outline) piece
 $$;
 
 -- Class (b): a place's ground follows what it holds, on every insert and every write of its

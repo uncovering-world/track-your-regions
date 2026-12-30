@@ -18,7 +18,7 @@ export const regionGroundsQuerySchema = z.object({
     .refine(value => parseBbox(value) !== null,
       { message: 'bbox must be four numbers: west,south,east,north' })
     .meta({ pattern: BBOX_PATTERN.source }),
-  // The whole zoom the map draws at: a ground drawn from a later one is left
-  // out, and each is cut by half a pixel at the next one.
-  zoom: z.coerce.number().int().min(0).max(24),
+  // The zoom a map draws up to before it asks again, in quarters as it draws them
+  // (`@tyr/shared/drawnZoom`): a ground drawn from a later one is left out.
+  zoom: z.coerce.number().min(0).max(24).multipleOf(0.25),
 });

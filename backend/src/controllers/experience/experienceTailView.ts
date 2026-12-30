@@ -3,7 +3,7 @@ import { bboxIntersectsSql, type Bbox } from '../../db/bboxEnvelopes.js';
 import { pinsShownSql } from '../../db/placePins.js';
 import { standsOnGroundSql } from '../../db/readerPredicates.js';
 
-/** Over `e` and `scope_regions`; box at $2–$5, whole zoom at $6. */
+/** Over `e` and `scope_regions`; box at $2–$5, the zoom at $6. */
 export function tailInViewSql(box: Bbox): string {
   const intersects = (geometry: string) => bboxIntersectsSql(geometry, box, { west: 2, south: 3, east: 4, north: 5 });
   // A pin is in the region where its place is placed there, as the locations

@@ -13,6 +13,7 @@
 import { FAMOUS_PEOPLES_PLACES_KIND_ID } from '@tyr/shared/placeTypes';
 import type { MadeDate } from '@tyr/shared/lifetime';
 import { commonsFilePage } from '@tyr/shared/pictures';
+import { drawnFrom } from '@tyr/shared/drawnZoom';
 import type {
   Experience, ExperienceDetail, JoinedList, NoLongerExperience, NoLongerMark, NotYetExperience, PlacedRegion, ExperienceSearchResult, ExperienceTreasure,
   PlaceFocus, SiteFind, WorkLeft, WorkVenue,
@@ -456,7 +457,7 @@ export function experienceDetailOf(
     shape: row.shape,
     pin: row.pin,
     extent: row.extent,
-    shape_min_zoom: row.shape_min_zoom,
+    shape_min_zoom: row.shape_min_zoom === null ? null : drawnFrom(row.shape_min_zoom),
     shape_by: row.shape_by,
     holds_line: row.holds_line,
     boundary_geojson: row.boundary_geojson,

@@ -143,12 +143,12 @@ afterAll(async () => {
 });
 
 describe('the grounds a region sends', () => {
-  it('sends the square as its outline from zoom 11, the bridge as its line from zoom 7 and Museum Island as its outline, each with its pin', async () => {
+  it('sends the square as its outline from zoom 11, the bridge as its line from zoom 6.25 and Museum Island as its outline, each with its pin', async () => {
     const grounds = await drawnGroundsOf([SQUARE, ORESUND, ISLAND, CHARLES, CATHEDRAL]);
 
     expect(Object.keys(grounds).sort()).toEqual([String(SQUARE), String(ORESUND), String(ISLAND)].sort());
     expect(grounds[SQUARE]).toMatchObject({ shape: 'area', shape_min_zoom: 11, geometry: { type: 'MultiPolygon' } });
-    expect(grounds[ORESUND]).toMatchObject({ shape: 'line', shape_min_zoom: 7, geometry: { type: 'MultiLineString' } });
+    expect(grounds[ORESUND]).toMatchObject({ shape: 'line', shape_min_zoom: 6.25, geometry: { type: 'MultiLineString' } });
     expect(grounds[ISLAND]).toMatchObject({ shape: 'area', geometry: { type: 'MultiPolygon' } });
 
     // The square's pin stands inside its outline, inside the frame the map flies to.
@@ -335,7 +335,7 @@ describe('the grounds a map reads for its view (ADR-0241)', () => {
     const { [SQUARE]: square } = await groundsOf([SQUARE]);
     const at = (zoom: number) => groundShapesInView({ regionId: VIEWED, box: ISFAHAN, withRejected: false, zoom });
     expect(Object.keys(await at(square.shape_min_zoom))).toEqual([String(SQUARE)]);
-    expect(await at(square.shape_min_zoom - 1)).toEqual({});
+    expect(await at(square.shape_min_zoom - 0.25)).toEqual({});
   });
 
   it('sends what meets the box and nothing elsewhere in the region', async () => {
@@ -376,18 +376,18 @@ describe('the grounds a map reads for its view (ADR-0241)', () => {
       const lats = (shapes[SQUARE].coordinates as number[][][][]).flat(2).map(([, lat]) => lat);
       return Math.round((Math.max(...lats) - south) / metre) - 5000;
     };
-    expect(await standsOut(10)).toBe(30);
-    expect(await standsOut(11)).toBe(0);
+    expect(await standsOut(11)).toBe(30);
+    expect(await standsOut(12)).toBe(0);
   });
 
-  it('cuts a ground by half a pixel at the next zoom, so the Okavango seen whole is sent without its edge\'s detail', async () => {
+  it('cuts a ground by half a pixel at the zoom it is asked up to, so the Okavango seen whole is sent without its edge\'s detail', async () => {
     const at = async (zoom: number) =>
       (await groundShapesInView({ regionId: VIEWED, box: BOTSWANA, withRejected: false, zoom }))[OKAVANGO];
-    const whole = vertices((await at(6)).coordinates);
-    const close = vertices((await at(17)).coordinates);
+    const whole = vertices((await at(7)).coordinates);
+    const close = vertices((await at(18)).coordinates);
     expect(whole).toBeLessThan(close / 3);
     // Closer in, the cut stands where a card's does, by the frame and zoom 18.
-    expect((await at(17))).toEqual((await drawnGroundsOf([OKAVANGO]))[OKAVANGO].geometry);
+    expect((await at(18))).toEqual((await drawnGroundsOf([OKAVANGO]))[OKAVANGO].geometry);
     expect((await at(20))).toEqual((await drawnGroundsOf([OKAVANGO]))[OKAVANGO].geometry);
   });
 });
