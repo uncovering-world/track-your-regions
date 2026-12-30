@@ -12,7 +12,7 @@ import { whyLine } from '../whyLine.js';
 import { describe, it, expect } from 'vitest';
 import { publicArtVerdict, type PublicArtFacts } from './publicArtTest.js';
 import type { ContainerFact } from '../places/containment.js';
-import { buildTrees, COMMEMORATIVE_FLOOR, KILL_CLASSES, MEMORIAL_LIFTED_KILLS, VETO_CLASSES } from './classes.js';
+import { buildTrees, COMMEMORATIVE_FLOOR, INDOOR_CLASSES, KILL_CLASSES, MEMORIAL_LIFTED_KILLS, VETO_CLASSES } from './classes.js';
 import { MONUMENTS_RULE as monuments, PUBLIC_ART_RULE as art } from './kindRules.js';
 
 const SCULPTURE = 'Q860861';
@@ -580,20 +580,32 @@ describe('publicArtVerdict — a group of casts is judged at each cast (#2036)',
     });
   });
 
-  it("judges each cast by its own classes: one cast's colossal statue keeps no other on a museum's grounds", () => {
-    // Museums no kind offers, so a colossal statue on their grounds stays public art (#1444).
-    const WAR_MUSEUM = inside('Q2457600', 'National Museum of the History of Ukraine in World War II', [MILITARY_MUSEUM]);
-    const SANSEVERO = inside('Q897839', 'Cappella Sansevero', [MUSEUM]);
-    const group = facts({
-      qid: 'Q1', classes: ['Q28890616', SCULPTURE, COLOSSAL_STATUE], containers: [],
-      casts: [{ containers: [SANSEVERO], classes: [SCULPTURE] }, { containers: [WAR_MUSEUM], classes: [COLOSSAL_STATUE] }],
+  // The Burghers of Calais: one cast in the garden of the Norton Simon Museum, which no kind holds, one at the Musée Rodin, which one does.
+  const NORTON_SIMON = inside('Q1752085', 'Norton Simon Museum', [MUSEUM]);
+  const offered = new Set(['Q650519']);
+
+  it('gives a cast at a museum no kind offers a pin of its own, and leaves the one at a museum we hold to it (#2870)', () => {
+    expect(publicArtVerdict(thinker([[RODIN], [NORTON_SIMON]]), trees, art, offered)).toMatchObject({
+      pass: true, openCasts: [1], handOver: { heldIn: ['Q650519'] },
     });
-    expect(publicArtVerdict(group, trees, art, new Set())).toEqual({
-      pass: true, type: expect.any(String), artwork: true, openCasts: [1],
-      handOver: {
-        why: why('inside-a-venue', { container: 'Q897839', containerLabel: 'Cappella Sansevero', holder: 'museum' }), heldIn: ['Q897839'],
-      },
+  });
+
+  it('gives the cast up on the day its museum joins', () => {
+    const joined = new Set(['Q650519', 'Q1752085']);
+    expect(publicArtVerdict(thinker([[RODIN], [NORTON_SIMON]]), trees, art, joined)).toMatchObject({
+      pass: false, heldIn: ['Q650519', 'Q1752085'],
     });
+  });
+
+  it('holds a cast in a room of an offered museum, and not in a room of a building no kind offers', () => {
+    const room = inside('Q900200', 'Sculpture hall', [Object.keys(INDOOR_CLASSES)[0]]);
+    expect(publicArtVerdict(thinker([[room, RODIN]]), trees, art, offered)).toMatchObject({ pass: false });
+    expect(publicArtVerdict(thinker([[room, NORTON_SIMON]]), trees, art, offered)).toMatchObject({ pass: true, openCasts: [0] });
+  });
+
+  it('keeps a cast whose place nobody could read off the map', () => {
+    const unread = { ...inside('Q900201', 'Q900201', []), unknown: true as const };
+    expect(publicArtVerdict(thinker([[NORTON_SIMON, unread]]), trees, art, offered)).toMatchObject({ pass: false });
   });
 
   it('admits the group when a cast stands nowhere its item names: it stands where its point is', () => {
