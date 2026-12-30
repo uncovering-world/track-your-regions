@@ -4,6 +4,7 @@ import type { MapRef } from 'react-map-gl/maplibre';
 import type { MapGeoJSONFeature } from 'maplibre-gl';
 import type { Experience } from '../../api/experiences';
 import type { MarkerData } from './buildMarkers';
+import { LAYER_TOWNS } from './markerUnderPointer';
 import { LAYER_HIGHLIGHT_POINT, LAYER_MARKERS, MARKER_LAYERS } from './scene';
 import { useMarkerInteractions } from './useMarkerInteractions';
 
@@ -26,7 +27,7 @@ function fakeMap(under: () => MapGeoJSONFeature[]) {
       handlers.get(k)!.add(fn);
     }),
     off: vi.fn(),
-    getLayer: vi.fn((id: string) => ({ id })),
+    getLayer: vi.fn((id: string) => (id === LAYER_TOWNS ? undefined : { id })),
     queryRenderedFeatures: vi.fn(() => under()),
     getCanvas: () => ({ style: {} as CSSStyleDeclaration }),
     getSource: vi.fn(() => undefined),

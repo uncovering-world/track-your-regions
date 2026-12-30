@@ -7,6 +7,7 @@ import type { MarkerData } from './buildMarkers';
 import { LAYER_GROUND_FILL, LAYER_GROUND_LINE, SOURCE_GROUND } from './groundLayers';
 import { groundsUnderPointer, markHoveredGround, wireGroundHover } from './groundPointer';
 import { GroundChooser, GroundPlacesList } from './GroundChooser';
+import { LAYER_TOWNS } from './markerUnderPointer';
 import { LAYER_HIGHLIGHT_POINT, MARKER_LAYERS, EMPTY_FC } from './scene';
 import { useMarkerInteractions } from './useMarkerInteractions';
 
@@ -63,7 +64,7 @@ function fakeMap() {
       const k = typeof a === 'string' ? `${event}:${a}` : event;
       handlers.get(k)?.delete((typeof a === 'string' ? b : a) as Handler);
     }),
-    getLayer: vi.fn((id: string) => ({ id })),
+    getLayer: vi.fn((id: string) => (id === LAYER_TOWNS ? undefined : { id })),
     queryRenderedFeatures: vi.fn((_point: unknown, { layers }: { layers: string[] }) => [
       ...pins.filter(f => layers.includes(f.layer.id)),
       ...grounds.filter(f => layers.includes(f.layer.id)),

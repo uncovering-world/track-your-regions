@@ -70,6 +70,20 @@ function readFeature(feature: MapGeoJSONFeature): MarkerUnderPointer | null {
   };
 }
 
+/** What a pointer finds the towns' circles by (`TownCircles.tsx`). */
+export const LAYER_TOWNS = 'exp-towns-reach';
+
+export interface TownUnderPointer { name: string; at: [number, number]; places: number; been: number }
+
+/** The town whose circle is under `point`, the nearest of several. A press on it goes to the town, never to a dot beside it. */
+export function townUnderPointer(map: QueryableMap, point: Point): TownUnderPointer | null {
+  if (!map.getLayer(LAYER_TOWNS)) return null;
+  const under = map.queryRenderedFeatures(point, { layers: [LAYER_TOWNS] });
+  if (under.length === 0) return null;
+  const { properties, geometry } = nearestPin(map, point, under);
+  return { ...properties as Omit<TownUnderPointer, 'at'>, at: (geometry as GeoJSON.Point).coordinates as [number, number] };
+}
+
 /** Of the pins that answer at `point`, the one whose middle is nearest to it. */
 export function nearestPin(map: Pick<QueryableMap, 'project' | 'unproject'>, point: Point, pins: readonly MapGeoJSONFeature[]): MapGeoJSONFeature {
   if (pins.length === 1) return pins[0];
@@ -92,7 +106,8 @@ export function markerUnderPointer(map: QueryableMap, point: Point): MarkerUnder
   if (layers.length === 0) return null;
   const under = map.queryRenderedFeatures(point, { layers });
   if (under.length === 0) return null;
-  return readFeature(under[0].layer.id === LAYER_HIGHLIGHT_POINT ? under[0] : nearestPin(map, point, under));
+  if (under[0].layer.id === LAYER_HIGHLIGHT_POINT) return readFeature(under[0]);
+  return townUnderPointer(map, point) ? null : readFeature(nearestPin(map, point, under));
 }
 
 /**
