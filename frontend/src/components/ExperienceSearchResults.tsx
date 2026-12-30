@@ -31,18 +31,25 @@
  * both.
  */
 
-import { Box, List, ListItem, ListItemButton, ListItemText, ListSubheader, Tooltip, Typography } from '@mui/material';
+import { useState, type ReactElement } from 'react';
+import { Box, ListItemText, Tooltip, Typography } from '@mui/material';
 import type { ExperienceRegionRef, ExperienceSearchResult } from '../api/experiences';
 import { NoLongerChip } from './shared/NoLongerChip';
 import { openableRegion } from '../utils/openableRegion';
+import { SearchGroup, SearchOption } from './SearchOption';
+import type { SearchMark } from './useSearchList';
 import { TAIL_MARK, TAIL_REASON } from './shared/tailNotice';
 
 interface ExperienceSearchResultsProps {
   results: ExperienceSearchResult[];
   /** The world view the reader is in, or null where it is the default one. */
   worldViewId: number | null;
+  mark: SearchMark;
   onSelect: (result: ExperienceSearchResult, region: ExperienceRegionRef) => void;
 }
+
+/** What tells a place from the other answers, a region of the same number among them. */
+export const placeKey = (result: ExperienceSearchResult) => `e${result.id}`;
 
 /** Why a row is not a link, for a reader who can see it is not one. */
 function unreachableReason(result: ExperienceSearchResult): string {
@@ -63,14 +70,11 @@ function context(result: ExperienceSearchResult, region: ExperienceRegionRef | n
   return where ? `${kind} in ${where}` : kind;
 }
 
-export function ExperienceSearchResults({ results, worldViewId, onSelect }: ExperienceSearchResultsProps) {
+export function ExperienceSearchResults({ results, worldViewId, mark, onSelect }: ExperienceSearchResultsProps) {
   if (results.length === 0) return null;
 
   return (
-    <List
-      dense
-      subheader={<ListSubheader disableSticky sx={{ lineHeight: '28px' }}>Experiences</ListSubheader>}
-    >
+    <SearchGroup heading="Places">
       {results.map((result) => {
         // Where this row would open, by the one rule every link from one card
         // to another shares (`openableRegion`, ADR-0042 decision 4).
@@ -130,19 +134,28 @@ export function ExperienceSearchResults({ results, worldViewId, onSelect }: Expe
           />
         );
 
-        const row = region ? (
-          <ListItemButton key={result.id} onClick={() => onSelect(result, region)}>
+        const key = placeKey(result);
+        const isActive = mark.activeKey === key;
+        const row = (
+          <SearchOption key={key} id={mark.idOf(key)} isActive={isActive} onClick={region ? () => onSelect(result, region) : undefined}>
             {body}
-          </ListItemButton>
-        ) : (
-          <ListItem key={result.id}>{body}</ListItem>
+          </SearchOption>
         );
-        // On the row, not on the mark: the row is what takes the keyboard's
-        // focus, so the meaning of "shadowed" reaches a reader who tabs to it.
-        return result.in_tail ? (
-          <Tooltip key={result.id} title={TAIL_REASON} describeChild placement="right">{row}</Tooltip>
-        ) : row;
+        return result.in_tail ? <TailReason key={key} isActive={isActive}>{row}</TailReason> : row;
       })}
-    </List>
+    </SearchGroup>
+  );
+}
+
+/**
+ * What "shadowed" means, on the row and not on the mark: the row is what the pointer rests on and what
+ * the keyboard's mark comes to. Focus stays in the search box, so the mark opens it, not a focus.
+ */
+function TailReason({ isActive, children }: { isActive: boolean; children: ReactElement }) {
+  const [isPointed, setIsPointed] = useState(false);
+  return (
+    <Tooltip title={TAIL_REASON} describeChild placement="right" open={isPointed || isActive} onOpen={() => setIsPointed(true)} onClose={() => setIsPointed(false)}>
+      {children}
+    </Tooltip>
   );
 }

@@ -15,12 +15,14 @@ const answer = (id: number, name: string, inTail: boolean) => ({
   source_membership: 'present', gone: false, missing_since: null, regions: [LAZIO],
 }) as unknown as ExperienceSearchResult;
 
+const NO_MARK = { activeKey: null, idOf: (key: string) => key };
+
 describe('a place found by its second name (#3476)', () => {
   it('says which name answered, and only on that row', () => {
     const basilica = { ...answer(1, 'Basilica and Expiatory Church of the Holy Family', false), also_called: 'Sagrada Família' };
-    render(<ExperienceSearchResults results={[basilica, answer(2, 'Santa Sabina', false)]} worldViewId={5} onSelect={vi.fn()} />);
+    render(<ExperienceSearchResults results={[basilica, answer(2, 'Santa Sabina', false)]} worldViewId={5} mark={NO_MARK} onSelect={vi.fn()} />);
     expect(screen.getAllByText(/Also called/)).toHaveLength(1);
-    expect(screen.getByRole('button', { name: /Holy Family/ })).toHaveTextContent('Also called Sagrada Família');
+    expect(screen.getByRole('option', { name: /Holy Family/ })).toHaveTextContent('Also called Sagrada Família');
   });
 });
 
@@ -30,6 +32,7 @@ describe('the search mark of a shadowed place', () => {
       <ExperienceSearchResults
         results={[answer(1, "St. Peter's Basilica", false), answer(2, 'Santa Sabina', true)]}
         worldViewId={5}
+        mark={NO_MARK}
         onSelect={vi.fn()}
       />,
     );
@@ -38,23 +41,20 @@ describe('the search mark of a shadowed place', () => {
   });
 
   it('says why on its tooltip', async () => {
-    render(<ExperienceSearchResults results={[answer(2, 'Santa Sabina', true)]} worldViewId={5} onSelect={vi.fn()} />);
+    render(<ExperienceSearchResults results={[answer(2, 'Santa Sabina', true)]} worldViewId={5} mark={NO_MARK} onSelect={vi.fn()} />);
     fireEvent.mouseOver(screen.getByText('shadowed'));
     expect(await screen.findByRole('tooltip')).toHaveTextContent(TAIL_REASON);
   });
 
-  it('says it to a reader who reaches the answer by keyboard, without renaming the link', async () => {
-    render(<ExperienceSearchResults results={[answer(2, 'Santa Sabina', true)]} worldViewId={5} onSelect={vi.fn()} />);
-    const link = screen.getByRole('button', { name: /Santa Sabina/ });
-    // A focus the keyboard moved, which is what opens a tooltip on focus.
-    fireEvent.keyDown(document.body, { key: 'Tab' });
-    link.focus();
+  it('says it to a reader whose keyboard mark comes to the answer', async () => {
+    render(<ExperienceSearchResults results={[answer(2, 'Santa Sabina', true)]} worldViewId={5} mark={{ ...NO_MARK, activeKey: 'e2' }} onSelect={vi.fn()} />);
     expect(await screen.findByRole('tooltip')).toHaveTextContent(TAIL_REASON);
+    expect(screen.getByRole('option', { name: /Santa Sabina/, selected: true })).toHaveAccessibleDescription(TAIL_REASON);
   });
 
   it('opens it like any other answer', () => {
     const onSelect = vi.fn();
-    render(<ExperienceSearchResults results={[answer(2, 'Santa Sabina', true)]} worldViewId={5} onSelect={onSelect} />);
+    render(<ExperienceSearchResults results={[answer(2, 'Santa Sabina', true)]} worldViewId={5} mark={NO_MARK} onSelect={onSelect} />);
     fireEvent.click(screen.getByText('Santa Sabina'));
     expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ id: 2 }), LAZIO);
   });

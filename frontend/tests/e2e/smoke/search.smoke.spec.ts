@@ -22,8 +22,8 @@ test.describe('Search @smoke', () => {
 
     // Under its own heading, so an answer about a place is never mistaken for
     // an answer about a region.
-    await expect(page.getByText('Experiences', { exact: true })).toBeVisible();
-    await page.getByRole('button', { name: new RegExp(FIXTURE_EXPERIENCE) }).click();
+    await expect(page.getByRole('listbox').getByText('Places', { exact: true })).toBeVisible();
+    await page.getByRole('option', { name: new RegExp(FIXTURE_EXPERIENCE) }).click();
 
     // The place has the panel, over the region that holds it, and the address
     // names both, as a link would.
