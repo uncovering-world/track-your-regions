@@ -167,24 +167,30 @@ export function withTowns(held: readonly GreatTown[], met: readonly TownInTile[]
   return more.size === 0 ? held : [...held, ...more.values()].sort((a, b) => a.order - b.order);
 }
 
+/** How long the names wait for the towns' first tiles, in milliseconds: a name in a town's way is better than none. */
+const AT_LATEST = 2000;
+
 /**
  * The large towns the map has met so far, those in by zoom 5, the greatest first. They are read out of the
  * tiles, some hundred points at a time, so only once `isAsked`: the whole world from afar names no region.
+ * Undefined until the first tiles are in: laid out sooner, the names would be set twice and jump off the towns.
  */
-export function useGreatTowns(isAsked: boolean): readonly GreatTown[] {
+export function useGreatTowns(isAsked: boolean): readonly GreatTown[] | undefined {
   const { current: map } = useMap();
-  const [towns, setTowns] = useState<readonly GreatTown[]>([]);
+  const [towns, setTowns] = useState<readonly GreatTown[]>();
   useEffect(() => {
     if (!map || !isAsked) return undefined;
     const look = (event?: MapSourceDataEvent) => {
       if (event && (event.sourceId !== NAMES_SOURCE || !event.isSourceLoaded)) return;
-      if (!map.getSource(NAMES_SOURCE)) return;
+      if (!map.getSource(NAMES_SOURCE) || !map.isSourceLoaded(NAMES_SOURCE)) return;
       const met = map.querySourceFeatures(NAMES_SOURCE, { sourceLayer: 'towns', filter: ['<=', ['get', 'enters'], LEAST] });
-      setTowns(held => withTowns(held, met.map(({ properties }) => properties as TownInTile)));
+      // A source is loaded before it has asked for its first tile too.
+      if (event || met.length > 0) setTowns(held => withTowns(held ?? [], met.map(({ properties }) => properties as TownInTile)));
     };
     look();
     map.on('sourcedata', look);
-    return () => { map.off('sourcedata', look); };
+    const timer = window.setTimeout(() => setTowns(held => held ?? []), AT_LATEST);
+    return () => { map.off('sourcedata', look); window.clearTimeout(timer); };
   }, [map, isAsked]);
   return towns;
 }

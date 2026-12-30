@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Subregions } from '../../api/client.generated';
 import type { Middle } from './middle';
-import { regionNames } from './RegionNames';
+import { regionNames, straightened } from './RegionNames';
 
 type Spot = NonNullable<Subregions[number]['nameSpot']>;
 const region = (id: number, name: string, nameSpot: Partial<Spot> | null, closed = false) => ({
@@ -93,5 +93,14 @@ describe('regionNames', () => {
 
   it('leaves out a region with no outline, and one that no longer exists', () => {
     expect(namesOf([region(4, 'Nowhere', null), region(5, 'Yugoslavia', { point: [20, 44], size: 200_000 }, true)])).toEqual([]);
+  });
+});
+
+describe('straightened', () => {
+  it('leaves two points of a straight line and every one that bends it', () => {
+    const straight = Array.from({ length: 13 }, (_, i) => [i, i / 2]);
+    expect(straightened(straight, 0.01)).toEqual([[0, 0], [12, 6]]);
+    expect(straightened([[0, 0], [1, 0], [2, 1], [3, 0], [4, 0]], 0.01)).toEqual([[0, 0], [1, 0], [2, 1], [3, 0], [4, 0]]);
+    expect(straightened([[0, 0], [1, 0.005], [2, 0]], 0.01)).toEqual([[0, 0], [2, 0]]);
   });
 });
