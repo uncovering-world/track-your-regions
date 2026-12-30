@@ -261,6 +261,28 @@ describe('a part stands on the object its own outline was read from (#2652, #281
     )).rows[0].off).toBeCloseTo(list.at, 0);
   });
 
+  it('stands, where its site gives it no outline, on the one of its kind that carries its name, as any place does', async () => {
+    // Hvalsey in Greenland: a part of Kujataa, whose component outlines nothing, with the outline of its Archaeology record.
+    const part = await partId();
+    await upsertExperienceRecord(record(FAR), { syncLogId: null });
+    await passed(part);
+    const [kind, site] = [worship, 10];
+    const draw = (sourceId: number, tagRead: string | null, names: string[] | null, at = CHURCH) => pool.query(
+      `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, tag_read, object_names, door, read_at)
+       SELECT r.id, r.experience_id, 'outline', ST_Multi(ST_Buffer(ST_SetSRID(ST_MakePoint($3, $4), 4326)::geography, 20)::geometry),
+              '{way/50445384}', $5, $6, 'local', now()
+         FROM source_records r WHERE r.experience_id = $1 AND r.source_id = $2`, [part, sourceId, at.lon, at.lat, tagRead, names],
+    );
+    await draw(kind, null, ['Panagia Chalkeon']);
+    expect((await ground(part)).from_church).toBeLessThan(25);
+
+    // Its site's outline of it says where it stands once there is one: here 5 km off, named by both ids.
+    await draw(site, `ref:whc=${CHALKEON.ref} wikidata=${ITEM}`, null, FAR);
+    const after = await ground(part);
+    expect(after.on_walls).toBe(true);
+    expect(after.from_church).toBeGreaterThan(4_000);
+  });
+
   it('keeps a coordinate a curator claimed on the part', async () => {
     const part = await partId();
     await outline(`ref:whc=${CHALKEON.ref} wikidata=${ITEM}`);

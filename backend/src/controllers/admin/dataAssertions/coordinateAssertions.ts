@@ -104,7 +104,9 @@ const distance = (metres: number): string => {
  * a curator's choice between its views (`experience_view_choices`) that
  * recorded this record's coordinate as the record still gives it: the curator
  * saw it and chose another, or kept the place's. A record whose view changed
- * since is listed again, as the sources card asks again.
+ * since is listed again, as the sources card asks again. Nor is a place listed
+ * that stands on the outline carrying its name (ADR-0352): the outline said
+ * which point is right, 4.4 km from Wikidata's for Ayla.
  *
  * A number to watch: which coordinate is right differs place by place, and
  * how many there are says whether the sources card should ask on its own.
@@ -116,7 +118,7 @@ const coordinateDisagreesWithASource: CatalogueAssertion = {
   kind: 'watch',
   meaning:
     `One source gives this place a coordinate more than ${SHORT_MOVE_METERS} m from the one the place holds. `
-    + 'The place keeps its own, and no run asks about it. '
+    + 'A place that stands on the map outline carrying its name is not listed. '
     + 'A curator who knows where it stands corrects the pin on the card, which settles it.',
   // No index serves the distance: it compares two columns of one joined row.
   sql: `SELECT e.id AS experience_id,
@@ -135,6 +137,9 @@ const coordinateDisagreesWithASource: CatalogueAssertion = {
            AND NOT EXISTS (SELECT 1 FROM experience_view_choices chosen
                             WHERE chosen.experience_id = e.id AND chosen.field = 'location'
                               AND chosen.views ->> rec.id::text = ST_AsText(rec.reported_location))
+           -- The outline that carries its name decided where it stands.
+           AND NOT EXISTS (SELECT 1 FROM place_own_outline(e.id) own
+                            WHERE own.by_name AND ST_DWithin(own.outline::geography, e.location::geography, 1))
          ORDER BY metres DESC, e.id, rec.id`,
   describe: (row: AssertionRow) => `${text(row, 'experience_name')} (#${count(row, 'experience_id')}): `
     + `the ${text(row, 'kind_name')} record puts it ${distance(count(row, 'metres'))} from where the place stands`,

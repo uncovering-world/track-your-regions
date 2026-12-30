@@ -235,8 +235,8 @@ LANGUAGE sql STABLE AS $$
   SELECT CASE WHEN keeps_field('makers', kept, given::text, waits) THEN makers_of_place(place) ELSE coalesce(given, '[]') END
 $$;
 
--- Class (b): the point a part's own outline is tested against beside the first of points, where the
--- part would stand: the list's, or the next one where the first is the list's, or the list gives none.
+-- Class (b): the point a place's own outline is tested against beside the first of points, where the
+-- place would stand: the list's, or the next one where the first is the list's, or the list gives none.
 CREATE OR REPLACE FUNCTION tested_beside(points geometry[], listed geometry) RETURNS geometry
 LANGUAGE sql IMMUTABLE AS $$
   SELECT CASE WHEN listed IS NULL OR ST_OrderingEquals(points[1], listed) THEN points[2] ELSE listed END
@@ -250,8 +250,8 @@ $$;
 -- coordinate of another source comes before the list's within 3 km of the list's point and after it
 -- beyond: Maijishan stands where Wikidata puts it, 304 m from the list's point; Trelleborg in Denmark,
 -- whose record carries the item of the Trelleborg in Sweden, where the list does, 119 km away. The
--- coordinate is then stood on the part's own outline (place_stands_at(), tested_beside(), ADR-0244),
--- and on_outline says it was. One of a source a curator chose is not: the answer names whose point is
+-- coordinate is then stood on the place's own outline (place_stands_at(), tested_beside(), ADR-0244, ADR-0352),
+-- and on_outline says the outline decided it. One of a source a curator chose is not: the answer names whose point is
 -- right, and the outline would give the place back to the other source's. A field a curator's answer keeps is the place's own, and so is one that
 -- waits (keeps_field()); a name or a coordinate no source gives always stays, another is empty.
 -- No row where no record counts: the place keeps what it shows.
@@ -520,9 +520,11 @@ CREATE TRIGGER trg_shown_follows_choices
     AFTER INSERT OR UPDATE OR DELETE ON experience_view_choices
     FOR EACH ROW EXECUTE FUNCTION shown_follows_choices();
 
--- Class (b): a field a curator lets go shows its sources again; and a place that takes a coordinate
+-- Class (b): a field a curator lets go shows its sources again; a place that takes a coordinate
 -- back, its outline or line gone, stands where the order puts it rather than at the reference point
--- place_ground() gave it. The second write finds nothing to change, so the two never chase each other.
+-- place_ground() gave it; and a place given another name, in any language, or that gains or loses a line
+-- of its own, asks again whether its outline says where it stands (place_own_outline()).
+-- The second write finds nothing to change, so the two never chase each other.
 CREATE OR REPLACE FUNCTION shown_follows_place() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
@@ -535,18 +537,26 @@ DROP TRIGGER IF EXISTS trg_shown_follows_place ON experiences;
 CREATE TRIGGER trg_shown_follows_place
     AFTER UPDATE ON experiences
     FOR EACH ROW
-    WHEN (OLD.curated_fields IS DISTINCT FROM NEW.curated_fields OR (OLD.location IS NULL AND NEW.location IS NOT NULL))
+    WHEN (OLD.curated_fields IS DISTINCT FROM NEW.curated_fields OR (OLD.location IS NULL AND NEW.location IS NOT NULL)
+          OR (NEW.boundary IS NOT NULL AND (OLD.name, OLD.name_local, OLD.path_view_id IS NULL)
+                                           IS DISTINCT FROM (NEW.name, NEW.name_local, NEW.path_view_id IS NULL)))
     EXECUTE FUNCTION shown_follows_place();
 
--- Class (b): a part in a kind stands on the outline of its own the OpenStreetMap layer draws, changes or
--- takes away (place_stands_at(), ADR-0244), as a part in no kind does once the layer's build has it
+-- Class (b): a place in a kind stands on the outline of its own its source draws, changes, names or takes
+-- away (place_stands_at(), ADR-0244, ADR-0352), as a part in no kind does once the layer's build has it
 -- follow its line. It fires after trg_ground_follows_views, so the place's outline is already the new one.
+-- An outline read again as it was settles nothing: a layer build writes every one it draws.
 CREATE OR REPLACE FUNCTION shown_follows_outlines() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
-  PERFORM settle_shown_values(ARRAY(
-    SELECT r.experience_id FROM source_records r
-     WHERE r.id IN (OLD.record_id, NEW.record_id) AND r.source_id = 10 AND r.whole_id <> r.experience_id));
+  IF TG_OP = 'UPDATE' AND ST_OrderingEquals(OLD.geom, NEW.geom)
+     AND (OLD.experience_id, OLD.tag_read, OLD.object_names, OLD.missing_since IS NULL)
+         IS NOT DISTINCT FROM (NEW.experience_id, NEW.tag_read, NEW.object_names, NEW.missing_since IS NULL) THEN
+    RETURN NULL;
+  END IF;
+  IF 'outline' IN (OLD.role, NEW.role) THEN
+    PERFORM settle_shown_values(array_remove(ARRAY[OLD.experience_id, NEW.experience_id], NULL));
+  END IF;
   RETURN NULL;
 END;
 $$;
@@ -595,3 +605,29 @@ $$;
 CREATE OR REPLACE TRIGGER trg_shown_follows_source_order
     AFTER UPDATE OF display_priority ON experience_sources
     FOR EACH STATEMENT EXECUTE FUNCTION shown_follows_source_order();
+
+-- A database that stood only a serial site's parts on their outlines (part_stands_at()) settles once the
+-- places that show an outline whose objects are named (ADR-0352), which 381-outline-object-names.sql
+-- filled, or one a curator named, and names those that moved. Their regions follow in the same commit
+-- (19-derived-at-commit.sql). The two functions go with it, so a later load finds nothing to do.
+DO $$
+DECLARE
+  place_ids integer[];
+  stood geometry[];
+  moved text[];
+BEGIN
+  IF to_regprocedure('public.part_stands_at(integer, public.geometry, public.geometry)') IS NOT NULL THEN
+    SELECT array_agg(e.id ORDER BY e.id), array_agg(e.pin ORDER BY e.id) INTO place_ids, stood
+      FROM experiences e JOIN record_geometries g ON g.id = e.boundary_view_id
+     WHERE e.merged_into_id IS NULL AND (g.object_names IS NOT NULL OR g.record_id IS NULL);
+    PERFORM settle_shown_values(place_ids);
+    SELECT array_agg(e.id || ' ' || e.name ORDER BY e.id) INTO moved
+      FROM unnest(place_ids, stood) AS was(id, pin) JOIN experiences e ON e.id = was.id
+     WHERE ST_AsEWKB(e.pin) IS DISTINCT FROM ST_AsEWKB(was.pin);
+    RAISE INFO '% places moved onto the outline that carries their name: %',
+      coalesce(cardinality(moved), 0), array_to_string(moved, ', ');
+  END IF;
+END;
+$$;
+DROP FUNCTION IF EXISTS part_stands_at(integer, geometry, geometry);
+DROP FUNCTION IF EXISTS part_own_outline(integer);

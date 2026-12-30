@@ -312,53 +312,75 @@ LANGUAGE sql STABLE AS $$
   SELECT r.shape FROM shape_rule(place, outline, line, point, stated, pinned, claims) r
 $$;
 
--- Class (b): the outline a part of a serial site holds of its own (ADR-0242 decision 2), read on its
--- record in its whole, the objects it was read from, and whether those name the part by two ids, its
--- component's reference or its site's number and its own Wikidata item (tier 1, named; ADR-0286). A
--- named outline comes first, then the first whole's, where the part is a part of two. NULL where none
--- is held, or where the one held is a curator's kept outline the layer no longer reads (missing_since):
--- it names the part no longer; or where a curator removed or replaced the part's outline (ADR-0354):
--- the part does not stand on ground a curator said is not its own.
+-- Class (b): the outline that says where a place stands, the objects it was read from, whether they
+-- name the place, and whether by its own name (by_name) or by ids. For a part of a
+-- serial site its own (ADR-0242 decision 2), read on its record in its whole: named where the objects
+-- name the part by two ids, its component's reference or its site's number and its own Wikidata item
+-- (tier 1, ADR-0286), a named one first, then the first whole's, where the part is a part of two; a
+-- point stays within 10 m of it (LOCATION_UNCHANGED_METERS of @tyr/shared/moves: a nearer point is no
+-- move). For every other place, and a part that holds none, the outline it shows, where its objects
+-- carry the place's own name (names_one_place(), db/init/07-place-names.sql, ADR-0352): Ayla's, on the
+-- waterfront of Aqaba. A point stays within 250 m of that one, beside a site as good as on it. An
+-- outline of another name, or of no name, says nothing, and nor does one on a place that shows a line
+-- of its own, which stands on the line. An outline a curator named for the place needs no name: it is
+-- the place's own by their word (ADR-0354). NULL where none is held, where the one held is a curator's
+-- kept outline the layer no longer reads (missing_since), which names the place no longer, or where a
+-- curator removed or replaced the part's outline (ADR-0354): the part does not stand on ground a
+-- curator said is not its own.
 -- PL/pgSQL, so record_geometries, made further down this file, is read at call time.
 CREATE OR REPLACE FUNCTION place_own_outline(place integer, OUT outline geometry, OUT named boolean,
-                                             OUT objects text[])
+                                             OUT objects text[], OUT by_name boolean)
 LANGUAGE plpgsql STABLE AS $$
 BEGIN
-  SELECT g.geom, coalesce(g.tag_read LIKE 'ref:whc=% wikidata=%', false), g.object_refs
-    INTO outline, named, objects
+  SELECT g.geom, coalesce(g.tag_read LIKE 'ref:whc=% wikidata=%', false), g.object_refs, false
+    INTO outline, named, objects, by_name
     FROM source_records r JOIN record_geometries g ON g.record_id = r.id AND g.role = 'outline'
    WHERE r.experience_id = place AND r.source_id = 10 AND r.whole_id <> place AND g.missing_since IS NULL
      AND NOT EXISTS (SELECT 1 FROM experiences e WHERE e.id = place AND 'boundary' = ANY (e.curated_fields)
                         AND e.boundary_view_id IS DISTINCT FROM g.id)
    ORDER BY coalesce(g.tag_read LIKE 'ref:whc=% wikidata=%', false) DESC, r.whole_id
    LIMIT 1;
+  IF outline IS NULL AND EXISTS (SELECT 1 FROM record_geometries g
+                                  WHERE g.experience_id = place AND g.role = 'outline'
+                                    AND (g.object_names IS NOT NULL OR g.record_id IS NULL)) THEN
+    SELECT g.geom, true, g.object_refs, true
+      INTO outline, named, objects, by_name
+      FROM record_geometries g
+     WHERE g.id = shown_view(place, 'outline') AND g.missing_since IS NULL AND shown_view(place, 'line') IS NULL
+       AND (g.record_id IS NULL OR names_one_place(names_of_place(place), g.object_names));
+  END IF;
 END;
 $$;
 
--- Class (b): where a part of a serial site stands (ADR-0242 decision 3, ADR-0244), the one rule both
--- writers of its coordinate read: the follower of the site's list (partFollowsSql) and the derivation
--- of a part in a kind (shown_reading(), db/init/17-shown-values.sql). here is the point it stands at
+-- Class (b): where a place stands (ADR-0242 decision 3, ADR-0244, ADR-0352), the one rule both
+-- writers of a coordinate read: the follower of a site's list (partFollowsSql) and the derivation
+-- of a place in a kind (shown_reading(), db/init/17-shown-values.sql). here is the point it stands at
 -- otherwise, the list's point or the first of its sources' in their order; seen is the next source's,
--- as a kind's record on a church's walls beside the list's point. A part with no outline of its own stands here. One with
--- an outline stands here where that lies on it, else at seen where that does (within 10 m,
--- LOCATION_UNCHANGED_METERS of @tyr/shared/moves: a nearer point is no move); else on it, at a point on
--- the surface of its piece nearest those points (on_outline), where the object names the part by
--- both ids, at any distance, or where it lies within 500 m of one of those points: Nereditsa's church
--- stands on its walls, 985 m from the list's point and 17 m from its Places of worship record's. Past
--- that only one id names the object, and the part stays here: far, a question for a person (the
+-- as a kind's record on a church's walls beside the list's point. A place with no outline of its own
+-- (place_own_outline()) stands here. One with an outline stands here where that lies on it or as near as
+-- the outline lets a point stay, else at seen where that lies on it (within 10 m); else on it, at a point on
+-- the surface of its piece nearest those points (on_outline), where the object names the place, at any
+-- distance, or where it lies within 500 m of one of those points: Nereditsa's church stands on its walls,
+-- 985 m from the list's point and 17 m from its Places of worship record's, and the temple of Gerf
+-- Hussein where it was carried to, 75 km from the point in Lake Nasser. Past
+-- that only one id names a part's object, and the part stays here: far, a question for a person (the
 -- check part-outline-held), with both points and the distance between them (metres). Susan-ri Tomb,
 -- which OpenStreetMap tags with its component's reference alone, lies 981 m from the list's point.
+-- stands says that the outline decides and not a source, so the run asks no curator about the move (the
+-- gate's named-object): wherever an outline that names a part by its ids gives it a point, and, of one that
+-- carries a place's own name, only where the place is put at a point on it. A source's own point on that
+-- one or near it is the source's claim, and meets the gate as any move does (ADR-0140).
 -- A curator's coordinate is asked before this, by each writer.
 CREATE OR REPLACE FUNCTION place_stands_at(place integer, here geometry, seen geometry,
-                                          OUT point geometry, OUT stands boolean, OUT far boolean,
-                                          OUT on_outline geometry, OUT metres double precision,
-                                          OUT objects text[])
+                                           OUT point geometry, OUT stands boolean, OUT far boolean,
+                                           OUT on_outline geometry, OUT metres double precision,
+                                           OUT objects text[])
 LANGUAGE sql STABLE AS $$
   WITH own AS (
-    SELECT o.outline, o.named, o.objects,
+    SELECT o.outline, o.named, o.objects, o.by_name,
            least(ST_Distance(o.outline::geography, here::geography),
                  ST_Distance(o.outline::geography, seen::geography)) AS nearest,
-           ST_DWithin(o.outline::geography, here::geography, 10) AS here_on,
+           ST_DWithin(o.outline::geography, here::geography, CASE WHEN o.by_name THEN 250 ELSE 10 END) AS here_on,
            ST_DWithin(o.outline::geography, seen::geography, 10) AS seen_on,
            (SELECT ST_PointOnSurface(piece.geom) FROM ST_Dump(o.outline) piece
              ORDER BY least(ST_Distance(piece.geom::geography, here::geography),
@@ -371,7 +393,7 @@ LANGUAGE sql STABLE AS $$
                        WHEN own.named OR own.nearest <= 500 THEN 'on' END AS stands_by
       FROM own)
   SELECT CASE v.stands_by WHEN 'seen' THEN seen WHEN 'on' THEN v.on_piece ELSE here END,
-         coalesce(v.stands_by IS NOT NULL, false),
+         coalesce(v.stands_by = 'on' OR (v.stands_by IS NOT NULL AND NOT v.by_name), false),
          coalesce(v.stands_by IS NULL AND v.nearest IS NOT NULL, false),
          v.on_piece, v.nearest, v.objects
     FROM (SELECT 1) one LEFT JOIN verdict v ON true
@@ -388,10 +410,10 @@ SET check_function_bodies = off;
 -- whose every kind refused it, the point its kind records report, an admitted record's before a
 -- refused one's, the kind with the lowest id first; and for a part of a serial site that no kind
 -- offers, the point the site's list gives its line, on its record in the whole (source 10, ADR-0198,
--- ADR-0242). Either point is stood by place_stands_at(), as each writer of a part's coordinate asks it
--- (ADR-0244 decision 1), but for one whose source a curator chose, which stays (ADR-0287 decision 3): a place with no outline of its own stands at the point given; a part with one
--- stands on the object naming it by its component's reference or its site's number and its item too, at
--- any distance, or on an outline of its own within 500 m, a point given on it staying where it is. Suyab, whose Archaeology
+-- ADR-0242). Either point is stood by place_stands_at(), as each writer of a coordinate asks it
+-- (ADR-0244 decision 1), but for one whose source a curator chose, which stays (ADR-0287 decision 3): a place with no outline of its own stands at the point given; one with an
+-- outline stands on the object that names it, at any distance, or, a part, on one within 500 m, a point
+-- given on it staying where it is. Suyab, whose Archaeology
 -- record states a point 5 km from its ruins, stands on them where the list does and stays an area;
 -- Weiße Stadt stands at its list point again if OpenStreetMap stops drawing it; Khor Rori, whose list
 -- point lies 106 km from its walls, stands on them.
@@ -876,7 +898,7 @@ CREATE TABLE IF NOT EXISTS record_geometries (
 -- Lalibela". NULL where they carry none, on a line, and on a part's outline in its serial site, which its
 -- ids name.
 ALTER TABLE record_geometries ADD COLUMN IF NOT EXISTS object_names text[];
-COMMENT ON COLUMN record_geometries.object_names IS 'The names OpenStreetMap gives the outline''s objects (osm_object_names(), ADR-0352), which place_own_outline() compares with the place''s; NULL where they carry none, on a line and on a part''s outline in its serial site.';
+COMMENT ON COLUMN record_geometries.object_names IS 'The names OpenStreetMap gives the outline''s objects (osm_object_names(), ADR-0352), which place_own_outline() compares with the place''s; NULL where they carry none, on a line, on a part''s outline in its serial site and on an outline a curator named, which needs none (ADR-0354).';
 COMMENT ON TABLE record_geometries IS 'One source''s outline or line of a place, on that source''s record (ADR-0232 decision 2, ADR-0146), or the outline a curator named for the place, on none (ADR-0354). Written by db/recordGeometryWriter.ts for Archaeology''s run, the layer build''s lines, its site outlines and its outlines of a serial site''s parts (ADR-0242); read by place_ground_views(), which copies the view a place shows into experiences.boundary or path.';
 
 -- The views a place holds in a role, on every pick of the view it shows.

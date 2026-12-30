@@ -252,20 +252,17 @@ the test placement asks before an outline places anything). The point is the
 place's coordinate, else the one it would take back (`place_reference_point()`).
 A place whose outline a curator removed or replaced is answered, and no check
 that asks whether an outline is right lists it, here or below (ADR-0354).
-It places nothing, but it is drawn while it is the one shown. A row says that
-one of the two is wrong, not which. Read by cause on the development catalogue
-on 2026-12-26 (#2765), 85 rows on 83 places:
+It places nothing, but it is drawn while it is the one shown. An outline whose object carries the
+place's own name is not here: the place stands on it, at any distance
+([ADR-0352](../decisions/0352-a-place-stands-on-the-outline-that-carries-its-name.md), `experiences.md` § A place's own outline).
+What is left is an outline of another name or of none, one the place does not show, or one of a place
+whose point a curator set. A row says that one of the two is wrong, not which:
 
-| What is wrong | Rows | For example |
-|---|---:|---|
-| The point, wrong or rounded at its source; the object is the whole site | 46 | Ayla's stands at the border crossing, 4.4 km from the ruins; UNESCO's of Lalibela is 24 km off |
-| The point; the monument was moved since | 1 | Gerf Hussein's temple, carried away from Lake Nasser |
-| The outline: one piece of a serial or long place | 31 | a tower of the Limes Tripolitanus; Sossusvlei for the Namib Sand Sea |
-| The outline: another object under the place's item | 3 | a temple of Metaponto for the Tavole Palatine |
-| Not settled | 4 | Tigranocerta, whose site is disputed |
-
-The first two lines are a defect of their own, 45 places pinned beside where
-they stand (#3666).
+| What is wrong | For example |
+|---|---|
+| The outline: one piece of a serial or long place, under the piece's own name | a tower of the Limes Tripolitanus; Sossusvlei for the Namib Sand Sea |
+| The outline: another object under the place's item | a temple of Metaponto for the Tavole Palatine |
+| The point; the object carries the place's name in a spelling the catalogue does not hold, or no name | El-Lahun as *El-Lahuun*; the tomb KV17 |
 
 `line-away-from-its-place` (`outlineAssertions.ts`) is its sibling for lines,
 and a number to watch. It lists every source's line of a place, shown or not,
@@ -712,7 +709,7 @@ own. A place a merge folded into another, and a part, which is offered through i
 
 **The item's coordinates** (`item-coordinates-disagree`, `coordinateAssertions.ts`, #2119, ADR-0204) is a computed check: for every place a reader is shown whose kind's item carries two or more best-rank coordinates in the local Wikidata copy, it asks the run's own choice (`chooseItemCoordinate`) and lists the places where nothing decides between coordinates more than a short move apart, leaving out a place whose coordinate a curator set and one whose move the run already proposed: a held `location` nobody has answered on the proposal a membership points at, which the review page asks about. It is unavailable while the copy is not built. On the development catalogue on 2026-11-13 it would list 23 places. The curator answers by correcting the pin on the card, which the run keeps. These coordinates are this check's alone: the series check asks no place whether it is a group of places by them (`experiences.md` § Review Queue, **One place, or a group of places?**, #3165).
 
-**A source that puts a place far from where it stands** (`coordinate-disagrees-with-a-source`, `coordinateDisagreesWithASource` in `coordinateAssertions.ts`, #2652, #1246). A place holds one coordinate, and each source's view of it is its record's `reported_location`; where two sources disagree the place takes the one the coordinate's order puts first (ADR-0287: another source's within 3 km of the World Heritage list's point, else the list's) and no run asks about it. The check lists each record of a place in a kind (`kindRecordSql`, so never a serial site's part's record in its whole) whose source still lists the place (`viewStandsSql`) and whose kind admits it (`membershipAdmittedSql`), the views the sources card weighs (`placeViewsSql`, `db/sourceViews.ts`), when its coordinate stands more than `SHORT_MOVE_METERS` from the place's own, measured on the spheroid (`ST_DWithin` on geography, ADR-0140's line below which two views are one spot). A place merged into another, one whose coordinate a curator set (`claimedSql(e, 'location')`) and a dispersed whole, which holds no coordinate (ADR-0210), are not listed. Nor is a record whose coordinate, as it stands now, is among the views a curator's choice of the place's coordinate recorded (`experience_view_choices`, field `location`): the curator saw it and chose another view or kept the place's. A record whose view changed since is listed again, as the sources card asks again (`openViewFieldsSql`). Each row names the place, the kind whose record disagrees and the distance: Virunga National Park's two views stand 114 km apart, Ustyurt's 188 km, the Cave of Altamira's 752 m. A `watch`: which coordinate is right differs place by place, and the count says whether the sources card should ask about such a coordinate on its own. A curator settles a row by correcting the pin on the card.
+**A source that puts a place far from where it stands** (`coordinate-disagrees-with-a-source`, `coordinateDisagreesWithASource` in `coordinateAssertions.ts`, #2652, #1246). A place holds one coordinate, and each source's view of it is its record's `reported_location`; where two sources disagree the place takes the one the coordinate's order puts first (ADR-0287: another source's within 3 km of the World Heritage list's point, else the list's) and no run asks about it. The check lists each record of a place in a kind (`kindRecordSql`, so never a serial site's part's record in its whole) whose source still lists the place (`viewStandsSql`) and whose kind admits it (`membershipAdmittedSql`), the views the sources card weighs (`placeViewsSql`, `db/sourceViews.ts`), when its coordinate stands more than `SHORT_MOVE_METERS` from the place's own, measured on the spheroid (`ST_DWithin` on geography, ADR-0140's line below which two views are one spot). A place merged into another, one whose coordinate a curator set (`claimedSql(e, 'location')`), one that stands on the outline carrying its name (`by_name` of `place_own_outline()`, ADR-0352) and a dispersed whole, which holds no coordinate (ADR-0210), are not listed. Nor is a record whose coordinate, as it stands now, is among the views a curator's choice of the place's coordinate recorded (`experience_view_choices`, field `location`): the curator saw it and chose another view or kept the place's. A record whose view changed since is listed again, as the sources card asks again (`openViewFieldsSql`). Each row names the place, the kind whose record disagrees and the distance: Virunga National Park's two views stand 114 km apart, Ustyurt's 188 km, the Cave of Altamira's 752 m. A `watch`: which coordinate is right differs place by place, and the count says whether the sources card should ask about such a coordinate on its own. A curator settles a row by correcting the pin on the card.
 
 **The rough points** (`rough-points-with-a-hint`, `rough-points-with-no-hint`, `roughPointAssertions.ts`) count the World Heritage components the list placed only roughly and nobody has placed since (#1853, #1903), read off each line's record in its site (`recordRoughSql`, `db/placePins.ts`): those something says where they may stand, which the review page's *Where is it?* card asks about, and those nothing does, which it lists apart to be kept or placed by hand. Both are `watch`: the list gives these points, so the count is expected and its coming down is the news. On the development catalogue on 2026-10-23, after migration 162: 536 with a hint on 66 sites and 434 with none on 35.
 

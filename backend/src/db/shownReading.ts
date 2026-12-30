@@ -29,7 +29,7 @@ export interface Reading {
   lat: number | null;
 }
 
-/** What a place would show, and whether its coordinate is on its own outline (`place_stands_at()`). */
+/** What a place would show, and whether its own outline decided its coordinate (`stands` of `place_stands_at()`). */
 export interface ShownReading extends Reading {
   onOutline: boolean;
 }

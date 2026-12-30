@@ -60,12 +60,15 @@ export interface ExperienceSnapshot {
    */
   shortMovePasses?: boolean;
   /**
-   * On an incoming record: the coordinate is a part's own ground, on the
-   * OpenStreetMap area its own outline was read from (`place_stands_at()`,
-   * `asShown`, `acceptedRunWrite.ts`): one naming the part by its component's
-   * reference or its site's number and its item too, or by one id within 500 m. It passes the
-   * gate as `named-object`: the object is the part, and a curator asked about
-   * a move onto it could only confirm it.
+   * On an incoming record: the place's own outline decided the coordinate, on
+   * the OpenStreetMap area it was read from (`stands` of `place_stands_at()`,
+   * `asShown`, `acceptedRunWrite.ts`). Of a serial site's part, an area naming
+   * it by its component's reference or its site's number and its item too, or
+   * by one id within 500 m; of any other place, one that carries its name
+   * (ADR-0352). It passes the gate as `named-object`: the object is the place,
+   * and a curator asked about a move onto it could only confirm it. A source's
+   * own point on an outline of the place's name, or near one, is not this: it
+   * meets the gate as any move does.
    */
   onNamedObject?: boolean;
   /**
@@ -119,8 +122,8 @@ export type FieldSignificance = 'major' | 'minor';
  * (`unseen`, ADR-0139: its mark in `@tyr/shared/placeFields`), and a text
  * rewritten only in its typesetting (`typography`, ADR-0139: `sameTypography`)
  * pass too, and so does a coordinate moved a short way (`short-move`, ADR-0140),
- * and a part's coordinate onto the object its own outline was read from
- * (`named-object`, ADR-0242 decision 3, #2816).
+ * and a coordinate the place's own outline decided (`named-object`, ADR-0242
+ * decision 3, ADR-0352).
  * A view of the place's periods that only fills in what the place holds
  * passes as well (`first-date`, ADR-0217 decision 3), decided by
  * `lifetimeWrites.ts`; so does a range that only adds a last date to a work's
@@ -639,7 +642,7 @@ function creditMayPass(sameImage: boolean, curatedFields: string[]): boolean {
  * gate, recorded rather than asked. A short move (`shortMovePasses`,
  * ADR-0140) passes the gate as `short-move`; the distance is checked here too,
  * so the write, which follows this diff (`keptByTheGate`), and the record agree.
- * A part's coordinate on its own object passes as `named-object`.
+ * A coordinate the place's own outline decided passes as `named-object`.
  */
 function locationDiff(before: ExperienceSnapshot, incoming: ExperienceSnapshot): RawDiff | null {
   // A source that reports no coordinate says nothing of where the place stands (#3068).
