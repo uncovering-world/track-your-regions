@@ -25,6 +25,8 @@ const NO_PLACEMENT_CAST = 'Q900120';
 const UNKNOWN_PLACEMENT_CAST = 'Q900121';
 const RODIN = 'Q30755';
 const MUSEE_RODIN_CAST = 'Q154571';
+const BUENOS_AIRES_CAST = 'Q111696473';
+const LAEKEN_CAST = 'Q139160775';
 const GREENWICH_PARODY = 'Q30251938';
 const OTHER_MAKERS_WORK = 'Q900131';
 
@@ -84,6 +86,17 @@ const ENTITIES: Array<[string, number, Record<string, unknown>]> = [
   [OTHER_MAKERS_WORK, 1, { claims: {
     P625: [statement('O1', point(51.2, 4.4))], P170: [statement('O2', 'Q900130')], P144: [statement('O3', THINKER)],
   }, sitelinks: {} }],
+  // An edition of the group, or in its series, by its creator: a cast (#2869). The one on a grave is typed a tomb.
+  [BUENOS_AIRES_CAST, 1, { claims: {
+    P31: [statement('B1', 'Q3331189')], P625: [statement('B2', point(-34.6096, -58.3897))],
+    P170: [statement('B3', RODIN)], P629: [statement('B4', THINKER)],
+  }, sitelinks: {} }],
+  [LAEKEN_CAST, 1, { claims: {
+    P31: [statement('H1', 'Q381885')], P625: [statement('H2', point(50.8794, 4.3536))],
+    P170: [statement('H3', RODIN)], P179: [statement('H4', THINKER)],
+  }, sitelinks: {} }],
+  // By no one: neither link makes it a cast.
+  ['Q900119', 1, { claims: { P625: [statement('X1', point(7, 8))], P629: [statement('X2', THINKER)], P179: [statement('X3', THINKER)] }, sitelinks: {} }],
   // A group whose only item with a point is based on it by no one: not named by the pool.
   ['Q900117', 30, { claims: { P31: [statement('W1', CAST_GROUP)], P170: [statement('W2', RODIN)] }, sitelinks: {} }],
   ['Q900118', 1, { claims: { P625: [statement('W3', point(5, 6))], P144: [statement('W4', 'Q900117')] }, sitelinks: {} }],
@@ -105,7 +118,7 @@ const LABELS: Array<[string, string]> = [
   [CALAIS_CAST, 'The Burghers of Calais'], [LONDON_CAST, 'The Burghers of Calais'], [STANFORD_CAST, 'The Burghers of Calais, Stanford'],
   [KYOTO_CAST, 'Le Penseur (Kyoto National Museum)'],
   [NO_PLACEMENT_CAST, 'Cast with no named placement'], [UNKNOWN_PLACEMENT_CAST, 'Cast with unknown placement'],
-  [MUSEE_RODIN_CAST, 'The Thinker'], [GREENWICH_PARODY, 'Man on Toilet Reading The Beamo Book'], ['Q650519', 'Musée Rodin'],
+  [MUSEE_RODIN_CAST, 'The Thinker'], [BUENOS_AIRES_CAST, 'The Thinker, Buenos Aires'], [LAEKEN_CAST, 'The Thinker, Laeken'], [GREENWICH_PARODY, 'Man on Toilet Reading The Beamo Book'], ['Q650519', 'Musée Rodin'],
   ['Q6454', 'Calais'], ['Q2485117', 'Victoria Tower Gardens'], ['Q41506', 'Stanford University'], ['Q147286', 'Kyoto National Museum'],
 ];
 
@@ -161,6 +174,8 @@ describe('groups of casts read from the subset (#880)', () => {
     ]);
     expect(casts.get(THINKER)).toEqual([
       { qid: KYOTO_CAST, key: 'K3', wkt: 'Point(135.7723 34.99)', name: 'Kyoto National Museum', classes: [SCULPTURE, 'Q3331189'], placements: ['Q147286'] },
+      { qid: BUENOS_AIRES_CAST, key: 'B2', wkt: 'Point(-58.3897 -34.6096)', name: 'The Thinker, Buenos Aires', classes: ['Q3331189'], placements: [] },
+      { qid: LAEKEN_CAST, key: 'H2', wkt: 'Point(4.3536 50.8794)', name: 'The Thinker, Laeken', classes: ['Q381885'], placements: [] },
       { qid: MUSEE_RODIN_CAST, key: 'M2', wkt: 'Point(2.3158 48.8553)', name: 'Musée Rodin', classes: ['Q179700'], placements: ['Q650519'] },
     ]);
   });

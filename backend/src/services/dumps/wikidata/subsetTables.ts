@@ -37,8 +37,8 @@ const next = (table: SubsetTable) => inWorkbench(`${table}_next`);
  * keeps say which derive made them, and an unraised version reads as current.
  */
 export const CLAIM_PROPERTIES = [
-  'P31', 'P279', 'P17', 'P18', 'P131', 'P144', 'P170', 'P189', 'P195', 'P276', 'P361', 'P527', 'P571', 'P576',
-  'P625', 'P757', 'P793', 'P856', 'P1082', 'P1435', 'P1770', 'P381', 'P4009', 'P136',
+  'P31', 'P279', 'P17', 'P18', 'P131', 'P144', 'P170', 'P179', 'P189', 'P195', 'P276', 'P361', 'P527', 'P571', 'P576',
+  'P625', 'P629', 'P757', 'P793', 'P856', 'P1082', 'P1435', 'P1770', 'P381', 'P4009', 'P136',
 ];
 
 /**

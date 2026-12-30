@@ -56,6 +56,14 @@ export const MAKER_PROPERTIES = [170, 84] as const;
  * demolition) are classes, kept already.
  */
 export const EVENT_PROPERTIES = [793] as const;
+/**
+ * The other two properties by which a cast names the group of casts it is one
+ * of: the work it is an edition of, and the series it is part of (#2869).
+ * Brought in the same way, one way and one hop: the cast has a coordinate, so
+ * it is a seed, and only its group can be missing. The Buenos Aires cast names
+ * *The Thinker*, which has no point of its own, by P629 alone.
+ */
+export const CAST_PROPERTIES = [629, 179] as const;
 /** The properties a containment chain follows: location, part of, collection. */
 export const CHAIN_PROPERTIES = [276, 361, 195] as const;
 /** How far a chain is followed before it is given up as never reaching a coordinate. */
@@ -71,12 +79,12 @@ export const CHAIN_DEPTH = 8;
 export const SCOPE_RULES = JSON.stringify({
   coordinate: COORDINATE, subclassOf: SUBCLASS_OF, instanceOf: INSTANCE_OF,
   place: PLACE_PROPERTIES, chain: CHAIN_PROPERTIES, chainDepth: CHAIN_DEPTH, subject: SUBJECT_PROPERTIES,
-  maker: MAKER_PROPERTIES, event: EVENT_PROPERTIES,
+  maker: MAKER_PROPERTIES, event: EVENT_PROPERTIES, cast: CAST_PROPERTIES,
 });
 
 const PLACE_TAG = new Map<number, number>(PLACE_PROPERTIES.map((property, index) => [property, index]));
 const CHAIN_TAGS = new Set<number>(CHAIN_PROPERTIES.map(property => PLACE_TAG.get(property)!));
-const SUBJECT = new Set<number>([...SUBJECT_PROPERTIES, ...MAKER_PROPERTIES, ...EVENT_PROPERTIES]);
+const SUBJECT = new Set<number>([...SUBJECT_PROPERTIES, ...MAKER_PROPERTIES, ...EVENT_PROPERTIES, ...CAST_PROPERTIES]);
 
 export interface ScopeCounts {
   items: number;
@@ -84,7 +92,7 @@ export interface ScopeCounts {
   coordinates: number;
   classes: number;
   seeds: number;
-  /** Items kept as a seed's class, its place, part or collection, or a value of `SUBJECT_PROPERTIES`, `MAKER_PROPERTIES` or `EVENT_PROPERTIES`. */
+  /** Items kept as a seed's class, its place, part or collection, or a value of `SUBJECT_PROPERTIES`, `MAKER_PROPERTIES`, `EVENT_PROPERTIES` or `CAST_PROPERTIES`. */
   seedNeighbours: number;
   /** Items kept because they name a seed through a place, part or collection property. */
   namingSeeds: number;
@@ -115,7 +123,7 @@ export interface ScopeFacts {
   sizes: Uint32Array;
   coordinates: Uint32Array;
   classes: Uint32Array;
-  /** Items a seed names as its class, through a place property, or through `SUBJECT_PROPERTIES`, `MAKER_PROPERTIES` or `EVENT_PROPERTIES`. */
+  /** Items a seed names as its class, through a place property, or through `SUBJECT_PROPERTIES`, `MAKER_PROPERTIES`, `EVENT_PROPERTIES` or `CAST_PROPERTIES`. */
   neighbours: Uint32Array;
   /** From, to, place tag; in threes. */
   edges: Uint32Array;

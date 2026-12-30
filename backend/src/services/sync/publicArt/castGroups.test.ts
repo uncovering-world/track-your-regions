@@ -66,11 +66,15 @@ describe('fetchCastItems', () => {
     expect(await fetchCastItems(async () => [], [BURGHERS])).toEqual(new Map());
   });
 
-  it('takes an item based on the group as a cast only when it has the group\'s creator (#2092)', async () => {
+  it('takes an item based on the group, an edition of it or in its series as a cast only when it has the group\'s creator (#2092, #2869)', async () => {
     let asked = '';
     await fetchCastItems(async (query: string) => { asked = query; return []; }, [BURGHERS]);
-    expect(asked).toContain('{ ?cast wdt:P144 ?g . FILTER EXISTS { ?cast wdt:P170 ?maker . ?g wdt:P170 ?maker } }');
-    expect(asked).not.toMatch(/\{ \?cast wdt:P144 \?g \}/);
+    for (const property of ['P144', 'P629', 'P179']) {
+      expect(asked).toContain(`{ ?cast wdt:${property} ?g ; wdt:P170 ?maker . ?g wdt:P170 ?maker }`);
+    }
+    // The live service fails on a path of alternatives here, and times out on an EXISTS.
+    expect(asked).not.toMatch(/\|wdt:|EXISTS/);
+    expect(asked).not.toMatch(/wdt:P(144|629|179) \?g \}/);
   });
 
   it.each([false, true])('keeps a cast that returned to the same placement, regardless of statement order (%s)', async (reversed) => {
@@ -124,6 +128,16 @@ describe('attachCasts', () => {
     ]);
     expect([group.lat, group.lon]).toEqual([50.9524, 1.8533]);
     expect(facts.classes).toEqual(['Q28890616', 'Q2293362', 'Q1232589']);
+  });
+
+  it('takes no class of a cast that would refuse the work: The Thinker on a grave in Laeken is typed a tomb (#2869)', () => {
+    const facts = { ...emptyFacts(), classes: ['Q28890616'] };
+    const laeken = { qid: 'Q139160775', key: keyOf('Q139160775'), lat: 50.88, lon: 4.3546, name: 'Laeken Cemetery', classes: ['Q381885'], placements: ['Q2972538'] };
+    const group = entity();
+    attachCasts(group, facts, [...casts, laeken]);
+    expect(facts.classes).toEqual(['Q28890616', 'Q2293362', 'Q1232589']);
+    // The cast itself is still what it is.
+    expect(group.casts?.[2].classes).toEqual(['Q381885']);
   });
 
   it("gives a group with no point of its own its first cast's, on Earth", () => {

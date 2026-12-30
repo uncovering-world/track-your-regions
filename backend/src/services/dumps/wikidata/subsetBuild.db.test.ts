@@ -464,6 +464,24 @@ describe('a cast group reached only through P144 (#880)', () => {
       key: 'Q130544842$00000000-0000-0000-0000-000000000000',
     }]);
   });
+
+  it.each([['P629', 629, 'edition or translation of'], ['P179', 179, 'part of the series']])('keeps the group a cast names by %s alone (#2869)', async (id, property, label) => {
+    lines = [
+      dumpLine('P31', 'instance of', [], { datatype: 'wikibase-item' }),
+      dumpLine(id, label, [], { datatype: 'wikibase-item' }),
+      dumpLine('P170', 'creator', [], { datatype: 'wikibase-item' }),
+      dumpLine('P625', 'coordinate location', [], { datatype: 'globe-coordinate' }),
+      dumpLine('Q18003128', 'The Thinker', [{ property: 31, value: item(28890616) }, { property: 170, value: item(30755) }], { sitelinks: { enwiki: 'The Thinker' } }),
+      dumpLine('Q111696473', 'The Thinker, Buenos Aires', [
+        { property: 625, value: at(-34.6096, -58.3897) }, { property, value: item(18003128) }, { property: 170, value: item(30755) },
+      ]),
+      dumpLine('Q900999', 'An unrelated item', []),
+    ];
+    await build();
+    expect(await ids('wikidata_entities')).toContain('Q18003128');
+    const { subsetCastItems } = await import('../../sync/subset/castGroups.js');
+    expect((await subsetCastItems(['Q18003128'])).get('Q18003128')?.map(cast => cast.qid)).toEqual(['Q111696473']);
+  });
 });
 
 describe('deriving the subset again from the entities in place (#1526)', () => {

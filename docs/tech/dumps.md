@@ -726,7 +726,9 @@ which reads the file twice through `readDump`, each pass verified:
    kept apart from `SUBJECT_PROPERTIES`, which `keepsSubjects` reads), the events a seed
    names as significant (P793, `EVENT_PROPERTIES`, the same way: the St. Francis Dam names the
    St. Francis Dam disaster, which has no coordinate and whose class, a dam failure, dates the
-   dam's end, #2691), every item that
+   dam's end, #2691), the group of casts a seed names as the work it is an edition of or the
+   series it is in (P629, P179, `CAST_PROPERTIES`, the same way: the Buenos Aires cast names
+   *The Thinker* by P629 alone, #2869), every item that
    names a seed through one of those place properties, every item whose chain of P276, P361 and
    P195 reaches a coordinate within `CHAIN_DEPTH` steps with every item on the
    way, and every property. A cast with a coordinate keeps the group it is based on through
