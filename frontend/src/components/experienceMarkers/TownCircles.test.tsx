@@ -5,7 +5,7 @@ import { isCircled, setCircledTowns, useCircledTowns } from './circledTowns';
 import { heatBeforeTowns, PointedTown, townFeatures, townLayers, townNames } from './TownCircles';
 import { LAYER_TOWNS } from './markerUnderPointer';
 import type { TownMark } from './townMarks';
-import { useTownRule } from './useTownRule';
+import { usePhotos, useTownRule } from './laterCode';
 
 /** A map by the streets, which a test brings away from them. */
 const view = vi.hoisted(() => ({ zoom: 14, heard: new Map<string, (event?: unknown) => void>() }));
@@ -76,7 +76,7 @@ describe('the card of a town under the pointer', () => {
 
 describe('useTownRule', () => {
   it('brings the code of the circles with a crowd seen from afar, and none for a short list or by the streets', async () => {
-    const { result, rerender } = renderHook(({ isCrowded }) => useTownRule(isCrowded), { initialProps: { isCrowded: false } });
+    const { result, rerender } = renderHook(({ isCrowded }) => useTownRule(isCrowded, false), { initialProps: { isCrowded: false } });
     rerender({ isCrowded: true });
     expect(view.heard.has('zoom')).toBe(true);
     await new Promise(resolve => setTimeout(resolve, 20));
@@ -86,5 +86,29 @@ describe('useTownRule', () => {
     await waitFor(() => expect(result.current).not.toBeNull());
     rerender({ isCrowded: false });
     expect(result.current).toBeNull();
+  });
+});
+
+describe('useTownRule with a place open', () => {
+  it('leaves the code alone while the map passes over the country, and brings it when it stands there', async () => {
+    view.zoom = 5;
+    const { result } = renderHook(() => useTownRule(true, true));
+    expect(view.heard.has('zoom')).toBe(false);
+    await new Promise(resolve => setTimeout(resolve, 20));
+    expect(result.current).toBeNull();
+    view.heard.get('idle')?.();
+    await waitFor(() => expect(result.current).not.toBeNull());
+  });
+});
+
+describe('usePhotos', () => {
+  it('brings the code of the photographs only once the map stands still by the streets', async () => {
+    view.zoom = 16.4;
+    const { result } = renderHook(() => usePhotos());
+    expect(view.heard.has('zoom')).toBe(false);
+    await new Promise(resolve => setTimeout(resolve, 20));
+    expect(result.current).toBeNull();
+    view.heard.get('idle')?.();
+    await waitFor(() => expect(result.current).not.toBeNull());
   });
 });

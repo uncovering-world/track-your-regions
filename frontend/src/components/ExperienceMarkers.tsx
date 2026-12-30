@@ -66,10 +66,10 @@ import { DOT_AND_RING, DotRoom, LAYER_OPEN_DOT_ROOM } from './experienceMarkers/
 import { sceneMarkerLayer, sceneReachLayer } from './experienceMarkers/scene';
 import type { MarkerData } from './experienceMarkers/buildMarkers';
 import { isCrowd, leadingPins } from './experienceMarkers/leadingPins';
-import { useTownRule } from './experienceMarkers/useTownRule';
+import { usePhotos, useTownRule } from './experienceMarkers/laterCode';
 import { useGreatTowns } from './regionMap/greatTowns';
 import { afterTheFrame, canBeTold, type OpenedOn, useWayBack, zoomToTellApart } from './experienceMarkers/useTakeToPlace';
-import { useMarkerInteractions } from './experienceMarkers/useMarkerInteractions';
+import { previewOfMarker, useMarkerInteractions } from './experienceMarkers/useMarkerInteractions';
 import { useExtentLayer } from './experienceMarkers/useExtentLayer';
 import { usePassesFilter, useShownPlaces } from '../hooks/useShownPlaces';
 import { useExperienceContext } from '../hooks/useExperienceContext';
@@ -315,14 +315,13 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
   });
 
   // A crowd's towns stand for their places over a country (ADR-0353). A short list shows every place by itself.
-  const townRule = useTownRule(isCrowd(pins));
+  const townRule = useTownRule(isCrowd(pins), selectedExperienceId != null);
   const towns = useDeferredValue(useGreatTowns(townRule !== null, Infinity));
   const circled = useMemo(() => towns && townRule?.townMarks(pins, towns, isPinTicked), [townRule, pins, towns, isPinTicked]);
 
   // Ranked as the list is, so the two open on the same places.
-  const leading = useMemo(
-    () => leadingPins(pins, bestFirst(drawn.shownPlaces, drawn.kindId), circled?.inside), [pins, drawn, circled],
-  );
+  const ranked = useMemo(() => bestFirst(drawn.shownPlaces, drawn.kindId), [drawn]);
+  const leading = useMemo(() => leadingPins(pins, ranked, circled?.inside), [pins, ranked, circled]);
 
   // Keep a ref so map callbacks can access the latest markers
   const markersRef = useRef(markers);
@@ -418,6 +417,7 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
   const openGround = useCallback((experienceId: number, locationId: number | null) => {
     if (locationId == null || !openPart(experienceId, locationId)) toggleSelectedExperience(experienceId);
   }, [openPart, toggleSelectedExperience]);
+  const photos = usePhotos();
   const chooseGround = useCallback((experienceId: number, locationId: number | null) => {
     if (locationId == null || !openPart(experienceId, locationId)) setSelectedExperienceId(experienceId);
   }, [openPart, setSelectedExperienceId]);
@@ -668,6 +668,8 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
         <Layer {...sceneReachLayer} />
         <DotRoom />
       </Source>
+
+      {photos && mapRef && <photos.PhotosOnMap map={mapRef.getMap()} pins={pins} bestFirst={ranked} openId={selectedExperienceId} open={openGround} grounds={groundsByExperience} setHoverData={setHoverData} mark={markHoveredGround} previewOf={previewOfMarker} />}
 
       {townRule && circled && <townRule.TownCircles marks={circled.marks} />}
 

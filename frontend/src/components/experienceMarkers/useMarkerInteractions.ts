@@ -38,7 +38,7 @@ import { marksOfRow } from '../shared/OpeningMarks';
 import { isFingerTouch } from '../../utils/finger';
 
 /** The pin's hover card for a marker, described at `at`: its own point, or the pointer on its ground. */
-function previewOfMarker(marker: MarkerData, at: [number, number]): HoverPreview {
+export function previewOfMarker(marker: MarkerData, at: [number, number]): HoverPreview {
   return {
     experienceId: marker.experienceId,
     experienceName: marker.experience.name,
