@@ -1,7 +1,7 @@
 /**
  * The ground a map draws an area or a line as (ADR-0218 decision 5, #2652): its
- * outline or its line, from the zoom at which it reads on screen, and the pin it
- * stands at below that zoom. A serial object has none: each of its places is
+ * outline or its line, from the zoom at which it is as long as its pin (ADR-0330),
+ * and the pin it stands at below that zoom. A serial object has none: each of its places is
  * drawn as its own, keyed by the place's id (ADR-0242), so each of the Berlin
  * Modernism Housing Estates is hovered, chosen and ticked as itself.
  *
@@ -20,6 +20,7 @@ import { pool } from '../../db/index.js';
 import { bboxIntersectsSql, type Bbox } from '../../db/bboxEnvelopes.js';
 import { overPlacePins } from '../../db/placePins.js';
 import { standsOnGroundSql } from '../../db/readerPredicates.js';
+import { drawnFrom } from '@tyr/shared/drawnZoom';
 import { commonsGroundSql } from '../../db/shownOutline.js';
 import { notRejectedInSql } from './experienceRegionQuery.js';
 import { REGION_PLACES_WITH, regionPinDrawnSql } from './regionPlaces.js';
@@ -127,7 +128,7 @@ function withoutTeethSql(outline: string): string {
  * The layer holds a square's curb to the centimetre, which no screen shows.
  *
  * The teeth are taken off only where half a pixel is less than their widest
- * step, from about zoom 11 on: farther out no screen shows one, and working
+ * step, for a read up to about zoom 12: farther out no screen shows one, and working
  * them out took up to half of the read.
  *
  * The simplification preserves topology, as every one that reaches a query
@@ -158,14 +159,16 @@ function groundShapeSql(cut: number, halfPixels: number, budget: number): string
 /**
  * Where a place standing on its ground stands, as every read sends it: its
  * pin and its frame to six decimals, as its pins are (#657), so the region's
- * batch and a place's own read send one ground.
+ * batch and a place's own read send one ground. The zoom is the quarter the map
+ * draws the place from (`drawnFrom`), whose few digits a continent's thousands of
+ * grounds can carry, where the exact fraction would be noise.
  */
 function groundOf(row: GroundRow): PlaceGround {
   return {
     shape: row.shape,
     pin: [toSixDecimals(row.pin[0]), toSixDecimals(row.pin[1])],
     extent: [toSixDecimals(row.extent[0]), toSixDecimals(row.extent[1]), toSixDecimals(row.extent[2]), toSixDecimals(row.extent[3])],
-    shape_min_zoom: row.shape_min_zoom,
+    shape_min_zoom: drawnFrom(row.shape_min_zoom),
     // Sent only where there is one: every other ground is OpenStreetMap's, and a region sends thousands.
     ...(row.commons ? { commons: row.commons } : {}),
   };
@@ -227,7 +230,7 @@ export async function drawnGroundsOf(placeIds: readonly number[]): Promise<Recor
   return grounds;
 }
 
-/** What the map asks of a region's grounds: its places, the box it looks at and the whole zoom it draws at. */
+/** What the map asks of a region's grounds: its places, the box it looks at and the zoom it may draw them at before it asks again. */
 export interface GroundsInView {
   regionId: number;
   box: Bbox;
@@ -241,10 +244,10 @@ export interface GroundsInView {
  * (`regionPinDrawnSql`) that is drawn as its ground at `zoom` and meets the
  * box, keyed by the id of the place the pin is (ADR-0241): the place's own, or
  * one of a whole's places, drawn as its own ground (ADR-0242). A place drawn from a later zoom is
- * a pin there and sends nothing. Each is cut by half a pixel at the next whole
- * zoom, the finest the map draws at before it asks again, so a park seen whole
- * from zoom 9 is not sent with the vertices of its fence; from zoom 17 on it is
- * cut as a card's is.
+ * a pin there and sends nothing. The map asks ahead of its view (ADR-0330), so
+ * `zoom` is the farthest in it draws this answer, and each ground is cut by half
+ * a pixel there: a park seen whole from zoom 9 is
+ * not sent with the vertices of its fence, and from zoom 18 on it is cut as a card's is.
  *
  * The box is tested against the ground itself, through the one rule of a box
  * across the antimeridian (`bboxIntersectsSql`).
@@ -270,7 +273,7 @@ export async function groundShapesInView(
        WHERE e.id IN (SELECT place_id FROM drawn_here)
          AND g.drawn IS NOT NULL
          AND ${bboxIntersectsSql('g.drawn', box, { west: 6, south: 7, east: 8, north: 9 })}`,
-    [regionId, zoom, halfPixelAt(Math.min(zoom + 1, FINEST_CUT_ZOOM)), FRAME_HALF_PIXELS, GROUND_VERTEX_BUDGET,
+    [regionId, zoom, halfPixelAt(Math.min(zoom, FINEST_CUT_ZOOM)), FRAME_HALF_PIXELS, GROUND_VERTEX_BUDGET,
       box.west, box.south, box.east, box.north],
   );
   const shapes: Record<string, GroundShape> = {};

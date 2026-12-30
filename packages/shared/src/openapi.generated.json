@@ -13781,9 +13781,10 @@
             "in": "query",
             "name": "zoom",
             "schema": {
-              "type": "integer",
+              "type": "number",
               "minimum": 0,
-              "maximum": 24
+              "maximum": 24,
+              "multipleOf": 0.25
             },
             "required": true
           }
@@ -14287,9 +14288,10 @@
             "in": "query",
             "name": "zoom",
             "schema": {
-              "type": "integer",
+              "type": "number",
               "minimum": 0,
-              "maximum": 24
+              "maximum": 24,
+              "multipleOf": 0.25
             },
             "required": true
           }
@@ -32178,10 +32180,8 @@
             "$ref": "#/components/schemas/FocusBbox"
           },
           "shape_min_zoom": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991,
-            "description": "The zoom from which the outline or line is drawn: that of the piece of an outline that reads first. A pin below it."
+            "type": "number",
+            "description": "The zoom from which the outline or line is drawn, in quarters: there its largest piece is as long as the pin. A pin below it."
           },
           "commons": {
             "description": "The Commons file the outline is from. Absent where it is OpenStreetMap's, as nearly every ground is.",
@@ -34271,17 +34271,11 @@
             "description": "The frame of the outline or line an area or a line stands on in place of a coordinate; null on every other place."
           },
           "shape_min_zoom": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The zoom from which that outline or line reads on screen, and a pin below it. Null on every other place."
+            "description": "The zoom from which that outline or line is drawn, in quarters of a zoom, and a pin below it. Null on every other place.",
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "shape_by": {
             "type": "string",
@@ -47843,10 +47837,8 @@
             "$ref": "#/components/schemas/FocusBbox"
           },
           "shape_min_zoom": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991,
-            "description": "The zoom from which the outline or line is drawn: that of the piece of an outline that reads first. A pin below it."
+            "type": "number",
+            "description": "The zoom from which the outline or line is drawn, in quarters: there its largest piece is as long as the pin. A pin below it."
           },
           "commons": {
             "description": "The Commons file the outline is from. Absent where it is OpenStreetMap's, as nearly every ground is.",

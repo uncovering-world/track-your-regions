@@ -261,6 +261,9 @@ describe('the folded tail counts the map view', () => {
     // The outline counts once it is drawn, and the pin stands for it below that zoom.
     expect((await counts(outlineOnly, 24)).ids).toEqual([square.place]);
     expect((await counts(outlineOnly, 0)).ids).toEqual([]);
+    // It is 14 pixels tall at zoom 12.55, and the map draws it from the next quarter.
+    expect((await counts(outlineOnly, 12.75)).ids).toEqual([square.place]);
+    expect((await counts(outlineOnly, 12.5)).ids).toEqual([]);
     expect((await counts(eastOfIt, 24)).ids).toEqual([]);
     expect((await counts(eastOfIt, 0)).ids).toEqual([]);
   });

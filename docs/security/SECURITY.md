@@ -92,7 +92,7 @@ The standard and its edition are named in the file's header comment or its `meta
     `placeOfferedSql`) with no curator relaxation, so it names no work or museum a reader may not open.
     `search` is bound and compared as plain text, never as a pattern, and a page holds at most 200 works.
   - REST API. `GET /api/experiences/by-region/:regionId/tail-counts` counts shadowed places in an exact
-    box at a whole zoom, before their cards are read. It uses optional auth, the region's world-view
+    box at a quarter of a zoom, before their cards are read. It uses optional auth, the region's world-view
     scope (404 for hidden views), the view-read limiter, validated required `bbox` and `zoom` and bound
     SQL parameters. It composes the tail's admission, publication, placement and region-rejection
     predicates and the published-pin predicates; no curator relaxation adds unread places. The answer

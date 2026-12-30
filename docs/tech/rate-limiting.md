@@ -63,7 +63,7 @@ at most `PLACE_CARDS_MAX` ids.
 
 `groundsInViewLimiter` is the same for a region's map, which asks
 for the outlines and lines in view as it comes to rest
-(`useGroundsInView`), once per whole zoom and per pan past the box it holds,
+(`useGroundsInView`) and as its first zoom starts, once per whole zoom and per pan past the box it holds,
 the one read in a region view that moving the map drives. Under
 `publicReadLimiter` a reader zooming and panning would spend the reads the
 region's list and its cards need. Each answer is a statement of tens of

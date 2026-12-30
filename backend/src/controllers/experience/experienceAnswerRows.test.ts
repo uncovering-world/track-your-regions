@@ -47,9 +47,9 @@ describe('experienceDetailOf', () => {
   it("serves a line's pin on its deck and the frame of its line, with no coordinate of its own", () => {
     // The Øresund Bridge once its own line took its coordinate (ADR-0218 decision 5).
     const oresund = experienceDetailOf({
-      ...ACROPOLIS, shape: 'line', pin: [12.8143, 55.5679], extent: [12.7493, 55.5641, 12.8794, 55.5718], shape_min_zoom: 7,
+      ...ACROPOLIS, shape: 'line', pin: [12.8143, 55.5679], extent: [12.7493, 55.5641, 12.8794, 55.5718], shape_min_zoom: 6.3164,
     }, []);
-    expect(oresund).toMatchObject({ shape: 'line', pin: [12.8143, 55.5679], extent: [12.7493, 55.5641, 12.8794, 55.5718], shape_min_zoom: 7 });
+    expect(oresund).toMatchObject({ shape: 'line', pin: [12.8143, 55.5679], extent: [12.7493, 55.5641, 12.8794, 55.5718], shape_min_zoom: 6.5 });
     expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(oresund))).success).toBe(true);
   });
 

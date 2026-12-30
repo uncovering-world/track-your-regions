@@ -266,7 +266,7 @@ describe('the pins a reader is shown', () => {
     expect(plain.json.mock.calls[0][0]).not.toHaveProperty('ground');
   });
 
-  it('reads the grounds in view for the region, the box and the whole zoom asked (ADR-0241)', async () => {
+  it('reads the grounds in view for the region, the box and the zoom asked (ADR-0241)', async () => {
     const parks = { type: 'MultiPolygon' as const, coordinates: [[[[13.02, 52.40], [13.04, 52.40], [13.04, 52.41], [13.02, 52.40]]]] };
     vi.mocked(groundShapesInView).mockResolvedValueOnce({ 559: parks });
     const route = routeAt(experienceReadRoutes, '/by-region/:regionId/grounds');
@@ -277,9 +277,9 @@ describe('the pins a reader is shown', () => {
     });
     expect(res.json.mock.calls[0][0]).toEqual({ shapesByExperience: { 559: parks } });
 
-    await answerRoute(route, { params: { regionId: '6737' }, query: { bbox: '170,-20,-170,-10', zoom: '5' } } as never, makeRes() as never);
+    await answerRoute(route, { params: { regionId: '6737' }, query: { bbox: '170,-20,-170,-10', zoom: '5.75' } } as never, makeRes() as never);
     expect(groundShapesInView).toHaveBeenLastCalledWith({
-      regionId: 6737, box: { west: 170, south: -20, east: -170, north: -10 }, zoom: 5, withRejected: false,
+      regionId: 6737, box: { west: 170, south: -20, east: -170, north: -10 }, zoom: 5.75, withRejected: false,
     });
   });
 
@@ -287,7 +287,7 @@ describe('the pins a reader is shown', () => {
     ['no box', { zoom: '12' }],
     ['a box of three numbers', { bbox: '12.9,52.3,13.2', zoom: '12' }],
     ['no zoom', { bbox: '12.9,52.3,13.2,52.5' }],
-    ['a fractional zoom', { bbox: '12.9,52.3,13.2,52.5', zoom: '12.5' }],
+    ['a zoom between two quarters', { bbox: '12.9,52.3,13.2,52.5', zoom: '12.4' }],
     ['a zoom past the map\'s', { bbox: '12.9,52.3,13.2,52.5', zoom: '25' }],
   ])('refuses a grounds read with %s, rather than sending every ground of the region', async (_case, query) => {
     vi.mocked(groundShapesInView).mockClear();

@@ -15,6 +15,7 @@
     "./curationLog": "./src/curationLog.ts",
     "./dateWords": "./src/dateWords.ts",
     "./datedFacts": "./src/datedFacts.ts",
+    "./drawnZoom": "./src/drawnZoom.ts",
     "./durations": "./src/durations.ts",
     "./editTakeBack": "./src/editTakeBack.ts",
     "./equality": "./src/equality.ts",

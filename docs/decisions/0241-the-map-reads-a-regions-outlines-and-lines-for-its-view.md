@@ -1,7 +1,7 @@
 # ADR-0241: The map reads a region's outlines and lines for its view, from the API
 
 **Date:** 2026-12-03
-**Status:** Accepted
+**Status:** Accepted — decisions 2, 3 and 4 narrowed by [ADR-0330](0330-a-place-turns-into-its-outline-when-its-shape-is-as-long-as-its-dot.md): the map asks for the outlines one to two zooms past its view, and each is cut for the zoom asked
 **Issue:** [#2786](https://github.com/uncovering-world/track-your-regions/issues/2786), queue #2458
 **Narrows:** [ADR-0239](0239-a-place-holding-an-outline-of-a-hectare-or-more-is-an-area.md)
 decision 4 (the ground a region's batch sends, and the cut it is sent at)

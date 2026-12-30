@@ -282,7 +282,7 @@ describe("a place's ground (ADR-0218 decisions 3 to 6)", () => {
     await view(923101, 'line', CHARLES_DECK);
 
     const oresund = await groundOf(923100);
-    expect(oresund).toMatchObject({ shape: 'line', location: null, claimed: null, zoom: 7 });
+    expect(oresund).toMatchObject({ shape: 'line', location: null, claimed: null, zoom: expect.closeTo(6.2415, 3) });
     expect(oresund.extent).toHaveLength(4);
     const onDeck = await pool.query<{ metres: number; mid: number }>(
       `SELECT ST_Distance(pin::geography, path::geography) AS metres,
@@ -325,7 +325,7 @@ describe("a place's ground (ADR-0218 decisions 3 to 6)", () => {
     // A merge or a separation moves the record that types it a bridge, its line and its reported point with it.
     await place(923100, 'Øresund Bridge', 'Bridges & engineering marvels', 'bridge', [12.8197, 55.5751]);
     await view(923100, 'line', ORESUND_DECK);
-    expect(await groundOf(923100)).toMatchObject({ shape: 'line', location: null, zoom: 7 });
+    expect(await groundOf(923100)).toMatchObject({ shape: 'line', location: null, zoom: expect.closeTo(6.2415, 3) });
     await pool.query('DELETE FROM source_records WHERE experience_id = 923100');
     expect(await groundOf(923100)).toMatchObject({ shape: 'none', location: null, pin: null, extent: null });
   });
@@ -404,7 +404,7 @@ describe('an outline of its own of a hectare or more (ADR-0239)', () => {
     expect(await hectares(923200)).toBeGreaterThan(1);
     expect(await hectares(923201)).toBeLessThan(1);
 
-    expect(await groundOf(923200)).toMatchObject({ shape: 'area', location: null, pin: expect.any(String), zoom: 13 });
+    expect(await groundOf(923200)).toMatchObject({ shape: 'area', location: null, pin: expect.any(String), zoom: expect.closeTo(12.38, 1) });
     expect(await groundOf(923201)).toMatchObject({
       shape: 'point', location: 'POINT(6.9583 50.9413)', pin: 'POINT(6.9583 50.9413)', extent: null, zoom: null,
     });

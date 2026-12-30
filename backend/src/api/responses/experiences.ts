@@ -168,8 +168,8 @@ export const PlaceGround = z.strictObject({
     + ' its line nearest the middle.',
   ),
   extent: FocusBbox.describe('The frame of the outline or line, which a fly-to fits.'),
-  shape_min_zoom: z.number().int().describe(
-    'The zoom from which the outline or line is drawn: that of the piece of an outline that reads first. A pin below it.',
+  shape_min_zoom: z.number().describe(
+    'The zoom from which the outline or line is drawn, in quarters: there its largest piece is as long as the pin. A pin below it.',
   ),
   commons: CommonsCredit.optional().describe('The Commons file the outline is from. Absent where it is OpenStreetMap\'s, as nearly every ground is.'),
 }).describe(
@@ -642,8 +642,8 @@ export const ExperienceDetail = z.strictObject({
   extent: FocusBbox.nullable().describe(
     'The frame of the outline or line an area or a line stands on in place of a coordinate; null on every other place.',
   ),
-  shape_min_zoom: z.number().int().nullable().describe(
-    'The zoom from which that outline or line reads on screen, and a pin below it. Null on every other place.',
+  shape_min_zoom: z.number().nullable().describe(
+    'The zoom from which that outline or line is drawn, in quarters of a zoom, and a pin below it. Null on every other place.',
   ),
   shape_by: z.enum(['kinds', 'parts', 'line', 'outline', 'curator', 'components', 'casts']).describe(
     'What set the shape (ADR-0218 decision 3, ADR-0255): `kinds`, the rule of the place\'s kinds for its type (a square is'
