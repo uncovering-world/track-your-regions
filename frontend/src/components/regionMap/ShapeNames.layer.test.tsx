@@ -11,7 +11,7 @@ vi.mock('react-map-gl/maplibre', () => ({
   useMap: () => ({ current: { getMap: () => ({ hasImage: () => true, on: () => undefined, off: () => undefined }) } }),
   Layer: ({ id, beforeId, filter }: { id: string; beforeId?: string; filter?: unknown }) => { under.set(id, beforeId); filters.set(id, filter); return null; },
 }));
-const font = vi.hoisted(() => ({ isHere: true, isNear: false, isRegionsHere: true, asked: '' }));
+const font = vi.hoisted(() => ({ isHere: true, isNear: false, isRegionsHere: true, areTownsIn: true, asked: '' }));
 vi.mock('./nameFont', async (real) => ({ ...await real<object>(), useNameFont: () => font.isHere, useLettersIn: (letters: string) => {
   // The towns' letters are asked for as these; a region's are its own.
   if (letters !== 'A' && letters !== 'Aā') return font.isRegionsHere ? letters : '';
@@ -19,16 +19,27 @@ vi.mock('./nameFont', async (real) => ({ ...await real<object>(), useNameFont: (
   return font.isHere ? letters : '';
 } }));
 vi.mock('./middle', async (real) => ({ ...await real<object>(), useMiddle: () => [10, 50], useBeenNear: () => font.isNear }));
-vi.mock('./greatTowns', async (real) => ({ ...await real<object>(), useGreatTowns: () => [] }));
+// Its turn has come (`inPieces.test.tsx` tells how).
+vi.mock('./inPieces', async (real) => ({ ...await real<object>(), useTurn: () => true }));
+vi.mock('./greatTowns', async (real) => ({ ...await real<object>(), useGreatTowns: () => (font.areTownsIn ? [] : undefined) }));
 
 const list = vi.hoisted(() => ({ regions: [] as unknown[] }));
 vi.mock('../../hooks/useNavigation', () => ({ useNavigation: () => ({ rootRegions: [] }) }));
 vi.mock('@tanstack/react-query', async (real) => ({ ...await real<object>(), useQueries: () => list.regions }));
 
-beforeEach(() => { under.clear(); font.isHere = true; font.isNear = false; font.isRegionsHere = true; list.regions = []; });
+beforeEach(() => { under.clear(); font.isHere = true; font.isNear = false; font.isRegionsHere = true; font.areTownsIn = true; list.regions = []; });
+
+const BERLIN = { id: 2, name: 'Berlin', closed: false, nameSpot: { point: [13.4, 52.5], size: 6_000, spacing: 0.38, rows: [{ text: 'Berlin', line: Array.from({ length: 13 }, (_, i) => [13.4 + 0.05 * (i - 6), 52.5]) }], room: [0, 0] } };
+
+it('takes no town off the map for a region whose name waits for the other towns', () => {
+  list.regions = [BERLIN];
+  font.areTownsIn = false;
+  render(<ShapeNames parentId={7} />);
+  expect(JSON.stringify(filters.get('great-towns'))).not.toContain('Berlin');
+});
 
 it('takes no town off the map for a region whose letters are still on their way', () => {
-  list.regions = [{ id: 2, name: 'Berlin', closed: false, nameSpot: { point: [13.4, 52.5], size: 6_000, spacing: 0.38, rows: [{ text: 'Berlin', line: Array.from({ length: 13 }, (_, i) => [13.4 + 0.05 * (i - 6), 52.5]) }], room: [0, 0] } }];
+  list.regions = [BERLIN];
   font.isRegionsHere = false;
   const { rerender } = render(<ShapeNames parentId={7} />);
   expect(JSON.stringify(filters.get('great-towns'))).not.toContain('Berlin');

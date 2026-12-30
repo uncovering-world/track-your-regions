@@ -15,6 +15,7 @@ import { FarTowns } from './FarTowns';
 import { type Middle, cos, facingFrom, useMiddle, useBeenNear } from './middle';
 import { canWrite, useLettersIn, useNameFont } from './nameFont';
 import { useGreatTowns } from './greatTowns';
+import { useTurn } from './inPieces';
 import { citiesOf, namedFrom, useWrittenRegions } from './RegionNames';
 
 /** The nearest zoom `martin/names/` draws tiles for. */
@@ -98,7 +99,11 @@ export function ShapeNames({ parentId }: { parentId?: number | null }) {
   const regions = useWrittenRegions(parentId);
   const cities = useMemo(() => citiesOf(regions), [regions]);
   const towns = useGreatTowns(cities.length > 0);
-  const named = useMemo(() => namedFrom(cities, middle, towns), [cities, middle, towns]);
+  // Nor before the towns are in, which the regions' names wait for: until then its own name is the only one.
+  const named = useMemo(() => namedFrom(towns ? cities : [], middle, towns), [cities, middle, towns]);
+  // The map with its regions comes first, and its names in a task of their own.
+  const isTurn = useTurn(1);
+  if (!isTurn) return null;
   return (
     <Source id="shape-names" type="vector" tiles={[groundTiles('names')]} maxzoom={NAMES_TO}>
       {waterLines(mode).map(layer => <Layer key={layer.id} {...layer} beforeId={HEAT_SLOT} />)}

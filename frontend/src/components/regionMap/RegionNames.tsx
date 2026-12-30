@@ -16,6 +16,7 @@ import { useNavigation } from '../../hooks/useNavigation';
 import { queryKeys } from '../../api/queryKeys';
 import { MAP } from '../../theme/tokens';
 import { clearOf, spreadRound, townsBeside, type GreatTown, useGreatTowns } from './greatTowns';
+import { useInPieces } from './inPieces';
 import { type Middle, cos, sin, useMiddle } from './middle';
 import { canWrite, useLettersIn } from './nameFont';
 
@@ -119,55 +120,74 @@ const lengthOf = (line: readonly (readonly number[])[]) => line.slice(1).reduce(
   sum + Math.hypot(lng - line[i][0], (lat - line[i][1]) / cos(lat)) * (40075016.7 / 360), 0);
 
 /**
+ * The line without the points that bend it by less than `by` degrees. A name is handed to the map's worker point by
+ * point, and most lie on a straight stretch.
+ */
+export function straightened(line: number[][], by: number): number[][] {
+  const [from, to] = [line[0], line[line.length - 1]];
+  const [dx, dy] = [to[0] - from[0], to[1] - from[1]];
+  const length = Math.hypot(dx, dy) || 1;
+  const off = line.map(([x, y]) => Math.abs((x - from[0]) * dy - (y - from[1]) * dx) / length);
+  const most = off.reduce((best, here, i) => (here > off[best] ? i : best), 0);
+  if (off[most] <= by) return [from, to];
+  return [...straightened(line.slice(0, most + 1), by).slice(0, -1), ...straightened(line.slice(most), by)];
+}
+/** The bend nobody sees, in pixels. */
+const UNSEEN = 0.25;
+
+/** Where the names are read from, and what they go round. */
+interface Reading { middle: Middle; visits?: ReadonlyMap<number, RegionVisitHow>; towns: readonly GreatTown[] }
+
+/** One region's name at each whole zoom it has room at (`regionNames`). */
+function namesOf({ id, name: whole, closed, nameSpot }: Subregions[number], { middle, visits, towns }: Reading): GeoJSON.Feature[] {
+  if (closed || !nameSpot || facing(middle, nameSpot.point) < RIM) return [];
+  const { point, size, spacing, rows, room } = nameSpot;
+  const shown = cos(point[1]) / cos(middle[1]);
+  const longest = Math.max(...rows.map(row => row.text.length));
+  const each = rows.map(({ line }) => setAtEachZoom(longest, size * shown, spacing, line, lengthOf(line) * shown));
+  // Berlin's own name stands for the town, from the zoom it is read at. Fading in, it would leave no room for either.
+  const itself = size > CITY ? undefined : towns.find(town => town.name === whole && facing(town.at, point) >= BESIDE);
+  const isTown = itself !== undefined;
+  const pixelsAt = (zoom: number, metres: number) => (metres * shown * 2 ** zoom) / METRES_PER_PIXEL;
+  const [farthest] = each[0];
+  if (!farthest) return [];
+  const others = townsBeside(towns, [...each.map(sets => sets[0].line), ...rows.map(row => row.line.map(at => [...at]))], {
+    zoom: farthest.zoom, shown, letters: LARGEST, room: pixelsAt(farthest.zoom, Math.max(...room)),
+  }).filter(town => !isTown || town.name !== whole || facing(town.at, point) < BESIDE);
+  const tall = (zoom: number) => Math.max(SMALLEST, Math.min(LARGEST, pixelsAt(zoom, size)));
+  // One of several rows is moved with the others, and never spread.
+  const alone = rows.length === 1 ? { line: rows[0].line.map(at => [...at]), text: rows[0].text.toUpperCase(), length: lengthOf(rows[0].line) } : null;
+  const texts = rows.map(row => row.text.toUpperCase());
+  const ownSize = (size / METRES_PER_PIXEL) * shown;
+  const movedAt = (zoom: number, i: number): Lettered[] | undefined => clearOf(others, each.map(sets => sets[i].line), {
+    zoom, shown, room: [pixelsAt(zoom, room[0]), pixelsAt(zoom, room[1])], letters: tall(zoom),
+  })?.map((line, row) => ({ line, text: texts[row], size: ownSize }));
+  const spreadAt = (zoom: number): Lettered[] | undefined => {
+    if (!alone) return undefined;
+    const length = pixelsAt(zoom, alone.length);
+    const spread = spreadRound(others, alone.line, { zoom, shown, sizes: [tall(zoom), SMALLEST + 1, SMALLEST], length, count: alone.text.length });
+    return spread?.along.map((along, i) => ({ line: middleOf(alone.line, (LARGEST * 1.5) / length, along), text: alone.text[i], size: spread.letters / 2 ** zoom }));
+  };
+  return each[0].flatMap((set, i): GeoJSON.Feature[] => {
+    if (isTown && set.dawn < ALMOST) return [];
+    const now = movedAt(set.zoom, i) ?? spreadAt(set.zoom);
+    // Where there is room a zoom nearer, the name fades in on the way there.
+    const placed = now ?? (isTown ? undefined : movedAt(set.zoom + 1, i)) ?? [];
+    return placed.map(({ line, text, size: letterSize }) => ({
+      type: 'Feature', geometry: { type: 'LineString', coordinates: straightened(line, (UNSEEN * 360) / (512 * 2 ** (set.zoom + 1))) },
+      properties: { whole, name: text, order: -size, been: visits?.has(id) ?? false, size: letterSize, zoom: set.zoom, spacing: set.spacing, dawn: now ? set.dawn : 0, isComing: !now },
+    }));
+  });
+}
+
+/**
  * The names a globe turned to `middle` has room for. A globe is drawn to Web Mercator's scale at its
  * middle, so a land north or south of it is measured on the ground.
  */
 export function regionNames(
   regions: Subregions, middle: Middle, visits?: ReadonlyMap<number, RegionVisitHow>, towns: readonly GreatTown[] = [],
 ): GeoJSON.FeatureCollection {
-  return {
-    type: 'FeatureCollection',
-    features: regions.flatMap(({ id, name: whole, closed, nameSpot }): GeoJSON.Feature[] => {
-      if (closed || !nameSpot || facing(middle, nameSpot.point) < RIM) return [];
-      const { point, size, spacing, rows, room } = nameSpot;
-      const shown = cos(point[1]) / cos(middle[1]);
-      const longest = Math.max(...rows.map(row => row.text.length));
-      const each = rows.map(({ line }) => setAtEachZoom(longest, size * shown, spacing, line, lengthOf(line) * shown));
-      // Berlin's own name stands for the town, from the zoom it is read at. Fading in, it would leave no room for either.
-      const itself = size > CITY ? undefined : towns.find(town => town.name === whole && facing(town.at, point) >= BESIDE);
-      const isTown = itself !== undefined;
-      const pixelsAt = (zoom: number, metres: number) => (metres * shown * 2 ** zoom) / METRES_PER_PIXEL;
-      const [farthest] = each[0];
-      if (!farthest) return [];
-      const others = townsBeside(towns, [...each.map(sets => sets[0].line), ...rows.map(row => row.line.map(at => [...at]))], {
-        zoom: farthest.zoom, shown, letters: LARGEST, room: pixelsAt(farthest.zoom, Math.max(...room)),
-      }).filter(town => !isTown || town.name !== whole || facing(town.at, point) < BESIDE);
-      const tall = (zoom: number) => Math.max(SMALLEST, Math.min(LARGEST, pixelsAt(zoom, size)));
-      // One of several rows is moved with the others, and never spread.
-      const alone = rows.length === 1 ? { line: rows[0].line.map(at => [...at]), text: rows[0].text.toUpperCase(), length: lengthOf(rows[0].line) } : null;
-      const texts = rows.map(row => row.text.toUpperCase());
-      const ownSize = (size / METRES_PER_PIXEL) * shown;
-      const movedAt = (zoom: number, i: number): Lettered[] | undefined => clearOf(others, each.map(sets => sets[i].line), {
-        zoom, shown, room: [pixelsAt(zoom, room[0]), pixelsAt(zoom, room[1])], letters: tall(zoom),
-      })?.map((line, row) => ({ line, text: texts[row], size: ownSize }));
-      const spreadAt = (zoom: number): Lettered[] | undefined => {
-        if (!alone) return undefined;
-        const length = pixelsAt(zoom, alone.length);
-        const spread = spreadRound(others, alone.line, { zoom, shown, sizes: [tall(zoom), SMALLEST + 1, SMALLEST], length, count: alone.text.length });
-        return spread?.along.map((along, i) => ({ line: middleOf(alone.line, (LARGEST * 1.5) / length, along), text: alone.text[i], size: spread.letters / 2 ** zoom }));
-      };
-      return each[0].flatMap((set, i): GeoJSON.Feature[] => {
-        if (isTown && set.dawn < ALMOST) return [];
-        const now = movedAt(set.zoom, i) ?? spreadAt(set.zoom);
-        // Where there is room a zoom nearer, the name fades in on the way there.
-        const placed = now ?? (isTown ? undefined : movedAt(set.zoom + 1, i)) ?? [];
-        return placed.map(({ line, text, size: letterSize }) => ({
-          type: 'Feature', geometry: { type: 'LineString', coordinates: line },
-          properties: { whole, name: text, order: -size, been: visits?.has(id) ?? false, size: letterSize, zoom: set.zoom, spacing: set.spacing, dawn: now ? set.dawn : 0, isComing: !now },
-        }));
-      });
-    }),
-  };
+  return { type: 'FeatureCollection', features: regions.flatMap(region => namesOf(region, { middle, visits, towns })) };
 }
 
 /** A region that is a city: the whole zooms its name is read at, and where. A town in its way may keep it off one between two others. */
@@ -287,13 +307,17 @@ export function useWrittenRegions(parentId: number | null | undefined): Subregio
   return useMemo(() => regions.filter(region => canWrite(lettersIn, region.name.toUpperCase())), [regions, lettersIn]);
 }
 
+const NONE: Subregions = [];
+
 /** The names of the regions, over everything else that is named. */
 export function RegionNames({ parentId, visits }: { parentId: number | null; visits?: ReadonlyMap<number, RegionVisitHow> }) {
   const mode = useTheme().palette.mode;
   const written = useWrittenRegions(parentId);
   const middle = useMiddle();
   const towns = useGreatTowns(written.length > 0);
-  const data = useMemo(() => regionNames(written, middle, visits, towns), [written, middle, visits, towns]);
+  const reading = useMemo(() => ({ middle, visits, towns: towns ?? [] }), [middle, visits, towns]);
+  const features = useInPieces(towns ? written : NONE, reading, namesOf);
+  const data = useMemo((): GeoJSON.FeatureCollection => ({ type: 'FeatureCollection', features }), [features]);
   if (data.features.length === 0) return null;
   return (
     <Source id="region-names" type="geojson" data={data} buffer={512}>
