@@ -191,8 +191,16 @@ const letters = (zoom: number): ExpressionSpecification => ['*', ['get', 'size']
 const dawning = ['interpolate', ['exponential', 8], ['zoom'], ...Array.from({ length: LAST_ARC + 2 }, (_, zoom) =>
   [zoom, ['case', ['==', ['get', 'zoom'], zoom], ['get', 'dawn'], 1]]).flat()] as unknown as ExpressionSpecification;
 
-/** Whether the map is still in the first part of its way to the next whole zoom. */
-const comesLate = ['step', ['zoom'], true, ...Array.from({ length: LAST_ARC + 1 }, (_, zoom) => [zoom + 0.65, false, zoom + 1, true]).flat()] as unknown as ExpressionSpecification;
+/**
+ * How strongly a name shows that has room only at the next whole zoom: hardly at all until nearly there. It stands
+ * where it will be clear of the towns at that zoom: sooner the land is drawn too small for that, and it would lie on
+ * Rome. MapLibre reads such a value at whole zooms only and goes from one to the next by this curve.
+ */
+const coming = ['interpolate', ['exponential', 1e6], ['zoom'], ...Array.from({ length: LAST_ARC + 2 }, (_, zoom) =>
+  [zoom, ['case', ['==', ['get', 'zoom'], zoom], 0, 1]]).flat()] as unknown as ExpressionSpecification;
+
+/** Until it is seen it takes no room from a town. From then on the towns' own names step aside for it. */
+const isUnseen = ['step', ['zoom'], true, ...Array.from({ length: LAST_ARC + 1 }, (_, zoom) => [zoom + 0.85, false, zoom + 1, true]).flat()] as unknown as ExpressionSpecification;
 
 export function nameLayer(mode: keyof typeof MAP, isComing = false): SymbolLayerSpecification {
   const c = MAP[mode];
@@ -211,8 +219,7 @@ export function nameLayer(mode: keyof typeof MAP, isComing = false): SymbolLayer
       'text-letter-spacing': ['get', 'spacing'], 'text-padding': 1,
       // Each lies inside its own land, so no two meet; a globe's collision boxes are wider than the words.
       'text-allow-overlap': true,
-      // A name that has room only a zoom nearer takes none from a town until it is nearly there.
-      'text-ignore-placement': isComing ? comesLate : false,
+      'text-ignore-placement': isComing ? isUnseen : false,
       // The letters lie on the globe and narrow with the land towards its rim; standing up, they read as stuck on.
       'text-pitch-alignment': 'map',
       // A line is gentle as it comes. MapLibre reads its bend at the largest letters, and would drop Sweden's from afar.
@@ -220,7 +227,7 @@ export function nameLayer(mode: keyof typeof MAP, isComing = false): SymbolLayer
       'symbol-sort-key': ['get', 'order'],
     },
     paint: {
-      'text-opacity': dawning,
+      'text-opacity': isComing ? coming : dawning,
       'text-color': ['case', ['get', 'been'], c.beenName, c.name],
       'text-halo-color': ['case', ['get', 'been'], c.beenHalo, c.halo], 'text-halo-width': 1.6, 'text-halo-blur': 1.2,
     },
