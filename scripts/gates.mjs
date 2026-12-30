@@ -434,7 +434,8 @@ export const LISTS_LOCAL = {
   // The domain files that decide what a place shows and where it stands, and the migrations that rewrite rows.
   files: [
     'db/migrations/',
-    'db/init/03-admission.sql', 'db/init/04-subjects.sql', 'db/init/05-time.sql', 'db/init/06-works.sql', 'db/init/08-ground.sql',
+    'db/init/03-admission.sql', 'db/init/04-subjects.sql', 'db/init/05-time.sql', 'db/init/06-works.sql',
+    'db/init/07-place-names.sql', 'db/init/08-ground.sql',
     'db/init/09-lies-within.sql', 'db/init/09-placement.sql', 'db/init/10-world-heritage.sql', 'db/init/11-hand-placement.sql', 'db/init/13-countries.sql',
     'db/init/17-shown-values.sql', 'db/init/19-derived-at-commit.sql',
   ],

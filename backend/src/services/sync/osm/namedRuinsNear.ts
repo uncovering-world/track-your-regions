@@ -11,7 +11,9 @@
  * the local Wikidata subset, for the places a run asks about. A ruin counts
  * where its `name` or `name:en` holds, as a whole word, a word of four letters
  * or more of any of the item's labels, accents folded, other than a word every
- * site's name may carry in the subset's languages (`GENERIC_WORDS`). With no
+ * site's name may carry in the subset's languages (`telling_words()`,
+ * `db/init/07-place-names.sql`, which the outline a place stands on is told by
+ * too, ADR-0352). With no
  * layer in place nothing is read (null): no new place is shown by a name it
  * was not read for, and a place the tier holds keeps its standing (ADR-0175
  * decision 6).
@@ -25,36 +27,6 @@ export interface PlaceAt { qid: string; lat: number; lon: number }
 
 /** The ruin found near a place under its name. */
 export interface NamedRuin { ref: string; name: string }
-
-/**
- * Words a site's name and a ruin's share without naming the same place: what
- * it is, never which, in the languages the subset keeps labels in (English,
- * German, French, Spanish, Italian, Dutch), and the regional words a class of
- * sites is named by (a nuraghe, a castro, a huaca, a tepe). *Temple of Montu*
- * and *Temple of Zeus* share a word, and no place.
- */
-export const GENERIC_WORDS = [
-  // what a site is
-  'temple', 'tempio', 'templo', 'tempel', 'ruins', 'ruin', 'ruine', 'ruinen', 'ruinas', 'ruines', 'rovine', 'site', 'sito',
-  'sitio', 'park', 'parco', 'parque', 'national', 'nazionale', 'nacional', 'nationaal', 'monument', 'monumento', 'denkmal',
-  'archaeological', 'archeological', 'archeologica', 'archeologico', 'arqueologico', 'arqueologica', 'archeologique',
-  'archaologische', 'archeologische', 'archaeology', 'scavi', 'yacimiento', 'fouilles', 'ausgrabung', 'opgraving',
-  'ancient', 'antica', 'antico', 'antiguo', 'antigua', 'antike', 'antique', 'cave', 'cueva', 'grotta', 'grotte', 'hohle',
-  'fortress', 'fortezza', 'fortaleza', 'festung', 'castle', 'castello', 'castillo', 'chateau', 'burg', 'kasteel', 'church',
-  'chiesa', 'iglesia', 'eglise', 'kirche', 'kerk', 'mosque', 'moschea', 'mezquita', 'mosquee', 'moschee', 'city', 'citta',
-  'ciudad', 'ville', 'stadt', 'stad', 'bridge', 'ponte', 'puente', 'pont', 'brucke', 'brug', 'tomb', 'tomba', 'tumba',
-  'tombe', 'grab', 'graf', 'area', 'zona', 'zone', 'palace', 'palazzo', 'palacio', 'palais', 'palast', 'paleis', 'gate',
-  'porta', 'puerta', 'porte', 'island', 'isola', 'isla', 'insel', 'eiland', 'fort', 'forte', 'fuerte', 'tumulus', 'tumulo',
-  'theatre', 'theater', 'teatro', 'historic', 'historical', 'storico', 'historico', 'historique', 'historisch', 'roman',
-  'romano', 'romana', 'romain', 'romisch', 'romeins', 'necropolis', 'necropoli', 'necropole', 'nekropole', 'village',
-  'villaggio', 'pueblo', 'dorf', 'dorp', 'settlement', 'insediamento', 'mound', 'hill', 'colle', 'cerro', 'colline',
-  'hugel', 'heuvel', 'tower', 'torre', 'tour', 'turm', 'toren', 'wall', 'walls', 'mura', 'muralla', 'mauer', 'muur',
-  'house', 'casa', 'maison', 'haus', 'huis', 'villa', 'abbey', 'abbazia', 'abadia', 'abbaye', 'abtei', 'abdij',
-  'cathedral', 'cattedrale', 'catedral', 'cathedrale', 'kathedrale', 'monastery', 'monastero', 'monasterio', 'kloster',
-  'klooster', 'museum', 'museo', 'musee', 'tell', 'tepe', 'culture', 'cultura', 'kultur', 'cultuur',
-  // a class of sites named by its regional word
-  'nuraghe', 'nuraghi', 'castro', 'huaca', 'candi', 'pyramid', 'piramide',
-] as const;
 
 /** The ruins near each place under its name; null where no layer is in place, so nothing was read. */
 export type NamedRuins = Map<string, NamedRuin> | null;
@@ -70,8 +42,8 @@ export async function namedRuinsNear(places: readonly PlaceAt[], radiusM: number
      ),
      word AS (
        SELECT DISTINCT l.id AS qid, w AS word
-         FROM wikidata_labels l, regexp_split_to_table(lower(unaccent(l.label)), '[^[:alnum:]]+') w
-        WHERE l.id = ANY($1::text[]) AND length(w) >= 4 AND w <> ALL($5::text[])
+         FROM wikidata_labels l, telling_words(l.label, generic_site_words()) w
+        WHERE l.id = ANY($1::text[])
      )
      SELECT DISTINCT ON (place.qid) place.qid,
             CASE o.osm_type WHEN 'N' THEN 'node' WHEN 'W' THEN 'way' ELSE 'relation' END || '/' || o.osm_id AS ref,
@@ -89,7 +61,7 @@ export async function namedRuinsNear(places: readonly PlaceAt[], radiusM: number
            AND (lower(unaccent(coalesce(o.tags->>'name', ''))) ~ ('\\m' || word.word || '\\M')
              OR lower(unaccent(coalesce(o.tags->>'name:en', ''))) ~ ('\\m' || word.word || '\\M')))
       ORDER BY place.qid, ST_Distance(o.geom::geography, place.at::geography), ref`,
-    [places.map((p) => p.qid), places.map((p) => p.lat), places.map((p) => p.lon), radiusM, [...GENERIC_WORDS]],
+    [places.map((p) => p.qid), places.map((p) => p.lat), places.map((p) => p.lon), radiusM],
   );
   return new Map(result.rows.map((row) => [row.qid, { ref: row.ref, name: row.name }]));
 }
