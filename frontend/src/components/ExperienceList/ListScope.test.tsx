@@ -23,6 +23,12 @@ describe('ListScope', () => {
     expect(screen.getByRole('status')).toHaveProperty('textContent', words);
   });
 
+  it('speaks of works where the list is of works', () => {
+    at({ of: 'work', listed: 59, total: 120, points: null });
+    expect(screen.getByRole('status')).toHaveProperty('textContent', '59 of 120 works on the map');
+    expect(screen.getByRole('button', { name: 'List all 120' })).toBeInTheDocument();
+  });
+
   it('does not say that far islands listed with the main land are on the map', () => {
     at({ withFarIslands: true, points: null });
     expect(screen.getByRole('status')).toHaveProperty('textContent', 'All 12 places');

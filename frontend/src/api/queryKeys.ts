@@ -157,7 +157,7 @@ export const queryKeys = {
     /** What a crowded city leaves out of a region's list, one kind's or every kind's (`null`), under the list's prefix so a write that refetches the list refetches it (#2201). */
     tail: (regionId: Id, kindId: Id) => ['experiences', 'by-region', regionId, 'tail', kindId] as const,
     /** The works a region's places show, all of them or as asked. */
-    works: (regionId: Id, asked: { venueId: Id; search: string }) => ['experiences', 'by-region', regionId, 'works', asked] as const,
+    works: (regionId: Id, asked: { venueId: Id; search: string; view: GroundsQuery | null }) => ['experiences', 'by-region', regionId, 'works', asked] as const,
     tailCounts: (regionId: Id, query: GroundsQuery | null) =>
       ['experiences', 'by-region', regionId, 'tail-counts', query] as const,
     /** What one row of a long list is drawn with (#3718): under the lists' prefix, so what makes them stale reaches it. */

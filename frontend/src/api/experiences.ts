@@ -41,7 +41,7 @@ export type {
   ClosureMark, ConditionMark, PartClosure, PartSeason, SeasonMark,
   RegionExperienceCount,
   RegionExperienceCounts, RegionGroundsResponse,
-  NoLongerWork, RegionWork, SiteFind, SiteFindsResponse, WorkLeft, WorkVenue,
+  NoLongerWork, RegionWork, RegionWorkVenue, SiteFind, SiteFindsResponse, WorkLeft, WorkVenue,
 } from './client.generated';
 
 /**
@@ -234,11 +234,13 @@ export async function fetchRegionTail(regionId: number, kindId: number | null): 
   return { ...tail, experiences: tail.experiences.map(withFilePage) } as RegionTailResponse;
 }
 
-/** A page of the works a region's places show, subregions included, the famous first and the best known of each. */
+/** A page of the works a region's places show, subregions included, the famous first and the best known of each; with a view, of the places it shows. */
 export async function fetchRegionWorks(
-  regionId: number, { venueId, search, offset }: { venueId: number | null; search: string; offset: number },
+  regionId: number, { venueId, search, view, offset }: { venueId: number | null; search: string; view: GroundsQuery | null; offset: number },
 ) {
-  return getExperiencesByRegionByRegionIdWorks(regionId, { venueId: venueId ?? undefined, search: search || undefined, offset });
+  return getExperiencesByRegionByRegionIdWorks(regionId, {
+    venueId: venueId ?? undefined, search: search || undefined, offset, ...(view && { bbox: bboxOf(view.box), zoom: view.zoom }),
+  });
 }
 
 /** The current view's tail counts and matching ids, without reading any cards. */
