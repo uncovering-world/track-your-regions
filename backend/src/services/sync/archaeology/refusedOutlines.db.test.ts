@@ -95,7 +95,7 @@ afterAll(async () => {
 describe('the outline of a site Archaeology refuses (ADR-0236)', () => {
   it('writes the area read for a refused site another kind admits, as the Temple of Peace in Places of worship', async () => {
     const changed = await writeRefusedOutlines(pool, [
-      outline(TEMPLE, { ref: 'relation/1841167', wkt: square(12.4868, 41.8920, 0.0008) }),
+      outline(TEMPLE, { ref: 'relation/1841167', wkt: square(12.4868, 41.8920, 0.0008), tags: { name: 'Tempio della Pace' } }),
       outline(BARE, null),
     ], { door: 'local', admitted: [item(AGAIN)] });
 
@@ -119,14 +119,14 @@ describe('the outline of a site Archaeology refuses (ADR-0236)', () => {
   });
 
   it('writes none for a refused site no other kind admits, though the map draws its area', async () => {
-    await writeRefusedOutlines(pool, [outline(ALONE, { ref: 'way/99410001', wkt: square(12.4868, 41.8920, 0.0008) })], {
+    await writeRefusedOutlines(pool, [outline(ALONE, { ref: 'way/99410001', wkt: square(12.4868, 41.8920, 0.0008), tags: { name: 'Tempio della Pace' } })], {
       door: 'local', admitted: [],
     });
     expect((await outlines()).find((row) => row.id === ALONE)).toEqual({ id: ALONE, refs: null, outlined: false });
   });
 
   it('answers no change when it writes the same area again', async () => {
-    const temple = [outline(TEMPLE, { ref: 'relation/1841167', wkt: square(12.4868, 41.8920, 0.0008) })];
+    const temple = [outline(TEMPLE, { ref: 'relation/1841167', wkt: square(12.4868, 41.8920, 0.0008), tags: { name: 'Tempio della Pace' } })];
     await writeRefusedOutlines(pool, temple, { door: 'local', admitted: [item(AGAIN)] });
     const again = await writeRefusedOutlines(pool, temple, { door: 'local', admitted: [item(AGAIN)] });
     expect(again.filter((id) => PLACES.includes(id))).toEqual([]);

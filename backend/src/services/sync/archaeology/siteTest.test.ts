@@ -396,8 +396,9 @@ describe('siteSignal and siteExtent', () => {
     const large = 'POLYGON((0 0,1 0,1 1,0 1,0.5 0.5,0.25 0.25,0 0))';
     expect(siteExtent([
       object('way/1', { historic: 'archaeological_site' }, small),
-      object('way/2', { historic: 'ruins' }, large),
-    ])).toEqual({ ref: 'way/2', wkt: large });
+      object('way/2', { historic: 'ruins', name: 'Ayla' }, large),
+    // With its tags, for what the map calls it (ADR-0352).
+    ])).toEqual({ ref: 'way/2', wkt: large, tags: { historic: 'ruins', name: 'Ayla' } });
   });
 
   it('takes the protected area over a ruin object that is a speck: the Nazca Lines', () => {
@@ -414,7 +415,7 @@ describe('siteSignal and siteExtent', () => {
     expect(siteExtent([
       object('relation/17435522', { historic: 'archaeological_site', man_made: 'geoglyph' }, speck),
       object('relation/2729059', { boundary: 'protected_area', heritage: '1' }, zone),
-    ])).toEqual({ ref: 'relation/2729059', wkt: zone });
+    ])).toMatchObject({ ref: 'relation/2729059', wkt: zone });
   });
 
   it('takes the designated zone over a larger box nobody designated: the Nazca reserve', () => {
@@ -428,7 +429,7 @@ describe('siteSignal and siteExtent', () => {
     expect(siteExtent([
       object('relation/12530031', { boundary: 'protected_area' }, reserve),
       object('relation/2729059', { boundary: 'protected_area', heritage: '1' }, zone),
-    ])).toEqual({ ref: 'relation/2729059', wkt: zone });
+    ])).toMatchObject({ ref: 'relation/2729059', wkt: zone });
   });
 
   it('takes the most ground, not the most vertices: Sarmizegetusa Regia', () => {
@@ -442,13 +443,13 @@ describe('siteSignal and siteExtent', () => {
     expect(siteExtent([
       object('way/266554383', { historic: 'castle' }, speck),
       object('way/258689243', { historic: 'archaeological_site', ruins: 'yes' }, site),
-    ])).toEqual({ ref: 'way/258689243', wkt: site });
+    ])).toMatchObject({ ref: 'way/258689243', wkt: site });
   });
 
   it('draws a protected area, and never a city or an administrative outline', () => {
     const wkt = 'POLYGON((0 0,1 0,1 1,0 0))';
     expect(siteExtent([object('relation/1', { boundary: 'protected_area' }, wkt)]))
-      .toEqual({ ref: 'relation/1', wkt });
+      .toMatchObject({ ref: 'relation/1', wkt });
     expect(siteExtent([object('relation/2', { boundary: 'administrative' }, wkt)])).toBeNull();
     expect(siteExtent([object('relation/3', { place: 'city' }, wkt)])).toBeNull();
   });

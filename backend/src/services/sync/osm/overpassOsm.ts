@@ -39,7 +39,7 @@ import type { OsmDoor } from './readOsmObjects.js';
 import {
   classifyOsmError, OSM_BACKOFF_CEILING_MS, OSM_MAX_RETRIES, OsmQuestionRefusedError, refuseOrRetry,
 } from './retry.js';
-import { assertTagValues, OSM_TAG_KEYS, type DigTags, type KeepWkt } from './types.js';
+import { assertTagValues, OSM_TAG_KEYS, tagColumn, type DigTags, type KeepWkt } from './types.js';
 import { countLiveRequest } from '../../liveRequests.js';
 import { ANSWER_MEGABYTES, readJsonAnswer } from '../../outsideAnswer.js';
 import { assertRobotsAllow } from '../../robots/robotsSignals.js';
@@ -245,7 +245,7 @@ export function rowsOf(elements: OverpassElement[]): SparqlBinding[] {
       wkt: { value: geometry.wkt ?? '' },
     };
     for (const key of OSM_TAG_KEYS) {
-      if (tags[key] !== undefined) row[key] = { value: tags[key] };
+      if (tags[key] !== undefined) row[tagColumn(key)] = { value: tags[key] };
     }
     return row;
   });

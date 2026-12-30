@@ -38,9 +38,9 @@ describe('refusedOutlinesOf (ADR-0236)', () => {
   it('names the area each judged refusal was read with, through either door, and none where the map draws none', () => {
     expect(refusedOutlinesOf([refusal('Q1'), refusal('Q2'), refusal('Q3')], [world, surroundings], RUN_READ_AT)).toEqual([
       // The layer's object names its own door and time.
-      { qid: 'Q1', extent: { ref: 'relation/1841167', wkt: TEMPLE_AREA }, door: 'local', readAt: LAYER_AT },
+      { qid: 'Q1', extent: { ref: 'relation/1841167', wkt: TEMPLE_AREA, tags: { historic: 'archaeological_site' } }, door: 'local', readAt: LAYER_AT },
       // An object that names none was read at the run's time, through the run's door.
-      { qid: 'Q2', extent: { ref: 'way/1370292258', wkt: MINAR_AREA }, readAt: RUN_READ_AT },
+      { qid: 'Q2', extent: { ref: 'way/1370292258', wkt: MINAR_AREA, tags: { historic: 'ruins' } }, readAt: RUN_READ_AT },
       // A ruin mapped as a point draws no area.
       { qid: 'Q3', extent: null, readAt: RUN_READ_AT },
     ]);
@@ -62,7 +62,7 @@ describe('writeRefusedOutlines (ADR-0236)', () => {
       .mockRejectedValueOnce(new Error('connection terminated'));
     const placed: number[] = [];
     const temple = {
-      qid: 'Q1', extent: { ref: 'relation/1841167', wkt: TEMPLE_AREA }, readAt: LAYER_AT, door: 'local' as const,
+      qid: 'Q1', extent: { ref: 'relation/1841167', wkt: TEMPLE_AREA, tags: {} }, readAt: LAYER_AT, door: 'local' as const,
     };
 
     await expect(writeRefusedOutlines({ query } as never, [temple], {

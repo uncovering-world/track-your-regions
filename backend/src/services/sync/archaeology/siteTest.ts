@@ -217,7 +217,7 @@ export function siteSignal(objects: OsmObject[]): OsmSignal {
  * and a line around nothing tells a reader nothing — and neither is a city's
  * administrative outline, whose geometry the reader never even fetches.
  */
-export function siteExtent(objects: OsmObject[]): { ref: string; wkt: string } | null {
+export function siteExtent(objects: OsmObject[]): { ref: string; wkt: string; tags: Record<string, string> } | null {
   const drawable = objects.filter((object) => wktIsPolygonal(object.wkt));
   const candidates = drawable.filter(
     (object) => ruinTagOf(object) !== null
@@ -225,7 +225,7 @@ export function siteExtent(objects: OsmObject[]): { ref: string; wkt: string } |
   );
   const designated = candidates.filter((object) => object.tags.heritage !== undefined);
   const chosen = largestByArea(designated.length > 0 ? designated : candidates);
-  return chosen && chosen.wkt ? { ref: chosen.ref, wkt: chosen.wkt } : null;
+  return chosen && chosen.wkt ? { ref: chosen.ref, wkt: chosen.wkt, tags: chosen.tags } : null;
 }
 
 /**

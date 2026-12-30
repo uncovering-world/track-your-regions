@@ -225,6 +225,7 @@ function site(overrides: Partial<CollectedArchaeologySite> = {}): CollectedArcha
       readAt: '2026-09-14T00:00:00.000Z',
     },
     extentWkt: 'POLYGON((26.23 39.95,26.24 39.95,26.24 39.96,26.23 39.96,26.23 39.95))',
+    extentTags: { historic: 'archaeological_site', name: 'Troya' },
     ...overrides,
   };
 }
@@ -815,6 +816,7 @@ describe('what the archaeology run writes', () => {
       tags: ['archaeology', 'site'],
       // Text, as the source answered: PostGIS is where geometry is decided.
       boundaryWkt: 'POLYGON((26.23 39.95,26.24 39.95,26.24 39.96,26.23 39.96,26.23 39.95))',
+      boundaryTags: { historic: 'archaeological_site', name: 'Troya' },
       // A site enters on its own fame and is admitted for nothing else
       // (ADR-0058 decision 4).
       admittedFor: null,
@@ -853,7 +855,7 @@ describe('what the archaeology run writes', () => {
     wrote();
 
     await (await afterFetch([site()])).processItem(
-      site({ extentWkt: null, osm: { ...site().osm, extentFrom: null } }),
+      site({ extentWkt: null, extentTags: null, osm: { ...site().osm, extentFrom: null } }),
       progress(),
       writing(),
     );

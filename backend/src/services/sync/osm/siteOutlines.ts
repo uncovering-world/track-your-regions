@@ -89,11 +89,11 @@ function siteAreasSql(scope: string): string {
        AND NOT EXISTS (SELECT 1 FROM experience_parts its_parts
                         WHERE its_parts.whole_id = m.experience_id AND its_parts.reason = 'component')),
   own_areas AS MATERIALIZED (
-    SELECT sites.record_id, ${objectRefSql('o')} AS ref, o.geom, 'ref:whc=' || (o.tags->>'ref:whc') AS tag
+    SELECT sites.record_id, ${objectRefSql('o')} AS ref, o.geom, o.tags, 'ref:whc=' || (o.tags->>'ref:whc') AS tag
       FROM sites JOIN osm_objects o ON o.tags ? 'ref:whc' AND o.tags->>'ref:whc' IN (sites.whc, sites.whc || 'rev')
      WHERE ${isAreaSql('o')}),
   member_areas AS (
-    SELECT sites.record_id, ${objectRefSql('member')} AS ref, member.geom, 'type=site ref:whc=' || (r.tags->>'ref:whc') AS tag
+    SELECT sites.record_id, ${objectRefSql('member')} AS ref, member.geom, r.tags, 'type=site ref:whc=' || (r.tags->>'ref:whc') AS tag
       FROM sites
       JOIN osm_objects r ON r.tags ? 'ref:whc' AND r.tags->>'ref:whc' IN (sites.whc, sites.whc || 'rev')
        AND r.osm_type = 'R' AND r.tags->>'type' = 'site'
@@ -164,16 +164,21 @@ function squareAreasSql(params: { source: string; reach: string }, scope: string
     SELECT squares.record_id, squares.location, o.osm_type, o.osm_id, o.tags, ${geom}
       FROM squares JOIN osm_objects o ON o.street_item = squares.item ${shapes}),
   square_areas AS (
-    SELECT s.record_id, ${objectRefSql('s')} AS ref, s.geom, NULL::text AS tag
+    SELECT s.record_id, ${objectRefSql('s')} AS ref, s.geom, s.tags, NULL::text AS tag
       FROM square_objects s
      WHERE ${isAreaSql('s')} AND ${squareGroundSql('s')}
        AND ST_DWithin(s.geom::geography, s.location::geography, ${params.reach}))`;
 }
 
-/** The areas of the relation `areas`, joined into one outline per record. */
+/**
+ * The areas of the relation `areas`, joined into one outline per record, with
+ * what its objects are called: for the members of a site relation the
+ * relation's own names, which name them together (ADR-0352).
+ */
 function joinedAreasSql(areas: string): string {
   return `SELECT areas.record_id, ST_Union(areas.geom) AS geom,
-         array_agg(DISTINCT areas.ref ORDER BY areas.ref) AS object_refs, min(areas.tag) AS tag_read
+         array_agg(DISTINCT areas.ref ORDER BY areas.ref) AS object_refs, min(areas.tag) AS tag_read,
+         osm_object_names(VARIADIC array_agg(areas.tags)) AS object_names
     FROM ${areas} areas
    GROUP BY areas.record_id`;
 }

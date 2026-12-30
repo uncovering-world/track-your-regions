@@ -424,7 +424,8 @@ function partOutlinesSql(scope: string): string {
   return `
   WITH ${partTiersSql(scope)}
   SELECT kept.record_id, ST_Union(kept.geom) AS geom,
-         array_agg(DISTINCT kept.ref ORDER BY kept.ref) AS object_refs, min(kept.tag) AS tag_read
+         array_agg(DISTINCT kept.ref ORDER BY kept.ref) AS object_refs, min(kept.tag) AS tag_read,
+         NULL::text[] AS object_names
     FROM kept
    GROUP BY kept.record_id`;
 }

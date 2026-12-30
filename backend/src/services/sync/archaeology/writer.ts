@@ -363,6 +363,8 @@ async function processSite(
     // The shape a reader sees drawn around the place, where OSM has one. Null
     // for a site mapped as a point, which is most of them.
     boundaryWkt: item.extentWkt,
+    // What the map calls that shape: one that carries the place's name says where the place stands (ADR-0352).
+    boundaryTags: item.extentTags,
     // The site door reads extents, so a site whose outline OSM no longer has
     // loses the one this source drew (ADR-0146, #1968).
     readsExtents: true,

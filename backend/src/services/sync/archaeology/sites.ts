@@ -119,6 +119,8 @@ export interface SiteCandidate {
   };
   /** The extent's WKT in EPSG:4326, or null where OSM gave none. */
   extentWkt: string | null;
+  /** The extent's object's tags, for what the map calls it (`osm_object_names()`, ADR-0352); null where OSM gave no extent. */
+  extentTags: Record<string, string> | null;
   /**
    * What the card says: which signal carried in a row the tree did not vouch
    * for (#895), and the frame's reason where it asks one — a guide's mark, a
@@ -461,6 +463,7 @@ export function siteCandidateOf(
     classes: input.classes,
     osm: { ...verdict.osm, ...provenanceOf(objects, verdict.osm.object, readAt), ...extentProvenanceOf(objects, verdict.osm, readAt) },
     extentWkt: extent ? extent.wkt : null,
+    extentTags: extent ? extent.tags : null,
     ...(admissionWhy ? { why: admissionWhy } : {}),
   };
 }

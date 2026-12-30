@@ -49,7 +49,8 @@ export interface OsmObject {
  * The tags one question asks for.
  *
  * `name` is here because a refusal a curator reads is better for saying what
- * OSM calls the thing, and `natural` because a lake tagged `natural=water` is
+ * OSM calls the thing, and with `name:en` because an outline that carries the
+ * place's own name says where the place stands (ADR-0352), and `natural` because a lake tagged `natural=water` is
  * how the measurement told Lake Bled from a ruin. `amenity` and `building` say
  * a place is used today — a congregation, residents — which a dig tag on the
  * same item does not undo (#1352: Reims Cathedral, Lingaraja Temple). `museum`
@@ -62,7 +63,7 @@ export interface OsmObject {
  */
 export const OSM_TAG_KEYS = [
   'historic', 'place', 'archaeological_site', 'ruins', 'heritage',
-  'tourism', 'boundary', 'man_made', 'natural', 'name', 'amenity', 'building', 'museum', 'opening_hours',
+  'tourism', 'boundary', 'man_made', 'natural', 'name', 'name:en', 'amenity', 'building', 'museum', 'opening_hours',
 ] as const;
 
 /**
@@ -98,6 +99,11 @@ export interface DigTags {
 export interface OsmDigs {
   byItem: Map<string, OsmObject[]>;
   byArticle: Map<string, OsmObject[]>;
+}
+
+/** The name a tag's column goes by in a SPARQL answer, where a variable holds no colon: `name:en` is `name_en`. */
+export function tagColumn(key: string): string {
+  return key.replace(/[^a-z0-9_]/g, '_');
 }
 
 /** A tag value may be spliced into a query only if it is one. */
@@ -166,7 +172,7 @@ function typeOf(prefix: string | undefined): string | null {
  */
 function mergeTags(row: SparqlBinding, tags: Record<string, string>): void {
   for (const key of OSM_TAG_KEYS) {
-    const value = row[key]?.value;
+    const value = row[tagColumn(key)]?.value;
     if (value && tags[key] === undefined) tags[key] = value;
   }
 }
