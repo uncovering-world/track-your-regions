@@ -11,7 +11,7 @@
  * their own read takes a year.
  */
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Box, Button, ListItemIcon, ListItemText, Menu, MenuItem, TextField, Tooltip } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
@@ -19,7 +19,8 @@ import CheckIcon from '@mui/icons-material/Check';
 import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 import { isListYear, thisListYear } from '@tyr/shared/visits';
-import { showYear, useGivenYears, usePastYear } from './pastYear';
+import { useMenuField } from '../../hooks/useMenuField';
+import { chooseYear, takeYearChosen, useGivenYears, usePastYear } from './pastYear';
 import { placeInSentence } from '@tyr/shared/commemorates';
 
 /** What the strip's ⓘ says while a past year is set. */
@@ -32,14 +33,25 @@ export function PastYearControl() {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const [asking, setAsking] = useState(false);
   const [typed, setTyped] = useState('');
+  const { field, takeFocus } = useMenuField();
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    // The list is read for a while, and the reader may have gone on to another field by then.
+    if (takeYearChosen() && document.activeElement === document.body) button.current?.focus();
+  }, [year]);
   const thisYear = thisListYear();
   const typedYear = Number(typed);
   const typedValid = typed.trim() !== '' && isListYear(typedYear);
 
+  /** The field goes, and the focus in it would go to nothing. */
+  const stopAsking = () => {
+    if (asking) button.current?.focus();
+    setAsking(false);
+  };
   const choose = (next: number | null) => {
     setAnchor(null);
-    setAsking(false);
-    showYear(next);
+    stopAsking();
+    chooseYear(next);
   };
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -56,6 +68,7 @@ export function PastYearControl() {
     >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
         <Button
+          ref={button}
           size="small"
           color="inherit"
           variant={year === null ? 'text' : 'outlined'}
@@ -88,7 +101,7 @@ export function PastYearControl() {
             <ListItemText primary={entry.year} secondary={`The year you gave for ${placeInSentence(entry.label)}`} />
           </MenuItem>
         ))}
-        <MenuItem onClick={() => { setAnchor(null); setTyped(''); setAsking(true); }}>
+        <MenuItem onClick={() => { setAnchor(null); setTyped(''); setAsking(true); takeFocus(); }}>
           <ListItemIcon />
           <ListItemText>Another year…</ListItemText>
         </MenuItem>
@@ -100,14 +113,14 @@ export function PastYearControl() {
             label="Year"
             value={typed}
             onChange={event => setTyped(event.target.value.replace(/\D/g, '').slice(0, 4))}
-            autoFocus
+            inputRef={field}
             slotProps={{ htmlInput: { inputMode: 'numeric' } }}
             helperText={`From ${FIRST_VISIT_YEAR} to ${thisYear}`}
             error={typed.length === 4 && !typedValid}
             sx={{ width: 120 }}
           />
           <Button type="submit" size="small" variant="contained" disabled={!typedValid} sx={{ mt: 0.5 }}>Show</Button>
-          <Button size="small" onClick={() => setAsking(false)} sx={{ mt: 0.5 }}>Cancel</Button>
+          <Button size="small" onClick={stopAsking} sx={{ mt: 0.5 }}>Cancel</Button>
         </Box>
       )}
     </Box>

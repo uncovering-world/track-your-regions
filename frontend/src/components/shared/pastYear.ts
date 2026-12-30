@@ -20,7 +20,7 @@
  * `answerYearOffer`).
  */
 
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import type { CurrentOffer } from './trips/offerRuntime';
 import { isListYear, thisListYear } from '@tyr/shared/visits';
 
@@ -104,6 +104,7 @@ export function answerYearOffer(year: number): void {
 
 /** Forget the year and what was given: a change of who is signed in. */
 export function forgetPastYear(): void {
+  isJustChosen = false;
   if (state !== TODAY) set(TODAY);
 }
 
@@ -121,4 +122,27 @@ export function useGivenYears(): readonly GivenYear[] {
 export function useYearOffered(year: number | null): boolean {
   return useSyncExternalStore(subscribe, () =>
     year !== null && isPastYear(year) && state.year !== year && !state.answered.has(year));
+}
+
+let isJustChosen = false;
+
+/** A year chosen on the control itself: the list is read anew, and the control that comes with it takes the focus. */
+export function chooseYear(year: number | null): void {
+  isJustChosen = year !== state.year;
+  showYear(year);
+}
+
+/** Whether the control was used to choose the year on screen, told once. */
+export function takeYearChosen(): boolean {
+  const was = isJustChosen;
+  isJustChosen = false;
+  return was;
+}
+
+/** Whether the control stands over the list: asked for, reading a past year, or just used to go back to today. */
+export function usePastYearShown(): [boolean, () => void] {
+  const year = usePastYear();
+  const [isShown, setIsShown] = useState(() => isJustChosen);
+  if (year !== null && !isShown) setIsShown(true);
+  return [isShown || year !== null, () => setIsShown(true)];
 }

@@ -15,7 +15,8 @@ import type { KindTypeEntry } from '../../utils/kindTypeIndex';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { ChoiceMenu } from '../shared/ChoiceMenu';
 import { PastYearControl } from '../shared/PastYearControl';
-import { usePastYear } from '../shared/pastYear';
+import { usePastYearShown } from '../shared/pastYear';
+import { useMenuField } from '../../hooks/useMenuField';
 
 interface PlaceFiltersProps {
   /** The curator's way to add a place here; absent for everybody else. */
@@ -44,9 +45,9 @@ export const PlaceFilters = memo(function PlaceFilters({ onAdd }: PlaceFiltersPr
   // A list that ends early holds some of a kind, and the region's own counts say how many there are.
   const [asksCounts, setAsksCounts] = useState(false);
   const held = useKindsOfRegion(selectedRegion, allKindsCut && asksCounts);
-  const year = usePastYear();
   const [typing, setTyping] = useState(placeFilter.name !== '');
-  const [asksYear, setAsksYear] = useState(false);
+  const { field: nameField, takeFocus } = useMenuField();
+  const [isYearShown, askYear] = usePastYearShown();
 
   const kinds = [...kindTypeIndex].filter(([name]) => name !== '');
   const chosen = kinds.find(([, entry]) => entry.kindId === placeFilter.kindId);
@@ -92,8 +93,8 @@ export const PlaceFilters = memo(function PlaceFilters({ onAdd }: PlaceFiltersPr
           icon={<Badge variant="dot" color="primary" invisible={!placeFilter.onlyNew}><TuneIcon fontSize="small" /></Badge>}
           options={[
             ...(hasNew ? [{ key: 'new', label: 'Only what is new', on: placeFilter.onlyNew, pick: () => setPlaceFilter({ onlyNew: !placeFilter.onlyNew }) }] : []),
-            { key: 'name', label: 'Find by name', pick: () => setTyping(true) },
-            ...(isAuthenticated ? [{ key: 'year', label: 'As of a past year', pick: () => setAsksYear(true) }] : []),
+            { key: 'name', label: 'Find by name', pick: () => { setTyping(true); takeFocus(); } },
+            ...(isAuthenticated ? [{ key: 'year', label: 'As of a past year', pick: askYear }] : []),
           ]}
           last={onAdd && { key: 'add', label: 'Add a place', pick: onAdd }}
         />
@@ -102,7 +103,7 @@ export const PlaceFilters = memo(function PlaceFilters({ onAdd }: PlaceFiltersPr
         <TextField
           size="small"
           fullWidth
-          autoFocus
+          inputRef={nameField}
           placeholder="Find by name"
           value={placeFilter.name}
           onChange={event => setPlaceFilter({ name: event.target.value })}
@@ -121,7 +122,7 @@ export const PlaceFilters = memo(function PlaceFilters({ onAdd }: PlaceFiltersPr
           }}
         />
       )}
-      {isAuthenticated && (asksYear || year !== null) && <Box sx={{ mt: 1 }}><PastYearControl /></Box>}
+      {isAuthenticated && isYearShown && <Box sx={{ mt: 1 }}><PastYearControl /></Box>}
     </>
   );
 });

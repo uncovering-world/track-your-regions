@@ -9,7 +9,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { PastYearControl, pastYearInfo } from './PastYearControl';
 import { thisListYear } from '@tyr/shared/visits';
-import { answerYearOffer, forgetPastYear, isPastYear, noteGivenYear, showYear, usePastYear, useYearOffered } from './pastYear';
+import { answerYearOffer, chooseYear, forgetPastYear, isPastYear, noteGivenYear, showYear, usePastYear, usePastYearShown, useYearOffered } from './pastYear';
 import { forgetTraveller } from './visitRemovals';
 
 afterEach(() => act(() => forgetPastYear()));
@@ -70,8 +70,12 @@ describe('Places as of', () => {
 
   it('takes another year from the field, refusing one outside 1900 to this year, and goes back to today', () => {
     render(<PastYearControl />);
-    fireEvent.click(screen.getByRole('button', { name: /Places as of/ }));
+    const button = screen.getByRole('button', { name: /Places as of/ });
+    button.focus();
+    fireEvent.click(button);
     fireEvent.click(screen.getByRole('menuitem', { name: 'Another year…' }));
+    // The menu gives the focus back to its button as it closes; the digits belong to the field.
+    expect(screen.getByRole('textbox', { name: 'Year' })).toHaveFocus();
     const field = screen.getByLabelText('Year');
     expect(screen.getByText(`From 1900 to ${thisListYear()}`)).toBeTruthy();
     fireEvent.change(field, { target: { value: '1899' } });
@@ -79,6 +83,7 @@ describe('Places as of', () => {
     fireEvent.change(field, { target: { value: '1960' } });
     fireEvent.click(screen.getByRole('button', { name: 'Show' }));
     expect(screen.queryByLabelText('Year')).toBeNull();
+    expect(button).toHaveFocus();
     expect(screen.getByRole('button', { name: /Places as of/ }).textContent).toBe('Places as of: 1960');
     fireEvent.click(screen.getByRole('button', { name: 'Back to today' }));
     expect(screen.getByRole('button', { name: /Places as of/ }).textContent).toBe('Places as of: Today');
@@ -91,5 +96,33 @@ describe('Places as of', () => {
     fireEvent.change(screen.getByLabelText('Year'), { target: { value: '1960' } });
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(screen.getByRole('button', { name: /Places as of/ }).textContent).toBe('Places as of: Today');
+  });
+
+  it('keeps the focus, and stays, when the list is read anew for another year and for today again', () => {
+    const List = () => (usePastYearShown()[0] ? <PastYearControl /> : null);
+    // A list read anew is a new list: what stood over the old one goes with it.
+    const Region = () => { const year = usePastYear(); return <List key={year ?? 'today'} />; };
+    act(() => { noteGivenYear(1980, 'Chavín'); showYear(1975); });
+    render(<Region />);
+    const control = () => screen.getByRole('button', { name: /Places as of/ });
+    fireEvent.click(control());
+    fireEvent.click(screen.getByRole('menuitem', { name: /1980/ }));
+    expect(control()).toHaveTextContent('Places as of: 1980');
+    expect(control()).toHaveFocus();
+    fireEvent.click(screen.getByRole('button', { name: 'Back to today' }));
+    expect(control()).toHaveTextContent('Places as of: Today');
+    expect(control()).toHaveFocus();
+  });
+
+  it('leaves the focus where the reader took it while the list was read', () => {
+    act(() => { noteGivenYear(1980, 'Chavín'); });
+    const { unmount } = render(<PastYearControl />);
+    fireEvent.click(screen.getByRole('button', { name: /Places as of/ }));
+    // The list goes while the year is read, and the control with it.
+    act(() => { chooseYear(1980); unmount(); });
+    render(<input aria-label="Search" />);
+    screen.getByRole('textbox', { name: 'Search' }).focus();
+    render(<PastYearControl />);
+    expect(screen.getByRole('textbox', { name: 'Search' })).toHaveFocus();
   });
 });
