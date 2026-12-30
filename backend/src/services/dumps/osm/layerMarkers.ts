@@ -17,12 +17,12 @@
 
 import { createReadStream } from 'node:fs';
 import { join } from 'node:path';
-import { createInterface } from 'node:readline';
 import { readFamousPeople } from '../../famousPeople/people.js';
 import { addressOf, type MapObject, type MarkerAddress, type Position, type Surroundings } from '../../sync/lifeMarkers/address.js';
 import { replaceMarkerAddresses } from '../../sync/lifeMarkers/addressStore.js';
 import { readLifeMarkers } from '../../sync/lifeMarkers/candidates.js';
 import type { ReadOptions } from '../read.js';
+import { streamLines } from '../streamLines.js';
 import { areaNear, extractArea, type Reach } from './layerArea.js';
 import { STREET_HIGHWAYS } from './layerStreets.js';
 import { OSMIUM, runTool } from './tools.js';
@@ -165,7 +165,7 @@ export async function surroundingsIn(path: string, markers: readonly MarkerPoint
     objects: { marker: null as MapObject | null, buildings: [] as MapObject[], addressPoints: [] as MapObject[], streets: [] as MapObject[] },
   }));
   const byRef = new Map(around.map(marker => [marker.ref, marker]));
-  for await (const line of createInterface({ input: createReadStream(path), crlfDelay: Infinity })) {
+  for await (const line of streamLines(createReadStream(path))) {
     if (line === '') continue;
     const feature = JSON.parse(line) as ExportedFeature;
     const part = partOf(feature);

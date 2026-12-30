@@ -15,8 +15,8 @@
 
 import { createReadStream } from 'node:fs';
 import { type FileHandle, open, rm, stat, truncate } from 'node:fs/promises';
-import { createInterface } from 'node:readline';
 import { createGunzip, gzipSync } from 'node:zlib';
+import { streamLines } from '../streamLines.js';
 import { storableText, SUBSET_LANGUAGES } from './compactEntity.js';
 
 export interface Terms {
@@ -100,8 +100,8 @@ export class TermsSpool {
     if ((await stat(this.path)).size === 0) return;
     const file = createReadStream(this.path);
     if (onBytes) file.on('data', () => onBytes(file.bytesRead));
-    const lines = createInterface({ input: file.pipe(createGunzip()), crlfDelay: Infinity });
-    for await (const line of lines) if (line) yield JSON.parse(line) as Terms;
+    // A label may hold U+2028, which `JSON.stringify` writes as it is.
+    for await (const line of streamLines(file.pipe(createGunzip()))) if (line) yield JSON.parse(line) as Terms;
   }
 
   async remove(): Promise<void> {

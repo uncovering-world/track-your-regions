@@ -32,4 +32,16 @@ describe('the terms spool (#2077)', () => {
     await spool.write({ id: 'Q311243', terms: { de: ['Der Wanderer über dem Nebelmeer', null] } });
     expect((await readAll(spool)).map(terms => terms.id)).toEqual(['Q762', 'Q311243']);
   });
+
+  it('reads a label that holds a line or a paragraph separator', async () => {
+    dir = await mkdtemp(join(tmpdir(), 'terms-spool-'));
+    const spool = new TermsSpool(join(dir, 'cut.terms.gz'));
+    await spool.open();
+    const terms: Terms[] = [
+      { id: 'Q939850010', terms: { nl: ['wetenschappelijk\u2028artikel', 'gepubliceerd\u2029in 2005'] } },
+      { id: 'Q762', terms: { fr: ['Léonard de Vinci', null] } },
+    ];
+    for (const one of terms) await spool.write(one);
+    expect(await readAll(spool)).toEqual(terms);
+  });
 });
