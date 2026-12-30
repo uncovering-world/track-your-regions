@@ -1,26 +1,29 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { Box, Button, Link, Menu, MenuItem, Typography } from '@mui/material';
 import type { RegionWork } from '../../api/experiences';
 import { useAuth } from '../../hooks/useAuth';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useExperienceContext } from '../../hooks/useExperienceContext';
 import { useHoverActions } from '../../hooks/useHoverContext';
-import { useRegionWorks } from '../../hooks/useRegionWorks';
 import { useViewedTreasures, useVisitWritePending } from '../../hooks/useVisitedExperiences';
 import { LazyWorkDialog } from '../ExperienceList/LazyWorkDialog';
+import { ListScope } from '../ExperienceList/ListScope';
+import { useReading } from '../ExperienceList/useReading';
 import { WorkRow, WorkTile } from '../ExperienceList/WorkTile';
 import { ChoiceMenu } from '../shared/ChoiceMenu';
 import { LazyVisitRemovedLine } from '../shared/lazyVisitTrips';
 import { LoadingSpinner } from '../shared/LoadingSpinner';
 import { mayDraw, PictureWall } from '../shared/PictureWall';
 import { WorkSearch } from '../shared/WorkSearch';
+import { useWorksInView } from './useWorksInView';
 
 /**
  * The works a traveller can see in the region, from every place that shows one (ADR-0314): the famous
- * ones first, by their pictures, each with the place it is in. The map draws those places.
+ * ones first, by their pictures, each with the place it is in. The map draws those places, and the list
+ * holds what those on it show, or every work of the region once asked.
  */
 export function WorksTab() {
-  const { regionId, setSelectedExperienceId, experiencesLoading, getExperienceById } = useExperienceContext();
+  const { regionId, selectedExperienceId, setSelectedExperienceId, experiencesLoading, getExperienceById } = useExperienceContext();
   const { isAuthenticated } = useAuth();
   const { viewedIds, markViewed, unmarkViewed } = useViewedTreasures();
   const waits = useVisitWritePending();
@@ -29,13 +32,27 @@ export function WorksTab() {
   const [chosen, setChosen] = useState<{ regionId: number | null; venueId: number | null }>({ regionId, venueId: null });
   const venueId = chosen.regionId === regionId ? chosen.venueId : null;
   const search = useDebouncedValue(typed.trim(), 250);
-  const read = useRegionWorks(regionId, { venueId, search });
-  const { works, total, famous, venues } = read;
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const { isReading, stop, scroll, on } = useReading(scrollRef);
+  // An open place lies over the works, which are kept for whoever comes back to them.
+  const inView = useWorksInView(regionId, { venueId, search }, isReading || selectedExperienceId !== null);
+  const { read, waiting, catchUp, followsMap } = inView;
+  const { works, total, famous, regionTotal, venues } = read;
   const [openId, setOpenId] = useState<number | null>(null);
   const [asks, setAsks] = useState<{ work: RegionWork; at: HTMLElement } | null>(null);
 
-  const scrollRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { scrollRef.current?.scrollTo({ top: 0 }); }, [regionId, venueId, search]);
+  const startOver = useCallback(() => {
+    stop();
+    catchUp();
+    scrollRef.current?.scrollTo({ top: 0 });
+  }, [stop, catchUp]);
+  useEffect(() => { startOver(); }, [regionId, venueId, search, startOver]);
+  const { isAway, look } = useIsAway(scrollRef, works, waiting?.venueIds);
+  const onScroll = () => {
+    if (scroll()) catchUp();
+    look();
+  };
+  const toList = () => scrollRef.current?.focus({ preventScroll: true });
 
   const tick = useCallback((work: RegionWork, at: HTMLElement) => {
     if (viewedIds.has(work.id)) unmarkViewed(work.id);
@@ -59,7 +76,7 @@ export function WorksTab() {
   const offMap = experiencesLoading ? 0 : venues.filter(venue => getExperienceById(venue.id) === undefined).length;
   const venueName = venues.find(venue => venue.id === venueId)?.name;
 
-  if (read.isLoading) return <LoadingSpinner size={24} />;
+  if (read.isPending && !read.isError) return <LoadingSpinner size={24} />;
   if (read.isError && works.length === 0) {
     return (
       <Box sx={{ px: { xs: 2, sm: 3 }, py: 2 }}>
@@ -73,26 +90,40 @@ export function WorksTab() {
   }
   return (
     <>
-      <Box role="group" aria-label="Which works to list" sx={{ flexShrink: 0, display: 'flex', gap: 1, px: { xs: 2, sm: 3 }, py: 1.5 }}>
-        <WorkSearch value={typed} onChange={setTyped} sx={{ flex: '1 1 0', minWidth: 0 }} />
-        {venues.length > 1 && (
-          <ChoiceMenu
-            label={venueName ?? 'Every place'}
-            sx={{ flex: '0 1 auto', minWidth: 0, maxWidth: '50%' }}
-            options={[
-              { key: 'every', label: 'Every place', on: venueId === null, pick: () => setChosen({ regionId, venueId: null }) },
-              ...venues.map(venue => ({
-                key: String(venue.id), label: venue.name, count: venue.works, on: venue.id === venueId, pick: () => setChosen({ regionId, venueId: venue.id }),
-              })),
-            ]}
-          />
-        )}
-      </Box>
-      <Box ref={scrollRef} sx={{ flex: 1, minHeight: 0, overflowY: 'auto', px: { xs: 2, sm: 3 }, pb: 3 }}>
-        <Box sx={{ mb: 1.5, color: 'text.secondary' }}>
-          <Typography aria-live="polite">{countWords(total, famous, venueId !== null || search !== '')}</Typography>
-          {offMap > 0 && <Typography variant="body2">{offMapWords(offMap, venues.length)}</Typography>}
+      <Box role="group" aria-label="Which works to list" sx={{ flexShrink: 0, px: { xs: 2, sm: 3 }, py: 1.5 }}>
+        <Box sx={{ display: 'flex', gap: 1 }}>
+          <WorkSearch value={typed} onChange={setTyped} sx={{ flex: '1 1 0', minWidth: 0 }} />
+          {venues.length > 1 && (
+            <ChoiceMenu
+              label={venueName ?? 'Every place'}
+              sx={{ flex: '0 1 auto', minWidth: 0, maxWidth: '50%' }}
+              options={[
+                { key: 'every', label: 'Every place', on: venueId === null, pick: () => setChosen({ regionId, venueId: null }) },
+                ...venues.map(venue => ({
+                  key: String(venue.id), label: venue.name, count: venue.works, on: venue.id === venueId, pick: () => setChosen({ regionId, venueId: venue.id }),
+                })),
+              ]}
+            />
+          )}
         </Box>
+        <ListScope
+          of="work" listed={total} total={regionTotal} points={null} isCut={false} hidesFolded={false}
+          followsMap={followsMap} withFarIslands={inView.withFarIslands} onToggle={inView.toggleFollowsMap}
+          waiting={waiting && {
+            onMap: waiting.onMap,
+            isAway,
+            // The button pressed is gone with the wait, so the keyboard goes to the list.
+            onCatchUp: () => { startOver(); toList(); },
+            onGoBack: () => { inView.goBack(); toList(); },
+          }}
+        />
+      </Box>
+      <Box
+        ref={scrollRef} tabIndex={-1} onScroll={onScroll} {...on}
+        sx={{ flex: 1, minHeight: 0, overflowY: 'auto', outline: 'none', px: { xs: 2, sm: 3 }, pt: 0.5, pb: 3 }}
+      >
+        {total === 0 && <Typography color="text.secondary" sx={{ py: 2 }}>{nothingWords(regionTotal, search)}</Typography>}
+        {offMap > 0 && <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>{offMapWords(offMap, venues.length)}</Typography>}
         {parts.map(({ heading, pictured, named }, at) => (
           <Box component="section" key={heading ?? 'all'} aria-label={heading} sx={{ mt: at === 0 ? 0 : 2 }}>
             {heading && <Typography variant="h6" component="h3" sx={{ mb: 1 }}>{heading}</Typography>}
@@ -144,12 +175,31 @@ export function WorksTab() {
   );
 }
 
-/** Over the whole of a region's works the tab and the headings have already said how many. */
-function countWords(total: number, famous: number, narrowed: boolean): string | null {
-  if (total === 0) return 'No work here is called that.';
-  if (total === 1) return '1 work';
-  if (famous > 0 && famous < total) return narrowed ? `${total.toLocaleString()} works` : null;
-  return `${total.toLocaleString()} works, the best known first`;
+/** Why nothing is listed, under the line that offers every work the region has of those asked for. */
+function nothingWords(inRegion: number, search: string): string {
+  if (inRegion > 0) return 'No place on the map shows these works.';
+  return search === '' ? 'No work is listed here.' : 'No work here is called that.';
+}
+
+/** Whether every work on screen in the list is shown only at places the map has left, read again as the list is scrolled. */
+function useIsAway(scrollRef: RefObject<HTMLElement | null>, works: readonly RegionWork[], venueIds: ReadonlySet<number> | undefined) {
+  const [isAway, setIsAway] = useState(false);
+  const look = useCallback(() => {
+    const list = scrollRef.current;
+    if (!list || !venueIds) return;
+    const { top, bottom } = list.getBoundingClientRect();
+    // `data-work` is on the name; what is looked at is the whole tile, its picture first.
+    const onScreen = new Set([...list.querySelectorAll<HTMLElement>('[data-work]')]
+      .filter((each) => {
+        const tile = (each.parentElement ?? each).getBoundingClientRect();
+        return tile.bottom > top && tile.top < bottom;
+      })
+      .map(each => Number(each.dataset.work)));
+    const seen = works.filter(work => onScreen.has(work.id));
+    setIsAway(seen.length > 0 && !seen.some(work => work.shown_at.some(place => venueIds.has(place.id))));
+  }, [scrollRef, works, venueIds]);
+  useEffect(look, [look]);
+  return { isAway: isAway && venueIds !== undefined, look };
 }
 
 interface WorksPart { heading?: string; pictured: RegionWork[]; named: RegionWork[] }
