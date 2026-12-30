@@ -207,4 +207,4 @@ jobs:
           gh release view "$name" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
             gh release create "$name" names.mbtiles --repo "$GITHUB_REPOSITORY" \
               --target "$GITHUB_SHA" --latest=false --title "Names of water, land and towns on the map ($name)" \
-              --notes "Names of seas, rivers, lakes, mountains, deserts and towns for the map, worked out by martin/names/. Made from Natural Earth (public domain). Some towns are spelled as OpenStreetMap spells them (© OpenStreetMap contributors, ODbL)."
+              --notes "Names of seas, rivers, lakes, mountains, deserts and towns for the map, worked out by martin/names/. Made from Natural Earth (public domain) and, for some towns, Wikidata (CC0). Some towns are spelled as OpenStreetMap spells them (© OpenStreetMap contributors, ODbL)."
