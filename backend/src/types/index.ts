@@ -339,6 +339,10 @@ export const createManualExperienceBodySchema = z.object({
   address: typedAddress.optional().describe("The place's address, one line with no town."),
   reasonCode: additionReasonSchema,
   note: z.string().max(1000).optional().describe('The curator\'s words beside the reason, kept in the log entry.'),
+  museumOfCast: z.object({
+    castId: bodyRowIdSchema,
+    item: z.string().regex(/^Q[1-9]\d{0,11}$/).describe('The museum\'s Wikidata item, which it is filed under.'),
+  }).optional().describe('The cast this museum holds: it becomes the museum\'s work and gives up its pin (ADR-0355).'),
 }).refine(offNullIsland, NULL_ISLAND_REFUSAL);
 
 export const idAndRegionIdParamSchema = z.object({

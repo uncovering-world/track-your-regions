@@ -60,6 +60,9 @@
  *   when it began. Outside the order's statement, then, but not outside the
  *   token: `insertCuratedExperience` hands back the token for that row lock,
  *   and the point insert that follows spends it like every other point write.
+ *   With `museumOfCast` it writes existing places too, and takes the pairing
+ *   key, the works' locks and their casts' first (`lockCastsWorks`,
+ *   `castMuseum.ts`), as the cast writer does.
  * - Missing detection's mark (`flagMissingExperiences`), the picture repair's
  *   removal (`clearUnshowablePicture`) and the lines read from
  *   the OpenStreetMap layer (`writeLines`, `pathWriter.ts`) each write
@@ -134,7 +137,10 @@
  *   its place's keys, and its wholes', inside the writer's transaction. `createManualExperience` takes only its
  *   new place's key, which another place's refresh may hold; it can wait for
  *   it and never be half of a cycle, since nothing waits for a place that did
- *   not exist. The site's run (`writeExperienceLocations`) is the longest such
+ *   not exist. With `museumOfCast` it holds the keys of the works and their
+ *   casts by then, so its new place's key comes out of order and can close a
+ *   cycle: the database ends one of the two, and a curator whose save it was is
+ *   told to try again (`castMuseumRefusal`). The site's run (`writeExperienceLocations`) is the longest such
  *   transaction, and after its point writes it names each part for its point,
  *   writing the parts' `experiences` rows (`followTheirRecords`); a curator
  *   holding a part and writing its point asks for the site's key. So the run
@@ -304,7 +310,7 @@ export const VIEW_TREE_LOCK = 2833;
  * its take-back, a no to lying within), the writers that take region keys
  * before they write a record in a whole (a curator's word on a part, a list
  * line moved, a merge and its undo, a separation, the World Heritage line
- * writer, the cast writer). A pair's own advisory key (`merge_proposal:<id>`)
+ * writer, the cast writer, a cast's museum added by hand). A pair's own advisory key (`merge_proposal:<id>`)
  * comes before it where a writer takes one: the drain never waits on that
  * key (`pg_try_advisory_xact_lock`), and an answer holds it as a session lock
  * across two transactions, so a take-back that held the shared key while it

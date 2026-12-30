@@ -23,7 +23,7 @@
 import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from './index.js';
 import { claimedSql } from './claims.js';
-import { holdPairingShared, lockExperience, lockPartsAndRegionKeys } from './experienceWriter.js';
+import { holdPairingShared, lockExperience, lockPartsAndRegionKeys, type LockedExperience } from './experienceWriter.js';
 import { reopenDropped } from './listingWriter.js';
 import { MEMBERSHIPS, placeHoldsKindSql } from './membership.js';
 
@@ -189,6 +189,20 @@ async function insertCast(
     [placeId, run.sourceId, workId, cast.key, cast.name, cast.lon, cast.lat, run.syncLogId],
   );
   return { placeId, created };
+}
+
+/**
+ * End the listing of the cast `castId` in the work `work` holds the lock of,
+ * whichever source's record states it: a curator added the museum it stands at,
+ * whose work it now is (ADR-0355). Answers the keys of the records ended, none
+ * where the cast had left already.
+ */
+export async function endCast(client: PoolClient, work: LockedExperience, castId: number): Promise<string[]> {
+  const { rows } = await client.query<{ key: string }>(
+    `UPDATE ${MEMBERSHIPS} SET missing_since = NOW(), updated_at = NOW()
+      WHERE whole_id = $1 AND experience_id = $2 AND part_role = 'copy' AND missing_since IS NULL
+      RETURNING external_id AS key`, [work.id, castId]);
+  return rows.map(row => row.key);
 }
 
 /**

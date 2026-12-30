@@ -1,13 +1,25 @@
 /** A curator adds a work to a place by hand (#3741), mounted at /api/experiences with the curation routes (ADR-0071). */
 
 import { defineRoute } from '../api/route.js';
+import { CastMuseum } from '../api/responses/castMuseum.js';
 import { WorkAdded, WorkCandidates, WorkItemFacts } from '../api/responses/workAddition.js';
+import { getCastMuseum } from '../controllers/experience/castMuseum.js';
 import { addWork, getWorkItemFacts, searchWorksToAdd } from '../controllers/experience/workAddition.js';
 import { authenticatedLimiter, searchLimiter } from '../middleware/rateLimiter.js';
 import { idParamSchema } from '../types/index.js';
-import { addWorkBodySchema, workItemFactsParamsSchema, workSearchQuerySchema } from '../types/workSchemas.js';
+import { addWorkBodySchema, castMuseumQuerySchema, workItemFactsParamsSchema, workSearchQuerySchema } from '../types/workSchemas.js';
 
 export const experienceWorkRoutes = [
+  // One question to the Wikidata query service, on a curator's press.
+  defineRoute({
+    method: 'get', path: '/:id/cast-museum', access: 'curator', cache: 'no-store', limiter: searchLimiter,
+    summary: 'Read which museum a cast of a work stands at, to add that museum from the cast',
+    params: idParamSchema,
+    query: castMuseumQuerySchema,
+    scope: ({ query }) => ({ worldViewId: query.worldViewId }),
+    response: CastMuseum,
+    handler: getCastMuseum,
+  }),
   // Wikidata is asked several times (its search, the items found, their classes) as the curator types, so held to the search ceiling.
   defineRoute({
     method: 'get', path: '/:id/works/search', access: 'curator', cache: 'no-store', limiter: searchLimiter,

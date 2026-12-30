@@ -7,7 +7,7 @@ import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { ManualExperienceCreated } from '../../api/responses/curation.js';
 import { pool } from '../../db/index.js';
-import { badRequest, createError } from '../../middleware/errorHandler.js';
+import { badRequest, createError, failure } from '../../middleware/errorHandler.js';
 import type { createManualExperienceBodySchema } from '../../types/index.js';
 import { checkCuratorScope } from '../../middleware/auth.js';
 import { creditOfChosen } from '../../services/sync/commonsCredits.js';
@@ -22,6 +22,8 @@ import { logCurationAct } from '../../db/curationLogWriter.js';
 import type { CurationReasonCode } from '@tyr/shared/curationLog';
 import { refusalFor } from './curatedUrlRefusal.js';
 import { shareViewTrees } from '../../db/regionWriter.js';
+import { moveCastVisits } from '../../db/visitWriter.js';
+import { hangCast, lockCastsWorks, museumHeld, readCastToHang, type CastToHang } from './castMuseum.js';
 
 interface CreateManualBody {
   name?: unknown;
@@ -36,6 +38,7 @@ interface CreateManualBody {
   websiteUrl?: unknown;
   wikipediaUrl?: unknown;
   address?: string;
+  museumOfCast?: { castId: number; item: string };
   reasonCode?: CurationReasonCode;
   note?: string;
 }
@@ -69,6 +72,16 @@ function writtenFields(body: CreateManualBody): string[] {
   ];
 }
 
+/** The works a cast's museum took, with the cast's keys in each. */
+type HungCasts = Awaited<ReturnType<typeof hangCast>>;
+
+/** What a failed save of a cast's museum is to its curator: a museum added meanwhile, or a writer it met halfway (`db/locks.ts`). */
+function castMuseumRefusal(error: unknown): unknown {
+  const { code } = error as { code?: string };
+  if (code === '23505') return museumHeld();
+  return code === '40P01' ? failure('Another change of these places got in the way. Try again.', 409) : error;
+}
+
 /**
  * Insert the rows a hand-made experience needs: the experience itself, its
  * membership, its one location, its region link (a curator's manual row, which
@@ -88,8 +101,12 @@ async function insertManualExperience(
   userId: number,
   sourceId: number,
   imageCredit: ImageCredit | null,
-): Promise<{ experienceId: number; externalId: string }> {
-  const externalId = `curator-${userId}-${Date.now()}`;
+  cast: CastToHang | null,
+): Promise<{ experienceId: number; externalId: string; casts: HungCasts }> {
+  // The museum of a cast is filed under its item, by which a run knows it for the cast's holder (ADR-0355).
+  const externalId = body.museumOfCast?.item ?? `curator-${userId}-${Date.now()}`;
+  // Before the first row: the order the run takes them in (`db/locks.ts`).
+  const castsWorks = cast && await lockCastsWorks(client, cast);
 
   const metadataObj: Record<string, unknown> = {};
   if (body.websiteUrl) metadataObj.website = body.websiteUrl as string;
@@ -138,13 +155,15 @@ async function insertManualExperience(
     details: { name: body.name, type: body.type, sourceId, ...(body.note ? { note: body.note } : {}) },
   });
 
-  return { experienceId, externalId };
+  const casts = cast && castsWorks
+    ? await hangCast(client, cast, castsWorks, { lock: created, membership, sourceId }, userId) : [];
+  return { experienceId, externalId, casts };
 }
 
 /**
  * Create a new manual experience
  * POST /api/experiences
- * Body: { name, description?, type?, longitude, latitude, imageUrl?, tags?, regionId, kindId, websiteUrl?, wikipediaUrl?, address? }
+ * Body: { name, description?, type?, longitude, latitude, imageUrl?, tags?, regionId, kindId, websiteUrl?, wikipediaUrl?, address?, museumOfCast? }
  */
 export async function createManualExperience(
   { body, caller }: { body: z.output<typeof createManualExperienceBodySchema>; caller: Express.User },
@@ -191,21 +210,29 @@ export async function createManualExperience(
   // fail, or wait, because a metadata endpoint is slow.
   const imageCredit = await creditOfChosen(body.imageUrl as string | undefined);
 
+  const cast = body.museumOfCast ? await readCastToHang(body.museumOfCast, body.kindId, caller) : null;
+
   // Pin all five inserts (experience, location, region link, location-region
   // link, curation log) to a single client so they form a real transaction.
   const client = await pool.connect();
-  let created: { experienceId: number; externalId: string };
+  let created: { experienceId: number; externalId: string; casts: HungCasts };
   try {
     await client.query('BEGIN');
     // Every view's tree before the new place's key and its hand placement (db/locks.ts, #2833).
     await shareViewTrees(client);
-    created = await insertManualExperience(client, body, userId, sourceId, imageCredit);
+    created = await insertManualExperience(client, body, userId, sourceId, imageCredit, cast);
     await client.query('COMMIT');
   } catch (error) {
     await client.query('ROLLBACK');
-    throw error;
+    throw cast ? castMuseumRefusal(error) : error;
   } finally {
     client.release();
+  }
+  // A traveller who ticked the cast at its pin has seen the museum's work, now that the pin is gone.
+  // The museum stands whatever this answers, and the next run moves what is left.
+  for (const { workItem, keys } of created.casts) {
+    await moveCastVisits(workItem, keys, created.experienceId)
+      .catch((error: unknown) => console.error('Cast museum error: visits not moved', error));
   }
   // After the transaction rather than inside it: a body that fails its schema is
   // `respond()`'s named 500 about a write that has committed, not a ROLLBACK
