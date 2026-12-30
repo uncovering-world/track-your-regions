@@ -23,3 +23,28 @@ describe('the names over the globe', () => {
     }
   });
 });
+
+describe('a name that has room only a zoom nearer', () => {
+  const layer = nameLayer('light', true);
+  // As MapLibre draws it: read at the whole zooms on either side, and carried from one to the other by the curve.
+  const shownAt = (zoom: number) => {
+    const read = createPropertyExpression(layer.paint!['text-opacity'], 'text-opacity', (latest.paint_symbol as Record<string, unknown>)['text-opacity'] as never);
+    if (read.result === 'error' || read.value.kind !== 'composite') throw new Error('not of the feature and the zoom');
+    const { value } = read;
+    const [from, to] = [5, 6].map(whole => value.evaluate({ zoom: whole }, { type: 'Feature', properties: { zoom: 5 }, geometry: [] } as never) as number);
+    return from + (to - from) * value.interpolationFactor(zoom, 5, 6);
+  };
+
+  it('is hardly seen while it would lie on the town it will clear, and is whole where it clears it', () => {
+    for (const zoom of [5, 5.3, 5.7]) expect(shownAt(zoom)).toBeLessThan(0.03);
+    expect(shownAt(5.85)).toBeLessThan(0.2);
+    expect(shownAt(6)).toBe(1);
+  });
+
+  it('takes room from the towns only once it is seen', () => {
+    const [, , before, ...steps] = layer.layout!['text-ignore-placement'] as unknown as [string, unknown, boolean, ...(number | boolean)[]];
+    const isUnseen = (zoom: number) => steps.reduce<boolean>((now, at, i) => (i % 2 === 0 && zoom >= (at as number) ? steps[i + 1] as boolean : now), before);
+    expect([5, 5.4, 5.84, 5.86, 5.99, 6].map(isUnseen)).toEqual([true, true, true, false, false, true]);
+    expect(nameLayer('light').layout!['text-ignore-placement']).toBe(false);
+  });
+});
