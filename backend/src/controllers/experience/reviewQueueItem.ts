@@ -16,6 +16,7 @@ import type {
   HeldPeriod, TimeProposal, VisitQuestion, WithdrawnPoint,
 } from '../../api/responses/reviewQueue.js';
 import type { ImageCredit } from '../../api/responses/imageCredit.js';
+import type { CommonsCredit } from '../../api/responses/placeOutline.js';
 import type { SitePoint } from '../../api/responses/sitePoint.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import type { QueueItemKind } from './reviewQueueVocabulary.js';
@@ -74,6 +75,7 @@ export interface QueueRow {
   longitude?: number | null;
   /** Where the pin comes from when the place holds no coordinate of its own: its outline or its line (ADR-0235). */
   pin_from?: 'outline' | 'line' | null;
+  pin_commons?: CommonsCredit | null;
   website_url?: string | null;
   /** UNESCO's page about a World Heritage site (#1538), apart from the site's own. */
   unesco_url?: string | null;
@@ -258,6 +260,7 @@ export function queueItemOf(row: QueueRow, { admin = false }: { admin?: boolean 
     latitude: row.latitude,
     longitude: row.longitude,
     pin_from: row.pin_from,
+    pin_commons: row.pin_commons ?? undefined,
     website_url: row.website_url,
     unesco_url: row.unesco_url,
     wikipedia_url: row.wikipedia_url,

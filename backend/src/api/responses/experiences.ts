@@ -23,6 +23,7 @@ import { ListedKind, PlaceKind } from './placeKind.js';
 import { AddressTyped, PlaceAddress } from './placeAddress.js';
 import { ClosureMark, PartClosure, PartSeason, SeasonMark } from './openingMarks.js';
 import { Websites } from './website.js';
+import { CommonsCredit, OutlineFacts } from './placeOutline.js';
 import { EndDay, ExperienceRegionRef, ReplacementPlace } from './replacement.js';
 
 /** Whose text the description is, which the reader is shown beside it (ADR-0149). */
@@ -169,6 +170,7 @@ export const PlaceGround = z.strictObject({
   shape_min_zoom: z.number().int().describe(
     'The zoom from which the outline or line is drawn: that of the piece of an outline that reads first. A pin below it.',
   ),
+  commons: CommonsCredit.optional().describe('The Commons file the outline is from. Absent where it is OpenStreetMap\'s, as nearly every ground is.'),
 }).describe(
   'An area or a line that stands on its own outline or line in place of a coordinate (ADR-0218 decision 5):'
   + ' Naqsh-e Jahan Square is its outline from zoom 11, the Øresund Bridge its line, each of the Berlin Modernism'
@@ -178,7 +180,7 @@ export const PlaceGround = z.strictObject({
 export type PlaceGround = z.infer<typeof PlaceGround>;
 
 export const GroundShape = z.union([MultiPolygon, MultiLineString]).describe(
-  'The outline or the line, from OpenStreetMap (ADR-0059), without the vertices that move it by less than half a'
+  'The outline or the line, from OpenStreetMap (ADR-0059) or a Commons file (`PlaceGround.commons`), without the vertices that move it by less than half a'
   + ' pixel where its frame spans 1,024 pixels, nor less than half a pixel at the zoom it is read for (zoom 18 on'
   + ' a card), cut coarser where that leaves over 800 vertices, and with six decimals.',
 );
@@ -651,9 +653,8 @@ export const ExperienceDetail = z.strictObject({
     + ' (ADR-0232 decision 4), which is shown by its casts whatever a curator chooses.',
   ),
   holds_line: z.boolean().describe('Whether the place holds a line, such as a bridge\'s deck.'),
-  boundary_geojson: MultiPolygon.nullable()
-    .describe("The site's extent from OpenStreetMap, simplified past 5,000 vertices (ADR-0059)."),
-  area_km2: z.number().nullable(),
+  boundary_geojson: MultiPolygon.nullable().describe("The place's outline, simplified past 5,000 vertices (ADR-0059). `outline` says whose it is."),
+  ...OutlineFacts.shape,
   kind_id: z.number().int(),
   kind_name: z.string(),
   kind_priority: z.number().int(),

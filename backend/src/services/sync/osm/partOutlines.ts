@@ -439,8 +439,8 @@ function partOutlinesSql(scope: string): string {
  * carries only one of the part's ids and lies past the reach (way 169651622,
  * by one of Cité de Rimbert's ids), and `wide` for one a tier would give the
  * part but for its size against the part's own inscribed area (the Keutschacher
- * See around its pile dwelling). The check `part-outline-held`
- * lists them.
+ * See around its pile dwelling). A part whose outline a curator corrected is
+ * answered (ADR-0354). The check `part-outline-held` lists them.
  */
 export const PART_OUTLINES_HELD_SQL = `
   WITH ${partTiersSql('TRUE')},
@@ -463,6 +463,7 @@ export const PART_OUTLINES_HELD_SQL = `
   SELECT p.whole_id, p.part_id, held.ref, min(held.why) AS why
     FROM held JOIN parts p ON p.record_id = held.record_id
    WHERE NOT EXISTS (SELECT 1 FROM chosen WHERE chosen.record_id = held.record_id)
+     AND NOT EXISTS (SELECT 1 FROM experiences e WHERE e.id = p.part_id AND ${claimedSql('e', 'boundary')})
    GROUP BY p.whole_id, p.part_id, held.ref`;
 
 /**

@@ -20,6 +20,7 @@ import { pool } from '../../db/index.js';
 import { bboxIntersectsSql, type Bbox } from '../../db/bboxEnvelopes.js';
 import { overPlacePins } from '../../db/placePins.js';
 import { standsOnGroundSql } from '../../db/readerPredicates.js';
+import { commonsGroundSql } from '../../db/shownOutline.js';
 import { notRejectedInSql } from './experienceRegionQuery.js';
 import { REGION_PLACES_WITH, regionPinDrawnSql } from './regionPlaces.js';
 import { toSixDecimals } from './experienceAnswerRows.js';
@@ -30,6 +31,7 @@ interface GroundRow {
   pin: PlaceGround['pin'];
   extent: PlaceGround['extent'];
   shape_min_zoom: number;
+  commons: PlaceGround['commons'] | null;
 }
 
 /** Half a pixel at `zoom` on 512-pixel tiles, in degrees of longitude. */
@@ -164,6 +166,8 @@ function groundOf(row: GroundRow): PlaceGround {
     pin: [toSixDecimals(row.pin[0]), toSixDecimals(row.pin[1])],
     extent: [toSixDecimals(row.extent[0]), toSixDecimals(row.extent[1]), toSixDecimals(row.extent[2]), toSixDecimals(row.extent[3])],
     shape_min_zoom: row.shape_min_zoom,
+    // Sent only where there is one: every other ground is OpenStreetMap's, and a region sends thousands.
+    ...(row.commons ? { commons: row.commons } : {}),
   };
 }
 
@@ -180,7 +184,8 @@ export async function groundsOf(placeIds: readonly number[]): Promise<Record<str
     `SELECT e.id, e.shape,
             json_build_array(ST_X(e.pin), ST_Y(e.pin)) AS pin,
             e.extent,
-            e.shape_min_zoom
+            e.shape_min_zoom,
+            ${commonsGroundSql('e')} AS commons
        FROM experiences e
       WHERE e.id = ANY($1::int[])
         AND ${standsOnGroundSql('e')}`,
@@ -206,6 +211,7 @@ export async function drawnGroundsOf(placeIds: readonly number[]): Promise<Recor
             json_build_array(ST_X(e.pin), ST_Y(e.pin)) AS pin,
             e.extent,
             e.shape_min_zoom,
+            ${commonsGroundSql('e')} AS commons,
             ${groundShapeSql(2, 3, 4)} AS geometry
        FROM experiences e
        ${GROUND_JOINS}

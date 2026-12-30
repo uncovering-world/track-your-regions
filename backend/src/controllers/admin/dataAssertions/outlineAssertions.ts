@@ -3,9 +3,12 @@
  * (ADR-0232 decision 2): each source's outline or line is a view on its record
  * (`record_geometries`), and the place shows one of them, a curator's choice
  * or else the source first in display order. These checks read the views, so
- * an outline or a line the place does not show is still looked at.
+ * an outline or a line the place does not show is still looked at. A place whose
+ * outline a curator removed or replaced (ADR-0354) is answered: the checks of
+ * its sources' outlines pass over it.
  */
 
+import { claimedSql } from '../../../db/claims.js';
 import { areasAreYardstickSql } from '../../../db/inscription.js';
 import { membershipOfferedSql, MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID } from '../../../db/membership.js';
 import { PART_OUTLINES_HELD_SQL, PART_OVER_ITS_OWN_AREA, PART_POINTS_HELD_SQL } from '../../../services/sync/osm/partOutlines.js';
@@ -74,6 +77,7 @@ const outlineAwayFromItsPlace: CatalogueAssertion = {
           JOIN experiences e ON e.id = g.experience_id
           ${PLACE_POINT_SQL}
          WHERE g.role = 'outline' AND here.point IS NOT NULL AND NOT outline_reaches_place(g.geom, here.point)
+           AND NOT ${claimedSql('e', 'boundary')}
          ORDER BY metres DESC, e.name, s.name`,
   describe: row => `${text(row, 'experience_name')}: the outline ${text(row, 'source_name')} gives it lies `
     + `${distance(count(row, 'metres'))} from its point (experience ${count(row, 'experience_id')})`,
@@ -178,7 +182,7 @@ const outlineOverTheInscribedArea: CatalogueAssertion = {
            AND whs.source_id = ${WORLD_HERITAGE_SOURCE_ID} AND whs.kind_id IS NOT NULL
           JOIN record_heritage_inscriptions i ON i.record_id = whs.id
          WHERE g.role = 'outline' AND outline_over_the_property(g.geom, i.area_ha)
-           AND ${areasAreYardstickSql('e.id')}
+           AND ${areasAreYardstickSql('e.id')} AND NOT ${claimedSql('e', 'boundary')}
          ORDER BY ST_Area(g.geom::geography) / 10000 / i.area_ha DESC, e.name, s.name`,
   describe: row => `${text(row, 'experience_name')}: the outline ${text(row, 'source_name')} gives it covers `
     + `${hectares(row, 'outline_ha')}, the property was inscribed with ${hectares(row, 'inscribed_ha')} `
@@ -224,7 +228,7 @@ const outlineUnderTheInscribedArea: CatalogueAssertion = {
           JOIN record_heritage_inscriptions i ON i.record_id = whs.id
          WHERE g.role = 'outline' AND i.area_ha IS NOT NULL
            AND ST_Area(g.geom::geography) / 10000 < ${UNDER_THE_PROPERTY} * i.area_ha
-           AND ${areasAreYardstickSql('e.id')}
+           AND ${areasAreYardstickSql('e.id')} AND NOT ${claimedSql('e', 'boundary')}
          ORDER BY i.area_ha / GREATEST(ST_Area(g.geom::geography) / 10000, 0.0001) DESC, e.name, s.name`,
   describe: row => `${text(row, 'experience_name')}: the outline ${text(row, 'source_name')} gives it, `
     + `${text(row, 'objects')}, covers ${hectares(row, 'outline_ha')}, the property was inscribed with ${hectares(row, 'inscribed_ha')} `
@@ -261,7 +265,7 @@ const outlinesDisagree: CatalogueAssertion = {
           JOIN experience_sources sa ON sa.id = ra.source_id
           JOIN experience_sources sb ON sb.id = rb.source_id
           JOIN experiences e ON e.id = a.experience_id
-         WHERE a.role = 'outline'
+         WHERE a.role = 'outline' AND NOT ${claimedSql('e', 'boundary')}
            AND ST_Area(ST_Intersection(a.geom, b.geom)::geography)
                < ${OUTLINES_AGREE_AT} * ST_Area(ST_Union(a.geom, b.geom)::geography)
          ORDER BY shared_percent, e.name`,

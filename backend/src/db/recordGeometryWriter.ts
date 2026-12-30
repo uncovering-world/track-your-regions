@@ -11,7 +11,10 @@
  * (`services/sync/osm/partOutlines.ts`), which a run's after-step also reads
  * for the places it moved (`services/sync/osm/placesOutlines.ts`, #3293), and
  * live for a bridge, a street or a square the layer was not cut for
- * (`services/sync/osm/liveOutlines.ts`, ADR-0278).
+ * (`services/sync/osm/liveOutlines.ts`, ADR-0278); and a curator's word on a
+ * place's outline (`controllers/experience/outlineController.ts`, ADR-0354),
+ * with what a merge does to it (`placeMerge.ts`). A curator's outline is on no
+ * record, so nothing a source's write reads or decides here is it.
  *
  * A writer states what its source reads now, one view per record, and the
  * records whose view it decides; this module writes the difference. A view the
@@ -30,14 +33,16 @@
  */
 
 import type { PoolClient } from 'pg';
-import { claimedSql } from './claims.js';
+import { claimedSql, withClaimSql, withoutClaimSql } from './claims.js';
+import { updateExperienceColumns, type LockedExperience } from './experienceWriter.js';
 import { OBJECT_LOCK } from './locks.js';
+import { shownByPartsSql } from './readerPredicates.js';
 
 /** What a view is of: a place's own outline, or its line. A buffer zone no source gives yet. */
 export type ViewRole = 'outline' | 'line';
 
-/** The door OpenStreetMap answered through (ADR-0134): the layer, or a live read. */
-export type ViewDoor = 'local' | 'qlever' | 'overpass';
+/** The door OpenStreetMap answered through (ADR-0134), the layer or a live read; `commons` is Wikimedia Commons' own, a curator's alone. */
+export type ViewDoor = 'local' | 'qlever' | 'overpass' | 'commons';
 
 /** A connection that can run a statement: the pool or a transaction's client. */
 type Queryable = Pick<PoolClient, 'query'>;
@@ -87,7 +92,7 @@ export interface ViewsWritten {
  */
 export async function writeRecordViews(
   query: Queryable,
-  write: { role: ViewRole; viewsSql: string; ownedSql: string; params: unknown[]; door: ViewDoor; readAt: Date | string },
+  write: { role: ViewRole; viewsSql: string; ownedSql: string; params: unknown[]; door: Exclude<ViewDoor, 'commons'>; readAt: Date | string },
 ): Promise<ViewsWritten> {
   const n = write.params.length;
   const [role, door, readAt] = [`$${n + 1}::text`, `$${n + 2}::text`, `$${n + 3}::timestamptz`];
@@ -162,4 +167,102 @@ export async function writeRecordViews(
     changed: [...new Set(result.rows.filter(row => row.changed).map(row => row.place))].sort((a, b) => a - b),
     held: result.rows.filter(row => row.held).length,
   };
+}
+
+/** An outline a curator named, as `services/outlines/readOutline.ts` read it. */
+export interface CuratorOutline {
+  origin: 'osm' | 'commons';
+  /** The object: `way/1155256213`, `Data:Ayutthaya.map`. */
+  ref: string;
+  /** The licence a Commons file states; null for OpenStreetMap's. */
+  licence: string | null;
+  door: ViewDoor;
+  readAt: Date;
+  /** The multipolygon as hex EWKB. */
+  geom: string;
+}
+
+/** The claim a curator's word on an outline is: it keeps every run's view from the place. */
+const claimOutline = (client: PoolClient, lock: LockedExperience) =>
+  updateExperienceColumns(client, lock, [`curated_fields = ${withClaimSql('experiences', 'boundary')}`], []);
+
+/**
+ * The outline a curator named, on the locked place in the stead of whatever it
+ * shows (ADR-0354 decision 2). The view goes in before the claim, so the place
+ * never stands without an outline in between.
+ */
+export async function nameOutline(client: PoolClient, lock: LockedExperience, outline: CuratorOutline, curatorId: number): Promise<void> {
+  await client.query(
+    `INSERT INTO record_geometries (experience_id, role, geom, origin, object_refs, licence, door, read_at, curated_at, curated_by)
+     VALUES ($1, 'outline', $2::geometry, $3, ARRAY[$4::text], $5, $6, $7, now(), $8)
+     ON CONFLICT (experience_id) WHERE record_id IS NULL DO UPDATE
+        SET geom = EXCLUDED.geom, origin = EXCLUDED.origin, object_refs = EXCLUDED.object_refs, licence = EXCLUDED.licence,
+            door = EXCLUDED.door, read_at = EXCLUDED.read_at, curated_at = EXCLUDED.curated_at,
+            curated_by = EXCLUDED.curated_by, updated_at = now()`,
+    [lock.id, outline.geom, outline.origin, outline.ref, outline.licence, outline.door, outline.readAt, curatorId],
+  );
+  await claimOutline(client, lock);
+}
+
+/**
+ * The locked place without an outline, by a curator's word: the one a curator
+ * named goes, what is shown is taken off, and the claim then keeps every
+ * source's from coming back (`place_ground_views()`, ADR-0354 decision 2).
+ */
+export async function removeOutline(client: PoolClient, lock: LockedExperience): Promise<void> {
+  await client.query('DELETE FROM record_geometries WHERE experience_id = $1 AND record_id IS NULL', [lock.id]);
+  await client.query('SELECT place_ground_views($1, true)', [lock.id]);
+  await claimOutline(client, lock);
+}
+
+/** The locked place's outline back with its sources: the claim goes, and the curator's outline with it (`ground_follows_claims()`). */
+export async function handOutlineBack(client: PoolClient, lock: LockedExperience): Promise<void> {
+  await updateExperienceColumns(client, lock, [`curated_fields = ${withoutClaimSql('experiences', 'boundary')}`], []);
+}
+
+/**
+ * What a merge does with a curator's word on the folded place's outline: the
+ * survivor has it now; or the survivor shows another outline, of the record
+ * `keeps`, which the caller makes its choice; or nothing.
+ */
+export type CarriedOutlineWord = { word: 'taken' } | { word: 'other'; keeps: number } | null;
+
+/**
+ * A curator's word on the folded place's outline, given to the place it is
+ * folded into where no curator spoke of that one's (ADR-0354 decision 6). The
+ * outline named is copied. One taken off is taken off the survivor too, where
+ * that shows the same object or nothing, so it does not come in with its
+ * record. A survivor that shows another outline keeps it with no claim, which
+ * would call a source's outline a curator's. Called before the records move.
+ * The folded place keeps its own word.
+ */
+export async function carryOutlineWord(
+  client: PoolClient, folded: LockedExperience, survivor: LockedExperience,
+): Promise<CarriedOutlineWord> {
+  const { rows: [word] } = await client.query<{ carried: boolean; named: boolean; other: number | null }>(
+    `SELECT NOT ${claimedSql('s', 'boundary')} AND NOT ${shownByPartsSql('s')} AND ${claimedSql('f', 'boundary')} AS carried,
+            EXISTS (SELECT 1 FROM record_geometries n WHERE n.experience_id = f.id AND n.record_id IS NULL) AS named,
+            (SELECT shown.record_id FROM record_geometries shown
+              WHERE shown.id = s.boundary_view_id
+                AND NOT EXISTS (SELECT 1 FROM record_geometries off WHERE off.experience_id = f.id AND off.role = 'outline'
+                                   AND off.object_refs && shown.object_refs)) AS other
+       FROM experiences f
+       JOIN experiences s ON s.id = $2
+      WHERE f.id = $1`,
+    [folded.id, survivor.id],
+  );
+  if (!word.carried) return null;
+  if (!word.named) {
+    if (word.other !== null) return { word: 'other', keeps: word.other };
+    await removeOutline(client, survivor);
+    return { word: 'taken' };
+  }
+  await client.query(
+    `INSERT INTO record_geometries (experience_id, role, geom, origin, object_refs, licence, door, read_at, curated_at, curated_by)
+     SELECT $2, role, geom, origin, object_refs, licence, door, read_at, curated_at, curated_by
+       FROM record_geometries WHERE experience_id = $1 AND record_id IS NULL`,
+    [folded.id, survivor.id],
+  );
+  await claimOutline(client, survivor);
+  return { word: 'taken' };
 }

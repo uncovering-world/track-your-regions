@@ -75,6 +75,8 @@ const EXPERIENCE_ROW = {
   holds_line: false,
   boundary_geojson: null,
   area_km2: null,
+  outline: null,
+  outline_claimed: false,
   kind_id: 1,
   kind_name: 'UNESCO',
   kind_priority: 1,

@@ -703,7 +703,7 @@ export interface ImageCredit {
 }
 
 /**
- * Where `latitude` and `longitude` come from when the place holds no coordinate of its own: the pin of its outline or its line, OpenStreetMap's (ADR-0235); null where they are its coordinate.
+ * Where `latitude` and `longitude` come from when the place holds no coordinate of its own: the pin of its outline or its line, OpenStreetMap's (ADR-0235) unless `pin_commons` names a file; null where they are its coordinate.
  */
 export type ReviewQueueItemPinFrom = typeof ReviewQueueItemPinFrom[keyof typeof ReviewQueueItemPinFrom] | null;
 
@@ -712,6 +712,16 @@ export const ReviewQueueItemPinFrom = {
   outline: 'outline',
   line: 'line',
 } as const;
+
+/**
+ * The map file of Wikimedia Commons an outline was taken from, which is its credit: the page names who drew it.
+ */
+export interface CommonsCredit {
+  /** The file's page, 'Data:Ayutthaya.map'. */
+  file: string;
+  /** The code of the licence the file states, 'CC-BY-SA-4.0': a key of OUTLINE_LICENCES (@tyr/shared/outlineCredits), or one with a + after it. */
+  licence: string;
+}
 
 /**
  * Whose text the description is, such as `unesco` for the World Heritage Centre's paragraph (CC BY-SA 4.0), which a reader is shown with its credit (ADR-0149). Null for a curator's own text, or where there is no description.
@@ -2040,7 +2050,7 @@ export type SharedItemPartsItem = {
   distanceM: number | null;
   /** The part's outline holds the card's place's pin. */
   holdsPin: boolean;
-  /** The part and the card's place show the one OpenStreetMap outline. */
+  /** The part and the card's place show the one outline. */
   sameOutline: boolean;
   /** @nullable */
   imageUrl: string | null;
@@ -2084,10 +2094,15 @@ export interface SharedItem {
      */
   placeAreaKm2: number | null;
   /**
-     * The OpenStreetMap object that outline was read from, 'way/257071487'.
+     * The object that outline was read from: OpenStreetMap's 'way/257071487', or a Commons file 'Data:Ayutthaya.map'.
      * @nullable
      */
   placeOutline: string | null;
+  /**
+     * The licence that Commons file states, by its code; null for OpenStreetMap's.
+     * @nullable
+     */
+  placeOutlineLicence: string | null;
   /** The farthest two of the whole's parts apart, in metres. */
   partsSpreadM: number | null;
   /** The parts of the whole, read or not, by their line, then by name. */
@@ -2982,8 +2997,10 @@ export interface ReviewQueueItem {
   latitude?: number | null;
   /** @nullable */
   longitude?: number | null;
-  /** Where `latitude` and `longitude` come from when the place holds no coordinate of its own: the pin of its outline or its line, OpenStreetMap's (ADR-0235); null where they are its coordinate. */
+  /** Where `latitude` and `longitude` come from when the place holds no coordinate of its own: the pin of its outline or its line, OpenStreetMap's (ADR-0235) unless `pin_commons` names a file; null where they are its coordinate. */
   pin_from?: ReviewQueueItemPinFrom;
+  /** The Commons file the outline that pin stands on is from, where it is one. */
+  pin_commons?: CommonsCredit;
   /** @nullable */
   website_url?: string | null;
   /**
@@ -7180,6 +7197,87 @@ export interface PartItemReleaseBody {
   shown: string | null;
 }
 
+export interface OutlinePreviewBody {
+  /**
+     * The object by its id or its page's address: 'way/1155256213', 'Data:Ayutthaya.map'.
+     * @minLength 1
+     * @maxLength 500
+     */
+  object: string;
+}
+
+/**
+ * Whose it is: OpenStreetMap's, credited "© OpenStreetMap contributors", or a file's of Wikimedia Commons, credited by its page and licence.
+ */
+export type OutlinePreviewOrigin = typeof OutlinePreviewOrigin[keyof typeof OutlinePreviewOrigin];
+
+
+export const OutlinePreviewOrigin = {
+  osm: 'osm',
+  commons: 'commons',
+} as const;
+
+/**
+ * The centre of the focus frame, [lng, lat]: where the camera goes for a frame that crosses the antimeridian.
+ * @minItems 2
+ * @maxItems 2
+ */
+export type AnchorPoint = [number, number];
+
+/**
+ * An area on the map, one piece or several, in GeoJSON.
+ */
+export interface MultiPolygon {
+  type: 'MultiPolygon';
+  /** Polygons, their rings, the rings' [lng, lat] positions. */
+  coordinates: number[][][][];
+}
+
+/**
+ * The outline a curator named, read and not yet kept.
+ */
+export interface OutlinePreview {
+  /** Whose it is: OpenStreetMap's, credited "© OpenStreetMap contributors", or a file's of Wikimedia Commons, credited by its page and licence. */
+  origin: OutlinePreviewOrigin;
+  /** The object, as it would be kept: 'way/1155256213', 'Data:Ayutthaya.map'. */
+  object: string;
+  /**
+     * What its service calls it, in English where it can; null where it has no name.
+     * @nullable
+     */
+  name: string | null;
+  /** The licence a Commons file states; null for OpenStreetMap's. */
+  licence: string | null;
+  areaKm2: number;
+  /**
+     * How far the outline is from the place's coordinate, 0 where it holds it; null for a place with none.
+     * @nullable
+     */
+  distanceKm: number | null;
+  /** That coordinate, [lng, lat]: of an area that stands on its outline, the point its records give. */
+  pin: AnchorPoint | null;
+  /** The outline, simplified past 5,000 vertices. */
+  geometry: MultiPolygon;
+}
+
+export interface OutlineBody {
+  /** The object whose outline the place shows from now on, read again by the server; null to show none. */
+  object: string | null;
+}
+
+/**
+ * A curator's word on a place's outline, written.
+ */
+export interface OutlineAnswered {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  placeId: number;
+  /** Whether the place shows an outline now: false after a removal, and after a hand back where no source draws one. */
+  drawn: boolean;
+}
+
 export type WorkVenueCandidatesCandidatesItem = {
   /** The Wikidata item: "Q2570077", the Grand Egyptian Museum. */
   item: string;
@@ -8257,6 +8355,9 @@ export const CurationLogEntryAction = {
   work_taken_off: 'work_taken_off',
   successor_stated: 'successor_stated',
   successor_removed: 'successor_removed',
+  outline_replaced: 'outline_replaced',
+  outline_removed: 'outline_removed',
+  outline_handed_back: 'outline_handed_back',
 } as const;
 
 /**
@@ -12778,6 +12879,111 @@ return apiFetch<PartItemSet>(getPostExperiencesByIdPartItemsByRecordIdReleaseUrl
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(partItemReleaseBody)
+  }
+);}
+
+
+
+export const getPostExperiencesByIdOutlinePreviewUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/outline/preview`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Read the outline of an OpenStreetMap object or a Commons map file, to look at before a place takes it
+ */
+export const postExperiencesByIdOutlinePreview = async (id: number,
+    outlinePreviewBody: OutlinePreviewBody, options?: Parameters<typeof apiFetch>[1]): Promise<OutlinePreview> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<OutlinePreview>(getPostExperiencesByIdOutlinePreviewUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(outlinePreviewBody)
+  }
+);}
+
+
+
+export const getPutExperiencesByIdOutlineUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/outline`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Replace a place's outline by a named object's, or remove it, as a curator's word no run undoes
+ */
+export const putExperiencesByIdOutline = async (id: number,
+    outlineBody: OutlineBody, options?: Parameters<typeof apiFetch>[1]): Promise<OutlineAnswered> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<OutlineAnswered>(getPutExperiencesByIdOutlineUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(outlineBody)
+  }
+);}
+
+
+
+export const getDeleteExperiencesByIdOutlineUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/outline`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Hand a place's outline back to its sources, which draw it again
+ */
+export const deleteExperiencesByIdOutline = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<OutlineAnswered> => {
+
+  return apiFetch<OutlineAnswered>(getDeleteExperiencesByIdOutlineUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
   }
 );}
 

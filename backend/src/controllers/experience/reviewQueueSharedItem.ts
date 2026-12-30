@@ -19,12 +19,12 @@ import {
 } from '../../db/membership.js';
 import { hasPinSql } from '../../db/readerPredicates.js';
 
-/** The OpenStreetMap object a place's shown outline was read from, `way/257071487`, or null. */
+/** The object a place's shown outline was read from, `way/257071487`, or null. */
 function outlineRefSql(e: string): string {
   return `(SELECT g.object_refs[1] FROM record_geometries g WHERE g.id = ${e}.boundary_view_id)`;
 }
 
-/** Every OpenStreetMap object a place's shown outline was read from, sorted, so two outlines compare whole. */
+/** Every object a place's shown outline was read from, sorted, so two outlines compare whole. */
 function outlineRefsSql(e: string): string {
   return `(SELECT array(SELECT r FROM unnest(g.object_refs) r ORDER BY r) FROM record_geometries g WHERE g.id = ${e}.boundary_view_id)`;
 }
@@ -92,6 +92,7 @@ export function sharedItemSql(p: string, e: string, b: string): string {
     'placeHasPin', ${hasPinSql(e)},
     'placeAreaKm2', ${e}.area_km2,
     'placeOutline', ${outlineRefSql(e)},
+    'placeOutlineLicence', (SELECT g.licence FROM record_geometries g WHERE g.id = ${e}.boundary_view_id),
     'partsSpreadM', ${partsSpreadSql(b)},
     'parts', ${partsSql(e, b)},
     'partsInKind', ${partsInKindSql(e, b, false)},

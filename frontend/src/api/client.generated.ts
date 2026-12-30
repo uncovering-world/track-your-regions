@@ -4282,6 +4282,16 @@ export const PlaceGroundShape = {
 } as const;
 
 /**
+ * The map file of Wikimedia Commons an outline was taken from, which is its credit: the page names who drew it.
+ */
+export interface CommonsCredit {
+  /** The file's page, 'Data:Ayutthaya.map'. */
+  file: string;
+  /** The code of the licence the file states, 'CC-BY-SA-4.0': a key of OUTLINE_LICENCES (@tyr/shared/outlineCredits), or one with a + after it. */
+  licence: string;
+}
+
+/**
  * An area or a line that stands on its own outline or line in place of a coordinate (ADR-0218 decision 5): Naqsh-e Jahan Square is its outline from zoom 11, the Øresund Bridge its line, each of the Berlin Modernism Housing Estates its own outline (ADR-0242). The outline or line itself is read for the view (`GroundShape`, ADR-0241).
  */
 export interface PlaceGround {
@@ -4297,6 +4307,8 @@ export interface PlaceGround {
      * @maximum 9007199254740991
      */
   shape_min_zoom: number;
+  /** The Commons file the outline is from. Absent where it is OpenStreetMap's, as nearly every ground is. */
+  commons?: CommonsCredit;
 }
 
 /**
@@ -4324,7 +4336,7 @@ export interface MultiLineString {
 }
 
 /**
- * The outline or the line, from OpenStreetMap (ADR-0059), without the vertices that move it by less than half a pixel where its frame spans 1,024 pixels, nor less than half a pixel at the zoom it is read for (zoom 18 on a card), cut coarser where that leaves over 800 vertices, and with six decimals.
+ * The outline or the line, from OpenStreetMap (ADR-0059) or a Commons file (`PlaceGround.commons`), without the vertices that move it by less than half a pixel where its frame spans 1,024 pixels, nor less than half a pixel at the zoom it is read for (zoom 18 on a card), cut coarser where that leaves over 800 vertices, and with six decimals.
  */
 export type GroundShape = MultiPolygon | MultiLineString;
 
@@ -4637,6 +4649,31 @@ export const PlaceShape = {
   line: 'line',
   none: 'none',
 } as const;
+
+/**
+ * Whose it is: OpenStreetMap's, credited "© OpenStreetMap contributors", or a file's of Wikimedia Commons, credited by its page and licence.
+ */
+export type ShownOutlineOrigin = typeof ShownOutlineOrigin[keyof typeof ShownOutlineOrigin];
+
+
+export const ShownOutlineOrigin = {
+  osm: 'osm',
+  commons: 'commons',
+} as const;
+
+/**
+ * Where the outline a place shows comes from.
+ */
+export interface ShownOutline {
+  /** Whose it is: OpenStreetMap's, credited "© OpenStreetMap contributors", or a file's of Wikimedia Commons, credited by its page and licence. */
+  origin: ShownOutlineOrigin;
+  /** What it was read from: 'way/1155256213', or the one 'Data:Ayutthaya.map'. */
+  objects: string[];
+  /** The licence a Commons file states; null for OpenStreetMap's. */
+  licence: string | null;
+  /** Whether a curator named it, rather than a source. */
+  by_curator: boolean;
+}
 
 /**
  * A region a place lies in, with the one above it, so a reader is told of the smallest.
@@ -5231,10 +5268,14 @@ export interface ExperienceDetail {
   shape_by: ExperienceDetailShapeBy;
   /** Whether the place holds a line, such as a bridge's deck. */
   holds_line: boolean;
-  /** The site's extent from OpenStreetMap, simplified past 5,000 vertices (ADR-0059). */
+  /** The place's outline, simplified past 5,000 vertices (ADR-0059). `outline` says whose it is. */
   boundary_geojson: MultiPolygon | null;
   /** @nullable */
   area_km2: number | null;
+  /** Whose outline it is; null where the place shows none. */
+  outline: ShownOutline | null;
+  /** Whether a curator removed or replaced the outline, so no source's is shown until it is handed back (ADR-0354). */
+  outline_claimed: boolean;
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -5309,6 +5350,8 @@ export interface DrawnGround {
      * @maximum 9007199254740991
      */
   shape_min_zoom: number;
+  /** The Commons file the outline is from. Absent where it is OpenStreetMap's, as nearly every ground is. */
+  commons?: CommonsCredit;
   geometry: GroundShape;
 }
 
