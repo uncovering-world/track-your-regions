@@ -8270,6 +8270,21 @@ holds no outline of its own from its site follows its kind's by name too: Hvalse
 a point on the outline passes the gate as `named-object`; a source's own point on it or within 250 m of it
 meets the gate as any move does (`stands` of `place_stands_at()`).
 
+**A place of a kind that reads no outline of its own takes one where its object lies off its point**
+([ADR-0357](../decisions/0357-a-place-of-any-kind-stands-on-its-own-object-in-openstreetmap.md), #3666): a museum, a place of worship, a monument, a tower, a skyscraper, a work
+of public art, a famous person's house. `writeNamedOutlines` (`services/sync/osm/namedOutlines.ts`)
+reads, of the layer's areas under the record's own item, the nearest one that lies more than 250 m
+and at most 10 km from the record's point (`NAMED_AWAY_M`, `NAMED_REACH_M`) and carries the
+place's name, and holds it on that record; the paragraph above then puts the place on it. Neamț
+Monastery's walls stand 0.9 km from Wikidata's coordinate. It takes nothing where any object of the item, a
+bare point too, lies within 250 m of the record's point; where the layer holds a way or a relation of the
+item only as a point (a group, a route, an open line), since it may reach nearer; where a curator set the
+coordinate, chose the source that gives it or kept the one the place held; where a source that draws its own places or the place's World
+Heritage site gives an outline; nor from an administrative boundary. Past 10 km an item is as often on another place's object: a Carlton House in Boston carries the
+item of the London palace. `awaySql` states these distances once, for a wider rule to replace (#3634).
+The layer keeps an area under any of these records' items whole, near its point or not (`placed`,
+`PLACE_ITEMS_SQL`), so which ones a build keeps does not depend on what the last one drew.
+
 Archaeology draws, of the ruins OpenStreetMap maps under one item, the designated one, then the largest
 (`siteExtent()`, `archaeology/siteTest.ts`). Where that one lies over 1 km from the item's point and another
 lies within 1 km, it draws the nearest: Llaqtapata's own ruins, 13 m from the point, and not Patallacta's,

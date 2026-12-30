@@ -1737,7 +1737,10 @@ command line.
    Heritage site's part, which step 9 reads as the part's outline by its
    item (`parts`, `PART_ITEMS_SQL` in `services/sync/osm/partOutlines.ts`,
    ADR-0242 decision 2: the parts of the sites the list admits that stand
-   on a pin, written as `part-items.txt`), unless it is an administrative or
+   on a pin), or an item of a place whose kind reads no outline of its own,
+   which step 9 reads where the area lies off the place's point (`placed`,
+   `PLACE_ITEMS_SQL` in `services/sync/osm/namedOutlines.ts`, ADR-0357; the
+   two written together as `area-items.txt`), unless it is an administrative or
    cadastral boundary (`ADMINISTRATIVE_TAGS`, written as
    `administrative.txt`, the tags tier 4 refuses an area by: Pingyao's
    county carries Pingyao's item and stays a point), and only an area: a
@@ -1900,9 +1903,11 @@ command line.
    commit that writes the outlines places every place whose shown outline
    changed, one whose outline passed to another source's among them. The parts
    whose points follow their outlines come after it, each site's in a commit of
-   its own, which places them. The summary says how
-   many sites and squares hold an outline, how many parts of serial sites do
-   and how many of each changed; a failure is a note, and the layer stays.
+   its own, which places them. Last come the outlines of the places
+   OpenStreetMap maps away from their source's point (`writeNamedOutlines`,
+   `services/sync/osm/namedOutlines.ts`, ADR-0357). The summary says how
+   many sites and squares hold an outline, how many parts of serial sites and
+   how many of those other places do, and how many of each changed; a failure is a note, and the layer stays.
 
    **Between builds** (#3293), a run reads the same statements from the
    layer in place for the places it created or moved
@@ -1912,7 +1917,8 @@ command line.
    `controllers/admin/afterRun.ts`): the outline of each site and square
    among them (`placesScopeSql`, `db/recordGeometryWriter.ts`), and of every part of each serial site one
    of them is or is a part of (`sitesOfPlacesSql`), the parts following the
-   outlines they stand on as in a build; the line of each bridge, tunnel
+   outlines they stand on as in a build; the outline of each place mapped
+   away from its point (`writeNamedOutlines`); the line of each bridge, tunnel
    and dam among them (`writeLines`) and of each street and promenade
    (`writeStreetLines`), by step 8's rules and the street rules the layer is
    cut by (`STREET_HIGHWAYS`, `STREET_REACH_M`). Each write places the places it
@@ -2299,10 +2305,10 @@ serves for (`servesUntil`):
   with, what `osmium getid` cuts beside a named object and how the site
   relations' members are listed (`STREET_CELL`, `STREET_WAYS_CUT`,
   `PINNED_CUT`, `SITE_RELATIONS_FILTER`), and the statements that choose which
-  records' items are kept whole for a line, a surface or a part's outline
+  records' items are kept whole for a line, a surface, a part's or a place's outline
   (`LINED_ITEMS_SQL`, `SURFACED_ITEMS_SQL`, ADR-0235, `STREET_LINED_ITEMS_SQL`,
-  ADR-0240, and `PART_ITEMS_SQL`, ADR-0242), with the administrative tags that
-  keep a part's item's area a point (`administrativeFile`).
+  ADR-0240, `PART_ITEMS_SQL`, ADR-0242, and `PLACE_ITEMS_SQL`, ADR-0357), with the administrative tags that
+  keep a part's or a place's item's area a point (`administrativeFile`).
   Nothing is raised by hand: a
   change to any of them is a changed digest, and the card asks for *Update*,
   which brings the current planet forward and cuts the layer again with the

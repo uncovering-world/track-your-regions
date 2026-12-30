@@ -69,12 +69,13 @@ for line in io.lines(required('OSM_LAYER_DRAWN_ITEMS')) do
   if line ~= '' then drawnItems[line] = true end
 end
 
--- 'Q123': the items of serial World Heritage sites' parts, whose areas are
--- kept whole for a part's outline unless they are an administrative boundary
--- (ADR-0242 decision 2, partOutlines.ts).
-local partItems = {}
-for line in io.lines(required('OSM_LAYER_PART_ITEMS')) do
-  if line ~= '' then partItems[line] = true end
+-- 'Q123': the items of serial World Heritage sites' parts and of the places of
+-- the kinds that read no outline of their own, whose areas are kept whole for
+-- their outline unless they are an administrative boundary (ADR-0242 decision 2,
+-- partOutlines.ts; ADR-0357, namedOutlines.ts).
+local areaItems = {}
+for line in io.lines(required('OSM_LAYER_AREA_ITEMS')) do
+  if line ~= '' then areaItems[line] = true end
 end
 
 -- key -> true where any value is carried, or a set of the values: the tags
@@ -199,7 +200,7 @@ local function whole(tags, geometry, member)
   local item = tags.wikidata
   local area = isArea(geometry) and tags.area ~= 'no'
   return draws(tags) or drawnItems[item]
-    or (partItems[item] and area and not isAdministrative(tags))
+    or (areaItems[item] and area and not isAdministrative(tags))
     or (member and area)
 end
 

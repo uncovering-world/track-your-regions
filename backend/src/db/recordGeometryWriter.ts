@@ -7,8 +7,9 @@
  * for the lines of Bridges & engineering marvels (`db/pathWriter.ts`) and of
  * Squares & streets' streets and promenades (`services/sync/osm/streetLines.ts`,
  * ADR-0240), and the layer build for a World Heritage site's and a square's own
- * outline (`services/sync/osm/siteOutlines.ts`) and a serial site's parts'
- * (`services/sync/osm/partOutlines.ts`), which a run's after-step also reads
+ * outline (`services/sync/osm/siteOutlines.ts`), a serial site's parts'
+ * (`services/sync/osm/partOutlines.ts`) and that of a place mapped away from its
+ * source's point (`services/sync/osm/namedOutlines.ts`, ADR-0357), which a run's after-step also reads
  * for the places it moved (`services/sync/osm/placesOutlines.ts`, #3293), and
  * live for a bridge, a street or a square the layer was not cut for
  * (`services/sync/osm/liveOutlines.ts`, ADR-0278); and a curator's word on a

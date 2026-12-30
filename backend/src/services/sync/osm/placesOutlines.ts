@@ -11,7 +11,8 @@
  * of each serial site one of them is or is a part of (`readPartOutlines`),
  * with the parts following the outlines they stand on; the line of each
  * bridge (`writeLines`) and of each street and promenade (`writeStreetLines`)
- * among them, by the rules the layer was cut by. Each write places the places
+ * among them, and the outline of each place OpenStreetMap maps away from its
+ * point (`writeNamedOutlines`), by the rules the layer was cut by. Each write places the places
  * it changed at its commit (`settle_place_ground()`). A place outside them
  * keeps what it holds: a read over the whole world takes minutes on a busy
  * host, and is the layer build's.
@@ -28,6 +29,7 @@ import { writeLines } from '../../../db/pathWriter.js';
 import { layerState } from '../../dumps/osm/layerTables.js';
 import { BRIDGES_SOURCE_ID } from '../bridges/source.js';
 import { readLiveOutlines, STREET_CUT } from './liveOutlines.js';
+import { writeNamedOutlines } from './namedOutlines.js';
 import { readPartOutlines } from './partOutlines.js';
 import type { OsmDoor } from './readOsmObjects.js';
 import { writeSiteOutlines } from './siteOutlines.js';
@@ -35,7 +37,7 @@ import { writeStreetLines } from './streetLines.js';
 
 /** What one read of some places' outlines and lines did. */
 export interface PlacesOutlinesRead {
-  /** The World Heritage sites and squares whose outline was added, changed or removed. */
+  /** The World Heritage sites, the squares and the places mapped away from their point whose outline was added, changed or removed. */
   sites: number[];
   /** The parts of serial sites whose outline was added, changed or removed. */
   parts: number[];
@@ -70,8 +72,9 @@ export async function readPlacesOutlines(places: readonly number[], door: Pick<O
   const parts = await readPartOutlines(currentTo, places);
   const bridges = await writeLines(BRIDGES_SOURCE_ID, currentTo, places);
   const streets = await writeStreetLines(currentTo, STREET_CUT, places);
+  const named = await writeNamedOutlines(currentTo, places);
   const live = await readLiveOutlines(places, door);
-  const outlined = [...new Set([...sites.changed, ...live.squares])].sort((a, b) => a - b);
+  const outlined = [...new Set([...sites.changed, ...named.changed, ...live.squares])].sort((a, b) => a - b);
   const lines = [...new Set([...bridges.changed, ...streets.changed, ...live.lines])].sort((a, b) => a - b);
   return { sites: outlined, parts: parts.changed, lines, waiting: live.waiting };
 }

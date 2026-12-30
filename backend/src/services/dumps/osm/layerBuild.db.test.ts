@@ -44,11 +44,11 @@ let siteMembersFile = '';
 let streets: Array<{ qid: string; lat: number; lon: number; names: string[] }> = [];
 /** The items files the flex style was handed, and its administrative tags. */
 let drawnItemsFile = '';
-let partItemsFile = '';
+let areaItemsFile = '';
 let administrativeFile = '';
 /** The items the layer keeps whole (fixture QIDs, not real ones). */
-let drawnItems: { named: string[]; listed: string[]; lined: string[]; surfaced: string[]; streetLined: string[]; parts: string[] } = {
-  named: [], listed: [], lined: [], surfaced: [], streetLined: [], parts: [],
+let drawnItems: { named: string[]; listed: string[]; lined: string[]; surfaced: string[]; streetLined: string[]; parts: string[]; placed: string[] } = {
+  named: [], listed: [], lined: [], surfaced: [], streetLined: [], parts: [], placed: [],
 };
 
 vi.mock('../fetch.js', () => ({
@@ -107,7 +107,7 @@ vi.mock('./tools.js', async (importOriginal) => {
           throw new Error('osm2pgsql --create failed (1): out of memory');
         }
         drawnItemsFile = readFileSync(options.env!.OSM_LAYER_DRAWN_ITEMS!, 'utf8');
-        partItemsFile = readFileSync(options.env!.OSM_LAYER_PART_ITEMS!, 'utf8');
+        areaItemsFile = readFileSync(options.env!.OSM_LAYER_AREA_ITEMS!, 'utf8');
         administrativeFile = readFileSync(options.env!.OSM_LAYER_ADMINISTRATIVE!, 'utf8');
         siteMembersFile = readFileSync(options.env!.OSM_LAYER_SITE_MEMBERS!, 'utf8');
         await db.query(`CREATE TABLE workbench.${options.env!.OSM_LAYER_TABLE} (osm_type char(1) NOT NULL, osm_id bigint NOT NULL,
@@ -186,7 +186,7 @@ beforeEach(async () => {
   getidFile = '';
   siteMembersFile = '';
   rowsLoaded = [STONEHENGE, POMPEII, BAKERY];
-  drawnItems = { named: [], listed: [], lined: [], surfaced: [], streetLined: [], parts: [] };
+  drawnItems = { named: [], listed: [], lined: [], surfaced: [], streetLined: [], parts: [], placed: [] };
   streets = [];
   refillFails = false;
   await clear();
@@ -399,7 +399,7 @@ describe('buildLayer (#1437)', () => {
   });
 
   it('keeps the shape of each region an import names and each item a mapshape lists, a relation before a way, and leaves the Commons shapes (#2085, #2105)', async () => {
-    drawnItems = { named: ['Q1000001', 'Q1000002'], listed: ['Q1000004', 'Q1000005'], lined: [], surfaced: [], streetLined: [], parts: [] };
+    drawnItems = { named: ['Q1000001', 'Q1000002'], listed: ['Q1000004', 'Q1000005'], lined: [], surfaced: [], streetLined: [], parts: [], placed: [] };
     rowsLoaded = [STONEHENGE, REGION, REGION_WAY, REGION_POINT, DISTRICT];
     await pool.query(`INSERT INTO wikidata_geoshapes (wikidata_id, geom, licence) VALUES
       ('Q1000003', ST_GeomFromText('MULTIPOLYGON(((0 0,0 1,1 1,1 0,0 0)))', 4326), 'ODbL-1.0'),
@@ -422,7 +422,7 @@ describe('buildLayer (#1437)', () => {
     // Fixture items, not real ones. A coast drawn by no object whose two
     // children are drawn; a province of that coast alone; and a heath one of
     // whose children the layer holds only as a point.
-    drawnItems = { named: ['Q1000001', 'Q1000002', 'Q1000004', 'Q1000006', 'Q1000007', 'Q1000008'], listed: [], lined: [], surfaced: [], streetLined: [], parts: [] };
+    drawnItems = { named: ['Q1000001', 'Q1000002', 'Q1000004', 'Q1000006', 'Q1000007', 'Q1000008'], listed: [], lined: [], surfaced: [], streetLined: [], parts: [], placed: [] };
     rowsLoaded = [STONEHENGE, REGION, REGION_POINT, DISTRICT];
     await pool.query(`INSERT INTO world_views (id, name, is_default) VALUES ($1, 'Composite fixture', false)`, [WORLD_VIEW]);
     await pool.query(
@@ -460,7 +460,7 @@ describe('buildLayer (#1437)', () => {
   });
 
   it('keeps the layer it swapped in when the region shapes cannot be kept, and says so', async () => {
-    drawnItems = { named: ['Q1000001'], listed: [], lined: [], surfaced: [], streetLined: [], parts: [] };
+    drawnItems = { named: ['Q1000001'], listed: [], lined: [], surfaced: [], streetLined: [], parts: [], placed: [] };
     rowsLoaded = [STONEHENGE, REGION];
     refillFails = true;
 
@@ -473,7 +473,7 @@ describe('buildLayer (#1437)', () => {
   });
 
   it('keeps whole the objects of each bridge Bridges & engineering marvels admits, and reads its line from them (ADR-0212)', async () => {
-    drawnItems = { named: [], listed: [], lined: ['Q1000009'], surfaced: [], streetLined: [], parts: [] };
+    drawnItems = { named: [], listed: [], lined: ['Q1000009'], surfaced: [], streetLined: [], parts: [], placed: [] };
     rowsLoaded = [STONEHENGE, ['W', 40, '{"highway":"motorway","wikidata":"Q1000009"}', 'Q1000009', 'LINESTRING(12.0 55.6, 12.1 55.6)']];
     await pool.query(
       `INSERT INTO experiences (id, name, location)
@@ -495,7 +495,7 @@ describe('buildLayer (#1437)', () => {
 
   it('keeps whole the objects of each street Squares & streets admits, and reads its line from its relation, never a house (ADR-0240)', async () => {
     // A street only its street relation carries, as Marata Street in St Petersburg: two carriageways and a house.
-    drawnItems = { named: [], listed: [], lined: [], surfaced: [], streetLined: ['Q1000011'], parts: [] };
+    drawnItems = { named: [], listed: [], lined: [], surfaced: [], streetLined: ['Q1000011'], parts: [], placed: [] };
     rowsLoaded = [STONEHENGE, ['R', 44, '{"type":"street","wikidata":"Q1000011"}', 'Q1000011',
       'GEOMETRYCOLLECTION(LINESTRING(15.0 55.6, 15.01 55.6), LINESTRING(15.01 55.6, 15.02 55.6), LINESTRING(15.005 55.601, 15.006 55.601, 15.006 55.6015, 15.005 55.601))']];
     await pool.query(
@@ -519,7 +519,7 @@ describe('buildLayer (#1437)', () => {
   it("keeps whole a World Heritage site's area tagged with its number, the areas among a site relation's members and a square's area, and reads them as their outlines (ADR-0232 decision 2, #2742)", async () => {
     // Fixture objects: an area tagged with the site's number, a site relation grouping a site's buildings,
     // whose members that are areas outline it, and the square's own area.
-    drawnItems = { named: [], listed: [], lined: [], surfaced: ['Q1000010'], streetLined: [], parts: [] };
+    drawnItems = { named: [], listed: [], lined: [], surfaced: ['Q1000010'], streetLined: [], parts: [], placed: [] };
     rowsLoaded = [
       STONEHENGE,
       ['W', 41, '{"ref:whc":"9820","historic":"yes","name":"Una zona","name:en":"An area"}', null, 'POLYGON((12.0 55.6, 12.01 55.6, 12.01 55.61, 12.0 55.61, 12.0 55.6))'],
@@ -551,7 +551,7 @@ describe('buildLayer (#1437)', () => {
     const result = await build();
 
     expect(drawnItemsFile).toBe('Q1000010\n');
-    expect(result.summary).toMatch(/\. 3 World Heritage sites and squares hold an outline, and 3 outlines changed\. 0 parts of serial sites hold an outline, and 0 of them changed$/);
+    expect(result.summary).toMatch(/\. 3 World Heritage sites and squares hold an outline, and 3 outlines changed\. 0 parts of serial sites hold an outline, and 0 of them changed\. 0 other places hold an outline away from their source's point, and 0 of them changed$/);
     expect(await rows(
       `SELECT experience_id, object_refs, tag_read, object_names FROM record_geometries WHERE experience_id = ANY('{${SITE},${GROUPED},${SQUARE}}') ORDER BY experience_id`,
     // The members of a site relation are called what the relation is (ADR-0352).
@@ -562,18 +562,18 @@ describe('buildLayer (#1437)', () => {
     ]);
   });
 
-  it("hands the style the parts' items apart from the drawn items, with the tags that keep an administrative boundary a point (ADR-0242)", async () => {
-    drawnItems = { named: ['Q1000001'], listed: [], lined: [], surfaced: [], streetLined: [], parts: ['Q1000012', 'Q1000013'] };
+  it("hands the style the parts' and the places' items apart from the drawn items, with the tags that keep an administrative boundary a point (ADR-0242, ADR-0357)", async () => {
+    drawnItems = { named: ['Q1000001'], listed: [], lined: [], surfaced: [], streetLined: [], parts: ['Q1000012', 'Q1000013'], placed: ['Q1000013', 'Q1000014'] };
 
     await build();
 
     expect(drawnItemsFile).toBe('Q1000001\n');
-    expect(partItemsFile).toBe('Q1000012\nQ1000013\n');
+    expect(areaItemsFile).toBe('Q1000012\nQ1000013\nQ1000014\n');
     expect(administrativeFile).toBe('admin_level\nboundary=administrative,cadastral\n');
   });
 
   it('writes no line whose placement fails, and the next build writes and places it (#2807, #3351)', async () => {
-    drawnItems = { named: [], listed: [], lined: ['Q1000009'], surfaced: [], streetLined: [], parts: [] };
+    drawnItems = { named: [], listed: [], lined: ['Q1000009'], surfaced: [], streetLined: [], parts: [], placed: [] };
     rowsLoaded = [STONEHENGE, ['W', 40, '{"highway":"motorway","wikidata":"Q1000009"}', 'Q1000009', 'LINESTRING(12.0 55.6, 12.1 55.6)']];
     await pool.query(`INSERT INTO world_views (id, name, is_default) VALUES ($1, 'Line fixture', false)`, [WORLD_VIEW]);
     const leaves = (await pool.query<{ id: number }>(

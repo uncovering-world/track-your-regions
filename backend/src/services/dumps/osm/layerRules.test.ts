@@ -17,6 +17,7 @@ const { administrativeFile, drawnFile, selectionFile } = await import('./layerSe
 const { LINED_ITEMS_SQL } = await import('../../../db/pathWriter.js');
 const { PART_ITEMS_SQL } = await import('../../sync/osm/partOutlines.js');
 const { SURFACED_ITEMS_SQL } = await import('../../sync/osm/siteOutlines.js');
+const { PLACE_ITEMS_SQL } = await import('../../sync/osm/namedOutlines.js');
 const { STREET_LINED_ITEMS_SQL } = await import('../../sync/osm/streetLines.js');
 
 /** The selection before a World Heritage site's area was read by its number (ADR-0233): the same, without `ref:whc`. */
@@ -58,7 +59,7 @@ describe('the digest of what the layer is cut by', () => {
     expect(inputs.drawn).toBe(drawnFile());
     expect(inputs.administrative).toBe(administrativeFile());
     expect(inputs.selection).toContain('nwr/ref:whc\n');
-    expect(inputs.drawnRecords).toEqual({ lined: LINED_ITEMS_SQL, surfaced: SURFACED_ITEMS_SQL, streetLined: STREET_LINED_ITEMS_SQL, parts: PART_ITEMS_SQL });
+    expect(inputs.drawnRecords).toEqual({ lined: LINED_ITEMS_SQL, surfaced: SURFACED_ITEMS_SQL, streetLined: STREET_LINED_ITEMS_SQL, parts: PART_ITEMS_SQL, placed: PLACE_ITEMS_SQL });
     expect(await currentLayerRules()).toBe(layerRulesOf(inputs));
   });
 });

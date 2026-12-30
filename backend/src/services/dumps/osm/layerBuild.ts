@@ -34,8 +34,10 @@
  *    and of each part of a serial site, which holds none of its own
  *    (`services/sync/osm/partOutlines.ts`, ADR-0242), among them the areas
  *    it kept whole for a part's item (`parts`), moves a part onto the
- *    object that names it by two ids, and places every place an outline
- *    decides;
+ *    object that names it by two ids, reads the outline of each place of
+ *    another kind mapped away from its source's point
+ *    (`services/sync/osm/namedOutlines.ts`, ADR-0357), and places every
+ *    place an outline decides;
  * 8. reads the address of each marker of a listed person from the houses and
  *    streets around it, cut beside the street lines (`layerMarkers.ts`, ADR-0309).
  *
@@ -67,6 +69,7 @@ import { writeLines } from '../../../db/pathWriter.js';
 import { BRIDGES_SOURCE_ID } from '../../sync/bridges/source.js';
 import { readPartOutlines } from '../../sync/osm/partOutlines.js';
 import { layerHeld } from '../../sync/osm/placesOutlines.js';
+import { writeNamedOutlines } from '../../sync/osm/namedOutlines.js';
 import { writeSiteOutlines } from '../../sync/osm/siteOutlines.js';
 import { writeStreetLines } from '../../sync/osm/streetLines.js';
 import { areaNear, extractArea } from './layerArea.js';
@@ -241,7 +244,8 @@ async function cutLayer(planet: string, work: string, options: LayerBuildOptions
   await writeFile(join(work, 'drawn.txt'), drawnFile());
   const drawn = [...new Set([...items.named, ...items.listed, ...items.lined, ...items.surfaced, ...items.streetLined])];
   await writeFile(join(work, 'drawn-items.txt'), drawn.length > 0 ? `${drawn.join('\n')}\n` : '');
-  await writeFile(join(work, 'part-items.txt'), items.parts.length > 0 ? `${items.parts.join('\n')}\n` : '');
+  const areas = [...new Set([...items.parts, ...items.placed])];
+  await writeFile(join(work, 'area-items.txt'), areas.length > 0 ? `${areas.join('\n')}\n` : '');
   await writeFile(join(work, 'administrative.txt'), administrativeFile());
   await writeFile(pins, getids.length > 0 ? `${getids.join('\n')}\n` : '');
   await writeFile(join(work, STREETS_FILE), streetsFile(streets));
@@ -294,7 +298,7 @@ async function loadLayer(cut: string, work: string, pins: string, signal: AbortS
     env: {
       ...databaseEnv(), OSM_LAYER_TABLE: NEXT_TABLE, OSM_LAYER_SELECTION: join(work, 'selection.txt'),
       OSM_LAYER_DRAWN: join(work, 'drawn.txt'), OSM_LAYER_DRAWN_ITEMS: join(work, 'drawn-items.txt'), OSM_LAYER_PINS: pins,
-      OSM_LAYER_PART_ITEMS: join(work, 'part-items.txt'), OSM_LAYER_ADMINISTRATIVE: join(work, 'administrative.txt'),
+      OSM_LAYER_AREA_ITEMS: join(work, 'area-items.txt'), OSM_LAYER_ADMINISTRATIVE: join(work, 'administrative.txt'),
       OSM_LAYER_STREETS: join(work, STREETS_FILE), OSM_LAYER_STREET_REACH_M: String(STREET_REACH_M),
       OSM_LAYER_STREET_HIGHWAYS: STREET_HIGHWAYS.join(','), OSM_LAYER_SITE_MEMBERS: join(work, SITE_MEMBERS_FILE),
     },
@@ -430,6 +434,15 @@ async function outlinesFrom(
       + `and ${written.changed.length.toLocaleString('en')} of them changed`;
   } catch (error) {
     options.onNote?.(`the outlines of the parts of serial World Heritage sites were not read from this layer, and their places keep the last build's: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  options.onPhase('Reading the outlines of the places OpenStreetMap maps away from their points...');
+  try {
+    const written = await writeNamedOutlines(new Date(currentTo));
+    stepsRead += 1;
+    read += `. ${written.held.toLocaleString('en')} other places hold an outline away from their source's point, `
+      + `and ${written.changed.length.toLocaleString('en')} of them changed`;
+  } catch (error) {
+    options.onNote?.(`the outlines of the places mapped away from their points were not read from this layer, and those places keep the last build's: ${error instanceof Error ? error.message : String(error)}`);
   }
   return { said: read, stepsRead };
 }

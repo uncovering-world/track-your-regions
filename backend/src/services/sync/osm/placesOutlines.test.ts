@@ -158,10 +158,11 @@ describe('the read of the moved places\' outlines', () => {
     for (const [, write] of views.mock.calls) expect(write.readAt).toBe(AT);
     expect(asked(0).params).toContainEqual([2914, 4100]);
     expect(asked(1).params).toEqual([[2914, 4100]]);
-    // The bridges' and the streets' lines, kept to the same places.
-    expect(views).toHaveBeenCalledTimes(5);
+    // The bridges' and the streets' lines, and the outlines away from a point, kept to the same places.
+    expect(views).toHaveBeenCalledTimes(6);
     expect(asked(3).params).toContainEqual([2914, 4100]);
     expect(asked(4).params).toContainEqual([2914, 4100]);
+    expect(asked(5).params).toEqual([[2914, 4100]]);
   });
 
   it('names every place whose line changed, a bridge\'s or a street\'s', async () => {
@@ -175,6 +176,15 @@ describe('the read of the moved places\' outlines', () => {
       .mockResolvedValueOnce({ changed: [5100], held: 1 });
 
     expect(await readPlacesOutlines([5100, 5200], SILENT)).toEqual({ sites: [], parts: [], lines: [5100, 5200], waiting: [] });
+  });
+
+  it('names a place that took its own object away from its point', async () => {
+    vi.mocked(layerState).mockResolvedValue({ buildId: 12, currentTo: AT, drawn: null, selection: null, streets: null });
+    query.mockResolvedValue({ rowCount: 1, rows: [] });
+    for (let n = 0; n < 5; n += 1) views.mockResolvedValueOnce({ changed: [], held: 0 });
+    views.mockResolvedValueOnce({ changed: [13964], held: 1 });
+
+    expect(await readPlacesOutlines([13964], SILENT)).toEqual({ sites: [13964], parts: [], lines: [], waiting: [] });
   });
 
   it('names nothing where no outline or line changed', async () => {
