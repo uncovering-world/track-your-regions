@@ -68,6 +68,7 @@ const event = { point, originalEvent: { type: 'mousemove' } };
 describe('useMarkerInteractions', () => {
   const setHoverPreview = vi.fn();
   const setHoveredFromMarker = vi.fn();
+  const setHoverData = vi.fn();
   const openPart = vi.fn(() => false);
   const toggleSelectedExperience = vi.fn();
   beforeEach(() => vi.clearAllMocks());
@@ -85,7 +86,7 @@ describe('useMarkerInteractions', () => {
       toggleSelectedExperience,
       setHoveredFromMarker,
       setHoverPreview,
-      setHoverData: vi.fn(),
+      setHoverData,
     }));
     return { emit };
   }
@@ -100,6 +101,18 @@ describe('useMarkerInteractions', () => {
     emit('click', undefined, event);
     expect(openPart).toHaveBeenCalledWith(13926, 501);
     expect(toggleSelectedExperience).not.toHaveBeenCalled();
+  });
+
+  it('rings nothing for the move a browser makes up after a tap, and still opens the place', () => {
+    const { emit } = mount(() => [pillarPin]);
+    document.body.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'touch' }));
+    emit('mousemove', LAYER_MARKERS, event);
+    expect(setHoverData).not.toHaveBeenCalledWith(expect.objectContaining({ features: [expect.anything()] }));
+    emit('click', undefined, event);
+    expect(toggleSelectedExperience).toHaveBeenCalledWith(11671);
+    document.body.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
+    emit('mousemove', LAYER_MARKERS, event);
+    expect(setHoverData).toHaveBeenLastCalledWith(expect.objectContaining({ features: [expect.anything()] }));
   });
 
   it("names the pin's place on hover and selects it on click where the pin is alone", () => {

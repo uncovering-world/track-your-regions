@@ -53,6 +53,7 @@ import { queryKeys } from '../../api/queryKeys';
 import { pointPicture } from '../../utils/pointPicture';
 import type { HoverPreview } from '../../hooks/useHoverContext';
 import { isMadeOfLives } from '@tyr/shared/commemorates';
+import { isFingerTouch } from '../../utils/finger';
 
 /**
  * How long the pointer stays on a pin before its picture is asked for: the
@@ -235,7 +236,8 @@ export function useWorldPointInteractions({
     };
 
     const onMouseMove = (e: maplibregl.MapMouseEvent) => {
-      const under = pointAt(e.point);
+      // A tap is over nothing: what the mouse left hovered goes.
+      const under = isFingerTouch() ? null : pointAt(e.point);
       if (!under) {
         clear();
         return;

@@ -175,6 +175,24 @@ describe('the hover of a ground', () => {
     fake.out();
     expect(off).toHaveBeenCalledTimes(3);
   });
+
+  it('is not there for the move a browser makes up after a tap', () => {
+    const fake = fakeMap();
+    const over = vi.fn();
+    const off = vi.fn();
+    wireGroundHover(fake.map as unknown as maplibregl.Map, { over, off });
+    fake.under({ grounds: [groundFeature(MEIDAN_EMAM)] });
+    document.body.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'touch' }));
+    fake.move(5, ON_THE_SQUARE);
+    expect(over).not.toHaveBeenCalled();
+    document.body.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
+    fake.move(5, ON_THE_SQUARE);
+    expect(over).toHaveBeenCalledTimes(1);
+    document.body.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'touch' }));
+    fake.move(5, ON_THE_SQUARE);
+    expect(off).toHaveBeenCalledTimes(1);
+    document.body.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
+  });
 });
 
 const meidanEmam = {

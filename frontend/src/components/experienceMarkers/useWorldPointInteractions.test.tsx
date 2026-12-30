@@ -90,6 +90,20 @@ describe('useWorldPointInteractions — the hover card picture', () => {
 
   const lastPreview = () => setHoverPreview.mock.calls.at(-1)?.[0] as HoverPreview | null;
 
+  it('shows no card for the move a browser makes up after a tap', () => {
+    const moveOnto = mount();
+    document.body.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'touch' }));
+    moveOnto(cologne);
+    expect(lastPreview() ?? null).toBeNull();
+    document.body.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
+    moveOnto(cologne);
+    expect(lastPreview()).toMatchObject({ experienceId: 77 });
+    document.body.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'touch' }));
+    moveOnto(cologne);
+    expect(lastPreview()).toBeNull();
+    document.body.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
+  });
+
   it('asks nothing while the pointer only crosses pins', async () => {
     const moveOnto = mount();
     moveOnto(tartu);
