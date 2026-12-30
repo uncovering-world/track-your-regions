@@ -53,7 +53,7 @@ export function refusedOutlinesOf(
   for (const { externalId: qid } of refused) {
     const reading = judged.map((door) => door?.get(qid)).find((one) => one !== undefined);
     if (!reading || out.has(qid)) continue;
-    const extent = siteExtent(reading.objects);
+    const extent = siteExtent(reading.objects, reading.at);
     out.set(qid, { qid, extent, ...provenanceOf(reading.objects, extent?.ref ?? null, runReadAt) });
   }
   return [...out.values()];

@@ -48,7 +48,7 @@ import { namedRuinsNear, type NamedRuin, type NamedRuins, type PlaceAt } from '.
 import { OSM_KEEP_WKT, type ArchaeologyTrees } from './classes.js';
 import type { SiteRefusalGroup } from './siteTest.js';
 import {
-  ARCHAEOLOGY_SITE_KIND, collectFacts, emptyFacts, judgeSite, listingOpensTheDoors, placementOf, RETYPED_WHY, siteCandidateOf,
+  ARCHAEOLOGY_SITE_KIND, collectFacts, emptyFacts, judgeSite, listingOpensTheDoors, placementOf, pointOf, RETYPED_WHY, siteCandidateOf,
   type JudgedSite, type OsmReader, type SiteCandidate, type SiteReading, type SiteRefusal,
 } from './sites.js';
 
@@ -167,7 +167,7 @@ async function judgeSurvivors(
     const row = facts.get(entity.qid) ?? emptyFacts();
     const mapped = objects.get(entity.qid) ?? [];
     const listed = listingOpensTheDoors(row, share.facts.get(entity.qid)?.parents ?? [], new Set([...input.holds, ...input.admitted]), trees);
-    out.set(entity.qid, { entity, judged: { verdict: judgeSite(entity, row, mapped, trees), objects: mapped }, listed });
+    out.set(entity.qid, { entity, judged: { verdict: judgeSite(entity, row, mapped, trees), objects: mapped, at: pointOf(entity) }, listed });
   }
   return out;
 }

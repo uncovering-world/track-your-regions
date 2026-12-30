@@ -5,7 +5,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import {
-  foldOsmRows, largestByArea, osmRefOf, wktAreaOf, wktIsPolygonal, type OsmObject,
+  foldOsmRows, largestByArea, osmRefOf, wktAreaOf, wktDistance, wktIsPolygonal, type OsmObject,
 } from './types.js';
 import type { SparqlBinding } from '../wikidataUtils.js';
 
@@ -114,6 +114,29 @@ describe('foldOsmRows', () => {
     })], into);
     expect(into.has('Q999999')).toBe(false);
     expect(into.get('Q22647')).toEqual([]);
+  });
+});
+
+describe('wktDistance', () => {
+  // A square of 0.01 degrees at 60 degrees north, where a degree of longitude is half one of latitude, with a hole.
+  const square = 'POLYGON((10 60,10.01 60,10.01 60.01,10 60.01,10 60),(10.004 60.004,10.006 60.004,10.006 60.006,10.004 60.006,10.004 60.004))';
+
+  it('is nothing on the ground, and the way to its nearest edge off it or in a hole', () => {
+    expect(wktDistance(square, { lat: 60.002, lon: 10.002 })).toBe(0);
+    expect(wktDistance(square, { lat: 60.005, lon: 9.99 })).toBeCloseTo(556, -1);
+    expect(wktDistance(square, { lat: 60.02, lon: 10.005 })).toBeCloseTo(1112, -1);
+    expect(wktDistance(square, { lat: 60.005, lon: 10.005 })).toBeCloseTo(55.6, 0);
+  });
+
+  it('goes to the nearest piece, and the short way over the antimeridian', () => {
+    const pieces = 'MULTIPOLYGON(((179.9 0,179.99 0,179.99 0.1,179.9 0.1,179.9 0)),((0 0,1 0,1 1,0 1,0 0)))';
+    expect(wktDistance(pieces, { lat: 0.05, lon: -179.99 })).toBeCloseTo(2224, -1);
+    expect(wktDistance(pieces, { lat: 0.5, lon: 0.5 })).toBe(0);
+  });
+
+  it('has no ground to reach in a point or in nothing', () => {
+    expect(wktDistance('POINT(1 1)', { lat: 1, lon: 1 })).toBe(Infinity);
+    expect(wktDistance(null, { lat: 1, lon: 1 })).toBe(Infinity);
   });
 });
 

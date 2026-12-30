@@ -33,7 +33,10 @@ import {
   SITE_KILL_BY_NAME, SITE_KILL_CLASSES, SITE_KILL_NATURAL, SITE_KILL_UNLESS_SITE,
   type ArchaeologyTrees,
 } from './classes.js';
-import { largestByArea, wktIsPolygonal, type OsmObject } from '../osm/types.js';
+import { largestByArea, wktDistance, wktIsPolygonal, type OsmObject } from '../osm/types.js';
+
+/** Where the source puts a candidate, or null where it states no point. */
+export type SourcePoint = { lat: number; lon: number } | null;
 
 /** What the rule is told about one candidate. */
 export interface SiteFacts {
@@ -44,6 +47,8 @@ export interface SiteFacts {
   worldHeritage: boolean;
   /** Whether the item states a population (`P1082`) — any number, 0 included. */
   statesPopulation: boolean;
+  /** The item's point, by which its outline is chosen among its objects (`siteExtent`). */
+  at: SourcePoint;
   /**
    * Whether English Wikipedia files the item's article under `Archaeological
    * sites in …` — the second vote a living place OpenStreetMap named gets
@@ -213,19 +218,43 @@ export function siteSignal(objects: OsmObject[]): OsmSignal {
  * on the dev database. The replay is `extent-rule-compare-2026-09-14.txt` in
  * the gitignored `data/cache/osm-sites/`.
  *
+ * **An object that stands at the item's point comes before one far from it**
+ * (ADR-0352). One item is put on several ruins: Llaqtapata's on the ruins at
+ * its point and on Patallacta's, 17.8 km away, which are larger. Where the
+ * object chosen lies over 1 km from the point and another lies within it, the
+ * nearest is taken. Where the one chosen is near, nothing changes.
+ *
  * A point and a line are not extents — `experiences.boundary` is a MultiPolygon
  * and a line around nothing tells a reader nothing — and neither is a city's
  * administrative outline, whose geometry the reader never even fetches.
  */
-export function siteExtent(objects: OsmObject[]): { ref: string; wkt: string; tags: Record<string, string> } | null {
+export function siteExtent(objects: OsmObject[], at: SourcePoint): { ref: string; wkt: string; tags: Record<string, string> } | null {
   const drawable = objects.filter((object) => wktIsPolygonal(object.wkt));
   const candidates = drawable.filter(
     (object) => ruinTagOf(object) !== null
       || PROTECTED_BOUNDARY.has(object.tags.boundary ?? ''),
   );
-  const designated = candidates.filter((object) => object.tags.heritage !== undefined);
-  const chosen = largestByArea(designated.length > 0 ? designated : candidates);
+  const chosen = standingAt(candidates, preferred(candidates), at);
   return chosen && chosen.wkt ? { ref: chosen.ref, wkt: chosen.wkt, tags: chosen.tags } : null;
+}
+
+/** The object to draw by what it is: a designated one first, then the one covering the most ground. */
+function preferred(candidates: OsmObject[]): OsmObject | null {
+  const designated = candidates.filter((object) => object.tags.heritage !== undefined);
+  return largestByArea(designated.length > 0 ? designated : candidates);
+}
+
+/** How far from the item's point an object lies before one that stands at the point is taken instead, in metres. */
+const FAR_OBJECT_METERS = 1000;
+
+/** `chosen`, or where it lies far from the point, the nearest of the candidates that do not. */
+function standingAt(candidates: OsmObject[], chosen: OsmObject | null, at: SourcePoint): OsmObject | null {
+  if (!chosen || !at || candidates.length < 2 || wktDistance(chosen.wkt, at) <= FAR_OBJECT_METERS) return chosen;
+  const distances = candidates.map((object) => ({ object, metres: wktDistance(object.wkt, at) }));
+  const nearest = Math.min(...distances.map(({ metres }) => metres));
+  if (nearest > FAR_OBJECT_METERS) return chosen;
+  // Two that both hold the point are chosen between by what they are.
+  return preferred(distances.filter(({ metres }) => metres === nearest).map(({ object }) => object));
 }
 
 /**
@@ -318,8 +347,8 @@ function killed(facts: SiteFacts, signal: OsmSignal, trees: ArchaeologyTrees): A
 }
 
 /** A site the rule admits, with the signal it was read off and the object its extent comes from. */
-function admit(signal: OsmSignal, objects: OsmObject[]): SiteVerdict {
-  const extent = siteExtent(objects);
+function admit(signal: OsmSignal, objects: OsmObject[], at: SourcePoint): SiteVerdict {
+  const extent = siteExtent(objects, at);
   return { pass: true, type: 'site', osm: { ...signal, extentFrom: extent ? extent.ref : null } };
 }
 
@@ -479,7 +508,7 @@ function osmNamedVerdict(
   }
 
   const signal: OsmSignal = { verdict: 'ruin', object: naming.object.ref, tag: naming.tag };
-  const admitted = admit(signal, objects);
+  const admitted = admit(signal, objects, facts.at);
   if (!admitted.pass) return admitted;
   // No class of a site on Wikidata: the mapper's tag carried it in, and English Wikipedia's shelf where it names it.
   return {
@@ -530,7 +559,7 @@ export function siteVerdict(input: {
   // 2. The map says a ruin stands here. Whatever branch the item came in on,
   //    and whatever Wikidata's classes call it.
   if (signal.verdict === 'ruin') {
-    return admit(signal, objects);
+    return admit(signal, objects, facts.at);
   }
 
   // 3. The map says people live here, and nothing says ruin. The one narrow
@@ -542,7 +571,7 @@ export function siteVerdict(input: {
   if (signal.verdict === 'living') {
     const lifted = facts.worldHeritage || (hasSiteClass(facts) && !facts.statesPopulation);
     if (!lifted) return refuse(livingWhy(facts, signal), 'living');
-    return admit(signal, objects);
+    return admit(signal, objects, facts.at);
   }
 
   // 4. The map says nothing of interest — a weak tag, an object with no tag
@@ -568,8 +597,8 @@ export function siteVerdict(input: {
   //    count of objects as if the tag had not been read.
   if (settlementBranch && !hasSiteClass(facts) && !facts.worldHeritage) {
     const weak = objects.map(weakTagOf).find((tag) => tag !== null) ?? null;
-    if (weak && !facts.statesPopulation) return admit(signal, objects);
+    if (weak && !facts.statesPopulation) return admit(signal, objects, facts.at);
     return refuse(noRuinWhy(objects, weak, facts.statesPopulation), 'no-ruin');
   }
-  return admit(signal, objects);
+  return admit(signal, objects, facts.at);
 }

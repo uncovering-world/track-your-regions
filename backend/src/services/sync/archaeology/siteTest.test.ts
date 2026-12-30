@@ -44,6 +44,7 @@ const object = (ref: string, tags: Record<string, string>, wkt: string | null = 
 const facts = (over: Partial<SiteFacts> & Pick<SiteFacts, 'qid' | 'classes'>): SiteFacts => ({
   worldHeritage: false,
   statesPopulation: false,
+  at: null,
   ...over,
 });
 
@@ -398,7 +399,7 @@ describe('siteSignal and siteExtent', () => {
       object('way/1', { historic: 'archaeological_site' }, small),
       object('way/2', { historic: 'ruins', name: 'Ayla' }, large),
     // With its tags, for what the map calls it (ADR-0352).
-    ])).toEqual({ ref: 'way/2', wkt: large, tags: { historic: 'ruins', name: 'Ayla' } });
+    ], null)).toEqual({ ref: 'way/2', wkt: large, tags: { historic: 'ruins', name: 'Ayla' } });
   });
 
   it('takes the protected area over a ruin object that is a speck: the Nazca Lines', () => {
@@ -415,7 +416,7 @@ describe('siteSignal and siteExtent', () => {
     expect(siteExtent([
       object('relation/17435522', { historic: 'archaeological_site', man_made: 'geoglyph' }, speck),
       object('relation/2729059', { boundary: 'protected_area', heritage: '1' }, zone),
-    ])).toMatchObject({ ref: 'relation/2729059', wkt: zone });
+    ], null)).toMatchObject({ ref: 'relation/2729059', wkt: zone });
   });
 
   it('takes the designated zone over a larger box nobody designated: the Nazca reserve', () => {
@@ -429,7 +430,7 @@ describe('siteSignal and siteExtent', () => {
     expect(siteExtent([
       object('relation/12530031', { boundary: 'protected_area' }, reserve),
       object('relation/2729059', { boundary: 'protected_area', heritage: '1' }, zone),
-    ])).toMatchObject({ ref: 'relation/2729059', wkt: zone });
+    ], null)).toMatchObject({ ref: 'relation/2729059', wkt: zone });
   });
 
   it('takes the most ground, not the most vertices: Sarmizegetusa Regia', () => {
@@ -443,22 +444,60 @@ describe('siteSignal and siteExtent', () => {
     expect(siteExtent([
       object('way/266554383', { historic: 'castle' }, speck),
       object('way/258689243', { historic: 'archaeological_site', ruins: 'yes' }, site),
-    ])).toMatchObject({ ref: 'way/258689243', wkt: site });
+    ], null)).toMatchObject({ ref: 'way/258689243', wkt: site });
   });
 
   it('draws a protected area, and never a city or an administrative outline', () => {
     const wkt = 'POLYGON((0 0,1 0,1 1,0 0))';
-    expect(siteExtent([object('relation/1', { boundary: 'protected_area' }, wkt)]))
+    expect(siteExtent([object('relation/1', { boundary: 'protected_area' }, wkt)], null))
       .toMatchObject({ ref: 'relation/1', wkt });
-    expect(siteExtent([object('relation/2', { boundary: 'administrative' }, wkt)])).toBeNull();
-    expect(siteExtent([object('relation/3', { place: 'city' }, wkt)])).toBeNull();
+    expect(siteExtent([object('relation/2', { boundary: 'administrative' }, wkt)], null)).toBeNull();
+    expect(siteExtent([object('relation/3', { place: 'city' }, wkt)], null)).toBeNull();
   });
 
   it('takes no extent from a line or a point, whatever the tags say', () => {
     expect(siteExtent([
       object('way/1', { historic: 'archaeological_site' }, 'LINESTRING(0 0,1 1)'),
       object('node/1', { historic: 'ruins' }, 'POINT(0 0)'),
-    ])).toBeNull();
+    ], null)).toBeNull();
+  });
+
+  describe('of an item put on several ruins (ADR-0352)', () => {
+    // Llaqtapata (Q15242571): the item's point 13 m from way/760434749, and way/157865854, Patallacta, larger and
+    // 17.8 km east of it.
+    const at = { lat: -13.18, lon: -72.62 };
+    const square = (east: number, half: number, from = at): string => {
+      const [w, e, s, n] = [from.lon + east - half, from.lon + east + half, from.lat - half, from.lat + half];
+      return `POLYGON((${w} ${s},${e} ${s},${e} ${n},${w} ${n},${w} ${s}))`;
+    };
+    const ruin = (ref: string, wkt: string, tags: Record<string, string> = {}) => object(ref, { historic: 'archaeological_site', ...tags }, wkt);
+    const here = ruin('way/760434749', square(0.001, 0.0005));
+    const far = ruin('way/157865854', square(0.165, 0.003), { heritage: '2' });
+
+    it('takes the one at the point, not a larger or a designated one far away', () => {
+      expect(siteExtent([far, here], at)?.ref).toBe('way/760434749');
+      // The nearest of those within 1 km, and of two that hold the point the larger.
+      const beside = ruin('way/3', square(0.006, 0.002));
+      expect(siteExtent([far, beside, here], at)?.ref).toBe('way/760434749');
+      expect(siteExtent([far, ruin('way/4', square(0, 0.001)), ruin('way/5', square(0, 0.002))], at)?.ref).toBe('way/5');
+    });
+
+    it('takes the far one where nothing else stands within 1 km, or the item states no point', () => {
+      expect(siteExtent([far, ruin('way/6', square(0.012, 0.0005))], at)?.ref).toBe('way/157865854');
+      expect(siteExtent([far, object('node/7', { historic: 'ruins' }, `POINT(${at.lon} ${at.lat})`)], at)?.ref).toBe('way/157865854');
+      expect(siteExtent([far, object('way/8', { building: 'yes' }, square(0, 0.001))], at)?.ref).toBe('way/157865854');
+      expect(siteExtent([far, here], null)?.ref).toBe('way/157865854');
+    });
+
+    it('changes nothing where the one chosen lies within 1 km', () => {
+      const park = ruin('relation/9', square(0.012, 0.005), { heritage: '1' });
+      expect(siteExtent([park, here], at)?.ref).toBe('relation/9');
+    });
+
+    it('names the same object on the record it admits', () => {
+      const verdict = verdictOf(facts({ qid: 'Q15242571', classes: ['Q839954'], at }), [far, here]);
+      expect(verdict.pass && verdict.osm.extentFrom).toBe('way/760434749');
+    });
   });
 });
 

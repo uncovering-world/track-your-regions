@@ -33,6 +33,7 @@ import {
   type SiteFacts,
   type SiteRefusalGroup,
   type SiteVerdict,
+  type SourcePoint,
 } from './siteTest.js';
 import { OSM_KEEP_WKT, SITE_ROOT, type ArchaeologyTrees } from './classes.js';
 import type { KeepWkt, OsmObject, OsmReaderName } from '../osm/types.js';
@@ -184,8 +185,8 @@ export function listingOpensTheDoors(
     && !parents.some((parent) => holds.has(parent));
 }
 
-/** The rule's verdict on one candidate, and the objects it was read off. */
-export interface JudgedSite { verdict: SiteVerdict; objects: OsmObject[] }
+/** The rule's verdict on one candidate, the objects it was read off and the item's point. */
+export interface JudgedSite { verdict: SiteVerdict; objects: OsmObject[]; at: SourcePoint }
 
 /**
  * Archaeology's sites as the place gather reads them (`places/gather.ts`,
@@ -362,8 +363,12 @@ function siteFactsOf(entity: PoolEntity, row: SiteFactsRow): SiteFacts {
     classes: row.classes,
     worldHeritage: row.worldHeritage,
     statesPopulation: row.statesPopulation,
+    at: pointOf(entity),
   };
 }
+
+/** The item's point, or null where it states none. */
+export const pointOf = ({ lat, lon }: PoolEntity): SourcePoint => (lat === null || lon === null ? null : { lat, lon });
 
 /** Where a candidate stands, or why it cannot be a pin at all. */
 export function placementOf(entity: PoolEntity): { lat: number; lon: number } | { why: AdmissionWhy } {
@@ -455,7 +460,7 @@ export function siteCandidateOf(
   input: { classes: string[]; objects: OsmObject[]; readAt: string; why?: AdmissionWhy | null },
 ): SiteCandidate {
   const { objects, readAt } = input;
-  const extent = siteExtent(objects);
+  const extent = siteExtent(objects, pointOf(entity));
   // The frame's reason leads, with what the map said beside it.
   const admissionWhy = withRulesWhy(input.why ?? null, verdict.why);
   return {
@@ -593,7 +598,7 @@ export async function collectSitesByFame(
     if (retyped.has(entity.qid)) continue;
     const row = facts.get(entity.qid) ?? emptyFacts();
     const read = objectsOf(entity.qid, row, trees, byOsm, objects, named);
-    verdicts.set(entity.qid, { verdict: judgeSite(entity, row, read, trees, namedByCategory.has(entity.qid)), objects: read });
+    verdicts.set(entity.qid, { verdict: judgeSite(entity, row, read, trees, namedByCategory.has(entity.qid)), objects: read, at: pointOf(entity) });
   }
   // A World Heritage listing is a guide's mark here (ADR-0185).
   const listed = new Set(candidates.filter((entity) => listingOpensTheDoors(
