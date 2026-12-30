@@ -11,3 +11,6 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+/** What tells one release of the ground's tiles from the next, by file (`sumOf`, vite.config.ts). */
+declare const __GROUND_SUMS__: Readonly<Record<'names' | 'light' | 'dark', string>>;

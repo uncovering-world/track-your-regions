@@ -38,6 +38,9 @@ export const REGION_NAMES_SLOT = 'region-names-slot';
 /** The source the streets are drawn from (`AtlasStreets`), which only a map brought near asks for. */
 export const STREETS = 'streets';
 
+/** The address of the ground's tiles, another one with each release of them. */
+export const groundTiles = (of: keyof typeof __GROUND_SUMS__) => `${MARTIN_URL}/ground-${of}/{z}/{x}/{y}?v=${__GROUND_SUMS__[of]}`;
+
 /** The corner's credits from the first frame, so it does not widen as the sources load (#2364). */
 export const ATLAS_ATTRIBUTION_CONTROL = { compact: false, customAttribution: [MAPLIBRE_ATTRIBUTION, OPENFREEMAP_ATTRIBUTION] };
 
@@ -159,7 +162,7 @@ const atlas = (mode: 'light' | 'dark') => {
     // The rim of air round the globe, gone once the map is near enough to be flat.
     sky: { 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, mode === 'light' ? 0.7 : 0.45, 4, 0.3, 6, 0] } as SkySpecification,
     sources: {
-      relief: { type: 'raster' as const, tiles: [`${MARTIN_URL}/ground-${mode}/{z}/{x}/{y}`], tileSize: 512, maxzoom: RELIEF_TO },
+      relief: { type: 'raster' as const, tiles: [groundTiles(mode)], tileSize: 512, maxzoom: RELIEF_TO },
     },
     layers: [
       { id: 'ground', type: 'background' as const, paint: { 'background-color': zoomed([5, c.sea as never], [8, c.land as never]) } },
