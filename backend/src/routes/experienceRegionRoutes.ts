@@ -26,9 +26,9 @@ export const experienceRegionRoutes = [
     response: RegionTailResponse,
     handler: getRegionTail,
   }),
-  // The works a region's museums show, each once, whichever of them has it.
+  // The works a region's museums show, each once, whichever of them has it. Asked as the map moves, as the outlines in view are.
   defineRoute({
-    method: 'get', path: '/by-region/:regionId/works', access: 'optional', cache: 'revalidate', limiter: publicReadLimiter,
+    method: 'get', path: '/by-region/:regionId/works', access: 'optional', cache: 'revalidate', limiter: groundsInViewLimiter,
     summary: 'List the works a region\'s places show, subregions included, the famous first and the best known of each',
     params: regionIdParamSchema,
     query: regionWorksQuerySchema,

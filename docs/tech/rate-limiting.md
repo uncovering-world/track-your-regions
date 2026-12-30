@@ -39,14 +39,14 @@ Unauthenticated endpoints serving the main UI. Applied to all `optionalAuth` and
 |---------|--------|-----|------------|
 | `publicReadLimiter` | 1 min | 60 | World view/region reads, experience browsing, kinds, treasures, geometries, `GET /api/site` |
 | `pictureHoverLimiter` | 1 min | 120 | `GET /api/experiences/:id/picture` (#927) |
-| `groundsInViewLimiter` | 1 min | 120 | `GET /api/experiences/by-region/:regionId/grounds` (#2786, ADR-0241) |
+| `groundsInViewLimiter` | 1 min | 120 | `GET /api/experiences/by-region/:regionId/grounds` (#2786, ADR-0241), `…/tail-counts` and `…/works` (#3864) |
 | `placeCardsLimiter` | 1 min | 120 | `GET /api/experiences/cards` (#3718) |
 
 **Files using this limiter:**
 - `siteRoutes.ts` — `GET /api/site`
 - `worldViewRoutes.ts` — every `optional` read (the list, regions, geometries, members, hull params, and the `POST …/division-usage` read)
 - `experienceRoutes.ts` — `GET /kinds`, `GET /region-counts`, `GET /by-region/:id`, `GET /`, `GET /:id`, `GET /:id/locations`, `GET /:id/treasures`, `GET /:id/finds`
-- `experienceRegionRoutes.ts` — `GET /by-region/:id/tail`, `GET /by-region/:id/works`
+- `experienceRegionRoutes.ts` — `GET /by-region/:id/tail`
 
 `pictureHoverLimiter` is a public read with a budget of its own: the world map's
 hover card asks for one place's picture each time the pointer rests on a pin
@@ -64,7 +64,7 @@ at most `PLACE_CARDS_MAX` ids.
 `groundsInViewLimiter` is the same for a region's map, which asks
 for the outlines and lines in view as it comes to rest
 (`useGroundsInView`) and as its first zoom starts, once per whole zoom and per pan past the box it holds,
-the one read in a region view that moving the map drives. Under
+and for the counts of the folded places and the works of that view: the reads in a region that moving the map drives. Under
 `publicReadLimiter` a reader zooming and panning would spend the reads the
 region's list and its cards need. Each answer is a statement of tens of
 milliseconds, its ceiling is the hover picture's, and it is fixed too.

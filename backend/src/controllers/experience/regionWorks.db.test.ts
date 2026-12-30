@@ -115,6 +115,49 @@ describe("a region's works", () => {
     expect(await titles({ search: '%' })).toEqual([]);
   });
 
+  describe('of the places a view shows', () => {
+    const AROUND_FIRST = { bbox: '16,48,17,49', zoom: '9' };
+    beforeEach(async () => {
+      // The second museum is in Linz, the first in Vienna.
+      await pool.query('UPDATE experiences SET location = ST_SetSRID(ST_MakePoint(14.29, 48.31), 4326) WHERE id = $1', [SECOND]);
+      await work('linz', 'A view of Linz', 'Nobody', 5, [SECOND]);
+    });
+
+    it('lists the works of the museums in it, a print while one of its museums is, beside how many the region has', async () => {
+      const answer = await read(AROUND_FIRST);
+      expect(answer.works.map(each => [each.name, each.shown_at.map(venue => venue.id)])).toEqual([
+        ['The Great Wave', [FIRST, SECOND]],
+        ['The Kiss', [FIRST]],
+      ]);
+      expect([answer.total, answer.region_total]).toEqual([2, 3]);
+      expect(answer.venues.map(venue => [venue.id, venue.works, venue.in_view])).toEqual([[FIRST, 2, true], [SECOND, 2, false]]);
+    });
+
+    it('counts the famous ones of the view alone', async () => {
+      await pool.query('UPDATE treasures SET is_iconic = true WHERE external_id = ANY($1)', [[WORK('kiss'), WORK('linz')]]);
+      expect((await read(AROUND_FIRST)).famous).toBe(1);
+      expect((await read()).famous).toBe(2);
+    });
+
+    it('narrows the works of one museum and those a search names', async () => {
+      const second = await read({ ...AROUND_FIRST, venueId: String(SECOND) });
+      expect([second.works, second.total, second.region_total]).toEqual([[], 0, 2]);
+      const linz = await read({ ...AROUND_FIRST, search: 'linz' });
+      expect([linz.total, linz.region_total]).toEqual([0, 1]);
+      expect((await read({ ...AROUND_FIRST, search: 'klimt' })).total).toBe(1);
+    });
+
+    it('answers for a view across the antimeridian', async () => {
+      expect((await read({ bbox: '170,40,15,50', zoom: '3' })).works.map(each => each.name)).toEqual(['The Great Wave', 'A view of Linz']);
+    });
+
+    it('names no view where none was asked about', async () => {
+      const answer = await read();
+      expect([answer.total, answer.region_total]).toEqual([3, 3]);
+      expect(answer.venues.every(venue => !('in_view' in venue))).toBe(true);
+    });
+  });
+
   it('says which makers are held by attribution (ADR-0320)', async () => {
     await work('doubt', 'The Colossus', 'Francisco Goya', 40, [FIRST], { attributed: true });
     const makers = (await read()).works.map(each => [each.name, each.attributed_artists]);
