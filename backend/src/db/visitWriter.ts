@@ -18,6 +18,8 @@
 import type { PoolClient } from 'pg';
 import type { VisitReferent } from '@tyr/shared/visits';
 import { pool, rollbackQuietly } from './index.js';
+import { MEMBERSHIPS } from './membership.js';
+import { linkedForReaderSql, placeClaimableSql, publishedContentSql } from './readerPredicates.js';
 import { badRequest, notFound } from '../middleware/errorHandler.js';
 import { RESTORE_LIMITS, TOO_MANY_TRIPS, TOO_MUCH_TO_UNDO, TRIPS_PER_VISIT } from '../types/trips.js';
 import {
@@ -695,6 +697,61 @@ export async function foldVisits(client: PoolClient, folded: number, survivor: n
     [folded, survivor],
   );
   return { inserted: inserted.rows, updated: pairUp(before.rows, after.rows), trips: trips.rows.map(row => row.id) };
+}
+
+/**
+ * The visits on the casts of the work `item` whose records carry `keys`,
+ * moved onto the museum's work of the same item (ADR-0355 decision 4): the
+ * Burghers in Pasadena ticked at their pin read seen at the Norton Simon Museum
+ * once it joins. Only from a cast no reader is shown any more, and only where
+ * an offered museum holds the work, so a museum whose works are not read yet
+ * leaves the visit where it is for the next run. Moved and not copied, so a
+ * later untick of the work stays one; a traveller who had seen the work
+ * keeps that visit, with the cast's trips, note and rating beside its own.
+ * Answers how many visits moved.
+ */
+export async function moveCastVisits(item: string, keys: readonly string[]): Promise<number> {
+  const client = await pool.connect();
+  let unusable: Error | undefined;
+  try {
+    await client.query('BEGIN');
+    const { rows: moving } = await client.query<{ id: number; work_id: number }>(
+      `SELECT v.id, w.id AS work_id
+         FROM user_visits v JOIN experiences c ON c.id = v.experience_id
+         JOIN treasures w ON w.external_id = $1
+        WHERE c.id IN (SELECT rec.experience_id FROM ${MEMBERSHIPS} rec WHERE rec.external_id = ANY($2::text[]) AND rec.part_role = 'copy')
+          AND c.merged_into_id IS NULL AND NOT ${placeClaimableSql('c')}
+          AND ${publishedContentSql('w')}
+          AND EXISTS (SELECT 1 FROM experience_treasures et JOIN experiences m ON m.id = et.experience_id
+                       WHERE et.treasure_id = w.id AND ${linkedForReaderSql('m', 'et')})
+        ORDER BY v.id FOR UPDATE OF v`,
+      [item, keys],
+    );
+    // One at a time: a traveller may have ticked two casts, and the second meets the visit the first became.
+    for (const visit of moving) {
+      const kept = await client.query<{ id: number }>(
+        `UPDATE user_visits s
+            SET marked_at = LEAST(s.marked_at, f.marked_at), notes = ${joinedNotesSql('s', 'f')}, rating = COALESCE(s.rating, f.rating)
+           FROM user_visits f
+          WHERE f.id = $1 AND s.user_id = f.user_id AND s.treasure_id = $2
+          RETURNING s.id`,
+        [visit.id, visit.work_id],
+      );
+      if (kept.rowCount === 0) {
+        await client.query('UPDATE user_visits SET experience_id = NULL, treasure_id = $2 WHERE id = $1', [visit.id, visit.work_id]);
+      } else {
+        await client.query('UPDATE user_visit_trips SET visit_id = $2 WHERE visit_id = $1', [visit.id, kept.rows[0].id]);
+        await client.query('DELETE FROM user_visits WHERE id = $1', [visit.id]);
+      }
+    }
+    await client.query('COMMIT');
+    return moving.length;
+  } catch (error) {
+    unusable = await rollbackQuietly(client);
+    throw error;
+  } finally {
+    client.release(unusable);
+  }
 }
 
 /**

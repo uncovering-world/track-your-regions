@@ -119,9 +119,10 @@ export type PublicArtResult =
      */
     artwork: boolean;
     /**
-     * For a group of casts judged at its casts, the positions of the casts a
-     * traveller can walk up to (#2036): the kind shows only those. A cast in a
-     * museum is the museum's to show, not a public-art point.
+     * For a group of casts judged at its casts, the positions of the casts no
+     * place the catalogue offers holds (#2036, ADR-0355): the kind shows only
+     * those. A cast in a museum we have is the museum's to show, not a
+     * public-art point.
      */
     openCasts?: number[];
     /**
@@ -130,7 +131,7 @@ export type PublicArtResult =
      * (ADR-0102), so the museum that holds a cast takes the work although
      * another cast makes it public art.
      */
-    handOver?: { why: AdmissionWhy; heldIn: string[] };
+    handOver?: HeldElsewhere;
   }
   | {
     pass: false;
@@ -142,12 +143,20 @@ export type PublicArtResult =
      * that admits one of those places takes the work.
      */
     heldIn?: string[];
+    /** See `HeldElsewhere.castsHeld`. */
+    castsHeld?: number[];
   };
 
 /** A refusal that names the places the entity is held in, nearest first. */
 interface HeldElsewhere {
   why: AdmissionWhy;
   heldIn: string[];
+  /**
+   * For a group of casts, the positions of the casts an offered place holds,
+   * whose visits go to that place's work (ADR-0355 decision 4). A cast nobody
+   * could place in this run, or one that is a site's part, is not among them.
+   */
+  castsHeld?: number[];
   /** Whether the place is a museum or a place of worship, a venue a works kind holds. */
   venue?: true;
 }
@@ -474,8 +483,8 @@ function heldAsOne(
  * (ADR-0145 decision 5), so the group's own containers say nothing — Wikidata
  * places *The Thinker* in Musée Rodin, Strasbourg's museum and Buenos Aires at
  * once. A cast is judged by where it stands, as a work in one place is; whose
- * collection a cast is in is not read. The casts a passer-by can walk up to are
- * the kind's (`open`, by position); the held ones are handed to their holders
+ * collection a cast is in is not read. The casts no offered place holds are the
+ * kind's (`open`, by position); the held ones are handed to their holders
  * (`held`), and then to the places the group's own statements name, so the
  * museum Wikidata places the group in takes it as its work (ADR-0102) whether
  * or not another cast makes it public art.
@@ -489,12 +498,14 @@ function castsStanding(
   const held = holders.filter((at): at is HeldElsewhere => at !== null);
   if (!held.length) return { open, held: null };
   const own = heldAsOne(e, trees, offered);
+  const castsHeld = holders.flatMap((at, i) => (at?.heldIn.some((qid) => !offered || offered.has(qid)) ? [i] : []));
   return {
     open,
     held: {
       // Several holders: the first's reason, with their number; `heldIn` names every one.
       why: held.length === 1 ? held[0].why : { code: held[0].why.code, evidence: { ...held[0].why.evidence, casts: held.length } },
       heldIn: [...new Set([...held.flatMap((h) => h.heldIn), ...(own?.heldIn ?? [])])],
+      castsHeld,
     },
   };
 }
@@ -534,13 +545,12 @@ function strandedOutdoors(held: HeldElsewhere, classes: string[], offered: Reado
 /** What an admitted group of casts shows and hands over (#2036): nothing for any other work. */
 function castsShown(
   e: PublicArtFacts, trees: PublicArtTrees, offered?: ReadonlySet<string>,
-): { openCasts?: number[]; handOver?: { why: AdmissionWhy; heldIn: string[] } } {
+): { openCasts?: number[]; handOver?: HeldElsewhere } {
   if (!e.casts?.length) return {};
   const { open, held } = castsStanding({ ...e, casts: e.casts }, trees, offered);
   // The held casts' own reason: whether the kind then admits the work is the
   // fame line's to say, and the decision words the hand-over by it.
-  const handOver = held && { why: held.why, heldIn: held.heldIn };
-  return { openCasts: open, ...(handOver ? { handOver } : {}) };
+  return { openCasts: open, ...(held ? { handOver: held } : {}) };
 }
 
 /**
@@ -568,6 +578,12 @@ function whatItIs(e: PublicArtFacts, trees: PublicArtTrees, rule: KindRule, file
 function ofTheKind(e: PublicArtFacts, trees: PublicArtTrees, rule: KindRule, filed?: FiledAsMonument): AdmissionWhy | null {
   if (filed) return filedRefusal(e, filed, trees);
   return rule.admits(e, trees) ? null : why('no-class');
+}
+
+/** The refusal of a work another place holds: who holds it, where the reason names somebody, and which of its casts. */
+function refusedAsHeld({ why: reason, heldIn, castsHeld }: HeldElsewhere): PublicArtResult {
+  if (!heldIn.length) return { pass: false, why: reason };
+  return { pass: false, why: reason, heldIn, ...(castsHeld ? { castsHeld } : {}) };
 }
 
 /**
@@ -602,11 +618,7 @@ export function publicArtVerdict(
   }
 
   const another = anothersWork(e, trees, offered);
-  if (another) {
-    return another.heldIn.length
-      ? { pass: false, why: another.why, heldIn: another.heldIn }
-      : { pass: false, why: another.why };
-  }
+  if (another) return refusedAsHeld(another);
 
   // The category answers a building's veto as an artwork class does, and the
   // row says so (`artwork`), so the catalogue check reads the same answer. So
