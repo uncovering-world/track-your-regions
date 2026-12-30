@@ -34285,6 +34285,13 @@
             "type": "boolean",
             "description": "A work cast more than once, a whole whose parts are its casts (ADR-0232 decision 4): Maman stands in Bilbao, Ottawa, London and Minato. Every cast is the work, so a visit to any marks it seen and no count is shown."
           },
+          "cast_museums": {
+            "description": "The museums that hold a cast of the work as a work of theirs, which have no pin of their own for it (ADR-0355). Absent where none does.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LinkedPlace"
+            }
+          },
           "lies_within": {
             "type": "array",
             "items": {
@@ -35591,6 +35598,9 @@
               }
             ],
             "description": "The site a curator confirmed the work comes from, where its item names no place of discovery (#2242)."
+          },
+          "other_casts": {
+            "$ref": "#/components/schemas/OtherCasts"
           },
           "sitelinks_count": {
             "type": "integer",
@@ -43937,6 +43947,9 @@
             ],
             "description": "The site a curator confirmed the work comes from, where its item names no place of discovery (#2242)."
           },
+          "other_casts": {
+            "$ref": "#/components/schemas/OtherCasts"
+          },
           "sitelinks_count": {
             "type": "integer",
             "minimum": -9007199254740991,
@@ -44422,6 +44435,27 @@
         ],
         "additionalProperties": false,
         "description": "The world view's last undoable tree edit, reverted."
+      },
+      "OtherCasts": {
+        "type": "object",
+        "properties": {
+          "work": {
+            "$ref": "#/components/schemas/LinkedPlace"
+          },
+          "stands_at": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Where the other casts stand: those with a pin first, then those at other museums, each by name."
+          }
+        },
+        "required": [
+          "work",
+          "stands_at"
+        ],
+        "additionalProperties": false,
+        "description": "The work a museum's work is one cast of, and where the others stand (ADR-0355): The Burghers of Calais at the Musée Rodin."
       },
       "OutlineAnswered": {
         "type": "object",

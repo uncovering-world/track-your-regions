@@ -25,6 +25,7 @@ import { ClosureMark, PartClosure, PartSeason, SeasonMark } from './openingMarks
 import { Websites } from './website.js';
 import { CommonsCredit, OutlineFacts } from './placeOutline.js';
 import { EndDay, ExperienceRegionRef, ReplacementPlace } from './replacement.js';
+import { LinkedPlace, OtherCasts } from './linkedPlace.js';
 
 /** Whose text the description is, which the reader is shown beside it (ADR-0149). */
 export const DescriptionSource = z.enum(TEXT_SOURCES).nullable().describe(
@@ -686,6 +687,8 @@ export const ExperienceDetail = z.strictObject({
   ),
   leaf_count: LeafCount,
   cast_group: CastGroup,
+  cast_museums: z.array(LinkedPlace).optional()
+    .describe('The museums that hold a cast of the work as a work of theirs, which have no pin of their own for it (ADR-0355). Absent where none does.'),
   lies_within: z.array(z.strictObject({
     id: z.number().int(),
     name: z.string(),
@@ -795,14 +798,6 @@ export type ExperienceKind = z.infer<typeof ExperienceKind>;
 export const ExperienceKinds = z.array(ExperienceKind).describe('The kinds a source fills today, in display order.');
 export type ExperienceKinds = z.infer<typeof ExperienceKinds>;
 
-export const LinkedPlace = z.strictObject({
-  id: z.number().int(),
-  name: z.string(),
-  kind_id: z.number().int().nullable().describe('The kind the place is shown under, null where it is shown under none.'),
-  regions: z.array(ExperienceRegionRef),
-}).describe('A place another card names, with the regions a link to it is built from (ADR-0042).');
-export type LinkedPlace = z.infer<typeof LinkedPlace>;
-
 export const ExperienceTreasure = z.strictObject({
   id: z.number().int(),
   external_id: z.string(),
@@ -828,6 +823,7 @@ export const ExperienceTreasure = z.strictObject({
     .describe('The site row that spot names, where the catalogue holds one a reader may open (#894).'),
   from_site: LinkedPlace.nullable()
     .describe('The site a curator confirmed the work comes from, where its item names no place of discovery (#2242).'),
+  other_casts: OtherCasts.optional(),
   sitelinks_count: z.number().int(),
   kind_ids: z.array(z.number().int())
     .describe('The kinds that hold the work here, by the memberships that place it, in display order (#1263).'

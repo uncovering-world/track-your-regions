@@ -34,7 +34,7 @@ import { answerFindSiteLink, linkFindToSite } from './findSiteLinkWriter.js';
 import { readerRegionsJsonSql } from './readerRegions.js';
 import { linkableFindSql, mayBeFindOriginSql, venuesShowingSql } from './siteFinds.js';
 import { likeParam } from './reviewQueueKeys.js';
-import type { LinkedPlace } from '../../api/responses/experiences.js';
+import type { LinkedPlace } from '../../api/responses/linkedPlace.js';
 import type { ImageCredit } from '../../api/responses/imageCredit.js';
 import { creditOf } from './experienceAnswerRows.js';
 import { madeJsonSql } from '../../db/workColumns.js';

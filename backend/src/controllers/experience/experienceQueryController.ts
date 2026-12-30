@@ -54,6 +54,7 @@ import type {
   experienceRegionCountsQuerySchema, experienceSearchQuerySchema, experiencesByRegionQuerySchema,
   idParamSchema, regionIdParamSchema,
 } from '../../types/index.js';
+import { castMuseumsJsonSql } from './castLinks.js';
 import { castGroupSql, countedWholeSql, leafCountSql } from '../../db/visits.js';
 import { holdsWithinJsonSql, liesWithinJsonSql, squareSql } from './liesWithinRead.js';
 import { listedPortraits, withPortraits } from './personPortraits.js';
@@ -208,6 +209,8 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       ${leafCountSql('e.id')} AS leaf_count,
       -- A work cast more than once, "stands in N places" and seen at any one (ADR-0232 decision 4).
       ${castGroupSql('e.id')} AS cast_group,
+      -- And the museums that hold a cast of it as their work (ADR-0355).
+      ${castMuseumsJsonSql('e.id')} AS cast_museums,
       -- What lies within what (#2125): the places it stands in, and those standing in it.
       ${liesWithinJsonSql('e')} AS lies_within,
       ${holdsWithinJsonSql('e')} AS holds_within,
