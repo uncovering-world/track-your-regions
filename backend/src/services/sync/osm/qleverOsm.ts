@@ -29,7 +29,7 @@ import { userAgent } from '../../../config/userAgent.js';
 import type { LiveShape, OsmObjectKey } from '../../../db/liveShapes.js';
 import type { OsmDoor } from './readOsmObjects.js';
 import { classifyOsmError, OSM_MAX_RETRIES, refuseOrRetry } from './retry.js';
-import { assertTagValues, OSM_TAG_KEYS, type DigTags, type KeepWkt } from './types.js';
+import { assertTagValues, OSM_TAG_KEYS, tagColumn, type DigTags, type KeepWkt } from './types.js';
 import { countLiveRequest } from '../../liveRequests.js';
 import { ANSWER_MEGABYTES, readJsonAnswer } from '../../outsideAnswer.js';
 import { assertRobotsAllow } from '../../robots/robotsSignals.js';
@@ -103,8 +103,8 @@ export function osmBatchQuery(qids: string[], keep: KeepWkt): string {
   for (const qid of qids) {
     if (!isQid(qid)) throw new Error(`${qid} is not a Wikidata id`);
   }
-  const optionals = OSM_TAG_KEYS.map((key) => `  OPTIONAL { ?s osmkey:${key} ?${key} }`).join('\n');
-  const columns = OSM_TAG_KEYS.map((key) => `?${key}`).join(' ');
+  const optionals = OSM_TAG_KEYS.map((key) => `  OPTIONAL { ?s osmkey:${key} ?${tagColumn(key)} }`).join('\n');
+  const columns = OSM_TAG_KEYS.map((key) => `?${tagColumn(key)}`).join(' ');
   const keepWkt = [
     `COALESCE(?historic, "") IN (${literals(keep.historic)})`,
     // A key's presence says ruin — unless the value is `no`, the mapper saying

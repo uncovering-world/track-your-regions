@@ -74,6 +74,9 @@ describe('osmBatchQuery', () => {
       'tourism', 'boundary', 'man_made', 'natural', 'name']) {
       expect(query).toContain(`OPTIONAL { ?s osmkey:${key} ?${key} }`);
     }
+    // A SPARQL variable holds no colon (ADR-0352).
+    expect(query).toContain('OPTIONAL { ?s osmkey:name:en ?name_en }');
+    expect(query).toMatch(/SELECT [^{]* \?name_en /);
     expect(query).toContain('BIND(SUBSTR(STR(?anyWkt), 1, 12) AS ?geomType)');
   });
 

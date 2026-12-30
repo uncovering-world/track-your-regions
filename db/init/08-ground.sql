@@ -870,6 +870,13 @@ CREATE TABLE IF NOT EXISTS record_geometries (
     CONSTRAINT record_geometries_valid CHECK (public.ST_IsValid(geom) AND NOT public.ST_IsEmpty(geom)),
     CONSTRAINT record_geometries_osm_refs CHECK (origin <> 'osm' OR public.osm_objects_named(object_refs))
 );
+-- What the objects are called, for the one question whether they are the place (ADR-0352): their names in
+-- every language the door reads, and of a site's outline read from a site relation's members the
+-- relation's, which is what groups them: Lalibela's four groups of churches are "Rock-Hewn Churches,
+-- Lalibela". NULL where they carry none, on a line, and on a part's outline in its serial site, which its
+-- ids name.
+ALTER TABLE record_geometries ADD COLUMN IF NOT EXISTS object_names text[];
+COMMENT ON COLUMN record_geometries.object_names IS 'The names OpenStreetMap gives the outline''s objects (osm_object_names(), ADR-0352), which place_own_outline() compares with the place''s; NULL where they carry none, on a line and on a part''s outline in its serial site.';
 COMMENT ON TABLE record_geometries IS 'One source''s outline or line of a place, on that source''s record (ADR-0232 decision 2, ADR-0146), or the outline a curator named for the place, on none (ADR-0354). Written by db/recordGeometryWriter.ts for Archaeology''s run, the layer build''s lines, its site outlines and its outlines of a serial site''s parts (ADR-0242); read by place_ground_views(), which copies the view a place shows into experiences.boundary or path.';
 
 -- The views a place holds in a role, on every pick of the view it shows.

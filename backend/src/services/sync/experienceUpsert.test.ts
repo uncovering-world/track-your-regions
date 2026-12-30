@@ -1069,13 +1069,14 @@ describe('the extent a run writes', () => {
 
   it('writes the outline it read on its own record, with the object, the tag, the door and the time it was read', async () => {
     await upsertExperienceRecord(
-      { ...PARAMS, boundaryWkt: WKT, readsExtents: true, metadata: { ...PARAMS.metadata, osm: OSM } }, { syncLogId: 42 },
+      { ...PARAMS, boundaryWkt: WKT, boundaryTags: { name: 'Troya' }, readsExtents: true, metadata: { ...PARAMS.metadata, osm: OSM } },
+      { syncLogId: 42 },
     );
     const [write] = viewWrites();
     // The run's record, the outline as sent (PostGIS decides the geometry, #674), its object and tag,
-    // then the writer's own: the role, the door and the instant.
+    // the object's tags for its names, then the writer's own: the role, the door and the instant.
     expect(write[1]).toEqual([
-      writtenRow().membership_id, WKT, ['way/152327656'], 'historic=archaeological_site', 'outline', 'qlever', '2026-10-30T09:00:00.000Z',
+      writtenRow().membership_id, WKT, ['way/152327656'], 'historic=archaeological_site', '{"name":"Troya"}', 'outline', 'qlever', '2026-10-30T09:00:00.000Z',
     ]);
     expect(String(write[0]).replace(/\s+/g, ' '))
       .toContain('ST_Multi(ST_CollectionExtract(ST_MakeValid(v.geom), 3))');

@@ -1679,6 +1679,7 @@ export interface RecordGeometriesRow {
   licence: string | null;
   curated_at: Date | null;
   curated_by: number | null;
+  object_names: string[] | null;
 }
 
 /** The table `record_heritage_inscriptions`. */

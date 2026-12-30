@@ -58,6 +58,7 @@ describe('foldOsmRows', () => {
         tourism: 'attraction',
         boundary: 'protected_area',
         name: "Troya'nın Arkeolojik Alanı",
+        name_en: 'Archaeological Site of Troy',
       }),
       row({
         q: 'Q1524',
@@ -75,6 +76,8 @@ describe('foldOsmRows', () => {
     expect(troy[0].kind).toBe('way');
     expect(troy[0].tags.historic).toBe('archaeological_site');
     expect(troy[0].tags.archaeological_site).toBe('city');
+    // The column of a key with a colon is read back under the key (ADR-0352).
+    expect(troy[0].tags['name:en']).toBe('Archaeological Site of Troy');
     expect(troy[0].geometryType).toBe('POLYGON');
     expect(troy[0].wkt).toMatch(/^POLYGON/);
 

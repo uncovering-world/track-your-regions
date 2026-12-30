@@ -21,8 +21,8 @@
  * source no longer reads is deleted, unless the place shows it under a
  * curator's claim on its outline or line, which keeps it and marks it missing
  * (ADR-0146 decision 4); a view the place shows under such a claim never has
- * its geometry rewritten either, only the tags the source reads it by now
- * (`tag_read`). Which view a place shows, and the copy of it in
+ * its geometry rewritten either, only the tags and the names the source reads
+ * it by now (`tag_read`, `object_names`). Which view a place shows, and the copy of it in
  * `experiences.boundary` and `path`, follow by trigger (`place_ground_views()`,
  * `db/init/08-ground.sql`).
  *
@@ -85,8 +85,9 @@ export interface ViewsWritten {
 /**
  * The views of a source, written. `viewsSql` yields one row per view the
  * source reads now: `record_id`, `geom` (any geometry, shaped here),
- * `object_refs` (`text[]`, the objects in `way/…` form) and `tag_read`
- * (`text`, or NULL). `ownedSql` yields the `record_id` of every record whose
+ * `object_refs` (`text[]`, the objects in `way/…` form), `tag_read`
+ * (`text`, or NULL) and, of an outline, `object_names` (`text[]`, what the
+ * objects are called, `osm_object_names()`, or NULL). `ownedSql` yields the `record_id` of every record whose
  * view of `role` this write decides, those the source reads now among them.
  * Both read the parameters `params`; the writer adds its own after them.
  */
@@ -95,6 +96,7 @@ export async function writeRecordViews(
   write: { role: ViewRole; viewsSql: string; ownedSql: string; params: unknown[]; door: Exclude<ViewDoor, 'commons'>; readAt: Date | string },
 ): Promise<ViewsWritten> {
   const n = write.params.length;
+  const names = write.role === 'outline' ? 'v.object_names' : 'NULL::text[]';
   const [role, door, readAt] = [`$${n + 1}::text`, `$${n + 2}::text`, `$${n + 3}::timestamptz`];
   const result = await query.query<{ place: number; changed: boolean; held: boolean }>(
     `WITH owned AS MATERIALIZED (
@@ -114,7 +116,7 @@ export async function writeRecordViews(
         WHERE g.role = ${role}),
      read AS MATERIALIZED (
        SELECT owned.record_id, owned.place, ${viewGeometrySql(write.role, 'v.geom')} AS geom,
-              v.object_refs, v.tag_read
+              v.object_refs, v.tag_read, ${names} AS object_names
          FROM (${write.viewsSql}) v
          JOIN owned ON owned.record_id = v.record_id
         WHERE owned.place IN (SELECT id FROM locked)),
@@ -125,11 +127,11 @@ export async function writeRecordViews(
         WHERE NOT ST_IsEmpty(read.geom)
           AND (before.id IS NULL OR before.id NOT IN (SELECT id FROM kept))),
      written AS (
-       INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, tag_read, door, read_at)
-       SELECT record_id, place, ${role}, geom, object_refs, tag_read, ${door}, ${readAt} FROM fresh
+       INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, tag_read, object_names, door, read_at)
+       SELECT record_id, place, ${role}, geom, object_refs, tag_read, object_names, ${door}, ${readAt} FROM fresh
        ON CONFLICT (record_id, role) DO UPDATE
           SET geom = EXCLUDED.geom, object_refs = EXCLUDED.object_refs, tag_read = EXCLUDED.tag_read,
-              door = EXCLUDED.door, read_at = EXCLUDED.read_at, missing_since = NULL, updated_at = now()
+              object_names = EXCLUDED.object_names, door = EXCLUDED.door, read_at = EXCLUDED.read_at, missing_since = NULL, updated_at = now()
        RETURNING experience_id AS place),
      lost AS MATERIALIZED (
        SELECT g.id, g.experience_id AS place, g.id IN (SELECT id FROM kept) AS claimed
@@ -145,15 +147,18 @@ export async function writeRecordViews(
          FROM lost WHERE g.id = lost.id AND lost.claimed AND g.missing_since IS NULL
        RETURNING g.experience_id AS place),
      refound AS (
-       -- A kept view its source reads is not missing, and carries the tags the
-       -- source reads it by now: they say what names the place (a part's two
-       -- ids, place_stands_at()), and an object that lost one names it no
-       -- longer. Its geometry stays the claimed one.
-       UPDATE record_geometries g SET missing_since = NULL, tag_read = now_read.tag_read, updated_at = now()
-         FROM (SELECT DISTINCT ON (record_id) record_id, tag_read FROM read
+       -- A kept view its source reads is not missing, and carries the tags and
+       -- the names the source reads it by now: they say what names the place
+       -- (a part's two ids, another place's own name, place_stands_at()), and
+       -- an object that lost one names it no longer. Its geometry stays the
+       -- claimed one.
+       UPDATE record_geometries g
+          SET missing_since = NULL, tag_read = now_read.tag_read, object_names = now_read.object_names, updated_at = now()
+         FROM (SELECT DISTINCT ON (record_id) record_id, tag_read, object_names FROM read
                 WHERE NOT ST_IsEmpty(geom) ORDER BY record_id) now_read
         WHERE g.id IN (SELECT id FROM kept) AND now_read.record_id = g.record_id
-          AND (g.missing_since IS NOT NULL OR g.tag_read IS DISTINCT FROM now_read.tag_read)
+          AND (g.missing_since IS NOT NULL OR g.tag_read IS DISTINCT FROM now_read.tag_read
+               OR g.object_names IS DISTINCT FROM now_read.object_names)
        RETURNING g.experience_id AS place)
      SELECT place, true AS changed, false AS held FROM dropped
      UNION ALL SELECT place, false, false FROM marked

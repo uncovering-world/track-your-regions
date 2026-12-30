@@ -194,7 +194,7 @@ const standing = (id: number, name: string, [lon, lat]: [number, number]) => poo
 async function view(id: number, role: ViewRole, geom: string): Promise<void> {
   await writeRecordViews(pool, {
     role,
-    viewsSql: `SELECT r.id AS record_id, ${geom} AS geom, ARRAY['relation/${id}'] AS object_refs, NULL::text AS tag_read
+    viewsSql: `SELECT r.id AS record_id, ${geom} AS geom, ARRAY['relation/${id}'] AS object_refs, NULL::text AS tag_read, NULL::text[] AS object_names
                  FROM source_records r WHERE r.experience_id = $1 AND r.kind_id IS NOT NULL`,
     ownedSql: 'SELECT r.id FROM source_records r WHERE r.experience_id = $1 AND r.kind_id IS NOT NULL',
     params: [id],
@@ -447,7 +447,7 @@ describe('the Canal du Midi as a line with its sections, and a whole with an out
       }
       await writeRecordViews(client, {
         role: 'outline',
-        viewsSql: `SELECT r.id AS record_id, ${ISLAND_OUTLINE} AS geom, ARRAY['relation/1'] AS object_refs, NULL::text AS tag_read
+        viewsSql: `SELECT r.id AS record_id, ${ISLAND_OUTLINE} AS geom, ARRAY['relation/1'] AS object_refs, NULL::text AS tag_read, NULL::text[] AS object_names
                      FROM source_records r WHERE r.experience_id = $1 AND r.kind_id IS NOT NULL`,
         ownedSql: 'SELECT r.id FROM source_records r WHERE r.experience_id = $1 AND r.kind_id IS NOT NULL',
         params: [ISLAND.UNDER_THE_OLD_RULE],

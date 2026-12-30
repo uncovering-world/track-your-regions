@@ -55,6 +55,8 @@ export interface CollectedArchaeologySite {
   };
   /** The extent's WKT in EPSG:4326, or null where OSM gave none. */
   extentWkt: string | null;
+  /** The extent's object's tags, for what the map calls it (`osm_object_names()`, ADR-0352); null where OSM gave no extent. */
+  extentTags: Record<string, string> | null;
   /**
    * What the card says: which signal carried in a row the tree did not vouch
    * for (#895), and the frame's reason — a guide's mark, or where the surroundings
@@ -87,6 +89,7 @@ export function siteItemOf(qid: string, site: SiteCandidate, tier?: 'surrounding
     classes: site.classes,
     osm: site.osm,
     extentWkt: site.extentWkt,
+    extentTags: site.extentTags,
     ...(site.why ? { admissionWhy: site.why } : {}),
     ...(tier ? { tier } : {}),
   };

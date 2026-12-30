@@ -522,10 +522,10 @@ describe('buildLayer (#1437)', () => {
     drawnItems = { named: [], listed: [], lined: [], surfaced: ['Q1000010'], streetLined: [], parts: [] };
     rowsLoaded = [
       STONEHENGE,
-      ['W', 41, '{"ref:whc":"9820","historic":"yes"}', null, 'POLYGON((12.0 55.6, 12.01 55.6, 12.01 55.61, 12.0 55.61, 12.0 55.6))'],
-      ['R', 42, '{"type":"site","ref:whc":"9821"}', null, 'GEOMETRYCOLLECTION(LINESTRING(13.0 55.6, 13.01 55.6))'],
+      ['W', 41, '{"ref:whc":"9820","historic":"yes","name":"Una zona","name:en":"An area"}', null, 'POLYGON((12.0 55.6, 12.01 55.6, 12.01 55.61, 12.0 55.61, 12.0 55.6))'],
+      ['R', 42, '{"type":"site","ref:whc":"9821","name":"The group"}', null, 'GEOMETRYCOLLECTION(LINESTRING(13.0 55.6, 13.01 55.6))'],
       // The grouped site's members that are areas, kept whole and naming the relation (#2742), and one that is a line, kept as a point.
-      ['W', 44, '{"building":"yes"}', null, 'POLYGON((13.0 55.6, 13.002 55.6, 13.002 55.601, 13.0 55.601, 13.0 55.6))', null, '{relation/42}'],
+      ['W', 44, '{"building":"yes","name":"One building"}', null, 'POLYGON((13.0 55.6, 13.002 55.6, 13.002 55.601, 13.0 55.601, 13.0 55.6))', null, '{relation/42}'],
       ['R', 45, '{"type":"multipolygon","building":"yes"}', null, 'MULTIPOLYGON(((13.004 55.6, 13.006 55.6, 13.006 55.601, 13.004 55.601, 13.004 55.6)))', null, '{relation/42}'],
       ['W', 46, '{"barrier":"fence"}', null, 'POINT(13.003 55.602)', null, '{relation/42}'],
       // The site with an area of its own is also grouped by a relation, whose member it does not take.
@@ -553,11 +553,12 @@ describe('buildLayer (#1437)', () => {
     expect(drawnItemsFile).toBe('Q1000010\n');
     expect(result.summary).toMatch(/\. 3 World Heritage sites and squares hold an outline, and 3 outlines changed\. 0 parts of serial sites hold an outline, and 0 of them changed$/);
     expect(await rows(
-      `SELECT experience_id, object_refs, tag_read FROM record_geometries WHERE experience_id = ANY('{${SITE},${GROUPED},${SQUARE}}') ORDER BY experience_id`,
+      `SELECT experience_id, object_refs, tag_read, object_names FROM record_geometries WHERE experience_id = ANY('{${SITE},${GROUPED},${SQUARE}}') ORDER BY experience_id`,
+    // The members of a site relation are called what the relation is (ADR-0352).
     )).toEqual([
-      { experience_id: SITE, object_refs: ['way/41'], tag_read: 'ref:whc=9820' },
-      { experience_id: GROUPED, object_refs: ['relation/45', 'way/44'], tag_read: 'type=site ref:whc=9821' },
-      { experience_id: SQUARE, object_refs: ['relation/43'], tag_read: null },
+      { experience_id: SITE, object_refs: ['way/41'], tag_read: 'ref:whc=9820', object_names: ['An area', 'Una zona'] },
+      { experience_id: GROUPED, object_refs: ['relation/45', 'way/44'], tag_read: 'type=site ref:whc=9821', object_names: ['The group'] },
+      { experience_id: SQUARE, object_refs: ['relation/43'], tag_read: null, object_names: null },
     ]);
   });
 

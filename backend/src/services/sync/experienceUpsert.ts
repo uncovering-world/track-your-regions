@@ -215,6 +215,8 @@ export interface ExperienceUpsertParams {
    * read from (`extentFrom`), through which door and when.
    */
   boundaryWkt?: string | null;
+  /** The tags of the object the extent was read from, for what the map calls it (`osm_object_names()`, ADR-0352). */
+  boundaryTags?: Record<string, string> | null;
   /**
    * Whether this run's source reads extents at all (#1968, ADR-0146): the
    * Archaeology run, which draws OpenStreetMap's outline of a site. A run that
@@ -503,10 +505,14 @@ async function writeOwnOutline(client: PoolClient, membershipId: number, params:
   await writeRecordViews(client, {
     role: 'outline',
     viewsSql: `SELECT $1::integer AS record_id, ST_GeomFromText($2, 4326) AS geom,
-                      $3::text[] AS object_refs, $4::text AS tag_read
+                      $3::text[] AS object_refs, $4::text AS tag_read,
+                      osm_object_names($5::jsonb) AS object_names
                 WHERE $2::text IS NOT NULL AND cardinality($3::text[]) > 0`,
     ownedSql: 'SELECT $1::integer',
-    params: [membershipId, params.boundaryWkt ?? null, refs, from === said('object') ? said('tag') : null],
+    params: [
+      membershipId, params.boundaryWkt ?? null, refs, from === said('object') ? said('tag') : null,
+      params.boundaryTags ? JSON.stringify(params.boundaryTags) : null,
+    ],
     door: door === 'qlever' || door === 'overpass' ? door : 'local',
     readAt: said('extentReadAt') ?? said('readAt') ?? new Date(),
   });

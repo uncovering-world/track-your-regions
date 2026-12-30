@@ -100,7 +100,7 @@ function runOf(sourceId: number, items: readonly string[], { site, casts }: Opti
     vi.mocked(collectArchaeology).mockResolvedValue({
       ...collected, refusedOutlines: [], refusedFinds: new Set(),
       items: places.map(place => (site
-        ? { ...place, type: 'site' as const, osm: { verdict: 'none' as const, object: null, tag: null, extentFrom: null, readAt: DUMP_DAY, door: 'local' as const }, extentWkt: null, admissionWhy: null }
+        ? { ...place, type: 'site' as const, osm: { verdict: 'none' as const, object: null, tag: null, extentFrom: null, readAt: DUMP_DAY, door: 'local' as const }, extentWkt: null, extentTags: null, admissionWhy: null }
         : { ...place, type: 'museum' as const, categories: [], nature: 'archaeological' as const, natureWhy: 'fixture', admissionWhy: null, treasures: [] })),
     } as Awaited<ReturnType<typeof collectArchaeology>>);
     return archaeologySource(gather, {}) as SyncServiceConfig<unknown>;

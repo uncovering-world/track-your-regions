@@ -31,7 +31,7 @@ const ARCHAEOLOGY_SOURCE_ID = 5;
 export interface RefusedOutline {
   qid: string;
   /** The area `siteExtent` chooses among the site's objects, or null where the map draws none. */
-  extent: { ref: string; wkt: string } | null;
+  extent: { ref: string; wkt: string; tags: Record<string, string> } | null;
   /** When the area was read, and through which door where its object names one. */
   readAt: string;
   door?: OsmReaderName;
@@ -65,7 +65,7 @@ function viewDoor(outline: RefusedOutline, runDoor: OsmReaderName): OsmReaderNam
 }
 
 /** No view at all: the statement for a write that only takes outlines away. */
-const NO_VIEWS = 'SELECT NULL::integer AS record_id, NULL::geometry AS geom, NULL::text[] AS object_refs, NULL::text AS tag_read WHERE false';
+const NO_VIEWS = 'SELECT NULL::integer AS record_id, NULL::geometry AS geom, NULL::text[] AS object_refs, NULL::text AS tag_read, NULL::text[] AS object_names WHERE false';
 
 /** The refused records of Archaeology, in its kind: `$1` is the source. */
 const REFUSED = (r: string) => `${r}.source_id = $1 AND ${kindRecordSql(r)} AND NOT ${membershipAdmittedSql(r)}`;
@@ -105,12 +105,16 @@ export async function writeRefusedOutlines(
   for (const group of byRead.values()) {
     const written = await writeRecordViews(pool, {
       role: 'outline',
-      viewsSql: `SELECT r.id AS record_id, ST_GeomFromText(v.wkt, 4326) AS geom, ARRAY[v.ref] AS object_refs, NULL::text AS tag_read
-                   FROM unnest($2::text[], $3::text[], $4::text[]) AS v(item, wkt, ref)
+      viewsSql: `SELECT r.id AS record_id, ST_GeomFromText(v.wkt, 4326) AS geom, ARRAY[v.ref] AS object_refs, NULL::text AS tag_read,
+                          osm_object_names(v.tags::jsonb) AS object_names
+                   FROM unnest($2::text[], $3::text[], $4::text[], $5::text[]) AS v(item, wkt, ref, tags)
                    JOIN ${MEMBERSHIPS} r ON r.external_id = v.item AND ${REFUSED('r')}
                   WHERE ${refusedKeepsGroundSql('r')}`,
       ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r WHERE ${REFUSED('r')} AND r.external_id = ANY($2::text[])`,
-      params: [ARCHAEOLOGY_SOURCE_ID, group.map((o) => o.qid), group.map((o) => o.extent!.wkt), group.map((o) => o.extent!.ref)],
+      params: [
+        ARCHAEOLOGY_SOURCE_ID, group.map((o) => o.qid), group.map((o) => o.extent!.wkt), group.map((o) => o.extent!.ref),
+        group.map((o) => JSON.stringify(o.extent!.tags)),
+      ],
       door: viewDoor(group[0], runDoor),
       readAt: group[0].readAt,
     });

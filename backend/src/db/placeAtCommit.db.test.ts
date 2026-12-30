@@ -168,7 +168,7 @@ describe('a write places what it moved at its commit (#3351)', () => {
     ['the copies of the views a place shows', client => client.query('SELECT place_ground_views($1)', [PLACE])],
     ['the writer of its views', client => writeRecordViews(client, {
       role: 'outline',
-      viewsSql: `SELECT r.id AS record_id, ${box(9.8, 11.2)} AS geom, ARRAY['way/98700001'] AS object_refs, NULL::text AS tag_read
+      viewsSql: `SELECT r.id AS record_id, ${box(9.8, 11.2)} AS geom, ARRAY['way/98700001'] AS object_refs, NULL::text AS tag_read, NULL::text[] AS object_names
                    FROM source_records r WHERE r.experience_id = $1`,
       ownedSql: 'SELECT r.id FROM source_records r WHERE r.experience_id = $1',
       params: [PLACE], door: 'local', readAt: new Date(),
