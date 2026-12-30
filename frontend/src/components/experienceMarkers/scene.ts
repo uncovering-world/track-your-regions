@@ -36,6 +36,12 @@ export const LAYER_HIGHLIGHT_POINT = 'exp-highlight-point';
 
 const ROUGH: ExpressionSpecification = ['==', ['get', 'approximate'], true];
 const LEADS_FROM: ExpressionSpecification = ['coalesce', ['get', 'leads'], 0];
+/** The whole zooms a pin is in its town's circle at (`townMarks`), as a tile can hold them: `|4|5|`. There it is not drawn and answers no pointer. */
+const insideOf = (zooms: readonly number[]) => `|${zooms.join('|')}|`;
+/** Read by a filter, whose zoom is the tile's whole one, as the circles' own is: the circle and its pins change places at once. */
+const IS_INSIDE: ExpressionSpecification = ['in', ['concat', '|', ['to-string', ['zoom']], '|'], ['coalesce', ['get', 'inside'], '']];
+/** Neither its ground nor its town's circle stands for the pin. */
+export const STANDS_FOR_ITSELF: ExpressionSpecification = ['all', UNTIL_ITS_GROUND, ['!', IS_INSIDE]];
 
 type Value = number | string | ExpressionSpecification;
 /**
@@ -52,6 +58,8 @@ const from = (start: number, first: number, end: number, last: number) => (zoom:
   first + (last - first) * Math.min(1, Math.max(0, (zoom - start) / (end - start)));
 
 const FULL = from(2, 3, 5, 4);
+/** Over a country a crowd's full dots stand beside the towns' circles, and stay smaller than most of them. */
+const FULL_BESIDE_TOWNS = from(7, 3, 10, 4);
 const CLOSE_BY = from(14, 0, 17, 1);
 const SMALL = from(5, 1.75, 17, 2.75);
 /**
@@ -59,8 +67,9 @@ const SMALL = from(5, 1.75, 17, 2.75);
  * zoom, since MapLibre draws between two whole zooms and answers a pointer at the very zoom: the two would come apart.
  */
 const HEAT_STANDS_TO = 4;
+/** Where towns carry the places the heat has gone by then (`heatBeforeTowns`), so a dot far from every town shows. */
 const small = (size: (zoom: number) => Value) => (zoom: number): Value =>
-  (zoom <= HEAT_STANDS_TO ? ['case', ['==', ['get', 'crowded'], true], 0, size(zoom)] as unknown as ExpressionSpecification : size(zoom));
+  (zoom <= HEAT_STANDS_TO ? ['case', ['==', ['get', zoom === HEAT_STANDS_TO ? 'heated' : 'crowded'], true], 0, size(zoom)] as unknown as ExpressionSpecification : size(zoom));
 
 /**
  * One pin per place, until the place is drawn as its outline or line
@@ -70,7 +79,7 @@ export const sceneMarkerLayer: CircleLayerSpecification = {
   id: LAYER_MARKERS,
   type: 'circle',
   source: SCENE_SOURCES.markers,
-  filter: UNTIL_ITS_GROUND,
+  filter: STANDS_FOR_ITSELF,
   // The places the traveller has been to lie on top, and the best known over the rest.
   layout: { 'circle-sort-key': ['case', ['==', ['get', 'color'], PIN.been], 1, ['-', 0, LEADS_FROM]] },
   paint: {
@@ -81,7 +90,7 @@ export const sceneMarkerLayer: CircleLayerSpecification = {
     // rather than a disc (#1912): "about here", so a traveller does not
     // navigate to it as if it were exact. The point's card says why.
     'circle-color': byZoom(() => ['case', ROUGH, '#ffffff', ['get', 'color']], zoom => ['case', ROUGH, '#ffffff', zoom < 10 ? SPECK : ['get', 'color']]),
-    'circle-radius': byZoom(zoom => FULL(zoom) + CLOSE_BY(zoom), small(SMALL)),
+    'circle-radius': byZoom(zoom => ['case', ['==', ['get', 'crowded'], true], FULL_BESIDE_TOWNS(zoom) + CLOSE_BY(zoom), FULL(zoom) + CLOSE_BY(zoom)], small(SMALL)),
     'circle-stroke-width': byZoom(() => ['case', ROUGH, 2, 1.5], small(zoom => ['case', ROUGH, 1, from(8, 0, 11, 0.8)(zoom)])),
     'circle-stroke-color': byZoom(() => ['case', ROUGH, ['get', 'color'], '#ffffff'], zoom => ['case', ROUGH, zoom < 10 ? SPECK : ['get', 'color'], '#ffffff']),
   },
@@ -95,7 +104,7 @@ export const sceneReachLayer: CircleLayerSpecification = {
   id: LAYER_REACH,
   type: 'circle',
   source: SCENE_SOURCES.markers,
-  filter: UNTIL_ITS_GROUND,
+  filter: STANDS_FOR_ITSELF,
   layout: sceneMarkerLayer.layout,
   paint: { 'circle-opacity': 0, 'circle-radius': byZoom(() => 12, small(() => 12)) },
 };
@@ -272,6 +281,8 @@ export function buildMarkerFeatures(
   leading?: ReadonlyMap<string, number>,
   /** Whether the pins are a crowd, whose small dots the heat stands for from afar. */
   crowded = false,
+  /** The whole zooms each pin is in its town's circle at (`townMarks`). */
+  inside?: ReadonlyMap<string, readonly number[]>,
 ): GeoJSON.FeatureCollection<GeoJSON.Point> {
   return {
     type: 'FeatureCollection',
@@ -295,7 +306,8 @@ export function buildMarkerFeatures(
         experienceName: m.experience.name,
         color: isBeen(m.locationId ?? m.experienceId) ? PIN.been : PIN.place,
         // A place the traveller has been to is always a full dot: it is what the map is read for.
-        ...(leading && !isBeen(m.locationId ?? m.experienceId) ? { leads: leading.get(m.id) ?? 0, crowded } : {}),
+        ...(leading && !isBeen(m.locationId ?? m.experienceId) ? { leads: leading.get(m.id) ?? 0, crowded, heated: crowded && !inside?.size } : {}),
+        ...(inside?.has(m.id) ? { inside: insideOf(inside.get(m.id)!) } : {}),
         // Whether the source placed the point only roughly (#1853), which the
         // pin shows as a ring rather than a disc (#1912).
         approximate: m.location?.approximate != null,

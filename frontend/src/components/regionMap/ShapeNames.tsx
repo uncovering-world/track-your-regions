@@ -11,6 +11,7 @@ import { useTheme } from '@mui/material/styles';
 import { FAR_NAMES_TO, groundTiles, HEAT_SLOT, NAMES_SLOT, STREETS_FROM, WATER_FACE } from '../../constants/atlasStyle';
 import { ofEach } from '../../constants/paintPattern';
 import { MAP } from '../../theme/tokens';
+import { TOWNS_TO } from '../experienceMarkers/circledTowns';
 import { FarTowns } from './FarTowns';
 import { type Middle, cos, facingFrom, useMiddle, useBeenNear } from './middle';
 import { canWrite, useLettersIn, useNameFont } from './nameFont';
@@ -106,6 +107,8 @@ export function ShapeNames({ parentId }: { parentId?: number | null }) {
   if (!isTurn) return null;
   return (
     <Source id="shape-names" type="vector" tiles={[groundTiles('names')]} maxzoom={NAMES_TO}>
+      {/* Drawn as nothing: it keeps the towns' tiles on the map for the circles of places (`townMarks`) past the zoom their names leave at. */}
+      {parentId === undefined && <Layer id="towns-held" type="circle" source-layer="towns" maxzoom={TOWNS_TO} paint={{ 'circle-opacity': 0 }} beforeId={HEAT_SLOT} />}
       {waterLines(mode).map(layer => <Layer key={layer.id} {...layer} beforeId={HEAT_SLOT} />)}
       {hasShapes && <Layer {...shapeNames(mode, middle, 'land')} beforeId={NAMES_SLOT} />}
       {hasShapes && <Layer {...shapeNames(mode, middle, 'water')} beforeId={NAMES_SLOT} />}

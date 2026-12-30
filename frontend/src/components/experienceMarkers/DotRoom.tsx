@@ -7,13 +7,13 @@ import { useEffect, useState } from 'react';
 import { Layer, useMap } from 'react-map-gl/maplibre';
 import type { ExpressionSpecification } from 'maplibre-gl';
 import { DOTS_GIVEN_ROOM_TO, STREETS_FROM } from '../../constants/atlasStyle';
-import { UNTIL_ITS_GROUND } from './groundLayers';
+import { STANDS_FOR_ITSELF } from './scene';
 
 export const LAYER_DOT_ROOM = 'exp-dot-room';
 export const LAYER_OPEN_DOT_ROOM = 'exp-open-dot-room';
 export const LAYER_WORLD_DOT_ROOM = 'world-dot-room';
 /** The small dots are read through a name until the streets: with room of their own they would leave no town a free place. */
-const GIVEN_ROOM: ExpressionSpecification = ['all', UNTIL_ITS_GROUND, ['any', ['>=', ['zoom'], STREETS_FROM], ['<=', ['coalesce', ['get', 'leads'], 0], ['zoom']]]];
+const GIVEN_ROOM: ExpressionSpecification = ['all', STANDS_FOR_ITSELF, ['any', ['>=', ['zoom'], STREETS_FROM], ['<=', ['coalesce', ['get', 'leads'], 0], ['zoom']]]];
 /** The dot of a city view with its white edge, in pixels. */
 const DOT = 12;
 /** The open place's dot with the ring round it. */

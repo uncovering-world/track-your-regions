@@ -179,6 +179,12 @@ export const OPEN_CASING = '#fffaf0';
  */
 export const PIN = { place: '#20241f', been: '#2e9b57' } as const;
 
+/** A town's circle over a country (`TownCircles.tsx`): the madder an atlas keeps for towns, with an edge of the map's paper. */
+export const TOWN: Record<'light' | 'dark', { fill: string; edge: string }> = {
+  light: { fill: '#9c4536', edge: '#fbf3df' },
+  dark: { fill: '#d98a6c', edge: '#26332f' },
+};
+
 /** A small dot over a country (`leadingPins`): there, and behind the ink. */
 export const SPECK = '#7d8079';
 

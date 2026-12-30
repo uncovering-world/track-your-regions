@@ -49,6 +49,15 @@ describe('leadingPins', () => {
     expect(leads.get(shared.id)!).toBeLessThan(leads.get(PANTHEON.id)!);
   });
 
+  it('gives a place outside a circle the room of a better known one inside it, unless the two meet once it is let out', () => {
+    const [inside, outside, beside] = [pin(1, 0.65, 0), pin(2, 0.8, 0), pin(3, 0.652, 0)];
+    const leads = leadingPins([inside, outside, beside, ...MILAN], inOrder(inside, beside, outside, ...MILAN), new Map([[inside.id, [4, 5, 6, 7, 8]]]));
+    // The three share a dot's room at zoom 3; from 4 the first is in its town's circle, and leaves it at 9.
+    expect(leads.get(inside.id)).toBe(2);
+    expect(leads.get(outside.id)).toBe(4);
+    expect(leads.get(beside.id)).toBeGreaterThan(9);
+  });
+
   it('ranks a place outside the list after those on it', () => {
     const leads = leadingPins([PANTHEON, COLOSSEUM], inOrder(COLOSSEUM));
     expect(leads.get(COLOSSEUM.id)!).toBeLessThan(leads.get(PANTHEON.id)!);

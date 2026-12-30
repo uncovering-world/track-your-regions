@@ -5,6 +5,7 @@ import { Layer, type MapRef, Source, useMap } from 'react-map-gl/maplibre';
 import { useTheme } from '@mui/material/styles';
 import { NAMES_SLOT, nearNames, STREETS, STREETS_FROM, STREETS_SLOT, streetLayers } from '../../constants/atlasStyle';
 import { OPENFREEMAP_ATTRIBUTION } from '../../constants/mapStyles';
+import { useCircledTowns } from '../experienceMarkers/circledTowns';
 import { useBeenNear } from './middle';
 import { useNameFont } from './nameFont';
 
@@ -83,5 +84,6 @@ function StreetNames({ mode }: { mode: 'light' | 'dark' }) {
     const drawn = map.getMap();
     drawn.setGlyphs(drawn.getGlyphs());
   }, [map, letters, water, land]);
-  return isWritten ? nearNames(mode).map(layer => <Layer key={layer.id} {...layer} beforeId={NAMES_SLOT} />) : null;
+  const circled = useCircledTowns();
+  return isWritten ? nearNames(mode, circled).map(layer => <Layer key={layer.id} {...layer} beforeId={NAMES_SLOT} />) : null;
 }

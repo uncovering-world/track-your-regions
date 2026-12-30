@@ -9,6 +9,7 @@ import type { ExpressionSpecification, SymbolLayerSpecification } from 'maplibre
 import { besideRing, FAR_NAMES_TO, LAND_FACE, STREETS_FROM } from '../../constants/atlasStyle';
 import { ofEach } from '../../constants/paintPattern';
 import { MAP } from '../../theme/tokens';
+import { type CircledTowns, isCircled, NONE_CIRCLED, useCircledTowns } from '../experienceMarkers/circledTowns';
 import { EARLY, GREAT, NAMES_SOURCE } from './greatTowns';
 import { BESIDE, type NamedCity } from './RegionNames';
 import { type Middle, facingFrom } from './middle';
@@ -56,7 +57,7 @@ const isNamed = (named: ReadonlyMap<string, NamedCity>) => (named.size === 0 ? f
  * Without `hasRare` a name past plain Latin waits for its font file, since MapLibre keeps the first drawing of a letter.
  * `named` is where a region stands for a town (`namedFrom`), and is not given where the map holds places in place of regions.
  */
-export function farTowns(mode: keyof typeof MAP, named: ReadonlyMap<string, NamedCity> | undefined, middle: Middle, of: 'great' | 'small', hasRare = true): SymbolLayerSpecification {
+export function farTowns(mode: keyof typeof MAP, named: ReadonlyMap<string, NamedCity> | undefined, middle: Middle, of: 'great' | 'small', hasRare = true, circled: CircledTowns = NONE_CIRCLED): SymbolLayerSpecification {
   const c = MAP[mode];
   const isAmongPlaces = named === undefined;
   // A great town's name grows a little as the map comes nearer, up to the size the streets bring it in at.
@@ -67,6 +68,7 @@ export function farTowns(mode: keyof typeof MAP, named: ReadonlyMap<string, Name
       [of === 'great' ? '<=' : '>', ['get', 'order'], GREAT],
       ['<=', ['get', 'enters'], ['+', ['zoom'], EARLY]],
       ['!', isNamed(named ?? new Map())],
+      ['!', isCircled(circled, ['get', 'name'])],
       ...(hasRare ? [] : [['!', ['has', 'rare']]]),
       ['>=', facingFrom(middle), RIM],
     ] as unknown as ExpressionSpecification,
@@ -91,6 +93,7 @@ export function farTowns(mode: keyof typeof MAP, named: ReadonlyMap<string, Name
 /** Children of the names' `<Source>`. `under` is the layer each stands under, on the map already. */
 export function FarTowns({ under, mode, middle, named, hasRare }: { under: { great: string; small: string }; mode: keyof typeof MAP; middle: Middle; named?: ReadonlyMap<string, NamedCity>; hasRare: boolean }) {
   const map = useMap().current?.getMap();
+  const circled = useCircledTowns();
   const [isReady, setIsReady] = useState(false);
   useEffect(() => {
     if (!map) return undefined;
@@ -107,8 +110,8 @@ export function FarTowns({ under, mode, middle, named, hasRare }: { under: { gre
   if (!isReady) return null;
   return (
     <>
-      <Layer {...farTowns(mode, named, middle, 'small', hasRare)} beforeId={under.small} />
-      <Layer {...farTowns(mode, named, middle, 'great', hasRare)} beforeId={under.great} />
+      <Layer {...farTowns(mode, named, middle, 'small', hasRare, circled)} beforeId={under.small} />
+      <Layer {...farTowns(mode, named, middle, 'great', hasRare, circled)} beforeId={under.great} />
     </>
   );
 }

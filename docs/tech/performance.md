@@ -652,7 +652,9 @@ is a small file of its own, a request on every page with a map. Two
 more groups hold them together: `map-shared`, what the map shares with another
 lazy screen (`sharedWithTheMap`), and `icons`, the icons only lazy screens
 share. The map screen loads two files more than it did with the map in the
-shell.
+shell. The circles of the towns (`TownCircles`) are a lazy chunk only the map asks
+for, so what the two share stays in the map's own file: counted as another
+screen, they moved 3.2 kB of it into `map-shared`.
 
 The page of an open place is code of its own as well, fetched once a region is
 open (`placePageAhead.ts`). What it shares with the works' window and

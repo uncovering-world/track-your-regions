@@ -173,9 +173,11 @@ describe('buildMarkerFeatures', () => {
   });
 
   it('leaves the small dots of a crowd to the heat from afar, and shows those of a short list', () => {
-    const radius = (crowded: boolean) => at('circle-radius', 4, { leads: 9, crowded });
-    expect(radius(true)).toBe(0);
-    expect(radius(false)).toBeGreaterThan(1);
+    const radius = (pin: object, zoom = 4) => at('circle-radius', zoom, { leads: 9, ...pin });
+    expect(radius({ crowded: true, heated: true })).toBe(0);
+    expect(radius({ crowded: false, heated: false })).toBeGreaterThan(1);
+    // Where towns carry the places the heat has gone at zoom 4, and a nuraghe far from every town shows from there.
+    expect([radius({ crowded: true, heated: false }, 3), radius({ crowded: true, heated: false })]).toEqual([0, 1.75]);
     // MapLibre draws between two whole zooms and answers a pointer at the very zoom: a stop between them parts the two.
     for (const value of Object.values(sceneMarkerLayer.paint!)) {
       const stops = (value as unknown[]).slice(3).filter((_, i) => i % 2 === 0);
@@ -200,5 +202,7 @@ describe("a pin's colour", () => {
     const pins = [at(1, 501), at(2, 502), at(3, 503)];
     const drawn = buildMarkerFeatures(pins, id => id === 502, new Map([[pins[0].id, 2], [pins[1].id, 9], [pins[2].id, 14]]), true).features;
     expect(drawn.map(pin => pin.properties?.leads)).toEqual([2, undefined, 14]);
+    const heated = (inside?: ReadonlyMap<string, readonly number[]>) => buildMarkerFeatures(pins, undefined, new Map(), true, inside).features.map(pin => pin.properties?.heated);
+    expect([heated(), heated(new Map([[pins[0].id, [4]]]))]).toEqual([[true, true, true], [false, false, false]]);
   });
 });

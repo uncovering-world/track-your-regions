@@ -3,6 +3,7 @@
  * depths of our own from afar, and from close by the streets, the water and the buildings of a city.
  */
 
+import { type CircledTowns, isCircled, NONE_CIRCLED } from '../components/experienceMarkers/circledTowns';
 import type { ExpressionSpecification, LayerSpecification, SkySpecification, StyleSpecification, SymbolLayerSpecification } from 'maplibre-gl';
 import { MAP, type MapTokens } from '../theme/tokens';
 import { MARTIN_URL } from '../api/fetchUtils';
@@ -126,7 +127,7 @@ const STEPS_ASIDE = {
  * The names of the water, the towns and the streets, from close by. They and the seas' stand apart from
  * the style: MapLibre keeps the first drawing of a letter, so they wait for their face (`AtlasLayers.tsx`).
  */
-export function nearNames(mode: keyof typeof MAP): SymbolLayerSpecification[] {
+export function nearNames(mode: keyof typeof MAP, circled: CircledTowns = NONE_CIRCLED): SymbolLayerSpecification[] {
   const c = MAP[mode];
   const of = { type: 'symbol' as const, source: STREETS };
   const name: ExpressionSpecification = ['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name']];
@@ -148,7 +149,7 @@ export function nearNames(mode: keyof typeof MAP): SymbolLayerSpecification[] {
     { id: 'quarter-names', ...of, 'source-layer': 'place', filter: oneOf('class', 'suburb', 'quarter', 'neighbourhood'), minzoom: 12, maxzoom: 16,
       layout: { ...STEPS_ASIDE, 'text-field': name, 'text-font': LAND_FACE, 'text-size': 14, 'text-letter-spacing': 0.1, 'text-max-width': 8 },
       paint: { 'text-color': c.name, 'text-opacity': 0.75, ...halo } },
-    { id: 'town-names', ...of, 'source-layer': 'place', filter: ['all', oneOf('class', 'city', 'town', 'village'), ['<=', ['coalesce', ['get', 'rank'], 20], ['step', ['zoom'], 7, 9, 10, 10, 13, 11, 20]]], minzoom: STREETS_FROM, maxzoom: 14,
+    { id: 'town-names', ...of, 'source-layer': 'place', filter: ['all', oneOf('class', 'city', 'town', 'village'), ['!', isCircled(circled, name)], ['<=', ['coalesce', ['get', 'rank'], 20], ['step', ['zoom'], 7, 9, 10, 10, 13, 11, 20]]], minzoom: STREETS_FROM, maxzoom: 14,
       layout: { ...STEPS_ASIDE, 'text-field': name, 'text-font': LAND_FACE, 'text-size': zoomed([8, ['match', ['get', 'class'], 'city', 14, 12]], [12, ['match', ['get', 'class'], 'city', 22, 14]]), 'text-max-width': 8 },
       paint: { 'text-color': c.ink, ...halo } },
   ];
