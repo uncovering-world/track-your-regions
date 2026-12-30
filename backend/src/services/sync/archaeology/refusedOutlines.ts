@@ -19,7 +19,7 @@
 
 import type { Pool } from 'pg';
 import { kindRecordSql, membershipAdmittedSql, MEMBERSHIPS, refusedKeepsGroundSql } from '../../../db/membership.js';
-import { writeRecordViews, type ViewDoor } from '../../../db/recordGeometryWriter.js';
+import { writeRecordViews } from '../../../db/recordGeometryWriter.js';
 import type { OsmReaderName } from '../osm/types.js';
 import type { FilteredEntity } from '../syncContract.js';
 import { provenanceOf, type JudgedSite } from './sites.js';
@@ -60,7 +60,7 @@ export function refusedOutlinesOf(
 }
 
 /** The door a view is stamped with: the area's own, else the run's. */
-function viewDoor(outline: RefusedOutline, runDoor: OsmReaderName): ViewDoor {
+function viewDoor(outline: RefusedOutline, runDoor: OsmReaderName): OsmReaderName {
   return outline.door ?? runDoor;
 }
 

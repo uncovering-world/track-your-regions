@@ -195,7 +195,7 @@ const qleverAnswerSchema = z.object({
 
 async function askQlever(
   query: string,
-  options: { userAgent: string; isCancelled?: () => boolean; fetchImpl?: typeof fetch },
+  options: { userAgent: string; isCancelled?: () => boolean; fetchImpl?: typeof fetch; megabytes?: number; redirect?: 'error' },
   attempt: number,
 ): Promise<SparqlBinding[]> {
   await assertRobotsAllow(OSM_ENDPOINT);
@@ -210,13 +210,14 @@ async function askQlever(
         'User-Agent': options.userAgent,
       },
       body: new URLSearchParams({ query }),
+      redirect: options.redirect,
       signal,
     });
     if (!response.ok) await refuseOrRetry(response, attempt, { label: RETRY_LABEL });
     // A body cut mid-stream by the door's own deadline, or by the network, leaves
     // here as that and is retried; only a whole answer is refused as not JSON.
     const body = await readJsonAnswer(response, {
-      service: 'OpenStreetMap', schema: qleverAnswerSchema, megabytes: ANSWER_MEGABYTES.runQuestion,
+      service: 'OpenStreetMap', schema: qleverAnswerSchema, megabytes: options.megabytes ?? ANSWER_MEGABYTES.runQuestion,
     });
     const bindings = body.results?.bindings;
     if (!bindings) throw new Error('OpenStreetMap answered without any results');
@@ -224,6 +225,28 @@ async function askQlever(
   } finally {
     release();
   }
+}
+
+/** The way or relation a curator names, with its shape and names (#2471). */
+export function osmObjectQuery({ osmType, osmId }: OsmObjectKey, timeoutS: number): string {
+  if (!/^\d+$/.test(osmId)) throw new Error(`${osmId} is not an OpenStreetMap id`);
+  return `# timeout: ${timeoutS}s
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+SELECT ?s ?wkt ?name ?nameEn WHERE {
+  VALUES ?s { <${OSM_OBJECT_PREFIX}${osmType === 'W' ? 'way' : 'relation'}/${osmId}> }
+  ?s geo:hasGeometry/geo:asWKT ?wkt
+  OPTIONAL { ?s <https://www.openstreetmap.org/wiki/Key:name> ?name }
+  OPTIONAL { ?s <https://www.openstreetmap.org/wiki/Key:name:en> ?nameEn }
+}`;
+}
+
+/**
+ * One question a curator waits on, asked once: no retry, no more of an answer
+ * than `megabytes`, no redirect to another host, and the product's User-Agent
+ * without the bot marker.
+ */
+export function askQleverOnce(query: string, megabytes: number): Promise<SparqlBinding[]> {
+  return askQlever(query, { userAgent: userAgent(), megabytes, redirect: 'error' }, 0);
 }
 
 /**

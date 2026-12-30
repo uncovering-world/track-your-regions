@@ -218,7 +218,7 @@ async function readRelations(client: PoolClient, ids: number[], at: At): Promise
 async function readGeometries(client: PoolClient, ids: number[], at: At, kindSlugs: Map<number, string>): Promise<void> {
   for (const row of await rows<{ experience_id: number; role: string; object_refs: string[]; kind_id: number | null }>(client,
     `SELECT g.experience_id, g.role, g.object_refs, m.kind_id FROM record_geometries g LEFT JOIN ${MEMBERSHIPS} m ON m.id = g.record_id
-      WHERE g.experience_id = ANY($1::int[]) AND g.object_refs IS NOT NULL
+      WHERE g.experience_id = ANY($1::int[]) AND g.origin = 'osm'
         AND CASE WHEN g.role = 'buffer' THEN g.missing_since IS NULL ELSE g.id = shown_view(g.experience_id, g.role) END
       ORDER BY g.experience_id, g.id`, [ids])) {
     const statement = { value: { osm: row.object_refs } };
