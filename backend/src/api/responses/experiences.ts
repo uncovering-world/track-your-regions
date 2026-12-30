@@ -313,8 +313,13 @@ export const Experience = z.strictObject({
   leaf_count: LeafCount,
   part_of: z.array(z.number().int()).optional().describe(
     'The places it is a part of, whose pins include its own (#3268): the Kotelnicheskaya Embankment Building is in Seven Sisters.'
-    + ' A list that holds both reads it under the whole. Absent on a place in none.',
+    + ' A list that holds both reads it under the whole. Absent on a place in none. As of a past year, the places it was a part of then.',
   ),
+  // Both only in a list read as of a past year, on a whole that some of its places of today joined later (#3775).
+  later_parts: z.array(z.number().int()).optional().describe('As of a past year, the places that joined the whole later: the region\'s pins still'
+    + ' hold them under it and the map leaves them out. The Church of Colònia Güell, of 2005, on Works of Antoni Gaudí as of 1995.'),
+  later_counted: z.array(z.number().int()).optional().describe('Beside later_parts, the places leaf_count counts today that the whole did not'
+    + ' hold yet, which a traveller\'s count leaves out. One of them may hold several of later_parts.'),
   treasure_count: z.number().int().describe('Offered and published links to works.'),
   finds_count: z.number().int()
     .describe('Finds dug up at this place, or taken from it by a confirmed link (#2242), and on view in a museum a reader may be sent to — the length of GET /:id/finds. Zero on a row with neither.'),

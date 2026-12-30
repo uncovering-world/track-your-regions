@@ -4,7 +4,7 @@
  * `pastLists.db.test.ts`, `placeGone.db.test.ts` and `crowding.db.test.ts`.
  */
 import { describe, expect, it } from 'vitest';
-import { TODAY, delistedBeforeSql, endedOnSql, goneSql, listedAfterSql, listedSql, placeStandsSql, standsSql } from './readDays.js';
+import { TODAY, delistedBeforeSql, endedOnSql, goneSql, listedAfterSql, listedOnlyAfterSql, listedSql, placeStandsSql, standsSql } from './readDays.js';
 
 const days = { first: 'd1', last: 'd2' };
 
@@ -47,6 +47,14 @@ describe('a past span', () => {
     expect(sql).toContain('list_kept_outside');
     expect(sql).toContain('period_meets(rl.from_first, rl.ended, rl.until_last, d1, d2)');
     expect(sql).toContain("source_membership = 'present'");
+  });
+
+  it("reads a part's line as joined later where a listing begins after the days and none meets them", () => {
+    const sql = listedOnlyAfterSql('line', days);
+    expect(sql).toContain(`${listedAfterSql('line', days)} AND NOT EXISTS`);
+    expect(sql).toContain('period_meets(rl.from_first, rl.ended, rl.until_last, d1, d2)');
+    // A line is in no kind, so nothing of the kind is asked of it.
+    expect(sql).not.toContain('kind_id');
   });
 
   it('reads the periods alone where a period decides, and never today\'s standing', () => {

@@ -19,7 +19,7 @@
  */
 
 import { MEMBERSHIPS, partRecordSql } from './membership.js';
-import { listedAfterSql, type PastDays } from './readDays.js';
+import { listedOnlyAfterSql, type PastDays } from './readDays.js';
 import { readerRegionMembershipSql } from './readerPredicates.js';
 
 /**
@@ -48,6 +48,11 @@ function awayEveryDaySql(experience: string, days: PastDays): string {
 export const heldPartSql = (record: string): string =>
   `(${partRecordSql(record)} AND EXISTS (SELECT 1 FROM experience_parts held WHERE held.whole_id = ${record}.whole_id AND held.part_id = ${record}.experience_id))`;
 
+/** The sites a part joined after the days, as an int[] a statement reads once, off the few listings that begin then. */
+export const grownSitesSql = (days: PastDays): string =>
+  `ARRAY(SELECT DISTINCT late.whole_id FROM record_listings pl JOIN ${MEMBERSHIPS} late ON late.id = pl.record_id
+                                                    WHERE pl.from_first > ${days.last} AND ${partRecordSql('late')})`;
+
 /**
  * The serial site `site` was in the region `region` by no part the List held
  * on the days, though the site was listed: a part of it there joined later,
@@ -58,21 +63,20 @@ export const heldPartSql = (record: string): string =>
  * listed parts are all of 2015, is in Galicia's list as of 2010, as the
  * French Way of 1993, which no part names, was. The pairs of such a site and
  * region are read once, from the sites with a later part, and each placement
- * asks that set; those sites are an array, so the plan reads it once too.
+ * asks that set; those sites are an array (`grownSitesSql`), so the plan reads it once too.
  * A part joined later where its record's listing begins after the days
- * (`listedAfterSql`): Christiansfeld's fellow Gracehill, in 2024, as of 2015.
+ * (`listedOnlyAfterSql`): Christiansfeld's fellow Gracehill, in 2024, as of 2015.
  */
 export function notYetListedThereSql(site: string, region: string, days: PastDays): string {
   return `(${site}, ${region}) IN (
              SELECT here.whole_id, hr.region_id
                FROM ${MEMBERSHIPS} here JOIN experience_regions hr ON hr.experience_id = here.experience_id
               WHERE ${heldPartSql('here')}
-                AND here.whole_id = ANY(ARRAY(SELECT DISTINCT late.whole_id FROM record_listings pl JOIN ${MEMBERSHIPS} late ON late.id = pl.record_id
-                                                    WHERE pl.from_first > ${days.last} AND ${partRecordSql('late')}))
+                AND here.whole_id = ANY(${grownSitesSql(days)})
                 AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} listed
-                             WHERE listed.whole_id = here.whole_id AND ${heldPartSql('listed')} AND NOT ${listedAfterSql('listed', days)})
+                             WHERE listed.whole_id = here.whole_id AND ${heldPartSql('listed')} AND NOT ${listedOnlyAfterSql('listed', days)})
               GROUP BY here.whole_id, hr.region_id
-             HAVING bool_and(${listedAfterSql('here', days)}))`;
+             HAVING bool_and(${listedOnlyAfterSql('here', days)}))`;
 }
 
 /**
