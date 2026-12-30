@@ -186,7 +186,7 @@ release a returning visitor would see a map pieced together from two.
 
 The relief is 512-pixel WebP tiles, and the names are vector tiles, both of zooms 0 to 7; MapLibre
 draws the last of them larger beyond that (ADR-0315). From zoom 6 the relief holds no line, since the
-water's edges and the rivers are lines of the names' file there (ADR-0346). They hold public data only: ETOPO 2022 (NOAA, CC0), Natural Earth (public domain) and, for the spelling of some towns, OpenStreetMap (ODbL).
+water's edges and the rivers are lines of the names' file there (ADR-0346). They hold public data only: ETOPO 2022 (NOAA, CC0), Natural Earth (public domain), for some 2,000 towns Wikidata (CC0) and, for the spelling of some, OpenStreetMap (ODbL).
 
 A relief tile is drawn with a margin, so that the light and the shores at its edge match its neighbour's. At the
 180th meridian the neighbour is the other side of the world, and its land is drawn into the margin too:
@@ -197,10 +197,13 @@ Natural Earth's outlines (`names.py`), finds the line each name lies on (`spots.
 `nameSpots`) and writes the tiles, with the water's lines. Their release is named after the file itself, and a new one is
 published only when the names differ from those in use (`names.py same`).
 
-The towns are Natural Earth's too, each from the zoom its size asks for, or the sooner one Natural Earth gives a
+The towns are Natural Earth's too, and `towns.json` adds the ones a traveller knows and it leaves out: Trier, Avignon, Assisi. They are the
+settlements English Wikivoyage has an article on and at least 50 projects of Wikimedia know, read off the local copy of Wikidata (`towns.sql`, `towns.py`,
+by hand when wanted; `docs/tech/dumps.md`). A suburb of a greater town is left out, and so is a town already there. Each town comes from the zoom its size asks for, or the sooner one Natural Earth gives a
 capital or a lone town. A port states the corner where its name lies on the water (`sea`), read off the coasts. `spellings.json` holds the names
 OpenStreetMap writes otherwise ("New York" for "New York City"), since from zoom 8 the street tiles name the same
-towns. A name OpenStreetMap writes in two languages at once ("Tàttari/Sassari") is left as Natural Earth has it. `spellings.py` asks for them anew. It is run by hand when a town has been renamed, and no workflow runs it.
+towns. A name OpenStreetMap writes in two languages at once ("Tàttari/Sassari") is left as Natural Earth has it. A tile holds a town before the map names it, from zoom 4 or 5, since a region's map marks the towns with places
+(`townMarks.ts`). `spellings.py` asks for the spellings anew. It is run by hand when a town has been renamed, and no workflow runs it.
 
 The files of the relief are 164 MB and are not in the repository, which holds how they are made, in `ground/`:
 
