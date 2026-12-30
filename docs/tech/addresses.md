@@ -314,7 +314,7 @@ questions above* does not ask: the curator asked for the top.
 | `frontend/src/utils/appUrl.test.ts` | Its tests, including the **round trip** — state → URL → state for every shape, both grammars |
 | `frontend/src/hooks/useAppAddress.ts` | The one door: `{ address, go }`. `go` builds, no-ops on the current address and on a function target that answers null, pushes by default and replaces when asked; keeps the slugs already in the address for ids a write leaves alone; redirects an older form (`legacyRedirect`). `AppAddressProvider` keeps the latest address `go` wrote once for every instance under the router; a hook outside it keeps its own |
 | `frontend/src/hooks/useReviewAddress.ts` | The second door, for `/review`: the same `{ address, go }` over the review grammar, with the same ref discipline, pushing what the curator did and replacing what the page corrected |
-| `frontend/src/hooks/useAddressedRegion.ts` | The selected region: the object, the ancestors read that restores and completes it, the follow, the degradation, the canonical rewrite |
+| `frontend/src/hooks/useAddressedRegion.ts` | The selected region: the object, the ancestors read that restores and completes it, the follow, the degradation, the canonical rewrite. While it reads, `useReadAhead.ts` already asks for the regions inside and the places |
 | `frontend/src/hooks/useNavigation.tsx` | The world view: reads it from the address, writes it with `push` / `replace` / `none` per case |
 | `frontend/src/hooks/useExperienceContext.tsx` | The open card, the open part and the kind shown, derived from the address |
 | `frontend/src/components/regionMap/useWorldLayer.ts` | The map's world layer: whether it is drawn, and the kind it draws (from the address, degraded there) |

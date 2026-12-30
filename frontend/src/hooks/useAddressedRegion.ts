@@ -27,6 +27,7 @@ import { fetchRegionAncestors } from '../api';
 import type { AppAddress } from '../utils/appUrl';
 import type { GoOptions, GoTarget } from './useAppAddress';
 import { queryKeys } from '../api/queryKeys';
+import { useReadAhead } from './useReadAhead';
 
 interface AddressedRegionInput {
   address: AppAddress | null;
@@ -107,6 +108,7 @@ export function useAddressedRegion({ address, go, isCustomWorldView, authLoading
     enabled: ancestorsFor !== null && (restoring ? !authLoading : isCustomWorldView),
     ...(restoring ? { retry: false } : {}),
   });
+  useReadAhead(authLoading ? null : restoreId);
 
   // Update region breadcrumbs from ancestors query (for custom world views)
   // Also enrich selectedRegion with what the map could not know from the tile
