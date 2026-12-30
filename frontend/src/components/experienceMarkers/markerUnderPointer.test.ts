@@ -4,8 +4,8 @@ import { hoverKeyOf, markerUnderPointer, POINTER_LAYERS, type QueryableMap } fro
 import { LAYER_HIGHLIGHT_POINT, LAYER_MARKERS, MARKER_LAYERS } from './scene';
 
 /**
- * The one question hover and click both ask (#1916): what is topmost under the
- * pointer, a pin or a dot of the selected object. The Serapeum of Alexandria
+ * The one question hover and click both ask (#1916): what the pointer means,
+ * a dot of the selected object first and else the nearest pin. The Serapeum of Alexandria
  * and Pompey's Pillar are 81 m apart; with the Serapeum selected, its dot is
  * drawn over the Pillar's pin at city zoom, and both gestures must answer the
  * dot.
@@ -31,6 +31,8 @@ function fakeMap(present: readonly string[], under: MapGeoJSONFeature[]) {
   const map: QueryableMap = {
     getLayer: (id: string) => (present.includes(id) ? { id } : undefined),
     queryRenderedFeatures,
+    project: ([lng, lat]) => ({ x: lng, y: lat }),
+    unproject: ({ x }) => ({ lng: x }),
   };
   return { map, queryRenderedFeatures };
 }
@@ -55,6 +57,17 @@ describe('markerUnderPointer', () => {
     const own = feature(LAYER_MARKERS, { experienceId: 7, locationId: null, experienceName: 'Victory Arch' }, PILLAR);
     expect(markerUnderPointer(fakeMap(POINTER_LAYERS, [own]).map, point)).toMatchObject({ kind: 'pin', locationId: null });
     expect(hoverKeyOf({ kind: 'pin', experienceId: 7, locationId: null, name: '', coordinates: PILLAR })).toBe('7:');
+  });
+
+  it('answers the nearest of the pins that reach the pointer, though another lies on top', () => {
+    const [far, near] = [feature(LAYER_MARKERS, { experienceId: 1, name: 'Palmenhaus' }, [2, 3]), feature(LAYER_MARKERS, { experienceId: 2, name: 'Albertina' }, [8, 9])];
+    expect(markerUnderPointer(fakeMap(POINTER_LAYERS, [far, near]).map, point)).toMatchObject({ experienceId: 2 });
+  });
+
+  it('answers the nearest on a map turned past 180°, where a place keeps the longitude it has', () => {
+    const [taveuni, vanuaBalavu] = [feature(LAYER_MARKERS, { experienceId: 1, name: 'Taveuni' }, [-179.99, 0]), feature(LAYER_MARKERS, { experienceId: 2, name: 'Vanua Balavu' }, [-179.98, 0])];
+    const { map } = fakeMap(POINTER_LAYERS, [vanuaBalavu, taveuni]);
+    expect(markerUnderPointer(map, { x: 180.01, y: 0 } as Point)).toMatchObject({ experienceId: 1 });
   });
 
   it('names only the layers the style holds, and asks nothing when it holds none', () => {

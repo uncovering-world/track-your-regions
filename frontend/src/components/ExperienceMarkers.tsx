@@ -14,8 +14,8 @@
  *   exp-markers   — a marker per in-region place, one for a point two listed
  *                   objects show, or one at a place's own coordinate while the
  *                   batch holds none of its points (never for an object made of
- *                   parts); on a crowded map the lesser-known are specks until
- *                   it comes closer, and the heat stands for them from afar
+ *                   parts); where dots crowd the lesser-known are small until
+ *                   the map comes closer
  *                   (`leadingPins`)
  *   exp-heat      — the same places and those a cut list has no row for, each
  *                   weighing one; the heat below HEATMAP_MAX_ZOOM (`heatFeatures`)
@@ -63,9 +63,9 @@ import { HEAT_SLOT } from '../constants/atlasStyle';
 import { buildHighlightData, buildMarkerFeatures, groundPinPlace } from './experienceMarkers/scene';
 import { bestFirst } from './ExperienceList/wallRows';
 import { DOT_AND_RING, DotRoom, LAYER_OPEN_DOT_ROOM } from './experienceMarkers/DotRoom';
-import { sceneMarkerLayer } from './experienceMarkers/scene';
+import { sceneMarkerLayer, sceneReachLayer } from './experienceMarkers/scene';
 import type { MarkerData } from './experienceMarkers/buildMarkers';
-import { leadingPins } from './experienceMarkers/leadingPins';
+import { isCrowd, leadingPins } from './experienceMarkers/leadingPins';
 import { afterTheFrame, canBeTold, type OpenedOn, useWayBack, zoomToTellApart } from './experienceMarkers/useTakeToPlace';
 import { useMarkerInteractions } from './experienceMarkers/useMarkerInteractions';
 import { useExtentLayer } from './experienceMarkers/useExtentLayer';
@@ -331,7 +331,8 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
       : markers,
     isPinTicked,
     leading,
-  ), [markers, selectedExperienceId, isPinTicked, leading]);
+    isCrowd(pins),
+  ), [markers, selectedExperienceId, isPinTicked, leading, pins]);
 
   /**
    * The places an object shows on the map, or `null` for "draw its own point":
@@ -656,6 +657,7 @@ export function ExperienceMarkers({ regionId, isMapLoaded = true, openedOn = nul
         data={markersGeoJson}
       >
         <Layer {...sceneMarkerLayer} />
+        <Layer {...sceneReachLayer} />
         <DotRoom />
       </Source>
 

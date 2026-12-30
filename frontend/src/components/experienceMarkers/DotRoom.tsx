@@ -12,10 +12,10 @@ import { UNTIL_ITS_GROUND } from './groundLayers';
 export const LAYER_DOT_ROOM = 'exp-dot-room';
 export const LAYER_OPEN_DOT_ROOM = 'exp-open-dot-room';
 export const LAYER_WORLD_DOT_ROOM = 'world-dot-room';
-/** Over a country the specks of a long list are read through a name, and leave no town a free place. */
-const GIVEN_ROOM: ExpressionSpecification = ['all', UNTIL_ITS_GROUND, ['any', ['>=', ['zoom'], STREETS_FROM], ['!=', ['get', 'minor'], true]]];
+/** The small dots are read through a name until the streets: with room of their own they would leave no town a free place. */
+const GIVEN_ROOM: ExpressionSpecification = ['all', UNTIL_ITS_GROUND, ['any', ['>=', ['zoom'], STREETS_FROM], ['<=', ['coalesce', ['get', 'leads'], 0], ['zoom']]]];
 /** The dot of a city view with its white edge, in pixels. */
-const DOT = 14;
+const DOT = 12;
 /** The open place's dot with the ring round it. */
 export const DOT_AND_RING = 34;
 

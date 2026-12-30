@@ -14,6 +14,9 @@ import type { WorldPointsResponse } from '../../api/worldPoints';
 import {
   heatmapLayer, hoverGlowLayer, hoverRingLayer, markerLayer,
 } from './layers';
+import { sceneReachLayer } from './scene';
+
+type CircleLayerProps = Extract<LayerProps, { type: 'circle' }>;
 
 /** The map source the world layer's points are attached as. */
 export const SOURCE_WORLD_POINTS = 'world-points';
@@ -40,25 +43,14 @@ const LAYER_WORLD_HEAT = 'world-points-heat';
 const LAYER_WORLD_MARKERS = 'world-points-markers';
 const LAYER_WORLD_CAPPED = 'world-points-capped';
 
+const LAYER_WORLD_REACH = 'world-points-reach';
+
 /**
- * Every layer a world pin can be drawn by, queried together: a capped read's
- * pins are pins.
- *
- * **This list is what answers a pointer, so a drawable pin layer missing from
- * it is a pin that cannot be hovered and a click that falls through to the
- * region underneath** — `useWorldPointInteractions` and `useMapInteractions`
- * both filter it, and the second returns false when nothing in it is drawn,
- * which is what lets a click reach the map. The capped layer was added without
- * being listed here, and in the truncated state it is the *only* visible pin
- * layer, so every pin on that map would have selected a division instead of
- * opening a place.
- *
- * Listing a layer the style does not currently hold costs nothing: both callers
- * ask `map.getLayer` per event, which is what the pin layers coming and going
- * with the tier already requires. So the rule is to list every pin layer this
- * module can produce, drawn or not.
+ * What answers a pointer on the world's map: the reach of its pins, whichever layer draws them.
+ * `useWorldPointInteractions` and `useMapInteractions` both ask `map.getLayer` per event, since the
+ * pins come and go with the tier, and a click where nothing here answers reaches the region.
  */
-export const WORLD_MARKER_LAYERS = [LAYER_WORLD_MARKERS, LAYER_WORLD_CAPPED] as const;
+export const WORLD_MARKER_LAYERS = [LAYER_WORLD_REACH] as const;
 
 /** What a layer of this source needs beyond the region layer's own definition. */
 const onSource = { source: SOURCE_WORLD_POINTS };
@@ -67,7 +59,7 @@ const onSource = { source: SOURCE_WORLD_POINTS };
 export const worldHeatmapLayer: LayerProps = { ...heatmapLayer, id: LAYER_WORLD_HEAT, ...onSource };
 
 /** One pin per place: a serial site is its parts, never a pin of its own. */
-export const worldMarkerLayer: LayerProps = {
+export const worldMarkerLayer: CircleLayerProps = {
   ...markerLayer,
   id: LAYER_WORLD_MARKERS,
   ...onSource,
@@ -92,7 +84,7 @@ export const worldMarkerLayer: LayerProps = {
  * stays a fixed size as the catalogue grows, and its points carry no identity,
  * so pins drawn from it would be colourless dots that answer no pointer.
  */
-export const worldCappedMarkerLayer: LayerProps = {
+export const worldCappedMarkerLayer: CircleLayerProps = {
   ...markerLayer,
   id: LAYER_WORLD_CAPPED,
   ...onSource,
@@ -105,6 +97,11 @@ export const worldCappedMarkerLayer: LayerProps = {
     'circle-stroke-opacity': 0.85,
   },
 };
+
+/** How far a pin answers beyond its dot (`sceneReachLayer`), from the zoom its pins are drawn at. */
+const worldReachLayer = (pins: { minzoom?: number }): LayerProps => ({
+  ...sceneReachLayer, id: LAYER_WORLD_REACH, ...onSource, minzoom: pins.minzoom,
+});
 
 /** What an answer's own shape says about it, which is all these layers need. */
 export type DrawableAnswer = Pick<WorldPointsResponse, 'detail' | 'truncated'>;
@@ -136,11 +133,7 @@ export type DrawableAnswer = Pick<WorldPointsResponse, 'detail' | 'truncated'>;
  */
 export function worldLayersFor(answer: DrawableAnswer | undefined): LayerProps[] {
   if (!answer) return [];
-  const layers: LayerProps[] = [
-    answer.truncated && answer.detail === 'markers' ? worldCappedMarkerLayer : worldHeatmapLayer,
-  ];
-  if (answer.detail === 'markers') {
-    layers.push(worldMarkerLayer);
-  }
-  return layers;
+  if (answer.detail !== 'markers') return [worldHeatmapLayer];
+  const under = answer.truncated ? worldCappedMarkerLayer : worldHeatmapLayer;
+  return [under, worldMarkerLayer, worldReachLayer(answer.truncated ? worldCappedMarkerLayer : worldMarkerLayer)];
 }

@@ -428,6 +428,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0349](0349-taking-back-a-placed-work-returns-its-link-to-waiting.md) | Taking back a placed work returns its link to waiting | Accepted | 2026-12-28 |
 | [0350](0350-only-the-region-that-was-visited-is-filled-and-a-country-above-it-is-marked-by-its-border-and-name.md) | Only the region that was visited is filled, and a country above it is marked by its border and name | Accepted | 2026-12-29 |
 | [0351](0351-a-curator-states-by-hand-what-replaced-a-place.md) | A curator states by hand what replaced a place | Accepted | 2026-12-29 |
+| [0353](0353-the-map-shows-towns-from-afar-dots-in-a-town-and-photographs-by-the-streets.md) | The map shows towns from afar, dots in a town and photographs by the streets | Accepted | 2026-12-30 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
