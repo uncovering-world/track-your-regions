@@ -234,7 +234,7 @@ describe('contextFillPaint', () => {
   const paint = contextFillPaint(20);
 
   it('leaves the ground as it is under what the open region lies in, and pales its neighbours', () => {
-    expect(paint!['fill-color']).toBe(MAP.light.land);
+    expect((paint!['fill-color'] as unknown[]).slice(2)).toEqual([MAP.light.land, MAP.light.land]);
     // Selected, hovered, the rest: a neighbour comes forward under the pointer.
     expect(caseValues(paint!['fill-opacity'])).toEqual([0, 0.2, 0.5]);
   });

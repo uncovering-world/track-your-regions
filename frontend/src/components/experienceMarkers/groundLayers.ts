@@ -24,6 +24,7 @@
 
 import type { ExpressionSpecification, FillLayerSpecification, LineLayerSpecification } from 'maplibre-gl';
 import type { DrawnGround } from '../../api/experiences';
+import { BARE_EDGE, ofEach } from '../../constants/paintPattern';
 import { GROUND, OPEN_CASING, OPEN_PLACE } from '../../theme/tokens';
 
 /** The source a place's ground is drawn from. */
@@ -124,7 +125,7 @@ const ROUND_TURNS = { 'line-join': 'round' } as const;
  * lines, as a pin stands on a white ring.
  */
 export const OPEN_TONE = 0.24;
-export const OPEN_EDGE = { 'line-color': COLOR, 'line-width': 2 };
+export const OPEN_EDGE = { 'line-color': COLOR, 'line-width': ofEach(2), 'line-opacity': ofEach(1) };
 export const OPEN_EDGE_CASING = { 'line-color': OPEN_CASING, 'line-width': 1, 'line-gap-width': 2 };
 
 /**
@@ -151,6 +152,7 @@ export const groundFillLayer: FillLayerSpecification = {
     'fill-sort-key': SMALLER_ABOVE,
   },
   paint: {
+    ...BARE_EDGE,
     'fill-color': COLOR,
     'fill-opacity': ['case', HOVERED, 0.36, SELECTED, OPEN_TONE, IS_BEEN, 0.28, 0.18],
   },
@@ -163,8 +165,9 @@ export const groundSoftLayer: FillLayerSpecification = {
   source: SOURCE_GROUND,
   filter: ['all', AN_OUTLINE, IS_SOFT],
   paint: {
+    ...BARE_EDGE,
     'fill-color': COLOR,
-    'fill-opacity': 0.18,
+    'fill-opacity': ofEach(0.18),
   },
 };
 
@@ -181,6 +184,7 @@ export const groundEdgeLayer: LineLayerSpecification = {
   paint: {
     'line-color': COLOR,
     'line-width': ['case', IS_BEEN, ['case', HOVERED, 3, 2], ['case', HOVERED, 2, 1]],
+    'line-opacity': ofEach(1),
   },
 };
 

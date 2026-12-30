@@ -14,6 +14,7 @@
 
 import type { LayerProps } from 'react-map-gl/maplibre';
 import type { ExpressionSpecification } from 'maplibre-gl';
+import { BARE_EDGE, ofEach } from '../../constants/paintPattern';
 import { MAP } from '../../theme/tokens';
 import { OPEN_EDGE, OPEN_EDGE_CASING, OPEN_TONE } from './groundLayers';
 import {
@@ -218,7 +219,8 @@ export const extentFillLayer: LayerProps = {
   source: SOURCE_EXTENT,
   paint: {
     'fill-color': ['get', 'color'],
-    'fill-opacity': OPEN_TONE,
+    ...BARE_EDGE,
+    'fill-opacity': ofEach(OPEN_TONE),
   },
 };
 

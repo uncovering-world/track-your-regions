@@ -23,6 +23,7 @@
 
 import type { ExpressionSpecification, FillLayerSpecification, LineLayerSpecification } from 'maplibre-gl';
 import { MAP, type MapTokens } from '../../theme/tokens';
+import { BARE_EDGE } from '../../constants/paintPattern';
 
 type FillPaint = FillLayerSpecification['paint'];
 type LinePaint = LineLayerSpecification['paint'];
@@ -63,6 +64,7 @@ const HULL_SHARE = 0.8;
 export function hullFillPaint(selectedId: number | undefined, c: MapTokens = MAP.light): FillPaint {
   const fill = visitFill(selectedId === undefined);
   return {
+    ...BARE_EDGE,
     'fill-color': [
       'case',
       // A visit keeps its green on the open region too: the outline says which one is open.
@@ -95,6 +97,7 @@ export function hullFillPaint(selectedId: number | undefined, c: MapTokens = MAP
 export function regionFillPaint(selectedId: number | undefined, c: MapTokens = MAP.light): FillPaint {
   const fill = visitFill(selectedId === undefined);
   return {
+    ...BARE_EDGE,
     'fill-color': [
       'case',
       // A visit keeps its green on the open region too: the outline says which one is open.
@@ -154,12 +157,12 @@ export const pigmentOf = (name: string) => /^wash-(#[0-9a-f]{6})$/.exec(name)?.[
 
 /** The watercolour over a counted region: thicker where the shading of the places lies under it. */
 export const countedWashPaint = (overShading: boolean, c: MapTokens = MAP.light): FillPaint => ({
-  'fill-pattern': washName(c), 'fill-opacity': overShading ? 0.42 : 0.22,
+  ...BARE_EDGE, 'fill-pattern': washName(c), 'fill-opacity': overShading ? 0.42 : 0.22,
 });
 
 /** The fill of a counted region known by its hull alone and drawn from tiles of its own, as `hullFillPaint` fills one of the open level. */
 export const countedHullPaint = (overShading: boolean, c: MapTokens = MAP.light): FillPaint => ({
-  'fill-color': c.been, 'fill-opacity': HULL_SHARE * visitFill(overShading).counted,
+  ...BARE_EDGE, 'fill-color': c.been, 'fill-opacity': HULL_SHARE * visitFill(overShading).counted,
 });
 
 /** The band of a counted region drawn from tiles of its own, as `visitedBandPaint` draws one of the open level. */
@@ -272,7 +275,8 @@ export function hullOutlinePaint(
  */
 export function contextFillPaint(selectedId: number | undefined, c: MapTokens = MAP.light): FillPaint {
   return {
-    'fill-color': c.land,
+    ...BARE_EDGE,
+    'fill-color': alike(c.land),
     'fill-opacity': [
       'case',
       // What the open region lies in keeps the ground as it is
@@ -304,6 +308,7 @@ export function contextOutlinePaint(selectedId: number | undefined, c: MapTokens
  * Island fill paint (hull region detail boundaries)
  */
 export const islandFillPaint = (c: MapTokens = MAP.light): FillPaint => ({
+  ...BARE_EDGE,
   'fill-color': c.border,
   'fill-opacity': 0.06,
 });
@@ -316,6 +321,8 @@ export const islandOutlinePaint = (c: MapTokens = MAP.light): LinePaint => ({
   'line-width': 0.5,
   'line-opacity': 0.5,
 });
+
+const SHOWN_IF_HOVERED: ExpressionSpecification = ['case', ['boolean', ['feature-state', 'hovered'], false], 1, 0];
 
 /**
  * Root region border paint (hover-only overlay at root level)
@@ -333,10 +340,6 @@ export const rootRegionBorderPaint = (c: MapTokens = MAP.light): LinePaint => ({
     2.5,
     0,
   ],
-  'line-opacity': [
-    'case',
-    ['boolean', ['feature-state', 'hovered'], false],
-    1,
-    0,
-  ],
+  // Written over the zoom, though it hangs on none, as the regions' lines on the same map are: they share a drawing program.
+  'line-opacity': ['interpolate', ['linear'], ['zoom'], 0, SHOWN_IF_HOVERED, 1, SHOWN_IF_HOVERED],
 });

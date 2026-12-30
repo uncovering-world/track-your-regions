@@ -6,7 +6,8 @@
 import { useEffect, useState } from 'react';
 import { Layer, useMap } from 'react-map-gl/maplibre';
 import type { ExpressionSpecification, SymbolLayerSpecification } from 'maplibre-gl';
-import { besideRing, FAR_NAMES_TO, LAND_FACE, ofEachName, STREETS_FROM } from '../../constants/atlasStyle';
+import { besideRing, FAR_NAMES_TO, LAND_FACE, STREETS_FROM } from '../../constants/atlasStyle';
+import { ofEach } from '../../constants/paintPattern';
 import { MAP } from '../../theme/tokens';
 import { EARLY, GREAT, NAMES_SOURCE } from './greatTowns';
 import { BESIDE, type NamedCity } from './RegionNames';
@@ -80,8 +81,8 @@ export function farTowns(mode: keyof typeof MAP, named: ReadonlyMap<string, Name
       'symbol-sort-key': ['get', 'order'],
     },
     paint: {
-      'text-opacity': ['interpolate', ['linear'], ['zoom'], 0, ofEachName(1), 1, ofEachName(1)],
-      'text-color': ofEachName(c.ink), 'text-halo-color': ofEachName(c.halo), 'text-halo-width': 1.1, 'text-halo-blur': 0.5,
+      'text-opacity': ['interpolate', ['linear'], ['zoom'], 0, ofEach(1), 1, ofEach(1)],
+      'text-color': ofEach(c.ink), 'text-halo-color': ofEach(c.halo), 'text-halo-width': 1.1, 'text-halo-blur': 0.5,
     },
   };
 }
