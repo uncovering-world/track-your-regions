@@ -18,6 +18,9 @@
  * region is open on the review page, so the dialog offers no region's
  * reject. Once it closes, the queue is read again, so the card shows the
  * place as it now stands and drops a question the edit settled.
+ *
+ * A part of a serial site has the same button on its own card (`OpenPlace`):
+ * a part in no kind has no page to curate it from.
  */
 
 import { useState } from 'react';
@@ -27,7 +30,7 @@ import { fetchExperience } from '../../api/experiences';
 import { queryKeys } from '../../api/queryKeys';
 import { LazyCurationDialog } from '../shared/lazyCurationDialogs';
 
-export function CuratePlaceButton({ placeId, name }: {
+export function CuratePlaceButton({ placeId, name, onClosed }: {
   placeId: number;
   /**
    * The place's name, for a card that names more than the place it asks about:
@@ -35,6 +38,8 @@ export function CuratePlaceButton({ placeId, name }: {
    * button is the card's *Curate*.
    */
   name?: string;
+  /** Once the dialog closes, for a surface that shows the place through a read of its own. */
+  onClosed?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const queryClient = useQueryClient();
@@ -48,6 +53,7 @@ export function CuratePlaceButton({ placeId, name }: {
   const close = () => {
     setOpen(false);
     queryClient.invalidateQueries({ queryKey: queryKeys.curation.reviewQueueAll });
+    onClosed?.();
   };
   const opening = open && place.isPending;
   return (

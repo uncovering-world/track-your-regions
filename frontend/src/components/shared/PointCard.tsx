@@ -25,7 +25,7 @@
  * caller drops it from the address.
  */
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Box, Button, Checkbox, FormControlLabel, IconButton, Link, Stack, Typography } from '@mui/material';
 import ArrowBack from '@mui/icons-material/ArrowBack';
 import ChevronLeft from '@mui/icons-material/ChevronLeft';
@@ -90,10 +90,12 @@ export interface PointCardProps {
   } | null;
   /** The world view on screen, where a visited part on two of its regions asks which side (#2892); undefined where it holds no visits. */
   sidesIn?: number;
+  /** A curator's way into correcting the part, by its label; absent for everybody else. */
+  curate?: (label: string) => ReactNode;
 }
 
 export function PointCard({
-  object, pointId, onBack, onOpenPoint, onPointGone, visited, steps, stepsPending = false, takesFocus = false, sidesIn,
+  object, pointId, onBack, onOpenPoint, onPointGone, visited, steps, stepsPending = false, takesFocus = false, sidesIn, curate,
 }: PointCardProps) {
   // Held as *which* picture failed, so a step to the next part tries its own.
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -243,6 +245,7 @@ export function PointCard({
               {label}
             </Typography>
             <CopyNameButton fullName={pointFullName(object.name, point)} />
+            {curate?.(label)}
           </Stack>
           {point.external_ref && point.external_ref !== label && (
             <Typography variant="caption" color="text.secondary" sx={{ fontFamily: 'monospace' }}>
