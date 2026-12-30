@@ -17,6 +17,22 @@ export const CreateManualExperienceBodyReasonCode = {
   other: 'other',
 } as const;
 
+/**
+ * The cast this museum holds: it becomes the museum's work and gives up its pin (ADR-0355).
+ */
+export type CreateManualExperienceBodyMuseumOfCast = {
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  castId: number;
+  /**
+     * The museum's Wikidata item, which it is filed under.
+     * @pattern ^Q[1-9]\d{0,11}$
+     */
+  item: string;
+};
+
 export interface CreateManualExperienceBody {
   name: string;
   /** @maxLength 10000 */
@@ -66,6 +82,8 @@ export interface CreateManualExperienceBody {
      * @maxLength 1000
      */
   note?: string;
+  /** The cast this museum holds: it becomes the museum's work and gives up its pin (ADR-0355). */
+  museumOfCast?: CreateManualExperienceBodyMuseumOfCast;
 }
 
 /**
@@ -7336,6 +7354,49 @@ export interface UnplacedWorkAnswered {
   placeName: string | null;
 }
 
+/**
+ * Null where Wikidata places the cast at no museum.
+ */
+export type CastMuseumMuseum = {
+  /** Its Wikidata item: "Q1752085", the Norton Simon Museum. */
+  item: string;
+  name: string;
+  /** @nullable */
+  latitude: number | null;
+  /** @nullable */
+  longitude: number | null;
+  /** The catalogue holds it already, shown to visitors or not, so it cannot be added again. */
+  known: boolean;
+} | null;
+
+/**
+ * The smallest region of the world view that the cast stands in, where the museum goes; null where it stands in none.
+ */
+export type CastMuseumRegion = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+} | null;
+
+/**
+ * The museum a cast of a work stands at, as Wikidata says, for the form that adds it (ADR-0355).
+ */
+export interface CastMuseum {
+  /** Null where Wikidata places the cast at no museum. */
+  museum: CastMuseumMuseum;
+  /** The smallest region of the world view that the cast stands in, where the museum goes; null where it stands in none. */
+  region: CastMuseumRegion;
+  /**
+     * The kinds the museum can be filed under, Art Museums first.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  kinds: number[];
+}
+
 export type WorkCandidatesHeldItem = {
   /**
      * @minimum -9007199254740991
@@ -10193,6 +10254,14 @@ export type GetExperiencesReviewUnplacedWorksVenuesParams = {
    * @maxLength 200
    */
   q: string;
+};
+
+export type GetExperiencesByIdCastMuseumParams = {
+  /**
+   * @maximum 2147483647
+   * @exclusiveMinimum 0
+   */
+  worldViewId: number;
 };
 
 export type GetExperiencesByIdWorksSearchParams = {
@@ -13056,6 +13125,40 @@ return apiFetch<UnplacedWorkAnswered>(getPostExperiencesReviewUnplacedWorksByIte
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(unplacedWorkAnswerBody)
+  }
+);}
+
+
+
+export const getGetExperiencesByIdCastMuseumUrl = (id: number,
+    params: GetExperiencesByIdCastMuseumParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/experiences/${encodeURIComponent(String(id))}/cast-museum?${stringifiedParams}` : `/api/experiences/${encodeURIComponent(String(id))}/cast-museum`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Read which museum a cast of a work stands at, to add that museum from the cast
+ */
+export const getExperiencesByIdCastMuseum = async (id: number,
+    params: GetExperiencesByIdCastMuseumParams, options?: Parameters<typeof apiFetch>[1]): Promise<CastMuseum> => {
+
+  return apiFetch<CastMuseum>(getGetExperiencesByIdCastMuseumUrl(id,params),
+  {
+    ...options,
+    method: 'GET'
+
+
   }
 );}
 

@@ -266,9 +266,19 @@ interface AddExperienceDialogProps {
   defaultKindId?: number;
   /** Open directly on a specific tab: 0 = Create New, 1 = Search & Add */
   defaultTab?: 0 | 1;
+  /** The museum a cast of a work stands at, which the draft opens on (ADR-0355): the cast becomes its work. */
+  museumOfCast?: { castId: number; item: string; name: string; latitude: number | null; longitude: number | null; kinds: number[] };
+  /** Once the place is created, before the dialog closes. */
+  onCreated?: () => void;
 }
 
-function AddExperienceDialogComponent({ open, onClose, regionId, regionName, defaultKindId, defaultTab }: AddExperienceDialogProps) {
+/** The point a draft opens on: the museum's, where Wikidata gives one. */
+function pointOf(museum: AddExperienceDialogProps['museumOfCast']): { lat: number; lng: number } | null {
+  if (!museum || museum.latitude === null || museum.longitude === null) return null;
+  return { lat: museum.latitude, lng: museum.longitude };
+}
+
+function AddExperienceDialogComponent({ open, onClose, regionId, regionName, defaultKindId, defaultTab, museumOfCast, onCreated }: AddExperienceDialogProps) {
   const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState(defaultTab ?? 0);
   const [searchQuery, setSearchQuery] = useState('');
@@ -308,7 +318,7 @@ function AddExperienceDialogComponent({ open, onClose, regionId, regionName, def
   const typeErrorId = useId();
   const form = useEditForm<NewPlace>({
     initial: {
-      name: '', description: '', type: '', kindId: draftStartKind.current, coords: null,
+      name: museumOfCast?.name ?? '', description: '', type: '', kindId: draftStartKind.current, coords: pointOf(museumOfCast),
       imageUrl: '', wikipediaUrl: '', websiteUrl: '', address: '',
     },
     resetKey: draft,
@@ -317,7 +327,7 @@ function AddExperienceDialogComponent({ open, onClose, regionId, regionName, def
   });
   const { name, kindId, coords, imageUrl, wikipediaUrl } = form.values;
   const typeOptions = typeOptionsFor(kindId === '' ? null : kindId);
-  const [wikidataId, setWikidataId] = useState<string | null>(null);
+  const [wikidataId, setWikidataId] = useState<string | null>(museumOfCast?.item ?? null);
 
   // An opening picks the tab it was opened for, and takes the kind it was
   // opened for only when it names one other than the draft's own: a kept draft
@@ -605,8 +615,10 @@ function AddExperienceDialogComponent({ open, onClose, regionId, regionName, def
       regionId,
       reasonCode,
       ...(note ? { note } : {}),
+      ...(museumOfCast ? { museumOfCast: { castId: museumOfCast.castId, item: museumOfCast.item } } : {}),
     }), OPTIONAL_FIELDS);
     if (!created) return;
+    onCreated?.();
     // A new draft: blank values, no kind — the next opening's "+" names its
     // own, and a button that names none leaves it for the curator to pick — and
     // no auto-fill of its own yet.
@@ -641,11 +653,17 @@ function AddExperienceDialogComponent({ open, onClose, regionId, regionName, def
 
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
-      <DialogTitle sx={{ pb: 0 }}>Add Experience to Region</DialogTitle>
-      <Tabs value={activeTab} onChange={(_, v) => setActiveTab(v)} sx={{ px: 3 }}>
-        <Tab label="Create New" />
-        <Tab label="Search & Add" />
-      </Tabs>
+      <DialogTitle sx={{ pb: 0 }}>{museumOfCast ? `Add ${museumOfCast.name}` : 'Add Experience to Region'}</DialogTitle>
+      {museumOfCast ? (
+        <Typography variant="body2" color="text.secondary" sx={{ px: 3 }}>
+          The cast becomes one of this museum’s works, and its own pin goes.
+        </Typography>
+      ) : (
+        <Tabs value={activeTab} onChange={(_, v) => setActiveTab(v)} sx={{ px: 3 }}>
+          <Tab label="Create New" />
+          <Tab label="Search & Add" />
+        </Tabs>
+      )}
       <DialogContent>
         {/* Create New Tab */}
         {activeTab === 0 && (
@@ -686,14 +704,15 @@ function AddExperienceDialogComponent({ open, onClose, regionId, regionName, def
 
             <Box sx={{ display: 'flex', gap: 2 }}>
               <FormControl fullWidth size="small" required error={!!form.errors.kindId}>
-                <InputLabel>Kind</InputLabel>
+                <InputLabel id="add-place-kind">Kind</InputLabel>
                 <Select
+                  labelId="add-place-kind"
                   value={kindId}
                   label="Kind"
                   SelectDisplayProps={describedBy(form.errors.kindId, kindErrorId)}
                   onChange={(e) => { form.set('kindId', e.target.value as number | ''); form.set('type', ''); }}
                 >
-                  {kinds?.map((s) => (
+                  {kinds?.filter((s) => !museumOfCast || museumOfCast.kinds.includes(s.id)).map((s) => (
                     <MenuItem key={s.id} value={s.id}>{s.name}</MenuItem>
                   ))}
                 </Select>
@@ -704,8 +723,9 @@ function AddExperienceDialogComponent({ open, onClose, regionId, regionName, def
                   — a museum (ADR-0045, #814). */}
               {typeOptions.length > 0 && (
                 <FormControl fullWidth size="small" error={!!form.errors.type}>
-                  <InputLabel>Type</InputLabel>
+                  <InputLabel id="add-place-type">Type</InputLabel>
                   <Select
+                    labelId="add-place-type"
                     value={form.values.type}
                     label="Type"
                     SelectDisplayProps={describedBy(form.errors.type, typeErrorId)}

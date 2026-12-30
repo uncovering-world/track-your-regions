@@ -23,6 +23,7 @@ vi.mock('../../api/experiences', () => ({
   searchExperiences: vi.fn(async () => ({ results: [] })),
   fetchExperienceKinds: vi.fn(async () => [
     { id: 1, name: 'World Heritage Sites', display_priority: 1 },
+    { id: 2, name: 'Art Museums', display_priority: 2 },
   ]),
 }));
 // The auto-fill finds nothing: what is sent is what the curator filled in.
@@ -100,6 +101,33 @@ describe('AddExperienceDialog create', () => {
       longitude: 64.5161,
       regionId: 5,
       reasonCode: 'missing-from-rule',
+    });
+  });
+
+  it('opens on the museum of a cast, and tells the save which cast it takes (ADR-0355)', async () => {
+    mockedCreate.mockResolvedValue({ id: 903 });
+    const onCreated = vi.fn();
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <AddExperienceDialog
+          open onClose={vi.fn()} regionId={7} defaultKindId={2} onCreated={onCreated}
+          museumOfCast={{ castId: 12, item: 'Q1752085', name: 'Norton Simon Museum', latitude: 34.1462, longitude: -118.1592, kinds: [2] }}
+        />
+      </QueryClientProvider>,
+    );
+    expect(screen.getByText('Add Norton Simon Museum')).toBeTruthy();
+    // Its list is named for a screen reader, not only drawn with a label.
+    expect(screen.getByRole('combobox', { name: /^Kind/ })).toBeInTheDocument();
+    expect(screen.queryByRole('tab')).toBeNull();
+    // Only the kinds the next run would know the museum by.
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: /^Kind/ }));
+    expect((await screen.findAllByRole('option')).map(option => option.textContent)).toEqual(['Art Museums']);
+    fireEvent.click(screen.getByRole('option', { name: 'Art Museums' }));
+    pickCreate();
+    await waitFor(() => expect(onCreated).toHaveBeenCalledTimes(1));
+    expect(mockedCreate.mock.calls[0][0]).toStrictEqual({
+      name: 'Norton Simon Museum', kindId: 2, latitude: 34.1462, longitude: -118.1592, regionId: 7,
+      reasonCode: 'missing-from-rule', museumOfCast: { castId: 12, item: 'Q1752085' },
     });
   });
 

@@ -106,6 +106,8 @@ export const queryKeys = {
     findSiteCandidates: (id: Id, words: string) => ['site-finds', id, 'candidates', words] as const,
     curationLogAll: ['curation-log'] as const,
     curationLog: (id: Id) => ['curation-log', id] as const,
+    /** The museum a cast stands at, for the curator who adds it (ADR-0355). */
+    castMuseum: (id: Id, worldViewId: Id) => ['cast-museum', id, worldViewId] as const,
     /** The place's identifiers and the curator's words on them (#1896). */
     identifiers: (id: Id) => ['experience', 'identifiers', id] as const,
     /** A part's records in its sites with their Wikidata items (#1944), and what one item would give it. */

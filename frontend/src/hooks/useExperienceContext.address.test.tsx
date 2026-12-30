@@ -175,6 +175,16 @@ describe('the open card is in the address', () => {
     expect(result.current.ctx.selectedPointId).toBeNull();
   });
 
+  it('drops a part by its id only while its card is the one open', async () => {
+    const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737-europe/e/1234/p/424242') });
+    await waitFor(() => expect(result.current.ctx.experiences.length).toBeGreaterThan(0));
+
+    act(() => result.current.ctx.dropPoint(424241));
+    expect(result.current.ctx.selectedPointId).toBe(424242);
+    act(() => result.current.ctx.dropPoint(424242));
+    expect(result.current.ctx.selectedPointId).toBeNull();
+  });
+
   it('drops a card the region does not hold, once the list has answered', async () => {
     const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737-europe/e/999-nowhere') });
 

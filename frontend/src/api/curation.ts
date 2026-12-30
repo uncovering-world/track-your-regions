@@ -8,6 +8,7 @@
  */
 
 import type {
+  CastMuseum,
   IdentifierSettled,
   IdentifierVerdictBody,
   PlaceIdentifiers,
@@ -73,6 +74,7 @@ import type {
 import {
   deleteExperiencesByIdAssignByRegionId,
   deleteExperiencesByIdRemoveFromRegionByRegionId,
+  getExperiencesByIdCastMuseum,
   getExperiencesByIdCurationLog,
   patchExperiencesByIdEdit,
   patchExperiencesByIdWorksByTreasureIdEdit,
@@ -266,6 +268,7 @@ export type {
   SeriesAnswerBody,
   SeriesQuestionAnswered,
   SeriesAnswerTakenBack,
+  CastMuseum,
   BorderAsk,
   BorderAnswerBody,
   BorderAnswered,
@@ -742,6 +745,11 @@ export async function answerSeriesQuestion(experienceId: number, body: SeriesAns
  */
 export async function takeBackSeriesAnswer(experienceId: number, answerLogId: number): Promise<SeriesAnswerTakenBack> {
   return postExperiencesByIdSeriesQuestionTakeBack(experienceId, { answerLogId });
+}
+
+/** The museum the cast `castId` stands at, and the region of the world view it would go to (ADR-0355). */
+export async function fetchCastMuseum(castId: number, worldViewId: number): Promise<CastMuseum> {
+  return getExperiencesByIdCastMuseum(castId, { worldViewId });
 }
 
 /**

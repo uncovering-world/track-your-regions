@@ -94,12 +94,13 @@ interface ExperienceContextType {
   /**
    * The part of the open card's object whose own card replaces the object's
    * (#1271), from the address like the card itself. Opening and closing one are
-   * steps; dropping one the object does not hold is a correction.
+   * steps; dropping one the object does not hold is a correction. Dropped by its
+   * id, a card opened since stays open.
    */
   selectedPointId: number | null;
   openPoint: (experienceId: number, pointId: number, pointName: string) => void;
   closePoint: () => void;
-  dropPoint: () => void;
+  dropPoint: (onlyPointId?: number) => void;
 
   // Map fly-to trigger (set by a click in the list or by the address, consumed by the map)
   flyToExperienceId: number | null;
@@ -339,8 +340,9 @@ export function ExperienceProvider({ regionId, isExploring, listsWorks = false, 
   }, [go]);
   // A part the object does not hold — withdrawn, hidden, or another object's —
   // leaves the address in place and in silence, as a missing card does.
-  const dropPoint = useCallback(() => {
+  const dropPoint = useCallback((onlyPointId?: number) => {
     if (addressRef.current === null) return;
+    if (onlyPointId !== undefined && addressRef.current.pointId !== onlyPointId) return;
     go(at2 => ({ ...at2, pointId: null }), { replace: true });
   }, [go]);
 
