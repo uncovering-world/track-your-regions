@@ -223,7 +223,7 @@ export async function writeItemReadings(
  * apart from its site where the two read the same (`component_part_name_apart`:
  * "Białowieża Forest (Poland)" beside "Białowieża Forest (Belarus)", #2122),
  * unless a curator named the part (`name` in its claims); and where the line
- * puts it (`part_stands_at()`, ADR-0244: the line's coordinate, or on the
+ * puts it (`place_stands_at()`, ADR-0244: the line's coordinate, or on the
  * outline of its own the OpenStreetMap layer gives it, ADR-0242 decision 3),
  * unless a curator placed the part (`location` in its claims), or none for a
  * part shown by its own parts (ADR-0210) or standing on an outline or line of
@@ -262,7 +262,7 @@ export function partFollowsSql(recordFilter: string): string {
                             ${membershipVisibleSql('rec')} DESC, rec.whole_id) rec
             JOIN experiences part ON part.id = rec.experience_id
             JOIN experiences whole ON whole.id = rec.whole_id
-            CROSS JOIN LATERAL part_stands_at(part.id, rec.reported_location, NULL) placed
+            CROSS JOIN LATERAL place_stands_at(part.id, rec.reported_location, NULL) placed
            WHERE NOT ${placeHoldsKindSql('part.id')}`;
 }
 

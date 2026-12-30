@@ -82,7 +82,7 @@
  * An outline over three times the site's inscribed property is no part's
  * (`outline_over_the_property()`), as it is no site's.
  *
- * A part whose point lies off its own outline stands on it (`part_stands_at()`,
+ * A part whose point lies off its own outline stands on it (`place_stands_at()`,
  * ADR-0244): at any distance on an object of tier 1, within
  * 500 m of its point on an object only one of its ids names, so a small part
  * under the hectare that makes an area is drawn on the building, not at the
@@ -468,7 +468,7 @@ export const PART_OUTLINES_HELD_SQL = `
 
 /**
  * The parts held for a person whose own outline the layer gives lies too far
- * off to stand them on it (`part_stands_at()`, #2816): an object named by one
+ * off to stand them on it (`place_stands_at()`, #2816): an object named by one
  * of the part's ids over 500 m from the point the part stands at, as rows
  * `(whole_id, part_id, ref, why, metres, here, on_outline)`, `why` being `far`,
  * with both points. Susan-ri Tomb, tagged with its component's reference
@@ -483,7 +483,7 @@ export const PART_POINTS_HELD_SQL = `
          stood.on_outline
     FROM ${MEMBERSHIPS} r
     JOIN experiences part ON part.id = r.experience_id
-   CROSS JOIN LATERAL part_stands_at(part.id, part.location, NULL) stood
+   CROSS JOIN LATERAL place_stands_at(part.id, part.location, NULL) stood
    WHERE ${partRecordSql('r')} AND stood.far AND NOT ${claimedSql('part', 'location')}
      AND 'location' <> ALL (kept_as_held(part.id))
      AND NOT EXISTS (

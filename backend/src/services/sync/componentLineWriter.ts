@@ -5,7 +5,7 @@
  * every line is a part, a place of its own with its record in the site, the
  * one named like the site too (ADR-0210); a site of one line holds that line
  * as its record of itself, which claims no part. No line is stored as a point:
- * a part stands where its record's coordinate puts it (`part_stands_at()`,
+ * a part stands where its record's coordinate puts it (`place_stands_at()`,
  * ADR-0244), and is named for its record's name (`followTheirRecords`).
  *
  * **A line is paired with the record it already has.** The list's reference

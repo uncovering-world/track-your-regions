@@ -349,12 +349,12 @@ describe('a part named by its reference and its item stands on its object (ADR-0
       experience_id: CHALKEON, object_refs: ['way/96500021'], tag_read: 'ref:whc=96520-007 wikidata=Q96521',
     });
     expect(await standsOn(CHALKEON, 96500021)).toBe(true);
-    // Where part_stands_at() puts the Panagia Chalkeon for its record's line (ADR-0244).
+    // Where place_stands_at() puts the Panagia Chalkeon for its record's line (ADR-0244).
     const placed = await pool.query<{ there: boolean }>(
       `SELECT ST_Equals(e.location, placed.point) AS there
          FROM experiences e
          JOIN source_records rec ON rec.experience_id = e.id AND rec.whole_id = $2 AND rec.source_id = 10
-         CROSS JOIN LATERAL part_stands_at(e.id, rec.reported_location, NULL) placed
+         CROSS JOIN LATERAL place_stands_at(e.id, rec.reported_location, NULL) placed
         WHERE e.id = $1`, [CHALKEON, THESSALONIKI],
     );
     expect(placed.rows).toEqual([{ there: true }]);
@@ -729,9 +729,9 @@ describe('a small part stands on its own outline within 500 m of its point (ADR-
 
 describe("an area carrying the site's number and the part's own item is the part's at any distance (ADR-0286)", () => {
   const north = (lat: number, metres: number) => lat + metres / 111_320;
-  /** Whether the outline the part holds of its own names it by two ids, as `part_stands_at()` reads it. */
+  /** Whether the outline the part holds of its own names it by two ids, as `place_stands_at()` reads it. */
   const named = async (id: number) => (await pool.query<{ named: boolean | null }>(
-    'SELECT named FROM part_own_outline($1)', [id],
+    'SELECT named FROM place_own_outline($1)', [id],
   )).rows[0]?.named;
   const standsAt = async (id: number, lon: number, lat: number) => (await pool.query<{ there: boolean }>(
     `SELECT ST_Equals(pin, ${at(lon, lat)}) AS there FROM experiences WHERE id = $1`, [id],

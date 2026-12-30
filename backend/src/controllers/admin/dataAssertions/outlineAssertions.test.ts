@@ -144,7 +144,7 @@ describe('a part whose outline is held', () => {
   });
 
   it('says how far a part\'s own outline lies from its pin, with both points, where it is too far to stand on (#2816)', () => {
-    expect(collapse(assertion.sql)).toContain('part_stands_at(part.id, part.location, NULL) stood');
+    expect(collapse(assertion.sql)).toContain('place_stands_at(part.id, part.location, NULL) stood');
     expect(assertion.describe({
       experience_id: 3382, experience_name: 'Susan-ri Tomb',
       site_name: 'Complex of Koguryo Tombs', object: 'way/427835918', why: 'far', metres: 981,
