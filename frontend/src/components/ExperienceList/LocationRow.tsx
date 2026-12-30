@@ -252,6 +252,7 @@ function LocationRowComponent({
                   disabled={checkboxDisabled}
                   size="small"
                   onChange={() => onVisitedToggle(location.id, location.isVisited)}
+                  inputProps={{ 'aria-label': `I have been to ${label}` }}
                   sx={{ '&.Mui-checked': { color: 'success.main' } }}
                 />
               )}

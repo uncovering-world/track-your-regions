@@ -51,6 +51,15 @@ describe('LocationRow', () => {
     expect(onCorrect).toHaveBeenCalledWith(see);
   });
 
+  it('names the visited box for the place, so a screen reader says what it ticks', () => {
+    const onVisitedToggle = vi.fn();
+    renderRow({ showCheckbox: true, onVisitedToggle });
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'I have been to See' }));
+
+    expect(onVisitedToggle).toHaveBeenCalledWith(4418, false);
+  });
+
   it('offers nothing where the card hands in no way to correct', () => {
     renderRow({ onCorrect: undefined });
 
