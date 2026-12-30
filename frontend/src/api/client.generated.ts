@@ -4695,6 +4695,21 @@ export interface PlacedRegion {
   parent_region_id: number | null;
 }
 
+/**
+ * A place another card names, with the regions a link to it is built from (ADR-0042).
+ */
+export interface LinkedPlace {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  /** The kind the place is shown under, null where it is shown under none. */
+  kind_id: number | null;
+  regions: ExperienceRegionRef[];
+}
+
 export interface ReplacementPlace {
   /**
      * @minimum -9007199254740991
@@ -5302,6 +5317,8 @@ export interface ExperienceDetail {
   leaf_count: number | null;
   /** A work cast more than once, a whole whose parts are its casts (ADR-0232 decision 4): Maman stands in Bilbao, Ottawa, London and Minato. Every cast is the work, so a visit to any marks it seen and no count is shown. */
   cast_group: boolean;
+  /** The museums that hold a cast of the work as a work of theirs, which have no pin of their own for it (ADR-0355). Absent where none does. */
+  cast_museums?: LinkedPlace[];
   /** The places this one lies within, derived from geometry, the smallest first (#2125): the Alexander Column stands on Palace Square, in the Historic Centre of Saint Petersburg. Only places a reader is shown. */
   lies_within: ExperienceDetailLiesWithinItem[];
   /** The places that lie within this one, by name (#2125): Palace Square holds the Alexander Column. None of them is counted in a "k of N". Only places a reader is shown. */
@@ -5605,18 +5622,12 @@ export interface SharedPicture {
 }
 
 /**
- * A place another card names, with the regions a link to it is built from (ADR-0042).
+ * The work a museum's work is one cast of, and where the others stand (ADR-0355): The Burghers of Calais at the Musée Rodin.
  */
-export interface LinkedPlace {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  id: number;
-  name: string;
-  /** The kind the place is shown under, null where it is shown under none. */
-  kind_id: number | null;
-  regions: ExperienceRegionRef[];
+export interface OtherCasts {
+  work: LinkedPlace;
+  /** Where the other casts stand: those with a pin first, then those at other museums, each by name. */
+  stands_at: string[];
 }
 
 /**
@@ -5674,6 +5685,7 @@ export interface ExperienceTreasure {
   found_at_site: LinkedPlace | null;
   /** The site a curator confirmed the work comes from, where its item names no place of discovery (#2242). */
   from_site: LinkedPlace | null;
+  other_casts?: OtherCasts;
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -5764,6 +5776,7 @@ export interface NoLongerWork {
   found_at_site: LinkedPlace | null;
   /** The site a curator confirmed the work comes from, where its item names no place of discovery (#2242). */
   from_site: LinkedPlace | null;
+  other_casts?: OtherCasts;
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991

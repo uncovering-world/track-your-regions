@@ -38,7 +38,8 @@ import {
 import { CURATION_REASON_CODES } from '@tyr/shared/curationLog';
 import { AdmissionWhy } from './admission.js';
 import { CardCrowding, ContentKind } from './curation.js';
-import { DescriptionSource, LinkedPlace, MadeDate, WorkVenue } from './experiences.js';
+import { DescriptionSource, MadeDate, WorkVenue } from './experiences.js';
+import { LinkedPlace } from './linkedPlace.js';
 import { ImageCredit } from './imageCredit.js';
 import { AttributedArtists } from './placePeople.js';
 import { WorkArticle } from './workFields.js';

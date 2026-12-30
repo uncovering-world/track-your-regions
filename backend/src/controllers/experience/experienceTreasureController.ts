@@ -32,6 +32,7 @@ import { seenWorksSql, tickedJsonSql, tickedPlaceJsonSql, workTickPlacesSql } fr
 import { removedVisitsOf, removeVisits, tickWork } from '../../db/visitWriter.js';
 import { claimedSql } from '../../db/claims.js';
 import { findSpotJsonSql, madeJsonSql } from '../../db/workColumns.js';
+import { otherCastsJsonSql } from './castLinks.js';
 import { shownPictureColumns } from './shownPicture.js';
 
 /**
@@ -137,7 +138,9 @@ export async function getExperienceTreasures(
           AND ${placeOfferedSql('site')}
           AND ${placeStandsSql('site', TODAY)}
         ORDER BY site.id
-        LIMIT 1) AS from_site
+        LIMIT 1) AS from_site,
+      -- The work it is one cast of, and where the others stand (ADR-0355).
+      ${otherCastsJsonSql('t.id', 'et.experience_id')} AS other_casts
     FROM treasures t
     JOIN experience_treasures et ON t.id = et.treasure_id
     JOIN experiences e ON e.id = et.experience_id

@@ -15,8 +15,9 @@ import type { MadeDate } from '@tyr/shared/lifetime';
 import { commonsFilePage } from '@tyr/shared/pictures';
 import type {
   Experience, ExperienceDetail, JoinedList, NoLongerExperience, NoLongerMark, NotYetExperience, PlacedRegion, ExperienceSearchResult, ExperienceTreasure,
-  LinkedPlace, PlaceFocus, SiteFind, WorkLeft, WorkVenue,
+  PlaceFocus, SiteFind, WorkLeft, WorkVenue,
 } from '../../api/responses/experiences.js';
+import type { LinkedPlace, OtherCasts } from '../../api/responses/linkedPlace.js';
 import type { ExperienceRegionRef } from '../../api/responses/replacement.js';
 import type { WebsiteAddress } from '../../api/responses/website.js';
 import type { ImageCredit, ListedImageCredit } from '../../api/responses/imageCredit.js';
@@ -404,6 +405,8 @@ export interface ExperienceDetailRow extends PlacePosition, AddressRow {
   has_own_pin: boolean;
   leaf_count: number | null;
   cast_group: boolean;
+  /** The museums that hold a cast of it, as `castMuseumsJsonSql` builds them. */
+  cast_museums?: LinkedPlace[];
   lies_within: Omit<ExperienceDetail['lies_within'][number], 'may_refuse'>[];
   holds_within: ExperienceDetail['holds_within'];
   replaced_by: Omit<ExperienceDetail['replaced_by'][number], 'may_remove'>[];
@@ -476,6 +479,7 @@ export function experienceDetailOf(
     has_own_pin: row.has_own_pin,
     leaf_count: row.leaf_count,
     cast_group: row.cast_group,
+    ...(row.cast_museums?.length ? { cast_museums: row.cast_museums } : {}),
     // Whether the caller curates both places, which the read asked of their scope: what it lets them say (#2842, #3022).
     lies_within: row.lies_within.map(outer => ({ ...outer, may_refuse: curatedWith.has(outer.id) })),
     holds_within: row.holds_within,
@@ -578,6 +582,8 @@ export interface TreasureRow {
   found_at: { qid: string; label: string } | null;
   found_at_site: LinkedPlace | null;
   from_site: LinkedPlace | null;
+  /** The work it is one cast of, as `otherCastsJsonSql` builds it (ADR-0355). */
+  other_casts?: OtherCasts | null;
   kind_ids: number[];
   wikipedia_url: string | null;
   /** Whether the work is here today (`experience_treasures.here_today`, #2622). */
@@ -610,6 +616,7 @@ export function treasureOf(row: TreasureRow): ExperienceTreasure {
     found_at: row.found_at,
     found_at_site: row.found_at_site,
     from_site: row.from_site,
+    ...(row.other_casts ? { other_casts: row.other_casts } : {}),
     sitelinks_count: row.sitelinks_count,
     kind_ids: row.kind_ids,
     wikipedia_url: row.wikipedia_url,
