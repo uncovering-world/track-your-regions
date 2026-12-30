@@ -124,7 +124,7 @@ export async function getWorkItemFacts({ params: { id, item }, caller }: {
 }
 
 /** The work a request describes: Wikidata's facts under what the curator wrote, or only the latter. */
-async function describedWork(body: AddWorkBody, curatorId: number): Promise<WorkToPlace> {
+export async function describedWork(body: AddWorkBody, curatorId: number): Promise<WorkToPlace> {
   const facts = body.item === undefined ? null : await factsFor(body.item);
   const name = body.name ?? facts?.name;
   if (name === undefined) throw createError('A work needs a name', 400);
@@ -147,7 +147,7 @@ async function describedWork(body: AddWorkBody, curatorId: number): Promise<Work
 }
 
 /** A work the catalogue holds, as the writer takes one; it changes nothing of the work. */
-async function heldWork(client: PoolClient, treasureId: number): Promise<WorkToPlace> {
+export async function heldWork(client: PoolClient, treasureId: number): Promise<WorkToPlace> {
   const { rows: [work] } = await client.query<WorkToPlace>(
     `SELECT external_id AS item, name, treasure_type AS type, artists AS makers, image_url AS "imageUrl",
             metadata->'imageCredit' AS "imageCredit", sitelinks_count AS sitelinks

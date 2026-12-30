@@ -10,8 +10,11 @@ import { bodyRowIdSchema, rowIdSchema } from './rowId.js';
 import { storedName } from './storedName.js';
 import { safeImageUrlSchema } from './urlSchemas.js';
 
+/** The world view on screen, in which the museum of a cast is put into a region. */
+export const castMuseumQuerySchema = z.object({ worldViewId: rowIdSchema });
+
 /** A Wikidata item's id. */
-const itemSchema = z.string().regex(/^Q[1-9]\d{0,11}$/);
+export const itemSchema = z.string().regex(/^Q[1-9]\d{0,11}$/);
 
 const workFields = {
   name: storedName(COLUMN_WIDTHS.treasures.name).optional(),

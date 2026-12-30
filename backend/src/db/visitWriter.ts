@@ -18,7 +18,7 @@
 import type { PoolClient } from 'pg';
 import type { VisitReferent } from '@tyr/shared/visits';
 import { pool, rollbackQuietly } from './index.js';
-import { MEMBERSHIPS } from './membership.js';
+import { kindRecordSql, MEMBERSHIPS } from './membership.js';
 import { linkedForReaderSql, placeClaimableSql, publishedContentSql } from './readerPredicates.js';
 import { badRequest, notFound } from '../middleware/errorHandler.js';
 import { RESTORE_LIMITS, TOO_MANY_TRIPS, TOO_MUCH_TO_UNDO, TRIPS_PER_VISIT } from '../types/trips.js';
@@ -708,9 +708,14 @@ export async function foldVisits(client: PoolClient, folded: number, survivor: n
  * leaves the visit where it is for the next run. Moved and not copied, so a
  * later untick of the work stays one; a traveller who had seen the work
  * keeps that visit, with the cast's trips, note and rating beside its own.
- * Answers how many visits moved.
+ * A cast listed in two works until now leaves the other, too, a visit of its own,
+ * with no trips, since it read as seen by the cast. With `museum`, the place the
+ * cast stands at, the traveller has been there too, as with a work ticked at its
+ * venue (`tickWork`), and each trip names it as where the work was seen; a run,
+ * which knows only the museums of all of a work's casts, names none. Answers how
+ * many visits moved.
  */
-export async function moveCastVisits(item: string, keys: readonly string[]): Promise<number> {
+export async function moveCastVisits(item: string, keys: readonly string[], museum: number | null = null): Promise<number> {
   const client = await pool.connect();
   let unusable: Error | undefined;
   try {
@@ -729,6 +734,34 @@ export async function moveCastVisits(item: string, keys: readonly string[]): Pro
     );
     // One at a time: a traveller may have ticked two casts, and the second meets the visit the first became.
     for (const visit of moving) {
+      await client.query(
+        `INSERT INTO user_visits (user_id, treasure_id, marked_at)
+         SELECT DISTINCT f.user_id, other.id, f.marked_at
+           FROM user_visits f
+           JOIN ${MEMBERSHIPS} rec ON rec.experience_id = f.experience_id AND rec.part_role = 'copy' AND rec.external_id = ANY($3::text[])
+           JOIN ${MEMBERSHIPS} of_work ON of_work.experience_id = rec.whole_id AND ${kindRecordSql('of_work')}
+           JOIN treasures other ON other.external_id = of_work.external_id
+          WHERE f.id = $1 AND other.id <> $2 AND ${publishedContentSql('other')}
+            -- One run may end the two listings minutes apart; one that ended before that no longer read as seen.
+            AND (rec.missing_since IS NULL OR rec.missing_since > (
+                  SELECT max(own.missing_since) FROM ${MEMBERSHIPS} own
+                    JOIN ${MEMBERSHIPS} own_work ON own_work.experience_id = own.whole_id AND own_work.external_id = $4
+                   WHERE own.experience_id = f.experience_id AND own.part_role = 'copy') - interval '1 day')
+            AND EXISTS (SELECT 1 FROM experience_treasures et JOIN experiences m ON m.id = et.experience_id
+                         WHERE et.treasure_id = other.id AND ${linkedForReaderSql('m', 'et')})
+         ON CONFLICT DO NOTHING`,
+        [visit.id, visit.work_id, keys, item],
+      );
+      await client.query(
+        `INSERT INTO user_visits (user_id, experience_id, marked_at)
+         ${placeAtWriteSql('$2::int', '(SELECT f.user_id FROM user_visits f WHERE f.id = $1), e.id, (SELECT f.marked_at FROM user_visits f WHERE f.id = $1)', tickableSql('e.id'))}
+         ON CONFLICT ${oneVisitSql('place')} DO NOTHING`,
+        [visit.id, museum],
+      );
+      await client.query(
+        `UPDATE user_visit_trips SET at_link_id = ${seenAtLinkSql('$2::int', '$3::int')} WHERE visit_id = $1 AND at_link_id IS NULL`,
+        [visit.id, visit.work_id, museum],
+      );
       const kept = await client.query<{ id: number }>(
         `UPDATE user_visits s
             SET marked_at = LEAST(s.marked_at, f.marked_at), notes = ${joinedNotesSql('s', 'f')}, rating = COALESCE(s.rating, f.rating)
