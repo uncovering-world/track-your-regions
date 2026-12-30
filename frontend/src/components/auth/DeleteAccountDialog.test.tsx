@@ -117,7 +117,7 @@ describe('once the account is asked to be deleted', () => {
     const jan = traveller({ id: 42, email: 'jan.nowak@example.org', displayName: 'Jan Nowak' });
     answers['POST /login'] = [200, sessionOf(jan)];
     fireEvent.click(await screen.findByRole('button', { name: 'Sign In' }));
-    fireEvent.change(screen.getByLabelText(/email/i), { target: { value: jan.email } });
+    fireEvent.change(await screen.findByLabelText(/email/i), { target: { value: jan.email } });
     fireEvent.change(screen.getByLabelText(/^password/i), { target: { value: 'gdansk-2001' } });
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Sign In' }));
     await screen.findByRole('heading', { name: 'Jan Nowak' });

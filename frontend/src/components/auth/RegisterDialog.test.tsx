@@ -16,7 +16,7 @@ async function openSignUp(answers: Record<string, Answer> = {}) {
   const calls = authServer({ 'POST /register': SENT, ...answers });
   renderTab(<UserMenu />, '/');
   fireEvent.click(await screen.findByRole('button', { name: 'Sign In' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Sign up' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Sign up' }));
   const dialog = await screen.findByRole('dialog', { name: 'Sign up' });
   return { calls: () => calls.filter(call => call.route === 'POST /register'), dialog };
 }
@@ -48,7 +48,7 @@ it('sends the letter again, and says when it could not', async () => {
   const calls = authServer(answers);
   renderTab(<UserMenu />, '/');
   fireEvent.click(await screen.findByRole('button', { name: 'Sign In' }));
-  press('Sign up');
+  fireEvent.click(await screen.findByRole('button', { name: 'Sign up' }));
   typeEmail(await screen.findByRole('dialog', { name: 'Sign up' }));
   press('Send the link');
   await screen.findByRole('dialog', { name: 'Check your email' });
