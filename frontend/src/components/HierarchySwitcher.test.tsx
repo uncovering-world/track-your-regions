@@ -36,6 +36,8 @@ vi.mock('../api/worldViews', async (importOriginal) => ({
 }));
 
 const { HierarchySwitcher } = await import('./HierarchySwitcher');
+// An admin's part is code of its own: here already, so that a test waits only for React.
+await import('./WorldViewActions');
 
 beforeEach(() => { navigation.state = loaded(); });
 
@@ -47,8 +49,8 @@ function renderSwitcher() {
   );
 }
 
-function openMenuItem(label: string) {
-  fireEvent.click(screen.getByTestId('MoreVertIcon'));
+async function openMenuItem(label: string) {
+  fireEvent.click(await screen.findByTestId('MoreVertIcon'));
   fireEvent.click(screen.getByText(label));
 }
 
@@ -66,7 +68,7 @@ describe('the world view settings dialog', () => {
   it('sends only what changed, an emptied description as empty (#1133)', async () => {
     updateWorldView.mockResolvedValue(wikivoyage);
     renderSwitcher();
-    openMenuItem('Settings');
+    await openMenuItem('Settings');
 
     fireEvent.change(screen.getByLabelText('Description (optional)'), { target: { value: '' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
@@ -74,9 +76,9 @@ describe('the world view settings dialog', () => {
     await waitFor(() => expect(updateWorldView).toHaveBeenCalledWith(2, { description: '' }));
   });
 
-  it('keeps Save asleep until something changes', () => {
+  it('keeps Save asleep until something changes', async () => {
     renderSwitcher();
-    openMenuItem('Settings');
+    await openMenuItem('Settings');
 
     expect(screen.getByRole('button', { name: 'Save Changes' })).toBeDisabled();
   });
@@ -85,7 +87,7 @@ describe('the world view settings dialog', () => {
     updateWorldView.mockRejectedValue(new ApiError('Validation error — name: Too big', 400, 'Validation error', undefined,
       [{ path: 'name', message: 'Too big: expected string to have <=255 characters' }]));
     renderSwitcher();
-    openMenuItem('Settings');
+    await openMenuItem('Settings');
 
     fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'x'.repeat(300) } });
     fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
@@ -116,7 +118,7 @@ describe('a publish refused for regions with nothing on the map', () => {
 
   async function publish() {
     renderSwitcher();
-    openMenuItem('Settings');
+    await openMenuItem('Settings');
     fireEvent.click(screen.getByLabelText('Visible to everyone'));
     fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
     await waitFor(() => expect(updateWorldView).toHaveBeenCalledWith(2, { isPublic: true }));
@@ -147,7 +149,7 @@ describe('the create dialog', () => {
   it('sends what was filled in, and no empty description', async () => {
     createWorldView.mockResolvedValue({ ...wikivoyage, id: 9, name: 'Cultural Regions' });
     renderSwitcher();
-    openMenuItem('Create world view');
+    await openMenuItem('Create world view');
 
     fireEvent.change(screen.getByLabelText('Name'), { target: { value: ' Cultural Regions ' } });
     fireEvent.click(screen.getByRole('button', { name: 'Create' }));
@@ -158,7 +160,7 @@ describe('the create dialog', () => {
   it('shows a refusal that names no field in the dialog', async () => {
     createWorldView.mockRejectedValue(new ApiError('Admin access required', 403, 'Admin access required', undefined));
     renderSwitcher();
-    openMenuItem('Create world view');
+    await openMenuItem('Create world view');
 
     fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Cultural Regions' } });
     fireEvent.click(screen.getByRole('button', { name: 'Create' }));
@@ -210,7 +212,7 @@ describe('the world view delete dialog', () => {
   it('says the visits move, and lets the delete go', async () => {
     getDeleteImpact.mockResolvedValue(impact([]));
     renderSwitcher();
-    openMenuItem('Settings');
+    await openMenuItem('Settings');
     fireEvent.click(screen.getByRole('button', { name: 'Delete World View' }));
 
     expect(await screen.findByText(/3 traveller visits on its regions move/)).toBeInTheDocument();
@@ -220,7 +222,7 @@ describe('the world view delete dialog', () => {
   it('names the regions whose visits have nowhere to go, and keeps the delete asleep', async () => {
     getDeleteImpact.mockResolvedValue(impact(['Oceania']));
     renderSwitcher();
-    openMenuItem('Settings');
+    await openMenuItem('Settings');
     fireEvent.click(screen.getByRole('button', { name: 'Delete World View' }));
 
     expect(await screen.findByText(/Travellers marked Oceania visited/)).toBeInTheDocument();

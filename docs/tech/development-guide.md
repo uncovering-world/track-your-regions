@@ -1619,8 +1619,9 @@ npm run perf:use       # the map screen while somebody uses it: clicks, hover, s
 
 **A visitor downloads the shell, not the whole application** (#643). The
 admin panel and the review queue are route-level chunks (`React.lazy` at their
-`<Route>` in `App.tsx`), the world-view editor loads the first time it is
-opened (`HierarchySwitcher`), and the curation dialogs the first time a curator
+`<Route>` in `App.tsx`), an admin's menu of world views loads for an
+admin alone (`HierarchySwitcher`) and the editor in it the first time it is
+opened (`WorldViewActions`), and the curation dialogs the first time a curator
 opens one (`components/shared/lazyCurationDialogs.tsx`). A new admin or curator
 screen goes under `/admin/*` or `/review`, or is `lazy` where it mounts: a
 static import of it from the shell puts it back in the entry chunk, and the
