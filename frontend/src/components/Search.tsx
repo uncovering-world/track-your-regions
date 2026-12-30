@@ -9,7 +9,7 @@
  */
 
 import { useState, useCallback } from 'react';
-import { TextField, List, ListItemButton, ListItemText, ListSubheader, Paper, CircularProgress, Typography, InputAdornment } from '@mui/material';
+import { Box, TextField, ListItemText, Paper, CircularProgress, Typography, InputAdornment } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigation } from '../hooks/useNavigation';
@@ -17,7 +17,11 @@ import { useAppAddress } from '../hooks/useAppAddress';
 import { searchDivisions, searchRegions } from '../api';
 import { searchExperiences, type ExperienceRegionRef, type ExperienceSearchResult } from '../api/experiences';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
-import { ExperienceSearchResults } from './ExperienceSearchResults';
+import { openableRegion } from '../utils/openableRegion';
+import { ExperienceSearchResults, placeKey } from './ExperienceSearchResults';
+import { SearchGroup, SearchOption } from './SearchOption';
+import { useSearchList } from './useSearchList';
+import { SPOKEN_ONLY } from './shared/CopyButton';
 import type { DivisionSearchResult } from '../api/divisions';
 import type { RegionSearchResult } from '../api';
 import { queryKeys } from '../api/queryKeys';
@@ -117,17 +121,39 @@ export function Search() {
   /** The default world view owns no regions, so nothing is openable under it. */
   const openableWorldViewId = isCustomWorldView ? selectedWorldView?.id ?? null : null;
 
-  const regionRows = isCustomWorldView ? regionResults : divisionResults;
-  const hasResults = regionRows.length > 0 || experienceResults.length > 0;
+  const regionRows = isCustomWorldView
+    ? regionResults.map(region => ({ key: `r${region.id}`, name: region.name, path: region.path, open: () => handleSelectRegion(region) }))
+    : divisionResults.map(division => ({ key: `r${division.id}`, name: division.name, path: division.path, open: () => handleSelectDivision(division) }));
+  // The words themselves too: an answer that was opened empties the box, and the list goes with them.
+  const isAsked = query.length >= MIN_QUERY && debouncedQuery.length >= MIN_QUERY;
+  const { root, listId, isOpen, isShown, activeId, mark, show, onKeyDown, onBlur } = useSearchList(isAsked, isAsked ? [
+    ...regionRows,
+    ...experienceResults.map((result) => {
+      const region = openableRegion(result.regions, openableWorldViewId);
+      return { key: placeKey(result), open: region ? () => handleSelectExperience(result, region) : undefined };
+    }),
+  ] : []);
+  const found = regionRows.length + experienceResults.length;
+  const isAnswered = isOpen && isAsked && !isLoading;
 
   return (
-    <Paper elevation={0} sx={{ position: 'relative' }}>
+    <Paper ref={root} elevation={0} sx={{ position: 'relative' }} onKeyDown={onKeyDown} onBlur={onBlur}>
       <TextField
         fullWidth
         size="small"
         placeholder="Find a region or a place"
         value={query}
-        onChange={(e) => setQuery(e.target.value)}
+        onChange={(e) => { setQuery(e.target.value); show(); }}
+        onClick={show}
+        inputProps={{
+          role: 'combobox',
+          autoComplete: 'off',
+          'aria-label': 'Find a region or a place',
+          'aria-autocomplete': 'list',
+          'aria-expanded': isShown,
+          'aria-controls': isShown ? listId : undefined,
+          'aria-activedescendant': activeId,
+        }}
         InputProps={{
           startAdornment: (
             <InputAdornment position="start">
@@ -142,8 +168,12 @@ export function Search() {
         }}
       />
 
-      {debouncedQuery.length >= MIN_QUERY && hasResults && (
+      {isShown && (
         <Paper
+          id={listId}
+          role="listbox"
+          aria-label="Regions and places found"
+          tabIndex={-1}
           elevation={3}
           sx={{
             position: 'absolute',
@@ -156,70 +186,41 @@ export function Search() {
           }}
         >
           {regionRows.length > 0 && (
-            <List
-              dense
-              subheader={(
-                <ListSubheader disableSticky sx={{ lineHeight: '28px' }}>
-                  {isCustomWorldView ? 'Regions' : 'Divisions'}
-                </ListSubheader>
-              )}
-            >
-              {isCustomWorldView
-                ? regionResults.map((region) => (
-                    <PlaceRow
-                      key={region.id}
-                      name={region.name}
-                      path={region.path}
-                      onClick={() => handleSelectRegion(region)}
-                    />
-                  ))
-                : divisionResults.map((division) => (
-                    <PlaceRow
-                      key={division.id}
-                      name={division.name}
-                      path={division.path}
-                      onClick={() => handleSelectDivision(division)}
-                    />
-                  ))
-              }
-            </List>
+            <SearchGroup heading={isCustomWorldView ? 'Regions' : 'Divisions'}>
+              {regionRows.map(({ key, name, path, open }) => (
+                <SearchOption key={key} id={mark.idOf(key)} isActive={mark.activeKey === key} onClick={open}>
+                  <ListItemText primary={name} secondary={pathAbove(path, name)} secondaryTypographyProps={{ noWrap: true, fontSize: '0.75rem' }} />
+                </SearchOption>
+              ))}
+            </SearchGroup>
           )}
 
           <ExperienceSearchResults
             results={experienceResults}
             worldViewId={openableWorldViewId}
+            mark={mark}
             onSelect={handleSelectExperience}
           />
         </Paper>
       )}
 
-      {debouncedQuery.length >= MIN_QUERY && !isLoading && !hasResults && (
-        <Paper elevation={3} sx={{ position: 'absolute', top: '100%', left: 0, right: 0, p: 2, zIndex: 1000 }}>
-          <Typography variant="body2" color="text.secondary" align="center">
-            No results found
-          </Typography>
-        </Paper>
-      )}
+      {/* Stands empty until there is something to say: a reader is told only of what changes in it. */}
+      <div role="status">
+        {isAnswered && found > 0 && <Box component="span" sx={SPOKEN_ONLY}>{found === 1 ? '1 result' : `${found} results`}</Box>}
+        {isAnswered && found === 0 && (
+          <Paper elevation={3} sx={{ position: 'absolute', top: '100%', left: 0, right: 0, p: 2, zIndex: 1000 }}>
+            <Typography variant="body2" color="text.secondary" align="center">
+              No results found
+            </Typography>
+          </Paper>
+        )}
+      </div>
     </Paper>
   );
 }
 
-/** A region or a division: the same row either way, and one click each. */
-function PlaceRow({ name, path, onClick }: { name: string; path?: string; onClick: () => void }) {
-  return (
-    <ListItemButton onClick={onClick}>
-      <ListItemText
-        primary={name}
-        secondary={path}
-        secondaryTypographyProps={{
-          sx: {
-            fontSize: '0.75rem',
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
-          },
-        }}
-      />
-    </ListItemButton>
-  );
+/** Where a region lies: its path without its own name, which stands above it, and nothing at the top of the world. */
+function pathAbove(path: string | undefined, name: string): string | undefined {
+  if (path === name) return undefined;
+  return path?.endsWith(` > ${name}`) ? path.slice(0, -` > ${name}`.length) : path;
 }

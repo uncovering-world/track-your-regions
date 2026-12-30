@@ -126,7 +126,7 @@ describe('the navigation pane search', () => {
     renderSearch();
     await type('rijks');
 
-    const row = await screen.findByRole('button', { name: /Rijksmuseum/ });
+    const row = await screen.findByRole('option', { name: /Rijksmuseum/ });
     fireEvent.click(row);
 
     // Noord-Holland, not Europe: the object hangs on the whole chain, and the
@@ -151,7 +151,7 @@ describe('the navigation pane search', () => {
     expect(await screen.findByText(/not in this world view/)).toBeTruthy();
     // The search never moves anyone between world views: the lens is the
     // reader's choice, and a result is not a reason to change it.
-    expect(screen.queryByRole('button', { name: /Alhambra/ })).toBeNull();
+    expect(screen.getByRole('option', { name: /Alhambra/ })).toHaveAttribute('aria-disabled', 'true');
   });
 
   it('shows an object no world view places at all, and says that is what happened', async () => {
@@ -162,7 +162,7 @@ describe('the navigation pane search', () => {
     await type('great');
 
     expect(await screen.findByText(/not on a map yet/)).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /Great Barrier Reef/ })).toBeNull();
+    expect(screen.getByRole('option', { name: /Great Barrier Reef/ })).toHaveAttribute('aria-disabled', 'true');
   });
 
   it('answers about regions and experiences at once, each under its own heading', async () => {
@@ -176,7 +176,7 @@ describe('the navigation pane search', () => {
     await type('nether');
 
     expect(await screen.findByText('Regions')).toBeTruthy();
-    expect(screen.getByText('Experiences')).toBeTruthy();
+    expect(screen.getByText('Places')).toBeTruthy();
   });
 
   it('says nothing found only when neither half found anything', async () => {
@@ -214,8 +214,91 @@ describe('the navigation pane search', () => {
     await type('rijks');
 
     expect(await screen.findByText(/not in this world view/)).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /Rijksmuseum/ })).toBeNull();
+    expect(screen.getByRole('option', { name: /Rijksmuseum/ })).toHaveAttribute('aria-disabled', 'true');
     // Still told apart from a same-named place: by the smallest region a world view gives it (#1579).
     expect(screen.getByText('Art Museums in Noord-Holland')).toBeTruthy();
+  });
+
+  describe('from the keyboard (#3851)', () => {
+    const box = () => screen.getByRole('combobox', { name: 'Find a region or a place' });
+    const press = (key: string) => fireEvent.keyDown(box(), { key });
+    const markedRow = () => screen.queryByRole('option', { selected: true })?.textContent ?? null;
+
+    async function search() {
+      mockSearchRegions.mockResolvedValue([{ id: 7091, name: 'Netherlands', path: 'Europe > Netherlands' }]);
+      mockSearchExperiences.mockResolvedValue({ query: 'ne', results: [GREAT_BARRIER_REEF, RIJKSMUSEUM], total: 2 });
+      renderSearch();
+      await type('ne');
+      await screen.findByText('3 results');
+    }
+
+    it('moves a mark over regions and places together, round the ends, and leaves the focus in the box', async () => {
+      await search();
+      expect(markedRow()).toBeNull();
+      press('ArrowDown');
+      expect(markedRow()).toContain('Netherlands');
+      expect(box()).toHaveAttribute('aria-activedescendant', screen.getByRole('option', { selected: true }).id);
+      press('ArrowDown');
+      press('ArrowDown');
+      expect(markedRow()).toContain('Rijksmuseum');
+      press('ArrowDown');
+      expect(markedRow()).toContain('Netherlands');
+      press('ArrowUp');
+      expect(markedRow()).toContain('Rijksmuseum');
+    });
+
+    it('opens the marked place on Enter, and empties the box', async () => {
+      await search();
+      press('ArrowUp');
+      press('Enter');
+      expect(address()).toBe('/wv/5/r/7100-noord-holland/e/6198-rijksmuseum');
+      expect(box()).toHaveValue('');
+      expect(screen.queryByRole('listbox')).toBeNull();
+      // Nothing is on screen to close, so the key is left to whoever else waits for it. fireEvent is false where it was taken.
+      expect(press('Escape')).toBe(true);
+    });
+
+    it('stops on a place that opens nowhere, for its reason, and Enter does nothing there', async () => {
+      await search();
+      press('ArrowDown');
+      press('ArrowDown');
+      expect(markedRow()).toContain('not on a map yet');
+      press('Enter');
+      expect(address()).toBe('/wv/5');
+      expect(screen.getByRole('listbox')).toBeTruthy();
+    });
+
+    it('does nothing on Enter while no row is marked', async () => {
+      await search();
+      press('Enter');
+      expect(address()).toBe('/wv/5');
+    });
+
+    it('closes on Escape with the words left, and an arrow opens it again', async () => {
+      await search();
+      press('Escape');
+      expect(screen.queryByRole('listbox')).toBeNull();
+      expect(box()).toHaveValue('ne');
+      expect(box()).toHaveAttribute('aria-expanded', 'false');
+      press('ArrowDown');
+      expect(markedRow()).toContain('Netherlands');
+    });
+
+    it('closes on a press elsewhere and when the focus goes on, not when a phone puts its keyboard away', async () => {
+      await search();
+      fireEvent.blur(box(), { relatedTarget: null });
+      expect(screen.getByRole('listbox')).toBeTruthy();
+      fireEvent.pointerDown(screen.getByTestId('address'));
+      expect(screen.queryByRole('listbox')).toBeNull();
+      fireEvent.click(box());
+      fireEvent.blur(box(), { relatedTarget: document.body });
+      expect(screen.queryByRole('listbox')).toBeNull();
+    });
+
+    it('says where a region lies without repeating its name', async () => {
+      await search();
+      expect(screen.getByText('Europe')).toBeTruthy();
+      expect(screen.queryByText('Europe > Netherlands')).toBeNull();
+    });
   });
 });
