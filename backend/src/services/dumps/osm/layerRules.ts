@@ -16,7 +16,7 @@
  * records' items are kept whole for a line or a surface (`LINED_ITEMS_SQL`,
  * `SURFACED_ITEMS_SQL`, `STREET_LINED_ITEMS_SQL`: an arrival still waiting
  * for a curator is among them since ADR-0235) or for a part's outline
- * (`PART_ITEMS_SQL`, ADR-0242). It is derived from them, so no version is raised by
+ * (`PART_ITEMS_SQL`, ADR-0242) or a place's (`PLACE_ITEMS_SQL`, ADR-0357). It is derived from them, so no version is raised by
  * hand: a changed selection, style, cut or choice of records is a changed
  * digest. The lists of items and objects a build reads from the catalogue
  * (`drawnItems`, `pinnedObjects`, `streetItems`), and the site relations of
@@ -28,6 +28,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { LINED_ITEMS_SQL } from '../../../db/pathWriter.js';
+import { PLACE_ITEMS_SQL } from '../../sync/osm/namedOutlines.js';
 import { PART_ITEMS_SQL } from '../../sync/osm/partOutlines.js';
 import { SURFACED_ITEMS_SQL } from '../../sync/osm/siteOutlines.js';
 import { STREET_LINED_ITEMS_SQL } from '../../sync/osm/streetLines.js';
@@ -45,14 +46,14 @@ export interface LayerInputs {
   style: string;
   selection: string;
   drawn: string;
-  /** The tags an area a part's item alone would draw keeps its point by. */
+  /** The tags an area a part's or a place's item alone would draw keeps its point by. */
   administrative: string;
   streetHighways: readonly string[];
   streetReachM: number;
   /** The cut's own choices, as the tools are handed them. */
   cut: { streetCell: number; streetWays: { strategy: string; filter: readonly string[] }; pinned: readonly string[]; siteRelations: readonly string[] };
-  /** The statements that choose the records whose items are kept whole for a line, for a surface and for a part's outline. */
-  drawnRecords: { lined: string; surfaced: string; streetLined: string; parts: string };
+  /** The statements that choose the records whose items are kept whole for a line, for a surface, for a part's outline and for a place's. */
+  drawnRecords: { lined: string; surfaced: string; streetLined: string; parts: string; placed: string };
 }
 
 /** The digest of `inputs`, as a build records it. */
@@ -69,7 +70,7 @@ export async function layerInputs(): Promise<LayerInputs> {
     style: await readFile(LAYER_STYLE, 'utf8'), selection: selectionFile(), drawn: drawnFile(), administrative: administrativeFile(),
     streetHighways: STREET_HIGHWAYS, streetReachM: STREET_REACH_M,
     cut: { streetCell: STREET_CELL, streetWays: STREET_WAYS_CUT, pinned: PINNED_CUT, siteRelations: SITE_RELATIONS_FILTER },
-    drawnRecords: { lined: LINED_ITEMS_SQL, surfaced: SURFACED_ITEMS_SQL, streetLined: STREET_LINED_ITEMS_SQL, parts: PART_ITEMS_SQL },
+    drawnRecords: { lined: LINED_ITEMS_SQL, surfaced: SURFACED_ITEMS_SQL, streetLined: STREET_LINED_ITEMS_SQL, parts: PART_ITEMS_SQL, placed: PLACE_ITEMS_SQL },
   };
 }
 

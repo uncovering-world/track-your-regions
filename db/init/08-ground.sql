@@ -820,11 +820,8 @@ LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
 $$;
 
 -- One source's outline or line of a place (ADR-0232 decision 2), or the outline a curator named for it
--- (ADR-0354), which is on no source's record. Writer: db/recordGeometryWriter.ts,
--- for Archaeology's run (its dig outline), the layer build's lines (db/pathWriter.ts), the layer
--- build's site outlines (services/sync/osm/siteOutlines.ts) and its outlines of a serial site's parts
--- on their records in the site (services/sync/osm/partOutlines.ts, ADR-0242), and for a curator's
--- (controllers/experience/outlineController.ts). Read by place_ground_views(), which copies the view a place shows into experiences.boundary or path.
+-- (ADR-0354), which is on no source's record. Writer: db/recordGeometryWriter.ts, whose header names
+-- its callers. Read by place_ground_views(), which copies the view a place shows into experiences.boundary or path.
 CREATE TABLE IF NOT EXISTS record_geometries (
     id            serial CONSTRAINT record_geometries_pkey PRIMARY KEY,
     -- The source record whose view this is; its source owns it (ADR-0146): Archaeology's (5)
@@ -899,7 +896,7 @@ CREATE TABLE IF NOT EXISTS record_geometries (
 -- ids name.
 ALTER TABLE record_geometries ADD COLUMN IF NOT EXISTS object_names text[];
 COMMENT ON COLUMN record_geometries.object_names IS 'The names OpenStreetMap gives the outline''s objects (osm_object_names(), ADR-0352), which place_own_outline() compares with the place''s; NULL where they carry none, on a line, on a part''s outline in its serial site and on an outline a curator named, which needs none (ADR-0354).';
-COMMENT ON TABLE record_geometries IS 'One source''s outline or line of a place, on that source''s record (ADR-0232 decision 2, ADR-0146), or the outline a curator named for the place, on none (ADR-0354). Written by db/recordGeometryWriter.ts for Archaeology''s run, the layer build''s lines, its site outlines and its outlines of a serial site''s parts (ADR-0242); read by place_ground_views(), which copies the view a place shows into experiences.boundary or path.';
+COMMENT ON TABLE record_geometries IS 'One source''s outline or line of a place, on that source''s record (ADR-0232 decision 2, ADR-0146), or the outline a curator named for the place, on none (ADR-0354). Written by db/recordGeometryWriter.ts; read by place_ground_views(), which copies the view a place shows into experiences.boundary or path.';
 
 -- The views a place holds in a role, on every pick of the view it shows.
 CREATE INDEX IF NOT EXISTS idx_record_geometries_experience ON record_geometries (experience_id, role);

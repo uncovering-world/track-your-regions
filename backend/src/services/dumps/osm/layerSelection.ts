@@ -16,6 +16,7 @@ import { pool } from '../../../db/index.js';
 import { linedItems } from '../../../db/pathWriter.js';
 import { OSM_KEEP_WKT } from '../../sync/archaeology/siteClasses.js';
 import { BRIDGES_SOURCE_ID } from '../../sync/bridges/source.js';
+import { placeItems } from '../../sync/osm/namedOutlines.js';
 import { ADMINISTRATIVE_TAGS, partItems } from '../../sync/osm/partOutlines.js';
 import { surfacedItems } from '../../sync/osm/siteOutlines.js';
 import { streetLinedItems } from '../../sync/osm/streetLines.js';
@@ -127,7 +128,7 @@ export function layerDraws(drawn: KeepWkt | null, keep: KeepWkt): boolean {
 }
 
 /**
- * The tags an area a part's item alone would draw keeps its point by, as
+ * The tags an area a part's or a place's item alone would draw keeps its point by, as
  * the flex style reads them, one entry a line (`ADMINISTRATIVE_TAGS`).
  */
 export function administrativeFile(): string {
@@ -151,6 +152,8 @@ export interface DrawnItems {
   streetLined: string[];
   /** The items of the parts of the serial World Heritage sites, whose area is a part's outline by its item where no tag names it (ADR-0242 decision 2, `partOutlines.ts`): an area carrying one is kept whole unless it is an administrative boundary (`administrativeFile`); a line, a route or a closed way tagged `area=no` stays a point. */
   parts: string[];
+  /** The items of the places of every other kind, whose area is their outline where it lies away from their point (ADR-0357, `namedOutlines.ts`): kept whole as a part's is. */
+  placed: string[];
 }
 
 /**
@@ -174,7 +177,8 @@ export interface DrawnItems {
  * And the items of the parts of serial World Heritage sites, whose areas are
  * read as a part's outline after the swap (ADR-0242 decision 2), save an
  * administrative boundary carrying one, which stays a point as no part's
- * ground, as does a line or a route. Those are no region's, so the store of region shapes never reads
+ * ground, as does a line or a route; and so the items of the places of every
+ * kind that reads no outline of its own (ADR-0357). Those are no region's, so the store of region shapes never reads
  * them.
  */
 export async function drawnItems(): Promise<DrawnItems> {
@@ -188,7 +192,8 @@ export async function drawnItems(): Promise<DrawnItems> {
   const surfaced = await surfacedItems();
   const streetLined = await streetLinedItems();
   const parts = await partItems();
-  return { named: [...named].sort(), listed: [...listed].filter(item => !named.has(item)).sort(), lined, surfaced, streetLined, parts };
+  const placed = await placeItems();
+  return { named: [...named].sort(), listed: [...listed].filter(item => !named.has(item)).sort(), lined, surfaced, streetLined, parts, placed };
 }
 
 /**

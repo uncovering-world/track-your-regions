@@ -113,8 +113,8 @@ describe('the layer selection', () => {
       { item: 'commons:Test_region.map', source_url: null },
       { item: null, source_url: null },
     ] }).mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] });
-    expect(await drawnItems()).toEqual({ named: ['Q1000001', 'Q1000002'], listed: [], lined: [], surfaced: [], streetLined: [], parts: [] });
-    const [sql] = query.mock.calls.at(-5) as [string];
+    expect(await drawnItems()).toEqual({ named: ['Q1000001', 'Q1000002'], listed: [], lined: [], surfaced: [], streetLined: [], parts: [], placed: [] });
+    const [sql] = query.mock.calls.at(-6) as [string];
     expect(sql).toMatch(/FROM region_import_state/);
   });
 
@@ -132,7 +132,7 @@ describe('the layer selection', () => {
     ] }).mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] });
     // Q1000001 is listed too, and counted once, as the item an import names.
     expect(await drawnItems()).toEqual({
-      named: ['Q1000001', 'Q1000002'], listed: ['Q1000003', 'Q1000004', 'Q1000005'], lined: [], surfaced: [], streetLined: [], parts: [],
+      named: ['Q1000001', 'Q1000002'], listed: ['Q1000003', 'Q1000004', 'Q1000005'], lined: [], surfaced: [], streetLined: [], parts: [], placed: [],
     });
   });
 
@@ -140,15 +140,15 @@ describe('the layer selection', () => {
     pages.wikitext = null;
     query.mockResolvedValueOnce({ rows: [{ item: 'Q1000001', source_url: 'https://en.wikivoyage.org/wiki/Test_Land' }] })
       .mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] });
-    expect(await drawnItems()).toEqual({ named: ['Q1000001'], listed: [], lined: [], surfaced: [], streetLined: [], parts: [] });
+    expect(await drawnItems()).toEqual({ named: ['Q1000001'], listed: [], lined: [], surfaced: [], streetLined: [], parts: [], placed: [] });
   });
 
   it('draws whole the objects of each bridge, tunnel or dam Bridges & engineering marvels admits, waiting or passed, whose line places it (ADR-0212, ADR-0235)', async () => {
     pages.wikitext = null;
     query.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [{ item: 'Q44440' }, { item: 'Q297871' }] })
       .mockResolvedValueOnce({ rows: [] });
-    expect(await drawnItems()).toEqual({ named: [], listed: [], lined: ['Q44440', 'Q297871'], surfaced: [], streetLined: [], parts: [] });
-    const [sql, params] = query.mock.calls.at(-4) as [string, unknown[]];
+    expect(await drawnItems()).toEqual({ named: [], listed: [], lined: ['Q44440', 'Q297871'], surfaced: [], streetLined: [], parts: [], placed: [] });
+    const [sql, params] = query.mock.calls.at(-5) as [string, unknown[]];
     expect(params).toEqual([8]);
     expect(sql).toMatch(/m\.source_id = \$1 AND m\.admission <> 'refused' AND m\.kind_id IS NOT NULL/);
     expect(sql).not.toMatch(/curation_state/);
@@ -159,8 +159,8 @@ describe('the layer selection', () => {
     // Naqsh-e Jahan Square's item.
     query.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] })
       .mockResolvedValueOnce({ rows: [{ item: 'Q4519' }] });
-    expect(await drawnItems()).toEqual({ named: [], listed: [], lined: [], surfaced: ['Q4519'], streetLined: [], parts: [] });
-    const [sql, params] = query.mock.calls.at(-3) as [string, unknown[]];
+    expect(await drawnItems()).toEqual({ named: [], listed: [], lined: [], surfaced: ['Q4519'], streetLined: [], parts: [], placed: [] });
+    const [sql, params] = query.mock.calls.at(-4) as [string, unknown[]];
     expect(params).toEqual([9]);
     expect(sql).toMatch(/m\.type = 'square' AND m\.admission <> 'refused' AND m\.kind_id IS NOT NULL/);
     expect(sql).not.toMatch(/curation_state/);
@@ -171,8 +171,8 @@ describe('the layer selection', () => {
     // La Rambla's and Nevsky Prospect's items.
     query.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] })
       .mockResolvedValueOnce({ rows: [{ item: 'Q382500' }, { item: 'Q850593' }] });
-    expect(await drawnItems()).toEqual({ named: [], listed: [], lined: [], surfaced: [], streetLined: ['Q382500', 'Q850593'], parts: [] });
-    const [sql, params] = query.mock.calls.at(-2) as [string, unknown[]];
+    expect(await drawnItems()).toEqual({ named: [], listed: [], lined: [], surfaced: [], streetLined: ['Q382500', 'Q850593'], parts: [], placed: [] });
+    const [sql, params] = query.mock.calls.at(-3) as [string, unknown[]];
     expect(params).toEqual([9]);
     expect(sql).toMatch(/m\.type IN \('street', 'promenade'\) AND m\.admission <> 'refused' AND m\.kind_id IS NOT NULL/);
     expect(sql).not.toMatch(/curation_state/);
@@ -183,11 +183,22 @@ describe('the layer selection', () => {
     // The Big Wild Goose Pagoda's and Sint-Romboutskathedraal's items.
     query.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] })
       .mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [{ item: 'Q1047061' }, { item: 'Q1086358' }] });
-    expect(await drawnItems()).toEqual({ named: [], listed: [], lined: [], surfaced: [], streetLined: [], parts: ['Q1047061', 'Q1086358'] });
-    const [sql] = query.mock.calls.at(-1) as [string];
+    expect(await drawnItems()).toEqual({ named: [], listed: [], lined: [], surfaced: [], streetLined: [], parts: ['Q1047061', 'Q1086358'], placed: [] });
+    const [sql] = query.mock.calls.at(-2) as [string];
     // A part's record in its whole, of a site the World Heritage list admits.
     expect(sql).toMatch(/r\.source_id = 10 AND r\.whole_id IS NOT NULL/);
     expect(sql).toMatch(/m\.source_id = 1\s+AND m\.admission <> 'refused' AND m\.kind_id IS NOT NULL/);
+  });
+
+  it('draws whole the areas of each place of a kind that reads no outline of its own (ADR-0357)', async () => {
+    pages.wikitext = null;
+    // Kurjey Lhakhang's item.
+    query.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [{ item: 'Q1984521' }] });
+    expect(await drawnItems()).toEqual({ named: [], listed: [], lined: [], surfaced: [], streetLined: [], parts: [], placed: ['Q1984521'] });
+    const [sql] = query.mock.calls.at(-1) as [string];
+    // Every source but the World Heritage list, Archaeology, bridges and squares, which read their own.
+    expect(sql).toMatch(/m\.source_id NOT IN \(1, 5, 8, 9\)/);
   });
 
   it('keeps an administrative or cadastral boundary a point where only a part item would draw it, one entry a tag', () => {

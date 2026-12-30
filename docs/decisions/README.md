@@ -433,6 +433,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0354](0354-a-curators-outline-is-a-view-of-the-place-no-source-holds-kept-by-a-claim.md) | A curator's outline is a view of the place that no source holds, kept by a claim | Accepted | 2026-12-30 |
 | [0355](0355-every-cast-of-a-work-is-on-its-card-and-a-museum-we-hold-shows-its-own.md) | Every cast of a work is on its card, and one at a museum we hold is that museum's work | Accepted | 2026-12-30 |
 | [0356](0356-empty-disputed-land-joins-a-neighbouring-travel-region.md) | Empty disputed land joins a neighbouring travel region | Accepted | 2026-12-30 |
+| [0357](0357-a-place-of-any-kind-stands-on-its-own-object-in-openstreetmap.md) | A place of any kind stands on its own object in OpenStreetMap where its source's point is off it | Accepted | 2026-12-30 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

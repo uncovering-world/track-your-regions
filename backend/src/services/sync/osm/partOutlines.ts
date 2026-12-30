@@ -165,13 +165,15 @@ export const PART_OVER_ITS_OWN_AREA = 15;
  */
 export const ADMINISTRATIVE_TAGS = ['admin_level', 'boundary=administrative,cadastral'] as const;
 
-/** The layer object `o` carries one of `ADMINISTRATIVE_TAGS`. */
-const ADMINISTRATIVE_SQL = `(${ADMINISTRATIVE_TAGS.map((entry) => {
-  const [key, values] = entry.split('=');
-  if (values === undefined) return `o.tags ? '${key}'`;
-  const literals = values.split(',').map(value => `'${value}'`).join(', ');
-  return `COALESCE(o.tags->>'${key}' IN (${literals}), false)`;
-}).join(' OR ')})`;
+/** The tags `tags` of a layer object hold one of `ADMINISTRATIVE_TAGS`. */
+export function administrativeTagsSql(tags: string): string {
+  return `(${ADMINISTRATIVE_TAGS.map((entry) => {
+    const [key, values] = entry.split('=');
+    if (values === undefined) return `${tags} ? '${key}'`;
+    const literals = values.split(',').map(value => `'${value}'`).join(', ');
+    return `COALESCE(${tags}->>'${key}' IN (${literals}), false)`;
+  }).join(' OR ')})`;
+}
 
 /**
  * The items of the parts of the serial sites the World Heritage list admits,
@@ -284,7 +286,7 @@ function partAreasSql(scope: string): string {
     SELECT p.record_id, p.whole_id, p.part_id, p.pin, 'item', ${objectRefSql('o')}, o.geom, 'wikidata=' || o.wikidata,
            ${SHARED_ITEM_SQL}, ${wideSql('ST_Area(o.geom::geography)', 'p.own_ha')}
       FROM parts p JOIN osm_objects o ON o.wikidata = ANY (p.items)
-     WHERE ${mayOutlineAPartSql('o')} AND NOT ${ADMINISTRATIVE_SQL}
+     WHERE ${mayOutlineAPartSql('o')} AND NOT ${administrativeTagsSql('o.tags')}
     UNION ALL
     -- The site's number and the part's own item on one area.
     SELECT p.record_id, p.whole_id, p.part_id, p.pin, 'number', ${objectRefSql('o')}, o.geom,

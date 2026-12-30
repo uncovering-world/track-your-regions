@@ -1,9 +1,14 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { pool } from '../../../db/index.js';
 import { readPartOutlines } from '../../sync/osm/partOutlines.js';
+import { writeNamedOutlines } from '../../sync/osm/namedOutlines.js';
 import { writeSiteOutlines } from '../../sync/osm/siteOutlines.js';
 import { readOutlinesAgain } from './layerBuild.js';
 
+vi.mock('../../sync/osm/namedOutlines.js', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../sync/osm/namedOutlines.js')>();
+  return { ...actual, writeNamedOutlines: vi.fn(actual.writeNamedOutlines) };
+});
 vi.mock('../../sync/osm/siteOutlines.js', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../sync/osm/siteOutlines.js')>();
   return { ...actual, writeSiteOutlines: vi.fn(actual.writeSiteOutlines) };
@@ -97,6 +102,7 @@ describe("the layer's outlines read again, cutting nothing (#3293)", () => {
     expect(phases).toEqual([
       'Reading the outlines of the World Heritage sites and the squares...',
       'Reading the outlines of the parts of serial World Heritage sites...',
+      'Reading the outlines of the places OpenStreetMap maps away from their points...',
     ]);
   });
 
@@ -109,20 +115,22 @@ describe("the layer's outlines read again, cutting nothing (#3293)", () => {
     expect(phases.filter(phase => phase.startsWith('Reading the outlines of the World Heritage'))).toHaveLength(1);
   });
 
-  it('fails when neither read step read an outline, and says why in its notes', async () => {
+  it('fails when no read step read an outline, and says why in its notes', async () => {
     vi.mocked(writeSiteOutlines).mockRejectedValueOnce(new Error('sites refused'));
     vi.mocked(readPartOutlines).mockRejectedValueOnce(new Error('parts refused'));
+    vi.mocked(writeNamedOutlines).mockRejectedValueOnce(new Error('places refused'));
     const notes: string[] = [];
 
     await expect(readOutlinesAgain({ ...options(), onNote: note => { notes.push(note); } }))
       .rejects.toThrow(/No outline was read from the layer in place/);
-    expect(notes).toHaveLength(2);
+    expect(notes).toHaveLength(3);
     expect(notes[0]).toContain('sites refused');
     expect(notes[1]).toContain('parts refused');
+    expect(notes[2]).toContain('places refused');
     expect(await outline()).toEqual([]);
   });
 
-  it('closes as read when one of the two steps read its outlines', async () => {
+  it('closes as read when some of the steps read its outlines', async () => {
     vi.mocked(readPartOutlines).mockRejectedValueOnce(new Error('parts refused'));
 
     const said = await readOutlinesAgain(options());

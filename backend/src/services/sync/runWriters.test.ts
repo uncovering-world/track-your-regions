@@ -105,6 +105,7 @@ const OUTSIDE: Record<string, string> = {
 
   'experienceUpsert.ts:writeOwnOutline': VIEW,
   'archaeology/refusedOutlines.ts:writeRefusedOutlines': VIEW,
+  'osm/namedOutlines.ts:writeNamedOutlines': VIEW,
   'osm/partOutlines.ts:writePartOutlines': VIEW,
   'osm/partOutlines.ts:followPartOutlines': 'moves the parts to where their records\' outlines put them (ADR-0218)',
   'osm/siteOutlines.ts:writeSiteOutlines': VIEW,
