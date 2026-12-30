@@ -27,8 +27,9 @@ import { computeMedianRun, filterToValidRuns } from 'lighthouse/core/lib/median-
 import { launch } from 'chrome-launcher';
 import { withoutUnservedBasemap } from '../tests/unservedBasemap.mjs';
 import {
-  evaluateAssertions, gotSuccessfulRequestMatching, hasFailures, pageExpectations, validateAssertions,
+  evaluateAssertions, gotRateLimited, gotSuccessfulRequestMatching, hasFailures, pageExpectations, validateAssertions,
 } from './assertions.mjs';
+import { askUntilAnswered } from './pace.mjs';
 import { assertProductionBuild, describe, pathOf, placeholders, resetOutputDir, slugOf } from './pages.mjs';
 import { offersWebGL } from './webgl.mjs';
 
@@ -79,11 +80,7 @@ try {
   for (const { url, expects, assertions } of pages) {
     const runs = [];
     for (let i = 1; i <= runsPerUrl; i += 1) {
-      const result = await lighthouse(
-        url,
-        { port: chrome.port, output: ['json', 'html'], onlyCategories: ['performance'], logLevel: 'error' },
-        desktopConfig,
-      );
+      const result = await askUntilAnswered(`${pathOf(url)} run ${i}/${runsPerUrl}`, () => load(url), { log });
       const base = path.join(outputDir, `${slugOf(url)}-run${i}`);
       fs.writeFileSync(`${base}.report.json`, result.report[0]);
       fs.writeFileSync(`${base}.report.html`, result.report[1]);
@@ -142,6 +139,16 @@ if (hasFailures(assertionResults)) {
   process.exit(1);
 }
 log(`All budgets met (${assertionResults.length} assertions over ${urls.length} pages, ${runsPerUrl} runs each).`);
+
+/** One load of a page, or null where the backend refused part of it: such a load is not among the runs. */
+async function load(url) {
+  const result = await lighthouse(
+    url,
+    { port: chrome.port, output: ['json', 'html'], onlyCategories: ['performance'], logLevel: 'error' },
+    desktopConfig,
+  );
+  return gotRateLimited(result.lhr) ? null : result;
+}
 
 function log(message) {
   process.stdout.write(`${message}\n`);

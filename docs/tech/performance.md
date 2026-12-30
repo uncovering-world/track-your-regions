@@ -203,6 +203,14 @@ things fail fastest:
    `frontend/perf/lighthouse-budgets.local.json`;
 3. the latency probe (`npm run perf:api`).
 
+The dev stack keeps the product's limit of 60 public reads a minute, and the
+runner's own loads can spend it. A load the backend answered 429 is therefore
+not one of a page's three: the runner waits a minute and loads the page again,
+and after three refusals in a row it stops and names the limit
+(`frontend/perf/pace.mjs` § `askUntilAnswered`). In CI the isolated stack's
+limit is raised (`docs/tech/rate-limiting.md` § Technical details), so its loads
+are not refused.
+
 **Performance is measured on the production build, never on the dev
 server.** The dev server serves unbundled modules with HMR and no
 compression, and its numbers describe the tooling: 370 script requests,

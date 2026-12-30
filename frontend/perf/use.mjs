@@ -35,7 +35,7 @@ import { isAsFastAs, slowdownFor } from './deviceProfiles.mjs';
 import { indexOnceAsFastAs, measureHost } from './hostSpeed.mjs';
 import { instrument } from './instrument.mjs';
 import { answerOutside, serveStreets } from './outside.mjs';
-import { createPace } from './pace.mjs';
+import { askUntilAnswered, createPace } from './pace.mjs';
 import { assertProductionBuild } from './pages.mjs';
 import { createPlayer } from './player.mjs';
 import { createScriptNames } from './scriptNames.mjs';
@@ -52,8 +52,6 @@ const sides = options.sides ?? [{ name: 'measured', address: `http://localhost:$
 const output = path.resolve(here, '..', 'lighthouse-report', 'use', 'runs.json');
 /** The screen both Lighthouse lanes measure a desktop on. */
 const SCREEN = { width: 1350, height: 940 };
-/** How often a run the backend turned away for asking too often is played again. */
-const TRIES = 3;
 
 for (const { address } of sides) await assertProductionBuild(`${address}${pathOfPage(options.pages[0], options.ids)}`);
 
@@ -132,16 +130,11 @@ async function playRound(name, round, slowdown) {
   }
 }
 
-/** Plays a page again where the backend answered 429: what stood on the screen then was not the page. */
-async function playUntilAnswered(name, address, slowdown) {
-  for (let left = TRIES; left > 0; left -= 1) {
+function playUntilAnswered(name, address, slowdown) {
+  return askUntilAnswered(name, async () => {
     await pace.untilThereIsRoom();
-    const samples = await playOnce(`${address}${pathOfPage(name, options.ids)}`, name, slowdown);
-    if (samples !== null) return samples;
-    log(`${name}: the backend turned a request away for asking too often, waiting a minute`);
-    await pace.aMinute();
-  }
-  throw new Error('the backend turned requests away for asking too often (429)');
+    return playOnce(`${address}${pathOfPage(name, options.ids)}`, name, slowdown);
+  }, { log });
 }
 
 async function playOnce(url, name, slowdown) {

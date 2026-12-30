@@ -188,11 +188,12 @@ export function gotSuccessfulRequestMatching(lhr, fragment) {
 /**
  * Whether the backend turned a request of the page's away for asking too often
  * (429). Such a page loads less than a visitor's does and reads as a lighter
- * one, so its figures are no measurement.
+ * one, so its figures are no measurement. Only the backend's own answers count:
+ * a picture's host that refuses is not this limit, and no wait of ours lifts it.
  */
 export function gotRateLimited(lhr) {
   const items = lhr.audits?.['network-requests']?.details?.items;
-  return Array.isArray(items) && items.some((item) => item.statusCode === 429);
+  return Array.isArray(items) && items.some((item) => item.statusCode === 429 && String(item.url).includes('/api/'));
 }
 
 function resolveCheck(options) {
