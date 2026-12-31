@@ -57,8 +57,13 @@ export interface ChosenMarker {
 /** What is read of the photos beside each marker with no words, by its ref: null where they say nothing. One that could not be read is missing. */
 export type PhotoWords = ReadonlyMap<string, PhotoWord | null>;
 
+/** Why the rule leaves a marker out: nothing says a life was lived there, or another place of the same person is beside it. */
+export type LeftFor = { why: 'no-words' | 'no-life' } | { why: 'beside'; place: Placed };
+
 export interface Choice {
   chosen: ChosenMarker[];
+  /** The markers read and left out, by ref, each with why. */
+  left: ReadonlyMap<string, LeftFor>;
   /** Held markers that could not be read: they stand. */
   standing: LifeMarker[];
   /** New markers whose words could not be read: they wait for the next run. */
@@ -69,17 +74,19 @@ export interface Choice {
   silent: number;
 }
 
-/** What a chosen marker, or one that stands, keeps its neighbours out by: where it is, and whose. */
-interface Placed {
+/** What a chosen marker, or one that stands, keeps its neighbours out by: where it is, and the record it is known by. */
+export interface Placed {
   lon: number;
   lat: number;
+  ref: string;
   /** The place it is, of a house of the kind. */
   placeId?: number;
 }
 
 /** A house of the kind, as it keeps markers out. */
-export interface PlacedHouse extends Placed {
+export interface PlacedHouse extends Omit<Placed, 'ref'> {
   placeId: number;
+  externalId: string;
   people: readonly string[];
   /** Offered now; false for one a curator refused. */
   admitted: boolean;
@@ -125,9 +132,9 @@ class PlacesByPerson {
     this.places.set(person, [...(this.places.get(person) ?? []), at]);
   }
 
-  near(person: string, at: Placed, apartFrom: readonly number[]): boolean {
+  near(person: string, at: Placed, apartFrom: readonly number[]): Placed | undefined {
     return (this.places.get(person) ?? [])
-      .some(place => !(place.placeId !== undefined && apartFrom.includes(place.placeId)) && distanceMeters(place.lon, place.lat, at.lon, at.lat) <= ONE_PLACE_METERS);
+      .find(place => !(place.placeId !== undefined && apartFrom.includes(place.placeId)) && distanceMeters(place.lon, place.lat, at.lon, at.lat) <= ONE_PLACE_METERS);
   }
 }
 
@@ -154,18 +161,21 @@ const bySpeakingPhoto = (marker: LifeMarker, { lives, file, imageUrl }: PhotoWor
 /** Files one marker with no words by what its photos say. */
 function sortByPhoto(sorted: Sorted, marker: LifeMarker, word: PhotoWord | null | undefined, held: ReadonlyMap<string, Held>): void {
   if (word) sorted.candidates.push(bySpeakingPhoto(marker, word));
-  else if (word === null) sorted.silent += 1;
+  else if (word === null) {
+    sorted.silent += 1;
+    sorted.left.set(marker.ref, { why: 'no-words' });
+  }
   else if (held.has(marker.ref)) sorted.standing.push(marker);
   else sorted.photosWaiting += 1;
 }
 
 /** The markers by what is known of each, before any is weighed against its neighbours. */
-type Sorted = Omit<Choice, 'chosen'> & { candidates: ChosenMarker[] };
+type Sorted = Omit<Choice, 'chosen' | 'left'> & { candidates: ChosenMarker[]; left: Map<string, LeftFor> };
 
 function sortByReading(
   markers: readonly LifeMarker[], readings: ReadonlyMap<string, PairReading>, held: ReadonlyMap<string, Held>, photos: PhotoWords,
 ): Sorted {
-  const sorted: Sorted = { candidates: [], standing: [], waiting: 0, photosWaiting: 0, silent: 0 };
+  const sorted: Sorted = { candidates: [], left: new Map(), standing: [], waiting: 0, photosWaiting: 0, silent: 0 };
   for (const marker of markers) {
     if (marker.inscription === null) {
       sortByPhoto(sorted, marker, photos.get(marker.ref), held);
@@ -175,6 +185,7 @@ function sortByReading(
     if (lives === null && held.has(marker.ref)) sorted.standing.push(marker);
     else if (lives === null) sorted.waiting += 1;
     else if (lives.length > 0) sorted.candidates.push({ marker, lives, imageUrl: pictureOf(marker) });
+    else sorted.left.set(marker.ref, { why: 'no-life' });
   }
   return sorted;
 }
@@ -192,7 +203,7 @@ export function chooseMarkers(
   const placed = new PlacesByPerson();
   const refused = new PlacesByPerson();
   for (const house of houses) {
-    for (const person of house.people) (house.admitted ? placed : refused).add(person, house);
+    for (const person of house.people) (house.admitted ? placed : refused).add(person, { ...house, ref: house.externalId });
   }
   for (const marker of known.standing) {
     for (const person of marker.people) placed.add(person.wikidata, marker);
@@ -203,8 +214,13 @@ export function chooseMarkers(
     // Kept where it is the first of any one of its people here: the others' names stay on it.
     const offered = held.get(marker.ref) === 'admitted';
     const apartFrom = apart.get(marker.ref) ?? [];
-    if (lives.every(({ person }) => placed.near(person.wikidata, marker, apartFrom)
-      || (!offered && refused.near(person.wikidata, marker, apartFrom)))) continue;
+    const beside = lives.map(({ person }) => placed.near(person.wikidata, marker, apartFrom)
+      ?? (offered ? undefined : refused.near(person.wikidata, marker, apartFrom)));
+    const [first] = beside;
+    if (first && beside.every(place => place !== undefined)) {
+      known.left.set(marker.ref, { why: 'beside', place: first });
+      continue;
+    }
     for (const { person } of lives) placed.add(person.wikidata, marker);
     chosen.push(candidate);
   }

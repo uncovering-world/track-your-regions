@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { why } from '@tyr/shared/admission';
 import { pool } from '../../db/index.js';
 import { keepOutUnderLock } from './keepOutController.js';
 import { editExperience } from './curationEditController.js';
@@ -178,6 +179,14 @@ async function held(): Promise<Record<string, string>> {
     'SELECT external_id, admission FROM source_records WHERE source_id = $1 ORDER BY external_id', [LIFE_MARKERS],
   );
   return Object.fromEntries(rows.map(row => [row.external_id, row.admission]));
+}
+
+/** Why the marker is out, as the run wrote it (#3887). */
+async function whyRefused(id: number): Promise<unknown> {
+  const { rows } = await pool.query(
+    'SELECT admission_code AS code, admission_evidence AS evidence FROM source_records WHERE source_id = $1 AND external_id = $2', [LIFE_MARKERS, refOf(id)],
+  );
+  return rows[0];
 }
 
 beforeAll(async () => {
@@ -586,6 +595,12 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     await layerOf(LAYER.filter(([id]) => id !== SUTTNER_HOME));
     await run();
     expect(await held()).toEqual({ [refOf(KAFKA_HOME)]: 'admitted', [refOf(SUTTNER_HOME)]: 'refused' });
+    expect(await whyRefused(SUTTNER_HOME)).toEqual(why('gone-from-source', { source: 'osm', what: 'object' }));
+    // A place a curator added to the kind is keyed by no object of the map, and costs the others nothing.
+    await pool.query("UPDATE source_records SET external_id = 'curator-9-1790000000000', curated_fields = '{admission}' WHERE external_id = $1", [refOf(KAFKA_HOME)]);
+    await pool.query("UPDATE source_records SET admission_code = 'not-in-run', admission_evidence = '{}' WHERE external_id = $1", [refOf(SUTTNER_HOME)]);
+    await run();
+    expect(await whyRefused(SUTTNER_HOME)).toEqual(why('gone-from-source', { source: 'osm', what: 'object' }));
   });
 
   it('admits a marker without words by the photo beside it, and leaves it standing where its photos were not read, asking Commons for none (ADR-0294, ADR-0300)', async () => {
@@ -716,6 +731,13 @@ describe('a run of famous people\'s markers (ADR-0277)', () => {
     await layerOf([school('Franz Kafka studied here'), house]);
     expect((await run()).line).toContain('Places where the person only studied, left out: 1');
     expect(await held()).toEqual({ [refOf(KAFKA_HOME)]: 'refused', [refOf(KAFKA_BESIDE)]: 'admitted' });
+    expect(await whyRefused(KAFKA_HOME)).toEqual(why('only-studied', { people: ['Franz Kafka'] }));
+
+    // Weighed by the lives a curator wrote, and named by them.
+    await edit((await called(KAFKA_HOME)).id, { commemorates: [{ item: 'Q990018843', label: 'Max Brod', articleUrl: null, acts: ['studied'], near: false }] });
+    await layerOf([school('Franz Kafka studied here'), ...LAYER.filter(([id]) => id === SUTTNER_HOME)]);
+    await run();
+    expect(await whyRefused(KAFKA_HOME)).toEqual(why('only-studied', { people: ['Max Brod'] }));
   });
 
   it('fails by name and removes nothing without a layer, or with one that names nobody listed', async () => {

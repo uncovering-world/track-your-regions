@@ -13,7 +13,8 @@
  * (`photoStore.ts`, `photoLives.ts`, ADR-0294), one marker per person within 150 m (`choice.ts`),
  * and what each person did there, for its name, its type and its card
  * (`acts.ts`). A place where the person only studied is none (`studies.ts`).
- * What it does not choose leaves by the ordinary sweep (ADR-0024), except a held
+ * What it does not choose leaves by the ordinary sweep (ADR-0024), with why
+ * the rule left it out (`whyOut.ts`, #3887), except a held
  * marker it could not read, which stands (`FetchResult.unread`).
  *
  * The address the layer's build read for each marker (`address.ts`, ADR-0309)
@@ -63,7 +64,8 @@ import { refreshPortraits } from '../places/personPortraits.js';
 import { whoTheyWere, type WhoTheyWere } from '../places/whoTheyWere.js';
 import { readPairs, type ReadOptions } from './reading.js';
 import { databaseReadings } from './readingStore.js';
-import { chooseWithoutStudies, studiedOnly, type ChosenWithoutStudies } from './studies.js';
+import { chooseWithoutStudies, studiedOnly, type ChosenWithoutStudies, type Studied } from './studies.js';
+import { whyMarkersOut } from './whyOut.js';
 
 const LOG_PREFIX = '[Famous People\'s Markers Sync]';
 
@@ -151,7 +153,7 @@ function actsTally(state: RunState, chosen: readonly ChosenMarker[]): Pick<LifeM
  * (ADR-0294 decision 6), once what each did there is read. A curator's own word
  * on the acts, and the acts a held place keeps, are weighed as the write weighs them.
  */
-async function studiesAmong(state: RunState, chosen: readonly ChosenMarker[], progress: SyncProgress): Promise<ReadonlySet<string>> {
+async function studiesAmong(state: RunState, chosen: readonly ChosenMarker[], progress: SyncProgress): Promise<Studied> {
   const { byPair, why } = await readActs(chosen.filter(each => unreadActs(each, state) > 0), {
     store: databaseActs,
     isCancelled: () => progress.cancel,
@@ -159,10 +161,11 @@ async function studiesAmong(state: RunState, chosen: readonly ChosenMarker[], pr
   });
   for (const [pair, read] of byPair) state.acts.set(pair, read);
   state.actsWhy ??= why;
-  const studies = new Set<string>();
+  const studies = new Map<string, readonly string[]>();
   for (const each of chosen) {
     const read: Commemorates = { via: MAP_SUBJECT, subjects: subjectsOf(each, state) };
-    if (studiedOnly(livesAfter(await heldLifePlace(pool, { sourceId: LIFE_MARKERS_SOURCE_ID, ref: each.marker.ref }), read))) studies.add(each.marker.ref);
+    const lives = livesAfter(await heldLifePlace(pool, { sourceId: LIFE_MARKERS_SOURCE_ID, ref: each.marker.ref }), read);
+    if (studiedOnly(lives)) studies.set(each.marker.ref, lives.map(({ label }) => label));
   }
   return studies;
 }
@@ -178,7 +181,7 @@ async function fetchMarkers(state: RunState, progress: SyncProgress, joinMarkers
   // A preview joins nothing, and shows the marker of a house as leaving.
   if (!progress.dryRun) await joinMarkers(houses.filter(({ admitted }) => admitted), places, progress.logId);
   const apart = new Map(places.map(({ externalId, apartFrom }) => [externalId, apartFrom]));
-  const { chosen, standing, waiting, photosWaiting, silent, studied, why } = await chooseFrom(markers, await heldMarkers(), {
+  const { chosen, left, standing, waiting, photosWaiting, silent, studied, why } = await chooseFrom(markers, await heldMarkers(), {
     store: databaseReadings,
     isCancelled: () => progress.cancel,
     onAsked: (asked, of) => { progress.statusMessage = `Reading what the markers say of each person: ${asked} of ${of}`; },
@@ -191,7 +194,7 @@ async function fetchMarkers(state: RunState, progress: SyncProgress, joinMarkers
   state.stored = await readStoredCredits(LIFE_MARKERS_SOURCE_ID);
   state.credits = await creditsForRun(chosen.map(each => pictureFor(each, state).imageUrl), progress);
   progress.lifeMarkers = {
-    silent, fromPhotos: chosen.filter(({ photo }) => photo !== undefined).length, photosStanding, photosWaiting, studied,
+    silent, fromPhotos: chosen.filter(({ photo }) => photo !== undefined).length, photosStanding, photosWaiting, studied: studied.size,
     standing: standing.length - photosStanding, waiting, why, ...actsTally(state, chosen),
     photos: placePhotosTally(state.photos, state.credits, state.stored),
   };
@@ -202,6 +205,7 @@ async function fetchMarkers(state: RunState, progress: SyncProgress, joinMarkers
     fetchedCount: markers.length,
     typeVocabulary: TYPES,
     unread: standing.map(marker => ({ externalId: marker.ref, name: marker.people.map(({ name }) => name).join(' and ') })),
+    whyOut: rows => whyMarkersOut(rows, { markers, left, studied }),
   };
 }
 

@@ -88,7 +88,7 @@ export const SIDE_CLASS = 'Q900990';
 /** `archaeological site`: what Archaeology's place test reads a shelved ruin by (ADR-0166). */
 export const SITE = 'Q839954';
 
-const ENTITIES: Record<string, FixtureEntity> = {
+export const ENTITIES: Record<string, FixtureEntity> = {
   // The Louvre and the two entities the Mona Lisa actually names: a curatorial department
   // (killed by class) and the room it hangs in (no museum class), both parts of the museum.
   Q19675: { label: 'Louvre Museum', classes: [ART_MUSEUM], lat: 48.8611, lon: 2.3358, parents: [] },

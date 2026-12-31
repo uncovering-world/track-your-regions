@@ -14,8 +14,9 @@
  * admitted venue is worth a visit, and the wiring that composes the two halves.
  */
 
-import { why } from '@tyr/shared/admission';
-import { selectTier1, ICONIC_SITELINKS, ICONIC_RELEASE, type Tier1Result } from './tier1.js';
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
+import { selectTier1, ICONIC_SITELINKS, ICONIC_RELEASE, type Tier1Result, type TierWork } from './tier1.js';
+import { whyVenueOut, type VenueReading } from './whyVenueOut.js';
 import { diffPlacements, type PlacementDiff } from './placementDiff.js';
 import { artVerdict, isSculptural, EDITORIAL_OUT } from './artTest.js';
 import { museumRule, type VenueRule } from './venueTest.js';
@@ -118,6 +119,8 @@ export interface PipelineResult {
   replaced: string[];
   /** The famous works no venue of any kind holds, each a question to a curator (#1751); null where they could not be read. */
   unplacedWorks: UncreditedWork[] | null;
+  /** Why each venue of `recorded` the run neither admits nor names in `filtered` is out, by item (#3887). */
+  whyOut: ReadonlyMap<string, AdmissionWhy>;
 }
 
 /** Enough of the diff to read in a log; the whole of it is returned to the caller. */
@@ -166,7 +169,10 @@ function applyArtTest(
   admits: Admits,
 ): { placements: Record<string, string[]>; rejected: FilteredEntity[] } {
   const held = heldBy(pool, placements);
-  const candidates = candidateVenues(pool, placements, admits);
+  // Every holder of an admitting work is tested, since each counts towards the cap on holders
+  // (`placedUnderCap`); one the work's door did not open for is not told it was refused.
+  const candidates = candidateVenues(pool, placements, (work) => admits(work));
+  const couldEnter = candidateVenues(pool, placements, admits);
   const admitted = new Set<string>();
   const rejected: FilteredEntity[] = [];
 
@@ -174,7 +180,7 @@ function applyArtTest(
     const name = graph.details.get(venue)?.label ?? venue;
     const editorial = EDITORIAL_OUT[venue];
     if (editorial) {
-      rejected.push({ externalId: venue, name, why: why('editorial', { note: editorial }) });
+      if (couldEnter.has(venue)) rejected.push({ externalId: venue, name, why: why('editorial', { note: editorial }) });
       continue;
     }
     const classes = graph.facts(venue)?.classes ?? [];
@@ -182,7 +188,7 @@ function applyArtTest(
     const verdict = artVerdict(classes, works);
     if (verdict.art) {
       admitted.add(venue);
-    } else {
+    } else if (couldEnter.has(venue)) {
       rejected.push({ externalId: venue, name, why: verdict.why });
     }
   }
@@ -378,6 +384,12 @@ function unseenLosses(
   return losses;
 }
 
+/** Why a recorded venue no rule named is out: kept out by name, admitted with nowhere to stand, or by what it holds (`whyVenueOut`). */
+function unnamedVenueWhy(venue: string, works: readonly PoolWork[], admitted: ReadonlySet<string>, reading: VenueReading): AdmissionWhy {
+  if (EDITORIAL_OUT[venue]) return why('editorial', { note: EDITORIAL_OUT[venue] });
+  return admitted.has(venue) ? why('no-coordinate') : whyVenueOut(venue, works, reading);
+}
+
 function logUnseen(unseen: Record<string, UnseenWork>, nameOf: (qid: string) => string): void {
   const entries = Object.entries(unseen);
   for (const [qid, work] of entries.slice(0, DIFF_LINES)) {
@@ -451,14 +463,15 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
   const { placements: afterArtTest, rejected: notArt } =
     applyArtTest(collected.pool, collected.afterFolds, collected.graph, admits);
 
-  const tier = selectTier1([...collected.pool.values()].map((work) => ({
+  const tierWorks = new Map([...collected.pool.values()].map((work): [string, TierWork] => [work.qid, {
     qid: work.qid,
     sitelinks: work.sitelinks,
     venues: afterArtTest[work.qid] ?? [],
     multipleMedium: work.typeQid !== null && collected.editionClasses.has(work.typeQid),
     read: openedAt(door, work.qid),
     readOnlyAt: door?.opened.get(work.qid)?.onlyAt,
-  })));
+  }]));
+  const tier = selectTier1([...tierWorks.values()]);
   const admitted = new Set(tier.museums.keys());
 
   // What the admitted museums hold that no class question asked for (#890),
@@ -542,6 +555,10 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
   ]) {
     if (!filtered.has(entry.externalId)) filtered.set(entry.externalId, entry);
   }
+  // The works admission was asked of, where the run places them: not what a card lists besides, which brought nobody in.
+  const heldAt = heldBy(collected.pool, collected.afterFolds);
+  const whyOut = new Map([...recorded].filter((venue) => !written.has(venue) && !filtered.has(venue))
+    .map((venue) => [venue, unnamedVenueWhy(venue, heldAt.get(venue) ?? [], admitted, { door, tierWorks })]));
   const diff = diffPlacements(previousLessSwapped(deps.previousPlacements, swap.replacedAt), swap.current);
 
   const nameOf = (qid: string) => swap.pool.get(qid)?.label ?? graph.details.get(qid)?.label ?? qid;
@@ -598,5 +615,6 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
     placedToday: unique([...placedAnywhere(placedAt), ...swap.added]),
     replaced: swap.replaced,
     unplacedWorks,
+    whyOut,
   };
 }

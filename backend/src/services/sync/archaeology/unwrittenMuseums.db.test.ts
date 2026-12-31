@@ -122,7 +122,7 @@ async function run(
 ): Promise<{ moved: Record<string, AfterItemsContents['contents']>; scopedSkip: string | null | undefined }> {
   vi.mocked(unreadOnSubset).mockResolvedValue(unread.map((museum) => ({ externalId: qidOf(museum), name: museum })));
   vi.mocked(collectArchaeology).mockResolvedValue({
-    fetched: 3, filtered: [], refusedContents: [], refusedOutlines: [], diff: { moved: [], gained: [], lost: [], dropped: [] }, refusedFinds: new Set(), ...collected,
+    fetched: 3, filtered: [], refusedContents: [], refusedOutlines: [], diff: { moved: [], gained: [], lost: [], dropped: [] }, refusedFinds: new Set(), whyMuseumsOut: async () => new Map(), ...collected,
   });
   const log = (await pool.query<{ id: number }>(
     `INSERT INTO experience_sync_logs (source_id, status, started_at, mode) VALUES ($1, 'running', NOW(), 'live') RETURNING id`,

@@ -100,6 +100,29 @@ function paintingShareLine(paintings: number, total: number): AdmissionLine {
   };
 }
 
+/** What a museum's works of art lack: the best known of those read, against the line. */
+function noFamousWorkLine(evidence: AdmissionWhy['evidence']): AdmissionLine {
+  const best = list(evidence.works)[0];
+  if (!best) return { text: 'The last update found no well-known work of art here.' };
+  const editions = Array.isArray(evidence.editions) ? Number(evidence.editions[0]) : null;
+  const line = count(evidence.line);
+  const figures = editions === null || line === null ? '' : `, has ${plural(editions, 'Wikipedia edition')}, under the line of ${line}`;
+  return {
+    text: figures ? `None of its works of art is famous enough: the best known, ${best}${figures}.` : `None of its works of art is famous enough. The best known is ${best}.`,
+    highlight: best,
+    namedWork: best,
+  };
+}
+
+/** What became of a place where its source has it no more as what it was listed for. */
+function goneLine(source: string | null, what: string | null, noun: string): string {
+  if (source === 'wikidata') return what === 'class' ? `Wikidata no longer calls it ${noun}.` : 'Wikidata no longer lists this place.';
+  if (what === 'object') return 'The marker is gone from OpenStreetMap.';
+  if (what === 'marker') return 'OpenStreetMap no longer maps it as a plaque or a memorial stone.';
+  if (what === 'people') return 'It names nobody on the lists of famous people any more.';
+  return `Its source no longer offers it as ${noun}.`;
+}
+
 /** A curator's refusal, in the curator's own reason where they gave one. */
 function curatorLine(code: AdmissionWhy['code'] | null, keptOut: KeptOutBy | null | undefined): AdmissionLine {
   if (code === 'no-longer-listed') return { text: 'Kept out by a curator: its source no longer lists it.' };
@@ -161,7 +184,11 @@ const LINES: { [Code in AdmissionWhy['code']]: Words } = {
     const labels = list(e.labels);
     return { text: labels.length ? `Not a place you visit: ${labels.join(', ')}.` : 'Not a place you visit.' };
   },
-  'no-coordinate': () => ({ text: 'No coordinates of its own, so it cannot be put on the map.' }),
+  'no-coordinate': (e) => ({
+    text: e.gone === true
+      ? 'Wikidata no longer says where it stands, which this list asks for.'
+      : 'No coordinates of its own, so it cannot be put on the map.',
+  }),
   'off-earth': () => ({ text: 'Its coordinates are not on Earth.' }),
   'inside-a-venue': (e) => {
     const where = text(e.containerLabel);
@@ -233,7 +260,11 @@ const LINES: { [Code in AdmissionWhy['code']]: Words } = {
   },
   'no-row': () => ({ text: 'Wikidata holds no item the rule could read for it.' }),
   'natural-history': () => ({ text: 'A natural history museum, not an archaeology museum.' }),
-  'not-archaeology-museum': () => ({ text: 'Not an archaeology museum, and every famous find it holds is shown elsewhere.' }),
+  'not-archaeology-museum': (e) => ({
+    text: count(e.held) === 0
+      ? 'Not an archaeology museum, and this list’s last run placed no famous find in it.'
+      : 'Not an archaeology museum, and every famous find it holds is shown elsewhere.',
+  }),
   'antiquities-department': (e) => {
     const museum = text(e.artMuseum);
     return { text: museum ? `An art museum with an antiquities department: ${museum}.` : 'An art museum with an antiquities department.' };
@@ -274,7 +305,37 @@ const LINES: { [Code in AdmissionWhy['code']]: Words } = {
   },
   'osm-site': () => ({ text: 'In because OpenStreetMap maps a site here.' }),
   'famous-life': () => ({ text: 'In because it was part of a famous person’s life.' }),
-  'not-in-run': () => ({ text: 'The last run of its source did not select it.' }),
+  'no-famous-work': noFamousWorkLine,
+  'work-shown-elsewhere': (e) => {
+    const work = text(e.work);
+    const at = text(e.at);
+    if (!work || !at) return { text: 'Its best known work of art is already shown at another place.' };
+    return { text: `${work} would bring it in, but is already shown at ${at}.`, highlight: work, namedWork: work };
+  },
+  'work-held-widely': (e) => {
+    const work = text(e.work);
+    const holders = count(e.holders);
+    if (!work || holders === null) return { text: 'Wikidata names several places for its famous work of art, so it brings none of them in.' };
+    return { text: `Wikidata names ${holders} places for ${work}, so it brings none of them in.`, highlight: work, namedWork: work };
+  },
+  'only-studied': (e) => {
+    const people = list(e.people);
+    return { text: `${people.length ? people.join(' and ') : 'The person it names'} only studied here, and this list leaves such places out.` };
+  },
+  'no-part-of-life': (e) => {
+    const people = list(e.people).join(' or ');
+    if (!people) return { text: 'Nothing read says that a famous person was born, lived, worked or died here.' };
+    return { text: `${e.readFrom === 'photo' ? 'The words on its photo do not say' : 'Its words do not say'} that ${people} was born, lived, worked or died here.` };
+  },
+  'beside-their-place': (e) => {
+    const into = text(e.intoLabel);
+    const metres = count(e.metres);
+    const away = metres === null ? '' : `, ${numeral(metres)} m away`;
+    const where = `${into ?? 'another place of the same person'}${away}`;
+    return { text: e.offered === false ? `It marks the same life as ${where}, which is kept out.` : `It marks the same life as ${where}, which is in the list instead.` };
+  },
+  'gone-from-source': (e, { kindNoun }) => ({ text: goneLine(text(e.source), text(e.what), kindNoun ?? 'a place of this kind') }),
+  'not-in-run': () => ({ text: 'The last run of its source did not select it, and recorded no reason.' }),
   'curator': () => ({ text: 'Kept out by a curator.' }),
   'no-longer-listed': () => ({ text: 'Kept out by a curator: its source no longer lists it.' }),
   'nothing-to-see': () => ({ text: 'Kept out by a curator: there is nothing to see.' }),
@@ -309,6 +370,12 @@ const HELP: Partial<Record<AdmissionWhy['code'], string>> = {
   'named-by-category': 'This kind read a Wikipedia category as evidence of what the place is. The saved reason names that category. A fame measurement is not the reason for this admission.',
   'osm-site': 'The Archaeology rule found a mapped archaeological site here. A map-based admission has its own conditions, separate from the fame routes.',
   'famous-life': 'A marker’s inscription, the house’s Wikipedia article or the person’s own data on Wikidata says the place was part of their life. The person is on the list of world-famous people or on the local list. A house of somebody else needs articles in three or more Wikipedias and a person a traveller would come for.',
+  'no-famous-work': 'An art museum is in for a work kept there with enough Wikipedia editions, or enough readers in a year. '
+    + 'Only the works Wikidata places at the museum are read. It may hold a better known one that Wikidata does not place there.',
+  'work-shown-elsewhere': 'A work under the line of Wikipedia editions can still bring its museum in when enough people read about it. '
+    + 'A work we already show at another place brings in no second one.',
+  'work-held-widely': 'A painting or a statue is one thing in one place. Where Wikidata names three or more museums for it, it is not clear which one to travel to. Prints and casts, which exist in several copies, are not held to this.',
+  'only-studied': 'A place is in for where a famous person was born, lived, worked or died. A school or a university where they only studied is left out.',
   'antiquities-department': 'A museum department and an independent venue follow different rules. The saved reason records which one was found and, where needed, asks for a curator’s decision.',
   'painting-share': 'A venue Wikidata calls an art museum is let in whatever it holds. '
     + 'This one it does not, so the rule weighed what is kept there. '

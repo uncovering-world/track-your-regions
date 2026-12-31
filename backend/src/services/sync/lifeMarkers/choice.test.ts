@@ -41,12 +41,14 @@ describe('which markers become places (ADR-0277)', () => {
       { reading: 'passed', confidence: 1 }, { reading: 'honour', confidence: 1 }, LIFE,
     ];
     expect(refs(chooseMarkers(markers, readingsOf(markers, each => readings[markers.indexOf(each)]), none)).sort()).toEqual(['node/1', 'node/5']);
+    const { left } = chooseMarkers(markers, readingsOf(markers, each => readings[markers.indexOf(each)]), none);
+    expect([...left].map(([ref, { why }]) => [ref, why])).toEqual([['node/2', 'no-life'], ['node/3', 'no-life'], ['node/4', 'no-life']]);
   });
 
   it('leaves a marker without an inscription no photo speaks for, held or not, and counts it', () => {
     const silent = marker(1, { inscription: null });
     expect(chooseMarkers([silent], new Map(), new Map([['node/1', 'admitted']]), { photos: new Map([['node/1', null]]) }))
-      .toEqual({ chosen: [], standing: [], waiting: 0, photosWaiting: 0, silent: 1 });
+      .toEqual({ chosen: [], left: new Map([['node/1', { why: 'no-words' }]]), standing: [], waiting: 0, photosWaiting: 0, silent: 1 });
   });
 
   it('leaves a held marker it could not read standing, and a new one waiting', () => {
@@ -116,15 +118,17 @@ describe('which markers become places (ADR-0277)', () => {
 
   it('takes no marker beside the person\'s house, and keeps one of somebody else besides (ADR-0293)', () => {
     const [plaque, shared] = [marker(1), marker(2, { people: [KAFKA, SUTTNER] })];
-    const house = { placeId: 7, lon: 14.4205, lat: 50.087, people: ['Q905'], admitted: true };
+    const house = { placeId: 7, externalId: 'Q990001', lon: 14.4205, lat: 50.087, people: ['Q905'], admitted: true };
     const choice = chooseMarkers([plaque, shared], readingsOf([plaque, shared]), new Map([['node/1', 'admitted']]), { houses: [house] });
     expect(refs(choice)).toEqual(['node/2']);
+    // And says which place it is beside, by its record (#3887).
+    expect(choice.left.get('node/1')).toMatchObject({ why: 'beside', place: { ref: 'Q990001' } });
     expect(refs(chooseMarkers([plaque], readingsOf([plaque]), none, { houses: [{ ...house, lon: 14.43 }] }))).toEqual(['node/1']);
   });
 
   it('keeps a marker beside the person\'s house where a curator said the two are two places, and beside no other', () => {
     const one = marker(1);
-    const house = { placeId: 7, lon: 14.4205, lat: 50.087, people: ['Q905'], admitted: true };
+    const house = { placeId: 7, externalId: 'Q990001', lon: 14.4205, lat: 50.087, people: ['Q905'], admitted: true };
     const chosen = (houses: Array<typeof house>) =>
       refs(chooseMarkers([one], readingsOf([one]), new Map([['node/1', 'admitted']]), { houses, apart: new Map([['node/1', [7]]]) }));
     expect(chosen([house])).toEqual(['node/1']);
@@ -132,7 +136,7 @@ describe('which markers become places (ADR-0277)', () => {
   });
 
   it('puts no new marker beside a house a curator refused, and keeps one already offered', () => {
-    const refused = { placeId: 7, lon: 14.42, lat: 50.087, people: ['Q905'], admitted: false };
+    const refused = { placeId: 7, externalId: 'Q990001', lon: 14.42, lat: 50.087, people: ['Q905'], admitted: false };
     const one = marker(1);
     expect(refs(chooseMarkers([one], readingsOf([one]), none, { houses: [refused] }))).toEqual([]);
     expect(refs(chooseMarkers([one], readingsOf([one]), new Map([['node/1', 'admitted']]), { houses: [refused] }))).toEqual(['node/1']);
@@ -170,7 +174,7 @@ describe('markers a photo speaks for (ADR-0294)', () => {
   });
 
   it('takes none beside the person\'s house, as with one of its own words (ADR-0293)', () => {
-    const house = { placeId: 7, lon: 14.4205, lat: 50.087, people: ['Q905'], admitted: true };
+    const house = { placeId: 7, externalId: 'Q990001', lon: 14.4205, lat: 50.087, people: ['Q905'], admitted: true };
     expect(refs(chooseMarkers([silent(1)], new Map(), none, { photos: new Map([['node/1', word()]]), houses: [house] }))).toEqual([]);
   });
 

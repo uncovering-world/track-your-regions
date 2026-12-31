@@ -20,8 +20,11 @@ export function studiedOnly(lives: readonly Pick<CommemoratedSubject, 'acts'>[])
   return lives.length > 0 && lives.every(({ acts }) => acts?.length === 1 && acts[0] === 'studied');
 }
 
-/** The markers chosen once those where the person only studied are out, and how many of these there were. */
-export type ChosenWithoutStudies = Choice & { studied: number };
+/** Who only studied at each place left out for that, by the place's ref: the names of the lives the answer was read of. */
+export type Studied = ReadonlyMap<string, readonly string[]>;
+
+/** The markers chosen once those where the person only studied are out, and these. */
+export type ChosenWithoutStudies = Choice & { studied: Studied };
 
 /**
  * Chooses again without the markers `studiesOf` names, until it names none: one
@@ -31,13 +34,13 @@ export type ChosenWithoutStudies = Choice & { studied: number };
 export async function chooseWithoutStudies(
   markers: readonly LifeMarker[],
   choose: (left: readonly LifeMarker[]) => Choice,
-  studiesOf: (chosen: readonly ChosenMarker[]) => Promise<ReadonlySet<string>>,
+  studiesOf: (chosen: readonly ChosenMarker[]) => Promise<Studied>,
 ): Promise<ChosenWithoutStudies> {
-  const out = new Set<string>();
+  const out = new Map<string, readonly string[]>();
   for (;;) {
     const choice = choose(markers.filter(({ ref }) => !out.has(ref)));
     const studies = await studiesOf(choice.chosen);
-    if (studies.size === 0) return { ...choice, studied: out.size };
-    for (const ref of studies) out.add(ref);
+    if (studies.size === 0) return { ...choice, studied: out };
+    for (const [ref, people] of studies) out.set(ref, people);
   }
 }

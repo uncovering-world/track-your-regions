@@ -17,7 +17,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { collectTier1Museums } from './pipeline.js';
 import { fetchBroadPool, fetchClassPool, POOL_BANDS } from './queries.js';
 import {
-  WORKS, makeSparql, MUSEUM_CLASSES, MUSEUM_REACHABLE, PAINTING, LONG_LABEL, FILM, SIDE_CLASS, uri,
+  ENTITIES, WORKS, makeSparql, MUSEUM_CLASSES, MUSEUM_REACHABLE, PAINTING, LONG_LABEL, FILM, SIDE_CLASS, uri,
 } from './pipelineFixture.js';
 import type { SparqlFn } from '../wikidataQueries.js';
 import type { DoorWork } from '../readershipDoor.js';
@@ -322,6 +322,21 @@ describe('collectTier1Museums', () => {
     expect(louvre.artworks[0].readIconic).toBeUndefined();
   });
 
+
+  it('says why each recorded venue it neither writes nor names is out (#3887)', async () => {
+    const out = await collectTier1Museums({
+      sparql: makeSparql(), previousPlacements: {}, museumClasses: MUSEUM_CLASSES,
+      recorded: new Set(['Q19675', 'Q900311', 'Q900302', 'Q900999', 'Q699943', 'Q900981']),
+    });
+
+    expect(Object.fromEntries(out.whyOut)).toEqual({
+      Q900311: why('no-famous-work', { works: ['Work Below the Threshold'], editions: [20], line: 22 }),
+      Q900302: why('work-held-widely', { item: 'Q900401', work: expect.any(String), holders: 3, most: 2 }),
+      Q900999: why('no-famous-work', { works: [], editions: [], line: 22 }),
+      Q699943: why('editorial', { note: expect.any(String) }),
+    });
+  });
+
   it('admits no second holder of a work the door opened only for the place that shows it (#3887)', async () => {
     const at = (venue: string) => collectTier1Museums({
       sparql: makeSparql(), previousPlacements: {}, museumClasses: MUSEUM_CLASSES,
@@ -333,6 +348,28 @@ describe('collectTier1Museums', () => {
     const elsewhere = await at('Q51252');
     expect(elsewhere.items.map((item) => item.qid)).not.toContain('Q900311');
     expect(elsewhere.filtered.map((entry) => entry.externalId)).not.toContain('Q900311');
+  });
+
+  it('counts only museums of art towards the cap on holders of a work the door opened at one of them (#3887)', async () => {
+    const work = WORKS.Q900402;
+    const war = ['Q900984', 'Q900985'];
+    // Held by an art museum and two museums of another purpose, which the cap would count.
+    WORKS.Q900402 = { ...work, statements: ['Q900311', ...war].map((venue) => ({ property: 'P195' as const, venue })) };
+    war.forEach((venue, i) => { ENTITIES[venue] = { ...ENTITIES.Q900981, label: `Museum of War ${i}`, lat: -20 + 5 * i, lon: 30 }; });
+    try {
+      const out = await collectTier1Museums({
+        sparql: makeSparql(), previousPlacements: {}, museumClasses: MUSEUM_CLASSES,
+        openDoor: async () => ({
+          opened: new Map([['Q900402', { views: 276_677, burst: false, onlyAt: new Set(['Q900311']) }]]), bar: 133_366, exit: 88_364,
+        }),
+      });
+      expect(out.items.map((item) => item.qid)).toContain('Q900311');
+      // The door never opened for these two, so neither is told the rule refused it.
+      expect(out.filtered.filter((entry) => war.includes(entry.externalId))).toEqual([]);
+    } finally {
+      WORKS.Q900402 = work;
+      for (const venue of war) delete ENTITIES[venue];
+    }
   });
 
   it('reports what moved since the previous run, and what the pool no longer offers', async () => {

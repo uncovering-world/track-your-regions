@@ -75,6 +75,13 @@ describe('the readership door (ADR-0056)', () => {
     expect([...door.opened.keys()]).toEqual(['Q5']);
   });
 
+  it('says a work Iconic now and shown elsewhere was read enough, though it opens nothing (#3887)', () => {
+    const views = new Map([...tierViews, ['Q5', 210_000], ['Q6', 210_000]]);
+    const door = doorOf([...tier, { qid: 'Q5', sitelinks: 15 }, { qid: 'Q6', sitelinks: 15 }], views, 22, new Set(['Q5']), new Set(['Q5', 'Q6']));
+    expect(door.opened.size).toBe(0);
+    expect([...door.readEnough]).toEqual(['Q5']);
+  });
+
   it('opens nothing for a work another kind already shows a reader', () => {
     const views = new Map([...tierViews, [VEILED_CHRIST, 276_677]]);
     const door = doorOf([...tier, { qid: VEILED_CHRIST, sitelinks: 18 }], views, 22, new Set(), new Set([VEILED_CHRIST]));

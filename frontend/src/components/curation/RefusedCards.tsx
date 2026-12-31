@@ -223,7 +223,7 @@ function whyOut(item: ReviewQueueItem, keptOut: KeptOutBy | undefined, figures: 
         <HelpHint text="A place already in may stay a little under a bar, but not this far under." label="how this rule decides" />
       </Stack>
     )
-    : <RefusalLine why={item.admission_why} keptOut={keptOut} works={item.counted_works} held={item.counted_works_total} name={item.name} inCell />;
+    : <RefusalLine why={item.admission_why} keptOut={keptOut} works={item.counted_works} held={item.counted_works_total} name={item.name} kindId={item.kind_id} inCell />;
   return {
     label: 'Why it is out',
     cells: [<RuleTests key="why" summary={said} figures={figures} name={item.name} membershipId={item.membership_id ?? null}
@@ -236,7 +236,7 @@ function whyOut(item: ReviewQueueItem, keptOut: KeptOutBy | undefined, figures: 
 function outBy(item: ReviewQueueItem, keptOut?: KeptOutBy): string {
   const code = item.admission_why?.code;
   if (keptOut || (code && CURATOR_CODES.has(code))) return 'a curator';
-  return code === 'not-in-run' ? 'its source’s last run' : 'the kind’s rule';
+  return code === 'not-in-run' || code === 'gone-from-source' ? 'its source’s last run' : 'the kind’s rule';
 }
 
 /** The refusal's table, its "Why it is out" opened into the rule's tests where fame refused it. */

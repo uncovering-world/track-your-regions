@@ -16,6 +16,7 @@
  */
 
 import { readsSubset } from './subset/reader.js';
+import { whyPlacesOut } from './unnamedPlaces.js';
 import { unreadOnSubset } from './subset/runDoor.js';
 import { upsertExperienceRecord } from './syncUtils.js';
 import { writeCasts } from '../../db/castWriter.js';
@@ -92,6 +93,8 @@ export interface PlaceClassifier {
   }>;
   types: readonly string[];
   tag: string;
+  /** Other things than its classes name the kind's places, as the monuments categories do: a class outside its own is no change of theirs. */
+  namedBesideClasses?: true;
   /** The kind's surroundings tier (ADR-0171, #2178), read after the world tier's decision; absent for a kind without one. */
   surroundings?: SurroundingsReader;
   /** What the kind's places hold, where its places hold works: Public art's street-art places (#2055). */
@@ -214,6 +217,7 @@ function publicArtClassifier(
     },
     types: rule.types,
     tag: 'outdoor',
+    namedBesideClasses: true,
     // The surroundings tier (ADR-0171): the cut first over every item of the
     // kind's classes, then the kind's own rule over the few it admits, with
     // what holds them and what they depict read by id.
@@ -572,6 +576,7 @@ async function fetchLandmarkItems(
   return {
     items, fetchedCount: fetched, filtered, handOvers, unread, typeVocabulary: classifier.types,
     ...(spareTier ? { spareTier } : {}),
+    whyOut: (rows) => whyPlacesOut(rows, readsSubset(sparql), classifier.namedBesideClasses ? null : classifier.surroundings?.classes(gathered) ?? null),
     ...(held ? { withdrawalSkippedReason: held.withdrawalSkippedReason } : {}),
   };
 }

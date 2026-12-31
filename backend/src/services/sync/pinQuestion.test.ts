@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { why } from '@tyr/shared/admission';
-import { asksAgain } from './pinQuestion.js';
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
+import { asksAgain, stillAsks } from './pinQuestion.js';
 
 /**
  * The pins on the development catalogue, and what a run could say about each
@@ -51,6 +51,13 @@ describe('whether a run asks about a pin again', () => {
     expect(asksAgain({ answer: 'admitted', answered: null }, { verdict: 'refused', why: why('no-class') })).toBe(false);
   });
 
+  it('asks nothing about a put-back answered over no reason once a run gives one, nor where a run could not tell (#3887)', () => {
+    const before = { answer: 'admitted', answered: { verdict: 'refused', why: why('not-in-run') } } as const;
+    expect(asksAgain(before, { verdict: 'refused', why: why('no-famous-work', { works: ['Angelus Novus'], editions: [13], line: 22 }) })).toBe(false);
+    expect(asksAgain({ ...before, answered: { verdict: 'refused', why: why('only-studied') } }, { verdict: 'refused', why: why('not-in-run') })).toBe(false);
+    expect(asksAgain({ ...before, answer: 'refused' }, { verdict: 'admitted', why: null })).toBe(true);
+  });
+
   it('asks about a pin answered before reasons were codes only when the verdict changes', () => {
     // Its view says refused with no code: a run that still refuses it, for any reason, asks nothing.
     const before = { answer: 'admitted', answered: { verdict: 'refused', why: null } } as const;
@@ -93,5 +100,25 @@ describe('the same question in other figures (#2430, #2650)', () => {
     const pin = { answer: 'admitted', answered: { verdict: 'refused', why: why('site-not-venue', { classes }) } } as const;
     expect(asksAgain(pin, { verdict: 'refused', why: why('site-not-venue', { classes: [...classes].reverse() }) })).toBe(false);
     expect(asksAgain(pin, { verdict: 'refused', why: why('site-not-venue', { classes: ['church building', 'basilica'] }) })).toBe(true);
+  });
+});
+
+describe('stillAsks', () => {
+  const site = why('site-not-venue', { classes: ['villa'] });
+  const refused = (reason: AdmissionWhy) => ({ verdict: 'refused', why: reason }) as const;
+  const standing = (question: AdmissionWhy) => ({ question: refused(question), answeredWhy: site });
+
+  it('closes a question that gave no reason once the run is back at the one the curator answered (#3887)', () => {
+    expect(stillAsks(standing(why('not-in-run')), refused(site))).toBe(false);
+    expect(stillAsks(standing(why('not-in-run')), refused(why('no-class')))).toBe(true);
+    expect(stillAsks(standing(why('no-class')), refused(why('not-in-run')))).toBe(true);
+  });
+
+  it('keeps a question an admin had asked in the words the curator answered (#1370)', () => {
+    expect(stillAsks(standing(site), refused(site))).toBe(true);
+    expect(stillAsks(standing(site), refused(why('no-class')))).toBe(false);
+    // Nor is it moved off by a run that could not tell, whatever was answered.
+    expect(stillAsks({ question: refused(site), answeredWhy: why('not-in-run') }, refused(why('not-in-run')))).toBe(true);
+    expect(stillAsks({ question: null, answeredWhy: site }, refused(site))).toBe(false);
   });
 });

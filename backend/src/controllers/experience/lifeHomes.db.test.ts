@@ -673,6 +673,10 @@ describe('a marker and the house it stands at (ADR-0293 decision 6)', () => {
     const once = await kindHolds();
     expect(once[FINCA]).toEqual({ place: gate, admission: 'admitted' });
     expect(once[plaqueRef(HEMINGWAY_GARDEN_PLAQUE)]).toEqual({ place: garden, admission: 'refused' });
+    // It says beside which place, and the markers' own next run says the same (#3887).
+    const whyOut = async () => (await pool.query('SELECT admission_code AS code, admission_evidence AS evidence FROM source_records WHERE external_id = $1', [plaqueRef(HEMINGWAY_GARDEN_PLAQUE)])).rows[0];
+    const beside = { code: 'beside-their-place', evidence: { into: FINCA, intoLabel: 'Finca Vigía', metres: expect.any(Number), offered: true } };
+    expect(await whyOut()).toEqual(beside);
     const acts = () => pool.query(
       'SELECT experience_id, action, actor, sync_log_id IS NOT NULL AS in_run, details FROM experience_curation_log WHERE experience_id = ANY($1::int[])', [[gate, garden]],
     );
@@ -685,9 +689,24 @@ describe('a marker and the house it stands at (ADR-0293 decision 6)', () => {
     expect(changes).toEqual([{ new: 'Finca Vigía' }]);
     expect(await visited()).toEqual([gate, garden].sort((a, b) => a - b));
     await runMarkers();
+    expect(await whyOut()).toEqual(beside);
     await runHomes();
     expect(await kindHolds()).toEqual(once);
     expect((await acts()).rows).toEqual([said]);
+  });
+
+  it('says the house a marker stands behind is kept out, where a curator keeps it out (#3887)', async () => {
+    await mapPlaque([HEMINGWAY_GARDEN_PLAQUE, HEMINGWAY, 'Ernest Hemingway lived here', -82.2968, 23.0667]);
+    await runMarkers();
+    await runHomes();
+    // The marker offered again beside the house refused since: by a curator it stays out, by a sweep this run lets it in.
+    for (const [pins, offered] of [['{admission}', false], ['{}', true]] as const) {
+      await pool.query("UPDATE source_records SET admission = 'refused', curated_fields = $2 WHERE external_id = $1", [FINCA, pins]);
+      await pool.query("UPDATE source_records SET admission = 'admitted' WHERE external_id = $1", [plaqueRef(HEMINGWAY_GARDEN_PLAQUE)]);
+      await runHomes();
+      const { rows } = await pool.query('SELECT admission, admission_evidence AS evidence FROM source_records WHERE external_id = $1', [plaqueRef(HEMINGWAY_GARDEN_PLAQUE)]);
+      expect(rows[0]).toMatchObject({ admission: 'refused', evidence: { into: FINCA, offered } });
+    }
   });
 
   it('makes a refused marker\'s place the house, which a curator then has kept out already', async () => {

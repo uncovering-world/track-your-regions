@@ -41,7 +41,13 @@ export const ADMISSION_CODES = [
   'retreat-center', 'tower-not-worship', 'street-art-kind', 'street-art-unmarked',
   // A membership a run admitted for a work it holds, a category it is named in, a site the map draws, or the famous person whose life it marks (ADR-0277).
   'held-work', 'named-by-category', 'osm-site', 'famous-life',
-  // Not the rule's: the sweep of what a run did not name, and a curator's refusals.
+  // A venue whose works bring it into no list: none famous enough, the one that would be shown at another place, or held by too many.
+  'no-famous-work', 'work-shown-elsewhere', 'work-held-widely',
+  // A place of a famous person's life (ADR-0294): where they only studied, where nothing says they lived, and beside another place of theirs.
+  'only-studied', 'no-part-of-life', 'beside-their-place',
+  // What the place was in the list for is gone from where it was read.
+  'gone-from-source',
+  // Not the rule's: a row the run said nothing of and could not say why, and a curator's refusals.
   'not-in-run', 'curator', 'no-longer-listed', 'nothing-to-see',
 ] as const;
 export type AdmissionCode = (typeof ADMISSION_CODES)[number];
@@ -122,6 +128,15 @@ export const ASKED_EVIDENCE: Readonly<Partial<Record<AdmissionCode, readonly str
   'another-purpose': ['label'],
   'editorial': ['note'],
 };
+
+/**
+ * Whether what a run says now is what a curator answered or was asked before.
+ * `not-in-run` gives no reason: one said after it is that refusal in full, and it
+ * said after a reason is a run that could not tell. Neither asks anything new (#3887).
+ */
+export function saysTheSame(now: AdmissionWhy | null, before: AdmissionWhy | null): boolean {
+  return now?.code === 'not-in-run' || before?.code === 'not-in-run' || sameQuestion(now, before);
+}
 
 /** Whether two reasons are one question for a curator: the same code, and the same asked figures. */
 export function sameQuestion(a: AdmissionWhy | null, b: AdmissionWhy | null): boolean {

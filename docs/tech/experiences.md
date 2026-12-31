@@ -5669,7 +5669,8 @@ painting. See [ADR-0023](../decisions/0023-works-first-museum-selection.md).
   and then for those venues alone. So the Palace of Versailles, also offered as a famous person's
   place, stays an art museum for its own paintings, and the Uffizi's works admit no other museum. Art
   Museums and Places of worship name those venues (`DoorWork.venues`); Archaeology names none, so a find
-  shown anywhere opens nothing there (ADR-0103). The door is
+  shown anywhere opens nothing there (ADR-0103). A holder the door is not opened for is put to the art test
+  all the same, since every holder counts towards the cap (`placedUnderCap`), and is not reported refused. The door is
   shut only while the year is not folded with the redirects in place (#1650). The source's
   curator gate does not open or shut it (`readershipDoorFor`, ADR-0258). A museum the door alone
   admits arrives held for a curator whatever the gate: the pipeline marks it (`doorArrival`), and the
@@ -11484,10 +11485,44 @@ did), all skipping a membership whose `curated_fields` holds
   the admitted set holding at least half the previous one — looser than missing detection's
   90 %, because that floor guards a listing and this one guards a rule, and a rule is meant to
   move the set. It is also what holds every refusal of the source to this run's reason (#2650):
-  a refused membership the run neither admitted nor named gets the sweep's code, `not-in-run`,
+  a refused membership the run neither admitted nor named gets the reason the run knows for it,
   whatever an earlier run wrote there or nothing at all. A refusal the run named keeps its rule's
-  code (the named ids are handed to the sweep), and one already holding the sweep's code is not
+  code (the named ids are handed to the sweep), and one already holding the same reason is not
   written again.
+
+**A row the run did not name says why it is out** (#3887). The fetch answers beside its items a
+question, `FetchResult.whyOut`: given the rows it neither admitted, left unread nor named, why each
+is out. It words what the sweep decides and decides nothing: a row named in `filtered` is refused
+whatever the sweep's guards say, and one given a reason here only by the sweep, so a reason can take
+nothing out of a kind. A question that fails is logged and costs the words alone. Each source answers
+by what it read:
+
+- **A kind of Wikidata's** (`whyPlacesOut`, `unnamedPlaces.ts`) asks the local copy what became of
+  the item. The item gone is `gone-from-source`; an item with no coordinate is `no-coordinate` with
+  `gone`, as the Albear Aqueduct in Havana; an item none of whose classes is the kind's is
+  `gone-from-source` with `class`, *"Wikidata no longer calls it a tower."* The class is asked only
+  where classes alone name the kind's places: not of Public art, Monuments & memorials or
+  Archaeology, which have entrances besides. These are changes, since no run admits an item without
+  them. Where the item is as it was, the refused row keeps the reason its rule gave. A run on the
+  live service asks the copy nothing.
+- **Art Museums** (`whyVenueOut`, `museum/whyVenueOut.ts`) says what the works of art it places there
+  lack: `no-famous-work` with the best known of them, their editions and readers against the line and
+  the door's bar; `work-shown-elsewhere` where the world reads one enough and another place shows it;
+  `work-held-widely` where a famous one is claimed by more venues than the cap. It speaks of the
+  works this kind reads: a find on the same card is Archaeology's, and a work Wikidata does not place
+  there is not known here.
+- **Archaeology** (`whyMuseumsOut`, `archaeology/unnamedMuseums.ts`) reads the item of a museum none
+  of its questions named and puts it to the rule's own tests: the National Palace Museum in Taipei is
+  `not-archaeology-museum` with no find held.
+- **Famous people's places** say `only-studied`, `no-part-of-life`, or `beside-their-place` with the
+  other place and how far it is (`whyMarkersOut`, `lifeMarkers/whyOut.ts`; `whyHomesOut`,
+  `lifeHomes/service.ts`). A marker the layer no longer names is looked up on the map: the object
+  gone, mapped as something else, or naming nobody listed (`gone-from-source`). A marker whose words
+  went unread keeps the reason it had. A marker the house join stands down gets `beside-their-place`
+  too (`standDownRecord`).
+
+`not-in-run` is what is left: the source could not be asked, as on the live service, or asking
+failed, and no reason of a rule stands on the row.
 
 **Each tier names what the source holds refused in it**, so the refusal carries the rule's code
 and this run's figures rather than the sweep's (#2650). `readWorldMemory`
@@ -12779,7 +12814,7 @@ curation dialog's own read of a place's kinds (`fetchPlaceKinds`, `GET /api/expe
 #2022), so an answer on either surface moves both: the kinds it is offered in and the ones it is
 arriving in on one line ("Also in Places of worship · Towers, waiting for a curator"), and each kind
 that kept it out on a line of its own, with why in the words its refusal's card uses (`admissionLine`):
-"Kept out of Public art. The last run of its source did not select it.", or a curator's no worded as
+"Kept out of Towers. Wikidata no longer calls it a tower.", or a curator's no worded as
 theirs, "Kept out of Archaeology by a curator: there is nothing to see". Nothing is drawn where only the
 asked kinds hold the place, or where the read is refused because the place lies outside the curator's
 regions. An answer on a card re-reads it with the place's other caches (`invalidateExperiences`), so
@@ -13094,7 +13129,7 @@ refused or admitted a membership as a code from the closed list of `@tyr/shared/
 readers and marks, a lighthouse refused by Towers is `not-this-kind` with the class it read. The
 codes fold by meaning, not by the sentence a rule happened to use. No reader parses a reason back:
 the review card words the code (`admissionLine`, `admissionWords.ts`), a pin compares codes
-(`sameQuestion`), and the surroundings tier reads its own door off the code (`standsByVenues`). A
+(`saysTheSame`), and the surroundings tier reads its own door off the code (`standsByVenues`). A
 refused membership with no code is one no live run has refused again since the codes; the card
 says no reason is recorded and that the next run that turns it down records one. Migration 276
 maps the constant reasons, the sweep's (`not-in-run`) among them, since the sweep reads only what
@@ -13115,7 +13150,7 @@ none coloured. Aqua Claudia, refused by Archaeology, reads "Why it is out | Unde
 the world tier | the kind's rule", with its ⓘ, over *Keep out* and *Put back ▾*, whose list, headed
 *Why put it back?*, says *Worth a visit, though its figures are low* for `missing-from-rule` on a
 refusal under the bars. A refusal of another code says its code in words (`RefusalLine`), read from
-the kind's rule, a curator, or the source's own last run for `not-in-run` (`outBy`), and a
+the kind's rule, a curator, or the source's own last run for `not-in-run` and `gone-from-source` (`outBy`), and a
 refusal a curator confirmed, on the kept-out list, reads *a curator* in its source cell. An arrival
 says what the door that let it in asks, or, where none did, the world test it passed, the works it
 holds or the first look it waits for (`admissionClaim`), and asks *Keep it out ▾*, *Let it in* and *Another kind ▾*.
@@ -13246,10 +13281,11 @@ overrode or a confirmation kept (the code on the row before the answer,
 longer listed answered (`refuseOnMembership`). As the last step of admission, every run compares
 what it says of each pinned row of its source with that view (`questionPins`, `admissionStep.ts`;
 the decision is `asksAgain`, `pinQuestion.ts`): an admission where it recomputes its membership
-and selected the row, the rule's code where it named the row and turned it down, `not-in-run`
-where the sweep decided the rows it did not name, and nothing — the row keeps whatever was asked —
+and selected the row, the rule's code where it named the row and turned it down, the reason the run
+knows for it, or `not-in-run`, where the sweep decided the rows it did not name, and nothing — the row keeps whatever was asked —
 where it said nothing. Two refusals are one question when their codes match and so do the figures
-the code names as asked (`ASKED_EVIDENCE`, `sameQuestion`): a guide that came or went, the class
+the code names as asked (`ASKED_EVIDENCE`, `sameQuestion`), and `not-in-run`, which gives no reason, is no
+other question than any refusal (`saysTheSame`, #3887): a guide that came or went, the class
 it was read as, the container it is kept in. A count that ticks, a bar that drifts and a reworded
 rule ask nothing, which is what asked Aqua Claudia, Phnom Kulen and Gemiler Island again on
 2026-11-10 when the sentence was compared (#2430). A pin answered before the codes holds no code,
@@ -13277,8 +13313,10 @@ moved. *Asking again about pins*, behind *Start Sync*'s arrow on a source's card
 pin it disagrees with, the silent ones included; nothing is released, each waits in the review
 queue as above — through the ordinary runs after it too, since a run keeps a question standing
 while it still says that question (`stillAsks`, `pinQuestion.ts`: the same verdict, the same
-reason as `sameQuestion` compares one), and one it has moved off closes as before. The queue marks such a
-question (`restated` on `pin_question`, the same comparison, made where the queue's row is shaped, `reviewQueueItem.ts`), and the card says the run
+reason as `saysTheSame` compares one), and one it has moved off closes as before, as does a `not-in-run`
+question once the run is back at the reason the curator answered over. A `not-in-run` over a standing
+question leaves its reason as it stands (`questionWhy`). The queue marks a question in the
+answered words (`restated` on `pin_question`, by `sameQuestion`, so a reason after `not-in-run` is shown, made where the queue's row is shaped, `reviewQueueItem.ts`), and the card says the run
 was asked to look again and still says what the curator answered over, rather than "says something
 else" over the very words they answered. Every run tallies what it said of the pins it read (`progress.pins`: asked about
 again, still asked from an earlier run, agreed with, left as the curator answered) and closes its line with it. A

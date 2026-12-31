@@ -67,7 +67,7 @@ const config = { sourceId: 0, recomputesMembership: true, logPrefix: '[fixture]'
 const run = (refusals: { externalId: string; why: AdmissionWhy }[], admitted: string[]) => questionPins(
   { ...config, sourceId },
   { logId: syncLogId, dryRun: false } as SyncProgress,
-  refusals, admitted, { swept: false, skipReason: null },
+  refusals, admitted, { swept: false, skipReason: null, reasons: new Map() },
 );
 
 async function membership() {
@@ -173,7 +173,7 @@ describe("a run's question about a curator's admission pin (#1367)", () => {
 describe("a run started to ask again about the source's pins (#1370)", () => {
   const runWith = async (refusals: { externalId: string; why: AdmissionWhy }[], admitted: string[], askAll: boolean) => {
     const progress = { logId: syncLogId, dryRun: false } as SyncProgress;
-    await questionPins({ ...config, sourceId }, progress, refusals, admitted, { swept: false, skipReason: null }, [], askAll);
+    await questionPins({ ...config, sourceId }, progress, refusals, admitted, { swept: false, skipReason: null, reasons: new Map() }, [], askAll);
     return progress.pins;
   };
 
@@ -200,6 +200,15 @@ describe("a run started to ask again about the source's pins (#1370)", () => {
     // Once the rule comes round to the curator, the question closes as any does.
     expect(await runWith([], [QID], false)).toEqual({ asked: 0, waiting: 0, agreed: 1, standing: 0 });
     expect((await membership()).admission_question_verdict).toBeNull();
+  });
+
+  it('keeps it, and its reason, through a run that could not tell (#3887)', async () => {
+    const refused = (reason: AdmissionWhy, askAll = false) => runWith([{ externalId: QID, why: reason }], [], askAll);
+    await refused(ANSWERED, true);
+    for (const said of [why('not-in-run'), ANSWERED]) {
+      expect(await refused(said)).toEqual({ asked: 0, waiting: 1, agreed: 0, standing: 0 });
+      expect((await membership()).admission_question_why).toEqual(ANSWERED);
+    }
   });
 
   it('closes a question an ordinary run raised once a run says the answered words again', async () => {
