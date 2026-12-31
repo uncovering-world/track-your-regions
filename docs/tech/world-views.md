@@ -1,6 +1,6 @@
 # World Views - Region Organization
 
-This document describes the World Views feature that allows users to create 
+This document describes the World Views feature that allows admins to create 
 custom regional organizations beyond the standard GADM (Global Administrative 
 Areas) hierarchy.
 
@@ -10,7 +10,7 @@ Areas) hierarchy.
 |------|-------------|---------|
 | **Administrative Division** | Official geographic boundary from GADM | Germany, Bavaria, Munich |
 | **World View** | A custom hierarchy for organizing regions | "Geographic Regions", "My Travel Map" |
-| **Region** | A user-defined grouping within a World View | "Europe", "Baltic States", "Nordic Countries" |
+| **Region** | An admin-defined grouping within a World View | "Europe", "Baltic States", "Nordic Countries" |
 
 ### Code Mapping (Migration Complete)
 
@@ -35,7 +35,7 @@ The following table shows the completed migration from legacy naming to current 
 
 While GADM provides a standardized administrative hierarchy (Country → State → 
 District), real-world use cases often require custom groupings. The World Views 
-feature allows users to:
+feature allows admins to:
 
 - Create custom World Views with their own regional organizations
 - Combine multiple administrative divisions into logical regions
