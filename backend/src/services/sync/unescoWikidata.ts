@@ -31,7 +31,7 @@ import { numbersNotBelieved } from './componentNumbers.js';
 import { nameMatch, nameWords } from './nameMatch.js';
 import { parseWktPoint, sayWait, sparqlQuery, type SparqlBinding, type WaitBudget } from './wikidataUtils.js';
 import type { StatedValues } from './heldValues.js';
-import type { SyncProgress } from './types.js';
+import type { OldMeridianReading, SyncProgress } from './types.js';
 
 const LOG_PREFIX = '[UNESCO Sync]';
 
@@ -565,6 +565,8 @@ export interface ListedComponent {
   name: string | null;
   lon: number;
   lat: number;
+  /** What the list gives, where the run read the line from an old meridian (`oldMeridians.ts`). */
+  oldMeridian?: OldMeridianReading;
   /** The line's position in the list, which its record holds (`listing_ordinal`). */
   ordinal?: number;
   /** The items refused for the line's component, or taken back from it (`componentItemRefusal.ts`). */
@@ -657,7 +659,7 @@ export function resolveComponents(index: WorldHeritageIndex, site: string, lines
     return { line, key, found, one, refused: one !== null && (line.refused?.includes(one.item) ?? false) };
   });
   const without = numbersNotBelieved(stated.map(({ line, one, refused }) => ({
-    name: line.name, lon: line.lon, lat: line.lat, item: one, refused,
+    name: line.name, lon: line.lon, lat: line.lat, publishedLon: line.oldMeridian?.publishedLon, item: one, refused,
   })));
   const items = stated.map(({ key, one }, i) => ({ ...key, item: one && !without.has(i) ? one.item : null }));
   const several = new Map(stated.filter(({ found }) => found.length > 1).map(({ key, found }) => [key.ref, found.map(one => one.item)]));

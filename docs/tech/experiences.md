@@ -3962,7 +3962,8 @@ one, and a nearer before a farther. A record keeps its id, and with it its part,
 and every answer keyed on it, whatever the list renumbers or moves.
 
 **What the list says of a line is its record's view**, written every run: the name (read as
-below), the coordinate, how roughly the coordinate places it (`reported_location_rough`, #1853)
+below), the coordinate, how roughly the coordinate places it (`reported_location_rough`, #1853), what the
+list gave where the run read it from an old meridian (ADR-0360),
 and the line's position (`listing_ordinal`). A part stands where `place_stands_at()` puts its
 record's coordinate (ADR-0244, § A serial site's parts' outlines): on the OpenStreetMap object
 naming it by its reference or its site's number and its item too, or on an outline of its own within 500 m, so Panagia
@@ -13948,6 +13949,20 @@ site. The pass's
 closing line counts what it recorded and the candidates it left. Measured on the
 development catalogue on 2026-10-22: 151 of 566 open candidates were exact and every one met the
 conditions; curators had accepted every exact candidate they answered.
+
+**A longitude the list counts from an old meridian is read from Greenwich** (ADR-0360). UNESCO gives
+the shelters of Aldeaquemada (874-105 to 874-129) their distance from the meridian of Madrid, which
+put them in the sea off Alicante. Before anything reads a site's lines, the run reads such a line again
+(`fromGreenwich`, `oldMeridians.ts`): a line off the base layer's land (`groundOfPoints`,
+`db/countriesOfPoints.ts`) that, counted from the old meridian of the country its neighbours in the
+list stand in, falls within 15 km of one of them, where three lines of the site or more answer alike.
+The record keeps the meridian and the longitude the list gives (`reported_meridian`,
+`published_longitude`), both NULL everywhere else. The object's own read sends them as `old_meridian`
+while the pin stands on that reading, and the Curate dialog says them in the place's Location field
+and on its row in the site's list (`CurationPlaces.tsx`). Where a gated source's move to
+that reading waits for a curator, they are kept and not shown until the move is published. Lines read from Wikidata are never converted.
+An item's number is believed by its distance from either reading of the line (`componentNumbers.ts`). An item that repeats the list's number is no hint of where the component
+stands (`pointHints.ts`).
 
 **A component the list placed only roughly is recorded as approximate** (#1853). The World Heritage
 run records on each line's record, beside the coordinate the list gave it, why that coordinate only

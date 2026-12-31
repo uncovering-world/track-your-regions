@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../../db/index.js';
-import { countriesOfPoints } from '../../../db/countriesOfPoints.js';
+import { countriesOfPoints, groundOfPoints } from '../../../db/countriesOfPoints.js';
 import type { MarkerAddress } from './address.js';
 import { addressesOf, replaceMarkerAddresses } from './addressStore.js';
 
@@ -60,6 +60,13 @@ describe('the addresses the run reads', () => {
   it('says none where only a region above the leaves holds the point, though it was a leaf and keeps its country', async () => {
     await pool.query("UPDATE regions SET is_leaf = false WHERE name = 'IE' AND world_view_id = (SELECT id FROM world_views WHERE name = $1)", [VIEW]);
     expect(await countriesOfPoints([DUBLIN, VIENNA])).toEqual([null, 'AT']);
+  });
+
+  it('tells a leaf of no one country from the sea', async () => {
+    await pool.query("DELETE FROM attributions WHERE region_id IN (SELECT r.id FROM regions r JOIN world_views v ON v.id = r.world_view_id WHERE r.name = 'IE' AND v.name = $1)", [VIEW]);
+    expect(await groundOfPoints([DUBLIN, AT_SEA, VIENNA])).toEqual([
+      { onLand: true, country: null }, { onLand: false, country: null }, { onLand: true, country: 'AT' },
+    ]);
   });
 
   it('writes each as its country does, with the day the map was current to', async () => {
