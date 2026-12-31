@@ -8222,6 +8222,15 @@ ADR-0232 decision 2), as a bridge's line is:
   also its World Heritage zone. A square whose item only a zone, a district or a building carries
   holds no outline and stays a pin: Dupont Circle, whose item is on its neighbourhood of 128 ha.
 
+**A border broken on OpenStreetMap keeps the outline read before** (#3875). When an edit leaves a gap
+in a relation's ring, the layer still holds the relation, but with no shape: Virunga's boundary,
+relation 404784, after the edits of 29 and 30 December 2026. A site, a square, a place mapped away
+from its point or a part of a serial site then keeps its outline and its pin, whole, and every build
+names it in its notes until the border closes again (`stillDrawnSql`, `db/recordGeometryWriter.ts`).
+Whatever else is read meanwhile does not replace it: what is left of an outline joined from several
+objects, or a lesser one the rules below would fall back to. A relation that is deleted or is an
+area no longer, and a record its kind refuses, still lose the outline.
+
 Only area geometry is an outline, never a hull (ADR-0233): a closed way, or a multipolygon or
 boundary relation. Museum Island's is its own way 330840129 (`ref:whc=896`), not Berlin's
 monument ensemble, relation 7392626. A site relation groups objects and draws nothing itself, so
@@ -8278,7 +8287,8 @@ and at most 10 km from the record's point (`NAMED_AWAY_M`, `NAMED_REACH_M`) and 
 place's name, and holds it on that record; the paragraph above then puts the place on it. Neamț
 Monastery's walls stand 0.9 km from Wikidata's coordinate. It takes nothing where any object of the item, a
 bare point too, lies within 250 m of the record's point; where the layer holds a way or a relation of the
-item only as a point (a group, a route, an open line), since it may reach nearer; where a curator set the
+item only as a point (a group, a route, an open line), since it may reach nearer; where a relation of the
+item is broken for now and has no shape (`brokenBesideSql`), save for the object the record is drawn by already; where a curator set the
 coordinate, chose the source that gives it or kept the one the place held; where a source that draws its own places or the place's World
 Heritage site gives an outline; nor from an administrative boundary. Past 10 km an item is as often on another place's object: a Carlton House in Boston carries the
 item of the London palace. Three more cases take nothing, since the item stands on a neighbour there. The

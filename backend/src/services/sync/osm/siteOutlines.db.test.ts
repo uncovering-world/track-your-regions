@@ -128,6 +128,99 @@ describe("a site's and a square's outline from the layer (ADR-0232 decision 2)",
     expect((await outlines()).find(row => row.experience_id === GROUPED)).toBeUndefined();
   });
 
+  describe('while the relation that draws it is broken on OpenStreetMap (#3875)', () => {
+    /** The next build's layer: the relation as osm2pgsql leaves one whose ring has a gap, in the layer with no shape. */
+    const breakIt = (id: number) => pool.query("UPDATE osm_objects SET geom = NULL WHERE osm_type = 'R' AND osm_id = $1", [id]);
+    const NEXT = new Date('2026-12-07T00:00:00Z');
+    /** What the place shows of its ground: its pin and its outline, as the record's view gives them. */
+    const ground = async (id: number) => (await pool.query<{ pin: string; boundary: string | null }>(
+      'SELECT ST_AsText(pin) AS pin, ST_AsText(boundary) AS boundary FROM experiences WHERE id = $1', [id],
+    )).rows[0];
+    /** A park drawn as Virunga is, by a boundary relation under the site's number, and that number's other areas gone. */
+    const asAPark = async (tags: Record<string, string> = {}) => {
+      await pool.query('DELETE FROM osm_objects WHERE osm_id IN (98500001, 98500002)');
+      await object('R', 98500009, { type: 'boundary', boundary: 'national_park', 'ref:whc': '9850', ...tags }, square(77.1, 28.4, 0.2));
+    };
+
+    it('keeps the outline and the pin, says which place, and takes the new border once it is whole', async () => {
+      await asAPark();
+      await writeSiteOutlines(AT);
+      const before = await ground(SITE);
+      expect(before.boundary).not.toBeNull();
+
+      await breakIt(98500009);
+      const written = await writeSiteOutlines(NEXT);
+      expect(written.changed).not.toContain(SITE);
+      expect(written.broken).toEqual([`Outline fixture ${SITE} (${SITE})`]);
+      expect(await ground(SITE)).toEqual(before);
+      // Named again by every build until the border is whole.
+      expect((await writeSiteOutlines(NEXT)).broken).toEqual([`Outline fixture ${SITE} (${SITE})`]);
+
+      await pool.query('UPDATE osm_objects SET geom = ST_GeomFromText($1, 4326) WHERE osm_id = 98500009', [square(77.1, 28.4, 0.3)]);
+      const whole = await writeSiteOutlines(NEXT);
+      expect(whole.changed).toContain(SITE);
+      expect(whole.broken).toEqual([]);
+      expect(await ground(SITE)).not.toEqual(before);
+    });
+
+    it('takes the outline away when the relation is deleted, or is an area no longer', async () => {
+      await asAPark();
+      await writeSiteOutlines(AT);
+      await pool.query("UPDATE osm_objects SET geom = NULL, tags = tags || '{\"type\": \"route\"}' WHERE osm_id = 98500009");
+      expect((await writeSiteOutlines(NEXT)).changed).toContain(SITE);
+      expect((await ground(SITE)).boundary).toBeNull();
+
+      await pool.query('DELETE FROM osm_objects WHERE osm_id = 98500009');
+      await asAPark();
+      await writeSiteOutlines(AT);
+      await pool.query('DELETE FROM osm_objects WHERE osm_id = 98500009');
+      const written = await writeSiteOutlines(NEXT);
+      expect(written.changed).toContain(SITE);
+      expect(written.broken).toEqual([]);
+      expect((await ground(SITE)).boundary).toBeNull();
+    });
+
+    it('keeps the whole of an outline joined from several areas, one of them broken', async () => {
+      await object('R', 98500009, { type: 'multipolygon', 'ref:whc': '9850' }, square(77.1, 28.4, 0.02));
+      await writeSiteOutlines(AT);
+      const before = await ground(SITE);
+      await breakIt(98500009);
+      expect((await writeSiteOutlines(NEXT)).broken).toEqual([`Outline fixture ${SITE} (${SITE})`]);
+      expect(await ground(SITE)).toEqual(before);
+    });
+
+    it("does not fall back to the areas of its site relation, which the park's own boundary outranks", async () => {
+      await asAPark();
+      await object('R', 98500010, { type: 'site', 'ref:whc': '9850' }, 'GEOMETRYCOLLECTION(LINESTRING(77.1 28.4, 77.2 28.4))');
+      await object('W', 98500011, { building: 'yes' }, square(77.15, 28.45, 0.001));
+      await pool.query("UPDATE osm_objects SET site_relations = '{relation/98500010}' WHERE osm_id = 98500011");
+      await writeSiteOutlines(AT);
+      const before = await ground(SITE);
+      expect((await outlines()).find(row => row.experience_id === SITE)?.object_refs).toEqual(['relation/98500009']);
+
+      await breakIt(98500009);
+      const written = await writeSiteOutlines(NEXT);
+      expect(written.changed).not.toContain(SITE);
+      expect(written.broken).toEqual([`Outline fixture ${SITE} (${SITE})`]);
+      expect(await ground(SITE)).toEqual(before);
+
+      // The boundary deleted, the site's own rule decides again.
+      await pool.query('DELETE FROM osm_objects WHERE osm_id = 98500009');
+      expect((await writeSiteOutlines(NEXT)).changed).toContain(SITE);
+      expect((await outlines()).find(row => row.experience_id === SITE)?.object_refs).toEqual(['way/98500011']);
+    });
+
+    it('does not keep the outline of a square its kind refuses', async () => {
+      await writeSiteOutlines(AT);
+      await breakIt(98500005);
+      expect((await writeSiteOutlines(NEXT)).broken).toEqual([`Outline fixture ${SQUARE} (${SQUARE})`]);
+      await pool.query("UPDATE source_records SET admission = 'refused' WHERE experience_id = $1", [SQUARE]);
+      const written = await writeSiteOutlines(NEXT);
+      expect(written.changed).toContain(SQUARE);
+      expect(written.broken).toEqual([]);
+    });
+  });
+
   it("reads a square's own area near its point, not an area of its item in another city", async () => {
     await writeSiteOutlines(AT);
     const kept = await pool.query<{ near: boolean }>(

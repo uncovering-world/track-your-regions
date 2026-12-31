@@ -9,7 +9,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('../../../db/index.js', () => ({ pool: { query: vi.fn() }, inTransaction: vi.fn() }));
 vi.mock('../../../db/recordGeometryWriter.js', async (importOriginal) => ({
   ...await importOriginal<typeof import('../../../db/recordGeometryWriter.js')>(),
-  writeRecordViews: vi.fn(async () => ({ changed: [], held: 0 })),
+  writeRecordViews: vi.fn(async () => ({ changed: [], held: 0, broken: [] })),
 }));
 vi.mock('../../dumps/osm/layerTables.js', () => ({ layerState: vi.fn() }));
 
@@ -120,8 +120,8 @@ describe('a read kept to some places', () => {
 
   it('keeps every pass of the parts\' read to the places', async () => {
     query.mockResolvedValue({ rows: [] });
-    views.mockResolvedValueOnce({ changed: [2914], held: 7 }).mockResolvedValueOnce({ changed: [], held: 7 });
-    expect(await readPartOutlines(AT, [2914])).toEqual({ held: 7, changed: [2914] });
+    views.mockResolvedValueOnce({ changed: [2914], held: 7, broken: [] }).mockResolvedValueOnce({ changed: [], held: 7, broken: [] });
+    expect(await readPartOutlines(AT, [2914])).toEqual({ held: 7, changed: [2914], broken: [] });
     expect(views).toHaveBeenCalledTimes(2);
     for (const [, write] of views.mock.calls) expect(write.params).toEqual([[2914]]);
     for (const [, params] of query.mock.calls) expect(params).toContainEqual([2914]);
@@ -147,9 +147,9 @@ describe('the read of the moved places\' outlines', () => {
     vi.mocked(layerState).mockResolvedValue({ buildId: 12, currentTo: AT, drawn: null, selection: null, streets: null });
     query.mockResolvedValueOnce({ rowCount: 1, rows: [{}] });
     // The site and square read, then the parts' two passes, each followed.
-    views.mockResolvedValueOnce({ changed: [4100], held: 1 })
-      .mockResolvedValueOnce({ changed: [2914], held: 7 })
-      .mockResolvedValueOnce({ changed: [], held: 7 });
+    views.mockResolvedValueOnce({ changed: [4100], held: 1, broken: [] })
+      .mockResolvedValueOnce({ changed: [2914], held: 7, broken: [] })
+      .mockResolvedValueOnce({ changed: [], held: 7, broken: [] });
     query.mockResolvedValueOnce({ rows: [{ whole_id: 2908, parts: [2914] }] });
     // The objects the layer holds as points: none.
     query.mockResolvedValue({ rows: [] });
@@ -169,11 +169,11 @@ describe('the read of the moved places\' outlines', () => {
     vi.mocked(layerState).mockResolvedValue({ buildId: 12, currentTo: AT, drawn: null, selection: null, streets: null });
     query.mockResolvedValue({ rowCount: 1, rows: [] });
     // No outline changes; the bridge read then the street read each change one line.
-    views.mockResolvedValueOnce({ changed: [], held: 0 })
-      .mockResolvedValueOnce({ changed: [], held: 0 })
-      .mockResolvedValueOnce({ changed: [], held: 0 })
-      .mockResolvedValueOnce({ changed: [5200], held: 1 })
-      .mockResolvedValueOnce({ changed: [5100], held: 1 });
+    views.mockResolvedValueOnce({ changed: [], held: 0, broken: [] })
+      .mockResolvedValueOnce({ changed: [], held: 0, broken: [] })
+      .mockResolvedValueOnce({ changed: [], held: 0, broken: [] })
+      .mockResolvedValueOnce({ changed: [5200], held: 1, broken: [] })
+      .mockResolvedValueOnce({ changed: [5100], held: 1, broken: [] });
 
     expect(await readPlacesOutlines([5100, 5200], SILENT)).toEqual({ sites: [], parts: [], lines: [5100, 5200], waiting: [] });
   });
@@ -181,8 +181,8 @@ describe('the read of the moved places\' outlines', () => {
   it('names a place that took its own object away from its point', async () => {
     vi.mocked(layerState).mockResolvedValue({ buildId: 12, currentTo: AT, drawn: null, selection: null, streets: null });
     query.mockResolvedValue({ rowCount: 1, rows: [] });
-    for (let n = 0; n < 5; n += 1) views.mockResolvedValueOnce({ changed: [], held: 0 });
-    views.mockResolvedValueOnce({ changed: [13964], held: 1 });
+    for (let n = 0; n < 5; n += 1) views.mockResolvedValueOnce({ changed: [], held: 0, broken: [] });
+    views.mockResolvedValueOnce({ changed: [13964], held: 1, broken: [] });
 
     expect(await readPlacesOutlines([13964], SILENT)).toEqual({ sites: [13964], parts: [], lines: [], waiting: [] });
   });

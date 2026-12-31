@@ -61,6 +61,11 @@ function openSql(m: string, e: string): string {
                        AND (other.source_id IN (${DRAWN_SOURCES}) OR other.kind_id IS NULL))`;
 }
 
+/** The place `e` of the record `m` takes the outline of its object where that stands away from its point. */
+function takesOutlineSql(m: string, e: string): string {
+  return `${undrawnSql(m)} AND ${membershipAdmittedInKindSql(m)} AND ${openSql(m, e)} AND ${placeStandsSql(e, TODAY)}`;
+}
+
 /** The object `o`, `metres` from its record's point, is taken for the outline of the place: its own object, and away from the point. */
 function awaySql(o: string): string {
   const administrative = administrativeTagsSql(`${o}.tags`);
@@ -75,6 +80,18 @@ function awaySql(o: string): string {
  */
 function unmeasuredSql(o: string): string {
   return `(${o}.osm_type <> 'N' AND ST_Dimension(${o}.geom) = 0)`;
+}
+
+/**
+ * The object `near` has no shape at all, a relation whose ring is broken for
+ * now (#3875), so how near it comes is not known either; and the record does
+ * not hold the outline of the object `a` already, which nothing that breaks
+ * beside it takes away.
+ */
+function brokenBesideSql(near: string, a: string): string {
+  return `(${near}.geom IS NULL AND NOT EXISTS (
+    SELECT 1 FROM record_geometries g
+     WHERE g.record_id = ${a}.record_id AND g.role = 'outline' AND ${objectRefSql(a)} = ANY (g.object_refs)))`;
 }
 
 /**
@@ -130,8 +147,7 @@ function namedOutlinesSql(scope: string): string {
     SELECT m.id AS record_id, m.experience_id, m.external_id AS item,
            COALESCE(m.accepted_location, m.reported_location) AS point
       FROM ${MEMBERSHIPS} m JOIN experiences e ON e.id = m.experience_id
-     WHERE ${undrawnSql('m')} AND ${membershipAdmittedInKindSql('m')} AND ${openSql('m', 'e')}
-       AND ${placeStandsSql('e', TODAY)} AND ${scope}),
+     WHERE ${takesOutlineSql('m', 'e')} AND ${scope}),
   objects AS MATERIALIZED (
     SELECT records.record_id, records.experience_id, records.point, o.osm_type, o.osm_id, o.geom, o.tags,
            ST_Distance(o.geom::geography, records.point::geography) AS metres
@@ -141,7 +157,8 @@ function namedOutlinesSql(scope: string): string {
     SELECT a.*, names_of_place(a.experience_id) AS names, ${bareNamesSql('a.experience_id')} AS bare_names FROM objects a
      WHERE ${awaySql('a')}
        AND NOT EXISTS (SELECT 1 FROM objects near
-                        WHERE near.record_id = a.record_id AND (near.metres <= ${NAMED_AWAY_M} OR ${unmeasuredSql('near')})))
+                        WHERE near.record_id = a.record_id AND (near.metres <= ${NAMED_AWAY_M} OR ${unmeasuredSql('near')}
+                               OR ${brokenBesideSql('near', 'a')})))
   SELECT DISTINCT ON (a.record_id) a.record_id, a.geom, ARRAY[${objectRefSql('a')}] AS object_refs,
          NULL::text AS tag_read, osm_object_names(a.tags) AS object_names
     FROM away a
@@ -151,7 +168,8 @@ function namedOutlinesSql(scope: string): string {
 
 /**
  * Write the outline of every such place the layer in place draws, current to
- * `layerInstant`, and take away the ones it no longer gives. Answers the places
+ * `layerInstant`, and take away the ones it no longer gives, save one whose
+ * relation is broken for now (#3875). Answers the places
  * whose outline changed. With `places`, only the records of those places are
  * read and written.
  */
@@ -161,6 +179,7 @@ export function writeNamedOutlines(layerInstant: Date, places?: readonly number[
     viewsSql: namedOutlinesSql(places ? placesScopeSql('m', 1) : 'TRUE'),
     ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r
                 WHERE ${undrawnSql('r')} AND NOT ${refusedKeepsGroundSql('r')} AND ${places ? placesScopeSql('r', 1) : 'TRUE'}`,
+    stillDrawnSql: `SELECT r.id FROM ${MEMBERSHIPS} r JOIN experiences e ON e.id = r.experience_id WHERE ${takesOutlineSql('r', 'e')}`,
     params: places ? [[...places]] : [],
     door: 'local',
     readAt: layerInstant,
