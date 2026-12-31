@@ -5,7 +5,14 @@
  */
 
 import { groupParts } from '../../utils/partGroups';
-import { CARD_BROWSE_THRESHOLD } from './CardLocationList';
+
+/**
+ * Above this many places a card offers a search, a "with a photo" filter and
+ * groups for the places outside the region (#1271): Prehistoric Pile Dwellings
+ * around the Alps lists 111, and a flat list of 109 outside Aargau is a list
+ * nobody reads. At ten or fewer, the list is already all of it.
+ */
+export const CARD_BROWSE_THRESHOLD = 10;
 
 export interface PointSteps {
   ids: readonly number[];

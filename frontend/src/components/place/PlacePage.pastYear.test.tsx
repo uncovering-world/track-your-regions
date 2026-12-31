@@ -4,13 +4,16 @@
  * Colònia Güell and three more joined it in 2005.
  */
 
-import { describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { Experience, ExperienceLocation } from '../../api/experiences';
 import { HoverProvider } from '../../hooks/useHoverContext';
 import { PlacePage } from './PlacePage';
+import { partsCode } from './partsCode';
+
+beforeAll(() => partsCode.ask());
 
 const CASA_MILA = 6509;
 const CHURCH = 6510;

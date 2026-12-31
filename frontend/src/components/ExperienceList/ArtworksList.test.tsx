@@ -600,14 +600,15 @@ describe('the works that left (#2622)', () => {
     { ...work({ id: 12, name: 'The Storm on the Sea of Galilee', artists: ['Rembrandt'], treasure_type: 'painting' }), left: { ending: 'lost' as const, until: theft, tickable: true } },
   ];
 
-  it('folds them under "No longer here (2)" after the works, and opens them with their marks', () => {
+  it('folds them under "No longer here (2)" after the works, and opens them with their marks', async () => {
     signedIn = true;
     render(<ArtworksList contents={[work()]} total={1} noLonger={gone} experienceId={7} />);
     const fold = screen.getByRole('button', { name: /No longer here \(2\)/ });
     expect(fold).toHaveAttribute('aria-expanded', 'false');
     expect(screen.queryByText('The Concert')).not.toBeInTheDocument();
     fireEvent.click(fold);
-    expect(screen.getByText('The Concert')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Loading these works…');
+    expect(await screen.findByText('The Concert')).toBeInTheDocument();
     expect(screen.getAllByText('Missing since 1990')).toHaveLength(2);
     // A traveller who stood before it in 1985 may still say so.
     expect(screen.getByRole('checkbox', { name: 'Mark The Concert as seen' })).toBeInTheDocument();
@@ -628,13 +629,13 @@ describe('the works that left (#2622)', () => {
     }
   });
 
-  it('says why a work that left before 1900 cannot be ticked, on hover and on keyboard focus', () => {
+  it('says why a work that left before 1900 cannot be ticked, on hover and on keyboard focus', async () => {
     signedIn = true;
     try {
       const old = [{ ...gone[0], left: { ending: 'moved' as const, until: { year: 1897, month: null, day: null, span: null, circa: false }, tickable: false } }];
       render(<ArtworksList contents={[work()]} total={1} noLonger={old} experienceId={7} />);
       fireEvent.click(screen.getByRole('button', { name: /No longer here \(1\)/ }));
-      const reason = screen.getByRole('img', { name: 'No visit can be recorded before 1900.' });
+      const reason = await screen.findByRole('img', { name: 'No visit can be recorded before 1900.' });
       expect(reason).toHaveAttribute('tabindex', '0');
       expect(screen.queryByRole('checkbox', { name: /Mark The Concert/ })).not.toBeInTheDocument();
     } finally {
@@ -642,7 +643,7 @@ describe('the works that left (#2622)', () => {
     }
   });
 
-  it('shows the tick of a work seen elsewhere that left before 1900, to be taken back', () => {
+  it('shows the tick of a work seen elsewhere that left before 1900, to be taken back', async () => {
     // Ticked at the venue it went to: this list shows the tick, not the floor.
     signedIn = true;
     viewed.add(11);
@@ -650,7 +651,7 @@ describe('the works that left (#2622)', () => {
       const old = [{ ...gone[0], left: { ending: 'moved' as const, until: { year: 1897, month: null, day: null, span: null, circa: false }, tickable: false } }];
       render(<ArtworksList contents={[work()]} total={1} noLonger={old} experienceId={7} />);
       fireEvent.click(screen.getByRole('button', { name: /No longer here \(1\)/ }));
-      expect(screen.getByRole('checkbox', { name: 'Mark The Concert as not seen' })).toBeChecked();
+      expect(await screen.findByRole('checkbox', { name: 'Mark The Concert as not seen' })).toBeChecked();
       expect(screen.queryByRole('img', { name: 'No visit can be recorded before 1900.' })).not.toBeInTheDocument();
     } finally {
       signedIn = false;

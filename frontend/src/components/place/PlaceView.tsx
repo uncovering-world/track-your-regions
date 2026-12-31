@@ -6,6 +6,7 @@ import { useNavigation } from '../../hooks/useNavigation';
 import { lazyChunk } from '../../utils/lazyChunk';
 import { ChunkBoundary } from '../shared/ChunkBoundary';
 import { LazyVisitRemovedLine } from '../shared/lazyVisitTrips';
+import { partsCode } from './partsCode';
 import { fetchOpenPlace, openPlaceHere } from './placePageAhead';
 
 const LazyOpenPlace = lazyChunk(fetchOpenPlace);
@@ -20,6 +21,10 @@ export function PlaceView() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [OpenPlace] = useState(() => openPlaceHere() ?? LazyOpenPlace);
   const place = selectedExperienceId === null ? undefined : getExperienceById(selectedExperienceId);
+
+  // Beside the page's own code, not after it.
+  const asksForParts = selectedPointId !== null || place?.has_parts === true;
+  useEffect(() => { if (asksForParts) partsCode.ask(); }, [asksForParts]);
 
   // Another place, or one part of it, is read from its top.
   useEffect(() => { scrollRef.current?.scrollTo({ top: 0 }); }, [selectedExperienceId, selectedPointId]);
