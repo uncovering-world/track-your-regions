@@ -32,7 +32,7 @@ beforeEach(() => {
   vi.mocked(pointOnlyStreetObjects).mockReset().mockResolvedValue([]);
   vi.mocked(pointOnlySquareObjects).mockReset().mockResolvedValue([]);
   for (const write of [writeLiveLines, writeLiveStreetLines, writeLiveSquareOutlines]) {
-    vi.mocked(write).mockReset().mockResolvedValue({ changed: [], held: 0 });
+    vi.mocked(write).mockReset().mockResolvedValue({ changed: [], held: 0, broken: [] });
   }
   vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 });
@@ -48,9 +48,9 @@ describe('the live read of what the layer was not cut for', () => {
     vi.mocked(pointOnlyLineObjects).mockResolvedValue([way(1, 10)]);
     vi.mocked(pointOnlyStreetObjects).mockResolvedValue([way(2, 20), way(3, 20)]);
     vi.mocked(pointOnlySquareObjects).mockResolvedValue([way(4, 30)]);
-    vi.mocked(writeLiveLines).mockResolvedValue({ changed: [1010], held: 1 });
-    vi.mocked(writeLiveStreetLines).mockResolvedValue({ changed: [1020], held: 1 });
-    vi.mocked(writeLiveSquareOutlines).mockResolvedValue({ changed: [1030], held: 1 });
+    vi.mocked(writeLiveLines).mockResolvedValue({ changed: [1010], held: 1, broken: [] });
+    vi.mocked(writeLiveStreetLines).mockResolvedValue({ changed: [1020], held: 1, broken: [] });
+    vi.mocked(writeLiveSquareOutlines).mockResolvedValue({ changed: [1030], held: 1, broken: [] });
     const send = answering();
     expect(await readLiveOutlines([1010, 1020, 1030], { send }, 0)).toEqual({ squares: [1030], lines: [1010, 1020], waiting: [] });
     expect(send).toHaveBeenCalledTimes(1);

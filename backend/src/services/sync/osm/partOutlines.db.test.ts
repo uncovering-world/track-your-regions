@@ -276,6 +276,23 @@ describe('a serial site holds no outline, each of its parts holds its own (ADR-0
     expect((await outlineOf(LIEBFRAU))?.object_refs).toEqual(['way/96500012']);
   });
 
+  it('leaves a part on its own outline while that relation is broken on OpenStreetMap, and not once the site is refused (#3875)', async () => {
+    await pool.query("UPDATE osm_objects SET osm_type = 'R', tags = tags || '{\"type\": \"multipolygon\"}' WHERE osm_id = 96500001");
+    await readPartOutlines(AT);
+    const before = await outlineOf(WEISSE);
+    expect(before?.object_refs).toEqual(['relation/96500001']);
+    await pool.query('UPDATE osm_objects SET geom = NULL WHERE osm_id = 96500001');
+
+    const broken = await readPartOutlines(AT);
+
+    expect(broken.broken).toEqual([`Part fixture ${WEISSE} (${WEISSE})`]);
+    expect(broken.changed).not.toContain(WEISSE);
+    expect(await outlineOf(WEISSE)).toEqual(before);
+    await pool.query(`UPDATE source_records SET admission = 'refused' WHERE experience_id = $1`, [BERLIN]);
+    expect((await readPartOutlines(AT)).broken).toEqual([]);
+    expect(await outlineOf(WEISSE)).toBeUndefined();
+  });
+
   it('gives no part an outline over three times its site\'s inscribed area', async () => {
     await pool.query(
       `UPDATE record_heritage_inscriptions SET area_ha = 0.1

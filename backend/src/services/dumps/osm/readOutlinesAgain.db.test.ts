@@ -106,6 +106,20 @@ describe("the layer's outlines read again, cutting nothing (#3293)", () => {
     ]);
   });
 
+  it('names in a note the places whose border is broken on OpenStreetMap, at every read (#3875)', async () => {
+    await pool.query(`UPDATE osm_objects SET osm_type = 'R', tags = tags || '{"type": "boundary"}' WHERE osm_id = $1`, [AREA]);
+    await readOutlinesAgain(options());
+    await pool.query('UPDATE osm_objects SET geom = NULL WHERE osm_id = $1', [AREA]);
+    for (let read = 0; read < 2; read += 1) {
+      const notes: string[] = [];
+      await readOutlinesAgain({ ...options(), onNote: note => notes.push(note) });
+      expect(notes).toEqual([
+        `the outline read before is kept where the border is broken on OpenStreetMap now: Outline fixture site (${SITE})`,
+      ]);
+    }
+    expect(await outline()).toEqual([{ object_refs: [`relation/${AREA}`], read_at: AT }]);
+  });
+
   it('reads nothing over a layer that holds no object, and takes no outline away', async () => {
     await readOutlinesAgain(options());
     await pool.query('TRUNCATE osm_objects');

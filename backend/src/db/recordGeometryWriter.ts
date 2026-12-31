@@ -23,7 +23,9 @@
  * curator's claim on its outline or line, which keeps it and marks it missing
  * (ADR-0146 decision 4); a view the place shows under such a claim never has
  * its geometry rewritten either, only the tags and the names the source reads
- * it by now (`tag_read`, `object_names`). Which view a place shows, and the copy of it in
+ * it by now (`tag_read`, `object_names`). A view read from a relation
+ * OpenStreetMap holds broken for now stands too, where the writer says which
+ * records it would still draw (`stillDrawnSql`, #3875). Which view a place shows, and the copy of it in
  * `experiences.boundary` and `path`, follow by trigger (`place_ground_views()`,
  * `db/init/08-ground.sql`).
  *
@@ -81,6 +83,21 @@ export interface ViewsWritten {
   changed: number[];
   /** How many records hold a view of the role once it is written. */
   held: number;
+  /** The places keeping the outline read before, since the relation that draws it is broken now, by name and id. */
+  broken: string[];
+}
+
+/**
+ * One of the objects `refs` a view was read from is an area relation the layer
+ * holds without a shape: osm2pgsql could not join its members into a ring, as
+ * when an edit leaves a gap in a park's border (Virunga's relation 404784 on
+ * 2026-12-30). A relation deleted, or no longer an area by its tags, is not.
+ */
+function holdsBrokenAreaSql(refs: string): string {
+  return `EXISTS (SELECT 1 FROM unnest(${refs}) ref
+                    JOIN osm_objects o ON o.osm_type = 'R'
+                     AND o.osm_id = CASE WHEN ref LIKE 'relation/%' THEN split_part(ref, '/', 2)::bigint END
+                   WHERE o.geom IS NULL AND o.tags->>'type' IN ('multipolygon', 'boundary'))`;
 }
 
 /**
@@ -91,15 +108,27 @@ export interface ViewsWritten {
  * objects are called, `osm_object_names()`, or NULL). `ownedSql` yields the `record_id` of every record whose
  * view of `role` this write decides, those the source reads now among them.
  * Both read the parameters `params`; the writer adds its own after them.
+ *
+ * `stillDrawnSql`, of a writer that reads the layer, yields the `record_id` of
+ * the records that would hold an outline if their object had its shape. Such a
+ * record keeps the view it holds while a relation it was read from is broken,
+ * whatever else the source reads meanwhile: that is what is left of an outline
+ * joined from several objects, or an object the reader falls back to, as from
+ * a park's boundary to the buildings of its site relation. Only a read of every
+ * object the view was read from replaces it. A record left out, one its kind
+ * refuses for instance, loses its view as ever.
  */
 export async function writeRecordViews(
   query: Queryable,
-  write: { role: ViewRole; viewsSql: string; ownedSql: string; params: unknown[]; door: Exclude<ViewDoor, 'commons'>; readAt: Date | string },
+  write: {
+    role: ViewRole; viewsSql: string; ownedSql: string; stillDrawnSql?: string; params: unknown[];
+    door: Exclude<ViewDoor, 'commons'>; readAt: Date | string;
+  },
 ): Promise<ViewsWritten> {
   const n = write.params.length;
   const names = write.role === 'outline' ? 'v.object_names' : 'NULL::text[]';
   const [role, door, readAt] = [`$${n + 1}::text`, `$${n + 2}::text`, `$${n + 3}::timestamptz`];
-  const result = await query.query<{ place: number; changed: boolean; held: boolean }>(
+  const result = await query.query<{ place: number; changed: boolean; held: boolean; broken: string | null }>(
     `WITH owned AS MATERIALIZED (
        SELECT r.id AS record_id, r.experience_id AS place
          FROM source_records r WHERE r.id IN (${write.ownedSql})),
@@ -121,12 +150,19 @@ export async function writeRecordViews(
          FROM (${write.viewsSql}) v
          JOIN owned ON owned.record_id = v.record_id
         WHERE owned.place IN (SELECT id FROM locked)),
+     broken AS MATERIALIZED (
+       SELECT g.id, g.record_id, g.experience_id AS place
+         FROM record_geometries g JOIN owned ON owned.record_id = g.record_id
+        WHERE ${write.stillDrawnSql ? `g.role = ${role} AND g.origin = 'osm' AND g.record_id IN (${write.stillDrawnSql})
+          AND ${holdsBrokenAreaSql('g.object_refs')}
+          AND NOT EXISTS (SELECT 1 FROM read WHERE read.record_id = g.record_id AND NOT ST_IsEmpty(read.geom)
+                                               AND read.object_refs @> g.object_refs)` : 'false'}),
      fresh AS MATERIALIZED (
        SELECT read.*, before.geom AS before_geom
          FROM read
          LEFT JOIN record_geometries before ON before.record_id = read.record_id AND before.role = ${role}
         WHERE NOT ST_IsEmpty(read.geom)
-          AND (before.id IS NULL OR before.id NOT IN (SELECT id FROM kept))),
+          AND (before.id IS NULL OR before.id NOT IN (SELECT id FROM kept UNION ALL SELECT id FROM broken))),
      written AS (
        INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, tag_read, object_names, door, read_at)
        SELECT record_id, place, ${role}, geom, object_refs, tag_read, object_names, ${door}, ${readAt} FROM fresh
@@ -138,7 +174,7 @@ export async function writeRecordViews(
        SELECT g.id, g.experience_id AS place, g.id IN (SELECT id FROM kept) AS claimed
          FROM record_geometries g
          JOIN owned ON owned.record_id = g.record_id
-        WHERE g.role = ${role} AND g.experience_id IN (SELECT id FROM locked)
+        WHERE g.role = ${role} AND g.experience_id IN (SELECT id FROM locked) AND g.id NOT IN (SELECT id FROM broken)
           AND NOT EXISTS (SELECT 1 FROM read WHERE read.record_id = g.record_id AND NOT ST_IsEmpty(read.geom))),
      dropped AS (
        DELETE FROM record_geometries g USING lost WHERE g.id = lost.id AND NOT lost.claimed
@@ -157,21 +193,24 @@ export async function writeRecordViews(
           SET missing_since = NULL, tag_read = now_read.tag_read, object_names = now_read.object_names, updated_at = now()
          FROM (SELECT DISTINCT ON (record_id) record_id, tag_read, object_names FROM read
                 WHERE NOT ST_IsEmpty(geom) ORDER BY record_id) now_read
-        WHERE g.id IN (SELECT id FROM kept) AND now_read.record_id = g.record_id
+        WHERE g.id IN (SELECT id FROM kept) AND g.id NOT IN (SELECT id FROM broken) AND now_read.record_id = g.record_id
           AND (g.missing_since IS NOT NULL OR g.tag_read IS DISTINCT FROM now_read.tag_read
                OR g.object_names IS DISTINCT FROM now_read.object_names)
        RETURNING g.experience_id AS place)
-     SELECT place, true AS changed, false AS held FROM dropped
-     UNION ALL SELECT place, false, false FROM marked
-     UNION ALL SELECT place, false, false FROM refound
-     UNION ALL SELECT f.place, f.before_geom IS NULL OR NOT ST_OrderingEquals(f.before_geom, f.geom), true
+     SELECT place, true AS changed, false AS held, NULL::text AS broken FROM dropped
+     UNION ALL SELECT place, false, false, NULL FROM marked
+     UNION ALL SELECT place, false, false, NULL FROM refound
+     UNION ALL SELECT f.place, f.before_geom IS NULL OR NOT ST_OrderingEquals(f.before_geom, f.geom), true, NULL
        FROM fresh f WHERE f.place IN (SELECT place FROM written)
-     UNION ALL SELECT k.experience_id, false, true FROM record_geometries k WHERE k.id IN (SELECT id FROM kept)`,
+     UNION ALL SELECT k.experience_id, false, true, NULL FROM record_geometries k
+                WHERE k.id IN (SELECT id FROM kept) AND k.id NOT IN (SELECT id FROM broken)
+     UNION ALL SELECT b.place, false, true, e.name || ' (' || e.id || ')' FROM broken b JOIN experiences e ON e.id = b.place`,
     [...write.params, write.role, write.door, write.readAt],
   );
   return {
     changed: [...new Set(result.rows.filter(row => row.changed).map(row => row.place))].sort((a, b) => a - b),
     held: result.rows.filter(row => row.held).length,
+    broken: [...new Set(result.rows.flatMap(row => row.broken ?? []))].sort((a, b) => a.localeCompare(b)),
   };
 }
 

@@ -75,6 +75,49 @@ afterAll(async () => {
 });
 
 describe('the outline of a place mapped away from its point (ADR-0357)', () => {
+  it('keeps the outline of a whole area while another object of the item is broken beside it (#3875)', async () => {
+    await place(MONASTERY, 'Neamt Monastery');
+    await area(974011, ITEM(MONASTERY), 900, { amenity: 'monastery', 'name:en': 'Neamț Monastery' });
+    await area(974012, ITEM(MONASTERY), 2000, { type: 'multipolygon', landuse: 'forest', 'name:en': 'Neamț Monastery' });
+    await pool.query("UPDATE osm_objects SET osm_type = 'R' WHERE osm_id = 974012");
+    await writeNamedOutlines(AT);
+    const before = await held();
+    expect(before.map(row => row.object_refs)).toEqual([['way/974011']]);
+    await pool.query('UPDATE osm_objects SET geom = NULL WHERE osm_id = 974012');
+
+    expect((await writeNamedOutlines(NEXT)).changed).toEqual([]);
+    expect(await held()).toEqual(before);
+  });
+
+  it('leaves the place on its own object while that relation is broken on OpenStreetMap (#3875)', async () => {
+    await place(MONASTERY, 'Neamt Monastery');
+    await area(974011, ITEM(MONASTERY), 900, { type: 'multipolygon', amenity: 'monastery', 'name:en': 'Neamț Monastery' });
+    await pool.query("UPDATE osm_objects SET osm_type = 'R' WHERE osm_id = 974011");
+    await writeNamedOutlines(AT);
+    const stood = await standsNorth(MONASTERY);
+    await pool.query('UPDATE osm_objects SET geom = NULL WHERE osm_id = 974011');
+
+    const written = await writeNamedOutlines(NEXT);
+
+    expect(written.changed).toEqual([]);
+    expect(written.broken).toEqual([`Neamt Monastery (${MONASTERY})`]);
+    expect(await standsNorth(MONASTERY)).toBe(stood);
+    // A farther object of the item is no answer meanwhile, nor for a place that holds no outline yet.
+    await area(974012, ITEM(MONASTERY), 2000, { building: 'yes', 'name:en': 'Neamț Monastery' });
+    expect((await writeNamedOutlines(NEXT)).changed).toEqual([]);
+    expect(await standsNorth(MONASTERY)).toBe(stood);
+    await pool.query('DELETE FROM record_geometries WHERE experience_id = $1', [MONASTERY]);
+    await writeNamedOutlines(NEXT);
+    expect(await held()).toEqual([]);
+    await pool.query("UPDATE osm_objects SET geom = ST_MakeEnvelope(26.1998, $1, 26.2002, $2, 4326) WHERE osm_id = 974011", [north(880), north(920)]);
+    await writeNamedOutlines(NEXT);
+    await pool.query('UPDATE osm_objects SET geom = NULL WHERE osm_id = 974011');
+    expect((await writeNamedOutlines(NEXT)).broken).toHaveLength(1);
+    // A curator who sets the place's point takes it from the outline, broken or not.
+    await pool.query(`UPDATE experiences SET curated_fields = ARRAY['location'] WHERE id = $1`, [MONASTERY]);
+    expect((await writeNamedOutlines(NEXT)).broken).toEqual([]);
+  });
+
   it('puts the place on its own object, and back at its point when the object goes', async () => {
     await place(MONASTERY, 'Neamt Monastery');
     await area(974011, ITEM(MONASTERY), 900, { amenity: 'monastery', name: 'Mănăstirea Neamț', 'name:en': 'Neamț Monastery' });

@@ -410,7 +410,9 @@ async function linesFrom(currentTo: string, options: LayerBuildOptions): Promise
  * (`readPartOutlines`), and say what happened. As for the lines, what
  * changed is placed in the commit that writes it, the layer stands whether or not either step
  * succeeds, and a failure is a note on the build: outlines left as they were
- * are read again by the next build.
+ * are read again by the next build. A place that keeps its outline because its
+ * border is broken on OpenStreetMap is named in a note at every build until the
+ * border is whole (#3875).
  */
 async function outlinesFrom(
   currentTo: string, options: Pick<LayerBuildOptions, 'onPhase' | 'onNote'>,
@@ -418,9 +420,11 @@ async function outlinesFrom(
   options.onPhase('Reading the outlines of the World Heritage sites and the squares...');
   let read = '';
   let stepsRead = 0;
+  const broken: string[] = [];
   try {
     const written = await writeSiteOutlines(new Date(currentTo));
     stepsRead += 1;
+    broken.push(...written.broken);
     read = `. ${written.held.toLocaleString('en')} World Heritage sites and squares hold an outline, `
       + `and ${written.changed.length.toLocaleString('en')} outlines changed`;
   } catch (error) {
@@ -430,6 +434,7 @@ async function outlinesFrom(
   try {
     const written = await readPartOutlines(new Date(currentTo));
     stepsRead += 1;
+    broken.push(...written.broken);
     read += `. ${written.held.toLocaleString('en')} parts of serial sites hold an outline, `
       + `and ${written.changed.length.toLocaleString('en')} of them changed`;
   } catch (error) {
@@ -439,10 +444,14 @@ async function outlinesFrom(
   try {
     const written = await writeNamedOutlines(new Date(currentTo));
     stepsRead += 1;
+    broken.push(...written.broken);
     read += `. ${written.held.toLocaleString('en')} other places hold an outline away from their source's point, `
       + `and ${written.changed.length.toLocaleString('en')} of them changed`;
   } catch (error) {
     options.onNote?.(`the outlines of the places mapped away from their points were not read from this layer, and those places keep the last build's: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  if (broken.length > 0) {
+    options.onNote?.(`the outline read before is kept where the border is broken on OpenStreetMap now: ${broken.join(', ')}`);
   }
   return { said: read, stepsRead };
 }

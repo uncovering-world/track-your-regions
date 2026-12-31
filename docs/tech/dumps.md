@@ -1869,7 +1869,10 @@ command line.
    square another kind admits is not read (ADR-0236) and keeps the outline
    last read until it is admitted again. Only area geometry is an outline, never a hull
    (ADR-0233): a closed way, as Museum Island's way 330840129, or a
-   multipolygon or boundary relation. A site with no area tagged with its
+   multipolygon or boundary relation. A relation the layer holds without a
+   shape, its ring broken by an edit, takes no outline away: the place keeps
+   the one read before, and the build's notes name it at every build until
+   the ring is whole (#3875). A site with no area tagged with its
    number takes the union of the areas among its site relation's members
    (step 5, #2742): Bremen's Town Hall and Roland, whose number only its site
    relation carries, is outlined by the Town Hall's multipolygon and the

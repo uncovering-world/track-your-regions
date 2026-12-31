@@ -65,6 +65,13 @@ export function objectRefSql(o: string): string {
   return `CASE ${o}.osm_type WHEN 'N' THEN 'node/' WHEN 'W' THEN 'way/' ELSE 'relation/' END || ${o}.osm_id`;
 }
 
+/** The record `m` is of a World Heritage site that holds an outline of its own where the layer draws one: `$1` is the source. */
+function outlinedSiteSql(m: string): string {
+  return `(${m}.source_id = $1 AND ${membershipAdmittedInKindSql(m)} AND ${m}.external_id ~ '^[0-9]+$'
+       AND NOT EXISTS (SELECT 1 FROM experience_parts its_parts
+                        WHERE its_parts.whole_id = ${m}.experience_id AND its_parts.reason = 'component'))`;
+}
+
 /**
  * The World Heritage sites the layer outlines, by record: `$1` is the World
  * Heritage source. The areas tagged with the site's number are found through
@@ -85,9 +92,7 @@ function siteAreasSql(scope: string): string {
   sites AS MATERIALIZED (
     SELECT m.id AS record_id, m.external_id AS whc
       FROM ${MEMBERSHIPS} m
-     WHERE m.source_id = $1 AND ${membershipAdmittedInKindSql('m')} AND m.external_id ~ '^[0-9]+$' AND ${scope}
-       AND NOT EXISTS (SELECT 1 FROM experience_parts its_parts
-                        WHERE its_parts.whole_id = m.experience_id AND its_parts.reason = 'component')),
+     WHERE ${outlinedSiteSql('m')} AND ${scope}),
   own_areas AS MATERIALIZED (
     SELECT sites.record_id, ${objectRefSql('o')} AS ref, o.geom, o.tags, 'ref:whc=' || (o.tags->>'ref:whc') AS tag
       FROM sites JOIN osm_objects o ON o.tags ? 'ref:whc' AND o.tags->>'ref:whc' IN (sites.whc, sites.whc || 'rev')
@@ -198,7 +203,8 @@ function siteOutlinesSql(scope: string): string {
 /**
  * Write the outline of every World Heritage site and every square the layer
  * in place draws, current to `layerInstant`: an outline where the layer draws
- * one, none where it no longer does or the kind refuses the place. A refused
+ * one, none where it no longer does or the kind refuses the place, and the one
+ * read before while its relation is broken (#3875). A refused
  * record whose place another kind admits is left as it stands, its outline
  * the one last read (ADR-0236). Answers the places whose outline changed.
  * With `places`, only the records of those places are read and written
@@ -214,6 +220,7 @@ export function writeSiteOutlines(layerInstant: Date, places?: readonly number[]
                 WHERE r.source_id IN ($1, $2) AND r.kind_id IS NOT NULL AND NOT ${refusedKeepsGroundSql('r')}
                   AND NOT (${squareRecordsSql('r', '$2')} AND ${liveViewStandsSql('r', 'outline', mayDrawASquareSql)})
                   AND ${places ? placesScopeSql('r', 4) : 'TRUE'}`,
+    stillDrawnSql: `SELECT r.id FROM ${MEMBERSHIPS} r WHERE ${outlinedSiteSql('r')} OR (${squareRecordsSql('r', '$2')})`,
     params: [WORLD_HERITAGE_SOURCE_ID, SQUARES_SOURCE_ID, SURFACE_REACH_M, ...(places ? [[...places]] : [])],
     door: 'local',
     readAt: layerInstant,

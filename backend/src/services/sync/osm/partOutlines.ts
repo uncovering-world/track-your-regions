@@ -499,7 +499,7 @@ export const PART_POINTS_HELD_SQL = `
  * Write the outline of every part of a serial site the layer in place draws,
  * current to `layerInstant`, on the part's record in its site: an outline
  * where the layer draws one, none where it no longer does or the site's kind
- * refuses it. Answers the parts whose outline changed. With `places`, only
+ * refuses it, and the one read before while its relation is broken (#3875). Answers the parts whose outline changed. With `places`, only
  * the parts of the sites of those places are read and written
  * (`sitesOfPlacesSql`, #3293): every other part keeps the outline it holds.
  */
@@ -509,6 +509,11 @@ export function writePartOutlines(layerInstant: Date, places?: readonly number[]
     viewsSql: partOutlinesSql(places ? sitesOfPlacesSql('m.experience_id', 1) : 'TRUE'),
     ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r
                 WHERE ${partRecordSql('r')} AND ${places ? sitesOfPlacesSql('r.whole_id', 1) : 'TRUE'}`,
+    stillDrawnSql: `SELECT r.id FROM ${MEMBERSHIPS} r JOIN experiences part ON part.id = r.experience_id
+                     WHERE ${partRecordSql('r')} AND part.merged_into_id IS NULL AND NOT part.gone
+                       AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} site
+                                    WHERE site.experience_id = r.whole_id AND site.source_id = ${WORLD_HERITAGE_SOURCE_ID}
+                                      AND ${membershipAdmittedInKindSql('site')})`,
     params: places ? [[...places]] : [],
     door: 'local',
     readAt: layerInstant,
@@ -569,6 +574,8 @@ export interface PartOutlinesRead {
   held: number;
   /** The parts whose outline was added, changed or removed. */
   changed: number[];
+  /** The parts keeping the outline read before while its relation is broken, by name and id. */
+  broken: string[];
 }
 
 /**
@@ -591,14 +598,15 @@ export const PART_READ_PASSES = 4;
 export async function readPartOutlines(layerInstant: Date, places?: readonly number[]): Promise<PartOutlinesRead> {
   const changed = new Set<number>();
   let held = 0;
+  let broken: string[] = [];
   for (let pass = 0; pass < PART_READ_PASSES; pass++) {
     const written = await writePartOutlines(layerInstant, places);
-    held = written.held;
+    ({ held, broken } = written);
     for (const id of written.changed) changed.add(id);
     // The first pass follows every part an object names or left; a later one
     // only the parts it changed, and none once a pass changes nothing.
     if (pass > 0 && written.changed.length === 0) break;
     await followPartOutlines(written.changed, places);
   }
-  return { held, changed: [...changed].sort((a, b) => a - b) };
+  return { held, changed: [...changed].sort((a, b) => a - b), broken };
 }
