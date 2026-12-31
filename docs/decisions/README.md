@@ -437,6 +437,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0357](0357-a-place-of-any-kind-stands-on-its-own-object-in-openstreetmap.md) | A place of any kind stands on its own object in OpenStreetMap where its source's point is off it | Accepted | 2026-12-30 |
 | [0358](0358-a-smaller-part-of-a-travel-region-can-be-ticked-and-the-tick-counts-its-region.md) | A smaller part of a travel region can be ticked, and the tick counts its region | Accepted | 2026-12-31 |
 | [0359](0359-a-site-stays-while-the-map-object-that-showed-it-is-still-a-ruin.md) | A site stays while the map object that once showed it is still a ruin | Accepted | 2026-12-31 |
+| [0360](0360-a-list-line-counted-from-an-old-meridian-is-read-from-greenwich.md) | A list line counted from an old national meridian is read from Greenwich | Accepted | 2027-01-01 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
