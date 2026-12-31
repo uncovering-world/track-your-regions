@@ -2,8 +2,8 @@
  * A curator's word on a place's outline (#2471, ADR-0354): Al-Hirah showed the
  * outline of a site 10 km off. The outline is taken off, replaced by an
  * OpenStreetMap object's or a Commons map file's, or handed back to the
- * sources. POST /api/experiences/:id/outline/preview, PUT and DELETE
- * /api/experiences/:id/outline.
+ * sources. GET, PUT and DELETE /api/experiences/:id/outline,
+ * POST /api/experiences/:id/outline/preview, GET /api/experiences/:id/outline/removal.
  *
  * The object is read by the server each time, for the preview and again for
  * the save (`readNamedOutline`), before any lock is taken: no geometry comes
@@ -16,16 +16,17 @@
 
 import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
-import type { OutlineAnswered, OutlinePreview } from '../../api/responses/outlineCorrection.js';
+import type { OutlineAnswered, OutlinePreview, OutlineRemoval, OutlineStanding } from '../../api/responses/outlineCorrection.js';
 import { claimedSql } from '../../db/claims.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { lockPlaces, type LockedExperience } from '../../db/experienceWriter.js';
-import { inTransaction, pool } from '../../db/index.js';
+import { inRehearsal, inTransaction, pool } from '../../db/index.js';
 import { followTheirRecords } from '../../db/partFieldsWriter.js';
 import { standingMergeOntoSql } from '../../db/placeWholes.js';
 import { hasPinSql, shownByPartsSql } from '../../db/readerPredicates.js';
 import { handOutlineBack, nameOutline, removeOutline } from '../../db/recordGeometryWriter.js';
-import { createError, notFound } from '../../middleware/errorHandler.js';
+import { createError, notFound, type ApiError } from '../../middleware/errorHandler.js';
+import { outlineObjectsCalled } from '../../services/outlines/outlineObjectNames.js';
 import { readNamedOutline, type NamedOutline } from '../../services/outlines/readOutline.js';
 import type { idParamSchema } from '../../types/index.js';
 import type { outlineBodySchema, outlinePreviewBodySchema } from '../../types/outlineSchemas.js';
@@ -47,6 +48,8 @@ interface Standing {
   claimed: boolean;
   /** What the outline it shows was read from. */
   objects: string[] | null;
+  /** Where its marker stands. */
+  pin: string | null;
 }
 
 async function standingOf(client: Pick<PoolClient, 'query'>, placeId: number): Promise<Standing | undefined> {
@@ -54,7 +57,7 @@ async function standingOf(client: Pick<PoolClient, 'query'>, placeId: number): P
     `SELECT e.name, e.merged_into_id IS NOT NULL AS merged, ${shownByPartsSql('e')} AS by_parts, ${hasPinSql('e')} AS has_pin,
             EXISTS (SELECT 1 FROM experience_parts p WHERE p.whole_id = e.id) AS has_parts,
             e.boundary_view_id IS NOT NULL AS drawn, ${claimedSql('e', 'boundary')} AS claimed,
-            (SELECT g.object_refs FROM record_geometries g WHERE g.id = e.boundary_view_id) AS objects
+            (SELECT g.object_refs FROM record_geometries g WHERE g.id = e.boundary_view_id) AS objects, e.pin::text AS pin
        FROM experiences e WHERE e.id = $1`,
     [placeId],
   )).rows[0];
@@ -104,32 +107,80 @@ interface Word {
   details: Record<string, unknown>;
 }
 
-/** Write the word under the place's lock, and log it, one transaction. */
+/** Write the word under the locks of the place and the one it answers under; a refusal where it may not be said. */
+async function writeWord(client: PoolClient, word: Word, id: number, answeringId: number) {
+  const locks = await lockPlaces(client, [answeringId, id]);
+  const lock = locks?.get(id)?.lock;
+  const before = await standingOf(client, id);
+  if (!lock || !before) throw notFound('Experience not found');
+  if (before.merged) throw createError(`This place has been merged into another. ${RELOAD}`, 409);
+  if (before.by_parts && word.action === 'outline_replaced') throw createError(BY_PARTS, 409);
+  const barred = word.barred(before);
+  if (barred !== null) throw createError(barred, 409);
+  await word.write(client, lock);
+  // A part in no kind stands where its line does, or on its outline: without one it goes back to the line.
+  await followTheirRecords(client, lock, null);
+  const after = (await standingOf(client, id))!;
+  await refuseWhatItLeaves(client, id, before, after);
+  const { rows: [{ metres }] } = await client.query<{ metres: number | null }>(
+    'SELECT ST_Distance($1::geography, $2::geography) AS metres', [before.pin, after.pin],
+  );
+  return { before, after, movedMetres: metres };
+}
+
+/** Write the word and log it, one transaction. */
 async function say(word: Word, { params: { id }, caller }: OnAPlace): Promise<OutlineAnswered> {
   const { answeringId, logRegionId } = await correctionScope(id, {}, caller);
   return inTransaction(async (client) => {
-    const locks = await lockPlaces(client, [answeringId, id]);
-    const lock = locks?.get(id)?.lock;
-    const before = await standingOf(client, id);
-    if (!lock || !before) throw notFound('Experience not found');
-    if (before.merged) throw createError(`This place has been merged into another. ${RELOAD}`, 409);
-    if (before.by_parts && word.action === 'outline_replaced') throw createError(BY_PARTS, 409);
-    const barred = word.barred(before);
-    if (barred !== null) throw createError(barred, 409);
-    await word.write(client, lock);
-    // A part in no kind stands where its line does, or on its outline: without one it goes back to the line.
-    await followTheirRecords(client, lock, null);
-    const after = (await standingOf(client, id))!;
-    await refuseWhatItLeaves(client, id, before, after);
+    const { before, after, movedMetres } = await writeWord(client, word, id, answeringId);
+    const called = await outlineObjectsCalled(client, answeringId, [...(before.objects ?? []), ...(after.objects ?? [])]);
+    const names = (objects: string[]) => objects.map(object => called.get(object) ?? null);
     await logCurationAct(client, {
       experienceId: answeringId, curatorId: caller.id, action: word.action, regionId: logRegionId,
       details: {
         placeId: id, ...(answeringId === id ? {} : { placeName: before.name }), ...word.details,
-        ...(before.objects ? { was: before.objects } : {}), ...(after.objects ? { shows: after.objects } : {}),
+        // What each object is called now, beside its id, since the map may drop or rename it (#3883).
+        ...(before.objects ? { was: before.objects, wasCalled: names(before.objects) } : {}),
+        ...(after.objects ? { shows: after.objects, showsCalled: names(after.objects) } : {}),
       },
     });
-    return { placeId: id, drawn: after.drawn };
+    return { placeId: id, movedMetres, drawn: after.drawn };
   });
+}
+
+/** What the outline was drawn from, and whether it is what holds the marker (#3883). GET /api/experiences/:id/outline */
+export async function lookAtOutline({ params: { id }, caller }: OnAPlace): Promise<OutlineStanding> {
+  const { answeringId } = await correctionScope(id, {}, caller);
+  const objects = (await standingOf(pool, id))?.objects ?? [];
+  const [called, { rows: [held] }] = await Promise.all([
+    outlineObjectsCalled(pool, answeringId, objects),
+    pool.query<{ holds: boolean }>(
+      `SELECT e.boundary_view_id IS NOT NULL AND ${hasPinSql('e')} AND NOT ${claimedSql('e', 'location')}
+              AND ST_DWithin(e.pin::geography, e.boundary::geography, 1)
+              AND NOT EXISTS (SELECT 1 FROM source_records r
+                               WHERE r.experience_id = e.id
+                                 AND ST_DWithin(COALESCE(r.accepted_location, r.reported_location)::geography, e.pin::geography, 1)) AS holds
+         FROM experiences e WHERE e.id = $1`, [id],
+    ),
+  ]);
+  return { objects: objects.map(object => ({ object, called: called.get(object) ?? null })), holdsMarker: held?.holds ?? false };
+}
+
+/**
+ * How far the marker moves once the outline is taken off: the removal itself,
+ * written and rolled back, so the distance told is the one it makes. It holds
+ * the place's locks for that moment, so it is asked when a curator presses
+ * *Remove*, never to draw the dialog. GET /api/experiences/:id/outline/removal
+ */
+export async function foretellRemoval({ params: { id }, caller }: OnAPlace): Promise<OutlineRemoval> {
+  const { answeringId } = await correctionScope(id, {}, caller);
+  try {
+    const { movedMetres } = await inRehearsal(client => writeWord(client, REMOVE, id, answeringId));
+    return { movesMetres: movedMetres, refusal: null };
+  } catch (error) {
+    if (error instanceof Error && (error as Partial<ApiError>).statusCode === 409) return { movesMetres: null, refusal: error.message };
+    throw error;
+  }
 }
 
 /** What a word may not leave behind: a place on no map, or one shown by its parts that another place was merged into (ADR-0203). */

@@ -9,7 +9,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const api = vi.hoisted(() => ({
-  previewOutline: vi.fn(), replaceOutline: vi.fn(), removeOutline: vi.fn(), handOutlineBack: vi.fn(),
+  lookAtOutline: vi.fn(), foretellRemoval: vi.fn(), previewOutline: vi.fn(), replaceOutline: vi.fn(), removeOutline: vi.fn(), handOutlineBack: vi.fn(),
 }));
 vi.mock('../../api/outline', () => api);
 vi.mock('./GuardedMap', () => ({ GuardedMap: ({ children }: { children?: React.ReactNode }) => <div data-testid="map">{children}</div> }));
@@ -37,9 +37,11 @@ const SEEN = {
 };
 
 const onAnswered = vi.fn();
+const onMoved = vi.fn();
+const REFUSED = 'This outline is all that puts the place on the map.';
 const field = (detail: Detail | undefined) => render(
-  <QueryClientProvider client={new QueryClient()}>
-    <OutlineField experienceId={16914} detail={detail} busy={false} onAnswered={onAnswered} />
+  <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+    <OutlineField experienceId={16914} detail={detail} busy={false} onAnswered={onAnswered} onMoved={onMoved} />
   </QueryClientProvider>,
 );
 const button = (name: string) => screen.getByRole('button', { name });
@@ -51,10 +53,12 @@ const name = (object: string) => {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  api.lookAtOutline.mockResolvedValue({ objects: [{ object: 'way/1155256213', called: 'Ruins of Al-Hirah Kingdom' }], holdsMarker: true });
+  api.foretellRemoval.mockResolvedValue({ movesMetres: 0, refusal: null });
   api.previewOutline.mockResolvedValue(SEEN);
-  api.replaceOutline.mockResolvedValue({ placeId: 16914, drawn: true });
-  api.removeOutline.mockResolvedValue({ placeId: 16914, drawn: false });
-  api.handOutlineBack.mockResolvedValue({ placeId: 16914, drawn: true });
+  api.replaceOutline.mockResolvedValue({ placeId: 16914, movedMetres: 0, drawn: true });
+  api.removeOutline.mockResolvedValue({ placeId: 16914, movedMetres: 10_518, drawn: false });
+  api.handOutlineBack.mockResolvedValue({ placeId: 16914, movedMetres: 0, drawn: true });
 });
 
 describe('what the field says and offers', () => {
@@ -151,7 +155,7 @@ describe('removing it and handing it back', () => {
   it('removes it at once and says so', async () => {
     field(HIRAH);
     fireEvent.click(button('Remove the outline'));
-    expect(await screen.findByText('The outline is removed.')).toBeInTheDocument();
+    expect(await screen.findByText('The outline is removed. The marker moved about 10.5 km.')).toBeInTheDocument();
     expect(api.removeOutline).toHaveBeenCalledWith(16914);
     await waitFor(() => expect(screen.getByText('Outline')).toHaveFocus());
   });
@@ -171,6 +175,69 @@ describe('removing it and handing it back', () => {
     field(HIRAH);
     fireEvent.click(button('Remove the outline'));
     expect(await screen.findByText(/all that puts the place on the map/)).toBeInTheDocument();
-    expect(screen.queryByText('The outline is removed.')).toBeNull();
+    expect(screen.queryByText('The outline is removed. The marker moved about 10.5 km.')).toBeNull();
+  });
+});
+
+describe('what a removal does to the marker (#3883)', () => {
+  it('is asked at the press and confirmed before it is made', async () => {
+    api.foretellRemoval.mockResolvedValue({ movesMetres: 10_518, refusal: null });
+    field(HIRAH);
+    expect(await screen.findByText('The marker stands where it does because of this outline.')).toBeInTheDocument();
+    expect(screen.getByText('Ruins of Al-Hirah Kingdom')).toBeInTheDocument();
+    expect(screen.getByText('A change to the outline is saved at once, without Save Changes.')).toBeInTheDocument();
+    expect(api.foretellRemoval).not.toHaveBeenCalled();
+
+    fireEvent.click(button('Remove the outline'));
+    expect(await screen.findByText('Without the outline the marker moves about 10.5 km, to the place’s own coordinates.')).toBeInTheDocument();
+    fireEvent.click(button('Keep the outline'));
+    await waitFor(() => expect(screen.queryByText(/Without the outline/)).not.toBeInTheDocument());
+    expect(api.removeOutline).not.toHaveBeenCalled();
+
+    fireEvent.click(button('Remove the outline'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Remove and move the marker' }));
+    expect(await screen.findByText('The outline is removed. The marker moved about 10.5 km.')).toBeInTheDocument();
+    expect(onMoved).toHaveBeenCalledOnce();
+  });
+
+  it('says that a place with parts is then shown by them, and waits for the answer', async () => {
+    api.foretellRemoval.mockResolvedValue({ movesMetres: null, refusal: null });
+    field(HIRAH);
+    fireEvent.click(button('Remove the outline'));
+    expect(await screen.findByText(/the map shows its parts instead/)).toBeInTheDocument();
+    expect(button('Remove the outline anyway')).toBeEnabled();
+    expect(api.removeOutline).not.toHaveBeenCalled();
+  });
+
+  it('is made at the press where it moves nothing, and leaves the map where it is', async () => {
+    api.removeOutline.mockResolvedValue({ placeId: 16914, movedMetres: 0, drawn: false });
+    field(HIRAH);
+    fireEvent.click(button('Remove the outline'));
+    expect(await screen.findByText('The outline is removed.')).toBeInTheDocument();
+    expect(onMoved).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['refused', () => api.foretellRemoval.mockResolvedValue({ movesMetres: null, refusal: REFUSED }), REFUSED],
+    ['not known', () => api.foretellRemoval.mockRejectedValue(new Error('no')), /could not be found, so nothing was removed/],
+  ])('is said and not made where it is %s', async (_what, told, words) => {
+    told();
+    field(HIRAH);
+    fireEvent.click(button('Remove the outline'));
+    expect(await screen.findByText(words)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Keep the outline' })).not.toBeInTheDocument();
+    expect(api.removeOutline).not.toHaveBeenCalled();
+  });
+
+  it('asks nothing of a place with no outline', () => {
+    field(NONE);
+    expect(api.lookAtOutline).not.toHaveBeenCalled();
+  });
+
+  it('names three of a large site’s objects, and the rest when asked', () => {
+    field({ ...HIRAH, outline: { ...HIRAH.outline!, objects: ['way/1', 'way/2', 'way/3', 'way/4', 'way/5'] } });
+    expect(screen.queryByText('way/4')).not.toBeInTheDocument();
+    fireEvent.click(button('Show 2 more'));
+    expect(screen.getByText('way/5')).toBeInTheDocument();
   });
 });

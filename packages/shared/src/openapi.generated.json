@@ -19019,10 +19019,10 @@
         }
       }
     },
-    "/api/experiences/{id}/outline/preview": {
-      "post": {
-        "operationId": "postExperiencesByIdOutlinePreview",
-        "summary": "Read the outline of an OpenStreetMap object or a Commons map file, to look at before a place takes it",
+    "/api/experiences/{id}/outline": {
+      "get": {
+        "operationId": "getExperiencesByIdOutline",
+        "summary": "What a place's outline was drawn from, and whether its marker stands where it does because of it",
         "tags": [
           "experiences"
         ],
@@ -19045,23 +19045,13 @@
             "required": true
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/OutlinePreviewBody"
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
             "description": "The answer.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/OutlinePreview"
+                  "$ref": "#/components/schemas/OutlineStanding"
                 }
               }
             }
@@ -19077,9 +19067,7 @@
             }
           }
         }
-      }
-    },
-    "/api/experiences/{id}/outline": {
+      },
       "put": {
         "operationId": "putExperiencesByIdOutline",
         "summary": "Replace a place's outline by a named object's, or remove it, as a curator's word no run undoes",
@@ -19170,6 +19158,116 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OutlineAnswered"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/outline/removal": {
+      "get": {
+        "operationId": "getExperiencesByIdOutlineRemoval",
+        "summary": "How far a place's marker moves once its outline is taken off, which is not done",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutlineRemoval"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/outline/preview": {
+      "post": {
+        "operationId": "postExperiencesByIdOutlinePreview",
+        "summary": "Read the outline of an OpenStreetMap object or a Commons map file, to look at before a place takes it",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutlinePreviewBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutlinePreview"
                 }
               }
             }
@@ -44659,6 +44757,13 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
+          "movedMetres": {
+            "description": "How far the marker moved by it, 0 where it stayed; null where the place had none or has none now.",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "drawn": {
             "type": "boolean",
             "description": "Whether the place shows an outline now: false after a removal, and after a hand back where no source draws one."
@@ -44666,6 +44771,7 @@
         },
         "required": [
           "placeId",
+          "movedMetres",
           "drawn"
         ],
         "additionalProperties": false,
@@ -44778,6 +44884,71 @@
         "required": [
           "object"
         ]
+      },
+      "OutlineRemoval": {
+        "type": "object",
+        "properties": {
+          "movesMetres": {
+            "description": "How far the marker moves once the outline is taken off, 0 where it stays; null where it cannot be taken off, or where the place is then shown by its parts.",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "refusal": {
+            "description": "Why it cannot be taken off, or null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "movesMetres",
+          "refusal"
+        ],
+        "additionalProperties": false,
+        "description": "What taking the outline off would do. Nothing is kept of it."
+      },
+      "OutlineStanding": {
+        "type": "object",
+        "properties": {
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "object": {
+                  "type": "string",
+                  "description": "'way/1155256213', 'Data:Ayutthaya.map'."
+                },
+                "called": {
+                  "description": "What it is called on its map, or what it is where it has no name: 'an unnamed wall'; null where neither is known.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "object",
+                "called"
+              ],
+              "additionalProperties": false
+            },
+            "description": "What the outline was drawn from."
+          },
+          "holdsMarker": {
+            "type": "boolean",
+            "description": "Whether the marker stands where it does because of the outline: on it, where neither a source nor a curator puts it."
+          }
+        },
+        "required": [
+          "objects",
+          "holdsMarker"
+        ],
+        "additionalProperties": false,
+        "description": "What a curator is told of a place's outline."
       },
       "OverlapChildren": {
         "type": "object",

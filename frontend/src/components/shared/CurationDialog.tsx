@@ -15,7 +15,7 @@
  * invalidate the relevant query caches on success.
  */
 
-import { memo, useId, useState } from 'react';
+import { memo, useId, useRef, useState } from 'react';
 import {
   Dialog,
   DialogTitle,
@@ -82,7 +82,7 @@ import { ClosuresSection } from './ClosuresSection';
 import { ReplacementSection } from './ReplacementSection';
 import { PlaceKinds } from './PlaceKinds';
 import { PlaceParts } from '../curation/parts/PlaceParts';
-import { OutlineField } from './OutlineField';
+import { OutlineField, useOutlineStanding } from './OutlineField';
 import { PlaceShapeField } from './PlaceShapeField';
 import { AddressField } from './AddressField';
 import type { Reasoned } from './reasonList';
@@ -126,6 +126,8 @@ interface CurationDialogProps {
    */
   curatesRegion: boolean;
   onClose: () => void;
+  /** After a change that moved the place's marker, for a surface whose map shows it (#3883). */
+  onMoved?: () => void;
 }
 
 /**
@@ -229,7 +231,7 @@ function DescriptionAuthorship({ experience, stored, description, adapted, onAda
 
 const text = (value: unknown) => (typeof value === 'string' ? value : '');
 
-function CurationDialogComponent({ experience, regionId, curatesRegion, onClose }: CurationDialogProps) {
+function CurationDialogComponent({ experience, regionId, curatesRegion, onClose, onMoved }: CurationDialogProps) {
   const queryClient = useQueryClient();
   const typeOptions = typeOptionsFor(experience?.kind_id);
 
@@ -243,6 +245,15 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
     queryFn: () => fetchExperience(experience!.id),
     enabled: !!experience,
     staleTime: 300_000,
+  });
+
+  // Whether the outline is what puts the marker where it stands, which the Location field says (#3883).
+  const outlineTitle = useRef<HTMLParagraphElement>(null);
+  const standing = useOutlineStanding(experience?.id, detailQuery.data?.boundary_geojson != null);
+  // The small map gives the focus back to its opener as it closes, so the section takes it after that.
+  const showOutline = () => setTimeout(() => {
+    outlineTitle.current?.focus({ preventScroll: true });
+    outlineTitle.current?.scrollIntoView({ block: 'center' });
   });
 
   // The stored values. The description, the two links, and the line and the picture
@@ -426,6 +437,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
             regionId={regionId}
             regionNames={detailQuery.data?.leaf_region_names}
             objectMissingSince={experience.missing_since}
+            onShowOutline={standing?.holdsMarker ? showOutline : undefined}
           />
           <AddressField
             key={`address-${experience.id}`}
@@ -503,7 +515,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
           />
           <OutlineField
             key={`outline-${experience.id}`} experienceId={experience.id} detail={detailQuery.data}
-            busy={isPending} onAnswered={invalidateCaches}
+            busy={isPending} onAnswered={invalidateCaches} onMoved={onMoved} titleRef={outlineTitle}
           />
           <Box>
             <TextField

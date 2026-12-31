@@ -289,7 +289,7 @@ export function PointPreviewDialog({
    * Offered where a curator may correct the place: what to correct, and where the
    * outcome line goes. Absent, the dialog is the look it always was.
    */
-  correction?: { place: PlaceToCorrect; onDone: (message: string) => void };
+  correction?: { place: PlaceToCorrect; onDone: (message: string) => void; onShowOutline?: () => void };
   /**
    * The places the pins stand for, on a curator's card: the map draws each one's
    * outline where the catalogue holds one (#2205), so a curator sees whether a
@@ -350,6 +350,7 @@ export function PointPreviewDialog({
           <PointCorrection
             key={correction.place.placeId}
             place={correction.place}
+            onShowOutline={correction.onShowOutline}
             onDone={(message) => {
               correction.onDone(message);
               onClose();

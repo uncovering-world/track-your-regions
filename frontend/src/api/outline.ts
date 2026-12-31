@@ -6,10 +6,21 @@
  */
 
 import {
-  deleteExperiencesByIdOutline, postExperiencesByIdOutlinePreview, putExperiencesByIdOutline, type OutlineAnswered, type OutlinePreview,
+  deleteExperiencesByIdOutline, getExperiencesByIdOutline, getExperiencesByIdOutlineRemoval, postExperiencesByIdOutlinePreview,
+  putExperiencesByIdOutline, type OutlineAnswered, type OutlinePreview, type OutlineRemoval, type OutlineStanding,
 } from './curatorClient.generated';
 
-export type { OutlineAnswered, OutlinePreview };
+export type { OutlineAnswered, OutlinePreview, OutlineRemoval, OutlineStanding };
+
+/** What the outline was drawn from, and whether it is what holds the marker. */
+export function lookAtOutline(experienceId: number): Promise<OutlineStanding> {
+  return getExperiencesByIdOutline(experienceId);
+}
+
+/** How far the marker moves once the outline is removed; nothing is changed. */
+export function foretellRemoval(experienceId: number): Promise<OutlineRemoval> {
+  return getExperiencesByIdOutlineRemoval(experienceId);
+}
 
 /** The outline an object draws beside the place; nothing is kept. */
 export function previewOutline(experienceId: number, object: string): Promise<OutlinePreview> {

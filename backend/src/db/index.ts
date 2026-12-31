@@ -108,3 +108,24 @@ export async function inTransaction<T>(work: (client: PoolClient) => Promise<T>)
     client.release(unusable);
   }
 }
+
+/** What a rehearsal found, thrown so its transaction is rolled back. */
+class Rehearsed<T> { constructor(readonly found: T) {} }
+
+/**
+ * Run `work` as `inTransaction` does and keep nothing of it: what a write would
+ * do is asked of the write itself, so no second rule foretells it. It waits two
+ * seconds at most for a row somebody else is writing.
+ */
+export async function inRehearsal<T>(work: (client: PoolClient) => Promise<T>): Promise<T> {
+  try {
+    return await inTransaction<never>(async (client) => {
+      await client.query("SET LOCAL lock_timeout = '2s'");
+      // eslint-disable-next-line @typescript-eslint/only-throw-error -- not a failure: the way out that rolls back
+      throw new Rehearsed(await work(client));
+    });
+  } catch (outcome) {
+    if (outcome instanceof Rehearsed) return outcome.found as T;
+    throw outcome;
+  }
+}

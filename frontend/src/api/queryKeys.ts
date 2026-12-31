@@ -87,6 +87,8 @@ export const queryKeys = {
     picture: (id: Id, placeId: Id) => ['experience', id, 'picture', placeId ?? null] as const,
     /** Where a card id leads now, which a merge may have moved (#1247): never the card's own detail. */
     survivor: (id: Id) => ['experience', 'survivor', id] as const,
+    /** What a curator is told of the place's outline (#3883): under `one`, so what makes the object stale reaches it. */
+    outline: (id: Id) => ['experience', id, 'outline'] as const,
     /** The mutation key of a curator's act on an outline, so the dialog around the field knows one is on its way (#2471). */
     outlineWrite: ['outline-write'] as const,
     locationsAll: ['experience-locations'] as const,

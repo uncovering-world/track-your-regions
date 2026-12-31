@@ -17,6 +17,7 @@ import type { Reasoned } from '../shared/reasonList';
 import type { SectionMark } from '../shared/sectionMarks';
 import { PartCard } from './partsCode';
 import { PlacePage } from './PlacePage';
+import { useGoToMovedPlace } from './useGoToMovedPlace';
 import { usePartsOf } from './usePartsOf';
 import { usePlaceDialogs } from './usePlaceDialogs';
 
@@ -27,12 +28,12 @@ const curatorsCalls = () => import('../../api/curation');
 const markOf = (place: Experience): SectionMark | undefined => ('no_longer' in place ? place.no_longer as SectionMark : undefined);
 
 /** A curator's way into a part from its card; nothing for everybody else. */
-function partCurator(place: Experience, partId: number, onClosed: () => void, casts: { worldViewId: number | undefined; onAdded: () => void }) {
+function partCurator(place: Experience, partId: number, { onClosed, onMoved }: { onClosed: () => void; onMoved: () => void }, casts: { worldViewId: number | undefined; onAdded: () => void }) {
   if (!place.can_curate) return undefined;
   return function CuratePart(label: string) {
     return (
       <>
-        <CuratePlaceButton key={partId} placeId={partId} name={label} onClosed={onClosed} />
+        <CuratePlaceButton key={partId} placeId={partId} name={label} onClosed={onClosed} onMoved={onMoved} />
         {place.cast_group && casts.worldViewId !== undefined && (
           <LazyAddCastMuseumButton key={`museum-${partId}`} castId={partId} name={label} worldViewId={casts.worldViewId} onAdded={casts.onAdded} />
         )}
@@ -55,6 +56,7 @@ export function OpenPlace({ place: listed, scrollRef }: { place: Experience; scr
   // A row of a place's parts is a pin, and its box a tick on the pin's place.
   const { tickPin, untickPin, markAllPlaces, unmarkAllPlaces, isPinTicked } = usePinVisits();
   const { curate, correctPart, correctWork, dialogs } = usePlaceDialogs();
+  const goToMoved = useGoToMovedPlace();
   const partRefs = useRef<Map<number, HTMLElement>>(new Map());
   usePartUnderPointer(partRefs, scrollRef);
 
@@ -110,7 +112,7 @@ export function OpenPlace({ place: listed, scrollRef }: { place: Experience; scr
             disabled: visitWritePending,
           } : null}
           sidesIn={sidesIn}
-          curate={partCurator(place, selectedPointId, refreshPlace, {
+          curate={partCurator(place, selectedPointId, { onClosed: refreshPlace, onMoved: () => goToMoved(place.id, selectedPointId) }, {
             worldViewId: selectedWorldView?.id, // The curator's own visit on the cast is on the museum's work now.
             onAdded: () => { dropPoint(selectedPointId); refreshPlace(); invalidateVisitedStatus(queryClient); },
           })}
