@@ -7215,6 +7215,65 @@ export interface PartItemReleaseBody {
   shown: string | null;
 }
 
+export type OutlineStandingObjectsItem = {
+  /** 'way/1155256213', 'Data:Ayutthaya.map'. */
+  object: string;
+  /**
+     * What it is called on its map, or what it is where it has no name: 'an unnamed wall'; null where neither is known.
+     * @nullable
+     */
+  called: string | null;
+};
+
+/**
+ * What a curator is told of a place's outline.
+ */
+export interface OutlineStanding {
+  /** What the outline was drawn from. */
+  objects: OutlineStandingObjectsItem[];
+  /** Whether the marker stands where it does because of the outline: on it, where neither a source nor a curator puts it. */
+  holdsMarker: boolean;
+}
+
+export interface OutlineBody {
+  /** The object whose outline the place shows from now on, read again by the server; null to show none. */
+  object: string | null;
+}
+
+/**
+ * A curator's word on a place's outline, written.
+ */
+export interface OutlineAnswered {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  placeId: number;
+  /**
+     * How far the marker moved by it, 0 where it stayed; null where the place had none or has none now.
+     * @nullable
+     */
+  movedMetres: number | null;
+  /** Whether the place shows an outline now: false after a removal, and after a hand back where no source draws one. */
+  drawn: boolean;
+}
+
+/**
+ * What taking the outline off would do. Nothing is kept of it.
+ */
+export interface OutlineRemoval {
+  /**
+     * How far the marker moves once the outline is taken off, 0 where it stays; null where it cannot be taken off, or where the place is then shown by its parts.
+     * @nullable
+     */
+  movesMetres: number | null;
+  /**
+     * Why it cannot be taken off, or null.
+     * @nullable
+     */
+  refusal: string | null;
+}
+
 export interface OutlinePreviewBody {
   /**
      * The object by its id or its page's address: 'way/1155256213', 'Data:Ayutthaya.map'.
@@ -7276,24 +7335,6 @@ export interface OutlinePreview {
   pin: AnchorPoint | null;
   /** The outline, simplified past 5,000 vertices. */
   geometry: MultiPolygon;
-}
-
-export interface OutlineBody {
-  /** The object whose outline the place shows from now on, read again by the server; null to show none. */
-  object: string | null;
-}
-
-/**
- * A curator's word on a place's outline, written.
- */
-export interface OutlineAnswered {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  placeId: number;
-  /** Whether the place shows an outline now: false after a removal, and after a hand back where no source draws one. */
-  drawn: boolean;
 }
 
 export type WorkVenueCandidatesCandidatesItem = {
@@ -12953,41 +12994,26 @@ return apiFetch<PartItemSet>(getPostExperiencesByIdPartItemsByRecordIdReleaseUrl
 
 
 
-export const getPostExperiencesByIdOutlinePreviewUrl = (id: number,) => {
+export const getGetExperiencesByIdOutlineUrl = (id: number,) => {
 
 
 
 
-  return `/api/experiences/${encodeURIComponent(String(id))}/outline/preview`
+  return `/api/experiences/${encodeURIComponent(String(id))}/outline`
 }
 
 /**
  * Requires a curator or an admin.
- * @summary Read the outline of an OpenStreetMap object or a Commons map file, to look at before a place takes it
+ * @summary What a place's outline was drawn from, and whether its marker stands where it does because of it
  */
-export const postExperiencesByIdOutlinePreview = async (id: number,
-    outlinePreviewBody: OutlinePreviewBody, options?: Parameters<typeof apiFetch>[1]): Promise<OutlinePreview> => {
+export const getExperiencesByIdOutline = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<OutlineStanding> => {
 
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return apiFetch<OutlinePreview>(getPostExperiencesByIdOutlinePreviewUrl(id),
+  return apiFetch<OutlineStanding>(getGetExperiencesByIdOutlineUrl(id),
   {
     ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(outlinePreviewBody)
+    method: 'GET'
+
+
   }
 );}
 
@@ -13053,6 +13079,71 @@ export const deleteExperiencesByIdOutline = async (id: number, options?: Paramet
     method: 'DELETE'
 
 
+  }
+);}
+
+
+
+export const getGetExperiencesByIdOutlineRemovalUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/outline/removal`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary How far a place's marker moves once its outline is taken off, which is not done
+ */
+export const getExperiencesByIdOutlineRemoval = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<OutlineRemoval> => {
+
+  return apiFetch<OutlineRemoval>(getGetExperiencesByIdOutlineRemovalUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getPostExperiencesByIdOutlinePreviewUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/outline/preview`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Read the outline of an OpenStreetMap object or a Commons map file, to look at before a place takes it
+ */
+export const postExperiencesByIdOutlinePreview = async (id: number,
+    outlinePreviewBody: OutlinePreviewBody, options?: Parameters<typeof apiFetch>[1]): Promise<OutlinePreview> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<OutlinePreview>(getPostExperiencesByIdOutlinePreviewUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(outlinePreviewBody)
   }
 );}
 

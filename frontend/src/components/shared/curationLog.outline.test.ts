@@ -13,6 +13,10 @@ describe("a curator's word on an outline (#2471)", () => {
     expect(said('outline_replaced', { shows: ['Data:Al-Hirah.map'], object: 'Data:Al-Hirah.map', name: null, licence: 'CC-BY-SA-4.0' }))
       .toBe('none → Data:Al-Hirah.map, CC-BY-SA-4.0');
     expect(said('outline_removed', { was: ['way/1155256213'] })).toBe('way/1155256213 → none');
+    expect(said('outline_removed', { was: ['way/1155256213'], wasCalled: ['Ruins of Al-Hirah Kingdom'] }))
+      .toBe('Ruins of Al-Hirah Kingdom, way/1155256213 → none');
+    expect(said('outline_removed', { was: ['way/1', 'way/2', 'way/3', 'way/4', 'way/5'], wasCalled: ['an unnamed wall', null, null, null, null] }))
+      .toBe('an unnamed wall, way/1; way/2; way/3 and 2 more → none');
     expect(said('outline_handed_back', { was: ['relation/94710001'], shows: ['way/1155256213'] })).toBe('relation/94710001 → way/1155256213');
   });
 

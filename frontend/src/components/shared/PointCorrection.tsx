@@ -30,7 +30,7 @@
  */
 
 import { useState } from 'react';
-import { Alert, Button, Stack, TextField, Typography } from '@mui/material';
+import { Alert, Button, Link, Stack, TextField, Typography } from '@mui/material';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { correctPlace, type PlaceCorrected } from '../../api/curation';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
@@ -167,11 +167,13 @@ function claimedFields(correction: Correction): string {
   return fields.length <= 1 ? fields.join('') : `${fields.slice(0, -1).join(', ')} or ${fields[fields.length - 1]}`;
 }
 
-export function PointCorrection({ place, onDone, onCancel }: {
+export function PointCorrection({ place, onDone, onCancel, onShowOutline }: {
   place: PlaceToCorrect;
   /** The outcome line, for wherever the caller reports the rest of its answers. */
   onDone: (message: string) => void;
   onCancel: () => void;
+  /** Leads to the outline's section; given only where the outline puts the marker where it stands. */
+  onShowOutline?: () => void;
 }) {
   const queryClient = useQueryClient();
   const [name, setName] = useState(place.name ?? '');
@@ -218,6 +220,12 @@ export function PointCorrection({ place, onDone, onCancel }: {
 
   return (
     <Stack spacing={1.5}>
+      {onShowOutline && (
+        <Typography variant="body2">
+          The marker stands here because of the place’s outline.{' '}
+          <Link component="button" type="button" variant="body2" onClick={onShowOutline} sx={{ verticalAlign: 'baseline' }}>Go to the outline</Link>
+        </Typography>
+      )}
       {/* The picker's map is the map of this dialog: the read-only one is drawn
           only where nothing may be corrected, so there is one WebGL context here
           as everywhere else. */}

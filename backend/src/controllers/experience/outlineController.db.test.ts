@@ -6,7 +6,7 @@ import { readPartOutlines } from '../../services/sync/osm/partOutlines.js';
 import { writeSiteOutlines } from '../../services/sync/osm/siteOutlines.js';
 import { getExperience } from './experienceQueryController.js';
 import { separateMembership, undoSeparation } from './membershipSeparation.js';
-import { correctOutline, handBackOutline, previewOutline } from './outlineController.js';
+import { correctOutline, foretellRemoval, handBackOutline, lookAtOutline, previewOutline } from './outlineController.js';
 import { correctPlace } from './placeCorrectionController.js';
 import { mergePlaces, undoMerge } from './placeMerge.js';
 
@@ -158,17 +158,17 @@ describe("a curator's word on an outline (ADR-0354 decision 2)", () => {
     await dig(square(HIRAH, 800));
     expect(await ground(DIG)).toMatchObject({ shape: 'area', ref: 'way/1155256213', lon: null });
 
-    expect(await say(DIG, null)).toEqual({ placeId: DIG, drawn: false });
+    expect(await say(DIG, null)).toMatchObject({ placeId: DIG, drawn: false });
     const without = { shape: 'point', ref: null, claims: ['boundary'], curated: 0, ...rounded(HIRAH) };
     expect(await ground(DIG)).toEqual(without);
     await digRun(square(HIRAH, 900));
     expect(await ground(DIG)).toEqual(without);
 
-    expect(await handBack(DIG)).toEqual({ placeId: DIG, drawn: true });
+    expect(await handBack(DIG)).toMatchObject({ placeId: DIG, drawn: true });
     expect(await ground(DIG)).toMatchObject({ shape: 'area', ref: 'way/1155256213', claims: [], lon: null });
     expect(await history(DIG)).toEqual([
-      { action: 'outline_removed', details: { placeId: DIG, was: ['way/1155256213'] } },
-      { action: 'outline_handed_back', details: { placeId: DIG, shows: ['way/1155256213'] } },
+      { action: 'outline_removed', details: { placeId: DIG, was: ['way/1155256213'], wasCalled: [null] } },
+      { action: 'outline_handed_back', details: { placeId: DIG, shows: ['way/1155256213'], showsCalled: [null] } },
     ]);
   });
 
@@ -176,7 +176,7 @@ describe("a curator's word on an outline (ADR-0354 decision 2)", () => {
     await dig(square(HIRAH, 60));
     expect(await ground(DIG)).toMatchObject({ shape: 'point', ref: 'way/1155256213' });
 
-    expect(await say(DIG, 'https://www.openstreetmap.org/relation/94710001')).toEqual({ placeId: DIG, drawn: true });
+    expect(await say(DIG, 'https://www.openstreetmap.org/relation/94710001')).toMatchObject({ placeId: DIG, drawn: true });
     const whole = { shape: 'area', ref: WHOLE, claims: ['boundary'], curated: 1, lon: null, lat: null };
     expect(await ground(DIG)).toEqual(whole);
     await digRun(square(HIRAH, 70));
@@ -187,8 +187,13 @@ describe("a curator's word on an outline (ADR-0354 decision 2)", () => {
     await handBack(DIG);
     expect(await ground(DIG)).toEqual({ shape: 'point', ref: 'way/1155256213', claims: [], curated: 0, ...rounded(HIRAH) });
     expect(await history(DIG)).toEqual([
-      { action: 'outline_replaced', details: { placeId: DIG, object: WHOLE, name: 'Al-Hirah, the whole city', was: ['way/1155256213'], shows: [WHOLE] } },
-      { action: 'outline_handed_back', details: { placeId: DIG, was: [WHOLE], shows: ['way/1155256213'] } },
+      { action: 'outline_replaced', details: {
+        placeId: DIG, object: WHOLE, name: 'Al-Hirah, the whole city',
+        was: ['way/1155256213'], wasCalled: [null], shows: [WHOLE], showsCalled: ['Al-Hirah, the whole city'],
+      } },
+      { action: 'outline_handed_back', details: {
+        placeId: DIG, was: [WHOLE], wasCalled: ['Al-Hirah, the whole city'], shows: ['way/1155256213'], showsCalled: [null],
+      } },
     ]);
   });
 
@@ -284,6 +289,70 @@ describe("a curator's word on an outline (ADR-0354 decision 2)", () => {
     await say(DIG, WHOLE);
     await pool.query("UPDATE experiences SET curated_fields = '{}' WHERE id = $1", [DIG]);
     expect(await ground(DIG)).toMatchObject({ ref: null, curated: 0, ...rounded(HIRAH) });
+  });
+});
+
+describe('what a curator is told before a removal (#3883)', () => {
+  const look = (id: number, caller = admin) => lookAtOutline({ params: { id }, caller });
+  const foretell = (id: number, caller = admin) => foretellRemoval({ params: { id }, caller });
+  const everything = async () => (await pool.query<{ row: string }>(
+    `SELECT e::text AS row FROM experiences e WHERE e.id = $1 UNION ALL SELECT g::text FROM record_geometries g WHERE g.experience_id = $1
+     UNION ALL SELECT l::text FROM experience_curation_log l WHERE l.experience_id = $1`, [DIG],
+  )).rows;
+
+  it.each([['small', 60], ['of 70 ha', 840]])('is how far the removal then moves the marker, of an outline %s, and nothing is written', async (_what, side) => {
+    await dig(null);
+    await digRun(square(north(7800), side), HIRAH, { name: 'Ruins of Al-Hirah Kingdom' });
+    await object('way/1155256213', square(north(7800), side), { name: 'اثار مملكة الحيرة', 'name:en': 'Ruins of Al-Hirah Kingdom' });
+    const before = await everything();
+    expect(await look(DIG)).toEqual({ objects: [{ object: 'way/1155256213', called: 'Ruins of Al-Hirah Kingdom' }], holdsMarker: true });
+    const removal = await foretell(DIG);
+    expect(await everything()).toEqual(before);
+    expect(removal.refusal).toBeNull();
+    expect(removal.movesMetres).toBeGreaterThan(7700);
+    expect((await say(DIG, null)).movedMetres).toBeCloseTo(removal.movesMetres!, 3);
+    expect((await history(DIG))[0].details).toMatchObject({ wasCalled: ['Ruins of Al-Hirah Kingdom'] });
+    expect((await handBack(DIG)).movedMetres).toBeCloseTo(removal.movesMetres!, 3);
+  });
+
+  it('is that the marker stays, where the outline does not hold it, and what an object with no name is', async () => {
+    await dig(square(HIRAH, 60));
+    await object('way/1155256213', square(HIRAH, 60), { barrier: 'wall' });
+    expect(await look(DIG)).toEqual({ objects: [{ object: 'way/1155256213', called: 'an unnamed wall' }], holdsMarker: false });
+    expect(await foretell(DIG)).toEqual({ movesMetres: 0, refusal: null });
+  });
+
+  it('is why it cannot be taken off, where nothing else puts the place on the map', async () => {
+    await dig(square(HIRAH, 800));
+    await pool.query('UPDATE source_records SET reported_location = NULL, accepted_location = NULL WHERE experience_id = $1', [DIG]);
+    expect(await foretell(DIG)).toEqual({ movesMetres: null, refusal: expect.stringMatching(/all that puts the place on the map/) });
+  });
+
+  it('calls an object the layer no longer holds as it was called when a curator named it', async () => {
+    await dig(null);
+    await say(DIG, WHOLE);
+    await pool.query('TRUNCATE osm_objects');
+    expect((await look(DIG)).objects).toEqual([{ object: WHOLE, called: 'Al-Hirah, the whole city' }]);
+  });
+
+  it('is told to nobody outside their scope', async () => {
+    await dig(square(HIRAH, 800));
+    await expect(look(DIG, stranger)).rejects.toMatchObject({ statusCode: 403 });
+    await expect(foretell(DIG, stranger)).rejects.toMatchObject({ statusCode: 403 });
+  });
+
+  it('gives up where a run is writing the place, and writes nothing', async () => {
+    await dig(square(HIRAH, 800));
+    const run = await pool.connect();
+    try {
+      await run.query('BEGIN');
+      await run.query('SELECT 1 FROM experiences WHERE id = $1 FOR UPDATE', [DIG]);
+      await expect(foretell(DIG)).rejects.toMatchObject({ code: '55P03' });
+    } finally {
+      await run.query('ROLLBACK');
+      run.release();
+    }
+    expect(await ground(DIG)).toMatchObject({ ref: 'way/1155256213' });
   });
 });
 

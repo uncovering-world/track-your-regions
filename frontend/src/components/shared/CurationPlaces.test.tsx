@@ -9,7 +9,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { cleanup, render, screen, fireEvent } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 vi.mock('../../api/experiences', () => ({
@@ -22,12 +22,14 @@ vi.mock('./PointPreviewDialog', () => ({
     correction?: {
       place: { placeId: number; objectName: string; regionId?: number | null; unseen?: string; imageUrl?: string | null };
       onDone: (m: string) => void;
+      onShowOutline?: () => void;
     };
   }) => (
     <div role="dialog">
       <span>{`opened ${name}`}</span>
       {correction && <span>{`unseen=${String(correction.place.unseen)}`}</span>}
       {correction && <span>{`picture=${String(correction.place.imageUrl)}`}</span>}
+      {correction?.onShowOutline && <button onClick={correction.onShowOutline}>Go to the outline</button>}
       {correction && (
         <button onClick={() => correction.onDone(
           `fixed ${correction.place.placeId} of ${correction.place.objectName} in region ${correction.place.regionId}`,
@@ -117,6 +119,26 @@ describe('CurationPlaces', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Move or rename British Museum' }));
     // Absent, not null: the form then offers no picture field at all.
     expect(screen.getByText('picture=undefined')).toBeInTheDocument();
+  });
+
+  it('opens at a click anywhere on the field, and leads to the outline only where that holds the marker (#3883)', async () => {
+    answer(place());
+    renderPlaces();
+    fireEvent.click(await screen.findByDisplayValue('51.5194, -0.1270 · Camden'));
+    expect(screen.getByText('opened British Museum')).toBeInTheDocument();
+    expect(screen.queryByText('Go to the outline')).not.toBeInTheDocument();
+    cleanup();
+
+    const onShowOutline = vi.fn();
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <CurationPlaces experienceId={6205} experienceName="British Museum" regionId={4} regionNames={['Camden']} onShowOutline={onShowOutline} />
+      </QueryClientProvider>,
+    );
+    fireEvent.click(await screen.findByDisplayValue('51.5194, -0.1270 · Camden'));
+    fireEvent.click(await screen.findByText('Go to the outline'));
+    expect(onShowOutline).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('says on the field when the one place has been corrected', async () => {

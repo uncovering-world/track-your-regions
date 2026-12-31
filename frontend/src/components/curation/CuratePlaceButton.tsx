@@ -30,7 +30,7 @@ import { fetchExperience } from '../../api/experiences';
 import { queryKeys } from '../../api/queryKeys';
 import { LazyCurationDialog } from '../shared/lazyCurationDialogs';
 
-export function CuratePlaceButton({ placeId, name, onClosed }: {
+export function CuratePlaceButton({ placeId, name, onClosed, onMoved }: {
   placeId: number;
   /**
    * The place's name, for a card that names more than the place it asks about:
@@ -40,6 +40,8 @@ export function CuratePlaceButton({ placeId, name, onClosed }: {
   name?: string;
   /** Once the dialog closes, for a surface that shows the place through a read of its own. */
   onClosed?: () => void;
+  /** After a change that moved the place's marker, for a surface whose map shows it. */
+  onMoved?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const queryClient = useQueryClient();
@@ -80,6 +82,7 @@ export function CuratePlaceButton({ placeId, name, onClosed }: {
         regionId={null}
         curatesRegion={false}
         onClose={close}
+        onMoved={onMoved}
       />
     </>
   );

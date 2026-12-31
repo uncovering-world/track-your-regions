@@ -755,9 +755,11 @@ function formatSuccessor(d: Record<string, unknown>, stands: string): string | n
   return `${placeInSentence(d.successorName, 'start')} ${stands} where ${placeInSentence(d.goneName)} stood`;
 }
 
-/** The objects an outline was read from, as an act kept them: "way/1155256213", or none. */
-function outlineObjects(value: unknown): string {
-  return Array.isArray(value) && value.length > 0 ? value.map(String).join(', ') : 'none';
+/** The objects an outline was read from, as an act kept them: "Ruins of Al-Hirah Kingdom, way/1155256213", or none. An act from before #3883 kept no names. */
+function outlineObjects(value: unknown, called: unknown): string {
+  if (!Array.isArray(value) || value.length === 0) return 'none';
+  const named = value.slice(0, 3).map((object, at) => [Array.isArray(called) && called[at], object].filter(Boolean).join(', '));
+  return named.join('; ') + (value.length > 3 ? ` and ${value.length - 3} more` : '');
 }
 
 /**
@@ -767,9 +769,9 @@ function outlineObjects(value: unknown): string {
 function formatOutline(d: Record<string, unknown>): string {
   const named = typeof d.object === 'string'
     ? [d.name, d.object, d.licence].filter(word => typeof word === 'string' && word !== '').join(', ')
-    : outlineObjects(d.shows);
+    : outlineObjects(d.shows, d.showsCalled);
   const of = typeof d.placeName === 'string' ? `${placeInSentence(d.placeName, 'start')}: ` : '';
-  return `${of}${outlineObjects(d.was)} → ${named}`;
+  return `${of}${outlineObjects(d.was, d.wasCalled)} → ${named}`;
 }
 
 /** "Rotunda (456-011) in Paleochristian … · from Arch of Galerius and Rotunda to Rotunda". */

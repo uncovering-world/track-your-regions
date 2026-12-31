@@ -110,7 +110,7 @@ const pinAdornment = (
 );
 
 export function CurationPlaces({
-  experienceId, experienceName, regionId, regionNames, objectMissingSince,
+  experienceId, experienceName, regionId, regionNames, objectMissingSince, onShowOutline,
 }: {
   experienceId: number;
   experienceName: string;
@@ -131,6 +131,8 @@ export function CurationPlaces({
    * it again* on the same row. Without this the two screens say opposite things.
    */
   objectMissingSince?: string | null;
+  /** Leads to the outline's section; given only where the outline is what puts the place's marker where it stands (#3883). */
+  onShowOutline?: () => void;
 }) {
   const { data, isLoading, isError, error } = useQuery({
     queryKey: queryKeys.experience.locations(experienceId),
@@ -213,6 +215,7 @@ export function CurationPlaces({
                 : {}),
             },
             onDone: setNotice,
+            ...(onShowOutline && open.id === experienceId ? { onShowOutline: () => { setOpen(null); onShowOutline(); } } : {}),
           }}
         />
       )}
@@ -261,6 +264,9 @@ function SinglePlaceField({ place, label, regionNames, objectMissingSince, onOpe
         input: {
           readOnly: true,
           startAdornment: pinAdornment,
+          // The whole field opens the map, as its hint says. The icon in it is the keyboard's way in.
+          onClick: () => onOpen(place),
+          sx: { cursor: 'pointer', '& input': { cursor: 'pointer' } },
           endAdornment: (
             <InputAdornment position="end">
               {unseen && (
@@ -268,7 +274,7 @@ function SinglePlaceField({ place, label, regionNames, objectMissingSince, onOpe
               )}
               {claim && <Chip label={claim} size="small" color="primary" variant="outlined" sx={{ mr: 0.5 }} />}
               <Tooltip title="Move or rename">
-                <IconButton size="small" aria-label={`Move or rename ${label}`} onClick={() => onOpen(place)}>
+                <IconButton size="small" aria-label={`Move or rename ${label}`} onClick={(event) => { event.stopPropagation(); onOpen(place); }}>
                   <EditLocationAltIcon fontSize="small" />
                 </IconButton>
               </Tooltip>
