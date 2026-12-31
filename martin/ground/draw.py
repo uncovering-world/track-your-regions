@@ -45,8 +45,10 @@ WIDE = SIZE + 2 * MARGIN
 LAST_LATITUDE = 85.05
 #: The heights at the poles in metres: the floor of the Arctic Ocean and the ice of Antarctica.
 POLES = (-4200, 2800)
-#: The map stretches its last row over the pole, so the heights fade to one from here on.
+#: The map stretches its last row over the pole, so the heights and the ice fade to the pole's own from here on.
 POLE_FROM = 83.8
+#: Shapes go on past the end of the map and past a tile's margin, or their cut edge would be drawn as a shore.
+FARTHEST = 86.0
 EQUATOR_METRES = 40075016.7
 
 Colour = tuple[int, int, int]
@@ -200,7 +202,7 @@ class Tile:
 
     def project(self, line: Array, scale: int, turn: int) -> Array:
         """A line's points in the pixels of the tile and its margin, `scale` times finer."""
-        lat = np.radians(np.clip(line[:, 1], -LAST_LATITUDE, LAST_LATITUDE))
+        lat = np.radians(np.clip(line[:, 1], -FARTHEST, FARTHEST))
         x = (line[:, 0] + turn + 180) / 360
         y = 0.5 - np.log(np.tan(math.pi / 4 + lat / 2)) / (2 * math.pi)
         across, down = x * self.pixels - self.x * SIZE + MARGIN, y * self.pixels - self.y * SIZE + MARGIN
@@ -210,6 +212,11 @@ class Tile:
 def latitude(y: Array | float) -> Array:
     """The latitude at a share of Web Mercator's height, 0 being its north."""
     return np.degrees(np.arctan(np.sinh(math.pi * (1 - 2 * np.asarray(y)))))
+
+
+def near_pole(lat: Array) -> Array:
+    """How far each row is on its way to the map's end, a row of one number: 0 before `POLE_FROM`, 1 at the last."""
+    return np.clip((np.abs(lat) - POLE_FROM) / (LAST_LATITUDE - POLE_FROM), 0, 1)[:, None]
 
 
 class Squares:
@@ -296,14 +303,15 @@ class Drawer:
         upper = heights.patch(top, west) * (1 - across) + heights.patch(top, east) * across
         lower = heights.patch(top + 1, west) * (1 - across) + heights.patch(top + 1, east) * across
         under = upper * (1 - down) + lower * down
-        near = np.clip((np.abs(lat) - POLE_FROM) / (LAST_LATITUDE - POLE_FROM), 0, 1)[:, None]
+        near = near_pole(lat)
         return under * (1 - near) + np.where(lat > 0, *POLES)[:, None] * near, lat
 
     def draw(self, tile: Tile) -> dict[str, bytes]:
         """The tile in each theme."""
         heights, lat = self.elevation(tile)
         light = lit(heights, lat, tile)
-        land = filled(self.land, tile, smallest=0.8)
+        # The Ross Sea's ice shelf ends 5° from the South Pole, and stretched over it would be a blue wedge.
+        land = np.maximum(filled(self.land, tile, smallest=0.8), near_pole(lat) * (lat < 0)[:, None])
         lakes = filled(self.lakes, tile, smallest=6 if tile.z < 5 else 3) if tile.z > 1 else np.zeros_like(land)
         has_lines = tile.z < LINES_FROM
         rivers = drawn(self.rivers, tile) * (1 - lakes) * (0.55 + 0.05 * tile.z) if has_lines else np.zeros_like(land)
