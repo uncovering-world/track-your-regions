@@ -16,7 +16,6 @@ import numpy as np
 
 from ..utils.image import encode_png_base64, resize_image
 from .decoration_ccs import exclude_decoration_ccs
-from .insets import detect_inset_mask
 
 logger = logging.getLogger(__name__)
 
@@ -1632,17 +1631,14 @@ def _smooth(cleaned: np.ndarray, known_noise_mask: np.ndarray, progress: Callabl
 
 
 def _land_mask(filtered: np.ndarray, original_down: np.ndarray, progress: Callable[[str], None]) -> np.ndarray:
-    """The country mask: background, insets and map furniture taken off, before water."""
-    # Step 2f: Inset box detection
-    progress("Inset box detection...")
-    inset_mask = detect_inset_mask(original_down)
+    """The country mask: background and map furniture taken off, before water.
 
+    A box that cuts off part of the map is land like the rest: Alaska, the Canary Islands and
+    the Azores are regions of their country, drawn in a box.
+    """
     # Step 3: Two-stage background detection (on ORIGINAL, not filtered)
     progress("Two-stage background detection...")
     country_mask = detect_background(filtered, original_down)
-    # Inset regions are added to background
-    if inset_mask is not None:
-        country_mask[inset_mask > 0] = 0
 
     progress("Hough circle detection...")
     country_mask = _exclude_hough_circles(country_mask, filtered)
