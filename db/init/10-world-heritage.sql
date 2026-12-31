@@ -419,3 +419,17 @@ CREATE TABLE IF NOT EXISTS workbench.part_year_readings (
     asked_at      timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS part_year_readings_site ON workbench.part_year_readings (site, asked_at DESC);
+
+-- A list line whose longitude the list counts from an old national meridian (#3894, ADR-0360): the
+-- shelters of Aldeaquemada, given at -0.32 from Madrid and shown in the sea off Alicante. The
+-- meridian's name and the longitude as the list gives it, beside reported_location, which holds the
+-- run's reading from Greenwich. Both NULL on every other line. Writer:
+-- services/sync/componentLineWriter.ts, from services/sync/oldMeridians.ts; reader:
+-- controllers/experience/experienceLocationController.ts, for the curator's Location field.
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_meridian varchar(16);
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS published_longitude double precision;
+ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_old_meridian_check;
+ALTER TABLE source_records ADD CONSTRAINT source_records_old_meridian_check
+    CHECK ((reported_meridian IS NULL) = (published_longitude IS NULL));
+COMMENT ON COLUMN source_records.reported_meridian IS 'The old national meridian the list counts this line''s longitude from (ADR-0360), such as Madrid: reported_location is then the run''s reading of it from Greenwich, and published_longitude what the list gives. NULL where the list counts from Greenwich.';
+COMMENT ON COLUMN source_records.published_longitude IS 'The longitude the list gives this line, where it counts it from reported_meridian (ADR-0360).';

@@ -2099,6 +2099,8 @@ export interface SourceRecordsRow {
   gone: boolean;
   reported_makers: unknown | null;
   accepted_makers: unknown | null;
+  reported_meridian: string | null;
+  published_longitude: number | null;
   reported_website: string | null;
   accepted_website: string | null;
 }
@@ -3104,6 +3106,7 @@ export const COLUMN_WIDTHS = {
     admission_code: 40,
     admission_pin_code: 40,
     admission_question_code: 40,
+    reported_meridian: 16,
   },
   subject_line_checks: {
     wiki: 40,
