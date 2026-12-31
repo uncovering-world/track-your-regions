@@ -5386,6 +5386,16 @@ export const ExperienceLocationDetailApproximate = {
 } as const;
 
 /**
+ * Set where the World Heritage list counts the longitude from an old national meridian and the pin stands where the run reads it from Greenwich (ADR-0360). Absent elsewhere, and where a curator has placed the pin.
+ */
+export interface OldMeridian {
+  /** The meridian the source counts the longitude from, such as `Madrid`. */
+  meridian: string;
+  /** The longitude as the source gives it. */
+  longitude: number;
+}
+
+/**
  * One pin as its object's own read serves it.
  */
 export interface ExperienceLocationDetail {
@@ -5456,6 +5466,7 @@ export interface ExperienceLocationDetail {
      * @nullable
      */
   wikidata_item: string | null;
+  old_meridian?: OldMeridian;
   /** Whether the pin is a part's, which shows its own picture and description. */
   is_part: boolean;
   /** Whether the pin is a part a reader is not shown yet, on the read of a curator in scope (ADR-0025): its card says it waits for review. Always false on a reader's read. */

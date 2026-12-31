@@ -23,6 +23,7 @@ import {
   overPlacePins, pinArticleSql, pinNameSql, pinOfPartSql, pinPictureSql, pinReferenceSql, pinRoughSql, pinWebsiteSql,
   type PlacePinArm,
 } from '../../db/placePins.js';
+import { claimedSql } from '../../db/claims.js';
 import { websitesSql } from '../../db/websiteWriter.js';
 import { MEMBERSHIPS, componentRecordSql, membershipOfferedSql } from '../../db/membership.js';
 import { readableByIdSql } from '../../db/readerPredicates.js';
@@ -34,6 +35,7 @@ import { joinedListsOf } from './partListingDates.js';
 import { placeTimeOf, placeTimeSql, type StoredTime } from './placeTime.js';
 import { REGION_PLACES_WITH, regionPinDrawnSql } from './regionPlaces.js';
 import { badRequest, notFound } from '../../middleware/errorHandler.js';
+import { standsOnReading } from '../../services/sync/oldMeridians.js';
 import { parseBbox } from '../../db/bboxEnvelopes.js';
 import type {
   experienceLocationsQuerySchema, idParamSchema, regionIdParamSchema,
@@ -289,6 +291,12 @@ export async function getExperienceLocations(
       (SELECT item_rec.wikidata_items[1] FROM ${MEMBERSHIPS} item_rec
         WHERE item_rec.experience_id = ${arm.pin}.id AND ${componentRecordSql('item_rec')}
         ORDER BY item_rec.whole_id LIMIT 1) AS wikidata_item,
+      -- What the list gives where the run read it from an old meridian (ADR-0360); said only of a pin on that reading.
+      (SELECT json_build_object('meridian', old_rec.reported_meridian, 'longitude', old_rec.published_longitude)
+         FROM ${MEMBERSHIPS} old_rec
+        WHERE old_rec.experience_id = ${arm.pin}.id AND ${componentRecordSql('old_rec')}
+          AND old_rec.reported_meridian IS NOT NULL AND NOT ${claimedSql(arm.pin, 'location')}
+        ORDER BY old_rec.whole_id LIMIT 1) AS old_meridian,
       ${pinOfPartSql(arm.pin)} AS is_part,
       NOT (${arm.where}) AS unread,
       -- A part a curator turned down stays unread (ADR-0053): its record's mark
@@ -300,7 +308,7 @@ export async function getExperienceLocations(
     WHERE ${arm.placeId} = $1 AND ${shownTo(arm)}`;
   const result = await pool.query<PinRow & {
     curated_fields: string[]; wikipedia_url: string | null; website: string | null; websites?: WebsiteAddress[] | null; region_path: string | null;
-    description: string | null; wikidata_item: string | null; is_part: boolean; unread: boolean; refused: boolean;
+    description: string | null; wikidata_item: string | null; old_meridian?: ExperienceLocationDetail['old_meridian'] | null; is_part: boolean; unread: boolean; refused: boolean;
   }>(
     `${overPlacePins(pinOfPlace)}
     ORDER BY ${PIN_ORDER}`,
@@ -320,6 +328,7 @@ export async function getExperienceLocations(
     region_path: row.region_path,
     description: row.description,
     wikidata_item: row.wikidata_item,
+    ...(row.old_meridian && standsOnReading(row.longitude, row.old_meridian) ? { old_meridian: row.old_meridian } : {}),
     is_part: row.is_part,
     unread: row.unread,
     refused: row.refused,

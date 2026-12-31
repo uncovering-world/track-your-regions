@@ -104,6 +104,12 @@ function coordinate(place: ExperienceLocationDetail): string {
   return `${place.latitude.toFixed(4)}, ${place.longitude.toFixed(4)}`;
 }
 
+/** What the source gives where it counts the longitude from an old meridian, so a curator knows whose number the pin follows. */
+function sourceGives({ latitude, old_meridian: old }: ExperienceLocationDetail): string {
+  if (!old) return '';
+  return `UNESCO gives ${latitude.toFixed(4)}, ${old.longitude.toFixed(4)}, counted from ${old.meridian} instead of Greenwich. We converted it. `;
+}
+
 /** The pin icon every shape of the field opens with. */
 const pinAdornment = (
   <InputAdornment position="start"><PlaceIcon fontSize="small" color="primary" /></InputAdornment>
@@ -259,7 +265,7 @@ function SinglePlaceField({ place, label, regionNames, objectMissingSince, onOpe
       size="small"
       fullWidth
       value={`${coordinate(place)}${where}`}
-      helperText={`${WHO_SEES_IT[unseen ?? 'seen']} Open it to see the pin, or to move or rename it.`}
+      helperText={`${sourceGives(place)}${WHO_SEES_IT[unseen ?? 'seen']} Open it to see the pin, or to move or rename it.`}
       slotProps={{
         input: {
           readOnly: true,
@@ -334,6 +340,7 @@ function PlacesListField({ places, label, objectMissingSince, onOpen }: {
               primary: label(place),
               secondary: [
                 coordinate(place),
+                place.old_meridian && `UNESCO gives longitude ${place.old_meridian.longitude.toFixed(4)}, counted from ${place.old_meridian.meridian}`,
                 UNSEEN_CHIP[unseenReason(place, objectMissingSince) ?? 'seen'] ?? null,
                 claimLabel(place.curated_fields),
               ].filter(Boolean).join(' · '),

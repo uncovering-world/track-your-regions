@@ -178,6 +178,26 @@ describe('CurationPlaces', () => {
     expect(screen.queryByText(/showing 25 of/)).toBeNull();
   });
 
+  it('says what UNESCO gives where its longitude is counted from an old meridian', async () => {
+    answer(place({ latitude: 38.3883, longitude: -3.3687, old_meridian: { meridian: 'Madrid', longitude: -0.3192 } }));
+    renderPlaces();
+
+    expect(await screen.findByText(
+      /UNESCO gives 38\.3883, -0\.3192, counted from Madrid instead of Greenwich\. We converted it\. The one place/,
+    )).toBeInTheDocument();
+  });
+
+  it("says the same on a site's row of such a part, and nothing on the others", async () => {
+    answer(
+      place({ id: 1, name: 'Poyo Inf. de la Cimbarra', latitude: 38.3883, longitude: -3.3687, old_meridian: { meridian: 'Madrid', longitude: -0.3192 } }),
+      place({ id: 2, name: 'Poyo medio Cimbarra', latitude: 38.3891, longitude: -3.3761 }),
+    );
+    renderPlaces();
+    fireEvent.click(await screen.findByRole('button', { name: 'Show places' }));
+    expect(screen.getByText(/38\.3883, -3\.3687 · UNESCO gives longitude -0\.3192, counted from Madrid$/)).toBeInTheDocument();
+    expect(screen.getByText(/38\.3891, -3\.3761$/)).toBeInTheDocument();
+  });
+
   it('says an unread place is one readers are not sent to yet, and hands the reason to the form', async () => {
     answer(place({ unread: true }));
     renderPlaces();
