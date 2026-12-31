@@ -987,6 +987,7 @@ export function collect(w: World, opts: {
   handOvers?: ArchaeologyPipelineDeps['handOvers'];
   siteWorld?: WorldOptions;
   surroundings?: ArchaeologyPipelineDeps['surroundings'];
+  keptObjects?: ArchaeologyPipelineDeps['keptObjects'];
 } = {}): Promise<CollectedArchaeology> {
   const door = categoryDoor(w);
   return collectArchaeology({
@@ -1008,6 +1009,7 @@ export function collect(w: World, opts: {
     handOvers: opts.handOvers,
     siteWorld: opts.siteWorld ?? SITE_WORLD,
     surroundings: opts.surroundings,
+    keptObjects: opts.keptObjects,
     heldParts: heldPartsIn(w),
     namedRuins: async (places) => (w.namedRuins === null ? null
       : new Map(places.flatMap((p) => (w.namedRuins?.[p.qid] ? [[p.qid, w.namedRuins[p.qid]] as const] : [])))),

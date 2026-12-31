@@ -12,8 +12,10 @@
  * own area, so the cut lets every one through and the conditions decide.
  */
 import { describe, expect, it } from 'vitest';
+import { SURROUNDINGS_CUT } from '../places/surroundingsCut.js';
 import { ARCHAEOLOGICAL_MUSEUM, ARCHAEOLOGICAL_SITE, collect, world, type World } from './pipelineFixture.js';
 import type { SurroundingsPool, SurroundingsPoolRow } from '../places/surroundingsPool.js';
+import type { KeptObject } from '../osm/keptObjects.js';
 import type { CollectedArchaeologySite } from './proposal.js';
 
 const ANCIENT_CITY = 'Q15661340';
@@ -38,6 +40,7 @@ const PAESTUM_MUSEUM = 'Q3329487'; // National Archaeological Museum of Paestum,
 const DIMINI = 'Q10262223';
 const ARCHAEOLOGICAL_CULTURE = 'Q465299';
 const SETTLEMENT_SITE = 'Q1708422';
+const HUMAN_SETTLEMENT = 'Q486972';
 const ABELLINUM = 'Q318664'; // the Roman town at Atripalda, mapped as an area under its name without its item
 const SABRATHA = 'Q15052130'; // Archaeological Site of Sabratha, the World Heritage listing
 const MERIDA = 'Q15233334'; // Archaeological Ensemble of Mérida, the World Heritage listing
@@ -314,5 +317,140 @@ describe('Archaeology\'s sites in the frame (ADR-0179)', () => {
     expect(siteOf(out.items, WAT_RATCHABURANA)).toBeUndefined();
     expect(out.filtered.map((row) => row.externalId)).not.toContain(WAT_RATCHABURANA);
     expect(out.surroundingsSkipped).toContain('live service');
+  });
+});
+
+/** The object that once showed a site, as the reader finds it by its id now. */
+function kept(ref: string, tags: Record<string, string>, over: Partial<KeptObject> = {}): KeptObject {
+  return {
+    object: { ref, kind: ref.split('/')[0] as 'node' | 'way' | 'relation', tags, geometryType: null, wkt: null, keptFrom: true },
+    standing: 'held', tier: 'surroundings', ...over,
+  };
+}
+
+describe('a site of the surroundings tier whose object lost its item on the map (ADR-0359)', () => {
+  /** Tipón with the way that showed it renamed and carrying its item no longer. */
+  const unlinked = () => {
+    const w = surroundingsWorld();
+    w.osm[TIPON] = [];
+    return w;
+  };
+  const TERRACES = kept('way/37084951', { historic: 'archaeological_site', name: 'Andenes de Tipón' });
+  const run = (w: World, held: string[], keptObjects?: ReadonlyMap<string, KeptObject>) =>
+    collect(w, { admittedSites: [POMPEII], surroundings: async () => ({ pool: POOL, held: new Set(held) }), keptObjects });
+
+  it('stays while that object is still a dig, says so, and is drawn no outline from it', async () => {
+    const out = await run(unlinked(), [TIPON], new Map([[TIPON, TERRACES]]));
+    const tipon = siteOf(out.items, TIPON);
+    expect(tipon?.tier).toBe('surroundings');
+    expect(tipon?.osm).toMatchObject({ verdict: 'ruin', object: 'way/37084951', tag: 'historic=archaeological_site', extentFrom: null });
+    expect(tipon?.extentWkt).toBeNull();
+    // The frame's reason leads, the kept object beside it.
+    expect(tipon?.admissionWhy?.code).toBe('admitted-surroundings');
+    expect(tipon?.admissionWhy?.evidence).toMatchObject({ keptObject: 'Andenes de Tipón', element: 'way/37084951' });
+  });
+
+  it('leaves when nothing shows it: no kept object is read of one deleted, or that is a town alone', async () => {
+    const out = await run(unlinked(), [TIPON]);
+    expect(siteOf(out.items, TIPON)).toBeUndefined();
+    expect(out.filtered.find((row) => row.externalId === TIPON)?.why).toEqual({ code: 'no-ruin', evidence: { mapped: false, objects: 0 } });
+  });
+
+  it('names an unnamed object as none, rather than leaving the reason out', async () => {
+    const out = await run(unlinked(), [TIPON], new Map([[TIPON, kept('way/37084951', { historic: 'ruins' })]]));
+    expect(siteOf(out.items, TIPON)?.admissionWhy?.evidence).toMatchObject({ keptObject: null, element: 'way/37084951' });
+  });
+
+  it('keeps the reason of a site its own object shows, and of one a ruin under its name does', async () => {
+    const own = await run(surroundingsWorld(), [TIPON], new Map([[TIPON, kept('way/1', { historic: 'ruins', name: 'Elsewhere' })]]));
+    expect(siteOf(own.items, TIPON)?.osm.object).toBe('way/37084951');
+    expect(siteOf(own.items, TIPON)?.admissionWhy?.evidence).not.toHaveProperty('keptObject');
+
+    const w = surroundingsWorld();
+    w.namedRuins = { [ABELLINUM]: { ref: 'way/228022534', name: "Area archeologica dell'antica Abellinum" } };
+    const named = await run(w, [ABELLINUM], new Map([[ABELLINUM, kept('way/228022534', { historic: 'archaeological_site', name: 'Abellinum' })]]));
+    expect(siteOf(named.items, ABELLINUM)?.admissionWhy?.evidence).toMatchObject({ namedRuin: "Area archeologica dell'antica Abellinum" });
+    expect(siteOf(named.items, ABELLINUM)?.admissionWhy?.evidence).not.toHaveProperty('keptObject');
+  });
+
+  it('keeps a listing the map does not show by its listing, and by its kept object where the kind holds a part of it', async () => {
+    const theatre = kept('way/2', { historic: 'archaeological_site', name: 'Augusta Emerita' });
+    const listed = await run(surroundingsWorld(), [SABRATHA], new Map([[SABRATHA, theatre]]));
+    expect(siteOf(listed.items, SABRATHA)?.admissionWhy?.evidence).not.toHaveProperty('keptObject');
+    const both = await collect(surroundingsWorld(), {
+      admittedSites: [POMPEII, MERIDA_THEATRE], surroundings: async () => ({ pool: POOL, held: new Set([MERIDA]) }),
+      keptObjects: new Map([[MERIDA, theatre]]),
+    });
+    expect(siteOf(both.items, MERIDA)?.admissionWhy?.evidence).toMatchObject({ keptObject: 'Augusta Emerita' });
+  });
+
+  it('keeps a held site by its kept object where no layer is in place, so the object stays remembered', async () => {
+    const w = unlinked();
+    w.namedRuins = null;
+    const out = await run(w, [TIPON], new Map([[TIPON, TERRACES]]));
+    expect(siteOf(out.items, TIPON)?.osm.object).toBe('way/37084951');
+  });
+
+  it('records again, where no layer is in place, the ruin under its name that showed a held site, and no new one', async () => {
+    const w = surroundingsWorld();
+    w.namedRuins = null;
+    const lastNamed = { ref: 'way/228022534', name: "Area archeologica dell'antica Abellinum" };
+    const remembered = new Map([[ABELLINUM, kept(lastNamed.ref, {}, { lastNamed })]]);
+    const abellinum = siteOf((await run(w, [ABELLINUM], remembered)).items, ABELLINUM);
+    expect(abellinum?.admissionWhy?.evidence).toMatchObject({ namedRuin: lastNamed.name, element: lastNamed.ref });
+    expect(abellinum?.admissionWhy?.evidence).not.toHaveProperty('keptObject');
+    expect(siteOf((await run(w, [], remembered)).items, ABELLINUM)).toBeUndefined();
+  });
+
+  describe('Sulci, which a run refused for want of a ruin', () => {
+    // The Punic and Roman city at Sant'Antioco. The way that showed it is the necropolis of Is Pirixeddus on the map now, without the city's item (2026-12-31).
+    const SULCI = 'Q1782566';
+    const NECROPOLIS_NOW = kept('way/320330687', { historic: 'archaeological_site', archaeological_site: 'necropolis', name: 'Necropoli Is Pirixeddus' },
+      { standing: 'refused' });
+    const withSulci = (classes: string[]) => {
+      const w = surroundingsWorld();
+      w.trees[ARCHAEOLOGICAL_SITE] = [...w.trees[ARCHAEOLOGICAL_SITE], ANCIENT_CITY];
+      w.trees[HUMAN_SETTLEMENT] = [...(w.trees[HUMAN_SETTLEMENT] ?? [HUMAN_SETTLEMENT]), ANCIENT_CITY];
+      w.sites[SULCI] = { label: 'Sulci', classes, sitelinks: 8, lat: 39.066667, lon: 8.45 };
+      return w;
+    };
+    /** Sulci among 30 places, its editions `share` of the best ones' median and its readers over the floor. */
+    const poolAt = (share: number): SurroundingsPool => {
+      const pool = poolOf([{ qid: SULCI, editions: 8, guideEditions: 0, readers: 4_000, classes: [ANCIENT_CITY] }]);
+      const around = new Map([...pool.around, ['all', new Map([[SULCI, { groupSize: 30, topEditions: [Math.round(8 / share)], topGuideEditions: [], topReaders: [1_000_000] }]])] as const]);
+      return { ...pool, around };
+    };
+    const runAt = (share: number, keptObjects?: ReadonlyMap<string, KeptObject>, classes = [ANCIENT_CITY, ARCHAEOLOGICAL_SITE]) => collect(withSulci(classes), {
+      admittedSites: [POMPEII], surroundings: async () => ({ pool: poolAt(share), held: new Set() }), keptObjects,
+    });
+    // Between the share a place stays at and the one a new place enters at.
+    const BETWEEN = (SURROUNDINGS_CUT.editionsShare * (1 + SURROUNDINGS_CUT.stayEditionsShare)) / 2;
+
+    it.each([
+      ['by the map condition', [ANCIENT_CITY, ARCHAEOLOGICAL_SITE]],
+      ['by the rule, were it a city alone to Wikidata', [ANCIENT_CITY]],
+    ])('returns by the object still mapped, refused %s, and is refused as before without it', async (_by, classes) => {
+      const back = await runAt(1, new Map([[SULCI, NECROPOLIS_NOW]]), classes);
+      expect(siteOf(back.items, SULCI)?.tier).toBe('surroundings');
+      expect(siteOf(back.items, SULCI)?.admissionWhy?.evidence).toMatchObject({ keptObject: 'Necropoli Is Pirixeddus', element: 'way/320330687' });
+      const never = await runAt(1, undefined, classes);
+      expect(siteOf(never.items, SULCI)).toBeUndefined();
+      expect(never.filtered.find((row) => row.externalId === SULCI)?.why.code).toBe('no-ruin');
+    });
+
+    it('is read at the shares a held place stays at, which a new place does not enter at', async () => {
+      const back = await runAt(BETWEEN, new Map([[SULCI, NECROPOLIS_NOW]]));
+      expect(siteOf(back.items, SULCI)?.admissionWhy?.code).toBe('stays-surroundings');
+      const never = await runAt(BETWEEN);
+      expect(siteOf(never.items, SULCI)).toBeUndefined();
+    });
+
+    it('waits outside where a guide could not be read, which keeps a held place alone', async () => {
+      const pool = { ...poolAt(0.01), unreadGuides: 'no usage build is in place' };
+      const out = await collect(withSulci([ANCIENT_CITY, ARCHAEOLOGICAL_SITE]), {
+        admittedSites: [POMPEII], surroundings: async () => ({ pool, held: new Set() }), keptObjects: new Map([[SULCI, NECROPOLIS_NOW]]),
+      });
+      expect(siteOf(out.items, SULCI)).toBeUndefined();
+    });
   });
 });

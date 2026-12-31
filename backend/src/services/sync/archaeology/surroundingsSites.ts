@@ -31,11 +31,16 @@
  * of a survivor — the rule's verdict and the map — is read again from what it
  * hands on (`SiteReading`); only the survivors the world pool never named are
  * asked about, through the run's own doors.
+ *
+ * Where nothing else shows the map a site this tier holds, or lost for that
+ * alone, the object that once showed it does while it is still a ruin or a dig
+ * (`keptObject.ts`, ADR-0359).
  */
 
 import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import type { PoolEntity } from '../publicArt/queries.js';
 import type { SubjectRunner } from '../publicArt/subjects.js';
+import type { OsmObject } from '../osm/types.js';
 import type { SparqlFn } from '../wikidataQueries.js';
 import type { KindShare } from '../places/gather.js';
 import { surroundingsArrivals, withRulesWhy, type SurroundingsArrivals, type SurroundingsCutKind, type SurroundingsKind, type SurroundingsRuleVerdict } from '../places/surroundingsTier.js';
@@ -44,11 +49,13 @@ import type { SurroundingsPool } from '../places/surroundingsPool.js';
 import type { WorldMemory } from '../places/worldBars.js';
 import { ARCHAEOLOGY_SURROUNDINGS_REGISTER } from '../places/admissionRegister.js';
 import { heldPartsOf } from '../subset/heldParts.js';
+import type { KeptObjects } from '../osm/keptObjects.js';
 import { namedRuinsNear, type NamedRuin, type NamedRuins, type PlaceAt } from '../osm/namedRuinsNear.js';
 import { OSM_KEEP_WKT, type ArchaeologyTrees } from './classes.js';
+import { judgedWithKept, wantsARuin } from './keptObject.js';
 import type { SiteRefusalGroup } from './siteTest.js';
 import {
-  ARCHAEOLOGY_SITE_KIND, collectFacts, emptyFacts, judgeSite, listingOpensTheDoors, placementOf, pointOf, RETYPED_WHY, siteCandidateOf,
+  ARCHAEOLOGY_SITE_KIND, collectFacts, emptyFacts, judgeSite, listingOpensTheDoors, NO_KEPT_OBJECTS, placementOf, pointOf, RETYPED_WHY, siteCandidateOf,
   type JudgedSite, type OsmReader, type SiteCandidate, type SiteReading, type SiteRefusal,
 } from './sites.js';
 
@@ -99,6 +106,8 @@ export interface SurroundingsSitesInput {
   nameOf: (qid: string) => string | undefined;
   /** The ruin mapped near each place under one of its names (`namedRuinsNear`, the layer's). */
   namedRuins?: (places: readonly PlaceAt[], radiusM: number) => Promise<NamedRuins>;
+  /** The object that once showed each site the source holds, or lost with it (`osm/keptObjects.ts`, ADR-0359). */
+  kept?: KeptObjects;
   /** Each listed site of `wholes` that has a part among `holds`, with the part (`heldPartsOf`, the subset's). */
   heldParts?: (wholes: readonly string[], holds: ReadonlySet<string>) => Promise<Map<string, string>>;
   cut?: SurroundingsCut;
@@ -167,7 +176,8 @@ async function judgeSurvivors(
     const row = facts.get(entity.qid) ?? emptyFacts();
     const mapped = objects.get(entity.qid) ?? [];
     const listed = listingOpensTheDoors(row, share.facts.get(entity.qid)?.parents ?? [], new Set([...input.holds, ...input.admitted]), trees);
-    out.set(entity.qid, { entity, judged: { verdict: judgeSite(entity, row, mapped, trees), objects: mapped, at: pointOf(entity) }, listed });
+    const judge = (read: OsmObject[]) => judgeSite(entity, row, read, trees);
+    out.set(entity.qid, { entity, judged: { verdict: judge(mapped), objects: mapped, at: pointOf(entity), judge }, listed });
   }
   return out;
 }
@@ -207,6 +217,22 @@ function unmappedRefusal(one: Judged, nameOf: (qid: string) => string | undefine
     return one.namedRuin || one.namedRuinUnread ? null : { pass: false, why: UNMAPPED_WHY, group: 'surroundings' };
   }
   return heldPart ? { pass: false, why: heldPartWhy(heldPart, named(heldPart, nameOf)), group: 'surroundings' } : null;
+}
+
+/**
+ * The survivors with the object that once showed each one read beside its own
+ * (ADR-0359), of those nothing else shows: the rule turned it away, perhaps for want of
+ * a ruin, or the map condition does, with no ruin under its name and no listing
+ * standing in. A listing refused for its held part is one the map does not
+ * show, so its kept object shows it as an object carrying its item would.
+ */
+function withKeptObjects(judged: ReadonlyMap<string, Judged>, kept: KeptObjects, heldParts: ReadonlyMap<string, string>): Map<string, Judged> {
+  return new Map([...judged].map(([qid, one]) => {
+    const object = kept.get(qid);
+    const unshown = object && (wantsARuin(one.judged.verdict, object)
+      || (unmappedByItem(one) && !one.namedRuin && (!listedForTheMap(one) || heldParts.has(qid))));
+    return [qid, unshown ? { ...one, judged: judgedWithKept(one.judged, object) } : one];
+  }));
 }
 
 /** One survivor's answer: the rule's, then where it stands, the two conditions of ADR-0179 and the listing's of ADR-0185. */
@@ -249,8 +275,13 @@ async function withNamedRuins(
     .map((one) => ({ qid: one.entity.qid, lat: one.entity.lat!, lon: one.entity.lon! }));
   const found = await (input.namedRuins ?? namedRuinsNear)(asked, radius);
   if (found === null) {
-    // No layer in place: no new site enters by a name, and a held one is not dropped for it.
-    for (const { qid } of asked) if (input.held.has(qid)) out.set(qid, { ...out.get(qid)!, namedRuinUnread: true });
+    // No layer in place: no new site enters by a name, and a held one is not dropped for it. The ruin that
+    // showed it is recorded again, or the next run could not ask for it by its id (ADR-0359).
+    for (const { qid } of asked) {
+      if (!input.held.has(qid)) continue;
+      const namedRuin = input.kept?.get(qid)?.lastNamed;
+      out.set(qid, { ...out.get(qid)!, ...(namedRuin ? { namedRuin } : { namedRuinUnread: true }) });
+    }
     return out;
   }
   for (const [qid, ruin] of found) out.set(qid, { ...out.get(qid)!, namedRuin: ruin });
@@ -266,14 +297,15 @@ async function withNamedRuins(
 async function decide(
   read: ReadonlyMap<string, Judged>, share: KindShare<ArchaeologyTrees>, input: SurroundingsSitesInput,
 ): Promise<Map<string, Decided>> {
-  const judged = await withNamedRuins(read, share, input);
-  const nameOf = (qid: string) => input.nameOf(qid) ?? judged.get(qid)?.entity.label;
+  const shown = await withNamedRuins(read, share, input);
+  const nameOf = (qid: string) => input.nameOf(qid) ?? shown.get(qid)?.entity.label;
   // A listing the map does not show stands in for it unless the kind holds or
   // admits a part of it outside this step. Never against this step's own
   // survivors, where a listing and its part would refuse each other; and read
   // before the clearing, so a listing refused for its held part holds no one.
-  const listings = [...judged].filter(([, one]) => listedForTheMap(one)).map(([qid]) => qid);
+  const listings = [...shown].filter(([, one]) => listedForTheMap(one)).map(([qid]) => qid);
   const heldParts = await (input.heldParts ?? heldPartsOf)(listings, new Set([...input.holds, ...input.admitted]));
+  const judged = withKeptObjects(shown, input.kept ?? NO_KEPT_OBJECTS, heldParts);
   const clearing = [...judged].filter(([qid, one]) => decideOne(one, undefined, nameOf, heldParts.get(qid)).pass).map(([qid]) => qid);
   const holds = new Set([...input.holds, ...input.admitted, ...clearing]);
   return new Map([...judged].map(([qid, one]) => [qid, decideOne(one, wholeOf(qid, share, holds), nameOf, heldParts.get(qid))]));
@@ -289,6 +321,8 @@ export async function collectSurroundingsSites(input: SurroundingsSitesInput): P
   const judged = new Map<string, JudgedSite>();
   const surroundings: SurroundingsKind<ArchaeologyTrees, null> = {
     ...ARCHAEOLOGY_SITES_CUT,
+    returning: new Set([...input.kept ?? NO_KEPT_OBJECTS]
+      .filter(([, { standing, tier }]) => standing === 'refused' && tier === 'surroundings').map(([qid]) => qid)),
     context: async (survivors, share) => {
       const read = await judgeSurvivors(survivors, share, input);
       for (const [qid, one] of read) judged.set(qid, one.judged);

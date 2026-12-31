@@ -90,6 +90,7 @@ vi.mock('./osm/localOsm.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./osm/localOsm.js')>()),
   freshLayerInPlace: vi.fn().mockResolvedValue(false),
 }));
+vi.mock('./osm/keptObjects.js', () => ({ keptObjectsOf: vi.fn().mockResolvedValue(new Map()) }));
 vi.mock('./osm/readOsmObjects.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./osm/readOsmObjects.js')>()),
   readOsmObjects: vi.fn().mockResolvedValue(new Map()),
@@ -125,6 +126,7 @@ import { qleverOsmDoor } from './osm/qleverOsm.js';
 import { overpassOsmDoor } from './osm/overpassOsm.js';
 import { readOsmObjects } from './osm/readOsmObjects.js';
 import { freshLayerInPlace } from './osm/localOsm.js';
+import { keptObjectsOf } from './osm/keptObjects.js';
 import { forgetCached, withCache } from './wikidataCache.js';
 import { fetchWikipediaCategories } from './wikipediaCategories.js';
 import { fetchCategoryMembers } from './wikipediaCategoryMembers.js';
@@ -383,6 +385,21 @@ describe('what the archaeology run fetches', () => {
     expect(mockedElsewhere).toHaveBeenCalledWith(5);
     expect(deps.shownElsewhere).toEqual(new Set(['Q774967']));
     expect(result.fetchedCount).toBe(900);
+  });
+
+  it('hands the collector the object that once showed each site, where it is a ruin or a dig to this kind (ADR-0359)', async () => {
+    mockedQuery.mockResolvedValueOnce(lineRow()).mockResolvedValueOnce({ rows: [] });
+    collected([museum()]);
+    const kept = new Map();
+    vi.mocked(keptObjectsOf).mockResolvedValueOnce(kept);
+    await (await configOf()).fetchItems(progress(), []);
+    expect(mockedCollect.mock.calls[0][0].keptObjects).toBe(kept);
+    const [source, type, shows] = vi.mocked(keptObjectsOf).mock.calls[0];
+    expect([source, type]).toEqual([5, 'site']);
+    const tagged = (tags: Record<string, string>) => shows({ ref: 'way/1', kind: 'way', tags, geometryType: null, wkt: null });
+    expect(tagged({ historic: 'archaeological_site' })).toBe(true);
+    expect(tagged({ place: 'town' })).toBe(false);
+    expect(tagged({ ruins: 'no' })).toBe(false);
   });
 
   it('keeps the surroundings pool its sites were measured in as the run\'s own, as it hands the pool over (#3095)', async () => {
@@ -863,6 +880,16 @@ describe('what the archaeology run writes', () => {
     // Null rather than an empty shape: most sites are a point on the map, and
     // a card printing "0 ha" for one would be stating a measurement nobody made.
     expect(mockedUpsert.mock.calls[0][0].boundaryWkt).toBeNull();
+  });
+
+  it('lets go the outline of the object that once showed the site, and of none a site is still shown by (ADR-0359)', async () => {
+    wrote();
+    const shown = site({ extentWkt: null, extentTags: null, osm: { ...site().osm, extentFrom: null } });
+    const kept = { ...shown, admissionWhy: { code: 'osm-site' as const, evidence: { keptObject: null, element: 'way/423938794' } } };
+    const service = await afterFetch([kept]);
+    await service.processItem(kept, progress(), writing());
+    await service.processItem(shown, progress(), writing());
+    expect(mockedUpsert.mock.calls.map(([params]) => params.outlineLetGo)).toEqual(['way/423938794', null]);
   });
 
   it('carries a held museum\'s question to its card', async () => {

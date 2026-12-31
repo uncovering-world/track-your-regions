@@ -43,6 +43,12 @@ export interface OsmObject {
    * ADR-0134 decision 5); absent, the run's one door at the run's time.
    */
   source?: { door: OsmReaderName; asOf: string };
+  /**
+   * The object once showed the place and no longer carries its item (ADR-0359,
+   * `keptObjects.ts`). It keeps the place standing and draws nothing: whose
+   * outline it is now, the map does not say.
+   */
+  keptFrom?: true;
 }
 
 /**

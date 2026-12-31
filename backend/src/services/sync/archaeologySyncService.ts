@@ -46,6 +46,7 @@ import { shareOf, type PlaceGather } from './places/gather.js';
 import { sharedWorksOf } from './places/sharedWorks.js';
 import { siteEnd } from './places/gone.js';
 import { ARCHAEOLOGY_SITE_KIND } from './archaeology/sites.js';
+import { ruinTagOf } from './archaeology/siteTest.js';
 import type { SyncProgress, SyncRunOptions } from './types.js';
 import { admittedExternalIds } from './admission.js';
 import { worksShownByOtherSources } from './shownElsewhere.js';
@@ -58,6 +59,7 @@ import {
 import type { CollectedArchaeologySite } from './archaeology/proposal.js';
 import { chooseOsmReader, OSM_READER_VARIABLE } from './osm/readerChoice.js';
 import { freshLayerInPlace } from './osm/localOsm.js';
+import { keptObjectsOf } from './osm/keptObjects.js';
 import { readThroughOneDoor } from './osm/oneDoorPerRun.js';
 // Every door a pass asks through, built the same way for the mirror's pass and
 // for Overpass's (`archaeology/runDoors.ts`).
@@ -133,6 +135,8 @@ async function fetchArchaeologyItems(
     admittedExternalIds(ARCHAEOLOGY_SOURCE_ID, 'site', 'surroundings'),
     worksShownByOtherSources(ARCHAEOLOGY_SOURCE_ID),
   ]);
+  // The object that once showed each site, still a ruin or a dig though it no longer carries the item (ADR-0359).
+  const keptObjects = await keptObjectsOf(ARCHAEOLOGY_SOURCE_ID, 'site', (object) => ruinTagOf(object) !== null);
   // What the sites' world tier last read, for what this run cannot (ADR-0175 decision 6).
   const history = await worldHistory(ARCHAEOLOGY_SOURCE_ID, progress.logId);
 
@@ -174,6 +178,7 @@ async function fetchArchaeologyItems(
           recorded: new Set(recorded.keys()),
           admittedMuseums,
           admittedSites,
+          keptObjects,
           // The sites, and the trees both doors read, come from the pass's
           // gather (#1820); every other question goes through this run's doors.
           sites: async () => shareOf((await gather(progress)).gathered, ARCHAEOLOGY_SITE_KIND),

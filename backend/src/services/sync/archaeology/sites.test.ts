@@ -15,7 +15,7 @@
  * this wiring has to carry.
  */
 import { why } from '@tyr/shared/admission';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { buildArchaeologyTrees, OSM_KEEP_WKT, SITE_ROOT } from './classes.js';
 import { ARCHAEOLOGY_SITE_KIND, collectSitesByFame, listingOpensTheDoors, OsmAnswerFloorError, type OsmReader, type SiteEntrance } from './sites.js';
 import { gatherPlaces, shareOf, type KindShare, type PlaceKind } from '../places/gather.js';
@@ -23,6 +23,7 @@ import type { QueryRunner } from '../wikidataQueries.js';
 import { belowWorldBars, type WorldBars, type WorldRead } from '../places/worldBars.js';
 import type { WorldOptions } from '../places/worldTier.js';
 import type { ArchaeologyTrees } from './classes.js';
+import type { KeptObject, KeptObjects } from '../osm/keptObjects.js';
 import type { KeepWkt, OsmDigs, OsmObject } from '../osm/types.js';
 import type { SparqlBinding } from '../wikidataUtils.js';
 import { isWikipediaEditionsQuery, wikipediaEditionsRows } from '../wikipediaEditionsFixture.js';
@@ -41,8 +42,8 @@ const WORLD: WorldOptions = { read: READ, bars: BARS };
 /** The site door with the spec's bars, unless a test hands its own. */
 const collect = (
   run: QueryRunner, share: KindShare<ArchaeologyTrees>, admitted: ReadonlySet<string>, osm: OsmReader,
-  entrance: SiteEntrance, world: WorldOptions = WORLD,
-) => collectSitesByFame(run, share, admitted, osm, entrance, world);
+  entrance: SiteEntrance, world: WorldOptions = WORLD, kept?: KeptObjects,
+) => collectSitesByFame(run, share, admitted, osm, entrance, world, admitted, kept);
 
 /**
  * The trees a run fetches, as far as these three rows need them. Real edges,
@@ -829,5 +830,138 @@ describe('whose World Heritage listing opens ADR-0185\'s doors', () => {
     // The Palace of Knossos, part of Knossos, which Archaeology holds.
     expect(listingOpensTheDoors(listed(['Q16560', 'Q839954']), [KNOSSOS], new Set([KNOSSOS]), trees)).toBe(false);
     expect(listingOpensTheDoors(listed(['Q16560', 'Q839954']), [KNOSSOS], new Set(), trees)).toBe(true);
+  });
+});
+
+describe('a site whose object lost its item on the map (ADR-0359)', () => {
+  const kept = (ref: string, tags: Record<string, string>, over: Partial<KeptObject> = {}): KeptObject => ({
+    object: { ref, kind: ref.split('/')[0] as OsmObject['kind'], tags, geometryType: null, wkt: null, keptFrom: true },
+    standing: 'held', tier: 'world', ...over,
+  });
+  const RENAMED = { historic: 'archaeological_site', name: 'Renamed' };
+  /** Athens on the settlement branch, with nothing mapped under its item: refused `no-ruin` unless something shows a ruin. */
+  const UNMAPPED = { ...OSM, Q1524: [] };
+  const judged = async (admitted: string[], keptObjects?: KeptObjects, world: WorldOptions = WORLD, mapped: Record<string, OsmObject[]> = UNMAPPED) => {
+    const { run } = runner();
+    const held = new Set(admitted);
+    return collect(run, await shareFor(run, held), held, osmReader([], mapped), NO_ENTRANCE, world, keptObjects);
+  };
+
+  it('stays on the settlement branch while that object is still a dig, and is drawn no outline from it', async () => {
+    const answer = await judged(['Q1524'], new Map([['Q1524', kept('way/1', RENAMED)]]));
+    const athens = answer.sites.get('Q1524')!;
+    expect(athens.why).toEqual({ code: 'osm-site', evidence: { keptObject: 'Renamed', element: 'way/1' } });
+    expect(athens.osm).toMatchObject({ verdict: 'ruin', object: 'way/1', extentFrom: null });
+    expect(athens.extentWkt).toBeNull();
+    expect((await judged(['Q1524'])).filtered.find((row) => row.externalId === 'Q1524')?.why.code).toBe('no-ruin');
+  });
+
+  it('stays beside a town its item is still on, as a ruin outweighs the town while it carries the item', async () => {
+    const answer = await judged(['Q1524'], new Map([['Q1524', kept('way/1', RENAMED)]]), WORLD, OSM);
+    expect(answer.sites.get('Q1524')?.osm).toMatchObject({ verdict: 'ruin', object: 'way/1', extentFrom: null });
+    expect((await judged(['Q1524'], undefined, WORLD, OSM)).filtered.find((row) => row.externalId === 'Q1524')?.why.code).toBe('living-place');
+  });
+
+  it('stays where Wikidata also types it a lake, which only a ruin on the map lifts', async () => {
+    const classes = CLASSES.Q43332;
+    CLASSES.Q43332 = [...classes, 'Q23397'];
+    try {
+      const answer = await judged(['Q43332'], new Map([['Q43332', kept('way/2', RENAMED)]]));
+      expect(answer.sites.get('Q43332')?.osm.object).toBe('way/2');
+      expect((await judged(['Q43332'])).filtered.find((row) => row.externalId === 'Q43332')?.why.code).toBe('not-this-kind');
+    } finally {
+      CLASSES.Q43332 = classes;
+    }
+  });
+
+  it('is asked of nothing the rule passes: Pompeii, which no object shows, is in by its class with no note', async () => {
+    const answer = await judged(['Q43332'], new Map([['Q43332', kept('way/2', RENAMED)]]));
+    expect(answer.sites.get('Q43332')?.osm.verdict).toBe('none');
+    expect(answer.sites.get('Q43332')?.why).toBeUndefined();
+  });
+
+  it('returns a refused site at the bars a held one stays by, and leaves it out where only an unread bar would keep it', async () => {
+    const refused = new Map([['Q1524', kept('way/1', RENAMED, { standing: 'refused' })]]);
+    // 288 editions against 300: under the bar to enter, over 0.8 of it.
+    const between: WorldOptions = { read: READ, bars: { ...BARS, editions: 300 } };
+    expect((await judged([], refused, between)).sites.has('Q1524')).toBe(true);
+    expect((await judged([], refused, { read: { ...READ, readers: null }, bars: { ...BARS, editions: 500 } })).sites.has('Q1524')).toBe(false);
+    // Refused by the surroundings tier, it enters the world's by the bars a new place does.
+    const nearby = new Map([['Q1524', kept('way/1', RENAMED, { standing: 'refused', tier: 'surroundings' })]]);
+    expect((await judged([], nearby, between)).sites.has('Q1524')).toBe(false);
+  });
+
+  it('does not hide a silent map: the answer floor counts the objects the map answered with', async () => {
+    const every = new Map(['Q22647', 'Q1524', 'Q43332'].map((qid) => [qid, kept('way/1', RENAMED)]));
+    await expect(judged(['Q22647', 'Q1524', 'Q43332'], every, WORLD, {})).rejects.toThrow(OsmAnswerFloorError);
+  });
+
+  describe('that the map alone had named', () => {
+    const CAVES = kept('way/115567314', { historic: 'archaeological_site', name: 'Caves' });
+
+    it('stays by the object that named it, under the same vetoes, and is no silence of the map', async () => {
+      const answer = await judged(['Q184427'], new Map([['Q184427', CAVES]]));
+      expect(answer.sites.get('Q184427')?.why).toEqual({
+        code: 'osm-site',
+        evidence: { byCategory: false, element: 'way/115567314', keptObject: 'Caves', names: 'dig', tag: 'historic=archaeological_site' },
+      });
+      // Two answers among Troy, Athens, Pompeii, Ajanta and Nemrut would be under the floor; the last two are counted on neither side.
+      const two = { Q22647: OSM.Q22647, Q43332: OSM.Q43332 };
+      const both = new Map([['Q184427', CAVES], ['Q207917', kept('way/1069114387', RENAMED)]]);
+      expect((await judged(['Q184427', 'Q207917'], both, WORLD, two)).sites.has('Q207917')).toBe(true);
+    });
+
+    it('is refused as Wikidata types it now, a town with people counted and no vote for it', async () => {
+      const answer = await judged(['Q3543'], new Map([['Q3543', kept('node/1687849903', RENAMED)]]));
+      expect(answer.filtered.find((row) => row.externalId === 'Q3543')?.why.code).toBe('living-place');
+    });
+
+    it('is refused where Wikidata types it an event now, a massacre, though its object is still a dig', async () => {
+      const classes = CLASSES.Q184427;
+      CLASSES.Q184427 = ['Q3199915'];
+      try {
+        const answer = await judged(['Q184427'], new Map([['Q184427', CAVES]]));
+        expect(answer.filtered.find((row) => row.externalId === 'Q184427')?.why.code).toBe('not-a-place-to-visit');
+      } finally {
+        CLASSES.Q184427 = classes;
+      }
+    });
+
+    it('is refused where its item is a person, who stands nowhere', async () => {
+      const answer = await judged(['Q43347'], new Map([['Q43347', kept('node/9', { historic: 'ruins', name: 'Mevlana' })]]));
+      expect(answer.filtered.find((row) => row.externalId === 'Q43347')?.why.code).toBe('no-coordinate');
+    });
+
+    it('leaves as a retyped one where its object is no dig or ruin any more, or a run had refused it', async () => {
+      const castle = await judged(['Q184427'], new Map([['Q184427', kept('way/115567314', { historic: 'castle' })]]));
+      expect(castle.filtered.find((row) => row.externalId === 'Q184427')?.why.code).toBe('no-class');
+      const untyped = untypedTroy();
+      const refused = await collect(untyped, await shareFor(untyped, new Set()), new Set(), osmReader([], { ...OSM, Q22647: [] }), NO_ENTRANCE, WORLD,
+        new Map([['Q22647', kept('way/423938794', RENAMED, { standing: 'refused' })]]));
+      expect(refused.filtered.find((row) => row.externalId === 'Q22647')?.why.code).toBe('no-class');
+    });
+
+    /** Troy's class gone since the class pool named it, as the facts read it. */
+    const untypedTroy = () => ({
+      ...runner().run,
+      sparql: async (query: string) => door(query).filter((row) => !(query.includes('?whc') && row.e?.value.endsWith('/Q22647') && row.cls)),
+    });
+
+    it('does not set the bars', async () => {
+      // Its object unlinked too: still in the class pool, Troy stays by its kept object.
+      const untyped = untypedTroy();
+      const held = new Set(['Q22647']);
+      const share = await shareFor(untyped, held);
+      const lines: string[] = [];
+      const log = vi.spyOn(console, 'log').mockImplementation((line: string) => { lines.push(line); });
+      try {
+        const answer = await collect(untyped, { ...share, admissionPool: new Set(share.pool.keys()) }, held, osmReader([], { ...OSM, Q22647: [] }), NO_ENTRANCE,
+          { read: { ...READ, readers: new Map([['Q22647', 1], ['Q43332', 1]]) } }, new Map([['Q22647', kept('way/423938794', RENAMED)]]));
+        expect(answer.sites.get('Q22647')?.osm.object).toBe('way/423938794');
+      } finally {
+        log.mockRestore();
+      }
+      expect(lines.join('\n')).toMatch(/pool of 1\b/i);
+    });
   });
 });
