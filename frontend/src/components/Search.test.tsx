@@ -179,6 +179,34 @@ describe('the navigation pane search', () => {
     expect(screen.getByText('Places')).toBeTruthy();
   });
 
+  it('puts a place that bears the typed name above regions only spelt like it, and the arrows follow (#3882)', async () => {
+    mockSearchRegions.mockResolvedValue([{ id: 7001, name: 'Al Qahirah', path: 'Africa > Egypt > Al Qahirah' }]);
+    mockSearchExperiences.mockResolvedValue({ query: 'al-hirah', results: [{ ...RIJKSMUSEUM, id: 9, name: 'Al-Hirah', bears_name: true }], total: 1 });
+    renderSearch();
+    await type('al-hirah');
+
+    const rows = await screen.findAllByRole('option');
+    expect(rows.map(row => row.textContent)).toEqual([expect.stringContaining('Al-Hirah'), expect.stringContaining('Al Qahirah')]);
+    expect(screen.getAllByRole('group').map(group => group.getAttribute('aria-labelledby') && document.getElementById(group.getAttribute('aria-labelledby')!)?.textContent))
+      .toEqual(['Places', 'Regions with a similar name']);
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'ArrowDown' });
+    expect(screen.getByRole('option', { selected: true }).textContent).toContain('Al-Hirah');
+  });
+
+  it('shows the list once both answers are there, so no row moves under the pointer', async () => {
+    let answer!: (value: unknown) => void;
+    mockSearchRegions.mockResolvedValue([{ id: 7091, name: 'Netherlands', path: 'Europe > Netherlands' }]);
+    mockSearchExperiences.mockReturnValue(new Promise((resolve) => { answer = resolve; }));
+    renderSearch();
+    await type('nether');
+    await screen.findByRole('progressbar');
+    await act(async () => { await Promise.resolve(); });
+    expect(screen.queryByRole('option')).toBeNull();
+
+    await act(async () => { answer({ query: 'nether', results: [RIJKSMUSEUM], total: 1 }); });
+    expect(await screen.findAllByRole('option')).toHaveLength(2);
+  });
+
   it('says nothing found only when neither half found anything', async () => {
     renderSearch();
     await type('zzzz');

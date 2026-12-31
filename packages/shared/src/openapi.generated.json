@@ -35284,6 +35284,10 @@
               "null"
             ]
           },
+          "bears_name": {
+            "type": "boolean",
+            "description": "Whether its name, or the title of its article, is the query itself but for case, accents and punctuation"
+          },
           "in_tail": {
             "type": "boolean",
             "description": "Whether a crowded city crowds the place out of every list it is in (ADR-0172): ten better-known places of its kind and type lie within 10 km, or a curator who weighed them keeps it in the shadow (ADR-0180). It is opened from its region's tail, never from the list itself."
@@ -35396,6 +35400,7 @@
           "latitude",
           "relevance",
           "also_called",
+          "bears_name",
           "in_tail",
           "no_longer",
           "regions"

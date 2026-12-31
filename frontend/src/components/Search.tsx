@@ -5,7 +5,9 @@
  * reader is in — a region belongs to one. Experiences are searched across the
  * whole catalogue, because a name is a name wherever the object sits, and each
  * answer says whether this world view can open it;
- * `ExperienceSearchResults` carries that rule.
+ * `ExperienceSearchResults` carries that rule. Which of the two stands first is
+ * `searchOrder`'s, and the list waits for both answers, so that a row about to be
+ * pressed does not move when the second one comes.
  */
 
 import { useState, useCallback } from 'react';
@@ -18,9 +20,10 @@ import { searchDivisions, searchRegions } from '../api';
 import { searchExperiences, type ExperienceRegionRef, type ExperienceSearchResult } from '../api/experiences';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { openableRegion } from '../utils/openableRegion';
+import { searchOrder, type SearchGroupKind } from '../utils/searchOrder';
 import { ExperienceSearchResults, placeKey } from './ExperienceSearchResults';
 import { SearchGroup, SearchOption } from './SearchOption';
-import { useSearchList } from './useSearchList';
+import { useSearchList, type SearchAnswer } from './useSearchList';
 import { SPOKEN_ONLY } from './shared/CopyButton';
 import type { DivisionSearchResult } from '../api/divisions';
 import type { RegionSearchResult } from '../api';
@@ -126,13 +129,14 @@ export function Search() {
     : divisionResults.map(division => ({ key: `r${division.id}`, name: division.name, path: division.path, open: () => handleSelectDivision(division) }));
   // The words themselves too: an answer that was opened empties the box, and the list goes with them.
   const isAsked = query.length >= MIN_QUERY && debouncedQuery.length >= MIN_QUERY;
-  const { root, listId, isOpen, isShown, activeId, mark, show, onKeyDown, onBlur } = useSearchList(isAsked, isAsked ? [
-    ...regionRows,
-    ...experienceResults.map((result) => {
-      const region = openableRegion(result.regions, openableWorldViewId);
-      return { key: placeKey(result), open: region ? () => handleSelectExperience(result, region) : undefined };
-    }),
-  ] : []);
+  const { groups, ...regionGroups } = searchOrder(debouncedQuery, regionRows, experienceResults);
+  const placeRows = experienceResults.map((result) => {
+    const region = openableRegion(result.regions, openableWorldViewId);
+    return { key: placeKey(result), open: region ? () => handleSelectExperience(result, region) : undefined };
+  });
+  const { root, listId, isOpen, isShown, activeId, mark, show, onKeyDown, onBlur } = useSearchList(isAsked, isAsked && !isLoading
+    ? groups.flatMap((group): SearchAnswer[] => (group === 'places' ? placeRows : regionGroups[group]))
+    : []);
   const found = regionRows.length + experienceResults.length;
   const isAnswered = isOpen && isAsked && !isLoading;
 
@@ -185,22 +189,23 @@ export function Search() {
             overflow: 'auto',
           }}
         >
-          {regionRows.length > 0 && (
-            <SearchGroup heading={isCustomWorldView ? 'Regions' : 'Divisions'}>
-              {regionRows.map(({ key, name, path, open }) => (
+          {groups.map(group => (group === 'places' ? (
+            <ExperienceSearchResults
+              key={group}
+              results={experienceResults}
+              worldViewId={openableWorldViewId}
+              mark={mark}
+              onSelect={handleSelectExperience}
+            />
+          ) : regionGroups[group].length > 0 && (
+            <SearchGroup key={group} heading={regionHeading(group, isCustomWorldView)}>
+              {regionGroups[group].map(({ key, name, path, open }) => (
                 <SearchOption key={key} id={mark.idOf(key)} isActive={mark.activeKey === key} onClick={open}>
                   <ListItemText primary={name} secondary={pathAbove(path, name)} secondaryTypographyProps={{ noWrap: true, fontSize: '0.75rem' }} />
                 </SearchOption>
               ))}
             </SearchGroup>
-          )}
-
-          <ExperienceSearchResults
-            results={experienceResults}
-            worldViewId={openableWorldViewId}
-            mark={mark}
-            onSelect={handleSelectExperience}
-          />
+          )))}
         </Paper>
       )}
 
@@ -217,6 +222,11 @@ export function Search() {
       </div>
     </Paper>
   );
+}
+
+function regionHeading(group: Exclude<SearchGroupKind, 'places'>, isCustomWorldView: boolean): string {
+  const regions = isCustomWorldView ? 'Regions' : 'Divisions';
+  return group === 'similar' ? `${regions} with a similar name` : regions;
 }
 
 /** Where a region lies: its path without its own name, which stands above it, and nothing at the top of the world. */

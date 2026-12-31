@@ -23,7 +23,7 @@ function nextKey(answers: readonly SearchAnswer[], from: string | null, step: 1 
  * The answers under a search box as WAI-ARIA's combobox has them: focus stays in the box, the arrows
  * move a mark over the rows, Enter opens the marked one and Escape closes them, leaving what was typed.
  * `isAsked` is whether there are words to answer: without them nothing is on screen for Escape to close.
- * The mark is kept by the row's key, not its place: regions and places arrive one after the other.
+ * The mark is kept by the row's key, not its place: a fresh answer may put the row elsewhere.
  */
 export function useSearchList(isAsked: boolean, answers: readonly SearchAnswer[]) {
   const listId = useId();

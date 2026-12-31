@@ -3990,6 +3990,8 @@ export interface ExperienceSearchResult {
      * @nullable
      */
   also_called: string | null;
+  /** Whether its name, or the title of its article, is the query itself but for case, accents and punctuation */
+  bears_name: boolean;
   /** Whether a crowded city crowds the place out of every list it is in (ADR-0172): ten better-known places of its kind and type lie within 10 km, or a curator who weighed them keeps it in the shadow (ADR-0180). It is opened from its region's tail, never from the list itself. */
   in_tail: boolean;
   /** Where the place is found only in a kind's section (ADR-0217 decision 7): which kind's, and what ended, as the section marks it. Nelson's Pillar is found under Dublin's Monuments & memorials, "Destroyed in 1966". Null on a place today's lists hold. */
