@@ -39,7 +39,8 @@ the last ten. An authority that calls its land a state of its own counts as a st
 - "Colonial" and "disputed" do not say whose the land is. "Occupied" says it only from a state whose own law or official map shows the land
   as its own.
 - A law or a map counts for the year in which it was issued. A later statement that upholds it counts for its own year.
-- An act in force that gives the land up ends the claim.
+- An act in force that gives the land up ends the claim made before it, not one made later. Only the years after the act count then. Spain
+  gave Gibraltar up by a treaty of 1713 and asks for it back today, so it claims it.
 
 **An expected place** is one the survey lists name and the catalogue does not hold yet
 ([`catalogue-coverage.md`](../tech/catalogue-coverage.md)). The lists cover few localities, so a land without one may simply not have been
