@@ -2,11 +2,12 @@
 
 Two drawn maps go through the whole first phase: a country of three regions on a sea, with a
 road, a river, a label in dark ink, a title box in the sea's colour near an edge and a compass
-of dots; and the same country cut off by an inset rule with an island below it. The OCR step is
-stood in for by "no text found", since EasyOCR is a model download and its answer is its own
-spec's, and SAM skips itself without its model file. Each case holds the phase's answer as it
-was recorded before the split: every mask by its pixels' digest, the country's size, the water
-components and the progress steps.
+of dots; and the same country above a rule that cuts off a box. The OCR step is stood in for by
+"no text found", since EasyOCR is a model download and its answer is its own spec's, and SAM
+skips itself without its model file. Each case holds the phase's answer as it was recorded
+before the split, the second map's since no step masks the box (#1763): every mask by its pixels'
+digest, the country's size, the water components and the progress steps. The small island in the
+box is dropped all the same, by the step that removes decorations near an edge.
 """
 
 import base64
@@ -82,7 +83,7 @@ def _no_answer(kind: str, data: dict, timeout: float = 600) -> None:
     """An operator who does not answer the water review: the detected water stands."""
 
 
-# Recorded from run_phase1 before #1654 split it.
+# Recorded from run_phase1 before #1654 split it; the inset rule's since #1763.
 EXPECTED: dict[str, dict] = {
     "a country on a sea with its map furniture": {
         "filteredImage": "246960a7609739d2cfe93bfe49dda4d7c6c76325990a42ba4311aa1e139769d6",
@@ -110,7 +111,6 @@ EXPECTED: dict[str, dict] = {
             "Outlier pixel cleanup...",
             "Bilateral filter (edge-preserving smoothing)...",
             "Late dark blob detection...",
-            "Inset box detection...",
             "Two-stage background detection...",
             "Hough circle detection...",
             "Isolated CC group detection...",
@@ -122,16 +122,16 @@ EXPECTED: dict[str, dict] = {
     },
     "the same country above an inset rule": {
         "filteredImage": "11167dbd90db664c000f47ab9a41a6871e865573710608708890e13266df30d1",
-        "waterMask": "5e6d7efd686ef57c3144889b10b4c4ca2c0c24489a97e1accd483f410ece0c49",
-        "countryMask": "feac5aecc21965edda3e8196284e40ebd0cd9b181f2fa141fdf1fb5b66ce183f",
-        "knownNoiseMask": "f72c422c43a6954564dac148a64ffec0cdf056c9a33778eafaa41d89074f1741",
-        "countrySize": 42743,
-        "waterComponents": [],
+        "waterMask": "f65172cc25199d87e07ba6a2c96a764e1e373bf2e7f6caa87f01c252e288391c",
+        "countryMask": "91fb746a231f3cad7741d4ec612fa4e83f317abea0fa8daa9766378980003b87",
+        "knownNoiseMask": "97f095b1280bd45ab30cc0755de09eb3d8f63841355a5cc4cc2ec57f08dc66d4",
+        "countrySize": 43338,
+        "waterComponents": [{"id": 1, "pct": 2.2}],
         "debugImages": [
             ("Mean-shift filtered (Python)", "11b6c3c35597e4d469c1eaeb3a7ed23d8e8374b113fc905140a1e6d71c29ffe5"),
             (
                 "Background (gray) + Water (blue) + Known noise (red)",
-                "3b0d458031874dd3c4a596f630f30b9b9f4e104ac9b3b49c363925b1df597561",
+                "517546d570e5461afd5f15b0ceb83cc28cf1dcb03b52965063046bffa5938ad9",
             ),
         ],
         "steps": [
@@ -146,7 +146,6 @@ EXPECTED: dict[str, dict] = {
             "Outlier pixel cleanup...",
             "Bilateral filter (edge-preserving smoothing)...",
             "Late dark blob detection...",
-            "Inset box detection...",
             "Two-stage background detection...",
             "Hough circle detection...",
             "Isolated CC group detection...",
@@ -182,7 +181,6 @@ EXPECTED: dict[str, dict] = {
             "Outlier pixel cleanup...",
             "Bilateral filter (edge-preserving smoothing)...",
             "Late dark blob detection...",
-            "Inset box detection...",
             "Two-stage background detection...",
             "Hough circle detection...",
             "Isolated CC group detection...",
@@ -211,6 +209,27 @@ def test_the_phase_answers_as_it_did_before_the_split(case: str) -> None:
     got = {**_answer(result), "steps": steps}
 
     assert got == EXPECTED[case]
+
+
+@pytest.mark.parametrize(
+    ("start", "end", "beyond"),
+    [
+        # A rule that boxes off the south, as one does the Canary Islands on a map of Spain.
+        ((0, 200), (W - 1, 200), (slice(206, 214), slice(120, 270))),
+        # A meridian, as the one that has Boa Vista to its east on a map of Cabo Verde.
+        ((290, 0), (290, H - 1), (slice(80, 150), slice(296, 312))),
+    ],
+    ids=["an inset's rule", "a meridian"],
+)
+def test_land_beyond_a_straight_rule_stays_land(
+    start: tuple[int, int], end: tuple[int, int], beyond: tuple[slice, slice]
+) -> None:
+    image = _country(False)
+    cv2.line(image, start, end, (40, 40, 40), 2)
+
+    mask = preprocess._land_mask(image, image, lambda _step: None)
+
+    assert mask[beyond].all()
 
 
 def test_a_water_coloured_patch_near_an_edge_is_taken_off_and_a_land_one_is_not() -> None:
