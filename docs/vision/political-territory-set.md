@@ -59,12 +59,17 @@ An error found after a release is mended in the next one. There is one release a
 
 - Land with a place, present or expected, is checked with care.
 - Other disputed land takes the outline a known source has, however rough, and no work goes into finding a finer one.
+- **How exact a border between countries is.** Every place lies in the territory it really stands in. Within about 1 km of a place, present
+  or expected, the border follows a source that draws that border itself, and the release names the source. Where no source draws it, the
+  release says so and is not held back, as long as the place itself lies right. Elsewhere it may stay rough, even by several kilometres, as
+  in the desert between China and Mongolia. When a place appears there, the next release makes the border near it exact.
 - A yearly edition costs at most a tenth of one week's limit of model use. When the work will not fit, it stops and the maintainer is asked.
 
 ## Later
 
-- How exact a border must be ([#3387](https://github.com/uncovering-world/track-your-regions/issues/3387)).
-- A reason stated for every border. The first release owes evidence only for who runs a land and who claims it.
+- How exact a border inside a country and a coast must be ([#3387](https://github.com/uncovering-world/track-your-regions/issues/3387)).
+- A reason stated for every border. The first release owes evidence only for who runs a land and who claims it, and the source of a border
+  near a place.
 
 ## Not needed
 
