@@ -1,10 +1,16 @@
 import { copyFile, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { pool } from '../../../db/index.js';
 import { updateLayer } from './layerBuild.js';
 import { CURRENT_PLANET } from './planetCurrent.js';
+
+/** This machine's own free room says nothing about the build under test (#3873). */
+vi.mock('../localCopies.js', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../localCopies.js')>(),
+  diskOf: async () => ({ device: 1, blocks: 1, bsize: 1, free: 500 * 1024 ** 3 }),
+}));
 
 /**
  * The OpenStreetMap layer's build on a cut of the real planet (#2077): the

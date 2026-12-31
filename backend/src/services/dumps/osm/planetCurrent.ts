@@ -24,6 +24,7 @@
 import { readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { OSM_PLANET, type TextReader } from '../catalog.js';
+import { assertRoomOnceSettled } from '../diskRoom.js';
 import { downloadTo } from '../fetch.js';
 import { OSMIUM, OSMIUM_OUTPUT, runTool } from './tools.js';
 
@@ -31,6 +32,17 @@ const DAILY = `${OSM_PLANET}/replication/day`;
 export const CURRENT_PLANET = 'planet-current.osm.pbf';
 const CURRENT_STATE = 'planet-current.state.json';
 const DAY_MS = 24 * 60 * 60 * 1000;
+/**
+ * What one daily diff takes: its own file and what it adds to the planet.
+ * Seven of them weighed about 650 MiB on 2026-12-31; this is twice their mean and some.
+ */
+export const DAILY_DIFF_ROOM = 250 * 1024 ** 2;
+/**
+ * How much larger the current planet is than the weekly one it starts from: the
+ * host's file is compressed with zlib and ours with lz4 (`OSMIUM_OUTPUT`),
+ * about a quarter larger. Set a little above that.
+ */
+export const OVER_WEEKLY = 1.3;
 
 /** What the current planet was brought to: the daily diff and the instant it ends. */
 export interface CurrentState {
@@ -111,6 +123,12 @@ export interface BroughtForward {
  * one pass, into the current planet; answers it and its new state. `from` is
  * the current planet itself or the weekly planet it starts from. The
  * downloaded diffs live in `work` and go with it.
+ *
+ * The next planet is written whole beside `from`, so the disk is asked first
+ * whether it holds both (#3873), before a diff is downloaded and before
+ * anything is removed: a refusal leaves the current planet as it was. Started
+ * from a weekly planet, a current planet kept before goes once the disk has
+ * been asked, and what it takes counts as free.
  */
 export async function bringForward(
   from: string, first: number, base: string, newest: { sequence: number; timestamp: string },
@@ -120,6 +138,12 @@ export async function bringForward(
   const path = join(dir, CURRENT_PLANET);
   const state: CurrentState = { sequence: newest.sequence, timestamp: newest.timestamp, base };
   const written = join(work, CURRENT_STATE);
+  const replaced = from === path ? 0 : await stat(path).then(file => file.size, () => 0);
+  if (first <= newest.sequence) {
+    const planet = (await stat(from)).size * (from === path ? 1 : OVER_WEEKLY) + (newest.sequence - first + 1) * DAILY_DIFF_ROOM;
+    await assertRoomOnceSettled('Bringing the planet forward', [{ dir, bytes: Math.max(0, planet - replaced) }], signal);
+  }
+  if (from !== path) await dropCurrent(dir);
   if (first > newest.sequence) {
     // Nothing newer to apply: the planet it starts from is the current one.
     await writeFile(written, JSON.stringify(state));
@@ -147,8 +171,8 @@ export async function bringForward(
   return { path, state, applied: diffs.length, bytes };
 }
 
-/** Forget the current planet: a build that cannot trust it starts again from the weekly planet. */
-export async function dropCurrent(dir: string): Promise<void> {
+/** Forget the current planet: a build that starts again from the weekly planet replaces it. */
+async function dropCurrent(dir: string): Promise<void> {
   await rm(join(dir, CURRENT_STATE), { force: true });
   await rm(join(dir, CURRENT_PLANET), { force: true });
 }

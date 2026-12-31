@@ -19,7 +19,7 @@ import { basename, join } from 'node:path';
 import type { DumpFile } from '../catalog.js';
 import { isDamagedRead, PIECE_BYTES, readDump, type ReadOptions } from '../read.js';
 import { sampleOf } from '../samples.js';
-import { assertRoomFor, assertRoomToWrite } from './diskRoom.js';
+import { assertRoomFor, assertRoomToWrite } from '../diskRoom.js';
 import { ENTITY_SHAPE } from './entityShape.js';
 import { IdSet } from './idSets.js';
 import { WRITE_VERSION } from './lineWork.js';

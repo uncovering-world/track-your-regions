@@ -29,7 +29,7 @@ import { CutDownload, readDump, readStreams, type ReadOptions, type ReadResult }
 import { RetrySignal, WaitBudget, withRetries } from '../../sync/sourceRetry.js';
 import { shapeChecked } from '../shapeCheck.js';
 import { swapWhenNoRunReads } from '../swapGuard.js';
-import { assertRoomFor } from '../wikidata/diskRoom.js';
+import { assertRoomFor } from '../diskRoom.js';
 import { Batches, type TableBuildOptions } from '../wikipedia/tableRead.js';
 import { PERSON_EDITIONS, type PersonEdition } from './editions.js';
 import { lettersOf, longestOfEach, type Measured } from './length.js';

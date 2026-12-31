@@ -3,10 +3,16 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { pool } from '../../../db/index.js';
 import { updateLayer } from './layerBuild.js';
 import { CURRENT_PLANET } from './planetCurrent.js';
+
+/** This machine's own free room says nothing about the build under test (#3873). */
+vi.mock('../localCopies.js', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../localCopies.js')>(),
+  diskOf: async () => ({ device: 1, blocks: 1, bsize: 1, free: 500 * 1024 ** 3 }),
+}));
 
 /**
  * The outline of a place mapped away from its point (ADR-0357), from a planet

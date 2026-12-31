@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, truncateSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -13,6 +13,8 @@ import type { TextReader } from '../catalog.js';
 
 const downloaded: string[] = [];
 const applied: string[][] = [];
+/** Whether the current planet was on the disk while osmium wrote the next. */
+let currentWhileApplying = false;
 vi.mock('../fetch.js', () => ({
   downloadTo: vi.fn(async (url: string, path: string) => {
     downloaded.push(url);
@@ -24,12 +26,23 @@ vi.mock('./tools.js', async (importOriginal) => ({
   ...await importOriginal<typeof import('./tools.js')>(),
   runTool: vi.fn(async (_command: string, args: string[]) => {
     applied.push(args);
+    currentWhileApplying = existsSync(join(dir, CURRENT_PLANET));
     writeFileSync(args[args.indexOf('-o') + 1], 'current planet');
     return { stdout: '', stderr: '', code: 0 };
   }),
 }));
 
-const { bringForward, CURRENT_PLANET, dailyState, firstDiffAfter, parseState, readCurrent, sequencePath } = await import('./planetCurrent.js');
+const GB = 1024 ** 3;
+/** The room `statfs` reports on the planet's disk, whatever this machine's own has. */
+const disk = vi.hoisted(() => ({ free: 0 }));
+vi.mock('../localCopies.js', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../localCopies.js')>(),
+  diskOf: async () => ({ device: 1, blocks: 1, bsize: 1, free: disk.free }),
+}));
+
+const { FREE_SPACE_SETTLE } = await import('../diskRoom.js');
+FREE_SPACE_SETTLE.ms = 0;
+const { bringForward, CURRENT_PLANET, DAILY_DIFF_ROOM, OVER_WEEKLY, dailyState, firstDiffAfter, parseState, readCurrent, sequencePath } = await import('./planetCurrent.js');
 
 /** Daily diff `n` ends at midnight UTC, 5143 on 2026-10-12. */
 const endOf = (sequence: number) => new Date(Date.UTC(2026, 9, 12) + (sequence - 5143) * 86_400_000).toISOString().replace('.000', '');
@@ -50,6 +63,7 @@ beforeEach(() => {
   downloaded.length = 0;
   applied.length = 0;
   asked.length = 0;
+  disk.free = 500 * GB;
 });
 afterEach(() => {
   rmSync(dir, { recursive: true, force: true });
@@ -122,6 +136,60 @@ describe('bringing the planet forward', () => {
     expect(readFileSync(join(dir, CURRENT_PLANET), 'utf8')).toBe('weekly planet');
     expect(existsSync(join(dir, 'planet-261019.osm.pbf'))).toBe(false);
     expect(await readCurrent(dir)).toMatchObject({ sequence: 5153 });
+  });
+
+  describe('on a disk that may not hold the next planet (#3873)', () => {
+    const newest = { sequence: 5153, timestamp: endOf(5153) };
+    /** A file of the size a planet has, which takes no room on this machine's disk. */
+    const planetOf = (name: string, bytes: number) => { writeFileSync(join(dir, name), ''); truncateSync(join(dir, name), bytes); };
+    const keepCurrent = () => {
+      planetOf(CURRENT_PLANET, 117 * GB);
+      writeFileSync(join(dir, 'planet-current.state.json'), JSON.stringify({ sequence: 5146, timestamp: endOf(5146), base: 'planet-261012.osm.pbf' }));
+    };
+    const forward = (from: string, first: number) => bringForward(join(dir, from), first, 'planet-261012.osm.pbf', newest,
+      { dir, work, signal: new AbortController().signal, onPhase: () => undefined });
+    /** The next planet, what seven diffs take and the 20 GB kept free. */
+    const needed = 137 * GB + 7 * DAILY_DIFF_ROOM;
+
+    it('refuses before it writes anything, says the figures, and leaves the current planet to be used', async () => {
+      keepCurrent();
+      disk.free = 123 * GB;
+      await expect(forward(CURRENT_PLANET, 5147)).rejects.toThrow(
+        `Bringing the planet forward would write about 119 GB to the disk of ${dir} and keep 20 GB free, but it has 123 GB: free some space and try again`,
+      );
+      expect(downloaded).toEqual([]);
+      expect(applied).toEqual([]);
+      expect(readdirSync(work)).toEqual([]);
+      expect(await readCurrent(dir)).toMatchObject({ sequence: 5146 });
+    });
+
+    it('goes on from the byte that is enough, and not from one less', async () => {
+      keepCurrent();
+      disk.free = needed - 1;
+      await expect(forward(CURRENT_PLANET, 5147)).rejects.toThrow('free some space');
+      disk.free = needed;
+      expect(await forward(CURRENT_PLANET, 5147)).toMatchObject({ applied: 7 });
+    });
+
+    it('asks for no room where there is nothing newer to apply', async () => {
+      keepCurrent();
+      disk.free = 0;
+      expect(await forward(CURRENT_PLANET, 5154)).toMatchObject({ applied: 0 });
+    });
+
+    it('counts the current planet a weekly one replaces as room, and removes it only once the disk is enough', async () => {
+      keepCurrent();
+      planetOf('planet-261019.osm.pbf', 100 * GB);
+      disk.free = 20 * GB;
+      await expect(forward('planet-261019.osm.pbf', 5151)).rejects.toThrow('free some space');
+      expect(await readCurrent(dir)).toMatchObject({ sequence: 5146 });
+      // What the weekly planet takes once it is written as ours is, less what the current one gives back.
+      disk.free = 20 * GB + 100 * GB * OVER_WEEKLY - 117 * GB + 3 * DAILY_DIFF_ROOM;
+      expect(await forward('planet-261019.osm.pbf', 5151)).toMatchObject({ applied: 3 });
+      // Its room was counted, so it is gone before the next one is written.
+      expect(currentWhileApplying).toBe(false);
+      expect(await readCurrent(dir)).toMatchObject({ sequence: 5153 });
+    });
   });
 
   it('knows no current planet where its file or its state is missing', async () => {

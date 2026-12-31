@@ -7,8 +7,8 @@ import { describe, expect, it, vi } from 'vitest';
  */
 
 const disks = vi.hoisted(() => new Map<string, { device: number; blocks: number; bsize: number; free: number }>());
-vi.mock('../localCopies.js', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../localCopies.js')>()),
+vi.mock('./localCopies.js', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./localCopies.js')>()),
   diskOf: async (dir: string) => disks.get(dir)!,
 }));
 

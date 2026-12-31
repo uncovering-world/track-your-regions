@@ -141,8 +141,8 @@ services:
       # How many worker threads a subset build's passes run in (#1479). Empty:
       # every core but one; 0 runs the same code on the main thread.
       DUMP_WORKERS: ${DUMP_WORKERS:-}
-      # A path on the database's disk, which a subset build checks for room
-      # before it writes (#1466): the database's volume, mounted read-only below.
+      # A path on the database's disk, which a dump build checks for room
+      # before it writes (#1466, #3873): the database's volume, mounted read-only below.
       DB_DISK_DIR: /app/db-disk
     ports:
       - "127.0.0.1:${BACKEND_PORT:-3001}:3001"

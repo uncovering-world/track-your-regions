@@ -55,10 +55,13 @@
  * leaves the layer in place.
  */
 
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, rm, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import type { DumpFile, TextReader } from '../catalog.js';
+import { dumpNamed, type DumpFile, type TextReader } from '../catalog.js';
+import { assertRoomOnceSettled, DATABASE_DISK_UNCHECKED, HEADROOM } from '../diskRoom.js';
 import { fetchText } from '../fetch.js';
+import { diskOf, olderCopies, removeCopies } from '../localCopies.js';
+import { bytesHeld } from '../rangedDownload.js';
 import { holdVerifiedCopy, type ReadOptions, type ReadResult } from '../read.js';
 import {
   administrativeFile, drawnFile, drawnItems, type DrawnItems, LAYER_DRAWN, LAYER_SELECTION, PINNED_CUT, pinnedObjects, selectionFile,
@@ -79,7 +82,7 @@ import {
 } from './layerStreets.js';
 import { heldSiteRelations, SITE_MEMBERS_FILE, SITE_RELATIONS_FILTER, siteMembersFile, siteMembersOf } from './layerSites.js';
 import { dropImportProperties, dropNextTable, indexNextTable, MIDDLE_PREFIX, nextStreetLines, nextTableCount, NEXT_TABLE, swapIn } from './layerTables.js';
-import { bringForward, CURRENT_PLANET, dailyState, dropCurrent, firstDiffAfter, readCurrent, type BroughtForward } from './planetCurrent.js';
+import { bringForward, CURRENT_PLANET, DAILY_DIFF_ROOM, dailyState, firstDiffAfter, OVER_WEEKLY, readCurrent, type BroughtForward } from './planetCurrent.js';
 import { databaseEnv, OSM2PGSQL, OSM2PGSQL_INPUT, OSMIUM, OSMIUM_OUTPUT, runTool, sideBySide, type ToolResult } from './tools.js';
 import { swapWhenNoRunReads } from '../swapGuard.js';
 
@@ -95,6 +98,14 @@ const NODE_CACHE_MB = '4000';
 
 /** The cut's directory under `DUMPS_DIR`: one build runs at a time, so one name serves. */
 const CUT_DIRECTORY = 'osm-layer-cut';
+/**
+ * What the cut's files and the load take at most, per byte of the planet: the
+ * files beside the planet, the tables on the database's disk. Build 62 of
+ * 2026-12-31, on a planet of 119,710 MiB, took 22,819 MiB of files before its
+ * load and 67,750 MiB of tables at the most, 0.19 and 0.57.
+ */
+const CUT_SHARE = 0.2;
+const LOAD_SHARE = 0.6;
 
 /** The street items the flex style reads, written in the cut's directory (`streetsFile`). */
 const STREETS_FILE = 'streets.txt';
@@ -313,14 +324,15 @@ type Planet = BroughtForward & { held: ReadResult | null };
  * Start the current planet again from the weekly planet `file`: held as a
  * verified local copy, brought forward with every daily diff since the
  * instant its header names, and removed once the current planet replaces it.
- * A current planet kept before is dropped once the weekly one is verified, so
- * a download that fails leaves it to be brought forward.
+ * A current planet kept before is dropped once the weekly one is verified and
+ * the disk is known to hold the next (`bringForward`), so a download that
+ * fails or a disk too full leaves it to be brought forward.
  */
 async function planetFromWeekly(file: DumpFile, dir: string, work: string, options: LayerBuildOptions): Promise<Planet> {
   const { signal } = options;
   const read: TextReader = url => fetchText(url, signal);
+  await makeRoomFromWeekly(file, dir, await dailyState(read), options);
   const held = await holdVerifiedCopy(file, options);
-  await dropCurrent(dir);
   const newest = await dailyState(read);
   const first = await firstDiffAfter(await weeklyInstant(held.path, file, signal), newest, read);
   const current = await bringForward(held.path, first, file.fileName, newest, { dir, work, signal, onPhase: options.onPhase });
@@ -480,6 +492,54 @@ export async function readOutlinesAgain(options: { signal: AbortSignal; onPhase:
   return said.startsWith('. ') ? said.slice(2) : said;
 }
 
+/** What `path` takes on the disk, which for a cut download is less than its size (`bytesHeld`); nothing where it is not there. */
+const bytesOn = (path: string) => stat(path).then(file => file.blocks * 512, () => 0);
+
+/**
+ * Throws, before the weekly planet `file` is downloaded, where the disk cannot
+ * hold it and the current planet written from it (#3873): `bringForward` asks
+ * only once the weekly one is on the disk, about 95 GB later. The planet the
+ * new one replaces counts as free, as it does there, and so does an older
+ * weekly planet a failed start left. That one is removed here where its room is
+ * needed, since the download would keep none free before it removed it; else the
+ * verified download retires it. The diffs are
+ * counted by the days from the weekly planet's date to the newest one.
+ */
+async function makeRoomFromWeekly(
+  file: DumpFile, dir: string, newest: { timestamp: string }, options: Pick<LayerBuildOptions, 'signal' | 'onNote'>,
+): Promise<void> {
+  if (file.expectedBytes === null) return;
+  const download = Math.max(0, file.expectedBytes - await bytesHeld(join(dir, file.fileName), file.expectedBytes));
+  const older = await olderCopies(dir, file.fileName, name => dumpNamed(file.key)?.isFileName(name) ?? false);
+  const [replaced, ...retired] = await Promise.all([CURRENT_PLANET, ...older].map(name => bytesOn(join(dir, name))));
+  const days = file.date ? Math.max(0, Math.ceil((Date.parse(newest.timestamp) - Date.parse(file.date)) / 86_400_000)) + 1 : 0;
+  const next = file.expectedBytes * OVER_WEEKLY + days * DAILY_DIFF_ROOM;
+  const freed = retired.reduce((sum, bytes) => sum + bytes, 0);
+  const need = download + Math.max(0, next - replaced);
+  await assertRoomOnceSettled('Downloading the weekly planet and starting again from it', [
+    { dir, bytes: Math.max(0, need - freed) },
+  ], options.signal);
+  if (older.length === 0 || (await diskOf(dir)).free >= need + HEADROOM) return;
+  await removeCopies(dir, older);
+  options.onNote?.(`removed ${older.join(', ')} first: the disk could not hold ${file.fileName} beside it`);
+}
+
+/**
+ * Throws where the disks cannot hold the cut and the load (#3873). The database
+ * keeps its own log beside the tables, and a full disk stops it. An update that
+ * brought the planet forward has asked for more than this already, where one
+ * disk holds both; a planet cut as it stands, or a database on a disk of its
+ * own, is asked for here alone. A refusal leaves the planet and the layer.
+ */
+async function assertRoomForLayer(planet: string, dir: string, options: Pick<LayerBuildOptions, 'signal' | 'onNote'>): Promise<void> {
+  const { size } = await stat(planet);
+  const dbDir = process.env.DB_DISK_DIR?.trim();
+  await assertRoomOnceSettled('Cutting the layer and loading it', [
+    { dir, bytes: size * CUT_SHARE }, ...(dbDir ? [{ dir: dbDir, bytes: size * LOAD_SHARE }] : []),
+  ], options.signal);
+  if (!dbDir) options.onNote?.(DATABASE_DISK_UNCHECKED);
+}
+
 /** Cut the layer from the planet `planetOf` makes ready in the cut's directory, and swap it in. */
 async function cutAndSwap(
   options: LayerBuildOptions, planetOf: (dir: string, work: string) => Promise<Planet>,
@@ -495,6 +555,7 @@ async function cutAndSwap(
   try {
     const planet = await planetOf(options.dumpsDir, work);
     const current = planet.state.timestamp;
+    await assertRoomForLayer(planet.path, options.dumpsDir, options);
     const { cut, pins, items, pinned, gone, siteRelations, siteMembers, streets, markers, aroundMarkers } = await cutLayer(planet.path, work, options);
     // Read beside the load: the style on disk is the one osm2pgsql reads.
     const rules = await currentLayerRules();
