@@ -1666,7 +1666,8 @@ different numbers: the local one is measured on the real catalogue) — and
 the numbers they were set from, with the rule for moving them, in
 `docs/tech/performance.md`. The short form of that rule: a budget sits just
 above the last measured baseline, **lowering** one is a deliberate change,
-**raising** one needs a stated reason in the pull request. The lane exists
+**raising** one needs the maintainer's word before the merge, after what grew
+and what was tried against it are written down with their measured gains. The lane exists
 to make an anti-pattern visible in the PR that introduces it — a dependency
 that doubles the bundle, a layout that shifts, a screen that blocks the
 main thread — while the UI is still cheap to change, not to certify the

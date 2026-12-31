@@ -55,13 +55,13 @@
         "resource-summary:total:size": [
           "warn",
           {
-            "maxNumericValue": 1065000
+            "maxNumericValue": 772000
           }
         ],
         "resource-summary:total:count": [
           "warn",
           {
-            "maxNumericValue": 79
+            "maxNumericValue": 57
           }
         ],
         "largest-contentful-paint": [
@@ -91,7 +91,7 @@
         "requests-except:openfreemap.org:size": [
           "error",
           {
-            "maxNumericValue": 812000
+            "maxNumericValue": 772000
           }
         ],
         "requests-except:openfreemap.org:count": [
@@ -103,7 +103,7 @@
         "resource-summary:font:size": [
           "error",
           {
-            "maxNumericValue": 126000
+            "maxNumericValue": 83000
           }
         ]
       }
@@ -118,13 +118,13 @@
         "resource-summary:total:size": [
           "warn",
           {
-            "maxNumericValue": 1065000
+            "maxNumericValue": 772000
           }
         ],
         "resource-summary:total:count": [
           "warn",
           {
-            "maxNumericValue": 79
+            "maxNumericValue": 57
           }
         ],
         "cumulative-layout-shift": [
@@ -154,7 +154,7 @@
         "requests-except:openfreemap.org:size": [
           "error",
           {
-            "maxNumericValue": 812000
+            "maxNumericValue": 772000
           }
         ],
         "requests-except:openfreemap.org:count": [
@@ -166,7 +166,7 @@
         "resource-summary:font:size": [
           "error",
           {
-            "maxNumericValue": 126000
+            "maxNumericValue": 83000
           }
         ],
         "categories:performance": [

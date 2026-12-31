@@ -37,25 +37,25 @@
         "resource-summary:total:size": [
           "error",
           {
-            "maxNumericValue": 1411000
+            "maxNumericValue": 1357000
           }
         ],
         "resource-summary:total:count": [
           "error",
           {
-            "maxNumericValue": 88
+            "maxNumericValue": 84
           }
         ],
         "total-blocking-time": [
           "warn",
           {
-            "maxNumericValue": 2700
+            "maxNumericValue": 2050
           }
         ],
         "interactive": [
           "warn",
           {
-            "maxNumericValue": 4300
+            "maxNumericValue": 3800
           }
         ]
       }
@@ -76,19 +76,19 @@
         "resource-summary:total:count": [
           "error",
           {
-            "maxNumericValue": 102
+            "maxNumericValue": 78
           }
         ],
         "total-blocking-time": [
           "warn",
           {
-            "maxNumericValue": 3700
+            "maxNumericValue": 1850
           }
         ],
         "interactive": [
           "warn",
           {
-            "maxNumericValue": 5600
+            "maxNumericValue": 3900
           }
         ]
       }
