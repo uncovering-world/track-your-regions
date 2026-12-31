@@ -12,7 +12,6 @@ import {
   Typography,
   Chip,
   Alert,
-  Skeleton,
 } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import { cardImageUrl, isImageSettled, preloadedSize, type PictureSize } from '../../utils/imagePreload';
@@ -73,9 +72,9 @@ import { CastGroupLine } from '../shared/CastGroupNote';
 import { PlaceSidesOnCard } from '../shared/PlaceSidesOnCard';
 import { LazyTripsSection, LazyVisitDateLine } from '../shared/lazyVisitTrips';
 import { useVisitedExperiences } from '../../hooks/useVisitedExperiences';
-import { CardLocationList } from '../ExperienceList/CardLocationList';
 import type { LocationRowData } from '../ExperienceList/LocationRow';
 import { kindWordsOf } from './kindWords';
+import { BodyOnItsWay, partsCode, PartsList } from './partsCode';
 import { cardAsksFinds, nameInKind } from '../../utils/placeKinds';
 import { pictureEdge } from '../../theme/pictureEdge';
 
@@ -224,8 +223,9 @@ export function PlacePage({
     experience, progressInRow(experience, visits), { visited: visitedLocations, total: totalLocations },
   );
 
+  const listWaits = partsCode.isOnItsWay(listsPlaces);
   const ready = useExperienceCardReady(
-    experience.id, experience.image_url, true, locationsResolved, cardAsksFinds(experience), listsPlaces ? regionId : undefined, cardWaits,
+    experience.id, experience.image_url, true, locationsResolved, cardAsksFinds(experience), listsPlaces ? regionId : undefined, cardWaits || listWaits,
   );
   const detailsFailed = detailsQuery.isError;
   const placesFailed = listsPlaces && placesQuery.isError;
@@ -375,7 +375,7 @@ export function PlacePage({
         </ReadFailedNote>
       )}
       {listsPlaces && locationsWithRegionInfo.length > 0 && (
-        <CardLocationList
+        <PartsList
           experienceId={experience.id}
           objectName={experience.name}
           inRegionLocs={inRegionLocs}
@@ -487,15 +487,4 @@ function PlacePicture({ place, name, waits }: { place: Experience; name: string;
 /** What is true of the place today, in a row that is not there where nothing is. */
 function Marks({ children }: { children: ReactNode }) {
   return <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 1, '&:empty': { display: 'none' } }}>{children}</Box>;
-}
-
-/** The picture and the text while the place's reads are on their way. */
-function BodyOnItsWay() {
-  return (
-    <Box aria-busy data-testid="place-on-its-way" sx={{ mt: 2.5 }}>
-      <Skeleton variant="rounded" height={260} sx={{ mb: 2 }} />
-      <Skeleton width="80%" />
-      <Skeleton width="60%" />
-    </Box>
-  );
 }

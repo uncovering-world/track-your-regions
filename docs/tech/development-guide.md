@@ -420,6 +420,7 @@ components/
 │   ├── OpenPlace.tsx         ← the page, or a part's card in its place
 │   ├── placePageAhead.ts     ← fetches that code once a region is open
 │   ├── PlacePage.tsx         ← everything a place says
+│   ├── partsCode.tsx         ← fetches the list of a place's parts and a part's card (parts.ts) where there are any
 │   ├── PlaceActions.tsx
 │   ├── kindWords.ts
 │   └── usePlaceDialogs.tsx   ← the curator's dialogs over it

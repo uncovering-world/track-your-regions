@@ -595,13 +595,14 @@ carries the current truth, and git carries the history.
 
 | File | Raw | gzip | Loaded |
 |------|-----|------|--------|
-| `dist/assets/index-*.js` (the entry chunk: the shell's own code) | 356.0 kB | **114.0 kB** | at startup |
-| `dist/assets/startup-*.js` (what the shell shares with the lazy screens) | 477.4 kB | **143.5 kB** | at startup |
+| `dist/assets/index-*.js` (the entry chunk: the shell's own code) | 361.3 kB | **116.3 kB** | at startup |
+| `dist/assets/startup-*.js` (what the shell shares with the lazy screens) | 470.7 kB | **141.7 kB** | at startup |
 | `dist/assets/maplibre-gl-*.js` (the map library) | 1 035.9 kB | **269.0 kB** | with the map |
 | `dist/assets/maplibre-gl-worker-*.js` | 506.0 kB | **143.4 kB** | by the map, as a worker |
 | `dist/assets/RegionMapVT-*.js` (the map screen's map) | 90.0 kB | **30.8 kB** | with the map |
-| `dist/assets/map-shared-*.js` (what the map shares with other lazy screens) | 47.3 kB | **17.8 kB** | with the map |
-| `dist/assets/OpenPlace-*.js` (the page of an open place) | 60.6 kB | **20.0 kB** | once a region is open |
+| `dist/assets/map-shared-*.js` (what the map shares with other lazy screens) | 48.4 kB | **18.3 kB** | with the map |
+| `dist/assets/place-page-*.js` (the page of an open place) | 44.6 kB | **15.7 kB** | once a region is open |
+| `dist/assets/parts-*.js` (the list of a place's parts and the card of one) | 17.0 kB | **5.9 kB** | with a place that has parts |
 | `dist/assets/place-shared-*.js` (what that page shares with other lazy screens) | 20.1 kB | **9.0 kB** | once a region is open |
 | `dist/assets/WorldViewActions-*.js` (the menu of world views and its dialogs) | 8.3 kB | **3.2 kB** | for an admin |
 | `dist/assets/AdminDashboard-*.js` | 533.3 kB | **150.6 kB** | on `/admin` |
@@ -671,6 +672,16 @@ the curator's screens is one chunk, `place-shared` (`sharedWithAPlace`): left
 automatic it is a small file per shared module, each a request on every region's page. What the
 shell needs too stays with the shell, so the group leaves out a module the entry
 imports and does not bring its modules' imports along.
+
+Most places have no parts, so the list of them and the card of one are fetched
+only where a place has some (`parts.ts`, through `codeAhead`): beside the reads its page waits for
+anyway, and no longer than those (`READY_CAP_MS`). A list that could not be fetched leaves the rest of the page. The rows of a museum's departed works are fetched as their fold is
+pointed at or pressed (`LeftWork.tsx`). What the two share with the page stays in the page's own file,
+`place-page` (`LATER_IN_A_PLACE`, `ownOfAPlace`): left automatic it is two more files on every region's page.
+With it a region's page loads 605.3 kB of script where it loaded 614.7 (`gzip` over each file of one machine's builds).
+The reads and small functions that the shell, the map and an open place all use stay with the shell
+(`READ_OR_HELPER`): counted as the map's they take `map-shared` past its line. The lines stand where they were,
+and `map-shared` is 45 B under its own, so the next thing the map shares has to take something out first.
 
 The group does not hold every shared module still: the bytes a visitor loads stay
 the same, but a lazy screen's new import can carry the router from `startup-*.js`

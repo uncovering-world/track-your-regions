@@ -13,9 +13,9 @@ import { scrollToCenter } from '../../utils/scrollUtils';
 import { CuratePlaceButton } from '../curation/CuratePlaceButton';
 import type { LocationRowData } from '../ExperienceList/LocationRow';
 import { LazyAddCastMuseumButton } from '../curation/LazyAddCastMuseumButton';
-import { PointCard } from '../shared/PointCard';
 import type { Reasoned } from '../shared/reasonList';
 import type { SectionMark } from '../shared/sectionMarks';
+import { PartCard } from './partsCode';
 import { PlacePage } from './PlacePage';
 import { usePartsOf } from './usePartsOf';
 import { usePlaceDialogs } from './usePlaceDialogs';
@@ -95,7 +95,7 @@ export function OpenPlace({ place: listed, scrollRef }: { place: Experience; scr
   return (
     <>
       {selectedPointId !== null ? (
-        <PointCard
+        <PartCard
           object={place}
           pointId={selectedPointId}
           onBack={closePoint}

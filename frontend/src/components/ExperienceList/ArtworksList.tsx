@@ -6,6 +6,7 @@ import { useViewedTreasures, useVisitWritePending } from '../../hooks/useVisited
 import { useWorkKinds } from '../../hooks/useWorkKinds';
 import type { ExperienceTreasure, NoLongerWork } from '../../api/experiences';
 import type { WorkKind } from '../../utils/worksByKind';
+import { ChunkBoundary } from '../shared/ChunkBoundary';
 import { NoLongerWorks } from '../shared/NoLongerWorks';
 import { mayDraw, PictureWall } from '../shared/PictureWall';
 import { WorkSearch } from '../shared/WorkSearch';
@@ -89,7 +90,9 @@ export function ArtworksList({ contents, total, noLonger = [], experienceId, pla
       {drawn.length < ordered.length && (
         <Button variant="outlined" color="inherit" fullWidth sx={{ mt: 2 }} onClick={() => setShowsAll(true)}>{`Show all ${listed} ${noun}`}</Button>
       )}
-      <NoLongerWorks works={left} isAuthenticated={isAuthenticated} viewedIds={viewedIds} onToggleViewed={tick} toggleDisabled={waits} />
+      <ChunkBoundary>
+        <NoLongerWorks works={left} isAuthenticated={isAuthenticated} viewedIds={viewedIds} onToggleViewed={tick} toggleDisabled={waits} />
+      </ChunkBoundary>
       {opened && (
         <LazyWorkDialog {...of(opened)} works={ordered} venueId={experienceId} onShow={setOpenId} onClose={() => setOpenId(null)} onCorrect={onCorrect} />
       )}

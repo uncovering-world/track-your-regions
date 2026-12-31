@@ -5,8 +5,7 @@ import { listedPinsBy, type Experience } from '../../api/experiences';
 import { useExperienceContext } from '../../hooks/useExperienceContext';
 import { useNavigation } from '../../hooks/useNavigation';
 import { useRegionLocations } from '../../hooks/useRegionLocations';
-import { CARD_BROWSE_THRESHOLD } from '../ExperienceList/CardLocationList';
-import { pointStepsOf } from '../ExperienceList/pointSteps';
+import { CARD_BROWSE_THRESHOLD, pointStepsOf } from '../ExperienceList/pointSteps';
 
 /** The parts of the open place, and the steps from the open one of them to its neighbours. */
 export function usePartsOf(place: Experience) {

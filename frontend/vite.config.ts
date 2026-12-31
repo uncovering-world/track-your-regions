@@ -81,6 +81,8 @@ const REGION_MAP = /[\\/]components[\\/]RegionMapVT\.tsx$/;
 const LATER_ON_THE_MAP = /[\\/]experienceMarkers[\\/](?:TownCircles|PlacePhotos)\.tsx$/;
 /** The page of an open place, code of its own that is fetched once a region is open (`placePageAhead`). */
 const OPEN_PLACE = /[\\/]place[\\/]OpenPlace\.tsx$/;
+/** The parts of an open place and the works that left it, fetched where a place has them: what they share with its page is the page's own. */
+const LATER_IN_A_PLACE = /[\\/](?:place[\\/]parts\.ts|shared[\\/]LeftWork\.tsx)$/;
 /**
  * What is imported file by file: this app's own modules, the icons and the
  * map's React bindings. A package read through its index is left out, since the
@@ -114,16 +116,26 @@ function askedForBy(id: string, graph: ModuleGraph): { module: string; isEntry: 
   return found;
 }
 
-/** Whether the map screen's map and another screen, the shell included, both import the module. */
+/** The reads and the small functions: `src/hooks`, `src/api`, `src/utils`. */
+const READ_OR_HELPER = /[\\/]src[\\/](?:hooks|api|utils)[\\/]/;
+
+/** Whether the map screen's map and another screen, the shell included, both import the module. A read or a helper the shell, the map and an open place all use is the shell's. */
 function sharedWithTheMap(id: string, graph: ModuleGraph): boolean {
   const by = askedForBy(id, graph).filter(one => !LATER_ON_THE_MAP.test(one.module));
-  return by.length > 1 && by.some(one => REGION_MAP.test(one.module));
+  const theShells = READ_OR_HELPER.test(id) && by.some(one => one.isEntry) && by.some(one => OPEN_PLACE.test(one.module));
+  return by.length > 1 && by.some(one => REGION_MAP.test(one.module)) && !theShells;
 }
 
 /** Whether an open place and another lazy screen both import the module, and the shell does not: what the shell needs is loaded with it. */
 function sharedWithAPlace(id: string, graph: ModuleGraph): boolean {
-  const by = askedForBy(id, graph);
+  const by = askedForBy(id, graph).filter(one => !LATER_IN_A_PLACE.test(one.module));
   return by.length > 1 && by.some(one => OPEN_PLACE.test(one.module)) && !by.some(one => one.isEntry);
+}
+
+/** Whether only an open place, and what it fetches later, import the module. */
+function ownOfAPlace(id: string, graph: ModuleGraph): boolean {
+  const by = askedForBy(id, graph).filter(one => !LATER_IN_A_PLACE.test(one.module));
+  return by.length === 1 && OPEN_PLACE.test(by[0].module);
 }
 
 export default defineConfig({
@@ -202,6 +214,8 @@ export default defineConfig({
             // works' window and the curator's screens use too: left
             // automatic, a region's page asks for a small file per shared module.
             { debugName: 'place-shared', name: (id, graph) => (sharedWithAPlace(id, graph) ? 'place-shared' : null), priority: 1, includeDependenciesRecursively: false, test: id => ONE_BY_ONE.test(id) && !STYLESHEET.test(id) },
+            // What only that page imports, and the parts it fetches later, is the page's one file.
+            { debugName: 'place-page', name: (id, graph) => (ownOfAPlace(id, graph) ? 'place-page' : null), priority: 1, includeDependenciesRecursively: false, test: id => ONE_BY_ONE.test(id) && !STYLESHEET.test(id) },
             // The icons only lazy screens share: a few hundred bytes each, and
             // left automatic a file and a request each.
             { name: 'icons', test: ICON, minShareCount: 2, priority: 0 },

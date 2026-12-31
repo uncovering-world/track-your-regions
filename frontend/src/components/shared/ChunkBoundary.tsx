@@ -9,6 +9,10 @@ interface ChunkBoundaryProps {
   fallback?: ReactNode;
   /** The chunk is the whole page: with nothing to go on with, the prompt stands in its place and cannot be closed. */
   isPage?: boolean;
+  /** Drawn over a page's prompt, where that page itself held the way back. */
+  wayBack?: ReactNode;
+  /** What the chunk is asked for. Another one clears a failure, so the chunk is asked for again; what is drawn stays mounted. */
+  askedFor?: number;
 }
 
 const MISSING = 'This part of the page could not be loaded — a new version may have been published. Reload to get it.';
@@ -40,12 +44,16 @@ export class ChunkBoundary extends Component<ChunkBoundaryProps, ChunkBoundarySt
     return { error };
   }
 
+  componentDidUpdate(before: ChunkBoundaryProps) {
+    if (this.state.error && before.askedFor !== this.props.askedFor) this.setState({ error: null, dismissed: false });
+  }
+
   render() {
     const { error, dismissed } = this.state;
     if (error && !(error instanceof ChunkLoadError)) throw error;
     if (error) {
       const reload = <Button color="inherit" size="small" onClick={() => window.location.reload()}>Reload</Button>;
-      if (this.props.isPage) return <Alert severity="error" action={reload} sx={{ m: 2 }}>{MISSING}</Alert>;
+      if (this.props.isPage) return <>{this.props.wayBack}<Alert severity="error" action={reload} sx={{ m: 2 }}>{MISSING}</Alert></>;
       const dismiss = () => this.setState({ dismissed: true });
       return (
         <Snackbar open={!dismissed} anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}>

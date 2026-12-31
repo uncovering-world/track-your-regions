@@ -62,7 +62,7 @@ export function useExperienceCardReady(
    * would grow lines under the reader.
    */
   asksPlacesIn?: number | null,
-  /** The row's own line and picture are still being read (ADR-0342): its picture is not known to be none. */
+  /** The row's own line and picture are still being read (ADR-0342), so its picture is not known to be none, or the code of its list of parts is on its way. */
   cardWaits = false,
 ): boolean {
   // Same keys the card itself reads, so this starts the requests rather than

@@ -6,7 +6,8 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { CastGroupHint, CastGroupLine, CastMuseumRow } from './CastGroupNote';
+import { CastGroupLine } from './CastGroupNote';
+import { CastGroupHint, CastMuseumRow } from './CastRows';
 import { OtherCastsLine } from './OtherCastsLine';
 
 // The way to a place asks the address and the world view; here only its words matter.

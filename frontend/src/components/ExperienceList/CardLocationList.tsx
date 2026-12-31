@@ -11,7 +11,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Box, Button, Chip, List, TextField, Typography } from '@mui/material';
-import { CastGroupHint, CastMuseumRow } from '../shared/CastGroupNote';
+import { CastGroupHint, CastMuseumRow } from '../shared/CastRows';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import ChevronRight from '@mui/icons-material/ChevronRight';
 import { foldLabel } from '@tyr/shared/labels';
@@ -19,6 +19,7 @@ import { filterParts, groupParts } from '../../utils/partGroups';
 import { locationLabelWithRef, pointOfRow } from '../../utils/locationLabel';
 import { subscribeToHoverTarget, useHoverActions } from '../../hooks/useHoverContext';
 import { LocationRow, type LocationRowData } from './LocationRow';
+import { CARD_BROWSE_THRESHOLD } from './pointSteps';
 import {
   IN_REGION_INITIAL,
   OUT_OF_REGION_INITIAL,
@@ -63,13 +64,6 @@ function ShowMoreRow({ label, tone, onClick }: {
   );
 }
 
-/**
- * Above this many places a card offers a search, a "with a photo" filter and
- * groups for the places outside the region (#1271): Prehistoric Pile Dwellings
- * around the Alps lists 111, and a flat list of 109 outside Aargau is a list
- * nobody reads. At ten or fewer, the list is already all of it.
- */
-export const CARD_BROWSE_THRESHOLD = 10;
 
 /** The places a group shows before "Show all", as the in-region list does. */
 const GROUP_INITIAL = IN_REGION_INITIAL;
