@@ -1076,7 +1076,7 @@ describe('the extent a run writes', () => {
     // The run's record, the outline as sent (PostGIS decides the geometry, #674), its object and tag,
     // the object's tags for its names, then the writer's own: the role, the door and the instant.
     expect(write[1]).toEqual([
-      writtenRow().membership_id, WKT, ['way/152327656'], 'historic=archaeological_site', '{"name":"Troya"}', 'outline', 'qlever', '2026-10-30T09:00:00.000Z',
+      writtenRow().membership_id, WKT, ['way/152327656'], 'historic=archaeological_site', '{"name":"Troya"}', null, 'outline', 'qlever', '2026-10-30T09:00:00.000Z',
     ]);
     expect(String(write[0]).replace(/\s+/g, ' '))
       .toContain('ST_Multi(ST_CollectionExtract(ST_MakeValid(v.geom), 3))');

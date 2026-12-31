@@ -225,6 +225,13 @@ export interface ExperienceUpsertParams {
    */
   readsExtents?: boolean;
   /**
+   * The object this run draws no outline from any more, though it still shows
+   * the place (Archaeology's kept object, ADR-0359): an outline read from it
+   * alone goes even while its relation is broken (#3876), since whole again it
+   * would not be drawn either.
+   */
+  outlineLetGo?: string | null;
+  /**
    * The Wikidata items a source that knows the place by another id resolves it
    * to (#1248): a World Heritage site's items through P757. Recorded on the
    * membership; absent or null keeps what it holds, so a run whose Wikidata
@@ -438,6 +445,7 @@ function keepsOutline(params: ExperienceUpsertParams, row: Record<string, unknow
 function keepsBrokenOutline(params: ExperienceUpsertParams, row: Record<string, unknown> | null): boolean {
   const broken = row?.own_broken_refs as string[] | null | undefined;
   if (!params.readsExtents || !broken) return false;
+  if (params.outlineLetGo && broken.every(ref => ref === params.outlineLetGo)) return false;
   const read = params.boundaryWkt ? outlineRefs(params) : [];
   return !broken.every(ref => read.includes(ref));
 }
@@ -536,7 +544,7 @@ async function measureExtent(
  * The run's outline, written on its own record (ADR-0232 decision 2): the
  * outline it read, or none where it read none; a source that reads no extents
  * writes nothing, and an outline held stays while its relation is broken
- * (#3876). Its provenance is the run's
+ * (#3876), unless the run let that relation go (`outlineLetGo`). Its provenance is the run's
  * note: the object it was read from, else the object the verdict was read
  * from, the tag where the outline is that object's, and the outline's own
  * door and time where it came through another door than the verdict.
@@ -555,10 +563,12 @@ async function writeOwnOutline(client: PoolClient, membershipId: number, params:
                       osm_object_names($5::jsonb) AS object_names
                 WHERE $2::text IS NOT NULL AND cardinality($3::text[]) > 0`,
     ownedSql: 'SELECT $1::integer',
-    stillDrawnSql: 'SELECT $1::integer',
+    stillDrawnSql: `SELECT g.record_id FROM record_geometries g
+                     WHERE g.record_id = $1::integer AND g.role = 'outline'
+                       AND ($6::text IS NULL OR NOT g.object_refs <@ ARRAY[$6::text])`,
     params: [
       membershipId, params.boundaryWkt ?? null, refs, from === said('object') ? said('tag') : null,
-      params.boundaryTags ? JSON.stringify(params.boundaryTags) : null,
+      params.boundaryTags ? JSON.stringify(params.boundaryTags) : null, params.outlineLetGo ?? null,
     ],
     door: door === 'qlever' || door === 'overpass' ? door : 'local',
     readAt: said('extentReadAt') ?? said('readAt') ?? new Date(),

@@ -94,6 +94,18 @@ describe("a run's own outline while its relation is broken on OpenStreetMap (#38
     }
   });
 
+  it('goes, broken as it is, when the run draws the site from that relation no more (ADR-0359)', async () => {
+    await layerHolds('multipolygon');
+    // A kept object that is not the broken relation lets nothing go; the relation itself, kept, does.
+    const letGo = (object: string) => ({ ...read(null, { ...NO_AREA, object }), outlineLetGo: object });
+    expect(outlineChanged(await upsertExperienceRecord(letGo('node/9441')))).toBe(false);
+    expect((await place()).boundary).not.toBeNull();
+    expect(outlineChanged(await upsertExperienceRecord(letGo(`relation/${RELATION}`)))).toBe(true);
+    expect(await place()).toMatchObject({ boundary: null, osm: { ...NO_AREA, object: `relation/${RELATION}` } });
+    // The second run reads the note the first one wrote, and changes nothing.
+    expect(outlineChanged(await upsertExperienceRecord(letGo(`relation/${RELATION}`)))).toBe(false);
+  });
+
   it.each([['is deleted', null], ['is an area no longer', 'site']])('goes when the relation %s', async (_what, type) => {
     await layerHolds(type);
     expect(outlineChanged(await upsertExperienceRecord(read(null, NO_AREA)))).toBe(true);
