@@ -8281,7 +8281,12 @@ bare point too, lies within 250 m of the record's point; where the layer holds a
 item only as a point (a group, a route, an open line), since it may reach nearer; where a curator set the
 coordinate, chose the source that gives it or kept the one the place held; where a source that draws its own places or the place's World
 Heritage site gives an outline; nor from an administrative boundary. Past 10 km an item is as often on another place's object: a Carlton House in Boston carries the
-item of the London palace. `awaySql` states these distances once, for a wider rule to replace (#3634).
+item of the London palace. Three more cases take nothing, since the item stands on a neighbour there. The
+place no longer stands: the Singer Building was pulled down in 1968, and its item is on a smaller Singer Building in
+SoHo, 1.9 km away. The object shares only the bracket a name ends with, which says where the place is: the
+Quadrangular castle in Mardakan carries the item of the Round Tower (Mardakan). The object has the name by a
+translation alone and one named so stands within 250 m of the point (`namesakeSql`): the cemetery at
+Montpelier in Virginia, 0.5 km from the mansion. `awaySql` states these distances once, for a wider rule to replace (#3634).
 The layer keeps an area under any of these records' items whole, near its point or not (`placed`,
 `PLACE_ITEMS_SQL`), so which ones a build keeps does not depend on what the last one drew.
 
