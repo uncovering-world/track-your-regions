@@ -145,8 +145,15 @@ export function completionMessage(
     + lineChecksSentence(progress.lineChecks)
     + (progress.alone ? '; run alone, from the pass\'s whole gather: the pass\'s other kinds did not run' : '')
     + keptGatherSentence(progress.keptGather)
+    + brokenOutlinesSentence(progress.brokenOutlines)
     + unavailableModelSentence(progress.unavailableModel)
     + liveRequestsSentence(progress.liveRequests);
+}
+
+/** Which places keep the outline read before, for the closing line: named at every run until the border is whole (#3876). */
+export function brokenOutlinesSentence(places: readonly string[] | undefined): string {
+  if (!places?.length) return '';
+  return `. The outline read before is kept where the border is broken on OpenStreetMap now: ${places.join(', ')}`;
 }
 
 /** That the run left something unread because it had sent its share of requests (ADR-0303); nothing otherwise. */

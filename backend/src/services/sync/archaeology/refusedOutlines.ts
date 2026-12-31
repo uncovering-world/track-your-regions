@@ -70,6 +70,9 @@ const NO_VIEWS = 'SELECT NULL::integer AS record_id, NULL::geometry AS geom, NUL
 /** The refused records of Archaeology, in its kind: `$1` is the source. */
 const REFUSED = (r: string) => `${r}.source_id = $1 AND ${kindRecordSql(r)} AND NOT ${membershipAdmittedSql(r)}`;
 
+/** The refused records that hold an outline where the map draws one, and so keep it while its relation is broken (#3876). */
+const KEEPS_GROUND = `SELECT r.id FROM ${MEMBERSHIPS} r WHERE ${REFUSED('r')} AND ${refusedKeepsGroundSql('r')}`;
+
 /**
  * Write the outlines of the refused sites this run judged: the area read, on
  * the record of each one whose place another kind admits; none on a judged
@@ -111,6 +114,7 @@ export async function writeRefusedOutlines(
                    JOIN ${MEMBERSHIPS} r ON r.external_id = v.item AND ${REFUSED('r')}
                   WHERE ${refusedKeepsGroundSql('r')}`,
       ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r WHERE ${REFUSED('r')} AND r.external_id = ANY($2::text[])`,
+      stillDrawnSql: KEEPS_GROUND,
       params: [
         ARCHAEOLOGY_SOURCE_ID, group.map((o) => o.qid), group.map((o) => o.extent!.wkt), group.map((o) => o.extent!.ref),
         group.map((o) => JSON.stringify(o.extent!.tags)),
@@ -129,6 +133,7 @@ export async function writeRefusedOutlines(
                   AND EXISTS (SELECT 1 FROM record_geometries g WHERE g.record_id = r.id AND g.role = 'outline')
                   AND (r.external_id = ANY($2::text[]) OR NOT ${refusedKeepsGroundSql('r')})
                   AND r.external_id <> ALL($3::text[])`,
+    stillDrawnSql: KEEPS_GROUND,
     params: [ARCHAEOLOGY_SOURCE_ID, outlines.filter((o) => !o.extent).map((o) => o.qid), run.admitted],
     door: 'local',
     readAt: new Date(),

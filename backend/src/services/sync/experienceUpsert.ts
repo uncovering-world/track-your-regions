@@ -110,7 +110,7 @@ import { catalogueName, type NamedRecord } from './nameTwins.js';
 import { withChosenCoordinate } from './itemCoordinate.js';
 import { claimedSql } from '../../db/claims.js';
 import { refusalForPlaceSql } from '../../db/refusals.js';
-import { viewGeometrySql, writeRecordViews } from '../../db/recordGeometryWriter.js';
+import { holdsBrokenAreaSql, viewGeometrySql, writeRecordViews } from '../../db/recordGeometryWriter.js';
 import { isOsmObject } from '@tyr/shared/identifiers';
 import { withReadings, type WikidataReading } from './fieldEvidence.js';
 import { UnplaceableRecord } from './itemOutcome.js';
@@ -399,7 +399,8 @@ function identifyingItems(params: ExperienceUpsertParams): string[] {
  * What a snapshot SELECT reads: the columns, and the outline as the diff
  * compares it, the run's own record's (`$1` is the run's source) as a hash of
  * the geometry beside its area, whether the place shows it under a curator's
- * claim, and whether the place shows any outline. `alias` qualifies the
+ * claim, the objects it was read from where one is a relation broken on
+ * OpenStreetMap now, and whether the place shows any outline. `alias` qualifies the
  * place, since a subquery's own `id` would shadow a bare one.
  */
 function snapshotSelect(alias = ''): string {
@@ -414,17 +415,31 @@ function snapshotSelect(alias = ''): string {
             ${own('ST_Area(own_g.geom::geography) / 1000000')} AS boundary_area_km2,
             COALESCE(${own(`own_g.id = ${place}boundary_view_id AND ${claimedSql(place.slice(0, -1), 'boundary')}`)}, false)
               AS own_outline_claimed,
+            ${own(`CASE WHEN own_g.origin = 'osm' AND ${holdsBrokenAreaSql('own_g.object_refs')} THEN own_g.object_refs END`)} AS own_broken_refs,
             ${place}boundary_view_id IS NOT NULL AS shows_outline`;
 }
 
 /**
  * Whether this run leaves its own outline as it is (ADR-0146): its source
  * reads no extents, or the place shows that outline under a curator's claim,
- * which the writer keeps. The writer and the diff ask the same question, so a
+ * which the writer keeps, or the relation the held one was read from is
+ * broken for now (#3876). The writer and the diff ask the same question, so a
  * run never reports an outline change it did not make.
  */
 function keepsOutline(params: ExperienceUpsertParams, row: Record<string, unknown> | null): boolean {
-  return !params.readsExtents || row?.own_outline_claimed === true;
+  return !params.readsExtents || row?.own_outline_claimed === true || keepsBrokenOutline(params, row);
+}
+
+/**
+ * The outline the run's record holds stands on a relation broken for now, and
+ * the run did not read that relation whole: from Overpass it may, ahead of the
+ * layer. Another object it fell back to replaces nothing, as the writer has it.
+ */
+function keepsBrokenOutline(params: ExperienceUpsertParams, row: Record<string, unknown> | null): boolean {
+  const broken = row?.own_broken_refs as string[] | null | undefined;
+  if (!params.readsExtents || !broken) return false;
+  const read = params.boundaryWkt ? outlineRefs(params) : [];
+  return !broken.every(ref => read.includes(ref));
 }
 
 /**
@@ -442,15 +457,45 @@ function claimsOnOwnOutline(claims: string[], row: Record<string, unknown>): str
  * (ADR-0146): a run whose source reads no extents keeps that note as the place
  * holds it while the place shows an outline, so the OSM layer goes on keeping
  * the object the shape came from (`pinnedObjects`): Archaeology's museum door
- * keeps the note its site door wrote. A run that reads extents writes its own.
+ * keeps the note its site door wrote. A run that reads extents writes its own,
+ * and one that keeps an outline whose relation is broken keeps what that note
+ * says of the outline.
  */
 function withKeptOutlineSource(written: ExperienceUpsertParams, row: Record<string, unknown>): ExperienceUpsertParams {
-  if (written.readsExtents || row.shows_outline !== true) return written;
   const storedMetadata = (row.metadata as Record<string, unknown> | null) ?? {};
+  if (keepsBrokenOutline(written, row)) return withOutlineNote(written, storedMetadata.osm);
+  if (written.readsExtents || row.shows_outline !== true) return written;
   const metadata = { ...written.metadata };
   if (Object.hasOwn(storedMetadata, 'osm')) metadata.osm = storedMetadata.osm;
   else delete metadata.osm;
   return { ...written, metadata };
+}
+
+/** The object the run's outline was read from: the one its note names for it, else the one the verdict was read from. */
+function outlineRefs(params: ExperienceUpsertParams): string[] {
+  const osm = (params.metadata?.osm ?? {}) as Record<string, unknown>;
+  const from = typeof osm.extentFrom === 'string' ? osm.extentFrom : osm.object;
+  return typeof from === 'string' && isOsmObject(from) ? [from] : [];
+}
+
+/**
+ * The run's note with the held one's word on the outline: the object it was
+ * read from, its door and its time. A note whose outline and verdict were read
+ * together states them once, as the verdict's, so they are spelled out here
+ * beside this run's own.
+ */
+function withOutlineNote(written: ExperienceUpsertParams, held: unknown): ExperienceUpsertParams {
+  const before = (held ?? {}) as Record<string, unknown>;
+  const outline = {
+    extentFrom: before.extentFrom ?? before.object,
+    extentDoor: before.extentDoor ?? before.door,
+    extentReadAt: before.extentReadAt ?? before.readAt,
+  };
+  const stated = Object.fromEntries(Object.entries(outline).filter(([, value]) => value != null));
+  const own = Object.fromEntries(
+    Object.entries((written.metadata?.osm ?? {}) as Record<string, unknown>).filter(([key]) => !Object.hasOwn(outline, key)),
+  );
+  return { ...written, metadata: { ...written.metadata, osm: { ...own, ...stated } } };
 }
 
 /**
@@ -490,7 +535,8 @@ async function measureExtent(
 /**
  * The run's outline, written on its own record (ADR-0232 decision 2): the
  * outline it read, or none where it read none; a source that reads no extents
- * writes nothing. Its provenance is the run's
+ * writes nothing, and an outline held stays while its relation is broken
+ * (#3876). Its provenance is the run's
  * note: the object it was read from, else the object the verdict was read
  * from, the tag where the outline is that object's, and the outline's own
  * door and time where it came through another door than the verdict.
@@ -500,7 +546,7 @@ async function writeOwnOutline(client: PoolClient, membershipId: number, params:
   const osm = (params.metadata?.osm ?? {}) as Record<string, unknown>;
   const said = (key: string) => (typeof osm[key] === 'string' ? osm[key] as string : null);
   const from = said('extentFrom') ?? said('object');
-  const refs = from !== null && isOsmObject(from) ? [from] : [];
+  const refs = outlineRefs(params);
   const door = said('extentDoor') ?? said('door') ?? 'local';
   await writeRecordViews(client, {
     role: 'outline',
@@ -509,6 +555,7 @@ async function writeOwnOutline(client: PoolClient, membershipId: number, params:
                       osm_object_names($5::jsonb) AS object_names
                 WHERE $2::text IS NOT NULL AND cardinality($3::text[]) > 0`,
     ownedSql: 'SELECT $1::integer',
+    stillDrawnSql: 'SELECT $1::integer',
     params: [
       membershipId, params.boundaryWkt ?? null, refs, from === said('object') ? said('tag') : null,
       params.boundaryTags ? JSON.stringify(params.boundaryTags) : null,

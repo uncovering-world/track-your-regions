@@ -8230,6 +8230,9 @@ names it in its notes until the border closes again (`stillDrawnSql`, `db/record
 Whatever else is read meanwhile does not replace it: what is left of an outline joined from several
 objects, or a lesser one the rules below would fall back to. A relation that is deleted or is an
 area no longer, and a record its kind refuses, still lose the outline.
+Archaeology's run, which reads its outlines itself, does the same (#3876): it keeps the outline and
+the object its note names for it, files no change of it, and names the places on its closing line
+(`keepsBrokenOutline`, `experienceUpsert.ts`).
 
 Only area geometry is an outline, never a hull (ADR-0233): a closed way, or a multipolygon or
 boundary relation. Museum Island's is its own way 330840129 (`ref:whc=896`), not Berlin's

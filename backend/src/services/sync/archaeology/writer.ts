@@ -28,6 +28,7 @@ import type { CollectedArchaeologyItem, CollectedArchaeologyMuseum } from './pip
 import type { CollectedArchaeologySite } from './proposal.js';
 import type { OsmReaderName } from '../osm/readOsmObjects.js';
 import { pool } from '../../../db/index.js';
+import { brokenOutlines } from '../../../db/recordGeometryWriter.js';
 import { writeRefusedOutlines, type RefusedOutline } from './refusedOutlines.js';
 import { ARCHAEOLOGY_SOURCE_ID } from '../passes.js';
 import { placeAddressStep } from '../wikidataAddresses.js';
@@ -202,9 +203,10 @@ async function writeRefusedSites(context: SyncRunContext): Promise<void> {
  * not write (#3252). The finds last, so a failure of the outlines, which ends
  * the step, never loses the answer of finds already moved.
  */
-export async function writeAfterItems(_progress: SyncProgress, context: SyncRunContext): Promise<AfterItemsOutcome[]> {
+export async function writeAfterItems(progress: SyncProgress, context: SyncRunContext): Promise<AfterItemsOutcome[]> {
   if (context.dryRun) return [];
   await writeRefusedSites(context);
+  progress.brokenOutlines = await brokenOutlines(pool, ARCHAEOLOGY_SOURCE_ID);
   return writeUnwrittenVenues(worksRun(), unwritten, context);
 }
 
