@@ -46,7 +46,7 @@ import type { ClosureOptions } from '../classClosure.js';
 import { unique, type QueryRunner, type SparqlFn } from '../wikidataQueries.js';
 import type { FilteredEntity } from '../syncContract.js';
 import type { CollectedMuseum, ProcessedContent } from '../types.js';
-import { admittingWork, doorArrival, readContent, type DoorWork, type ReadershipDoor } from '../readershipDoor.js';
+import { admittingWork, doorArrival, openedAt, readContent, type DoorWork, type ReadershipDoor } from '../readershipDoor.js';
 import type { ArticleHoldingsReader } from './articleHoldings.js';
 
 const LOG_PREFIX = '[Museum Sync]';
@@ -127,6 +127,9 @@ const DIFF_LINES = 20;
 // The museum's own tail
 // =============================================================================
 
+/** Whether a work can admit a venue: any of them, or the one named. */
+type Admits = (work: PoolWork, venue?: string) => boolean;
+
 /**
  * Venues worth putting the art test to: those holding at least one work above the iconic
  * threshold, which is to say every venue that could otherwise reach `selectTier1`. A venue whose
@@ -136,12 +139,11 @@ const DIFF_LINES = 20;
 function candidateVenues(
   pool: Map<string, PoolWork>,
   placements: Record<string, string[]>,
-  admits: (work: PoolWork) => boolean,
+  admits: Admits,
 ): Set<string> {
   const venues = new Set<string>();
   for (const work of pool.values()) {
-    if (!admits(work)) continue;
-    for (const venue of placements[work.qid] ?? []) venues.add(venue);
+    for (const venue of placements[work.qid] ?? []) if (admits(work, venue)) venues.add(venue);
   }
   return venues;
 }
@@ -161,7 +163,7 @@ function applyArtTest(
   pool: Map<string, PoolWork>,
   placements: Record<string, string[]>,
   graph: VenueGraph,
-  admits: (work: PoolWork) => boolean,
+  admits: Admits,
 ): { placements: Record<string, string[]>; rejected: FilteredEntity[] } {
   const held = heldBy(pool, placements);
   const candidates = candidateVenues(pool, placements, admits);
@@ -279,7 +281,7 @@ function nameFiltered(
   graph: VenueGraph,
   folds: Record<string, Fold>,
   venues: ReadonlySet<string>,
-  admits: (work: PoolWork) => boolean,
+  admits: Admits,
 ): FilteredEntity[] {
   const nameOf = (qid: string) => graph.details.get(qid)?.label ?? qid;
   const filtered = new Map<string, FilteredEntity>();
@@ -288,7 +290,7 @@ function nameFiltered(
     if (!admits(work)) continue;
     for (const statement of statements.get(work.qid) ?? []) {
       // An unknown value named no venue to resolve, and a venue the work left is no candidate.
-      if (statement.venue === null || statement.ended) continue;
+      if (statement.venue === null || statement.ended || !admits(work, statement.venue)) continue;
       const found = resolution(statement.venue);
       if ('venue' in found || filtered.has(statement.venue)) continue;
       filtered.set(statement.venue, {
@@ -441,9 +443,9 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
   // its holder as a work at the line does.
   run.phase('Reading what the world reads of the works below the line...');
   const door = deps.openDoor
-    ? await deps.openDoor([...collected.pool.values()].map((work) => ({ qid: work.qid, sitelinks: work.sitelinks })))
+    ? await deps.openDoor([...collected.pool.values()].map(({ qid, sitelinks }) => ({ qid, sitelinks, venues: collected.afterFolds[qid] ?? [] })))
     : null;
-  const admits = (work: PoolWork) => work.sitelinks >= ICONIC_SITELINKS || !!door?.opened.has(work.qid);
+  const admits: Admits = (work, venue) => work.sitelinks >= ICONIC_SITELINKS || openedAt(door, work.qid, venue);
 
   run.phase('Asking whether each venue is an art museum...');
   const { placements: afterArtTest, rejected: notArt } =
@@ -454,7 +456,8 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
     sitelinks: work.sitelinks,
     venues: afterArtTest[work.qid] ?? [],
     multipleMedium: work.typeQid !== null && collected.editionClasses.has(work.typeQid),
-    read: !!door?.opened.has(work.qid),
+    read: openedAt(door, work.qid),
+    readOnlyAt: door?.opened.get(work.qid)?.onlyAt,
   })));
   const admitted = new Set(tier.museums.keys());
 

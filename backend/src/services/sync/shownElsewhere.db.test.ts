@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { placesOtherSourcesOffer, worksShownByOtherSources } from './shownElsewhere.js';
+import { placesOtherSourcesOffer, worksShownAt, worksShownByOtherSources } from './shownElsewhere.js';
 
 /**
  * The works another kind already shows a reader, read by a kind that would take
@@ -67,6 +67,20 @@ describe('the works another kind shows a reader (ADR-0103)', () => {
     await member(artMuseums);
     await link();
     expect((await worksShownByOtherSources(archaeology)).has(VENUS_QID)).toBe(true);
+  });
+
+  it('says where, by every item the place is known by, the asking source\'s own record included (#3887)', async () => {
+    await member(artMuseums);
+    await link();
+    await pool.query(
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, admission_code, admission_evidence)
+       SELECT $1, s.kind_id, s.id, $2, 'refused', 'natural-history', '{}' FROM experience_sources s WHERE s.id = $3`,
+      [UFFIZI, 'Q951252002', archaeology],
+    );
+    const [place, ...more] = (await worksShownAt(archaeology)).get(VENUS_QID)!;
+    expect(more).toEqual([]);
+    expect(place.name).toBe('Uffizi Gallery (fixture)');
+    expect(place.items).toEqual(expect.arrayContaining([UFFIZI_QID, 'Q951252002']));
   });
 
   it('does not name it while the museum waits on its curator', async () => {

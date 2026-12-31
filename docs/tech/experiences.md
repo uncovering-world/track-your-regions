@@ -5664,7 +5664,12 @@ painting. See [ADR-0023](../decisions/0023-works-first-museum-selection.md).
   - The curator's note names the door's bar, never the tier's median (`doorNote`). The year is read back by
   `workReadership.ts`: user views over the twelve kept months in every counted edition, with the
   pairs ADR-0055 decision 3 calls automated set aside, and a burst flagged by decision 4. A work
-  another source already shows a reader opens nothing (`worksShownByOtherSources`). The door is
+  another source already shows a reader brings in no second venue (`worksShownAt`, `shownAlready`):
+  the door opens for it only where every place showing it is one of the venues the run places it at,
+  and then for those venues alone. So the Palace of Versailles, also offered as a famous person's
+  place, stays an art museum for its own paintings, and the Uffizi's works admit no other museum. Art
+  Museums and Places of worship name those venues (`DoorWork.venues`); Archaeology names none, so a find
+  shown anywhere opens nothing there (ADR-0103). The door is
   shut only while the year is not folded with the redirects in place (#1650). The source's
   curator gate does not open or shut it (`readershipDoorFor`, ADR-0258). A museum the door alone
   admits arrives held for a curator whatever the gate: the pipeline marks it (`doorArrival`), and the

@@ -308,7 +308,7 @@ describe('collectTier1Museums', () => {
     });
 
     // The door is asked about the pool's works with their sitelinks.
-    expect(openDoor.mock.calls[0][0]).toContainEqual({ qid: 'Q900402', sitelinks: 20 });
+    expect(openDoor.mock.calls[0][0]).toContainEqual({ qid: 'Q900402', sitelinks: 20, venues: ['Q900311'] });
     const almost = out.items.find((i) => i.qid === 'Q900311')!;
     expect(almost.admittedFor).toEqual({ qid: 'Q900402', label: 'Work Below the Threshold' });
     expect(almost.admissionWhy).toEqual(why('held-work', { item: 'Q900402', label: 'Work Below the Threshold', views: 276_677, burst: false }));
@@ -320,6 +320,19 @@ describe('collectTier1Museums', () => {
     expect(louvre.admissionWhy).toBeUndefined();
     expect(louvre.arrivesHeld).toBeUndefined();
     expect(louvre.artworks[0].readIconic).toBeUndefined();
+  });
+
+  it('admits no second holder of a work the door opened only for the place that shows it (#3887)', async () => {
+    const at = (venue: string) => collectTier1Museums({
+      sparql: makeSparql(), previousPlacements: {}, museumClasses: MUSEUM_CLASSES,
+      openDoor: async () => ({
+        opened: new Map([['Q900402', { views: 276_677, burst: false, onlyAt: new Set([venue]) }]]), bar: 133_366, exit: 88_364,
+      }),
+    });
+    expect((await at('Q900311')).items.map((item) => item.qid)).toContain('Q900311');
+    const elsewhere = await at('Q51252');
+    expect(elsewhere.items.map((item) => item.qid)).not.toContain('Q900311');
+    expect(elsewhere.filtered.map((entry) => entry.externalId)).not.toContain('Q900311');
   });
 
   it('reports what moved since the previous run, and what the pool no longer offers', async () => {

@@ -18,10 +18,11 @@ vi.mock('../dumps/readership/workReadership.js', () => ({
   burstsAmong: vi.fn(async () => new Set<string>()),
   readAtLeast: vi.fn(),
 }));
-vi.mock('./shownElsewhere.js', () => ({ worksShownByOtherSources: vi.fn(async () => new Set<string>()) }));
+const { shownAt } = vi.hoisted(() => ({ shownAt: new Map<string, Array<{ name: string; items: string[] }>>() }));
+vi.mock('./shownElsewhere.js', () => ({ worksShownAt: vi.fn(async () => shownAt) }));
 
 import {
-  doorArrival, doorOf, doorWhy, percentile, readershipDoorFor,
+  doorArrival, doorOf, doorWhy, openedAt, percentile, readershipDoorFor, shownAlready,
 } from './readershipDoor.js';
 import { ART_MUSEUM_DOOR } from './museum/tier1.js';
 
@@ -97,6 +98,42 @@ describe('the readership door (ADR-0056)', () => {
   it("holds no bar in the evidence: a source's own bar is the run's, never the tier's median (ADR-0162)", () => {
     const why = doorWhy({ qid: 'Q100002', label: 'Young Hare' }, { views: 127_000, burst: false });
     expect(Object.keys(why.evidence).sort()).toEqual(['burst', 'item', 'label', 'views']);
+  });
+});
+
+describe('a work another kind shows already (ADR-0056 decision 2, #3887)', () => {
+  const [VERSAILLES, UFFIZI, PITTI] = ['Q2946', 'Q51252', 'Q29286'];
+  const versailles = { name: 'Palace of Versailles', items: [VERSAILLES, 'node/77'] };
+  const uffizi = { name: 'Uffizi Gallery', items: [UFFIZI] };
+
+  it('stays open at the place that shows it: Versailles offered as a famous person\'s place', async () => {
+    shownAt.set(CHRIST_OF_ST_JOHN, [versailles]);
+    const open = readershipDoorFor(2, 22, '[Museum Sync]', ART_MUSEUM_DOOR);
+    const door = await open([...tier, { qid: CHRIST_OF_ST_JOHN, sitelinks: 20, venues: [VERSAILLES, PITTI] }]);
+    shownAt.clear();
+    expect(openedAt(door, CHRIST_OF_ST_JOHN, VERSAILLES)).toBe(true);
+    // The place that shows it, and no second one.
+    expect(openedAt(door, CHRIST_OF_ST_JOHN, PITTI)).toBe(false);
+  });
+
+  it('is shut where any place that shows it is none of its venues: the Uffizi\'s works bring in no other museum', () => {
+    const places = new Map([['Q1', [uffizi]], ['Q2', [uffizi, versailles]], ['Q3', [uffizi, versailles]]]);
+    const { shut, onlyAt } = shownAlready([
+      { qid: 'Q1', sitelinks: 20, venues: [PITTI] },
+      { qid: 'Q2', sitelinks: 20, venues: [VERSAILLES] },
+      { qid: 'Q3', sitelinks: 20, venues: [VERSAILLES, UFFIZI] },
+      { qid: 'Q4', sitelinks: 20, venues: [PITTI] },
+    ], places);
+    expect([...shut]).toEqual(['Q1', 'Q2']);
+    expect([...onlyAt]).toEqual([['Q3', new Set([UFFIZI, VERSAILLES])]]);
+  });
+
+  it('is shut for a run that names no venues, as Archaeology\'s (ADR-0103)', async () => {
+    shownAt.set(CHRIST_OF_ST_JOHN, [versailles]);
+    const open = readershipDoorFor(5, 22, '[Archaeology Sync]', ART_MUSEUM_DOOR);
+    const door = await open([...tier, { qid: CHRIST_OF_ST_JOHN, sitelinks: 20 }]);
+    shownAt.clear();
+    expect(door!.opened.size).toBe(0);
   });
 });
 

@@ -21,6 +21,8 @@ export interface TierWork {
    * line does.
    */
   read?: boolean;
+  /** The venues that door opened for, where the work is shown there already (`OpenedWork.onlyAt`); absent where it opened for every holder. */
+  readOnlyAt?: ReadonlySet<string>;
 }
 
 export const ICONIC_SITELINKS = 22;
@@ -98,6 +100,7 @@ export function selectTier1(
     // answer to give — every holder of an iconic impression has the thing itself.
     if (!placedUnderCap(work, maxHolders)) { shared.push(work.qid); continue; }
     for (const v of work.venues) {
+      if (work.sitelinks < threshold && work.readOnlyAt && !work.readOnlyAt.has(v)) continue;
       const held = museums.get(v) ?? [];
       held.push(work.qid);
       museums.set(v, held);

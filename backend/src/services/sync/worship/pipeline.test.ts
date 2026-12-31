@@ -673,6 +673,17 @@ describe('collectPlacesOfWorship', () => {
     expect(item(out, 'Q12512')?.arrivesHeld).toBeUndefined();
   });
 
+  it('admits it only where the relic is shown already, and no second holder (#3887)', async () => {
+    const w = world();
+    w.works.Q178331.sitelinks = 15;
+    const at = async (venue: string) => {
+      const opened = new Map([['Q178331', { views: 300_000, burst: false, onlyAt: new Set([venue]) }]]);
+      return item(await collect(w, { openDoor: async () => ({ opened, bar: 133_366, exit: 88_364 }) }), 'Q958699');
+    };
+    expect(await at('Q958699')).toBeDefined();
+    expect(await at('Q51252')).toBeUndefined();
+  });
+
   it("refuses the Temple Mount and the Leaning Tower with the rule's own reasons", async () => {
     const out = await collect(world());
 

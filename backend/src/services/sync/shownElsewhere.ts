@@ -35,18 +35,35 @@ export async function placesOtherSourcesOffer(sourceIds: readonly number[]): Pro
   return new Set(result.rows.map((row) => row.external_id));
 }
 
+/** A place another source offers that shows a work, by its name and every item a record or an identifier knows it by. */
+export interface ShowingPlace {
+  name: string;
+  items: readonly string[];
+}
+
 /** The item ids of the works a reader sees on the card of a place another source offers. */
 export async function worksShownByOtherSources(sourceId: number): Promise<Set<string>> {
-  const result = await pool.query<{ external_id: string }>(
-    `SELECT DISTINCT t.external_id
+  return new Set((await worksShownAt(sourceId)).keys());
+}
+
+/** Those works, each with the places that show it. */
+export async function worksShownAt(sourceId: number): Promise<Map<string, ShowingPlace[]>> {
+  const result = await pool.query<{ external_id: string; name: string; items: string[] }>(
+    `SELECT t.external_id, e.name,
+            ARRAY(SELECT r.external_id::text FROM source_records r WHERE r.experience_id = e.id
+                  UNION SELECT pi.value FROM place_identifiers pi
+                         WHERE pi.experience_id = e.id AND pi.scheme = 'wikidata' AND pi.identifies) AS items
        FROM treasures t
        JOIN experience_treasures et ON et.treasure_id = t.id
        JOIN experiences e ON e.id = et.experience_id
       WHERE ${publishedContentSql('t')}
         AND ${linkedForReaderSql('e', 'et')}
         AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m
-                     WHERE m.experience_id = e.id AND m.source_id <> $1 AND ${membershipOfferedSql('m')})`,
+                     WHERE m.experience_id = e.id AND m.source_id <> $1 AND ${membershipOfferedSql('m')})
+      ORDER BY t.external_id, e.id`,
     [sourceId],
   );
-  return new Set(result.rows.map((row) => row.external_id));
+  const shown = new Map<string, ShowingPlace[]>();
+  for (const { external_id: work, name, items } of result.rows) shown.set(work, [...shown.get(work) ?? [], { name, items }]);
+  return shown;
 }
