@@ -96,6 +96,20 @@ describe('where each kind of a place stands', () => {
     await arriving();
     expect((await kinds()).find(k => k.membershipId === worship)).toMatchObject({ state: 'waiting', why: null });
   });
+
+  it('gives the reason of an offered site only where a ruin that links to it no longer keeps it in (ADR-0359)', async () => {
+    const reason = (evidence: object) => pool.query(
+      "UPDATE source_records SET admission_code = 'stays-surroundings', admission_evidence = $2 WHERE id = $1", [archaeology, evidence],
+    );
+    const said = async () => (await kinds()).find(k => k.membershipId === archaeology);
+    await reason({ editions: 8 });
+    expect(await said()).toMatchObject({ state: 'offered', why: null });
+    // A null name is a ruin the map leaves unnamed, and still a reason.
+    await reason({ editions: 8, keptObject: null, element: 'way/320330687' });
+    expect(await said()).toMatchObject({
+      state: 'offered', why: { code: 'stays-surroundings', evidence: { editions: 8, keptObject: null, element: 'way/320330687' } },
+    });
+  });
 });
 
 describe('taking a published place out of one kind', () => {

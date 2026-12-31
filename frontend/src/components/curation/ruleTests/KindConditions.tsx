@@ -27,6 +27,7 @@ export function KindConditions({ kind }: { kind?: DecisionKind }) {
       {near.mapped && <Typography variant="body2">
         An OpenStreetMap object must identify this archaeological site, or a ruin under its name must be mapped within {testFigure(near.mapped.namedRuinWithinM)} m.
         {near.mapped.listedStands && ' A World Heritage listing can also stand for the map.'}
+        {' '}A site already in also stays while the ruin or dig that showed it is still mapped, whatever its name now.
       </Typography>}
       <ParameterReference reference={data?.reference ?? []} keys={['kind.mapped', 'kind.namedRuin', 'kind.heritageMap', 'kind.guideTypes', 'kind.heritageTypes']} />
       <Typography variant="caption" color="text.secondary">Current kind rule. The saved reason above states the outcome of this decision.</Typography>

@@ -5248,7 +5248,7 @@ export interface PlaceKindStanding {
   type: string | null;
   /** offered: readers find the place in this kind; waiting: an arrival a curator has not passed; kept-out: a curator's refusal, pinned; refused: the kind's rule refuses it. */
   state: PlaceKindState;
-  /** Why a refused or kept-out membership is out: the rule's code and figures, or a curator's (`curator`, `nothing-to-see`, `no-longer-listed`); null where none is recorded yet. */
+  /** Why a refused or kept-out membership is out: the rule's code and figures, or a curator's (`curator`, `nothing-to-see`, `no-longer-listed`); null where none is recorded yet. Of an admitted one, given only where an object that no longer carries its item on OpenStreetMap keeps it in (`keptObject`, ADR-0359). */
   why: AdmissionWhy | null;
   /** The reason the curator gave on keeping it out (#863), the curation log's; null where none was given. */
   answerReasonCode: PlaceKindStandingAnswerReasonCode;

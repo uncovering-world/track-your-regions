@@ -213,7 +213,8 @@ export const PlaceKindStanding = z.strictObject({
   ),
   why: AdmissionWhy.nullable().describe(
     "Why a refused or kept-out membership is out: the rule's code and figures, or a curator's (`curator`,"
-    + ' `nothing-to-see`, `no-longer-listed`); null where none is recorded yet.',
+    + ' `nothing-to-see`, `no-longer-listed`); null where none is recorded yet. Of an admitted one, given only where'
+    + ' an object that no longer carries its item on OpenStreetMap keeps it in (`keptObject`, ADR-0359).',
   ),
   answerReasonCode: z.enum(CURATION_REASON_CODES).nullable().describe(
     "The reason the curator gave on keeping it out (#863), the curation log's; null where none was given.",

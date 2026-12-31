@@ -91,6 +91,7 @@ describe('a curator can follow the decision without knowing the code', () => {
       surroundings: { ...near, mapped: { listedStands: true, namedRuinWithinM: 2500 } },
     });
     expect(screen.getByText(/An OpenStreetMap object must identify this archaeological site/)).toHaveTextContent('2,500 m');
+    expect(screen.getByText(/A site already in also stays while the ruin or dig that showed it is still mapped/)).toBeInTheDocument();
     expect(screen.queryByText(/This type also needs a Wikivoyage guide/)).toBeNull();
   });
   it('does not turn a curator pin into automatic selection by fame', () => {

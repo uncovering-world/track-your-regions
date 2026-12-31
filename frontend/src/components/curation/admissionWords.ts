@@ -341,12 +341,36 @@ const LINES: { [Code in AdmissionWhy['code']]: Words } = {
   'nothing-to-see': () => ({ text: 'Kept out by a curator: there is nothing to see.' }),
 };
 
+/**
+ * What a site's line adds where the object that once showed it keeps it in
+ * (`keptObject`, ADR-0359): that the ruin is still mapped, links to the place
+ * no longer, and is called what. Beside whatever the frame says, since the ruin
+ * answers the map's condition and the fame is measured all the same. Null where
+ * the evidence names no such object; a null name is a ruin the map leaves
+ * unnamed.
+ */
+function keptObjectWords(evidence: AdmissionWhy['evidence']): string | null {
+  if (evidence.keptObject === undefined) return null;
+  const now = text(evidence.keptObject);
+  const mapped = 'OpenStreetMap still maps its ruin, though no longer with a link to this place.';
+  return now ? `${mapped} The map calls the ruin “${now}” now.` : mapped;
+}
+
+/** Why a site is in by the object that once showed it, on the place's own card; null for a place in by anything else. */
+export function keptObjectLine(why: AdmissionWhy | null | undefined): string | null {
+  const kept = why ? keptObjectWords(why.evidence) : null;
+  return kept && `In because ${kept}`;
+}
+
 /** The line on the card: what was found, short enough to read nineteen times. */
 export function admissionLine(why: AdmissionWhy | null | undefined, { keptOut, name, kindNoun }: AdmissionContext = {}): AdmissionLine {
   if (why && CURATOR_CODES.has(why.code)) return curatorLine(why.code, keptOut);
   // A curator kept it out over no code a rule recorded: the curator's own reason, never "not read yet".
   if (!why) return keptOut ? curatorLine(null, keptOut) : { text: NOT_READ_YET };
-  return LINES[why.code](why.evidence, { name, kindNoun });
+  const kept = keptObjectWords(why.evidence);
+  if (kept && why.code === 'osm-site') return { text: `In because ${kept}` };
+  const line = LINES[why.code](why.evidence, { name, kindNoun });
+  return kept ? { ...line, text: `${line.text} ${kept}` } : line;
 }
 
 /** The rule's code and figures a curation-log act recorded, where it recorded one. */
@@ -396,7 +420,13 @@ const HELP: Partial<Record<AdmissionWhy['code'], string>> = {
     + 'Wikidata property P625 is the one missing.',
 };
 
+const KEPT_OBJECT_HELP = 'A site already in stays while the same ruin or dig that showed it is still mapped, whatever its name now. '
+  + 'We draw no outline from it, since the map no longer says it is this place.';
+
 /** The rest, behind ⓘ: how the rule decides, where a curator may want to check it. */
 export function admissionHelp(why: AdmissionWhy | null | undefined): string | null {
-  return why ? HELP[why.code] ?? null : null;
+  if (!why) return null;
+  const help = HELP[why.code] ?? null;
+  if (why.evidence.keptObject === undefined) return help;
+  return why.code === 'osm-site' || !help ? KEPT_OBJECT_HELP : `${help}\n\n${KEPT_OBJECT_HELP}`;
 }

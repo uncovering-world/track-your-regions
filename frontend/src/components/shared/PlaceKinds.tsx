@@ -19,7 +19,7 @@
  * cities* tab, open on the place (`crowdedPlaceUrl`, #2487).
  */
 
-import { admissionLine } from '../curation/admissionWords';
+import { admissionLine, keptObjectLine } from '../curation/admissionWords';
 import { Link as RouterLink } from 'react-router';
 import { Alert, Box, Button, Chip, Stack, Tooltip, Typography } from '@mui/material';
 import type { Theme } from '@mui/material/styles';
@@ -112,6 +112,8 @@ function KindRow({ experienceId, kind, markedLives, onlyOffered, regionId, unsav
   });
   const failed = takeOut.error ?? putBack.error;
   const keptOut = kind.state === 'kept-out';
+  // A site whose ruin links to it no longer on the map (ADR-0359): the one reason said of a kind that offers the place.
+  const keptBy = keptObjectLine(kind.why);
 
   return (
     <Box
@@ -185,6 +187,8 @@ function KindRow({ experienceId, kind, markedLives, onlyOffered, regionId, unsav
           />
         )}
       </Stack>
+      {/* Under the row, so a sentence of any length leaves the buttons their width. */}
+      {keptBy && <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>{keptBy}</Typography>}
       {failed && <Alert severity="error" sx={{ py: 0, mt: 1 }}>{(failed as Error).message}</Alert>}
     </Box>
   );

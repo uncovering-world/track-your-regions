@@ -98,6 +98,16 @@ describe("a place's kinds on its curation dialog", () => {
     expect(screen.getAllByRole('button', { name: 'Take out' })).toHaveLength(2);
   });
 
+  it('says a site stays by a ruin that links to it no longer on the map, and names that ruin (ADR-0359)', async () => {
+    // Sulci, whose outline on the map is a necropolis now.
+    const why = { code: 'stays-surroundings' as const, evidence: { keptObject: 'Necropoli Is Pirixeddus', element: 'way/320330687' } };
+    mockedKinds.mockResolvedValue({ kinds: [WORSHIP, { ...ARCHAEOLOGY, type: 'site', why }], addable: [] });
+    show();
+
+    expect(await screen.findByText('In because OpenStreetMap still maps its ruin, though no longer with a link to this place. The map calls the ruin “Necropoli Is Pirixeddus” now.')).toBeTruthy();
+    expect(screen.getAllByText(/OpenStreetMap/)).toHaveLength(1);
+  });
+
   it('offers a refusal\'s reasons, says it stays in the others, and takes it out with the one picked (#863)', async () => {
     mockedKinds.mockResolvedValue({ kinds: [WORSHIP, ARCHAEOLOGY], addable: [] });
     mockedKeepOut.mockResolvedValue({ experienceId: 13761, membershipId: 5039, admission: 'refused' });

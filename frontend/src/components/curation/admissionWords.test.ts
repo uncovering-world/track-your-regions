@@ -8,7 +8,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { ADMISSION_CODES, type AdmissionWhy } from '@tyr/shared/admission';
-import { admissionHelp, admissionLine, recordedWhy } from './admissionWords';
+import { admissionHelp, admissionLine, keptObjectLine, recordedWhy } from './admissionWords';
 
 const why = (code: AdmissionWhy['code'], evidence: AdmissionWhy['evidence'] = {}): AdmissionWhy => ({ code, evidence });
 
@@ -30,6 +30,23 @@ describe('admissionLine', () => {
     const lovelace = why('famous-life', { list: 'world', people: ['Q7259'] });
     expect(admissionLine(lovelace).text).toBe('In because it was part of a famous person’s life.');
     expect(admissionHelp(lovelace)).toContain('A marker’s inscription, the house’s Wikipedia article or the person’s own data on Wikidata says the place was part of their life.');
+  });
+  it('says a site stays by a ruin that links to it no longer, and what the map calls that ruin (ADR-0359)', () => {
+    // Sulci in Sardinia, whose outline on the map is the necropolis of Is Pirixeddus since 28 December 2026.
+    const evidence = { keptObject: 'Necropoli Is Pirixeddus', element: 'way/320330687' };
+    const kept = 'OpenStreetMap still maps its ruin, though no longer with a link to this place. The map calls the ruin “Necropoli Is Pirixeddus” now.';
+    expect(admissionLine(why('stays-surroundings', evidence)).text).toBe(`Stays as one of the best known places around it. ${kept}`);
+    expect(admissionLine(why('osm-site', evidence)).text).toBe(`In because ${kept}`);
+    expect(keptObjectLine(why('stays-surroundings', evidence))).toBe(`In because ${kept}`);
+    // The map leaves many a ruin unnamed.
+    expect(admissionLine(why('osm-site', { keptObject: null, element: 'way/1' })).text)
+      .toBe('In because OpenStreetMap still maps its ruin, though no longer with a link to this place.');
+    expect(admissionHelp(why('osm-site', evidence))).toContain('We draw no outline from it');
+    expect(admissionHelp(why('stays-surroundings', evidence))).toContain('We draw no outline from it');
+    // A site its own object shows, or a ruin under its name does, says none of it.
+    expect(admissionLine(why('osm-site', { element: 'way/1', names: 'dig' })).text).toBe('In because OpenStreetMap maps a site here.');
+    expect(keptObjectLine(why('admitted-surroundings', { namedRuin: 'Abellinum', element: 'way/1' }))).toBeNull();
+    expect(keptObjectLine(null)).toBeNull();
   });
   it('names what the count is of, and bends with it', () => {
     expect(admissionLine(why('painting-share', { paintings: 0, sculptures: 5 })).text)

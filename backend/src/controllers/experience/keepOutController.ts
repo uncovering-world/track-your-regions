@@ -167,7 +167,8 @@ export async function listPlaceKinds(
                 WHEN ${membershipAdmittedSql('m')} THEN 'waiting'
                 WHEN ${admissionPinnedSql('m')} THEN 'kept-out'
                 ELSE 'refused' END AS state,
-           CASE WHEN m.admission = 'refused' THEN ${admissionWhySql('m', 'admission')} END AS why,
+           -- Why it is out; of one that is in, only that its ruin links to it no longer (ADR-0359).
+           CASE WHEN m.admission = 'refused' OR m.admission_evidence ? 'keptObject' THEN ${admissionWhySql('m', 'admission')} END AS why,
            -- A curator's refusal is worded from the curator's own reason (#863), the log's.
            CASE WHEN ${keptOut} THEN pinned_by.reason_code END AS answer_reason_code,
            COALESCE(${added}, FALSE) AS added,

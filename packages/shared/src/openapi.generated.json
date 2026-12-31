@@ -48300,7 +48300,7 @@
                 "type": "null"
               }
             ],
-            "description": "Why a refused or kept-out membership is out: the rule's code and figures, or a curator's (`curator`, `nothing-to-see`, `no-longer-listed`); null where none is recorded yet."
+            "description": "Why a refused or kept-out membership is out: the rule's code and figures, or a curator's (`curator`, `nothing-to-see`, `no-longer-listed`); null where none is recorded yet. Of an admitted one, given only where an object that no longer carries its item on OpenStreetMap keeps it in (`keptObject`, ADR-0359)."
           },
           "answerReasonCode": {
             "anyOf": [
