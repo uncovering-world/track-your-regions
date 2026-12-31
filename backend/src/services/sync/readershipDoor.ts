@@ -8,8 +8,12 @@
  * the 12th and stays at the 8th (ADR-0162, `ART_MUSEUM_DOOR`). The bar is a
  * percentile of the tier, never a number.
  *
- * A work another kind already shows a reader opens nothing (#1574): the
- * Uffizi's works never bring in a second venue. Every venue the door alone
+ * A work another kind already shows a reader brings in no second venue (#1574):
+ * the Uffizi's works admit no other museum. Where the run says at which venues
+ * it places a work (`DoorWork.venues`), the work still opens the door of the
+ * place that shows it: Versailles, offered as a famous person's place, stays
+ * an art museum for its own paintings (#3887). A run that names no venues, as
+ * Archaeology's (ADR-0103), opens nothing for a work shown anywhere. Every venue the door alone
  * admits arrives for a person, with the work, its reading and its burst flag
  * named (ADR-0056 decision 5), and the door holds it itself, whatever the
  * source's curator gate says (ADR-0258): `doorArrival` marks the arrival, and
@@ -28,7 +32,7 @@ import { pool } from '../../db/index.js';
 import { burstsAmong, readAtLeast, readershipYear, readWorks } from '../dumps/readership/workReadership.js';
 import { toContent } from './museum/worksCollector.js';
 import type { PoolWork } from './museum/queries.js';
-import { worksShownByOtherSources } from './shownElsewhere.js';
+import { worksShownAt, type ShowingPlace } from './shownElsewhere.js';
 import type { ProcessedContent } from './types.js';
 
 /** ADR-0056 decision 3: the bar is the tier's median. */
@@ -40,11 +44,17 @@ export const DOOR_STAY_PERCENTILE = 0.35;
 export interface DoorPercentiles { enter: number; stay: number }
 export const DOOR_PERCENTILES: DoorPercentiles = { enter: DOOR_ENTER_PERCENTILE, stay: DOOR_STAY_PERCENTILE };
 
-/** A work the door is asked about: its item and its sitelinks. */
-export interface DoorWork { qid: string; sitelinks: number }
+/** A work the door is asked about: its item, its sitelinks, and the venues the run places it at where it may open for the place that shows it already. */
+export interface DoorWork { qid: string; sitelinks: number; venues?: readonly string[] }
 
-/** What the door read of a work it opened for. */
-export interface OpenedWork { views: number; burst: boolean }
+/** What the door read of a work it opened for; `onlyAt` are the venues it opened for, where the work is shown already, and absent where it opened for all. */
+export interface OpenedWork { views: number; burst: boolean; onlyAt?: ReadonlySet<string> }
+
+/** Whether the door opened for the work, at the venue where one is asked about. */
+export function openedAt(door: ReadershipDoor | null, work: string, venue?: string): boolean {
+  const read = door?.opened.get(work);
+  return !!read && (venue === undefined || !read.onlyAt || read.onlyAt.has(venue));
+}
 
 export interface ReadershipDoor {
   /** The works below the line it opened for, by item. */
@@ -102,6 +112,26 @@ async function iconicNow(items: readonly string[]): Promise<Set<string>> {
 }
 
 /**
+ * What the places showing the works already leave the door to open for (ADR-0056
+ * decision 2): `shut`, the works a place other than the run's own venues shows,
+ * and `onlyAt`, the venues that show the rest, which alone those may admit.
+ */
+export function shownAlready(
+  works: readonly DoorWork[], places: ReadonlyMap<string, readonly ShowingPlace[]>,
+): { shut: Set<string>; onlyAt: Map<string, Set<string>> } {
+  const shut = new Set<string>();
+  const onlyAt = new Map<string, Set<string>>();
+  for (const { qid, venues = [] } of works) {
+    const showing = places.get(qid) ?? [];
+    if (showing.length === 0) continue;
+    const own = showing.map((place) => venues.filter((venue) => place.items.includes(venue)));
+    if (own.some((at) => at.length === 0)) shut.add(qid);
+    else onlyAt.set(qid, new Set(own.flat()));
+  }
+  return { shut, onlyAt };
+}
+
+/**
  * The door for one run of a source, over the works its pool holds, or null
  * when the year cannot be read (none built, or one a rebuild is still folding
  * with the redirects in place): the run then admits by its line alone.
@@ -112,9 +142,15 @@ export async function openReadershipDoor(
   line: number,
   percentiles: DoorPercentiles = DOOR_PERCENTILES,
 ): Promise<ReadershipDoor | null> {
-  return readDoor(works, async (views, items) => (
-    doorOf(works, views, line, await iconicNow(items), await worksShownByOtherSources(sourceId), percentiles)
+  const { shut, onlyAt } = shownAlready(works, await worksShownAt(sourceId));
+  const door = await readDoor(works, async (views, items) => (
+    doorOf(works, views, line, await iconicNow(items), shut, percentiles)
   ));
+  for (const [qid, read] of door?.opened ?? []) {
+    const at = onlyAt.get(qid);
+    if (at) read.onlyAt = at;
+  }
+  return door;
 }
 
 /**

@@ -64,7 +64,7 @@ import type { ClosureOptions } from '../classClosure.js';
 import { unique, type QueryRunner, type SparqlFn } from '../wikidataQueries.js';
 import { nameOnce, refusedWords, type FilteredEntity } from '../syncContract.js';
 import type { ProcessedContent } from '../types.js';
-import { admittingWork, doorArrival, readContent, type DoorWork, type ReadershipDoor } from '../readershipDoor.js';
+import { admittingWork, doorArrival, openedAt, readContent, type DoorWork, type ReadershipDoor } from '../readershipDoor.js';
 import type { ArticleHoldingsReader } from '../museum/articleHoldings.js';
 import type { WorldOptions } from '../places/worldTier.js';
 import type { StatedValues } from '../heldValues.js';
@@ -382,7 +382,7 @@ export async function collectPlacesOfWorship(deps: WorshipPipelineDeps): Promise
   // its holder as a work at the line does.
   run.phase('Reading what the world reads of the works below the line...');
   const readership = deps.openDoor
-    ? await deps.openDoor([...works.pool.values()].map((work) => ({ qid: work.qid, sitelinks: work.sitelinks })))
+    ? await deps.openDoor([...works.pool.values()].map(({ qid, sitelinks }) => ({ qid, sitelinks, venues: works.afterFolds[qid] ?? [] })))
     : null;
 
   run.phase('Deciding which places their treasures admit...');
@@ -392,7 +392,8 @@ export async function collectPlacesOfWorship(deps: WorshipPipelineDeps): Promise
     sitelinks: work.sitelinks,
     venues: oursFromThePool[work.qid] ?? [],
     multipleMedium: work.typeQid !== null && works.editionClasses.has(work.typeQid),
-    read: !!readership?.opened.has(work.qid),
+    read: openedAt(readership, work.qid),
+    readOnlyAt: readership?.opened.get(work.qid)?.onlyAt,
   })), { threshold: deps.line.enterSitelinks });
   const { venues, refused } = admitVenues(tier, works.graph, trees, faithsOf);
 
