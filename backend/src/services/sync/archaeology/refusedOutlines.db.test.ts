@@ -125,6 +125,20 @@ describe('the outline of a site Archaeology refuses (ADR-0236)', () => {
     expect((await outlines()).find((row) => row.id === ALONE)).toEqual({ id: ALONE, refs: null, outlined: false });
   });
 
+  it('keeps the area of a refused site another kind admits while its relation is broken on OpenStreetMap (#3876)', async () => {
+    const temple = { ref: 'relation/994400002', wkt: square(12.4868, 41.8920, 0.0008), tags: { name: 'Tempio della Pace' } };
+    await writeRefusedOutlines(pool, [outline(TEMPLE, temple)], { door: 'local', admitted: [item(AGAIN)] });
+    await pool.query(`INSERT INTO osm_objects (osm_type, osm_id, tags) VALUES ('R', 994400002, '{"type": "multipolygon"}')`);
+    try {
+      const kept = await writeRefusedOutlines(pool, [outline(TEMPLE, null)], { door: 'local', admitted: [item(AGAIN)] });
+      expect(kept).not.toContain(TEMPLE);
+      expect((await outlines()).find((row) => row.id === TEMPLE)).toEqual({ id: TEMPLE, refs: ['relation/994400002'], outlined: true });
+    } finally {
+      await pool.query("DELETE FROM osm_objects WHERE osm_type = 'R' AND osm_id = 994400002");
+    }
+    expect(await writeRefusedOutlines(pool, [outline(TEMPLE, null)], { door: 'local', admitted: [item(AGAIN)] })).toContain(TEMPLE);
+  });
+
   it('answers no change when it writes the same area again', async () => {
     const temple = [outline(TEMPLE, { ref: 'relation/1841167', wkt: square(12.4868, 41.8920, 0.0008), tags: { name: 'Tempio della Pace' } })];
     await writeRefusedOutlines(pool, temple, { door: 'local', admitted: [item(AGAIN)] });

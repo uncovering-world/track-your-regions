@@ -102,6 +102,8 @@ export interface SyncProgress {
   timeProposals?: TimeProposalTally;
   /** What a run of a source of `ADDRESSED_SOURCES` changes of its places' addresses (#1193), once it has read them. */
   addresses?: Record<'wikidata' | 'osm', AddressTally>;
+  /** The places keeping an outline whose relation is broken on OpenStreetMap now, by name and id (#3876), once Archaeology's are written. */
+  brokenOutlines?: string[];
   /** What Famous people's markers could not read of the layer's markers (ADR-0277), once it has asked. */
   lifeMarkers?: LifeMarkersTally;
   /** What Famous people's houses read of the places that may be a home, and could not (ADR-0293), once it has. */

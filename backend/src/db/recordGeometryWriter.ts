@@ -93,7 +93,7 @@ export interface ViewsWritten {
  * when an edit leaves a gap in a park's border (Virunga's relation 404784 on
  * 2026-12-30). A relation deleted, or no longer an area by its tags, is not.
  */
-function holdsBrokenAreaSql(refs: string): string {
+export function holdsBrokenAreaSql(refs: string): string {
   return `EXISTS (SELECT 1 FROM unnest(${refs}) ref
                     JOIN osm_objects o ON o.osm_type = 'R'
                      AND o.osm_id = CASE WHEN ref LIKE 'relation/%' THEN split_part(ref, '/', 2)::bigint END
@@ -310,4 +310,22 @@ export async function carryOutlineWord(
   );
   await claimOutline(client, survivor);
   return { word: 'taken' };
+}
+
+/**
+ * The places whose outline from the source `sourceId` stands on a relation
+ * broken now, by name and id: what a run that writes its outlines one by one
+ * names in its closing line once they are all written (#3876).
+ */
+export async function brokenOutlines(query: Queryable, sourceId: number): Promise<string[]> {
+  const kept = await query.query<{ place: string }>(
+    `SELECT e.name || ' (' || e.id || ')' AS place
+       FROM record_geometries g
+       JOIN source_records r ON r.id = g.record_id
+       JOIN experiences e ON e.id = g.experience_id
+      WHERE r.source_id = $1 AND g.role = 'outline' AND g.origin = 'osm' AND ${holdsBrokenAreaSql('g.object_refs')}
+      ORDER BY e.name, e.id`,
+    [sourceId],
+  );
+  return kept.rows.map(row => row.place);
 }
