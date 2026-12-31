@@ -12,9 +12,9 @@ For an overview of Domain-Driven Design (DDD) and key terms used in this documen
   administrative division can contain sub-divisions (e.g., Country → State → County).
 - **World View**: A way of organizing administrative divisions into meaningful
   regions. The default World View is "GADM" which reflects the standard 
-  administrative hierarchy. Users can create custom World Views to organize
+  administrative hierarchy. Admins can create custom World Views to organize
   regions by cultural, geographical, historical, or personal criteria.
-- **Region**: A user-defined grouping of Administrative Divisions or other 
+- **Region**: An admin-defined grouping of Administrative Divisions or other 
   Regions within a World View. Regions are structured hierarchically, meaning
   a region can contain sub-regions. Examples: "Europe", "Baltic States", 
   "Nordic Countries".
@@ -25,7 +25,8 @@ For an overview of Domain-Driven Design (DDD) and key terms used in this documen
   commune. Once every cut a release or a view needs is made, the code and the
   target model call that piece a *brick*. A *base-layer* world view is another
   thing: a world view imported from a provider's units
-  ([`world-views.md`](world-views.md) § Base Layer Import).
+  ([`world-views.md`](world-views.md) § Base Layer Import). What the substrate has
+  to hold is [`base-substrate.md`](../vision/base-substrate.md).
 - **Political territory set** and **political territory**: Whose land it is. A
   political territory is a piece of land that belongs whole to one country, or to
   none, under every point of view we support. Each of these is one: an ISO 3166-1
@@ -45,9 +46,10 @@ For an overview of Domain-Driven Design (DDD) and key terms used in this documen
   it, for example Tuscany, and lies in one political territory. The exception is
   disputed land that holds no place, and none that is expected: it joins a
   neighbouring region, which then spans both territories (ADR-0356).
-  Groupings above it and divisions below it are optional. It does not exist yet:
-  until it does, the leaves of a world view are the regions counted. "Canon" alone
-  names nothing: say which division is meant (ADR-0292).
+  Groupings above it and divisions below it are optional; a tick on a smaller
+  part of a travel region counts for the region (ADR-0358). It does not exist
+  yet: until it does, the leaves of a world view are the regions counted.
+  "Canon" alone names nothing: say which division is meant (ADR-0292).
 - **Calibration list**: The famous places a kind's rule is checked against
   ([`catalogue-coverage.md`](catalogue-coverage.md)). It is never called a canon.
 - **Experience**: An activity or sight that can be completed or seen in a
@@ -91,7 +93,7 @@ For an overview of Domain-Driven Design (DDD) and key terms used in this documen
 
 ### Region
 
-- **Description**: A user-defined grouping of Administrative Divisions or other
+- **Description**: An admin-defined grouping of Administrative Divisions or other
   Regions within a World View. Enables custom organization beyond GADM hierarchy.
 - **Attributes**:
   - `ID`: Unique identifier
