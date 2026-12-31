@@ -455,6 +455,13 @@ describe('siteSignal and siteExtent', () => {
     expect(siteExtent([object('relation/3', { place: 'city' }, wkt)], null)).toBeNull();
   });
 
+  it('takes no extent from an object that only once showed the site (ADR-0359)', () => {
+    const own = object('way/1', { boundary: 'protected_area' }, 'POLYGON((0 0,1 0,1 1,0 0))');
+    const kept = { ...object('way/2', { historic: 'archaeological_site', heritage: '1' }, 'POLYGON((0 0,9 0,9 9,0 0))'), keptFrom: true as const };
+    expect(siteExtent([kept], null)).toBeNull();
+    expect(siteExtent([kept, own], null)?.ref).toBe('way/1');
+  });
+
   it('takes no extent from a line or a point, whatever the tags say', () => {
     expect(siteExtent([
       object('way/1', { historic: 'archaeological_site' }, 'LINESTRING(0 0,1 1)'),

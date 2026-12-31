@@ -281,6 +281,8 @@ export interface ArchaeologyPipelineDeps {
   heldParts?: SurroundingsSitesInput['heldParts'];
   /** The ruin mapped near a place under its name (ADR-0188); the layer's where none is handed in. */
   namedRuins?: SurroundingsSitesInput['namedRuins'];
+  /** The object that once showed each site the source holds, or lost with it (ADR-0359), as the run reads them; none when not given. */
+  keptObjects?: SurroundingsSitesInput['kept'];
   /**
    * The readership door over the finds pool (ADR-0164), which answers null
    * where no year of readership is read. A run always passes it, whatever the
@@ -617,7 +619,7 @@ export async function collectArchaeology(
     digs: deps.osmDigs,
     resolveArticles: deps.resolveArticles,
     categories: deps.categories,
-  }, deps.siteWorld, new Set([...deps.admittedSites, ...deps.admittedMuseums, ...(deps.surroundingsHeld ?? [])]));
+  }, deps.siteWorld, new Set([...deps.admittedSites, ...deps.admittedMuseums, ...(deps.surroundingsHeld ?? [])]), deps.keptObjects);
   // The surroundings tier after the world tier has decided (ADR-0171, ADR-0179).
   const surroundings = await surroundingsSitesOf(deps, run, trees, sites, items);
 
@@ -769,6 +771,7 @@ async function surroundingsSitesOf(
     memory: deps.siteWorld?.history?.memory,
     heldParts: deps.heldParts,
     namedRuins: deps.namedRuins,
+    kept: deps.keptObjects,
   });
   return { ...read, held };
 }

@@ -971,6 +971,10 @@ A site the map shows neither by its item nor by a listing passes where a ruin or
 2 km under its name, without its item (`namedRuinsNear`,
 [ADR-0188](../decisions/0188-a-ruin-mapped-near-a-site-under-its-name-shows-the-site.md)): on a
 sample of the refused, it returned 16 of 38 ruins and none of 24 wrong places.
+A site already held, in either tier, also stays while the object that once showed it is still mapped as a
+ruin or a dig, whatever its name or item now (`keptObjectsOf`,
+[ADR-0359](../decisions/0359-a-site-stays-while-the-map-object-that-showed-it-is-still-a-ruin.md)); so does
+one a run refused for want of a ruin, if no curator has had their word.
 
 ### 11.2 The register
 

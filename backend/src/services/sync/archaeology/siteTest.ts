@@ -124,7 +124,7 @@ function saidOf(object: OsmObject, key: string): string | null {
 }
 
 /** The ruin tag of one object, spelled as `key=value`, or null. */
-function ruinTagOf(object: OsmObject): string | null {
+export function ruinTagOf(object: OsmObject): string | null {
   const historic = object.tags.historic;
   if (historic && RUIN_HISTORIC.has(historic)) return `historic=${historic}`;
   for (const key of RUIN_KEYS) {
@@ -226,10 +226,11 @@ export function siteSignal(objects: OsmObject[]): OsmSignal {
  *
  * A point and a line are not extents — `experiences.boundary` is a MultiPolygon
  * and a line around nothing tells a reader nothing — and neither is a city's
- * administrative outline, whose geometry the reader never even fetches.
+ * administrative outline, whose geometry the reader never even fetches. Nor is
+ * an object that only once showed the site (`keptFrom`, ADR-0359).
  */
 export function siteExtent(objects: OsmObject[], at: SourcePoint): { ref: string; wkt: string; tags: Record<string, string> } | null {
-  const drawable = objects.filter((object) => wktIsPolygonal(object.wkt));
+  const drawable = objects.filter((object) => !object.keptFrom && wktIsPolygonal(object.wkt));
   const candidates = drawable.filter(
     (object) => ruinTagOf(object) !== null
       || PROTECTED_BOUNDARY.has(object.tags.boundary ?? ''),

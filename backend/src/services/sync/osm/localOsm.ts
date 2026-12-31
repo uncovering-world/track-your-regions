@@ -85,7 +85,7 @@ interface LayerRow {
 }
 
 /** A row of the layer as the object both live doors answer with, from the layer as of `currentTo`, with the tags of `keys`. */
-function objectOf(
+export function objectOf(
   row: Pick<LayerRow, 'osm_type' | 'osm_id' | 'tags' | 'geometry_type' | 'wkt'>, currentTo: string, keys: readonly string[] = OSM_TAG_KEYS,
 ): OsmObject {
   const kind = KINDS[row.osm_type.trim()];

@@ -82,6 +82,12 @@ export interface SurroundingsKind<Trees, Context = undefined> {
   context?(survivors: readonly PoolEntity[], share: KindShare<Trees>, sparql: SparqlFn, named: ReadonlySet<string>): Promise<Context>;
   /** The kind's own verdict on a survivor of the cut, read off what the gather asked about it by id. */
   verdict(entity: PoolEntity, share: KindShare<Trees>, context: Context): SurroundingsRuleVerdict;
+  /**
+   * The places this tier refused for a loss of the source's data that the run
+   * has since made good (Archaeology's kept object, ADR-0359): read at the
+   * shares a held place stays at, though the tier holds none of them.
+   */
+  returning?: ReadonlySet<string>;
   /** Whether the cut reads the cafés, restaurants and bars around its places, a street a traveller walks being lined with them (ADR-0192). */
   venues?: boolean;
   /** The types (`typeOf`) whose places the venue test reads along their lines where the layer keeps them (ADR-0194): a street, never a square. */
@@ -90,7 +96,7 @@ export interface SurroundingsKind<Trees, Context = undefined> {
 }
 
 /** What the cut reads of a kind: whose places it measures, the group and type it measures them among, whether venues decide. */
-export type SurroundingsCutKind<Trees> = Pick<SurroundingsKind<Trees, unknown>, 'kind' | 'group' | 'classesOf' | 'typeOf' | 'venues'>;
+export type SurroundingsCutKind<Trees> = Pick<SurroundingsKind<Trees, unknown>, 'kind' | 'group' | 'classesOf' | 'typeOf' | 'venues' | 'returning'>;
 
 /** Where the cut leaves one row: in, out, or neither (no surroundings read, and not held); `counted` where it counts as a candidate. */
 export interface CutStanding {
@@ -333,7 +339,8 @@ function standingOf(verdict: { in: boolean }, read: boolean): 'in' | 'out' | 'ne
  * holds nor holds refused. A row this tier holds, admitted or refused, that has
  * no surroundings any more (under the cut's languages, under the readers a held
  * place stays at, or of no type where types decide) still meets the cut, so it
- * falls with the cut's reason rather than the sweep's generic one.
+ * falls with the cut's reason rather than the sweep's generic one. A returning
+ * row (`SurroundingsKind.returning`) is read as a held one, at the stay lines.
  */
 function judgedRow<Trees>(
   surroundings: SurroundingsCutKind<Trees>, trees: Trees, row: SurroundingsPoolRow, pool: SurroundingsPool,
@@ -345,8 +352,11 @@ function judgedRow<Trees>(
   if (!near) return null;
   const signals = candidateOf(row, pool, holds.held, memory);
   const { candidate, around } = surroundings.venues ? withVenues(row.qid, signals, near, pool, holds.held, memory) : { candidate: signals, around: near };
-  const verdict = surroundingsVerdict(candidate, around, cut, holds.held);
-  const counted = read !== undefined || holds.held;
+  const returning = !holds.held && surroundings.returning?.has(row.qid) === true;
+  const stays = surroundingsVerdict(candidate, around, cut, holds.held || returning);
+  // What a held place is kept by unread, a returning one is not: it waits outside, as a newcomer.
+  const verdict = returning && stays.why.code === 'kept-surroundings-unread' ? surroundingsVerdict(candidate, around, cut, false) : stays;
+  const counted = read !== undefined || holds.held || returning;
   return { standing: standingOf(verdict, counted), why: verdict.why, counted };
 }
 

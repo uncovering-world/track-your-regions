@@ -36,12 +36,14 @@ import {
   type SourcePoint,
 } from './siteTest.js';
 import { OSM_KEEP_WKT, SITE_ROOT, type ArchaeologyTrees } from './classes.js';
+import { judgedWithKept, keptObjectWhy, wantsARuin } from './keptObject.js';
+import type { KeptObject, KeptObjects } from '../osm/keptObjects.js';
 import type { KeepWkt, OsmObject, OsmReaderName } from '../osm/types.js';
 import { OsmEmptyAnswerError } from '../osm/readOsmObjects.js';
 import type { FilteredEntity } from '../syncContract.js';
 import { inPool, namesRefusal, openWorldTier, type WorldOptions, type WorldTier } from '../places/worldTier.js';
 import { ARCHAEOLOGY_WORLD_REGISTER, WORLD_FRAME } from '../places/admissionRegister.js';
-import type { WorldCandidate } from '../places/worldBars.js';
+import type { WorldCandidate, WorldStanding } from '../places/worldBars.js';
 
 const LOG_PREFIX = '[Archaeology Sync]';
 
@@ -186,7 +188,13 @@ export function listingOpensTheDoors(
 }
 
 /** The rule's verdict on one candidate, the objects it was read off and the item's point. */
-export interface JudgedSite { verdict: SiteVerdict; objects: OsmObject[]; at: SourcePoint }
+export interface JudgedSite {
+  verdict: SiteVerdict;
+  objects: OsmObject[];
+  at: SourcePoint;
+  /** The rule asked again over other objects of the candidate, with the facts the verdict was read off (ADR-0359). */
+  judge: (objects: OsmObject[]) => SiteVerdict;
+}
 
 /**
  * Archaeology's sites as the place gather reads them (`places/gather.ts`,
@@ -461,8 +469,9 @@ export function siteCandidateOf(
 ): SiteCandidate {
   const { objects, readAt } = input;
   const extent = siteExtent(objects, pointOf(entity));
-  // The frame's reason leads, with what the map said beside it.
-  const admissionWhy = withRulesWhy(input.why ?? null, verdict.why);
+  // The frame's reason leads, with what the map said beside it, the object that once showed the site first (ADR-0359).
+  const kept = keptObjectWhy(objects, verdict.osm.object);
+  const admissionWhy = withRulesWhy(input.why ?? null, kept ? withRulesWhy(kept, verdict.why) ?? undefined : verdict.why);
   return {
     entity,
     classes: input.classes,
@@ -476,6 +485,17 @@ export function siteCandidateOf(
 const candidateOf = (entity: PoolEntity): WorldCandidate => ({ qid: entity.qid, editions: entity.sitelinks });
 
 /**
+ * Where a candidate stands in the world tier. A site this tier refused for want
+ * of a ruin, whose kept object still stands (`returning`, ADR-0359), is read at
+ * the bars a held one stays by, since the refusal was the map's loss; it falls,
+ * or waits for a bar the run could not read, as any refused site does.
+ */
+function standingOf(tier: WorldTier, c: WorldCandidate, held: boolean, returning: boolean): WorldStanding {
+  const stays = returning ? tier.standing(c, true) : null;
+  return stays !== null && stays !== 'out' && 'by' in stays ? stays : tier.standing(c, held);
+}
+
+/**
  * Where one candidate the rule judged ends: the row the run would write, the
  * refusal a curator reads, or nothing. A refusal is named where the frame
  * names one (`namesRefusal`): a row the source holds, one the shared pool named
@@ -486,7 +506,7 @@ const candidateOf = (entity: PoolEntity): WorldCandidate => ({ qid: entity.qid, 
 function settle(
   entity: PoolEntity,
   verdict: SiteVerdict,
-  input: { held: boolean; osmOnly: boolean; tier: WorldTier; classes: string[]; objects: OsmObject[]; readAt: string },
+  input: { held: boolean; returning: boolean; osmOnly: boolean; tier: WorldTier; classes: string[]; objects: OsmObject[]; readAt: string },
 ): SiteCandidate | SiteRefusal | null {
   const { held, tier } = input;
   const c = candidateOf(entity);
@@ -504,7 +524,7 @@ function settle(
     if (input.osmOnly && !held) return null;
     return refusal(at.why, 'placeless');
   }
-  const stands = tier.standing(c, held);
+  const stands = standingOf(tier, c, held, input.returning);
   if (stands === 'out') return null;
   if ('fell' in stands) return { externalId: entity.qid, name: entity.label, why: stands.fell, group: 'under-the-bars', standing: stands.standing };
   return siteCandidateOf(entity, verdict, { ...input, why: tier.noteOf(c, stands) });
@@ -515,6 +535,60 @@ function retypedRefusal(entity: PoolEntity, held: boolean, tier: WorldTier): Sit
   const naming = namesRefusal(candidateOf(entity), held, tier);
   return naming ? { externalId: entity.qid, name: entity.label, why: RETYPED_WHY, group: 'class-or-name', ...naming } : null;
 }
+
+/**
+ * The held sites no class vouches for and nothing on the map names, each with
+ * the object that once showed it (ADR-0359): the map's own word for them, so
+ * the second entrance judges them as it did while the object carried the item,
+ * with every veto of it and English Wikipedia's vote. A refused one is no
+ * longer named by anything, and stays out.
+ */
+function namedByKept(
+  candidates: readonly PoolEntity[], facts: ReadonlyMap<string, SiteFactsRow>, trees: ArchaeologyTrees,
+  named: ReadonlyMap<string, OsmObject[]>, kept: KeptObjects,
+): Map<string, OsmObject[]> {
+  const out = new Map<string, OsmObject[]>();
+  for (const { qid } of candidates) {
+    const object = kept.get(qid);
+    if (object?.standing !== 'held' || (named.get(qid)?.length ?? 0) > 0) continue;
+    if ((facts.get(qid)?.classes ?? []).some((cls) => trees.site.has(cls))) continue;
+    out.set(qid, [object.object]);
+  }
+  return out;
+}
+
+/**
+ * The rule's verdict on every candidate the map was asked about, read off the
+ * objects that carry it and, last, the one that once showed it (ADR-0359). A
+ * site only its kept object named (`byKept`) that the rule finds unnamed all
+ * the same is left out, for the refusal of a retyped row.
+ */
+function judgeAll(
+  asked: readonly PoolEntity[],
+  objectsFor: (qid: string, row: SiteFactsRow) => OsmObject[],
+  input: {
+    facts: ReadonlyMap<string, SiteFactsRow>; trees: ArchaeologyTrees; namedByCategory: ReadonlySet<string>;
+    kept: KeptObjects; byKept: ReadonlyMap<string, OsmObject[]>;
+  },
+): Map<string, JudgedSite> {
+  const verdicts = new Map<string, JudgedSite>();
+  for (const entity of asked) {
+    const row = input.facts.get(entity.qid) ?? emptyFacts();
+    const judge = (objects: OsmObject[]) => judgeSite(entity, row, objects, input.trees, input.namedByCategory.has(entity.qid));
+    const read = objectsFor(entity.qid, row);
+    const judged: JudgedSite = { verdict: judge(read), objects: read, at: pointOf(entity), judge };
+    if (input.byKept.has(entity.qid) && 'out' in judged.verdict) continue;
+    const kept = input.kept.get(entity.qid);
+    verdicts.set(entity.qid, kept && wantsARuin(judged.verdict, kept) ? judgedWithKept(judged, kept) : judged);
+  }
+  return verdicts;
+}
+
+/** Whether the world tier refused a site the map lost, and its kept object still stands. */
+const returnsToWorld = (kept: KeptObject | undefined): boolean => kept?.standing === 'refused' && kept.tier === 'world';
+
+/** No site has a kept object: a run that reads none, as a test that asks nothing of them. */
+export const NO_KEPT_OBJECTS: KeptObjects = new Map();
 
 /**
  * The sites this run admits to the world tier, and every candidate the rule
@@ -538,7 +612,8 @@ function retypedRefusal(entity: PoolEntity, held: boolean, tier: WorldTier): Sit
  * what it cannot read (ADR-0175 decision 6), and a test the world's signals
  * and the bars where it is not about the pool (`WorldOptions`). `holds` is
  * every place the kind holds, its museums among them: a listing that is part
- * of one opens no door of ADR-0185.
+ * of one opens no door of ADR-0185. `kept` is the object that once showed each
+ * site the source holds or lost with it (`osm/keptObjects.ts`, ADR-0359).
  */
 export async function collectSitesByFame(
   run: QueryRunner,
@@ -548,9 +623,10 @@ export async function collectSitesByFame(
   entrance: SiteEntrance,
   world?: WorldOptions,
   holds: ReadonlySet<string> = admitted,
+  kept: KeptObjects = NO_KEPT_OBJECTS,
 ): Promise<SitesByFame> {
   const { trees } = share;
-  const { pool, byId, byOsm, named, byArticleOnly } = await collectPool(run, share, admitted, entrance);
+  const { pool, byId, byOsm, named: namedNow, byArticleOnly } = await collectPool(run, share, admitted, entrance);
   const qids = [...pool.keys()];
   // Vouched for by a class question or by the map: a row asked for by id
   // vouches for nothing but the id. A row the map named carries no class
@@ -560,6 +636,8 @@ export async function collectSitesByFame(
   // the same quiet failure, with a comune walking in on the map's note.
   const facts = await collectFacts(run, qids, (qid) => !byId.has(qid));
   const candidates = [...pool.values()].sort((a, b) => b.sitelinks - a.sitelinks);
+  const byKept = namedByKept(candidates, facts, trees, namedNow, kept);
+  const named = new Map([...namedNow, ...byKept]);
   const retyped = retypedOf(candidates, facts, trees, named);
 
   // One read, here: after the pool is known and before a single verdict, of
@@ -568,7 +646,8 @@ export async function collectSitesByFame(
   // no source of their own (a live door's read, asked once); the layer's door
   // stamps each object with its door and time (`provenanceOf`, ADR-0059
   // decision 2).
-  const asked = candidates.filter((entity) => !retyped.has(entity.qid)).map((entity) => entity.qid);
+  const judgeable = candidates.filter((entity) => !retyped.has(entity.qid));
+  const asked = judgeable.map((entity) => entity.qid);
   const objects = await osm(asked, OSM_KEEP_WKT, run);
   const readAt = new Date().toISOString();
   // After the read, since a place used today is said so by its objects (#1352).
@@ -586,26 +665,25 @@ export async function collectSitesByFame(
   // reached through an article alone may carry the tag on some other object
   // or on none — Nemrut's peak node carries the item while its tumulus
   // carries the article — so its silence is evidence neither way, and it is
-  // counted on neither side (#895).
-  const measured = asked.filter((qid) => !byArticleOnly.has(qid));
+  // counted on neither side (#895). Nor is one only its kept object names,
+  // which carries the item no longer (ADR-0359).
+  const measured = asked.filter((qid) => !byArticleOnly.has(qid) && !byKept.has(qid));
   const answered = measured.filter((qid) => (objects.get(qid)?.length ?? 0) > 0).length;
   if (measured.length > 0 && answered / measured.length < OSM_ANSWER_FLOOR) {
     throw new OsmAnswerFloorError(measured.length, answered);
   }
 
-  const verdicts = new Map<string, JudgedSite>();
-  for (const entity of candidates) {
-    if (retyped.has(entity.qid)) continue;
-    const row = facts.get(entity.qid) ?? emptyFacts();
-    const read = objectsOf(entity.qid, row, trees, byOsm, objects, named);
-    verdicts.set(entity.qid, { verdict: judgeSite(entity, row, read, trees, namedByCategory.has(entity.qid)), objects: read, at: pointOf(entity) });
-  }
+  const verdicts = judgeAll(
+    judgeable, (qid, row) => objectsOf(qid, row, trees, byOsm, objects, named), { facts, trees, namedByCategory, kept, byKept },
+  );
   // A World Heritage listing is a guide's mark here (ADR-0185).
   const listed = new Set(candidates.filter((entity) => listingOpensTheDoors(
     facts.get(entity.qid) ?? emptyFacts(), share.facts.get(entity.qid)?.parents ?? [], holds, trees,
   )).map((entity) => entity.qid));
+  // A site only its kept object names is decided by the bars and does not set them, as a row asked for by id.
+  const setsTheBars = (entity: PoolEntity) => !byKept.has(entity.qid) && inPool(share, entity.qid, entity);
   const tier = await openWorldTier({
-    pool: candidates.filter((entity) => verdicts.get(entity.qid)?.verdict.pass && inPool(share, entity.qid, entity)).map(candidateOf),
+    pool: candidates.filter((entity) => verdicts.get(entity.qid)?.verdict.pass && setsTheBars(entity)).map(candidateOf),
     qids: candidates.map((entity) => entity.qid),
     poolRead: share.admissionPool !== null,
     sparql: run.sparql,
@@ -621,7 +699,7 @@ export async function collectSitesByFame(
     const judged = verdicts.get(entity.qid);
     const settled = judged
       ? settle(entity, judged.verdict, {
-        held, osmOnly: byOsm.has(entity.qid), tier, classes: facts.get(entity.qid)?.classes ?? [], objects: judged.objects, readAt,
+        held, returning: returnsToWorld(kept.get(entity.qid)), osmOnly: byOsm.has(entity.qid), tier, classes: facts.get(entity.qid)?.classes ?? [], objects: judged.objects, readAt,
       })
       : retypedRefusal(entity, held, tier);
     if (settled === null) continue;

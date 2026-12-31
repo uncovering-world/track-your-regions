@@ -7685,7 +7685,8 @@ declared in the register (`ARCHAEOLOGY_SURROUNDINGS_REGISTER`):
   (`namedRuinsNear`, `generic_site_words()`, ADR-0188), so Abellinum enters by *Area archeologica
   dell'antica Abellinum*; never for an archaeology museum (`namedByARuin`).
   Its card names the ruin (`namedRuinNote`). With no layer in place nothing
-  is read: no new site enters by a name, and a held one keeps its standing;
+  is read: no new site enters by a name, and a held one keeps its standing. A held site none of these
+  shows stays by the object that once showed it (below);
 - **a part of a place the kind holds is not a place of its own**: a `P361` naming a place the kind
   holds or admits this run (`partOfReason`); the Forum of Pompeii is refused as part of Pompeii.
 
@@ -7700,6 +7701,22 @@ of readers — its rows stand as they are (`FetchResult.spareTier`, `CollectedAr
 Measured on dev on 2026-11-02 (the report under ADR-0179): 2,062 sites held, 1,169 in the world tier
 and 893 in the surroundings tier, against 1,259 before; calibration recall 0.876 on `calibration/archaeology.jsonl`;
 3.5 % noise among the additions. A read-only dry run of the code the same day held 1,176 and 891.
+
+**A held site stays while the object that once showed it is still a ruin**
+([ADR-0359](../decisions/0359-a-site-stays-while-the-map-object-that-showed-it-is-still-a-ruin.md), #3891).
+A mapper corrected Sulci's outline into *Necropoli Is Pirixeddus* and took the city's item off it, and the
+next run refused Sulci. `keptObjectsOf` (`osm/keptObjects.ts`) reads, by its id in the layer, the object a
+site's note names where it was a ruin, or the ruin under its name its admission recorded. It answers the
+object where `ruinTagOf` still reads a ruin or a dig, for the sites the source holds and for those a run
+refused `no-ruin` with no curator's word. Both tiers ask it last and through one function
+(`judgedWithKept`, `archaeology/keptObject.ts`): the rule runs again with the kept object beside the site's
+own, so the ruin outweighs a town or a lake as before, and a refusal no ruin undoes stands. A refused site is read at the bars a held one stays at (`standingOf`,
+`SurroundingsKind.returning`), and waits outside where only an unread one would keep it. A held site the map
+alone had named, which has no class, is judged as one the map names (`namedByKept`) and does not set the
+bars; once refused `no-class` it does not return. The kept object (`keptFrom`) draws nothing: the outline
+read from it goes, broken or whole (`outlineLetGo`), the note keeps the object for the next run, and the
+floor on the map's answers does not count it. The reason carries `keptObject`, its name now, and `element`.
+With no layer a held site keeps its standing and a refused one stays out.
 
 **A crowded city counts the sites, not the museums** (ADR-0172, ADR-0179). Archaeology declares ten
 per type within 10 km, and its type `museum` is exempt (`experience_kinds.crowding_exempt_types`): a
@@ -8247,7 +8264,8 @@ objects, or a lesser one the rules below would fall back to. A relation that is 
 area no longer, and a record its kind refuses, still lose the outline.
 Archaeology's run, which reads its outlines itself, does the same (#3876): it keeps the outline and
 the object its note names for it, files no change of it, and names the places on its closing line
-(`keepsBrokenOutline`, `experienceUpsert.ts`).
+(`keepsBrokenOutline`, `experienceUpsert.ts`). An object that no longer links to the site, and only keeps
+it in (ADR-0359), is let go broken or not.
 
 Only area geometry is an outline, never a hull (ADR-0233): a closed way, or a multipolygon or
 boundary relation. Museum Island's is its own way 330840129 (`ref:whc=896`), not Berlin's

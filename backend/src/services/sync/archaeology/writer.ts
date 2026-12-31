@@ -29,6 +29,7 @@ import type { CollectedArchaeologySite } from './proposal.js';
 import type { OsmReaderName } from '../osm/readOsmObjects.js';
 import { pool } from '../../../db/index.js';
 import { brokenOutlines } from '../../../db/recordGeometryWriter.js';
+import { shownByKept } from './keptObject.js';
 import { writeRefusedOutlines, type RefusedOutline } from './refusedOutlines.js';
 import { ARCHAEOLOGY_SOURCE_ID } from '../passes.js';
 import { placeAddressStep } from '../wikidataAddresses.js';
@@ -370,6 +371,8 @@ async function processSite(
     // The site door reads extents, so a site whose outline OSM no longer has
     // loses the one this source drew (ADR-0146, #1968).
     readsExtents: true,
+    // The object that once showed the site draws it no more (ADR-0359), its broken relation's last outline included.
+    outlineLetGo: shownByKept(item.admissionWhy) ? item.osm.object : null,
     // The classes the rule read, kept with the membership (`ruleReads.ts`).
     ruleReads: { wikidataClasses: item.classes },
     // The tier that admitted it (ADR-0171, ADR-0179).

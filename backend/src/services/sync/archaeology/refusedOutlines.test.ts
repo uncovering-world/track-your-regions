@@ -23,7 +23,9 @@ const area = (ref: string, tags: Record<string, string>, wkt: string, source?: O
 const TEMPLE_AREA = 'POLYGON((12.4868 41.892, 12.4876 41.892, 12.4876 41.8928, 12.4868 41.8928, 12.4868 41.892))';
 const MINAR_AREA = 'POLYGON((52.53 28.86, 52.531 28.86, 52.531 28.861, 52.53 28.861, 52.53 28.86))';
 
-const judged = (objects: OsmObject[], at: JudgedSite['at'] = null): JudgedSite => ({ verdict: { pass: false, out: true }, objects, at });
+const judged = (objects: OsmObject[], at: JudgedSite['at'] = null): JudgedSite => ({
+  verdict: { pass: false, out: true }, objects, at, judge: () => ({ pass: false, out: true }),
+});
 const refusal = (externalId: string): FilteredEntity => ({ externalId, name: externalId, why: why('below-world-bars', {}) });
 
 describe('refusedOutlinesOf (ADR-0236)', () => {
