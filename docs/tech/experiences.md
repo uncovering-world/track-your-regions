@@ -13157,7 +13157,9 @@ card words it from the curator's own reason, the curation log's `reason_code` (`
 on a kept-out card, `answerReasonCode` on a kind's row and a refused neighbour): a curator's
 refusal never reads as waiting on a run. An admitted membership's code is the question a door
 that alone let it in asks a curator (`admitted-by-a-mark`, `held-work`, `osm-site` and the
-surroundings tier's), written by the run's upsert and read by the card as `admission_whys`.
+surroundings tier's), written by the run's upsert and read by the card as `admission_whys`. A place's
+*Kinds* gives an admitted membership's reason in one case only: a ruin that no longer links to the place
+keeps it in (`keptObject`, ADR-0359).
 `famous-life` asks nobody, since its source is not gated.
 
 **The admission cards are fact checks** (#2650, #2703). An arrival in a kind and a refusal share one

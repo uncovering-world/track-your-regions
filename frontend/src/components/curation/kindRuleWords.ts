@@ -115,6 +115,7 @@ function nearWords(near: Near, kindId: number): string {
       `a ruin under its name is mapped within ${count(near.mapped.namedRuinWithinM / 1000)} km`,
     ].filter(Boolean) as string[];
     words.push(`It also needs an OpenStreetMap object that marks it as the place, unless ${either(stands)}.`);
+    words.push('A site already in also stays while the ruin or dig that showed it is still mapped, whatever its name now.');
   }
   return words.join('\n');
 }

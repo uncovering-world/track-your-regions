@@ -68,6 +68,7 @@ describe("a kind's rule in plain words (#2185)", () => {
     }, 5, 'Archaeology')!;
     expect(archaeology).toContain('when a travel guide, Atlas Obscura or the World Heritage List names it');
     expect(archaeology).toContain('an OpenStreetMap object that marks it as the place, unless the World Heritage List inscribes it or a ruin under its name is mapped within 2 km.');
+    expect(archaeology).toContain('A site already in also stays while the ruin or dig that showed it is still mapped, whatever its name now.');
   });
 
   it('leaves out the issue a declaration cites', () => {
