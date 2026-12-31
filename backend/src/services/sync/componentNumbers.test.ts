@@ -119,4 +119,15 @@ describe('a number the site\'s own list gives to another part', () => {
       line('Wheal Peevor', [-5.2194, 50.2522], { label: null, at: [-5.2869, 50.2611] }),
     ])).toEqual(['Trewavas', 'Wheal Peevor']);
   });
+
+  it('believes an item that stands where the list gives the line, or where the run read it from an old meridian (ADR-0360)', () => {
+    const wendron = line('Wendron Mining District', [-5.2144, 50.1589]);
+    // The contradicted line puts the site in doubt, so the shelter's item is asked where it stands.
+    const inDoubt = [line('Trewavas', [-5.3647, 50.0939], { label: 'Wendron Mining District', at: [-5.2, 50.15] }), wendron];
+    const shelter = (at: At) => ({ ...line('Poyo Inf. de la Cimbarra', [-3.3687, 38.3883], { label: null, at }), publishedLon: -0.3192 });
+    const near = line('Poyo medio Cimbarra', [-3.3761, 38.3891]);
+    expect(refused([...inDoubt, near, shelter([-0.3192, 38.3883])])).toEqual(['Trewavas']);
+    expect(refused([...inDoubt, near, shelter([-3.3687, 38.3883])])).toEqual(['Trewavas']);
+    expect(refused([...inDoubt, near, shelter([-3.3761, 38.3891])])).toEqual(['Trewavas', 'Poyo Inf. de la Cimbarra']);
+  });
 });

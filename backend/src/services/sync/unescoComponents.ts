@@ -20,12 +20,12 @@ import { refusedItemsSql } from '../../db/componentItemRefusal.js';
 import { MEMBERSHIPS, componentRecordSql } from '../../db/membership.js';
 import { isCommonsPictureUrl } from '../../types/urlSafety.js';
 import type { ImageCredit } from './imageCredit.js';
-import { readLines, writeLineItems } from './componentLineWriter.js';
+import { readLines, writeLineItems, type ComponentLine } from './componentLineWriter.js';
 import { fillChosenItemWebsites } from './chosenItemWebsites.js';
 import { writeComponentContents } from './componentContentWriter.js';
 import { releaseNumberItems } from './componentItemRelease.js';
 import type { ComponentItemsReport } from './syncUtils.js';
-import type { ContentItemChange } from './types.js';
+import type { ContentItemChange, ParsedLocation } from './types.js';
 import {
   componentCandidates, componentContents, resolveComponents, resolvedComponents, type ComponentResolution,
   type WorldHeritageIndex,
@@ -34,7 +34,7 @@ import type { WikidataLine } from './unescoWikidataComponents.js';
 
 /** The part of a processed site this reads: its list's lines. */
 interface SiteComponents {
-  locations: ReadonlyArray<{ name: string | null; externalRef: string; lon: number; lat: number }>;
+  locations: readonly ParsedLocation[];
 }
 
 /** What recording a site's components changed or held, and the parts whose item was taken back. */
@@ -94,6 +94,9 @@ async function withRefusals<L extends { ref: string; ordinal: number }>(
   });
 }
 
+/** A line of the list, as the line writer takes it. */
+export const listLine = ({ externalRef: ref, ...line }: ParsedLocation): ComponentLine => ({ ...line, ref });
+
 /**
  * Resolve a site's components to their Wikidata items and record them on the
  * lines' records (#1269), counting what resolved for the run's log, then write
@@ -112,7 +115,7 @@ export async function resolveSiteComponents(
   run: { sourceId: number; syncLogId: number | null },
   credits: ReadonlyMap<string, ImageCredit>,
 ): Promise<ComponentsRecorded> {
-  const lines = readLines(processed.locations.map(({ name, externalRef: ref, lon, lat }) => ({ name, ref, lon, lat })));
+  const lines = readLines(processed.locations.map(listLine));
   if (lines.length === 0) return { changed: [], released: [] };
   const resolution = resolveComponents(facts, String(record.id_no), await withRefusals(experienceId, lines));
   return recordResolution(facts, record, resolution, experienceId, report, run, credits);

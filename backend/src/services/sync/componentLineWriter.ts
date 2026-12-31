@@ -29,7 +29,8 @@
  *
  * **What the list says of a line is its record's view**, written on it every
  * run: the name, the coordinate, how roughly the coordinate places it
- * (`reported_location_rough`, #1853) and the line's position. Behind the gate
+ * (`reported_location_rough`, #1853), the longitude it gave where the run read
+ * it from an old meridian (`oldMeridians.ts`, ADR-0360) and the line's position. Behind the gate
  * (ADR-0025 decision 5, ADR-0037): under a source that holds its changes for
  * a curator, a part a reader sees keeps the view it was published with while
  * the run's rename or move waits on the site's card, where publishing writes
@@ -67,6 +68,7 @@ import {
 import { followTheirRecords, partsBehindSql } from '../../db/partFieldsWriter.js';
 import { shortMovePassesSql } from '../../db/shortMove.js';
 import type { FieldChange } from './changeSet.js';
+import type { OldMeridianReading } from './types.js';
 import { heldIn, lineChanges } from './contentsChangeSet.js';
 import { startOfNewLine, writeStarts, type StartToWrite } from './componentListingStarts.js';
 import { retirePassAfterNewContent } from './curationDecay.js';
@@ -83,6 +85,8 @@ export interface ComponentLine {
   lat: number;
   /** The line's one Wikidata item, where the reading that gave the line names it (#3078). */
   item?: string | null;
+  /** Set where the list counts the longitude from an old meridian: `lon` is then the run's reading of it (`oldMeridians.ts`). */
+  oldMeridian?: OldMeridianReading;
 }
 
 /**
@@ -142,7 +146,8 @@ const NOTHING: LinesWritten = {
  * of spaces), a line the list repeats with its reference and coordinate read
  * once, numbered in the list's order, and how roughly each places its
  * component (`approximateReasons`, #1853: on a whole minute of arc, or a
- * coordinate the list gives two components). The number is the line's record's
+ * coordinate the list gives two components), of the longitude the list gave.
+ * The number is the line's record's
  * too (`listing_ordinal`) once the lines are written, which no gate holds, so
  * it tells two lines under one reference apart (`lineOfRecordSql`).
  */
@@ -155,7 +160,7 @@ export function readLines(offered: readonly ComponentLine[]): Line[] {
     seen.add(key);
     lines.push({ ...line, name: line.name === null ? null : tidyLabel(line.name) });
   }
-  const rough = approximateReasons(lines.map(line => ({ ref: line.ref, lon: line.lon, lat: line.lat })));
+  const rough = approximateReasons(lines.map(({ ref, lon, lat, oldMeridian }) => ({ ref, lon: oldMeridian?.publishedLon ?? lon, lat })));
   return lines.map((line, index) => ({ ...line, ordinal: index + 1, rough: rough[index] }));
 }
 
@@ -264,11 +269,13 @@ function lineRoughSql(rec: string, l: string, site: string, standing: string): s
  */
 const PAIRED_VIEWS = `WITH p AS (
        SELECT * FROM jsonb_to_recordset($2::jsonb)
-                AS p(record_id int, ordinal int, name text, ref text, lon float8, lat float8, rough text)
+                AS p(record_id int, ordinal int, name text, ref text, lon float8, lat float8, rough text,
+                     meridian text, published_lon float8)
      ),
      seen AS (
        SELECT p.*, rec.experience_id AS part_id, rec.external_id, rec.reported_name, rec.reported_location,
-              rec.reported_location_rough, rec.listing_ordinal, rec.missing_since, rec.source_membership,
+              rec.reported_location_rough, rec.reported_meridian, rec.published_longitude,
+              rec.listing_ordinal, rec.missing_since, rec.source_membership,
               part.curated_fields, ST_SetSRID(ST_MakePoint(p.lon, p.lat), 4326) AS at,
               ${lineRoughSql('rec', 'p', 'site', '$4::int')} AS rough_now,
               -- The gate: a source that holds its changes, a site a reader
@@ -296,7 +303,8 @@ const PAIRED_VIEWS = `WITH p AS (
          FROM seen
      )
      SELECT judged.record_id, judged.part_id, judged.ordinal, judged.ref, judged.name, judged.lon, judged.lat,
-            judged.rough_now, judged.curated_fields AS claims, judged.reported_name AS old_name,
+            judged.rough_now, judged.meridian, judged.published_lon,
+            judged.curated_fields AS claims, judged.reported_name AS old_name,
             ST_X(judged.reported_location) AS old_lon, ST_Y(judged.reported_location) AS old_lat,
             judged.source_membership = 'former' AS relists, judged.missing_since IS NOT NULL AS returned,
             judged.gated, judged.name_pass,
@@ -308,7 +316,9 @@ const PAIRED_VIEWS = `WITH p AS (
              OR judged.missing_since IS NOT NULL OR judged.source_membership <> 'present'
              OR judged.reported_name IS DISTINCT FROM judged.name
              OR judged.reported_location IS NULL OR NOT ST_Equals(judged.reported_location, judged.at)
-             OR judged.reported_location_rough IS DISTINCT FROM judged.rough_now) AS differs
+             OR judged.reported_location_rough IS DISTINCT FROM judged.rough_now
+             OR judged.reported_meridian IS DISTINCT FROM judged.meridian
+             OR judged.published_longitude IS DISTINCT FROM judged.published_lon) AS differs
        FROM judged`;
 
 /** A paired record's row of `PAIRED_VIEWS`. */
@@ -321,6 +331,8 @@ interface PairedView {
   lon: number;
   lat: number;
   rough_now: ApproximateReason | null;
+  meridian: string | null;
+  published_lon: number | null;
   claims: string[];
   old_name: string | null;
   old_lon: number | null;
@@ -345,7 +357,7 @@ async function pairedViews(
     siteId,
     JSON.stringify(pairs.map(({ line, record }) => ({
       record_id: record.id, ordinal: line.ordinal, name: line.name, ref: line.ref, lon: line.lon, lat: line.lat,
-      rough: line.rough,
+      rough: line.rough, meridian: line.oldMeridian?.meridian, published_lon: line.oldMeridian?.publishedLon,
     }))),
     sourceId,
     standing,
@@ -486,6 +498,7 @@ async function writePlan(
       `WITH v AS (
          SELECT * FROM jsonb_to_recordset($1::jsonb)
                   AS v(record_id int, ordinal int, name text, ref text, lon float8, lat float8, rough_now text,
+                       meridian text, published_lon float8,
                        name_held boolean, location_held boolean)
        )
        UPDATE ${MEMBERSHIPS} rec
@@ -497,6 +510,8 @@ async function writePlan(
               accepted_location = CASE WHEN v.location_held THEN rec.accepted_location
                                        ELSE ST_SetSRID(ST_MakePoint(v.lon, v.lat), 4326) END,
               reported_location_rough = CASE WHEN v.location_held THEN rec.reported_location_rough ELSE v.rough_now END,
+              -- What the list gives, written while a move to its reading waits too: readers are told of it once the record stands there.
+              reported_meridian = v.meridian, published_longitude = v.published_lon,
               missing_since = NULL,
               last_seen_sync_log_id = COALESCE($2::int, rec.last_seen_sync_log_id), last_seen_at = NOW(),
               updated_at = NOW()
@@ -520,6 +535,7 @@ async function writePlan(
       `UPDATE ${MEMBERSHIPS}
           SET missing_since = CASE WHEN experience_id = whole_id THEN missing_since ELSE NOW() END,
               listing_ordinal = NULL, reported_name = NULL, reported_location = NULL, reported_location_rough = NULL,
+              reported_meridian = NULL, published_longitude = NULL,
               accepted_name = NULL, accepted_location = NULL,
               updated_at = NOW()
         WHERE id = ANY($1::int[])`,
@@ -598,16 +614,18 @@ async function insertLines(
     const { rows: [record] } = await client.query<{ id: number }>(
       `INSERT INTO ${MEMBERSHIPS} AS rec
          (experience_id, whole_id, source_id, external_id, curation_state, reported_name, reported_location,
-          accepted_name, accepted_location, reported_location_rough, listing_ordinal, first_seen_sync_log_id, last_seen_sync_log_id, last_seen_at)
+          accepted_name, accepted_location, reported_location_rough, listing_ordinal, first_seen_sync_log_id, last_seen_sync_log_id, last_seen_at,
+          reported_meridian, published_longitude)
        SELECT $1, $2, ${COMPONENT_SOURCE_ID}, $3, $4, $5, ST_SetSRID(ST_MakePoint($6::float8, $7::float8), 4326),
-              $5, ST_SetSRID(ST_MakePoint($6::float8, $7::float8), 4326), ${lineRoughSql('rec_new', 'l', 'site', '$10::int')}, $8, $9, $9, NOW()
+              $5, ST_SetSRID(ST_MakePoint($6::float8, $7::float8), 4326), ${lineRoughSql('rec_new', 'l', 'site', '$10::int')}, $8, $9, $9, NOW(), $12, $13
          FROM (SELECT $3::text AS external_id) rec_new,
               (SELECT $5::text AS name, $7::float8 AS lat, $11::text AS rough) l,
               experiences site
         WHERE site.id = $2
        RETURNING id`,
       [holder, siteId, line.ref, held ? 'pending' : 'auto', line.name, line.lon, line.lat, line.ordinal,
-        run.syncLogId, plan.lines.length, line.rough],
+        run.syncLogId, plan.lines.length, line.rough,
+        line.oldMeridian?.meridian ?? null, line.oldMeridian?.publishedLon ?? null],
     );
     if (plan.serial && joined) starts.push({ recordId: record.id, start: joined });
   }

@@ -133,6 +133,39 @@ describe("a serial site's lines become its parts (ADR-0100, ADR-0198)", () => {
     expect((await ownLine(GIZA)).map(line => line.external_id)).toEqual(['86-001']);
   });
 
+  it('moves a part to where its longitude, counted from an old meridian, puts it, and keeps what the list gave (ADR-0360)', async () => {
+    const asGiven: ComponentLine = { name: 'Poyo Inf. de la Cimbarra', ref: '87-004', lon: -0.3192, lat: 38.3883 };
+    const read: ComponentLine = { ...asGiven, lon: -3.3687, oldMeridian: { meridian: 'Madrid', publishedLon: -0.3192 } };
+    const held = async () => (await pool.query(
+      `SELECT ST_X(rec.reported_location) AS lon, ST_X(e.location) AS pin, rec.reported_meridian AS meridian,
+              rec.published_longitude AS published
+         FROM source_records rec JOIN experiences e ON e.id = rec.experience_id
+        WHERE rec.source_id = $2 AND rec.whole_id = $1 AND rec.external_id = '87-004'`, [THEBES, COMPONENT_SOURCE_ID],
+    )).rows[0];
+
+    await writeComponentLines(THEBES, [KARNAK, asGiven], run);
+    expect(await held()).toEqual({ lon: -0.3192, pin: -0.3192, meridian: null, published: null });
+
+    const converted = { lon: -3.3687, pin: -3.3687, meridian: 'Madrid', published: -0.3192 };
+    const written = await writeComponentLines(THEBES, [KARNAK, read], run);
+    expect(written.placesMoved).toHaveLength(1);
+    expect(await held()).toEqual(converted);
+    // The next run finds nothing to write.
+    expect((await writeComponentLines(THEBES, [KARNAK, read], run)).placesMoved).toEqual([]);
+    expect(await held()).toEqual(converted);
+
+    // UNESCO mends its number: nothing is said of a meridian any more.
+    await writeComponentLines(THEBES, [KARNAK, { ...asGiven, lon: -3.3687 }], run);
+    expect(await held()).toEqual({ ...converted, meridian: null, published: null });
+  });
+
+  it('writes a part that arrives already read from an old meridian with what the list gave', async () => {
+    await writeComponentLines(THEBES, [KARNAK, { ...LUXOR, oldMeridian: { meridian: 'Madrid', publishedLon: 1.5 } }], run);
+    const luxor = (await parts(THEBES))[1];
+    const { rows } = await pool.query('SELECT reported_meridian, published_longitude FROM source_records WHERE id = $1', [luxor.record_id]);
+    expect(rows).toEqual([{ reported_meridian: 'Madrid', published_longitude: 1.5 }]);
+  });
+
   it('writes the same list again without a new part or a new record', async () => {
     await writeComponentLines(THEBES, [KARNAK, LUXOR], run);
     const first = await parts(THEBES);

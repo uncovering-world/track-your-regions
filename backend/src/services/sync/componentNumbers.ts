@@ -37,6 +37,8 @@ export interface NumberedLine {
   name: string | null;
   lon: number;
   lat: number;
+  /** The longitude the list gives, where `lon` is the run's reading of it from an old meridian: an item may repeat either (ADR-0360). */
+  publishedLon?: number;
   item: { label: string | null; points: ReadonlyArray<{ lon: number; lat: number }> } | null;
   /** The item was refused for this line, or taken back from it. */
   refused?: boolean;
@@ -55,10 +57,11 @@ interface Rivals {
   doubtful: boolean;
 }
 
-/** Metres from a line to the nearest point the item states; null where it states none. */
+/** Metres from a line, where it stands or where the list gives it, to the nearest point the item states; null where it states none. */
 function metresTo(line: NumberedLine, points: ReadonlyArray<{ lon: number; lat: number }>): number | null {
   if (points.length === 0) return null;
-  return Math.min(...points.map((at) => distanceMeters(line.lon, line.lat, at.lon, at.lat)));
+  return Math.min(...[line.lon, line.publishedLon ?? line.lon]
+    .flatMap(lon => points.map(at => distanceMeters(lon, line.lat, at.lon, at.lat))));
 }
 
 function rivalsOf(own: number, lines: readonly NumberedLine[], names: ReadonlyArray<ReadonlySet<string>>): Rivals {

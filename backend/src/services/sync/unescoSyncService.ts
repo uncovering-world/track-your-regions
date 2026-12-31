@@ -6,11 +6,12 @@
  * API docs: https://data.unesco.org/api/explore/v2.1/console
  */
 
+import { fromGreenwich } from './oldMeridians.js';
 import { writeComponentLines, type ComponentLine, type LineArrival } from './componentLineWriter.js';
 import { componentText } from './componentNames.js';
 import { recordComponentItemsReport, upsertExperienceRecord } from './syncUtils.js';
 import {
-  componentPictures, finishComponentReport, newComponentReport, recordWikidataComponents, resolveSiteComponents,
+  componentPictures, finishComponentReport, listLine, newComponentReport, recordWikidataComponents, resolveSiteComponents,
 } from './unescoComponents.js';
 import { readSiteComponentLines, type WikidataLine } from './unescoWikidataComponents.js';
 import { withOtherArticles } from './unescoArticles.js';
@@ -550,7 +551,7 @@ export type SiteLines =
 /** The lines the run writes for a site, or null where it writes none and the site keeps the lines it holds. */
 export function linesToWrite(siteLines: SiteLines, locations: readonly ParsedLocation[]): readonly ComponentLine[] | null {
   return siteLines.from === 'list'
-    ? locations.map(({ name, externalRef: ref, lon, lat }) => ({ name, ref, lon, lat }))
+    ? locations.map(listLine)
     : siteLines.lines;
 }
 
@@ -750,10 +751,13 @@ export function syncUnescoSites(
     const site = String(record.id_no).trim();
     const silent = silentSites.has(site);
     const read = silent ? wikidataLines?.get(site) ?? null : null;
-    const processed = withStoredReadings(transformRecord(
+    const listed = withStoredReadings(transformRecord(
       record, factsForSite(facts, String(record.id_no), record.name_en), credits, recordsReadAt,
       componentsFromOf(silent, read !== null, storedWikidataSites.has(site)),
     ));
+    const locations = await fromGreenwich(listed.locations);
+    const point = resolveMainPoint(record, locations);
+    const processed = { ...listed, locations, lat: point?.lat ?? null, lon: point?.lon ?? null };
     // The site's Wikidata items (#1248), only from an index Wikidata answered.
     const items = factsAnswered ? siteItems(facts, String(record.id_no), record.name_en) : null;
     const history = statements ? historyOfSite(statements, site) : null;

@@ -385,6 +385,16 @@ export interface ParsedLocation {
   externalRef: string;
   lat: number;
   lon: number;
+  /** Set where the list counts the longitude from an old meridian: `lon` is then the run's reading of it (`oldMeridians.ts`). */
+  oldMeridian?: OldMeridianReading;
+}
+
+/** What a list line's coordinate was, where the run read it from an old national meridian (ADR-0360). */
+export interface OldMeridianReading {
+  /** The meridian the longitude is counted from: "Madrid". */
+  meridian: string;
+  /** The longitude as the list gives it. */
+  publishedLon: number;
 }
 
 // =============================================================================

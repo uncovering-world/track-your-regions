@@ -106,6 +106,16 @@ describe('where a roughly placed component may stand', () => {
     expect(hints.find(h => h.source === 'osm-ref')!.metres).toBeGreaterThan(200);
   });
 
+  it("leaves out an item that repeats the coordinate the list gave before it was read from an old meridian (ADR-0360)", async () => {
+    const { record: gayaneh } = await component('9855-002', 'Church Saint Gayaneh and surrounding buildings', SHARED);
+    await pool.query('UPDATE source_records SET wikidata_items = ARRAY[$2] WHERE id = $1', [gayaneh, OWN_ITEM]);
+    await pool.query("UPDATE source_records SET reported_meridian = 'Madrid', published_longitude = 40.5 WHERE id = $1", [gayaneh]);
+    await pool.query("UPDATE wikidata_claims SET value = jsonb_build_object('latitude', $2::float8, 'longitude', 40.5) WHERE subject = $1", [OWN_ITEM, SHARED.lat]);
+
+    await findPointHints(SITE);
+    expect((await hintsOf(gayaneh)).map(h => h.source)).toEqual(['osm-name', 'osm-ref']);
+  });
+
   it("keeps a State Party's row as a party hint, and the last pass's where its table could not be read (#3110)", async () => {
     const { record: gayaneh } = await component('9855-002', 'Church Saint Gayaneh and surrounding buildings', SHARED);
     const row = {

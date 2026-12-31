@@ -24,7 +24,9 @@
  *   that calls this one.
  *
  * A hint within `COPIED_COORDINATE_M` of the place's coordinate is that
- * coordinate copied, not a measurement, and is left out. The finder's own
+ * coordinate copied, not a measurement, and is left out. So is one at the
+ * coordinate the list gave before the run read it from an old meridian
+ * (ADR-0360): the items of Aldeaquemada's shelters repeat the sea. The finder's own
  * candidates are hints too, and the card reads their coordinates from the
  * proposals, which are serving.
  */
@@ -33,6 +35,7 @@ import { pool } from '../../db/index.js';
 import { MEMBERSHIPS, componentRecordSql, recordAnswererSql } from '../../db/membership.js';
 import { recordRoughSql } from '../../db/placePins.js';
 import { componentRecordAskedSql } from '../../db/readerPredicates.js';
+import { LOCATION_UNCHANGED_METERS } from '@tyr/shared/moves';
 import { COPIED_COORDINATE_M } from './componentItemMatching.js';
 import { VENUE_AMENITIES } from '../dumps/osm/layerSelection.js';
 import type { TableHints } from './componentTables/matchRows.js';
@@ -183,7 +186,11 @@ export async function findPointHints(siteId?: number, tables: TableHints = NO_TA
        -- OpenStreetMap answered too (pointNamesakes.ts) is one namesake.
        SELECT DISTINCT ON (rec.id, hint.source, hint.ref)
               rec.id AS record_id, hint.source, hint.ref, hint.label, hint.at, hint.tags,
-              ST_Distance(hint.at::geography, pl.location::geography) AS metres
+              ST_Distance(hint.at::geography, pl.location::geography) AS metres,
+              rec.published_longitude IS NOT NULL
+                AND ST_DWithin(hint.at::geography,
+                               ST_SetSRID(ST_MakePoint(rec.published_longitude, ST_Y(rec.reported_location)), 4326)::geography,
+                               ${LOCATION_UNCHANGED_METERS}) AS as_published
          FROM ${MEMBERSHIPS} rec
          JOIN experiences pl ON pl.id = rec.experience_id
         CROSS JOIN LATERAL (${hintsSql('$2::jsonb')}) hint
@@ -191,7 +198,7 @@ export async function findPointHints(siteId?: number, tables: TableHints = NO_TA
      )
      INSERT INTO experience_point_hints (record_id, source, ref, label, location, metres, tags)
      SELECT record_id, source, ref, label, at, round(metres)::int, tags FROM found
-      WHERE metres >= ${COPIED_COORDINATE_M}`,
+      WHERE metres >= ${COPIED_COORDINATE_M} AND NOT COALESCE(as_published, false)`,
     [ids, JSON.stringify(tables.hints), tables.unread],
   );
   return { points: ids.length, hints: kept.rowCount ?? 0 };
