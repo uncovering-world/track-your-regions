@@ -17,7 +17,7 @@ import type { UncreditedWork } from './museum/unplacedWorks.js';
 import { upsertExperienceRecord } from './syncUtils.js';
 import { orchestrateSync, getSyncStatus, cancelSync } from './syncOrchestrator.js';
 import type {
-  FilteredEntity, ProcessItemResult, SyncRunContext, SyncServiceConfig,
+  FetchResult, FilteredEntity, ProcessItemResult, SyncRunContext, SyncServiceConfig,
 } from './syncContract.js';
 import type { PlaceGather } from './places/gather.js';
 import { sharedWorksOf } from './places/sharedWorks.js';
@@ -62,6 +62,7 @@ import { articleHoldingsReader } from './museum/articleHoldings.js';
 import { readershipDoorFor } from './readershipDoor.js';
 import { ART_MUSEUM_DOOR, ICONIC_SITELINKS } from './museum/tier1.js';
 import { readsSubset } from './subset/reader.js';
+import { isGone, whyPlacesOut } from './unnamedPlaces.js';
 import { unreadOnSubset, wikidataRunDoor } from './subset/runDoor.js';
 import { placeAddressStep } from './wikidataAddresses.js';
 // Museums use remote Wikimedia URLs, no local image storage
@@ -258,6 +259,7 @@ async function fetchMuseumItems(
   withdrawalSkippedReason: string | null;
   scopedWithdrawalSkippedReason: string | null;
   unread?: Array<{ externalId: string; name: string }>;
+  whyOut: NonNullable<FetchResult<CollectedMuseum>['whyOut']>;
 }> {
   const previousPlacements = await readPreviousPlacements(MUSEUM_SOURCE_ID);
   const recorded = await readRecordedVenues(MUSEUM_SOURCE_ID);
@@ -271,7 +273,7 @@ async function fetchMuseumItems(
   // fails late otherwise starts the next attempt at its first phase. Or the
   // local subset, where the admin switched the source to it (#1460).
   const sparql = await wikidataRunDoor(MUSEUM_SOURCE_ID, progress, () => collectingSparql(progress, refreshCache));
-  const { items, fetched, filtered, refusedContents, unwritten, placedToday, replaced, unplacedWorks } = await collectTier1Museums({
+  const { items, fetched, filtered, refusedContents, unwritten, placedToday, replaced, unplacedWorks, whyOut } = await collectTier1Museums({
     sparql,
     // In the place pass, its works are a share of the pass's one gather of
     // works (#1821); what the venue-side read asks after them goes through this
@@ -367,6 +369,10 @@ async function fetchMuseumItems(
     items, fetchedCount: fetched, filtered, refusedContents, withdrawalSkippedReason, unread,
     // Said on the log row and in the status; applied at those venues alone (`writeUnwrittenVenues`).
     scopedWithdrawalSkippedReason: unwrittenThisRun.skippedReason,
+    // An item that is gone or stands nowhere first, then what the works there lack.
+    whyOut: async (rows) => new Map([
+      ...whyOut, ...[...await whyPlacesOut(rows, readsSubset(sparql))].filter(([, reason]) => isGone(reason)),
+    ]),
   };
 }
 

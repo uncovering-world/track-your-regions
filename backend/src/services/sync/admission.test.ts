@@ -252,7 +252,7 @@ describe('markNotAdmitted', () => {
     // A row refused by name earlier in the same run keeps its rule's reason, and
     // one already holding this code and figures is not written again.
     expect(lastSql()).toContain("m.admission = 'refused' AND m.external_id <> ALL($5::text[])");
-    expect(lastSql()).toContain('(m.admission_code, m.admission_evidence) IS DISTINCT FROM ($3::text, $4::jsonb)');
+    expect(lastSql()).toContain('(m.admission_code, m.admission_evidence) IS DISTINCT FROM (COALESCE($6::jsonb -> m.external_id::text ->> \'code\', $3::text), COALESCE($6::jsonb -> m.external_id::text -> \'evidence\', $4::jsonb))');
   });
 
   it('answers only the rows it refused, not the refusals it gave this run\'s code', async () => {
@@ -275,14 +275,14 @@ describe('markNotAdmitted', () => {
   it('records the code it was given', async () => {
     await markNotAdmitted(2, ['Q19675'], why('not-in-run'), false, 900);
 
-    expect(lastParams()).toEqual([2, ['Q19675'], 'not-in-run', '{}', []]);
+    expect(lastParams()).toEqual([2, ['Q19675'], 'not-in-run', '{}', [], '{}']);
   });
 
   it('leaves a tier the run did not read as it is (#2178)', async () => {
     // The surroundings tier switched off, or a run on the live service: its admitted rows are not refused.
     await markNotAdmitted(4, ['Q12512'], why('not-in-run'), false, 900, 'surroundings');
     expect(lastSql()).toContain("m.tier IS DISTINCT FROM 'surroundings'");
-    expect(lastParams()).toEqual([4, ['Q12512'], 'not-in-run', '{}', []]);
+    expect(lastParams()).toEqual([4, ['Q12512'], 'not-in-run', '{}', [], '{}']);
     // And sweeps every admitted row otherwise.
     await markNotAdmitted(4, ['Q12512'], why('not-in-run'), false, 900);
     expect(lastSql()).not.toContain("<> 'surroundings'");

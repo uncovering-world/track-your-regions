@@ -21,7 +21,7 @@ describe('the kinds a review card names beside its question (#2187)', () => {
   it('names the kinds that hold the place besides the one asked, and keeps a refusal on a line with why', () => {
     expect(otherKindsLines(CATHEDRAL, [7], 'Dormition Cathedral')).toEqual([
       'Also in Places of worship',
-      'Kept out of Monuments & memorials. The last run of its source did not select it.',
+      'Kept out of Monuments & memorials. The last run of its source did not select it, and recorded no reason.',
     ]);
   });
 

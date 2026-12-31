@@ -51,6 +51,14 @@ export interface FilteredEntity {
   standing?: true;
 }
 
+/** A row of the source a run neither admitted nor named, as the table holds it. */
+export interface UnnamedRow {
+  externalId: string;
+  type: string | null;
+  /** Why it stands refused already; null on a row still admitted, or refused with no reason. */
+  refusedFor: AdmissionWhy | null;
+}
+
 /**
  * Name a refusal once in `named`, keyed by its id: the first one named, unless
  * that one stands and this one is news, which a changeset has to keep (#2650).
@@ -126,6 +134,13 @@ export interface FetchResult<T> {
    * reading "no answer" as "gone".
    */
   unread?: Array<{ externalId: string; name: string }>;
+  /**
+   * Why each row the source holds, and the run neither admitted nor named, is
+   * out (#3887). It only words what the sweep decides: a row it gives a reason
+   * for is refused by the sweep alone, under the sweep's own guards, and one it
+   * gives none for is said to be out for no reason the run knows (`not-in-run`).
+   */
+  whyOut?: (rows: readonly UnnamedRow[]) => Promise<ReadonlyMap<string, AdmissionWhy>>;
   /**
    * A tier of the source's admissions this run did not read (#2178): the
    * surroundings tier, whenever the run did not read it (`surroundings.skipped`). The sweep leaves that tier's admitted memberships as they are —

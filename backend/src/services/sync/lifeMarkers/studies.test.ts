@@ -26,17 +26,17 @@ describe('the choice without them', () => {
   const marker = (id: number) => ({ ref: `node/${id}` }) as LifeMarker;
   /** One place of all the markers left: the first. */
   const first = (left: readonly LifeMarker[]): Choice =>
-    ({ chosen: left.slice(0, 1).map(each => ({ marker: each }) as ChosenMarker), standing: [], waiting: 0, photosWaiting: 0, silent: 0 });
+    ({ left: new Map(), chosen: left.slice(0, 1).map(each => ({ marker: each }) as ChosenMarker), standing: [], waiting: 0, photosWaiting: 0, silent: 0 });
   const studies = (...refs: string[]) => async (chosen: readonly ChosenMarker[]) =>
-    new Set(chosen.map(each => each.marker.ref).filter(ref => refs.includes(ref)));
+    new Map(chosen.map(each => each.marker.ref).filter(ref => refs.includes(ref)).map(ref => [ref, ['Franz Kafka']]));
 
   it('chooses the house beside the school, and counts the schools it left out', async () => {
     const choice = await chooseWithoutStudies([marker(1), marker(2), marker(3)], first, studies('node/1', 'node/2'));
     expect(choice.chosen.map(each => each.marker.ref)).toEqual(['node/3']);
-    expect(choice.studied).toBe(2);
+    expect([...choice.studied.keys()]).toEqual(['node/1', 'node/2']);
   });
 
   it('chooses nothing where nothing but schools is left', async () => {
-    expect(await chooseWithoutStudies([marker(1)], first, studies('node/1'))).toMatchObject({ chosen: [], studied: 1 });
+    expect(await chooseWithoutStudies([marker(1)], first, studies('node/1'))).toMatchObject({ chosen: [], studied: new Map([['node/1', ['Franz Kafka']]]) });
   });
 });

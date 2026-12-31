@@ -127,6 +127,20 @@ describe("a run's question about a pin, in the queue", () => {
     });
     expect(queue.pinQuestions?.[0]?.pin_question).toMatchObject({ restated: true });
   });
+
+  it('shows the real reason to a curator who answered over none (#3887)', async () => {
+    const reason = why('no-famous-work', { works: ['Germania'], editions: [10], line: 22 });
+    await pool.query(
+      `UPDATE source_records SET admission_pin_code = 'not-in-run', admission_pin_evidence = '{}',
+              admission_question_code = $2, admission_question_evidence = $3 WHERE id = $1`,
+      [membershipId, reason.code, JSON.stringify(reason.evidence)],
+    );
+    const queue = await getReviewQueue({
+      query: reviewQueueQuerySchema.parse({ q: NAME }),
+      caller: { id: adminId, role: 'admin' } as Express.User,
+    });
+    expect(queue.pinQuestions?.[0]?.pin_question).toMatchObject({ restated: false, askedWhy: reason });
+  });
 });
 
 describe("a curator's answer to it", () => {

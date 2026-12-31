@@ -30,7 +30,7 @@ import {
 import { queryKeys } from '../../api/queryKeys';
 import { formatDateTime } from '../../utils/dateFormat';
 import { displayNameOf } from '../../utils/displayName';
-import { typeLabelFor } from '../../utils/experienceTypes';
+import { kindNoun, typeLabelFor } from '../../utils/experienceTypes';
 import { typesOf, type TypedRow } from '../../utils/typeChoices';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { PlaceKindAdd } from './PlaceKindAdd';
@@ -46,7 +46,7 @@ function standingLine(kind: PlaceKindStanding, markedLives: TypedRow['marked_liv
   switch (kind.state) {
     case 'offered': return `${type}offered`;
     case 'waiting': return `${type}waiting for a curator, on the review page`;
-    case 'refused': return `${type}kept out by its rule: ${admissionLine(kind.why).text.replace(/\.$/, '')}`;
+    case 'refused': return `${type}kept out by its rule: ${admissionLine(kind.why, { kindNoun: kindNoun(kind.kindId) }).text.replace(/\.$/, '')}`;
     case 'kept-out': return `${type}kept out`;
   }
 }

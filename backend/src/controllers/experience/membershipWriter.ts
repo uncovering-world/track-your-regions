@@ -506,17 +506,16 @@ export async function giveRecordToSource(client: PoolClient, lock: LockedExperie
 
 /**
  * Take a record off what a reader sees because another place of its kind is the
- * same place now (ADR-0293 decision 6), with the reason the sweep gives a record
- * its run no longer selects. One a curator pinned keeps the curator's word. Answers
+ * same place now (ADR-0293 decision 6), with why. One a curator pinned keeps the curator's word. Answers
  * the membership taken off, for the caller's log, or undefined where none was offered.
  */
-export async function standDownRecord(client: PoolClient, lock: LockedExperience, key: RecordKey): Promise<ActMembership | undefined> {
+export async function standDownRecord(client: PoolClient, lock: LockedExperience, key: RecordKey, why: AdmissionWhy): Promise<ActMembership | undefined> {
   const { rows } = await client.query(`
       UPDATE ${MEMBERSHIPS} m
-      SET admission = 'refused', admission_code = 'not-in-run', admission_evidence = '{}'::jsonb, updated_at = NOW()
+      SET admission = 'refused', admission_code = $4, admission_evidence = $5::jsonb, updated_at = NOW()
       WHERE m.experience_id = $1 AND m.source_id = $2 AND m.external_id = $3 AND m.admission = 'admitted' AND NOT ${claimedSql('m', 'admission')}
       RETURNING m.id AS membership_id, m.kind_id
-    `, [lock.id, key.sourceId, key.externalId]);
+    `, [lock.id, key.sourceId, key.externalId, why.code, JSON.stringify(why.evidence)]);
   return membershipRead(rows[0]);
 }
 

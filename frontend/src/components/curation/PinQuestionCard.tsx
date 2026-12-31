@@ -119,7 +119,7 @@ function PinSection({ item, membershipId, question, heading, settles, onDone }: 
       {question.answeredVerdict === 'refused' && question.answeredWhy && (
         <Stack sx={{ mb: 1 }}>
           <Typography variant="caption" color="text.secondary">{ruleThenWords(question)}</Typography>
-          <RefusalLine why={question.answeredWhy} name={item.name} />
+          <RefusalLine why={question.answeredWhy} name={item.name} kindId={item.kind_id} />
         </Stack>
       )}
 
@@ -145,7 +145,7 @@ function PinSection({ item, membershipId, question, heading, settles, onDone }: 
           The rule would now admit it to {item.kind_name}.
         </Typography>
       )}
-      {!admits && !question.restated && <RefusalLine why={question.askedWhy} name={item.name} />}
+      {!admits && !question.restated && <RefusalLine why={question.askedWhy} name={item.name} kindId={item.kind_id} />}
 
       <TextField
         size="small"

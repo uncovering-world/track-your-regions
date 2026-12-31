@@ -8,18 +8,18 @@
  * may make, in what order, and what the changeset says about them.
  */
 
-import { why } from '@tyr/shared/admission';
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import type { ChangeRecord } from './changeRecorder.js';
-import { type Refusal, admissionSweepSkipReason, markNotAdmitted, restoreAdmission } from './admission.js';
+import { type Refusal, admissionSweepSkipReason, markNotAdmitted, restoreAdmission, unnamedRows } from './admission.js';
 import { asksAgain, pinnedRows, stillAsks, writePinQuestions, type PinnedRow, type PinQuestion, type RunView } from './pinQuestion.js';
-import type { SyncServiceConfig } from './syncContract.js';
+import type { FetchResult, SyncServiceConfig } from './syncContract.js';
 import type { PinTally, SyncProgress } from './types.js';
+import { whyLine } from './whyLine.js';
 
 /**
- * Why a row the run simply did not admit is out, as opposed to one it named and
- * turned down (#2650): no rule ran on it, so there is nothing to quote but that
- * nothing this run selected placed anything here. The run's changeset says so
- * in words.
+ * Why a row is out that the run said nothing of and could give no reason for
+ * (#2650, #3887): its source could not be asked, as for a marker whose words
+ * went unread, or asking it failed. The run's changeset says so in words.
  */
 const NOT_IN_RUN = why('not-in-run');
 const NOT_ADMITTED_REASON =
@@ -40,10 +40,28 @@ export interface SweepOutcome {
   swept: boolean;
   /** Why it did not, where a guard refused it. Null both when it ran and when it does not apply. */
   skipReason: string | null;
+  /** Why each row the run did not name is out, by external id, where the run knows. */
+  reasons: ReadonlyMap<string, AdmissionWhy>;
 }
 
+const NO_REASONS: ReadonlyMap<string, AdmissionWhy> = new Map();
+
 /** The sweep does not apply to this source at all: nothing skipped, nothing decided. */
-const NO_SWEEP: SweepOutcome = { swept: false, skipReason: null };
+const NO_SWEEP: SweepOutcome = { swept: false, skipReason: null, reasons: NO_REASONS };
+
+/** What the run knows of why each row it did not name is out. A question that fails costs the words, never the sweep. */
+async function reasonsFor<T>(
+  config: SyncServiceConfig<T>, whyOut: FetchResult<T>['whyOut'], except: readonly string[],
+): Promise<ReadonlyMap<string, AdmissionWhy>> {
+  if (!whyOut) return NO_REASONS;
+  try {
+    const rows = await unnamedRows(config.sourceId, except);
+    return rows.length ? await whyOut(rows) : NO_REASONS;
+  } catch (error) {
+    console.error('%s Why the rows it did not name are out could not be read:', config.logPrefix, error);
+    return NO_REASONS;
+  }
+}
 
 /**
  * Restore, then sweep — the second half of admission, for a source that
@@ -64,6 +82,7 @@ export async function applyAdmissionSweep<T>(
   spareTier?: 'surroundings',
   /** The rows the run named and refused (`markRefused`), whose codes are their rules'. */
   named: readonly string[] = [],
+  whyOut?: FetchResult<T>['whyOut'],
 ): Promise<SweepOutcome> {
   if (!config.recomputesMembership || progress.logId === null) return NO_SWEEP;
 
@@ -78,14 +97,17 @@ export async function applyAdmissionSweep<T>(
     admittedCount: admittedExternalIds.length,
     previousAdmittedCount,
   });
-  if (skipReason !== null) return { swept: false, skipReason };
+  if (skipReason !== null) return { swept: false, skipReason, reasons: NO_REASONS };
 
   // A row the run could not read is not one it stopped admitting (`FetchResult.unread`).
+  const spared = [...admittedExternalIds, ...unread];
+  const reasons = await reasonsFor(config, whyOut, [...spared, ...named]);
   const swept = await markNotAdmitted(
-    config.sourceId, [...admittedExternalIds, ...unread], NOT_IN_RUN, progress.dryRun, progress.logId, spareTier, named,
+    config.sourceId, spared, NOT_IN_RUN, progress.dryRun, progress.logId, spareTier, named, reasons,
   );
   for (const row of swept) {
     progress.filtered++;
+    const reason = reasons.get(row.externalId);
     changes.push({
       syncLogId: progress.logId,
       experienceId: row.id,
@@ -95,10 +117,10 @@ export async function applyAdmissionSweep<T>(
       changedFields: null,
       contents: null,
       significance: null,
-      error: NOT_ADMITTED_REASON,
+      error: reason ? whyLine(reason) : NOT_ADMITTED_REASON,
     });
   }
-  return { swept: true, skipReason: null };
+  return { swept: true, skipReason: null, reasons };
 }
 
 /**
@@ -118,7 +140,7 @@ function runViewOf(
     if (admitted.has(pin.externalId)) return { verdict: 'admitted', why: null };
     const reason = refused.get(pin.externalId);
     if (reason !== undefined) return { verdict: 'refused', why: reason };
-    return sweep.swept ? { verdict: 'refused', why: NOT_IN_RUN } : null;
+    return sweep.swept ? { verdict: 'refused', why: sweep.reasons.get(pin.externalId) ?? NOT_IN_RUN } : null;
   };
 }
 
@@ -132,7 +154,7 @@ function runViewOf(
  */
 function whatTheRunSays(pin: PinnedRow, now: RunView, askAll: boolean): keyof PinTally {
   if (now.verdict === pin.answer) return 'agreed';
-  if (stillAsks(pin.question, now)) return 'waiting';
+  if (stillAsks(pin, now)) return 'waiting';
   const answered = pin.answeredVerdict === null ? null : { verdict: pin.answeredVerdict, why: pin.answeredWhy };
   return askAll || asksAgain({ answer: pin.answer, answered }, now) ? 'asked' : 'standing';
 }

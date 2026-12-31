@@ -30,10 +30,11 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { curatorKeepsApart } from '../../db/keptApart.js';
 import { holdPairingShared, lockTwoExperiences } from '../../db/experienceWriter.js';
-import { MEMBERSHIPS } from '../../db/membership.js';
+import { admissionPinnedSql, MEMBERSHIPS, membershipAdmittedSql } from '../../db/membership.js';
 import { shareViewTrees } from '../../db/regionWriter.js';
 import { foldVisits } from '../../db/visitWriter.js';
 import { markersOfHouse, type House, type JoinMarkers, type LifePlace } from '../../services/sync/lifeMarkers/houses.js';
+import { besideTheirPlace } from '../../services/sync/lifeMarkers/whyOut.js';
 import { giveRecordToSource, standDownRecord } from './membershipWriter.js';
 import { mergePlaces } from './placeMerge.js';
 
@@ -92,18 +93,24 @@ const recordOfHouse = (house: House) => ({ sourceId: LIFE_HOMES_SOURCE_ID, exter
  * logged as the run's act. Neither where a curator has set the two apart since
  * the run read its markers: no later run takes the visits off the house again.
  */
-const standBehind = (marker: LifePlace, houseId: number, syncLogId: number | null): Promise<Joining> => inTransaction(async (client) => {
+const standBehind = (marker: LifePlace, house: House, houseId: number, syncLogId: number | null): Promise<Joining> => inTransaction(async (client) => {
   const locked = await lockTwoExperiences(client, marker.placeId, houseId);
   if (!locked) return 'joined';
   if (await curatorKeepsApart(client, marker.placeId, houseId)) return 'apart';
-  const membership = await standDownRecord(client, locked.get(marker.placeId)!.lock, recordOf(marker));
+  // The run writes the house after this, so only a curator's own refusal keeps it out.
+  const { rows: [known] } = await client.query<{ name: string; offered: boolean }>(
+    `SELECT e.name, COALESCE(NOT bool_or(${admissionPinnedSql('m')} AND NOT ${membershipAdmittedSql('m')}), true) AS offered
+       FROM experiences e LEFT JOIN source_records m ON m.experience_id = e.id AND m.source_id = $2 AND m.external_id = $3
+      WHERE e.id = $1 GROUP BY e.id`, [houseId, LIFE_HOMES_SOURCE_ID, house.externalId],
+  );
+  const membership = await standDownRecord(client, locked.get(marker.placeId)!.lock, recordOf(marker),
+    besideTheirPlace(marker, { ...house, ref: house.externalId }, known));
   // Taken off, or answered by a curator, since the run read it.
   if (!membership) return 'joined';
   await foldVisits(client, marker.placeId, houseId);
-  const { rows: [house] } = await client.query<{ name: string }>('SELECT name FROM experiences WHERE id = $1', [houseId]);
   await logCurationAct(client, {
     action: 'admission_changed', curatorId: null, syncLogId, experienceId: marker.placeId, membership,
-    details: { systemNote: `It stands at ${house.name}, which is in the list instead` },
+    details: { systemNote: `It stands at ${known.name}, which is ${known.offered ? 'in the list instead' : 'kept out of the list'}` },
   });
   return 'joined';
 });
@@ -130,7 +137,7 @@ async function joinOne(house: House, marker: LifePlace, syncLogId: number | null
     return refusal ? 'waiting' : 'joined';
   }
   // A curator's own word on the marker stands beside the house.
-  return marker.admitted && !marker.pinned ? standBehind(marker, place.id, syncLogId) : 'joined';
+  return marker.admitted && !marker.pinned ? standBehind(marker, house, place.id, syncLogId) : 'joined';
 }
 
 /**

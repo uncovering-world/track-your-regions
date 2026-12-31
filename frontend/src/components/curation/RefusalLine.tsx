@@ -10,10 +10,11 @@
 import { Box, Stack, Typography } from '@mui/material';
 import type { AdmissionWhy } from '@tyr/shared/admission';
 import { admissionHelp, admissionLine, type KeptOutBy } from './admissionWords';
+import { kindNoun } from '../../utils/experienceTypes';
 import { WorksPreview, type CountedWork } from './WorksPreview';
 import { HelpHint } from './HelpHint';
 
-export function RefusalLine({ why, keptOut, works, held, name, inCell = false }: {
+export function RefusalLine({ why, keptOut, works, held, name, kindId, inCell = false }: {
   /** Why the rule refused it, or a curator's code; null where no run has recorded it yet. */
   why: AdmissionWhy | null | undefined;
   /** A curator's refusal standing on it, with the reason they gave: worded as theirs, never as a rule's. */
@@ -23,10 +24,12 @@ export function RefusalLine({ why, keptOut, works, held, name, inCell = false }:
   held?: number | null;
   /** The object's own name, so a note that opens by naming it need not repeat the heading. */
   name?: string;
+  /** The kind it is out of, for a line that names what its places are ("a bridge"). */
+  kindId?: number | null;
   /** Whether it stands in a table's cell, which spaces it, rather than above what follows. */
   inCell?: boolean;
 }) {
-  const { text, highlight, worksTotal, namedWork } = admissionLine(why, { keptOut, name });
+  const { text, highlight, worksTotal, namedWork } = admissionLine(why, { keptOut, name, kindNoun: kindNoun(kindId) });
   const at = highlight ? text.indexOf(highlight) : -1;
 
   return (

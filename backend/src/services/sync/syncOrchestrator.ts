@@ -409,7 +409,7 @@ async function runSource<T>(
 
     const sweep = await applyAdmissionSweep(
       config, progress, seenExternalIds, previousAdmittedCount, changes, unread, fetched.spareTier,
-      (filtered ?? []).map((entity) => entity.externalId),
+      (filtered ?? []).map((entity) => entity.externalId), fetched.whyOut,
     );
     skipped.admissionSweep = sweep.skipReason;
     await leaveCastVisits(dryRun, filtered, fetched.handOvers);

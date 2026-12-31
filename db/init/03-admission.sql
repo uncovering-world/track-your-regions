@@ -48,7 +48,8 @@ ALTER TABLE source_records ADD CONSTRAINT source_records_admission_code_check CH
     'works-unseen', 'editorial', 'no-row', 'natural-history', 'not-archaeology-museum',
     'antiquities-department', 'below-line', 'held-part', 'in-use-today', 'living-place',
     'no-ruin', 'retreat-center', 'tower-not-worship', 'street-art-kind', 'street-art-unmarked',
-    'held-work', 'named-by-category', 'osm-site', 'famous-life', 'not-in-run', 'curator',
+    'held-work', 'named-by-category', 'osm-site', 'famous-life', 'no-famous-work', 'work-shown-elsewhere',
+    'work-held-widely', 'only-studied', 'no-part-of-life', 'beside-their-place', 'gone-from-source', 'not-in-run', 'curator',
     'no-longer-listed', 'nothing-to-see'));
 ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_admission_pin_code_check;
 ALTER TABLE source_records ADD CONSTRAINT source_records_admission_pin_code_check CHECK (
@@ -64,7 +65,8 @@ ALTER TABLE source_records ADD CONSTRAINT source_records_admission_pin_code_chec
     'works-unseen', 'editorial', 'no-row', 'natural-history', 'not-archaeology-museum',
     'antiquities-department', 'below-line', 'held-part', 'in-use-today', 'living-place',
     'no-ruin', 'retreat-center', 'tower-not-worship', 'street-art-kind', 'street-art-unmarked',
-    'held-work', 'named-by-category', 'osm-site', 'famous-life', 'not-in-run', 'curator',
+    'held-work', 'named-by-category', 'osm-site', 'famous-life', 'no-famous-work', 'work-shown-elsewhere',
+    'work-held-widely', 'only-studied', 'no-part-of-life', 'beside-their-place', 'gone-from-source', 'not-in-run', 'curator',
     'no-longer-listed', 'nothing-to-see'));
 ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_admission_question_code_check;
 ALTER TABLE source_records ADD CONSTRAINT source_records_admission_question_code_check CHECK (
@@ -80,7 +82,8 @@ ALTER TABLE source_records ADD CONSTRAINT source_records_admission_question_code
     'works-unseen', 'editorial', 'no-row', 'natural-history', 'not-archaeology-museum',
     'antiquities-department', 'below-line', 'held-part', 'in-use-today', 'living-place',
     'no-ruin', 'retreat-center', 'tower-not-worship', 'street-art-kind', 'street-art-unmarked',
-    'held-work', 'named-by-category', 'osm-site', 'famous-life', 'not-in-run', 'curator',
+    'held-work', 'named-by-category', 'osm-site', 'famous-life', 'no-famous-work', 'work-shown-elsewhere',
+    'work-held-widely', 'only-studied', 'no-part-of-life', 'beside-their-place', 'gone-from-source', 'not-in-run', 'curator',
     'no-longer-listed', 'nothing-to-see'));
 ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_admission_evidence_check;
 ALTER TABLE source_records ADD CONSTRAINT source_records_admission_evidence_check CHECK (

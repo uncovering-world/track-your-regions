@@ -18,6 +18,7 @@ import { useQuery } from '@tanstack/react-query';
 import { fetchPlaceKinds, type PlaceKindStanding } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import { admissionLine } from './admissionWords';
+import { kindNoun } from '../../utils/experienceTypes';
 
 const QUIET = { fontSize: 13, lineHeight: 1.45, color: 'text.secondary' } as const;
 
@@ -32,7 +33,7 @@ const CURATORS_WORDS = 'Kept out by ';
 /** A kind that kept the place out, by its rule or a curator's no, with why. */
 export function keptOutWords(kind: PlaceKindStanding, name: string): string {
   const keptOut = kind.state === 'kept-out' ? { reasonCode: kind.answerReasonCode } : null;
-  const why = admissionLine(kind.why, { keptOut, name }).text;
+  const why = admissionLine(kind.why, { keptOut, name, kindNoun: kindNoun(kind.kindId) }).text;
   // A curator's no is already worded as theirs ("Kept out by a curator: …"): the kind goes inside it.
   if (why.startsWith(CURATORS_WORDS)) return `Kept out of ${kind.kindName} by ${why.slice(CURATORS_WORDS.length)}`;
   // A rule's line is a sentence of its own, often opening with a name ("Wikidata gives it no class…"): kept whole.

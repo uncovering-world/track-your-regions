@@ -29,8 +29,9 @@
  *   3. `markNotAdmitted` — the sweep, for a source that recomputes its whole
  *      membership each run. Guarded, because "not in the admitted set" is the
  *      ambiguous kind of statement again: a broken SPARQL day must not blank a
- *      catalogue. It also writes its code on every refused row the run did not
- *      name, so each refusal the source holds carries this run's reason.
+ *      catalogue. It also writes a reason on every refused row the run did not
+ *      name (`FetchResult.whyOut`), so each refusal the source holds carries
+ *      this run's.
  * Steps 2 and 3 are order-independent: restore matches `admission = 'refused'
  * AND external_id = ANY(seen)` and the sweep matches rows whose `external_id
  * <> ALL(seen)`, so the two can never see the same row whichever runs first.
@@ -60,6 +61,7 @@ import { logCurationActs } from '../../db/curationLogWriter.js';
 import { lockPlacesOfRecords } from '../../db/experienceWriter.js';
 import { MEMBERSHIPS, admissionPinnedSql, kindRecordSql, sourcePlacesSql } from '../../db/membership.js';
 import { claimedSql } from '../../db/claims.js';
+import type { UnnamedRow } from './syncContract.js';
 
 // The pin is the membership's since #822 and is spelled in db/membership.ts,
 // where every reader of it can reach it; re-exported here so the writers and
@@ -462,14 +464,36 @@ export async function restoreAdmission(
 }
 
 /**
+ * The rows of the source a run neither admitted, left unread nor named
+ * (`except`), a curator's pinned ones among them: what `FetchResult.whyOut` is
+ * asked about.
+ */
+export async function unnamedRows(sourceId: number, except: readonly string[]): Promise<UnnamedRow[]> {
+  const { rows } = await pool.query<{ external_id: string; type: string | null; admission: string; admission_code: AdmissionWhy['code'] | null; admission_evidence: AdmissionWhy['evidence'] | null }>(
+    `SELECT m.external_id, m.type, m.admission, m.admission_code, m.admission_evidence
+       FROM ${SOURCE_MEMBERSHIPS}
+      WHERE m.source_id = $1 AND e.is_manual = FALSE AND m.external_id <> ALL($2::text[])
+      ORDER BY m.external_id`,
+    [sourceId, [...except]],
+  );
+  return rows.map((row) => ({
+    externalId: row.external_id,
+    type: row.type,
+    refusedFor: row.admission === 'refused' && row.admission_code !== null
+      ? { code: row.admission_code, evidence: row.admission_evidence ?? {} } : null,
+  }));
+}
+
+/**
  * The sweep: refuse every row the source still admits that this run did not,
- * and write the same code on every refused row the run did not name (#2650).
+ * and write why on every refused row the run did not name (#2650).
  *
  * The sweep is what holds every refusal of the source to this run's reason:
  * a row the run named keeps the code its rule gave (`named`, written by
- * `markRefused` before), and one it neither admitted nor named is out because
- * nothing this run selected placed it (`not-in-run`) — whatever an earlier run
- * wrote there, or nothing, as on a row refused before the reasons were codes.
+ * `markRefused` before), and one it neither admitted nor named gets the reason
+ * the run knows for it (`reasons`, by external id), or `reason` where it knows
+ * none, whatever an earlier run wrote there: an earlier reason is kept only by
+ * the run saying it still holds (`unnamedPlaces.ts`).
  * A row that stays refused changes nothing else: no act is logged, and only
  * the rows the run had admitted are answered, for the changeset.
  *
@@ -486,6 +510,7 @@ export async function markNotAdmitted(
   syncLogId: number | null,
   spareTier?: 'surroundings',
   named: readonly string[] = [],
+  reasons: ReadonlyMap<string, AdmissionWhy> = new Map(),
 ): Promise<AdmissionRow[]> {
   if (admittedExternalIds.length === 0) return [];
 
@@ -494,13 +519,16 @@ export async function markNotAdmitted(
   // admitted, nor a reason for what it refused. The one value is a literal of
   // this module's, never input.
   const spared = spareTier === 'surroundings' ? "\n      AND m.tier IS DISTINCT FROM 'surroundings'" : '';
+  const reasonOf = '$6::jsonb -> m.external_id::text';
+  const code = `COALESCE(${reasonOf} ->> 'code', $3::text)`;
+  const evidence = `COALESCE(${reasonOf} -> 'evidence', $4::jsonb)`;
   const predicate = `m.source_id = $1
       AND ${UNPROTECTED}
       AND m.external_id <> ALL($2::text[])${spared}
       AND (m.admission = 'admitted'
            OR (m.admission = 'refused' AND m.external_id <> ALL($5::text[])
-               AND (m.admission_code, m.admission_evidence) IS DISTINCT FROM ($3::text, $4::jsonb)))`;
-  const params = [sourceId, admittedExternalIds, reason.code, JSON.stringify(reason.evidence), [...named]];
+               AND (m.admission_code, m.admission_evidence) IS DISTINCT FROM (${code}, ${evidence})))`;
+  const params = [sourceId, admittedExternalIds, reason.code, JSON.stringify(reason.evidence), [...named], JSON.stringify(Object.fromEntries(reasons))];
 
   if (dryRun) {
     const preview = await pool.query(
@@ -512,7 +540,7 @@ export async function markNotAdmitted(
     `SELECT e.id FROM ${SOURCE_MEMBERSHIPS} WHERE ${predicate}`,
     `${lockedBefore(SOURCE_MEMBERSHIPS, predicate)}
      UPDATE ${MEMBERSHIPS} m
-        SET admission = 'refused', admission_code = $3::text, admission_evidence = $4::jsonb, updated_at = NOW()
+        SET admission = 'refused', admission_code = ${code}, admission_evidence = ${evidence}, updated_at = NOW()
        FROM experiences e, old
       WHERE e.id = m.experience_id AND old.id = m.id
         AND ${predicate}

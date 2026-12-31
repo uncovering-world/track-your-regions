@@ -67,7 +67,7 @@
  * like, and what the run says at the end, are `proposal.ts`.
  */
 
-import { why } from '@tyr/shared/admission';
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { diffPlacements, type PlacementDiff } from '../museum/placementDiff.js';
 import { museumRule } from '../museum/venueTest.js';
 import { applyFolds, survivorOf } from '../museum/venueGraph.js';
@@ -109,6 +109,7 @@ import {
   rowsOf,
 } from './museums.js';
 import { museumNature } from './museumTest.js';
+import { whyMuseumsOut } from './unnamedMuseums.js';
 // The verdict over one candidate and over a whole pass, with the row a museum
 // becomes: everything that is decided once the fetching is done
 // (`museumVerdict.ts`, split out at this file's own seam).
@@ -159,6 +160,8 @@ export interface CollectedArchaeology {
    */
   fetched: number;
   filtered: FilteredEntity[];
+  /** Why each of these museums the run did not name is out (`unnamedMuseums.ts`). */
+  whyMuseumsOut: (qids: readonly string[]) => Promise<ReadonlyMap<string, AdmissionWhy>>;
   /**
    * The objects the admitted museums hold that the find rule refused — an
    * exhibition, a painting, a diamond — each with its classes (#890).
@@ -696,6 +699,18 @@ export async function collectArchaeology(
       ...side.refused.map((refusal) => refusal.qid),
     ]).size,
     filtered: union.filtered,
+    whyMuseumsOut: (qids) => whyMuseumsOut(run, qids, {
+      factsOf: async (unnamed) => {
+        const [theirClasses, theirCategories, theirMap] = [
+          await readClasses(run, [...unnamed.keys()], works.graph), await readCategories(run, deps.categories, unnamed),
+          await readMuseumMap(run, deps.osm, [...unnamed.keys()]),
+        ];
+        return (qid) => factsOf(qid, unnamed, theirClasses, theirCategories, theirMap);
+      },
+      articleLost: (qid) => members.fetched.has(qid) && !members.judged.has(qid),
+      natureOf: (facts) => museumNature(facts, trees),
+      line: deps.line,
+    }),
     // What the find rule refused, and what it kept that the run still writes
     // nowhere — a find whose statements resolve to no admitted museum, or one
     // nobody can see — each with its reason; never a row this run writes, the

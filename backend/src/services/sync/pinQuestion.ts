@@ -23,11 +23,12 @@
  * the class or the container it was read as. A count that ticks is not a new
  * reason, and neither is a reworded rule or a bar that drifted (#2430): the
  * Aqua Claudia, put back on 2 Nov, was asked about again on 10 Nov only because
- * the bars' list in its reason grew. A pin that records no code (one answered
+ * the bars' list in its reason grew. `not-in-run`, which gives no reason, asks nothing of a
+ * pin answered over one, nor the other way about (`saysTheSame`, #3887). A pin that records no code (one answered
  * before the codes) is not asked about for its reason, only for its verdict.
  */
 
-import { sameQuestion, type AdmissionWhy } from '@tyr/shared/admission';
+import { sameQuestion, saysTheSame, type AdmissionWhy } from '@tyr/shared/admission';
 import type { Admission } from '@tyr/shared/lifecycle';
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS, admissionPinnedSql, sourcePlacesSql } from '../../db/membership.js';
@@ -52,7 +53,7 @@ export function asksAgain(pin: PinnedView, now: RunView): boolean {
   if (pin.answered === null || now.verdict === pin.answer) return false;
   // The run disagrees with the curator: asked unless it says what was answered.
   if (now.verdict !== pin.answered.verdict) return true;
-  return now.verdict === 'refused' && pin.answered.why !== null && !sameQuestion(now.why, pin.answered.why);
+  return now.verdict === 'refused' && pin.answered.why !== null && !saysTheSame(now.why, pin.answered.why);
 }
 
 /** A pinned membership of the source, as a run compares it with its own view (#1367). */
@@ -73,13 +74,17 @@ export interface PinnedRow {
 
 /**
  * Whether the run still says the question standing on a pin (#1370): the
- * same verdict, the same reason as `sameQuestion` compares one. Such a question stays
+ * same verdict, the same reason as `saysTheSame` compares one. Such a question stays
  * even where `asksAgain` would not raise it — one a run started to ask again
  * put in the words the curator answered — while one the run has moved off
- * closes as before.
+ * closes as before. A question that gave no reason closes too when the run is
+ * back at the reason the curator answered over (`answeredWhy`).
  */
-export function stillAsks(question: RunView | null, now: RunView): boolean {
-  return question !== null && question.verdict === now.verdict && sameQuestion(question.why, now.why);
+export function stillAsks({ question, answeredWhy }: Pick<PinnedRow, 'question' | 'answeredWhy'>, now: RunView): boolean {
+  if (question === null || question.verdict !== now.verdict) return false;
+  // A run that could not tell has moved off nothing.
+  if (now.why?.code === 'not-in-run' || sameQuestion(now.why, question.why)) return true;
+  return question.why?.code === 'not-in-run' && !sameQuestion(now.why, answeredWhy);
 }
 
 /**
@@ -125,6 +130,14 @@ export interface PinQuestion {
 }
 
 /**
+ * The reason a question is kept in: a run that could not tell leaves the one standing, so a
+ * question an admin had asked in the answered words is still known for that when the reason returns.
+ */
+function questionWhy({ verdict, why, read }: PinQuestion): AdmissionWhy | null {
+  return why?.code === 'not-in-run' && stillAsks(read, { verdict, why }) ? read.question?.why ?? why : why;
+}
+
+/**
  * Ask about the pins this run disagrees with, and close the questions on the
  * pins it no longer disagrees with (#1367). The row's admission is left as the
  * curator left it; what the run says is written beside it, for the review
@@ -144,6 +157,7 @@ export async function writePinQuestions(
 ): Promise<void> {
   if (dryRun) return;
   if (asked.length > 0) {
+    const reasons = asked.map(questionWhy);
     await pool.query(
       `UPDATE ${MEMBERSHIPS} m
           SET admission_questioned_at = CASE WHEN v.standing THEN m.admission_questioned_at ELSE NOW() END,
@@ -162,11 +176,11 @@ export async function writePinQuestions(
           AND m.admission_pin_code IS NOT DISTINCT FROM v.pin_code
           AND m.admission_pin_evidence IS NOT DISTINCT FROM v.pin_evidence`,
       [
-        asked.map((q) => q.membershipId), asked.map((q) => q.verdict), asked.map((q) => q.why?.code ?? null), syncLogId,
+        asked.map((q) => q.membershipId), asked.map((q) => q.verdict), reasons.map((reason) => reason?.code ?? null), syncLogId,
         asked.map((q) => q.read.answer), asked.map((q) => q.read.answeredVerdict), asked.map((q) => q.read.answeredWhy?.code ?? null),
         asked.map((q) => (q.read.answeredWhy ? JSON.stringify(q.read.answeredWhy.evidence) : null)),
-        asked.map((q) => (q.why ? JSON.stringify(q.why.evidence) : null)),
-        asked.map((q) => stillAsks(q.read.question, q)),
+        reasons.map((reason) => (reason ? JSON.stringify(reason.evidence) : null)),
+        asked.map((q) => stillAsks(q.read, q)),
       ],
     );
   }

@@ -52,6 +52,7 @@ import { readHandOvers } from './handOvers.js';
 import { articleHoldingsReader } from './museum/articleHoldings.js';
 import { readershipDoorFor } from './readershipDoor.js';
 import { readsSubset } from './subset/reader.js';
+import { whyPlacesOut } from './unnamedPlaces.js';
 import { unreadOnSubset, wikidataRunDoor } from './subset/runDoor.js';
 import { shareOf, type PlaceGather } from './places/gather.js';
 import { sharedWorksOf } from './places/sharedWorks.js';
@@ -345,7 +346,8 @@ async function fetchWorshipItems(
   const { sparql: placesDoor } = await gather(progress);
   await addresses.read(items.map(({ qid, lon, lat }) => ({ item: qid, lon, lat })), readsSubset(sparql), progress);
   const unread = readsSubset(sparql) || readsSubset(placesDoor) ? await unreadOnSubset(WORSHIP_SOURCE_ID) : undefined;
-  return { items, fetchedCount: fetched, filtered, typeVocabulary: WORDS, refusedContents, withdrawalSkippedReason, unread, ...(spareTier ? { spareTier } : {}) };
+  return { items, fetchedCount: fetched, filtered, typeVocabulary: WORDS, refusedContents, withdrawalSkippedReason, unread, ...(spareTier ? { spareTier } : {}),
+    whyOut: (rows) => whyPlacesOut(rows, readsSubset(placesDoor), WORSHIP_SURROUNDINGS.classesOf(trees)) };
 }
 
 // =============================================================================

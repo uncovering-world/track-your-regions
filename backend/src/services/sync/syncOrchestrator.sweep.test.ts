@@ -46,6 +46,7 @@ vi.mock('./admission.js', () => ({
   filePutBackTypes: vi.fn().mockResolvedValue([]),
   restoreAdmission: vi.fn().mockResolvedValue([]),
   markNotAdmitted: vi.fn().mockResolvedValue([]),
+  unnamedRows: vi.fn().mockResolvedValue([]),
 }));
 
 vi.mock('./missingDetection.js', () => ({
@@ -65,7 +66,9 @@ import {
 import {
   admissionSweepSkipReason, countAdmitted, markRefused, restoreAdmission,
   markNotAdmitted,
+  unnamedRows,
 } from './admission.js';
+import { why } from '@tyr/shared/admission';
 import {
   TEST_SOURCE_ID, processed, makeConfig, resetOrchestratorMocks, restoreOrchestratorTimers,
 } from './syncOrchestrator.fixtures.js';
@@ -194,8 +197,36 @@ describe('orchestrateSync changeset recording', () => {
     await orchestrateSync(makeConfig({ recomputesMembership: true }), 1);
 
     expect(markNotAdmitted).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, ['1', '2'], { code: 'not-in-run', evidence: {} }, false, 42, undefined, [],
+      TEST_SOURCE_ID, ['1', '2'], { code: 'not-in-run', evidence: {} }, false, 42, undefined, [], new Map()
     );
+  });
+
+  it('writes why each row it did not name is out, and says it in the changeset (#3887)', async () => {
+    const row = { externalId: 'Q658725', type: null, refusedFor: null };
+    vi.mocked(unnamedRows).mockResolvedValueOnce([row]);
+    vi.mocked(markNotAdmitted).mockResolvedValueOnce([{ id: 5, externalId: 'Q658725', name: 'State Art Gallery in Karlsruhe' }]);
+    const reasons = new Map([['Q658725', why('no-famous-work', { works: [], editions: [], line: 22 })]]);
+    const whyOut = vi.fn().mockResolvedValue(reasons);
+    await orchestrateSync(makeConfig({
+      recomputesMembership: true, fetchItems: vi.fn().mockResolvedValue({ items: [{ id: '1', name: 'Item 1' }, { id: '2', name: 'Item 2' }], fetchedCount: 2, whyOut }),
+    }), 1);
+
+    expect(whyOut).toHaveBeenCalledWith([row]);
+    expect(vi.mocked(markNotAdmitted).mock.lastCall?.[7]).toBe(reasons);
+    const written = vi.mocked(recordSyncChanges).mock.calls.flatMap(([changes]) => [...changes]);
+    expect(written.find((change) => change.externalId === 'Q658725')?.error).toContain('no-famous-work');
+  });
+
+  it('sweeps all the same where the reasons could not be read: they cost the words alone (#3887)', async () => {
+    vi.mocked(unnamedRows).mockResolvedValueOnce([{ externalId: 'Q658725', type: null, refusedFor: null }]);
+    await orchestrateSync(makeConfig({
+      recomputesMembership: true,
+      fetchItems: vi.fn().mockResolvedValue({
+        items: [{ id: '1', name: 'Item 1' }, { id: '2', name: 'Item 2' }], fetchedCount: 2, whyOut: vi.fn().mockRejectedValue(new Error('no copy')),
+      }),
+    }), 1);
+
+    expect(markNotAdmitted).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2'], { code: 'not-in-run', evidence: {} }, false, 42, undefined, [], new Map());
   });
 
   it('still restores, but does not sweep, when a guard refuses', async () => {
@@ -283,7 +314,7 @@ describe('orchestrateSync changeset recording', () => {
     }), 1);
 
     expect(flagMissingExperiences).toHaveBeenCalledWith(TEST_SOURCE_ID, 42, false, ['1', '2', 'Q9']);
-    expect(markNotAdmitted).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2', 'Q9'], { code: 'not-in-run', evidence: {} }, false, 42, undefined, []);
+    expect(markNotAdmitted).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2', 'Q9'], { code: 'not-in-run', evidence: {} }, false, 42, undefined, [], new Map());
     expect(restoreAdmission).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2'], false);
   });
 
@@ -298,7 +329,7 @@ describe('orchestrateSync changeset recording', () => {
       }),
     }), 1);
 
-    expect(markNotAdmitted).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2'], { code: 'not-in-run', evidence: {} }, false, 42, 'surroundings', []);
+    expect(markNotAdmitted).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2'], { code: 'not-in-run', evidence: {} }, false, 42, 'surroundings', [], new Map());
     // And the floor's denominator leaves the tier out, so a surroundings-tier majority cannot skip the world tier's sweep.
     expect(countAdmitted).toHaveBeenCalledWith(TEST_SOURCE_ID, 'surroundings');
   });
@@ -320,6 +351,23 @@ describe('orchestrateSync changeset recording', () => {
     }), 1);
 
     expect(writePinQuestions).toHaveBeenCalledWith([], [], expect.anything(), false);
+  });
+
+  it('puts to a pin the reason the run knows for a row it did not name (#3887)', async () => {
+    const studied = why('only-studied', { people: ['Stefan Zweig'] });
+    vi.mocked(pinnedRows).mockResolvedValueOnce([{
+      id: 9, externalId: 'Q9', name: 'A school in Vienna', membershipId: 90,
+      answer: 'admitted', answeredVerdict: 'refused', answeredWhy: why('no-class'), question: null, tier: null,
+    }]);
+    vi.mocked(unnamedRows).mockResolvedValueOnce([{ externalId: 'Q9', type: null, refusedFor: null }]);
+    await orchestrateSync(makeConfig({
+      recomputesMembership: true,
+      fetchItems: vi.fn().mockResolvedValue({
+        items: [{ id: '1', name: 'Item 1' }, { id: '2', name: 'Item 2' }], fetchedCount: 2, whyOut: vi.fn().mockResolvedValue(new Map([['Q9', studied]])),
+      }),
+    }), 1);
+
+    expect(JSON.stringify(vi.mocked(writePinQuestions).mock.lastCall)).toContain(JSON.stringify(studied));
   });
 
   it('keeps the pin question about a row it could not read (#1462)', async () => {

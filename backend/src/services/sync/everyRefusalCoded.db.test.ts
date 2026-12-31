@@ -1,9 +1,9 @@
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { PoolClient } from 'pg';
-import { why } from '@tyr/shared/admission';
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { pool } from '../../db/index.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienceUpsert.js';
-import { markNotAdmitted, markRefused } from './admission.js';
+import { markNotAdmitted, markRefused, unnamedRows } from './admission.js';
 import { recordFilteredEntities, withStandingRefusals } from './itemOutcome.js';
 import { recordSyncChanges, type ChangeRecord } from './changeRecorder.js';
 import { createSyncLog } from './syncUtils.js';
@@ -188,6 +188,35 @@ describe('a run of a kind that recomputes its membership', () => {
     const before = await version();
     await markNotAdmitted(sourceId, [CATHEDRAL], why('not-in-run'), false, logId, undefined, filtered.map((f) => f.externalId));
     expect(await version()).toBe(before);
+  });
+});
+
+describe('why a row the run did not name is out (#3887)', () => {
+  it('is what the run says of it, kept over two passes while it holds, and corrected once it does not', async () => {
+    await refusedWithNoCode(HERMITAGE, 'A hermitage', 'world');
+    await upsertExperienceRecord({ ...params(PARISH_CHURCH, 'A parish church'), tier: 'world' });
+    await upsertExperienceRecord({ ...params(CATHEDRAL, 'Turin Cathedral'), tier: 'world' });
+    const pass = async (reasons: Map<string, AdmissionWhy>) => {
+      const asked = await unnamedRows(sourceId, [CATHEDRAL]);
+      const swept = await markNotAdmitted(sourceId, [CATHEDRAL], why('not-in-run'), false, null, undefined, [], reasons);
+      return { asked, swept: swept.map((row) => row.externalId), after: await codes() };
+    };
+
+    const classGone = why('gone-from-source', { source: 'wikidata', what: 'class' });
+    const first = await pass(new Map([[HERMITAGE, why('below-line', { sitelinks: 4 })], [PARISH_CHURCH, classGone]]));
+    expect(first.asked).toEqual([
+      { externalId: HERMITAGE, type: null, refusedFor: null }, { externalId: PARISH_CHURCH, type: null, refusedFor: null },
+    ]);
+    expect(first.swept).toEqual([PARISH_CHURCH]);
+    expect(first.after.get(HERMITAGE)).toEqual({ admission: 'refused', code: 'below-line', evidence: { sitelinks: 4 } });
+    expect(first.after.get(PARISH_CHURCH)).toEqual({ admission: 'refused', code: 'gone-from-source', evidence: { source: 'wikidata', what: 'class' } });
+
+    // The next pass is handed what each was refused for: one still holds, of the other nothing is known.
+    const second = await pass(new Map([[PARISH_CHURCH, classGone]]));
+    expect(second.asked.map((row) => row.refusedFor)).toEqual([why('below-line', { sitelinks: 4 }), classGone]);
+    expect(second.swept).toEqual([]);
+    expect(second.after.get(PARISH_CHURCH)?.code).toBe('gone-from-source');
+    expect(second.after.get(HERMITAGE)).toEqual({ admission: 'refused', code: 'not-in-run', evidence: {} });
   });
 });
 

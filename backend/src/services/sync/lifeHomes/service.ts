@@ -47,8 +47,9 @@ import { latestArticles } from '../../dumps/houseArticles/articleTables.js';
 import { subsetPlacedPoolOfIds } from '../subset/publicArt.js';
 import { subsetRunner } from '../subset/reader.js';
 import { subsetRunDoor, unreadOnSubset, wikidataReadDay } from '../subset/runDoor.js';
-import type { FetchResult, ProcessItemResult, SyncRunContext, SyncServiceConfig } from '../syncContract.js';
+import type { FetchResult, ProcessItemResult, SyncRunContext, SyncServiceConfig, UnnamedRow } from '../syncContract.js';
 import { orchestrateSync } from '../syncOrchestrator.js';
+import { isGone, whyPlacesOut } from '../unnamedPlaces.js';
 import type { SyncProgress, SyncRunOptions } from '../types.js';
 import { chunk, type QueryRunner } from '../wikidataQueries.js';
 import { delay, isQid, SPARQL_DELAY_MS } from '../wikidataUtils.js';
@@ -61,7 +62,7 @@ import { placesOfSource, type House, type JoinMarkers, type LifePlace } from '..
 import { heldLifePlace, livesAfter, madeOf } from '../lifeMarkers/lifePlace.js';
 import { creditedPicture, NO_PLACE_PHOTOS, photosOfPlaces, placePhotosTally, type PlacePhotos } from '../lifeMarkers/placePhotos.js';
 import { needCommonsCopy } from '../lifeMarkers/photoStore.js';
-import { studiedOnly } from '../lifeMarkers/studies.js';
+import { studiedOnly, type Studied } from '../lifeMarkers/studies.js';
 import { articleOf, databaseArticles, type ArticleStore } from './articleStore.js';
 import { isTheirMuseum, type ChosenHome, type HeldHomes, type HomeLife, type HomePlace } from './choice.js';
 import { addressesOfHouses, NO_ADDRESSES, renewOtherAddresses, writeHouseAddresses, type HouseAddresses } from './houseAddresses.js';
@@ -160,14 +161,16 @@ export async function withFacts(chosen: readonly ChosenHome[]): Promise<WrittenH
  * word on the acts, and the acts a held place keeps, are weighed as the write
  * weighs them.
  */
-export async function withoutStudies(homes: readonly WrittenHome[], acts: RunState['acts']): Promise<WrittenHome[]> {
-  const left: WrittenHome[] = [];
+export async function withoutStudies(homes: readonly WrittenHome[], acts: RunState['acts']): Promise<{ items: WrittenHome[]; studied: Studied }> {
+  const items: WrittenHome[] = [];
+  const studied = new Map<string, readonly string[]>();
   for (const home of homes) {
     const held = await heldLifePlace(pool, { sourceId: LIFE_HOMES_SOURCE_ID, ref: home.place.item });
     const lives = livesAfter(held, { via: LIFE_HOUSE, subjects: subjectsOfHome(home, { acts, who: new Map() }) });
-    if (!studiedOnly(lives) || isTheirMuseum(home)) left.push(home);
+    if (!studiedOnly(lives) || isTheirMuseum(home)) items.push(home);
+    else studied.set(home.place.item, lives.map(({ label }) => label));
   }
-  return left;
+  return { items, studied };
 }
 
 function runOf(progress: SyncProgress): HomeRun {
@@ -208,7 +211,7 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
   state.acts = acts;
   state.who = who;
   const homes = await withFacts(chosen);
-  const items = await withoutStudies(homes, acts);
+  const { items, studied } = await withoutStudies(homes, acts);
   state.markers = await placesOfSource(LIFE_MARKERS_SOURCE_ID);
   state.stored = await readStoredCredits(LIFE_HOMES_SOURCE_ID);
   state.photos = await photosOfPlaces(LIFE_HOMES_SOURCE_ID, items.filter(({ facts }) => facts.imageUrl === null)
@@ -220,7 +223,7 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
   if (!progress.dryRun) await renewOtherAddresses(items.map(({ place }) => place.item), readAt);
   progress.lifeHomes = {
     articles, standing: standing.length, waiting, noArticle, unknown: unknown.size, why: unreadWhy, actsUnread, namesakes, posts, undrawn,
-    studied: homes.length - items.length,
+    studied: studied.size,
     addresses: tally,
     photos: placePhotosTally(state.photos, state.credits, state.stored),
     calls: run.spend.calls, usd: usdOfTokens(run.spend.inputTokens), limitUsd: run.spend.mostUsd,
@@ -229,8 +232,30 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
     items,
     fetchedCount: places.length,
     typeVocabulary: TYPES,
+    whyOut: rows => whyHomesOut(rows, { places, studied }),
     unread: [...gone, ...standing.map(({ item, titles }) => ({ externalId: item, name: Object.values(titles)[0] ?? item }))],
   };
+}
+
+/**
+ * Why each house the source holds and the run did not choose is out (#3887):
+ * its item gone or with nowhere to stand, a tomb, a place where they only
+ * studied, or one nothing read ties to the life of somebody a traveller would
+ * come for.
+ */
+export async function whyHomesOut(
+  rows: readonly UnnamedRow[], { places, studied }: { places: readonly HomePlace[]; studied: Studied },
+): Promise<Map<string, AdmissionWhy>> {
+  const gone = new Map([...await whyPlacesOut(rows, true)].filter(([, reason]) => isGone(reason)));
+  const tombs = new Set(places.filter(({ tomb }) => tomb).map(({ item }) => item));
+  // A record a curator wrote is no item the run could read of.
+  return new Map(rows.filter(({ externalId }) => isQid(externalId)).map(({ externalId }) => {
+    const school = studied.get(externalId);
+    const reason = gone.get(externalId)
+      ?? (tombs.has(externalId) ? why('not-this-kind', { label: 'tomb' }) : null)
+      ?? (school ? why('only-studied', { people: school }) : why('no-part-of-life', { readFrom: 'article' }));
+    return [externalId, reason];
+  }));
 }
 
 /** Why the rule admits a house: whose it was, and the best list any of them is on. */

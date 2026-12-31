@@ -62,6 +62,11 @@ export interface ReadershipDoor {
   /** This year's bar and exit, in views, for the run's log and the curator's note. */
   bar: number;
   exit: number;
+  /** The year's readers of every work asked about, and the places that show each already: what a venue it did not open for is told (`whyVenueOut`). */
+  views?: ReadonlyMap<string, number>;
+  shownAt?: ReadonlyMap<string, readonly ShowingPlace[]>;
+  /** The works below the line read enough to open it, those another place shows among them. */
+  readEnough?: ReadonlySet<string>;
 }
 
 /** The `p`-th percentile of ascending values, interpolated between ranks. */
@@ -85,7 +90,7 @@ export function doorOf(
   iconicNow: ReadonlySet<string>,
   shown: ReadonlySet<string>,
   percentiles: DoorPercentiles = DOOR_PERCENTILES,
-): { opened: Map<string, number>; bar: number; exit: number } {
+): { opened: Map<string, number>; bar: number; exit: number; readEnough: Set<string> } {
   const tier = works
     .filter(work => work.sitelinks >= line)
     .map(work => views.get(work.qid) ?? 0)
@@ -94,12 +99,15 @@ export function doorOf(
   const bar = percentile(tier, percentiles.enter);
   const exit = percentile(tier, percentiles.stay);
   const opened = new Map<string, number>();
+  const readEnough = new Set<string>();
   for (const work of works) {
-    if (work.sitelinks >= line || shown.has(work.qid)) continue;
+    if (work.sitelinks >= line) continue;
     const read = views.get(work.qid) ?? 0;
-    if (read >= bar || (iconicNow.has(work.qid) && read >= exit)) opened.set(work.qid, read);
+    if (read < bar && !(iconicNow.has(work.qid) && read >= exit)) continue;
+    readEnough.add(work.qid);
+    if (!shown.has(work.qid)) opened.set(work.qid, read);
   }
-  return { opened, bar, exit };
+  return { opened, bar, exit, readEnough };
 }
 
 /** The works among `items` the catalogue marks Iconic now, which the exit applies to. */
@@ -142,7 +150,8 @@ export async function openReadershipDoor(
   line: number,
   percentiles: DoorPercentiles = DOOR_PERCENTILES,
 ): Promise<ReadershipDoor | null> {
-  const { shut, onlyAt } = shownAlready(works, await worksShownAt(sourceId));
+  const shownAt = await worksShownAt(sourceId);
+  const { shut, onlyAt } = shownAlready(works, shownAt);
   const door = await readDoor(works, async (views, items) => (
     doorOf(works, views, line, await iconicNow(items), shut, percentiles)
   ));
@@ -150,7 +159,7 @@ export async function openReadershipDoor(
     const at = onlyAt.get(qid);
     if (at) read.onlyAt = at;
   }
-  return door;
+  return door && { ...door, shownAt };
 }
 
 /**
@@ -202,7 +211,7 @@ async function readDoor(
   const bursts = await burstsAmong(year, [...door.opened.keys()], counted);
   const opened = new Map<string, OpenedWork>();
   for (const [qid, read] of door.opened) opened.set(qid, { views: read, burst: bursts.has(qid) });
-  return { opened, bar: door.bar, exit: door.exit };
+  return { opened, bar: door.bar, exit: door.exit, views, readEnough: door.readEnough };
 }
 
 const shutForYear = (logPrefix: string) => console.log(

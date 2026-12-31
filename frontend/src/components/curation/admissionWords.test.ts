@@ -57,6 +57,33 @@ describe('admissionLine', () => {
     }
   });
 
+  it('says what a museum\'s works of art lack, naming the best known (#3887)', () => {
+    const line = admissionLine(why('no-famous-work', { works: ['Angelus Novus', 'Another'], editions: [13, 4], line: 22 }));
+    expect(line).toEqual({
+      text: 'None of its works of art is famous enough: the best known, Angelus Novus, has 13 Wikipedia editions, under the line of 22.',
+      highlight: 'Angelus Novus', namedWork: 'Angelus Novus',
+    });
+    expect(admissionLine(why('no-famous-work', { works: [], editions: [], line: 22 })).text).toBe('The last update found no well-known work of art here.');
+    expect(admissionLine(why('work-shown-elsewhere', { work: 'Venus de\' Medici', at: 'Uffizi Gallery' })).text)
+      .toBe('Venus de\' Medici would bring it in, but is already shown at Uffizi Gallery.');
+  });
+
+  it('says why a marker or a house of a famous person is out (#3887)', () => {
+    expect(admissionLine(why('only-studied', { people: ['Stefan Zweig'] })).text).toBe('Stefan Zweig only studied here, and this list leaves such places out.');
+    expect(admissionLine(why('no-part-of-life', { people: ['Jane Austen'], readFrom: 'marker' })).text)
+      .toBe('Its words do not say that Jane Austen was born, lived, worked or died here.');
+    expect(admissionLine(why('beside-their-place', { into: 'Q1', intoLabel: 'Handel Hendrix House', metres: 12, offered: true })).text)
+      .toBe('It marks the same life as Handel Hendrix House, 12 m away, which is in the list instead.');
+  });
+
+  it('says what its source has no more, by the kind it was listed for (#3887)', () => {
+    const gone = (source: string, what: string) => admissionLine(why('gone-from-source', { source, what }), { kindNoun: 'a tower' }).text;
+    expect(gone('wikidata', 'class')).toBe('Wikidata no longer calls it a tower.');
+    expect(gone('wikidata', 'item')).toBe('Wikidata no longer lists this place.');
+    expect(gone('osm', 'object')).toBe('The marker is gone from OpenStreetMap.');
+    expect(admissionLine(why('no-coordinate', { gone: true })).text).toBe('Wikidata no longer says where it stands, which this list asks for.');
+  });
+
   it('names each famous work that cannot be seen with why', () => {
     // The Isabella Stewart Gardner Museum, whose Rembrandt and Vermeer were stolen in 1990.
     expect(admissionLine(why('works-unseen', {

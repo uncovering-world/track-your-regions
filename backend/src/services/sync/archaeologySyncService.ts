@@ -41,6 +41,7 @@
 import { getSyncStatus, cancelSync } from './syncOrchestrator.js';
 import type { FetchResult, SyncServiceConfig } from './syncContract.js';
 import { readsSubset } from './subset/reader.js';
+import { isGone, whyPlacesOut } from './unnamedPlaces.js';
 import { shareOf, type PlaceGather } from './places/gather.js';
 import { sharedWorksOf } from './places/sharedWorks.js';
 import { siteEnd } from './places/gone.js';
@@ -297,6 +298,13 @@ async function fetchArchaeologyItems(
     items, fetchedCount: fetched, filtered, refusedContents, withdrawalSkippedReason, unread,
     // Said on the log row and in the status; applied at those museums alone (`writeAfterItems`).
     scopedWithdrawalSkippedReason: unwritten.skippedReason, ...(spareTier ? { spareTier } : {}),
+    whyOut: async (rows) => {
+      // The sites have entrances besides their classes, so a class outside the kind's says nothing of one.
+      const places = await whyPlacesOut(rows, subset !== null || readsSubset(placesDoor));
+      const gone = (item: string) => { const reason = places.get(item); return reason !== undefined && isGone(reason); };
+      const left = rows.filter((row) => row.type === 'museum' && !gone(row.externalId)).map((row) => row.externalId);
+      return left.length ? new Map([...places, ...await collected.whyMuseumsOut(left)]) : places;
+    },
   };
 }
 
