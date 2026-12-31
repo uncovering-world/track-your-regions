@@ -39,6 +39,18 @@ const OLD_MERIDIANS: Readonly<Record<string, { name: string; lon: number }>> = {
   SE: { name: 'Stockholm', lon: 18.058278 },
 };
 
+/** Two longitudes this near are one: a tenth of a metre. */
+const SAME_LON_DEG = 1e-6;
+
+/**
+ * Whether `lon` is a list's longitude read from Greenwich. A pin is not while the move to a new reading waits for a
+ * curator, whatever the list gave before.
+ */
+export function standsOnReading(lon: number, given: { meridian: string; longitude: number }): boolean {
+  const from = Object.values(OLD_MERIDIANS).find(({ name }) => name === given.meridian)?.lon ?? NaN;
+  return [1, -1].some(sign => Math.abs(from + sign * given.longitude - lon) < SAME_LON_DEG);
+}
+
 /** A neighbour this near stands with the line itself and says nothing of where it belongs. */
 const FAR_M = 40_000;
 /** How near a neighbour the line has to fall, read again. From 15 to 30 km the same lines answer. */

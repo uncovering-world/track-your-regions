@@ -22,6 +22,7 @@ import {
 import { ListedKind, PlaceKind } from './placeKind.js';
 import { AddressTyped, PlaceAddress } from './placeAddress.js';
 import { ClosureMark, PartClosure, PartSeason, SeasonMark } from './openingMarks.js';
+import { OldMeridian } from './oldMeridian.js';
 import { Websites } from './website.js';
 import { CommonsCredit, OutlineFacts } from './placeOutline.js';
 import { EndDay, ExperienceRegionRef, ReplacementPlace } from './replacement.js';
@@ -532,6 +533,7 @@ export const ExperienceLocationDetail = ExperienceLocation.extend({
   wikidata_item: z.string().nullable().describe(
     'The Wikidata item a component is, where one is known (#1269), such as `Q3477679`; its card links to it (#1271).',
   ),
+  old_meridian: OldMeridian.optional(),
   is_part: z.boolean().describe("Whether the pin is a part's, which shows its own picture and description."),
   unread: z.boolean().describe(
     'Whether the pin is a part a reader is not shown yet, on the read of a curator in scope (ADR-0025): its card says'
