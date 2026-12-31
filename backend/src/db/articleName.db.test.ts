@@ -133,6 +133,16 @@ describe('the search\'s order (#3759)', () => {
     expect(await order()).toEqual([TUNNELS, TUNNELS_HILL, OLD_TUNNELS]);
   });
 
+  it('counts a name typed without its accents or punctuation as the name typed, and says so (#3882)', async () => {
+    await place(LONGER, 'Zzyx-Café', 'Northern_Q');
+    await place(TUNNELS_HILL, 'Zzyx Cafe Museum', 'Northern_R');
+    await readBy(TUNNELS_HILL, 900_000);
+    for (const typed of ['zzyx cafe', 'ZZYX CAFÉ', 'Zzyx Cafe ', "Zzyx' Café"]) {
+      const { results } = await searchExperiences({ query: experienceSearchQuerySchema.parse({ q: typed, limit: 100 }) });
+      expect(results.filter(({ id }) => PLACES.includes(id)).map(({ id, bears_name }) => [id, bears_name])).toEqual([[LONGER, true], [TUNNELS_HILL, false]]);
+    }
+  });
+
   it('counts a title that is the query as the name typed', async () => {
     await place(TUNNELS_HILL, 'Sannenzaka Viewpoint', 'Sannenzaka_Viewpoint');
     await readBy(TUNNELS_HILL, 900_000);

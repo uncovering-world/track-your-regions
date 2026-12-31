@@ -483,9 +483,13 @@ const SEARCH_ORDER = 'name_is DESC, name_contains DESC, readers DESC NULLS LAST,
 
 /** Which places a query names: a part of either name, or a name like it. */
 const NAME_MATCHES = '(e.name ILIKE $2 OR e.name % $1 OR e.article_name ILIKE $2 OR e.article_name % $1)';
-/** The same where either name has to be the query itself, but for its case and accents. The length first: it is the cheap half. */
-const nameIsWhole = (name: string): string =>
-  `(length(${name}) <= 2 AND lower(immutable_unaccent(${name})) = lower(immutable_unaccent($1)))`;
+/** A name without its case, accents and punctuation, as the web's `plainName` reads a region's: "Al-Hirah" is "al hirah". */
+const plainNameSql = (name: string): string =>
+  `btrim(regexp_replace(translate(lower(immutable_unaccent(${name})), $$'’ʻʼʾʿ$$, ''), '[^[:alnum:]]+', ' ', 'g'))`;
+/** Whether a name is the query itself, so read. */
+const nameIs = (name: string): string => `${plainNameSql(name)} = ${plainNameSql('$1')}`;
+/** The same for a query of two letters. The length first: it is the cheap half. */
+const nameIsWhole = (name: string): string => `(length(${name}) <= 2 AND ${nameIs(name)})`;
 const NAME_IS_WHOLE = `(${nameIsWhole('e.name')} OR ${nameIsWhole('e.article_name')})`;
 
 /**
@@ -558,7 +562,7 @@ export async function searchExperiences(
         -- once outside, since a join does not carry a CTE's order — and two
         -- spellings of one rule are two things to keep in step.
         ${NAME_CONTAINS} as name_contains,
-        (lower(e.name) = lower($1) OR COALESCE(lower(e.article_name) = lower($1), false)) as name_is,
+        (${nameIs('e.name')} OR COALESCE(${nameIs('e.article_name')}, false)) as name_is,
         -- How well known a place whose name contains the query is: a year's readers of its Wikipedia
         -- articles, as the last run counted them, by whichever kind counted the most. Null where nobody
         -- could count them, and for a name that is only similar (#3759). A site of several places is as well
@@ -609,6 +613,7 @@ export async function searchExperiences(
       m.focus,
       m.relevance,
       m.also_called,
+      m.name_is AS bears_name,
       m.in_tail,
       m.no_longer,
       -- Where this object can be opened. Published world views only: an

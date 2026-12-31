@@ -517,6 +517,7 @@ export interface SearchRow extends PlacePosition {
   missing_since: Date | null;
   relevance: number;
   also_called: string | null;
+  bears_name: boolean;
   in_tail: boolean;
   no_longer: (NoLongerMark & { kind_id: number; kind_name: string }) | null;
   regions: ExperienceRegionRef[];
@@ -543,6 +544,7 @@ export function searchResultOf(row: SearchRow): ExperienceSearchResult {
     ...positionOf(row),
     relevance: row.relevance,
     also_called: row.also_called,
+    bears_name: row.bears_name,
     in_tail: row.in_tail,
     no_longer: row.no_longer && {
       kind_id: row.no_longer.kind_id, kind_name: row.no_longer.kind_name, cause: row.no_longer.cause,

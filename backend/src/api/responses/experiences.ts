@@ -763,6 +763,7 @@ export const ExperienceSearchResult = z.strictObject({
   ),
   relevance: z.number(),
   also_called: z.string().nullable().describe('The title of its English Wikipedia article, only where that name answered the query and the shown one did not: "Sagrada Família" for the Basilica and Expiatory Church of the Holy Family (#3476).'),
+  bears_name: z.boolean().describe('Whether its name, or the title of its article, is the query itself but for case, accents and punctuation'),
   in_tail: z.boolean().describe(
     'Whether a crowded city crowds the place out of every list it is in (ADR-0172): ten better-known places of its kind'
     + ' and type lie within 10 km, or a curator who weighed them keeps it in the shadow (ADR-0180). It is opened from'
