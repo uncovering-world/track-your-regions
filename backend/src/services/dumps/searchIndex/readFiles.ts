@@ -15,7 +15,7 @@ import { removeCopies } from '../localCopies.js';
 import { bytesHeld } from '../rangedDownload.js';
 import { readDump, type DumpConsumer, type ReadOptions, type ReadResult } from '../read.js';
 import { shapeChecked, type DumpShape } from '../shapeCheck.js';
-import { assertRoomFor } from '../wikidata/diskRoom.js';
+import { assertRoomFor } from '../diskRoom.js';
 import type { TableBuildOptions } from '../wikipedia/tableRead.js';
 
 /**

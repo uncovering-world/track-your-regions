@@ -79,7 +79,7 @@ vi.mock('../localCopies.js', async (importOriginal) => ({
 }));
 
 const { buildSubset, rederiveSubset } = await import('./subsetBuild.js');
-const { FREE_SPACE_SETTLE } = await import('./diskRoom.js');
+const { FREE_SPACE_SETTLE } = await import('../diskRoom.js');
 // A disk these specs make short stays short: the build is refused at once rather than read again for a minute.
 const settle = FREE_SPACE_SETTLE.ms;
 const { createNextTables } = await import('./subsetTables.js');

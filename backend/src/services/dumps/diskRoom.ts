@@ -1,8 +1,12 @@
 /**
- * Whether the disk can hold what a subset build's write pass is about to
- * write (#1466). The subset's tables are unlogged (ADR-0105 decision 5), so a
- * database that runs out of disk mid-build crashes and comes back with them
- * empty; the write pass is refused before it starts instead.
+ * Whether the disk can hold what a build is about to write. Every build that
+ * asks does so here, and leaves the same `HEADROOM` free: a full disk stops the
+ * database that shares it.
+ *
+ * A subset build asks before its write pass (#1466). The subset's tables are
+ * unlogged (ADR-0105 decision 5), so a database that runs out of disk
+ * mid-build crashes and comes back with them empty; the write pass is refused
+ * before it starts instead.
  *
  * The first pass knows what every line weighs and what the kept ones do
  * (`ScopeCounts.bytes`, `keptBytes`). What the build writes follows each:
@@ -26,8 +30,8 @@
  */
 
 import { setTimeout as sleep } from 'node:timers/promises';
-import { diskOf, sameDisk, type Disk } from '../localCopies.js';
-import type { ScopeCounts } from './scope.js';
+import { diskOf, sameDisk, type Disk } from './localCopies.js';
+import type { ScopeCounts } from './wikidata/scope.js';
 
 /** Bytes the tables take per byte of kept dump line. */
 export const TABLES_SHARE = 0.45;
@@ -43,9 +47,11 @@ export const HEADROOM = 20 * 1024 ** 3;
  */
 export const FREE_SPACE_SETTLE = { ms: 60_000, everyMs: 5_000 };
 
+/** What a build says of a database whose disk it cannot see. */
+export const DATABASE_DISK_UNCHECKED = 'the database\'s disk was not checked: DB_DISK_DIR names no path on it';
+
 const GB = 1024 ** 3;
 const gb = (bytes: number) => `${(bytes / GB).toFixed(0)} GB`;
-
 
 interface Need {
   dir: string;
@@ -71,6 +77,19 @@ export async function assertRoomToWrite(
 ): Promise<string[]> {
   const needs: Need[] = [{ dir: spoolDir, bytes: Math.max(0, (counts.bytes - counts.keptBytes) * SPOOL_SHARE - written.spool) }];
   if (dbDir) needs.push({ dir: dbDir, bytes: Math.max(0, counts.keptBytes * TABLES_SHARE - written.tables) });
+  const short = await shortOnceSettled(needs, settle, signal);
+  if (short) {
+    throw new Error(
+      `The subset would write about ${gb(short.need)} to the disk of ${short.dir} and keep ${gb(HEADROOM)} free, but it has ${gb(short.free)}: free some space and build again`,
+    );
+  }
+  return dbDir ? [] : [DATABASE_DISK_UNCHECKED];
+}
+
+/** `shortDisk`, read again every `settle.everyMs` for `settle.ms` while it answers one; an abort of `signal` ends the wait with its reason. */
+async function shortOnceSettled(
+  needs: readonly Need[], settle: { ms: number; everyMs: number }, signal?: AbortSignal,
+): ReturnType<typeof shortDisk> {
   const until = Date.now() + settle.ms;
   let short = await shortDisk(needs);
   while (short && Date.now() < until) {
@@ -78,12 +97,7 @@ export async function assertRoomToWrite(
     await sleep(settle.everyMs, undefined, { signal }).catch((error: unknown) => { signal?.throwIfAborted(); throw error; });
     short = await shortDisk(needs);
   }
-  if (short) {
-    throw new Error(
-      `The subset would write about ${gb(short.need)} to the disk of ${short.dir} and keep ${gb(HEADROOM)} free, but it has ${gb(short.free)}: free some space and build again`,
-    );
-  }
-  return dbDir ? [] : ['the database\'s disk was not checked: DB_DISK_DIR names no path on it'];
+  return short;
 }
 
 /** The first disk that cannot hold what is written to it and the headroom, as its free space reads now; null when every one can. */
@@ -117,10 +131,21 @@ export async function assertRoomFor(
   what: string, bytes: number, dbDir = process.env.DB_DISK_DIR?.trim() || undefined, files: readonly Need[] = [],
 ): Promise<string[]> {
   const short = await shortDisk([...files, ...(dbDir ? [{ dir: dbDir, bytes }] : [])]);
-  if (short) {
-    throw new Error(
-      `${what} would write about ${gb(short.need)} to the disk of ${short.dir} and keep ${gb(HEADROOM)} free, but it has ${gb(short.free)}: free some space and try again`,
-    );
-  }
-  return dbDir ? [] : ['the database\'s disk was not checked: DB_DISK_DIR names no path on it'];
+  if (short) throw refusal(what, short);
+  return dbDir ? [] : [DATABASE_DISK_UNCHECKED];
 }
+
+/**
+ * Throws, in the same words, where a disk cannot hold what `needs` writes to
+ * it and the headroom. A disk that reads short is read again first, as in
+ * `assertRoomToWrite`: for a build that removed or replaced a large file just
+ * before it asks.
+ */
+export async function assertRoomOnceSettled(what: string, needs: readonly Need[], signal?: AbortSignal): Promise<void> {
+  const short = await shortOnceSettled(needs, FREE_SPACE_SETTLE, signal);
+  if (short) throw refusal(what, short);
+}
+
+const refusal = (what: string, short: { dir: string; need: number; free: number }) => new Error(
+  `${what} would write about ${gb(short.need)} to the disk of ${short.dir} and keep ${gb(HEADROOM)} free, but it has ${gb(short.free)}: free some space and try again`,
+);

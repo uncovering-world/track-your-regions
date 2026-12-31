@@ -1594,14 +1594,16 @@ command line.
    - **Starting it again** (`buildLayer`). A first build, and *Build \<date\>
      copy* from a weekly planet on disk (which is also how a current planet
      that cannot be brought forward is replaced), holds the weekly planet as a
-     verified local copy (`holdVerifiedCopy`, § Reading and verifying), drops
-     the current planet kept before once the weekly one is verified, reads
+     verified local copy (`holdVerifiedCopy`, § Reading and verifying), reads
      the instant it is current to from its header
      (`osmosis_replication_timestamp`, `2026-10-12T00:00:02Z` for the planet of
      Monday 2026-10-12), and starts from the first diff that ends after it
      (`firstDiffAfter`: estimated from the days between it and the newest
      diff, then checked against that diff's state and the one before; 5144
-     for that planet). The weekly file is removed once the current planet
+     for that planet). The current planet kept before is dropped only then,
+     once the disk is known to hold the next (below); whether it holds the
+     weekly planet and the one written from it is asked before the download
+     (`makeRoomFromWeekly`). The weekly file is removed once the current planet
      replaces it.
    - **Cutting it as it stands** (`asKept`, #2129). A keeping build from the
      local copy where no weekly planet is on disk and a current planet is
@@ -1621,7 +1623,20 @@ command line.
      (`downloadTo`), and osmium refuses a gzip stream cut short. A change the
      planet already holds is applied again harmlessly.
    - The build needs `DUMPS_DIR`, and holds about two planets of disk while
-     it applies the diffs (the current one and the next).
+     it applies the diffs (the current one and the next). It asks the disk
+     first (`assertRoomOnceSettled` in `diskRoom.ts`, #3873): the size of the
+     planet it starts from (a weekly one times `OVER_WEEKLY`, since ours is
+     written with lz4), `DAILY_DIFF_ROOM` for each diff, and the
+     `HEADROOM` of 20 GB every build keeps free, since the database may stand
+     on the same disk. Where that is not free, the build fails before it
+     downloads a diff, its row says how much it would write and how much is
+     free, and the current planet and the layer stay in use. Started again
+     from a weekly planet, it asks before it drops the current planet, and
+     counts what that takes as free.
+     Before the cut it asks once more, for the cut's files and the tables of
+     the load (`assertRoomForLayer`: 0.2 and 0.6 of the planet's size, set
+     above the 0.19 and 0.57 that build 62 took on 2026-12-31). That is what
+     a planet cut as it stands, or a database on a disk of its own, is held to.
 2. **The selection** is `LAYER_SELECTION` (`layerSelection.ts`), written as an
    `osmium tags-filter` expression file: an object with `wikidata`,
    `wikipedia`, `historic`, `heritage`, `archaeological_site`, `ruins`,

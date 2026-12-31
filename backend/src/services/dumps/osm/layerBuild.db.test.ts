@@ -1,4 +1,5 @@
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, truncateSync, writeFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -63,8 +64,18 @@ vi.mock('../fetch.js', () => ({
     return 4;
   }),
 }));
+/** The room `statfs` reports on the planet's disk, whatever this machine's own has. */
+const disk = vi.hoisted(() => ({ free: 500 * 1024 ** 3 }));
+vi.mock('../localCopies.js', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../localCopies.js')>(),
+  diskOf: async () => ({ device: 1, blocks: 1, bsize: 1, free: disk.free }),
+}));
 vi.mock('../read.js', () => ({
-  holdVerifiedCopy: vi.fn(async () => ({ bytes: 668, lines: 0, checksumActual: 'c'.repeat(32), path: join(dir, planet.fileName) })),
+  // On disk each time, as the real one leaves it: a build removes the weekly planet it started from.
+  holdVerifiedCopy: vi.fn(async () => {
+    writeFileSync(join(dir, planet.fileName), 'weekly planet');
+    return { bytes: 668, lines: 0, checksumActual: 'c'.repeat(32), path: join(dir, planet.fileName) };
+  }),
 }));
 vi.mock('./layerSelection.js', async (importOriginal) => ({
   ...await importOriginal<typeof import('./layerSelection.js')>(),
@@ -124,6 +135,7 @@ vi.mock('./tools.js', async (importOriginal) => {
 });
 
 const { pool } = await import('../../../db/index.js');
+const { DAILY_DIFF_ROOM } = await import('./planetCurrent.js');
 const { buildLayer, hasCurrentPlanet, updateLayer } = await import('./layerBuild.js');
 const { latestLayer } = await import('./layerTables.js');
 const { currentLayerRules, keptLayer } = await import('./layerRules.js');
@@ -351,6 +363,104 @@ describe('buildLayer (#1437)', () => {
     expect(calls.map(call => call.slice(0, 2)).slice(0, 2)).toEqual([['osmium', 'fileinfo'], ['osmium', 'apply-changes']]);
     expect(calls[1][2]).toBe(join(dir, planet.fileName));
     expect(readdirSync(dir).sort()).toEqual(CURRENT);
+  });
+
+  it('keeps the planet and the layer in place when the disk has no room for the next one (#3873)', async () => {
+    await build();
+    const layer = await latestLayer();
+    await pool.query("UPDATE dump_builds SET status = 'success' WHERE id = $1", [buildId]);
+    buildId = await newBuild();
+    newestDiff += 1;
+    calls.length = 0;
+    const { FREE_SPACE_SETTLE } = await import('../diskRoom.js');
+    const { ms } = FREE_SPACE_SETTLE;
+    const { free } = disk;
+    try {
+      FREE_SPACE_SETTLE.ms = 0;
+      disk.free = 1024 ** 3;
+      await expect(update()).rejects.toThrow(/Bringing the planet forward would write .* but it has 1 GB/);
+    } finally {
+      FREE_SPACE_SETTLE.ms = ms;
+      disk.free = free;
+    }
+    expect(calls).toEqual([]);
+    expect(await latestLayer()).toEqual(layer);
+    expect(readdirSync(dir).sort()).toEqual(CURRENT);
+  });
+
+  it('downloads no weekly planet when the disk cannot hold it and the one written from it (#3873)', async () => {
+    const { FREE_SPACE_SETTLE } = await import('../diskRoom.js');
+    const { holdVerifiedCopy } = await import('../read.js');
+    vi.mocked(holdVerifiedCopy).mockClear();
+    const { ms } = FREE_SPACE_SETTLE;
+    const { free } = disk;
+    const GB = 1024 ** 3;
+    const large = { ...planet, expectedBytes: 100 * GB };
+    try {
+      FREE_SPACE_SETTLE.ms = 0;
+      // 100 GB to download, 130 GB and the daily diffs to write from it, 20 GB kept free.
+      const need = 250 * GB + 11 * DAILY_DIFF_ROOM;
+      // A megabyte short, which is more than the planets this folder really holds.
+      disk.free = need - 1024 ** 2;
+      await expect(buildLayer(large, options())).rejects.toThrow(/Downloading the weekly planet .* would write about 233 GB .* but it has 253 GB/);
+      expect(holdVerifiedCopy).not.toHaveBeenCalled();
+      expect(calls).toEqual([]);
+      // A cut download of an older weekly planet reads as its whole size and takes almost nothing.
+      const cut = join(dir, 'planet-261005.osm.pbf.part');
+      writeFileSync(cut, 'the first bytes');
+      truncateSync(cut, 80 * GB);
+      await expect(buildLayer(large, options())).rejects.toThrow(/Downloading the weekly planet/);
+      expect(existsSync(cut)).toBe(true);
+      // An older weekly planet a failed start left whole is room, and goes before the download.
+      const whole = join(dir, 'planet-261005.osm.pbf');
+      writeFileSync(whole, randomBytes(2 * 1024 ** 2));
+      let leftAtDownload = true;
+      vi.mocked(holdVerifiedCopy).mockImplementationOnce(async () => {
+        leftAtDownload = existsSync(whole) || existsSync(cut);
+        writeFileSync(join(dir, planet.fileName), 'weekly planet');
+        return { bytes: 668, lines: 0, checksumActual: 'c'.repeat(32), path: join(dir, planet.fileName) };
+      });
+      await buildLayer(large, options());
+      expect(holdVerifiedCopy).toHaveBeenCalledOnce();
+      expect(leftAtDownload).toBe(false);
+      // With room for both it stays until the new one is verified, as any older copy does.
+      writeFileSync(whole, 'an older weekly planet');
+      disk.free = need + GB;
+      await pool.query("UPDATE dump_builds SET status = 'success' WHERE id = $1", [buildId]);
+      buildId = await newBuild();
+      await buildLayer(large, options());
+      expect(existsSync(whole)).toBe(true);
+    } finally {
+      FREE_SPACE_SETTLE.ms = ms;
+      disk.free = free;
+    }
+  });
+
+  it('cuts nothing from a planet taken as it is kept when the disk has no room for the load (#3873)', async () => {
+    await build();
+    const layer = await latestLayer();
+    await pool.query("UPDATE dump_builds SET status = 'success' WHERE id = $1", [buildId]);
+    buildId = await newBuild();
+    truncateSync(join(dir, 'planet-current.osm.pbf'), 100 * 1024 ** 3);
+    calls.length = 0;
+    const { FREE_SPACE_SETTLE } = await import('../diskRoom.js');
+    const { ms } = FREE_SPACE_SETTLE;
+    const { free } = disk;
+    vi.stubEnv('DB_DISK_DIR', '/app/db-disk');
+    try {
+      FREE_SPACE_SETTLE.ms = 0;
+      disk.free = 99 * 1024 ** 3;
+      // A fifth of the planet in files and three fifths in tables, on one disk.
+      await expect(updateLayer({ ...options(), asKept: true })).rejects.toThrow(/Cutting the layer and loading it would write about 80 GB .* but it has 99 GB/);
+      expect(calls).toEqual([]);
+      expect(await latestLayer()).toEqual(layer);
+      disk.free = 100 * 1024 ** 3;
+      await updateLayer({ ...options(), asKept: true });
+    } finally {
+      vi.unstubAllEnvs();
+      FREE_SPACE_SETTLE.ms = ms;
+      disk.free = free;
+    }
   });
 
   it('refuses to bring forward a current planet that is not kept', async () => {

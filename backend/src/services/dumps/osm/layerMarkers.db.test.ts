@@ -17,6 +17,11 @@ import type { StreetItem } from './layerStreets.js';
  */
 
 const ITEM: StreetItem = { qid: 'Q1000101', lat: 51.5, lon: 0, names: ['High Street'] };
+/** This machine's own free room says nothing about the build under test (#3873). */
+vi.mock('../localCopies.js', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../localCopies.js')>(),
+  diskOf: async () => ({ device: 1, blocks: 1, bsize: 1, free: 500 * 1024 ** 3 }),
+}));
 vi.mock('./layerStreets.js', async (importOriginal) => ({
   ...await importOriginal<typeof import('./layerStreets.js')>(),
   streetItems: vi.fn(async () => (noStreets ? [] : [ITEM])),
