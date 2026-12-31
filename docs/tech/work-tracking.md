@@ -74,6 +74,7 @@ A session builds, answers the review and merges its own pull request (one it ope
 | A pull request labelled `maintainer-check` | Before the merge |
 | A *Human-led* issue | Before the merge, for the maintainer's manual test |
 | Outside a queue, a change to the agents' own instructions: `CLAUDE.md`, `AGENTS.md`, `REVIEW.md`, `.claude/`, `.agents/`, `.github/workflows/` and this file (#2901 is to extend this to the queues) | Before the merge |
+| A pull request that raises a performance budget (`docs/tech/performance.md` § Budgets and the ratchet rule), in a queue or not | Before the merge, with what grew and what was tried against it |
 | A feature or a fix a person started by hand, outside a queue | Before the code, for that person's yes |
 | A question that is the maintainer's: the product, the goal, the priorities, a disagreement between an issue and an ADR | At once; in the standing Agent-ready session, on its list (below) |
 

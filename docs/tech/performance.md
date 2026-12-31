@@ -418,8 +418,7 @@ nothing about them depends on this command. All its figures warn. A median over
 the value published as good for a visitor is marked `(!)`: 2.5 s to the main
 content and 0.1 of jumps ([web.dev](https://web.dev/articles/defining-core-web-vitals-thresholds)),
 200 ms without an answer while loading ([web.dev](https://web.dev/articles/tbt)).
-The command fails only when something it was asked for was not measured. Limits
-for these profiles are #3718's.
+The command fails only when something it was asked for was not measured.
 
 **What it does not say:**
 
@@ -456,6 +455,19 @@ fastest cores let go, the same one measured 464–747, opened Europe by cable in
 of about 20. A measurement on a phone names its index and the state of its battery
 saver. Airplane mode is no way to quiet it: the streets come from OpenFreeMap, and
 without them the page is lighter than a traveller's.
+
+On 2026-12-30 the same phone opened Europe by cable on the last build before the map's redesign
+(e7fa98b2a) and on bdfa02fc0's, six loads each in turn, medians:
+
+| | before the redesign | after |
+|---|---|---|
+| main content | 1 108 ms | 1 117 ms |
+| busy while it opens | 156 ms | 264 ms |
+| ready to answer | 1 863 ms | 2 329 ms |
+
+The later answer is mostly the names of seas, countries, rivers and towns, which the old map did
+not have. The maintainer accepted these figures on 2026-12-31 (#3692), since an application of its
+own is planned for phones.
 
 ## The map screen while it is used
 
@@ -1019,7 +1031,7 @@ Chrome with an integrated chip (Radeon 890M), on the dev stack's data the same d
 The lane draws in software, so its lines for the map's pages are set from this
 map's own figures and watch for the next growth. Whether the map is quick enough is
 judged with a chip (#3692), and beside a real phone (§ Against a real phone).
-#3718 judges these lines again, with what makes the pages heavy.
+What these lines are held against is § Budgets and the ratchet rule.
 
 ### A region's header paints before its map starts — 2026-12-14
 
@@ -1082,6 +1094,52 @@ What follows from it:
   would be put together from two orders.
 - **The unused code** is the interface kit, React and the map library's other half, which the next
   press or the next zoom uses. The curator's and the admin's code comes when it is opened.
+
+What is decided for each large piece (#3718):
+
+| Piece | Decision | Measured |
+|---|---|---|
+| the list of places | the cards of all but the best known places are read as the list is scrolled (ADR-0342). The rows stay whole, for the counts and the filters | Europe 1 502 → 1 300 KiB, the Prado 1 928 → 1 728 |
+| code of our own | what few places need is fetched for them (`codeAhead`, `partsCode.tsx`), an admin's menu for an admin, Discover is gone | Europe's scripts 619 327 → 608 855 B by the last step |
+| map library, relief, region tiles | stay: the screen is the map | — |
+| one kind chosen in a continent | stays whole: a list put together from two orders is not worth a fifth of 216 kB | 44 kB not saved |
+| photographs | in the window only, sized to the tile (#3700) | — |
+| streets | a map of our own with our layers alone (#2596) | 300 to 610 kB a tile today |
+
+### How the files should reach a visitor — 2026-12-31
+
+The development stack is no public host: it speaks HTTP/1.1, sends the built files in gzip and with
+`Cache-Control: no-cache`, so every visit asks for each of them again, though their names change
+with their content. For the public host (#1324) four ways of sending the same build of 91683f007
+were tried, each added to the one above. The page, the API and the tiles came from one address,
+through a line of 9 Mbps down, 3 up and 100 ms there and back, the laptop's line in § A slow phone
+and a slow laptop, played. Main content in ms and kB received, medians of three:
+
+| | Europe, first visit | Europe, again | the Prado, first visit | the Prado, again |
+|---|---|---|---|---|
+| as the development stack sends them | 2 536, 1 413 kB | 1 968, 33 kB | 3 228, 995 kB | 2 520, 31 kB |
+| built files in brotli at quality 11 | 2 576, 1 293 kB | 2 032 | 3 268, 876 kB | 2 684 |
+| and kept in the browser for a year (`immutable`) | 2 652 | 1 820 | 3 220 | 2 376 |
+| and HTTP/2 | 2 388, 1 264 kB | 1 516, 2 kB | 2 992, 847 kB | 2 196, 3 kB |
+| and a server 30 ms away | 2 092 | 1 316 | 2 668 | 1 908 |
+
+One run stood up to 0.8 s from its median, so a difference of 0.1 s says nothing. The streets were
+left out, as no run fetches them. The line has no slow start and loses nothing, so a real one gains
+more from HTTP/2 than this shows.
+
+What follows for the host:
+
+- **Files under `/assets/` are sent as `public, max-age=31536000, immutable`, and `index.html` as
+  `no-cache`.** With HTTP/2 this is the largest gain: a second visit shows its main content 0.3 to
+  0.45 s sooner, with ten requests fewer.
+- **HTTP/2 is on.** HTTP/3 was not measured. Caddy, the server #1324 names, speaks both unasked.
+- **Built files are compressed once, at the build, in brotli at quality 11**: 15 % less than gzip,
+  120 kB of a first visit. The time it saves lies within the spread here, and it costs the host nothing.
+- **One address for the page, the API and the tiles**, which the runs above already had. It saves
+  the question the browser asks before each read of another origin (#652).
+- **No network of servers around the world at the start.** Being near saves 0.2 to 0.3 s a visit,
+  and here the API came nearer as well, which such a network would not bring. So the host stands
+  near most visitors, and the question is asked again when visits from afar are measured.
 
 ### Backend latency — 2026-08-25
 
@@ -1583,8 +1641,7 @@ build that no longer exists**, and the layer's remaining cost on this page is
 unmeasured rather than measured — the number is left standing, named as stale,
 because re-running a pair whose spread is over a second would buy a different
 number rather than a better one. This file's own rule is that a figure from
-another day is not comparable; the same holds for a figure from another build,
-and #3692 is where the question continues, so its entry below says so too.
+another day is not comparable; the same holds for a figure from another build.
 
 **Read the TBT figures with their spread.** `main`'s three runs were 1 907,
 2 188 and 3 017 ms — a range of 1 110 ms, comparable to the 487 ms difference
@@ -1615,7 +1672,7 @@ hypotheses were measured and two of them died:
   viewport-sized heat framebuffer each frame while the page loads, on a 2016
   laptop's integrated GPU. Reducing it means drawing something other than a
   heatmap at world zoom, which is a change to the feature rather than a tuning
-  of it. #3692 carries that question, now with these three results in it.
+  of it.
 
 **Two things were fixed rather than recorded**, and both came out of this pair:
 
@@ -1676,8 +1733,7 @@ answered, and this is the honest thing to write after.
 **What was left alone, deliberately.** The two hover layers are also unusable on
 the first screen — nothing can be under the pointer before the reader moves it —
 but mounting them on first hover costs a re-render exactly where the hover path
-exists to avoid one, and a ring that misses the first pin. It is a candidate on
-#3692 rather than a change made blind.
+exists to avoid one, and a ring that misses the first pin.
 
 The three probe rows the lane now carries for this endpoint were not captured on
 this pair: the Lighthouse step's first pass failed the byte budget and stopped
@@ -1963,19 +2019,21 @@ kinds came in.
 | map root: `resource-summary:total:size` and `:count` | warn | 880 000 B, 84 | the same figures and the same lines as above: the map asks OpenStreetMap's tile server for nothing now, so all it fetches is what the lines above count |
 | map root and card page: `categories:performance` | warn | 0.6 | 0.65–0.66 and 0.68–0.69 over three runs each on #3714's head on CI; the score is mostly the blocking time above, and is no gate |
 | map root: `total-blocking-time`, `interactive` | warn | 1 850 ms, 3 500 ms | the globe is drawn in software here, so both follow the processor CI happens to give. The same page code took 1 290 ms and 2.87 s on one with a `benchmarkIndex` of 3 470, and 2 222 ms and 3.82 s on one of 2 400 (#3714). A limit loose enough for the second would let a third more work through on the first, so the lines that hold are the bytes and the requests, which no processor changes. Judged with a graphics chip instead (#3692) |
-| region page and card page: `resource-summary:font:size` | error | 126 000 B | 119 411 B on each of three runs of #3714 on CI (+ ~5 %): the fixture's region opens near enough for the names of streets and rivers |
-| region page `/wv/9001/r/9001` and card page `/wv/9001/r/9001/e/9001`: `requests-except:openfreemap.org:size` | error | 812 000 B | 772 848 B on the card page on #3714's head (+ ~5 %), 119 kB of it letters and 17 kB a tile of the relief. It was 715 000 B over 682 912 B, the heaviest of eighteen CI runs on #1641, #1644 and #1646 (+ ~5 %): everything the page fetched but the OpenStreetMap basemap, which held within 5 kB |
+| region page and card page: `resource-summary:font:size` | error | 83 000 B | 78 885 B on each of six runs of #3872 on CI (+ ~5 %). It was 126 000 B over 119 411 B (#3714): the fixture's region opens near enough for the names of streets and rivers |
+| region page `/wv/9001/r/9001` and card page `/wv/9001/r/9001/e/9001`: `requests-except:openfreemap.org:size` | error | 772 000 B | 735 597 B on the region page on #3872's head (+ ~5 %). It was 812 000 B over 772 848 B on the card page on #3714's head, 119 kB of it letters and 17 kB a tile of the relief, and before that 715 000 B over 682 912 B, the heaviest of eighteen CI runs on #1641, #1644 and #1646 (+ ~5 %): everything the page fetched but the OpenStreetMap basemap, which held within 5 kB |
 | both pages: `requests-except:openfreemap.org:count` | error | 57 | 42 / 45 requests on the region / card page, the same on each of three CI runs on #1900, with the shells' quarter of headroom over the heavier. Was 105 over 44–122: the map flew to the region from the whole world and fetched Martin's vector tiles at every zoom the animation rendered; it now frames the region at once, and fetches the tiles of zoom 1 and of the region's zoom only (#1842) |
-| both pages: `resource-summary:total:size` and `:count` | warn | 1 065 000 B, 79 | 1 006 525–1 011 773 B on 60 / 63 requests on the region / card page on each of three CI runs of #1900, the basemap's 18 raster tiles included (+ ~5 %, and the quarter of headroom on the count). Was 2 200 000 B and 145 over 1 365 877–2 317 656 B on 108–132 requests, while a flight into the region fetched 34–52 tiles (#1842). Read, not gated, while the basemap is a public server's |
+| both pages: `resource-summary:total:size` and `:count` | warn | 772 000 B, 57 | the same figures and lines as above, since no run fetches the basemap (#2351). It was 1 065 000 B and 79 over 1 006 525–1 011 773 B on 60 / 63 requests on the region / card page on each of three CI runs of #1900, the basemap's 18 raster tiles included (+ ~5 %, and the quarter of headroom on the count). Was 2 200 000 B and 145 over 1 365 877–2 317 656 B on 108–132 requests, while a flight into the region fetched 34–52 tiles (#1842). Read, not gated, while the basemap is a public server's |
 | both pages: `largest-contentful-paint`, `total-blocking-time`, `interactive` | warn | 2 000 ms / 430 ms on the region page and 850 ms on the card page / 2 500 ms | TBT 295–340 and 654–713 ms on #3714's head on CI, where the atlas is drawn in software. Before it: LCP 0.93–1.30 s, TBT 125–304 ms, TTI 1.51–1.78 s on the CI runner across #1641 and #1644. `error` once more CI runs show where they sit |
 | region page: `cumulative-layout-shift` | warn | the shells' 0.02 | 0.011 on the CI runner, 0.001–0.017 on the mini PC |
 | card page: `cumulative-layout-shift` | error | the shells' 0.02 | 0.00005 on each of three runs on the mini PC, where main measured 0.259–0.309 (#1639) |
 
 The local run has its own file, `frontend/perf/lighthouse-budgets.local.json`.
 Since the relief (§ The drawn ground) the map's pages have lines of their own in it,
-from the runs of 2026-12-27 on #3714 + ~5 % and a quarter on the counts: 1 425 000 B
-and 94 requests for the map root, 1 411 000 B and 88 for Europe, 1 875 000 B and 102
-for the Prado's card, and warnings for the time each blocks. The last two came down from
+1 425 000 B and 94 requests for the map root, 1 357 000 B and 84 for Europe, 1 875 000 B
+and 78 for the Prado's card, and warnings for the time each blocks (3 000, 2 050 and 1 850 ms).
+Europe's bytes, both pages' counts and their times were lowered to the runs of 91683f007 on
+2026-12-31 (+ ~5 % on bytes, a quarter on the rest), from 1 411 000 B and 88, and from 102.
+Before that the last two pages came down from
 1 550 000 B and from 2 285 000 B and 131 once the list left most of its rows' cards to be
 read apart (#3718): the runs of 2026-12-28 on #3742 measured 1 343 918 B and 1 785 861 B. A page with no line of its own
 keeps the lines the map root had. The figures before the relief: the file came
@@ -2048,6 +2106,34 @@ screens left the entry chunk (#643): the local one from 1 255 000 B to
 965 000 B, the CI lane's from 1 140 000 B to 805 000 B, each from a
 measured run.
 
+**Where a limit comes from.** A limit answers how long a traveller waits, so each has a goal
+worked out from a published time, and the line in the file is never looser than the page needs today.
+
+| What a traveller waits for | Goal | Where it comes from |
+|---|---|---|
+| the main content | 2.5 s, poor over 4 s | [Core Web Vitals](https://web.dev/articles/defining-core-web-vitals-thresholds), three visits of four |
+| an answer to a press | 200 ms, poor over 500 ms | the same page |
+| nothing jumps | a shift of 0.1, and we hold 0.02 | the same page |
+| the page is usable in 3 s | 1 258 kB in all, 650 kB of it code | [The Performance Inequality Gap, 2026](https://infrequently.org/2025/11/performance-inequality-gap-2026/): 9 Mbps, 100 ms, a Galaxy A24 and an HP 14 laptop, a page that is half code |
+| the page is usable in 5 s | 2 411 kB in all | the same page |
+
+The last two are one author's model and no standard. Held against the pages (`perf:local`,
+91683f007, 2026-12-31, medians of three), with the 144 kB of the map library's worker added, which
+Lighthouse does not see:
+
+| | code | in all | goal in all | over it |
+|---|---|---|---|---|
+| the world | 728 kB | 1 514 kB | 1 258 kB, 3 s | 256 kB: the worker, and the region tiles a traveller presses from the globe |
+| Europe | 753 kB | 1 437 kB | 1 258 kB, 3 s | 179 kB: the worker, and a part of the list of 5 000 places |
+| the Prado's page | 753 kB | 1 936 kB | 2 411 kB, 5 s | under it, but the streets of an outside host come on top (§ What each page downloads) |
+
+So the code is 78 to 103 kB over the 650 kB of three seconds. More than half of it, 416 kB, is the
+map library with its worker. The lane's script line of 620 000 B leaves the worker out, so its part
+of the goal is 506 kB. That line, and the total of a page over its goal, are therefore temporary:
+they may only come down. How long the screen may be busy is judged on a traveller's machine and
+not by these lines: the maintainer accepted the phone's figures on 2026-12-31 (§ Against a real
+phone), and an application of its own is planned for phones.
+
 The rule:
 
 - **A budget sits just above the last measured baseline.** Bytes get about
@@ -2059,9 +2145,17 @@ The rule:
   observed there, rounded up.
 - **Lowering a budget is a deliberate pull request** — after a change that
   earned it, with the new baseline recorded here.
-- **Raising a budget needs a stated reason in the pull request** — what
-  grew, why it is worth it, and what the visitor gets for it. "The gate
-  went red" is not a reason.
+- **A budget is raised only with the maintainer's word, given before the merge.**
+  Between August and 27 December 2026 the lines went up 47 times and down 21,
+  mostly in small steps after a new feature. So the pull request first says what grew, by file, and what was tried against it with its
+  measured gain, in this order: leave it out, fetch it where it is needed
+  (`codeAhead`, `lazyChunk`), split it from what every page loads, take
+  something else out of the same file. It then says what a traveller gets for
+  the rest. "The gate went red" is not a reason, and neither is a line that
+  stands close to the page.
+- **Code moved between two chunks is no raise** where the scripts of the page
+  do not grow: the two `size-limit` rows move together, by the same bytes, and
+  the pull request shows the page's sum before and after.
 - **A bump of the lane's tools re-measures the baseline before its pull
   request merges.** Lighthouse revises its scoring between majors and a
   Chromium release changes what a long task costs, so a budget that turns red
@@ -2086,16 +2180,16 @@ The rule:
   (`requests-except:openfreemap.org:size` and `:count`), and its total is
   read at `warn`. The lines were set while the lanes still fetched the tiles,
   because a visitor pays for the tiles but a public server renders them; the
-  totals' `warn` lines still carry the tiles' bytes as margin until they are
-  next measured. Every page of the CI lane is gated so
+  total's `warn` line of a page with no line of its own still carries the tiles'
+  bytes as margin until it is next measured. Every page of the CI lane is gated so
   since #2290 (the region and card pages since #669). On the pages at
   world zoom the tiles moved by up to 1.7 kB between runs of one head, while
   what the app served moved by 5 B, so a line on the total left 0.1 % of
   headroom that the tiles alone could spend. The lines without the basemap
   stand 4.3 % over the heaviest run measured (685 827 B), as other byte
-  lines stand about 5 % over theirs. The totals can gate again once their
-  lines are measured without the tiles, which no run fetches since #2351;
-  until then those lines carry the tiles' bytes as margin. The local
+  lines stand about 5 % over theirs. The totals of the map's pages are measured
+  without the tiles now, which no run fetches since #2351, so they say the same
+  as the lines beside them. The local
   run keeps its total lines: there the root's line stands 47 kB over the
   page, and its tiles moved by 0.3 kB across the three runs of `perf:local`
   on 2026-11-03 (50.8 kB on the map root).
@@ -2120,17 +2214,10 @@ Filed, and linked here so the baseline is read with them in mind:
   on the backend side; the probe's row for `tile_world_view_root_regions/3/4/2`
   is its number.
 - #560 — island specks survive simplification and bloat cold tiles.
-- #3692 — the map's first screen blocks longer than before its redesign, and
-  the world layer (#910) is a part of that.
-  The controlled pair above measured 2 188 → 2 675 ms, **on a build that
-  predates the mounting gate** that the fixture lane then forced and the runner
-  priced at 158 ms; what the layer costs this page now is therefore unmeasured,
-  and the first thing #3692 needs is a fresh pair rather than that number. Three
-  hypotheses were tested on the old build and hold regardless of it. It is not the bytes, not the transport, and not the number of
-  points. What is left is the heatmap's viewport-sized framebuffer, which the
-  same layer cost over a vector tile source too, so it is a question about
-  drawing a heatmap at world zoom rather than about this endpoint. Every byte
-  budget passes, and `total-blocking-time` is a line `main` already fails.
+- The map's first screen blocks longer than before its redesign on a machine that draws in
+  software, as the lanes do. With a graphics chip the two are alike (§ The drawn ground), and the
+  phone's difference is accepted (§ Against a real phone, #3692). For the world layer's part (#910)
+  three causes were ruled out: the bytes, the transport and the number of points.
 - #557 — closed by ADR-0043: every picture a run writes is a Commons file,
   sized by Wikimedia's own CDN through `Special:FilePath?width=`, where four in
   five used to be the World Heritage portal's originals of up to 40 MB behind a
