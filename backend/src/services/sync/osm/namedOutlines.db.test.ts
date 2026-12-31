@@ -144,6 +144,76 @@ describe('the outline of a place mapped away from its point (ADR-0357)', () => {
     expect(await held()).toEqual([]);
   });
 
+  it('takes nothing for a building that is gone, whose name and item another may carry', async () => {
+    await place(HOUSE, 'Singer Building');
+    await area(974037, ITEM(HOUSE), 1899, { building: 'yes', name: 'Singer Building' });
+    await writeNamedOutlines(AT);
+    expect((await held()).map(row => row.experience_id)).toEqual([HOUSE]);
+
+    await pool.query(`INSERT INTO place_periods (experience_id, says, ordinal, ended, source_id, decided_at) VALUES ($1, 'stood', 1, true, 11, NOW())`, [HOUSE]);
+    await writeNamedOutlines(NEXT);
+
+    expect(await held()).toEqual([]);
+  });
+
+  it('does not read the bracket of a name as the name', async () => {
+    await place(HOUSE, 'Round Tower (Mardakan)');
+    await area(974038, ITEM(HOUSE), 684, { building: 'yes', 'name:en': 'Quadrangular castle Mardakan' });
+    await writeNamedOutlines(AT);
+    expect(await held()).toEqual([]);
+
+    await pool.query(`UPDATE osm_objects SET tags = tags || '{"name:en": "Round Tower (Mardakan)"}' WHERE osm_id = 974038`);
+    await writeNamedOutlines(NEXT);
+    expect((await held()).map(row => row.experience_id)).toEqual([HOUSE]);
+  });
+
+  it('takes an object of the whole name, whose words without the bracket name no place', async () => {
+    await place(HOUSE, 'Church (Mardakan)');
+    await area(974043, ITEM(HOUSE), 900, { building: 'yes', name: 'Church (Mardakan)' });
+
+    await writeNamedOutlines(AT);
+
+    expect((await held()).map(row => row.experience_id)).toEqual([HOUSE]);
+  });
+
+  it('takes no object by a name that only the missing bracket makes the same', async () => {
+    await place(HOUSE, 'Old Town Hall (Munich)');
+    await area(974041, ITEM(HOUSE), 900, { building: 'yes', name: 'Old Town Hall' });
+
+    await writeNamedOutlines(AT);
+
+    expect(await held()).toEqual([]);
+  });
+
+  it('still draws a place whose kind ended while the building stands', async () => {
+    await place(HOUSE, 'Rodin Gallery');
+    await pool.query(
+      `INSERT INTO place_periods (experience_id, kind_id, says, ordinal, ended, source_id, decided_at)
+       SELECT experience_id, kind_id, 'stood', 1, true, source_id, NOW() FROM source_records WHERE experience_id = $1`, [HOUSE]);
+    expect((await pool.query('SELECT gone FROM source_records WHERE experience_id = $1', [HOUSE])).rows).toEqual([{ gone: true }]);
+    await area(974042, ITEM(HOUSE), 900, { building: 'yes', name: 'Rodin Gallery' });
+
+    await writeNamedOutlines(AT);
+
+    expect((await held()).map(row => row.experience_id)).toEqual([HOUSE]);
+  });
+
+  it('leaves a place whose namesake stands at its point, where the object has the name by a translation alone', async () => {
+    await place(HOUSE, 'Montpelier');
+    await area(974039, ITEM(HOUSE), 528, { amenity: 'grave_yard', name: 'James Madison Cemetery', 'name:nl': 'Montpelier' });
+    await writeNamedOutlines(AT);
+    expect((await held()).map(row => row.experience_id)).toEqual([HOUSE]);
+
+    await area(974040, ITEM(ESTATE), 129, { building: 'yes', name: 'Montpelier Mansion; Montpelier' });
+    await writeNamedOutlines(NEXT);
+    expect(await held()).toEqual([]);
+
+    // An object of the name itself is the place's own, whatever stands at the point.
+    await pool.query(`UPDATE osm_objects SET tags = tags || '{"name": "Montpelier"}' WHERE osm_id = 974039`);
+    await writeNamedOutlines(NEXT);
+    expect((await held()).map(row => row.experience_id)).toEqual([HOUSE]);
+  });
+
   it('takes the nearest of several objects, and none for a curated, a refused or an Archaeology place', async () => {
     await place(MONASTERY, 'Kloster Arnsburg');
     await area(974012, ITEM(MONASTERY), 2000, { name: 'Kloster Arnsburg' });
