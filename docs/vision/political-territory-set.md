@@ -33,14 +33,20 @@ There are two exceptions:
 - An authority that calls its land a state of its own is named: Somaliland, Transnistria.
 - An armed group that wants to govern the whole country is not named, and the answer is the country: Yemen, for Sanaa under the Houthis.
 
-**Which states claim it.** A state claims a place if its government officially called the land its own in at least two different years of
-the last ten. An authority that calls its land a state of its own counts as a state here.
+**Which states claim it.** A state claims a place if its government officially said, in at least two different years of the last ten, that
+the land is its own, or that the land should by right become its own and whoever holds it has no right to keep it. An authority that calls
+its land a state of its own counts as a state here.
 
-- "Colonial" and "disputed" do not say whose the land is. "Occupied" says it only from a state whose own law or official map shows the land
-  as its own.
+- The two halves of the second may stand in different statements, and these may be older than ten years. Once both are shown, each of the
+  last ten years in which the state upholds either of them counts. To demand the land back as of right says both at once.
+- A proposal to settle the dispute by a vote or in court does not take the claim away. Pakistan wants a vote on the Kashmir that India
+  runs, and claims it.
+- A wish to have the land, support for its people's right to decide and a call on the other side to leave are no claim.
+- "Colonial" and "disputed" do not say whose the land is. "Occupied" says only that the other side has no right to it. It counts for a
+  state whose own law, official map or statement shows the land as its own, or as what should by right become its own.
 - A law or a map counts for the year in which it was issued. A later statement that upholds it counts for its own year.
 - An act in force that gives the land up ends the claim made before it, not one made later. Only the years after the act count then. Spain
-  gave Gibraltar up by a treaty of 1713 and asks for it back today, so it claims it.
+  gave Gibraltar up by a treaty of 1713 and today demands it back as of right, so it claims it.
 
 **An expected place** is one the survey lists name and the catalogue does not hold yet
 ([`catalogue-coverage.md`](../tech/catalogue-coverage.md)). The lists cover few localities, so a land without one may simply not have been
