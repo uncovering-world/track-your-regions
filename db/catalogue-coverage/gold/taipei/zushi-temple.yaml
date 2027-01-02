@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zushi-temple
+ids: {wikidata: Q698701}
+statements:
+  name: Zushi Temple
+  alias: [Changfu Temple, Qingshui Zushi Temple, Zushih Temple, 三峽長福巖, 三峽祖師廟, 三峽清水祖師廟]
+  founded: {from: "1767", source: "https://en.wikipedia.org/wiki/Changfu_Temple", note: "by settlers from Anxi in Fujian"}
+  stood:
+    - {from: "1769", until: "1895", reason: destroyed, source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "burnt by Japanese troops, as the fighters against them had their headquarters in it"}
+    - {from: "1899", source: "https://www.taiwan.net.tw/m1.aspx?id=R126&sNo=0001016", note: "the year of the second rebuilding"}
+  construction:
+    - {from: "1767", until: "1769", source: "https://zh.wikipedia.org/wiki/三峽長福巖"}
+    - {from: "1833", source: "https://www.taiwan.net.tw/m1.aspx?id=R126&sNo=0001016", note: "rebuilt after an earthquake"}
+    - {from: "1899", source: "https://www.taiwan.net.tw/m1.aspx?id=R126&sNo=0001016"}
+    - {from: "1947", source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "the temple of today, built on for decades: the beams of the main hall were set in 1963, the drum tower was under way in 1975. No page read names an end"}
+  maker:
+    - {value: Li Mei-shu, role: architect, source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "the painter who led the rebuilding, drew its plans and chose its masters"}
+    - {value: 陳田, role: builder, source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "master carpenter of the rebuilding from 1947"}
+    - {value: 陳己同, role: builder, source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "master carpenter of the rebuilding from 1947"}
+    - {value: 陳次武, role: builder, source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "master carpenter of the rebuilding from 1947"}
+    - {value: 黃龜理, role: artist, source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "of carvings in wood"}
+    - {value: 李煥文, role: artist, source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "of carvings in wood"}
+    - {value: 蕭博文, role: artist, source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "of carvings in wood"}
+    - {value: 李松林, role: artist, source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "of carvings in wood"}
+    - {value: 蔣銀牆, role: artist, source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "of carvings in stone; he cut the two lions out of the block"}
+    - {value: 張清玉, role: artist, source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "finished the two lions"}
+    - {value: 施天福, role: artist, source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "of carvings in stone"}
+    - {value: 施弘毅, role: artist, source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "of carvings in stone"}
+    - {value: 劉英宏, role: artist, source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "of carvings in stone"}
+    - {value: 石連池, role: artist, source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "of the cut-porcelain figures on the roofs"}
+    - {value: 林再興, role: artist, source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "of the cut-porcelain figures on the roofs"}
+    - {value: 林瑞芳, role: artist, source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "of the cut-porcelain figures on the roofs"}
+  shape: point
+  location: {lat: 24.9338, lon: 121.37}
+  address: "No. 1, Changfu Street, Sanxia District, New Taipei"
+  placed_in: Taiwan > New Taipei > Sanxia
+  use:
+    - {value: temple, from: "1769", source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "of the folk faith"}
+    - {value: school, from: "1813", until: "", source: "https://zh.wikipedia.org/wiki/三峽長福巖", note: "the scholar 陳川 taught the children of the place in it"}
+  access: {value: open, source: "https://newtaipei.travel/zh-tw/attractions/detail/109622", note: "the page of New Taipei's tourist office, read in January 2027: every day 5:00-22:00; the state's register of monuments has 5:00-21:30. Free by the Chinese article, and guided tours are free too. No incense is burnt in the main hall, whose ceiling is hard to keep. No page read names a rule of dress"}
+  visible: something
+  dedicated_to: {value: Q700988, source: "https://en.wikipedia.org/wiki/Changfu_Temple", note: "the monk Qingshui Zushi"}
+  website: "http://www.longfuyan.org.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Changfu_Temple"
+  picture: "Sansia IMG 1765.JPG"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://www.wikidata.org/wiki/Q698701"
+  - "https://en.wikipedia.org/wiki/Changfu_Temple"
+  - "https://zh.wikipedia.org/wiki/三峽長福巖"
+  - "https://en.wikipedia.org/wiki/Li_Mei-shu"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/20180426000001"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109622"
+  - "https://www.taiwan.net.tw/m1.aspx?id=R126&sNo=0001016"
+notes: |
+  Carved all over: walls and columns of stone, a roof of wood, doors and guardians cast in bronze. The beams are not painted, as in most temples, but carved and laid with gold leaf. By the tourist office the finished temple is to have 156 carved columns. The finest are three pairs at the main hall, among them one of a hundred birds on a plum tree, and over that hall the ceiling winds up in a spiral.
+  Li Mei-shu had studied in Japan, and the leaves on the capitals have a look of Greece. In 1947 he had the stone columns of the Japanese Taiwan Shrine in Taipei taken down and brought here on all the ox carts of the town, to be used again. He led the work until 1983.
+  Both lions at the gate have their mouths open, where the lioness is usually shown with hers shut: man and woman were to have an equal say.
+  The god's birthday is the sixth day of the first lunar month. Huge pigs, fattened for the day, are killed and shown then, a custom from the settlers' offerings to the spirits of the hills; friends of animals protest against it, and the temple says that the god himself eats no meat.
+  A monument of New Taipei since 2018.

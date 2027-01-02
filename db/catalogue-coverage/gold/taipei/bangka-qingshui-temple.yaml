@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bangka-qingshui-temple
+ids: {wikidata: Q701295}
+statements:
+  name: Bangka Qingshui Temple
+  alias: [Qingshui Temple, Mengjia Zushi Temple, Tsushih Temple, Chingshui Temple, 艋舺清水巖, 艋舺清水巖祖師廟, 艋舺祖師廟]
+  founded: {from: "1787", source: "https://www.mj1787.com/about-temple.php"}
+  stood:
+    - {from: "1790", until: "1853", reason: destroyed, source: "https://zh.wikipedia.org/wiki/艋舺清水巖", note: "burnt in the street war between settlers of two parts of Quanzhou, because it stood in the way of an attack"}
+    - {from: "1867", source: "https://www.mj1787.com/about-temple.php", note: "rebuilt. The Chinese article has the work finished only in 1875"}
+  construction:
+    - {from: "1787", until: "1790", source: "https://zh.wikipedia.org/wiki/艋舺清水巖"}
+    - {from: "1867", until: "1875", source: "https://zh.wikipedia.org/wiki/艋舺清水巖", note: "the temple of today; the temple's own page and the register of monuments have it rebuilt in 1867"}
+    - {from: "1957", until: "1957", source: "https://www.mj1787.com/online-tour.php", note: "the gilded beam with flowers and birds in the front hall"}
+    - {from: "1968", until: "1968", source: "https://zh.wikipedia.org/wiki/艋舺清水巖", note: "the door gods painted on the three gates"}
+  maker:
+    - {value: Liao Shi-cheng, role: builder, source: "https://zh.wikipedia.org/wiki/艋舺清水巖", note: "of the front hall"}
+    - {value: 郭塔, role: builder, source: "https://zh.wikipedia.org/wiki/艋舺清水巖", note: "of the main hall, which he designed; no page read writes his name in Latin letters"}
+    - {value: 黃龜理, role: artist, source: "https://zh.wikipedia.org/wiki/艋舺清水巖", note: "the wood carvings under the eaves of the front hall"}
+    - {value: Chen Yu-feng, role: artist, source: "https://www.mj1787.com/online-tour.php", note: "of the beam of 1957"}
+    - {value: 陳壽彝, role: artist, source: "https://zh.wikipedia.org/wiki/艋舺清水巖", note: "of the door gods of 1968"}
+  shape: point
+  location: {lat: 25.04028, lon: 121.50213}
+  address: "No. 81, Kangding Road, Wanhua District, Taipei"
+  placed_in: Taiwan > Taipei > Wanhua
+  use:
+    - {value: temple, from: "1790", until: "1853", source: "https://zh.wikipedia.org/wiki/艋舺清水巖"}
+    - {value: temple, from: "1867", source: "https://www.mj1787.com/about-temple.php", note: "a Buddhist monk prayed to as a god, among gods of the Taoist and the folk faith"}
+    - {value: school, from: "1896", until: "", source: "https://zh.wikipedia.org/wiki/艋舺清水巖", note: "attached to the governor's language school"}
+    - {value: school, from: "1922", until: "", source: "https://ja.wikipedia.org/wiki/艋舺清水巌", note: "the second middle school of Taipei Prefecture began here; it is the senior high school 成功高中 of today"}
+  access: {value: open, source: "https://www.mj1787.com/online-tour.php", note: "the temple's page, read in January 2027, leads visitors round: they enter by the left door, the Dragon Side, and leave by the right, the Tiger Side; the register of monuments has it fully open. No page read names hours, a price or a rule of dress"}
+  visible: something
+  dedicated_to: {value: Q700988, source: "https://zh.wikipedia.org/wiki/艋舺清水巖", note: "Qingshui Zushi, a monk of the Song time, the guardian of the people of Anxi"}
+  website: "https://www.mj1787.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bangka_Qingshui_Temple"
+  picture: "Chin S Temple in Taipei.JPG"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://www.wikidata.org/wiki/Q701295"
+  - "https://en.wikipedia.org/wiki/Bangka_Qingshui_Temple"
+  - "https://zh.wikipedia.org/wiki/艋舺清水巖"
+  - "https://ja.wikipedia.org/wiki/艋舺清水巌"
+  - "https://www.mj1787.com/about-temple.php"
+  - "https://www.mj1787.com/online-tour.php"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/19850819000015"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=225"
+notes: |
+  The temple of the settlers from Anxi, whose guardian the monk is. In 1853 settlers from three counties of Quanzhou asked leave to burn it so as to reach their rivals from Tong'an over dry ground, and promised to pay for a new one; all they gave was a pair of dragon columns, by the Chinese article.
+  The woodwork is nearly all of that rebuilding, as no other temple in Taipei has kept it. Two brick reliefs in the front porch are signed and dated 1817.
+  A storm of June 1817 was made good by November of that year. The rear hall burnt down in 1940 and was never built again; stones of it lie behind the temple. Part of the right wing went in 1971, when Changsha Street was widened. The front and the main hall were restored from 1997 on.
+  The most honoured of its statues is the Zushi of the Dropping Nose, whose nose is said to fall off as a warning of danger. It was carried to the front in the war with France in 1884, and an emperor's plaque thanks it. Until 2016 Bangka and Tamsui kept the statue by turns; since then it is lent to no other temple.
+  The feast of his birthday is on the 6th day of the first lunar month, that of his enlightenment on the 6th of the fifth.
+  The Taiwanese film Monga shows it. A monument since 1985.

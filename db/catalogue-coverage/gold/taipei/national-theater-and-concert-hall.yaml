@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-theater-and-concert-hall
+ids: {wikidata: Q555332}
+statements:
+  name: National Theater and Concert Hall
+  alias: [NTCH, National Theater, National Concert Hall, National Chiang Kai-shek Cultural Center, 國家兩廳院, 國家戲劇院, 國家音樂廳, 兩廳院]
+  stood: {from: "1987-09-20", source: "https://en.wikipedia.org/wiki/National_Theater_and_Concert_Hall", note: "the day both were finished; the Chinese article has October, the month they opened in"}
+  construction: {until: "1987-09-20", source: "https://en.wikipedia.org/wiki/National_Theater_and_Concert_Hall", note: "planned from 1975 together with the memorial hall. No page read gives the start of the works"}
+  maker:
+    - {value: Yang Cho-cheng, role: architect, source: "https://en.wikipedia.org/wiki/National_Theater_and_Concert_Hall", note: "with Architects and Engineers Associates"}
+    - {value: Ret-Ser Engineering Agency, role: builder, source: "https://en.wikipedia.org/wiki/National_Theater_and_Concert_Hall", note: "榮民工程處 on the Chinese page"}
+    - {value: Flentrop, role: builder, source: "https://en.wikipedia.org/wiki/National_Theater_and_Concert_Hall", note: "the organ of 1987, of 4,172 pipes"}
+  shape: area
+  location: {lat: 25.035, lon: 121.51806}
+  address: "No. 21-1, Zhongshan South Road, Zhongzheng District, Taipei"
+  placed_in: Taiwan > Taipei > Zhongzheng
+  within: {value: chiang-kai-shek-memorial-hall, source: "https://zh.wikipedia.org/wiki/中正紀念堂", note: "on both sides of its square"}
+  use: {value: "theatre and concert hall", from: "1987-10-31", source: "https://en.wikipedia.org/wiki/National_Theater_and_Concert_Hall", note: "the day of the opening"}
+  access: {value: open, source: "https://www.cna.com.tw/news/acul/202607270126.aspx", note: "a page of 27 July 2026 announces 30 performances in the autumn festival of 22 October to 29 November, with tickets; in the spring festival one could walk in at any time for a game played through the house (page of 5 March 2026, https://www.cna.com.tw/news/acul/202603050051.aspx). The house's own pages are drawn by a script, and its hours were not read"}
+  visible: something
+  website: {value: "https://npac-ntch.org/", source: "https://www.wikidata.org/wiki/Q555332", note: "its pages are drawn by a script and show a program nothing"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Theater_and_Concert_Hall"
+  picture: "臺灣臺北國家兩廳院 National Theater and National Concert Hall in Taipei, TAIWAN.jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q555332"
+  - "https://en.wikipedia.org/wiki/National_Theater_and_Concert_Hall"
+  - "https://zh.wikipedia.org/wiki/國家兩廳院"
+  - "https://de.wikipedia.org/wiki/National_Theater_and_Concert_Hall"
+  - "https://zh.wikipedia.org/wiki/中正紀念堂"
+  - "https://www.cna.com.tw/news/acul/202607270126.aspx"
+  - "https://www.cna.com.tw/news/acul/202603050051.aspx"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=A12-00139"
+notes: |
+  Two palaces in the old Chinese style, with yellow tiles and red columns, face each other across Liberty Square: the concert hall on the north side, the theatre on the south.
+  The theatre has a hall of 1,498 seats and a small one for experiments, the concert hall one of 2,022 and one of 354. Its organ, by Flentrop, was the largest in Asia when it was put in. German and Dutch firms planned the sound, the stage and the lights.
+  Both hold a gallery, shops and cafés besides, the theatre a library of the performing arts, and the square between them is used for plays and concerts in the open. The Taiwan International Festival of Arts fills the spring, another festival the autumn.
+  In March 2004 the house became Taiwan's first administrative corporation, a public body run apart from the ministries, and since 2014 it is part of the National Performing Arts Center. The halls were mended between 2014 and 2017.

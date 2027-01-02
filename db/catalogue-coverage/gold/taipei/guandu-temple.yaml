@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: guandu-temple
+ids: {wikidata: Q701292}
+statements:
+  name: Guandu Temple
+  alias: [Lingshan Temple, 關渡宮]
+  founded: {from: "1712", source: "https://www.kuantu.org.tw/GDT_C_01_01.html", note: "by the old county chronicle, which the page quotes. The temple also tells of a monk who came in 1661, for which the Chinese article finds no document"}
+  stood: {from: "1897", source: "https://zh.wikipedia.org/wiki/關渡宮", note: "moved then to the present ground; the temple stood before on the hilltop, and from 1719 at the foot of the hill"}
+  construction: {from: "1897", source: "https://zh.wikipedia.org/wiki/關渡宮", note: "when the merchant 林大春, who studied the lore of the ground, bought the old place for a house of his own and had the temple moved"}
+  shape: point
+  location: {lat: 25.11786, lon: 121.46378}
+  address: "No. 360, Zhixing Road, Beitou District, Taipei"
+  placed_in: Taiwan > Taipei > Beitou
+  use: {value: temple, from: "1897", source: "https://zh.wikipedia.org/wiki/關渡宮", note: "of Mazu, with halls for Guanyin, Wenchang and other gods"}
+  access: {value: open, source: "https://www.kuantu.org.tw/news_guide.html", note: "the temple's page, read in January 2027: guided tours in the temple on Saturdays at 10:00, 11:00, 14:00 and 15:00. No page read names the hours of opening, a price or a rule of dress"}
+  visible: something
+  dedicated_to: {value: Q418226, source: "https://www.kuantu.org.tw/GDT_C_01_01.html", note: "Mazu, the goddess of the sea"}
+  website: "https://www.kuantu.org.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Guandu_Temple"
+  picture: "Kuan-du Temple.JPG"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://www.wikidata.org/wiki/Q701292"
+  - "https://en.wikipedia.org/wiki/Guandu_Temple"
+  - "https://zh.wikipedia.org/wiki/關渡宮"
+  - "https://www.kuantu.org.tw/GDT_C_01_01.html"
+  - "https://www.kuantu.org.tw/GDT_C_01_02.html"
+  - "https://www.kuantu.org.tw/GDT_C_01_03.html"
+  - "https://www.kuantu.org.tw/news_guide.html"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=237"
+notes: |
+  By the tourist office the oldest temple of Mazu in northern Taiwan. It looks over the place where the rivers of the Taipei basin run together towards the sea.
+  In the hill behind it are two tunnels. The Ancient Buddha Cave, some eighty metres long, leads past guardian kings to a Guanyin of a thousand arms and comes out above the river; the other is a cave of the God of Wealth. The hillside is laid out as a garden.
+  The gods of its doors are carved in relief, where most temples have them painted. A side hall honours Koxinga and three generals; its own temple was lost to the storm of 1961.
+  Its first house, built under 賴科, the interpreter set over the first peoples of the region, was thatched with straw. In 1715 it was built anew in wood with a tiled roof, and the magistrate gave it the name Lingshan. At the foot of the hill it was rebuilt in 1782, since it faced the wrong way, and again in 1823 after storms. The temple of the present ground was repaired in 1922 and took its name of today then.
+  Its great feast is Mazu's birthday on the 23rd day of the third lunar month, with rites of nine days round it; nine days more, from the 9th day of the ninth, keep her ascent to heaven.

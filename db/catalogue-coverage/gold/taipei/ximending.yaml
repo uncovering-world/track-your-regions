@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ximending
+ids: {wikidata: Q63227}
+statements:
+  name: Ximending
+  alias: [Hsimenting, Ximending Pedestrian Area, 西門町]
+  founded: {from: "189X", source: "https://ja.wikipedia.org/wiki/西門町", note: "as a place of amusement; the first theatre, the 東京亭, opened in 1895 by the Chinese article and in 1896 by the tourist office. The name was given in 1922"}
+  shape: area
+  outline: {osm: way/229825131}
+  location: {lat: 25.0426, lon: 121.508}
+  placed_in: Taiwan > Taipei > Wanhua
+  access: {value: open, source: "https://news.ltn.com.tw/news/life/breakingnews/5039083", note: "streets, at any hour. Some 1.1 km of them belong to walkers alone from 18:00 to 23:00 on weekdays and from 11:00 to 23:00 on days off (page of 10 May 2025). Since 1 June 2026 smoking is forbidden in the quarter (https://www.cna.com.tw/news/aloc/202605300076.aspx)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ximending"
+  picture: {value: "Ximending rainbow crossing 201910.jpg", note: "in October 2019"}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q63227"
+  - "https://en.wikipedia.org/wiki/Ximending"
+  - "https://zh.wikipedia.org/wiki/西門町"
+  - "https://ja.wikipedia.org/wiki/西門町"
+  - "https://de.wikipedia.org/wiki/Ximending"
+  - "https://fr.wikipedia.org/wiki/Ximending"
+  - "https://news.ltn.com.tw/news/life/breakingnews/5039083"
+  - "https://www.cna.com.tw/news/aloc/202605300076.aspx"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=2254"
+notes: |
+  The quarter outside the West Gate of the old city, which was torn down in 1905. It was marsh and waste ground until the Japanese laid out a place of amusement here on the model of Asakusa in Tokyo; the first theatres opened in the 1890s. The name is that of a Japanese ward of 1922, and today covers more than the ward did.
+  From the 1930s it was the street of the cinemas, and after 1949 of singers' halls for the soldiers and families from the mainland. The Chunghwa Market, a row of shops along its edge, was pulled down in 1992. By then the trade had moved to the east of the city.
+  From 1999 cars were kept out on weekends and holidays, and the young came back. Tourists call it the Harajuku or the Shibuya of Taipei: clothes, cinemas, street shows, a lane of tattooists and much to eat. The bars round the Red House are the meeting place of the city's gays and lesbians.

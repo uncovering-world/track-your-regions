@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dadaocheng
+ids: {wikidata: Q392488}
+statements:
+  name: Dadaocheng
+  alias: [Twatutia, Tataocheng, Daitotei, 大稻埕]
+  founded: {from: "1851", source: "https://en.wikipedia.org/wiki/Dadaocheng", note: "the first shop, of Lin Lan-tian from Keelung"}
+  shape: area
+  location: {lat: 25.05722, lon: 121.51167}
+  placed_in: Taiwan > Taipei > Datong
+  access: {value: open, source: "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=A12-00004", note: "streets and a quay, at any hour"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dadaocheng"
+  picture: {value: "Aerial photographs of Dihua Street.jpg", note: "Dihua Street, its main street, from the air"}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q392488"
+  - "https://en.wikipedia.org/wiki/Dadaocheng"
+  - "https://zh.wikipedia.org/wiki/大稻埕"
+  - "https://ja.wikipedia.org/wiki/大稲埕"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=A12-00004"
+notes: |
+  The name means a large ground for drying rice. Before the Chinese settlers it was the land of a plains people, whom the Chinese article calls the Basay.
+  In 1853 the people of Tong'an, beaten in a street war in Bangka, moved here with their god. The river still carried ships here when it had silted up at Bangka, and once the port of Tamsui was opened to foreigners in 1860 this became the trading town of the north: tea above all, then cloth, dried goods and herbs. From here oolong went to New York in 1869, sold as Formosa Tea.
+  The first railway of Taiwan had its station by the quay from 1891.
+  Under Japan it was the town of the Taiwanese beside that of the Japanese, with theatres, famous eating houses and the clubs of those who asked for rights: the Taiwanese Cultural Association was begun here in 1921.
+  The old shop fronts stand along Dihua Street and the streets beside it. At the quay, where no ship of trade calls any more, there are fireworks on feast days and a path for cyclists.

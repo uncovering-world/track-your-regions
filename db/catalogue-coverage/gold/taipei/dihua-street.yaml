@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dihua-street
+ids: {wikidata: Q5276412}
+statements:
+  name: Dihua Street
+  alias: [迪化街]
+  stood: {from: "1851", source: "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=R108", note: "the first shops; two years later the people of Tong'an built their shops and the Centre Street was made"}
+  construction:
+    - {from: "185X", source: "https://en.wikipedia.org/wiki/Dihua_Street", note: "the Centre Street. The South Street followed by 1859, when the City God's temple was finished, then the parts to the north (https://zh.wikipedia.org/wiki/大稻埕)"}
+    - {from: "192X", source: "https://zh.wikipedia.org/wiki/迪化街", note: "many fronts of today, in a modern style of plain lines or a rich Western one, from the end of the decade until the war"}
+  shape: line
+  line: [{osm: way/1274537823}, {osm: way/1274537831}, {osm: way/1274538025}, {osm: way/60730645}]
+  location: {value: {lat: 25.055104, lon: 121.51003}, source: "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=R108", note: "at its old southern part"}
+  placed_in: Taiwan > Taipei > Datong
+  within: {value: dadaocheng, source: "https://en.wikipedia.org/wiki/Dihua_Street"}
+  access: {value: open, source: "https://news.ltn.com.tw/news/life/breakingnews/5039083", note: "a street, at any hour. On Sundays from 10:00 to 17:00 its southern part, up to Minsheng West Road, belongs to walkers alone (page of 10 May 2025)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dihua_Street"
+  picture: "Buildings along Dihua Street 07.23 (2).jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://www.wikidata.org/wiki/Q5276412"
+  - "https://en.wikipedia.org/wiki/Dihua_Street"
+  - "https://zh.wikipedia.org/wiki/迪化街"
+  - "https://ja.wikipedia.org/wiki/迪化街"
+  - "https://zh.wikipedia.org/wiki/大稻埕"
+  - "https://news.ltn.com.tw/news/life/breakingnews/5039083"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=R108"
+notes: |
+  The main street of Dadaocheng and, by the English article, the oldest street of Taipei, with parts from the time of the Dutch; the other pages begin it in the 1850s. Dried mushrooms and seafood, tea, Chinese herbs and cloth are sold here, above all wholesale.
+  Behind a narrow front each house runs far back, up to fifty metres: the shop in front, and behind it rooms for storing, working and living. Plain brick houses of the Qing time stand beside fronts with gables, garlands and family crests, and beside others of smooth concrete.
+  Under Japan the quarter was 永樂町 from 1922. The street got the name of a city in the far west of China in 1947, as the streets of Taipei were named after the map of that country, its west in the west of the city.
+  From 1977 the city meant to widen the street from 7.8 to 20 metres, which would have taken every front. Citizens and scholars fought the plan under the call "I love Dihua Street", and since 1995 the houses are protected, 77 of them as historic; the owners got building rights elsewhere.

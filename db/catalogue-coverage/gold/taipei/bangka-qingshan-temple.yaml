@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bangka-qingshan-temple
+ids: {wikidata: Q15902578}
+statements:
+  name: Bangka Qingshan Temple
+  alias: [Manka Qingshan Temple, 艋舺青山宮, 青山宮]
+  founded: {from: "1856", source: "https://nchdb.boch.gov.tw/assets/overview/monument/19850819000016", note: "the temple; the god's image had come from Hui'an in Fujian in 1854 and stood first in a small shrine on the old street (https://zh.wikipedia.org/wiki/艋舺青山宮)"}
+  stood: {from: "1859", source: "https://nchdb.boch.gov.tw/assets/overview/monument/19850819000016"}
+  construction:
+    - {from: "1856", until: "1859", source: "https://nchdb.boch.gov.tw/assets/overview/monument/19850819000016"}
+    - {from: "1938", source: "https://zh.wikipedia.org/wiki/艋舺青山宮", note: "the carved stone front, in place of one of earth and wood"}
+    - {from: "1979", source: "https://zh.wikipedia.org/wiki/艋舺青山宮", note: "the rear hall, rebuilt in concrete with three floors above the ground and one under it"}
+  maker: {value: 謝萬來, role: artist, source: "https://zh.wikipedia.org/wiki/艋舺青山宮", note: "of the dragon columns of the stone front; no page read writes the name in Latin letters"}
+  shape: point
+  location: {lat: 25.04001, lon: 121.49952}
+  address: "No. 218, Section 2, Guiyang Street, Wanhua District, Taipei"
+  placed_in: Taiwan > Taipei > Wanhua
+  use: {value: temple, from: "1859", source: "https://nchdb.boch.gov.tw/assets/overview/monument/19850819000016", note: "of the folk faith"}
+  access: {value: open, source: "https://news.pts.org.tw/article/785088", note: "a page of 9 December 2025 shows the temple at its feast, with the crowd round it; the register of monuments has it fully open. No page read names hours, a price or a rule of dress"}
+  visible: something
+  dedicated_to: {value: Q81650773, source: "https://nchdb.boch.gov.tw/assets/overview/monument/19850819000016", note: "the King of Qingshan, with the title 靈安尊王: the general 張悃, who guarded Hui'an"}
+  picture: "Manka Qingshan Temple 20060409.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://www.wikidata.org/wiki/Q15902578"
+  - "https://zh.wikipedia.org/wiki/艋舺青山宮"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/19850819000016"
+  - "https://news.pts.org.tw/article/785088"
+  - "https://news.pts.org.tw/article/379182"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=220"
+notes: |
+  Fishermen from Hui'an brought the god over in an epidemic of 1854. By the story his image grew too heavy to carry in the old street, and the throw of the moon blocks said he wished to stay there.
+  A narrow temple between shop houses: three bays wide, three halls deep, with an eight-sided ceiling in the front hall. The stone of the dragon columns was left over from the Japanese shrine of Taiwan.
+  The god searches out good and evil among the living and the dead, with eight offices beside him. His night patrols on the 20th and 21st of the tenth lunar month, and the parade on the 22nd, are the great feast of Bangka and one of the three great temple fairs of Taipei; the city lists them as living heritage since July 2010. The 23rd is the god's birthday. In 2025 they marked 170 years of the temple.
+  A short circuit on 19 November 2013 burnt ceilings and carvings of the front hall; they were mended by 8 November 2014. The whole temple had been restored by the end of 2006. A monument since 1985.

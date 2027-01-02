@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: xiahai-city-god-temple
+ids: {wikidata: Q10937179}
+statements:
+  name: Xia-Hai City God Temple
+  alias: [Xiahai City God Temple, Taipei Xia-Hai City God Temple, 台北霞海城隍廟, 霞海城隍廟]
+  founded: {from: "1856", source: "https://nchdb.boch.gov.tw/assets/overview/monument/19850819000011", note: "the temple in Dadaocheng. An earlier one for the same god, in the quarter 八甲莊 of Bangka, burnt in the street war of 1853"}
+  stood: {from: "1859", source: "https://nchdb.boch.gov.tw/assets/overview/monument/19850819000011"}
+  construction:
+    - {from: "1856", until: "1859", source: "https://zh.wikipedia.org/wiki/台北霞海城隍廟", note: "paid for by the people of the quarter; finished on the 18th day of the third lunar month of 1859"}
+  shape: point
+  location: {lat: 25.05559, lon: 121.51007}
+  address: "No. 61, Section 1, Dihua Street, Datong District, Taipei"
+  placed_in: Taiwan > Taipei > Datong
+  within:
+    - {value: dadaocheng, source: "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=2595"}
+    - {value: dihua-street, source: "https://en.wikipedia.org/wiki/Taipei_Xia-Hai_City_God_Temple"}
+  use: {value: temple, from: "1859", source: "https://nchdb.boch.gov.tw/assets/overview/monument/19850819000011", note: "of the folk faith"}
+  access: {value: open, source: "https://www.cna.com.tw/news/acul/202608240190.aspx", note: "a page of 24 August 2026 has worshippers in the forecourt and at the matchmaker god; the register of monuments has the temple fully open. No page read names hours, a price or a rule of dress"}
+  visible: something
+  dedicated_to: {value: Q10565917, source: "https://nchdb.boch.gov.tw/assets/overview/monument/19850819000011", note: "the City God of Xiahai in Tong'an"}
+  website: {value: "https://www.tpecitygod.org/", source: "https://zh.wikipedia.org/wiki/台北霞海城隍廟", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taipei_Xia-Hai_City_God_Temple"
+  picture: "Taipei Xia-Hai City God Temple 20180729.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://www.wikidata.org/wiki/Q10937179"
+  - "https://en.wikipedia.org/wiki/Taipei_Xia-Hai_City_God_Temple"
+  - "https://zh.wikipedia.org/wiki/台北霞海城隍廟"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/19850819000011"
+  - "https://www.cna.com.tw/news/acul/202608240190.aspx"
+  - "https://news.ltn.com.tw/news/life/paper/1743745"
+  - "https://www.taipeitimes.com/News/lang/archives/2026/06/11/2003858873"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=2595"
+notes: |
+  Over a hundred people of Tong'an brought the god over in 1821. In 1853 they lost the street war in Bangka, saved his image from the flames and fled north; it stood in the cake shop of the Chen family until the temple was built. That family has kept the temple to this day. Thirty-eight men who died on the flight are honoured in a side hall.
+  A small temple of one hall and a porch: some 152 square metres with over six hundred images of gods, set in steps one above the other. By the lore of the ground it stands on a hen's nest, which must not be disturbed, and so it was never made larger.
+  Most visitors of today come to Yue Lao, the old man under the moon, who ties couples together. His image, carved by 王稻瑞 of Luzhou, has stood here since 1971. One burns incense, offers joss paper and sweets, and takes home a red thread. The City God's wife was given to him in 1893.
+  The god's birthday is the 13th day of the fifth lunar month. Its parade is on record since 1879, and the Chinese article calls it the largest procession for a god in Taipei. In 2026 the temple held its festival from the middle of June to early July.
+  Repairs: 1934-1935, 1971, and from 1994 to 16 May 1998, when tiles gave way to stone. A monument since 1985.

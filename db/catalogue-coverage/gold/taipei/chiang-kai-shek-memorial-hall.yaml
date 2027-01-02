@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chiang-kai-shek-memorial-hall
+ids: {wikidata: Q540794}
+statements:
+  name: Chiang Kai-shek Memorial Hall
+  alias: [National Chiang Kai-shek Memorial Hall, Liberty Square, National Taiwan Democracy Memorial Hall, 中正紀念堂, 自由廣場, 國立中正紀念堂]
+  stood: {from: "1980-03-31", source: "https://zh.wikipedia.org/wiki/中正紀念堂", note: "the day the first part of the park was finished, the hall with it. It was dedicated on 4 April and opened to visitors on the 5th, five years after Chiang's death"}
+  construction: {from: "1976-10-31", until: "1980-03-31", source: "https://zh.wikipedia.org/wiki/中正紀念堂", note: "the day the ground was broken, Chiang's ninetieth birthday; the works proper began on 1 December 1977"}
+  maker:
+    - {value: Yang Cho-cheng, role: architect, source: "https://nchdb.boch.gov.tw/assets/overview/monument/20071109000001", note: "chosen among 43 entries from Taiwan and abroad"}
+    - {value: 榮民工程公司, role: builder, source: "https://zh.wikipedia.org/wiki/中正紀念堂"}
+    - {value: 楊家麟, role: artist, source: "https://zh.wikipedia.org/wiki/中正紀念堂", note: "the writing over the gates; his four characters over the main gate were taken down on 7 December 2007"}
+  shape: area
+  outline: {osm: relation/1506269}
+  location: {lat: 25.03444, lon: 121.52167}
+  address: "No. 21, Zhongshan South Road, Zhongzheng District, Taipei"
+  placed_in: Taiwan > Taipei > Zhongzheng
+  access: {value: open, source: "https://www.cksmh.gov.tw/en/cp.aspx?n=6369", note: "the hall's page, read in January 2027: the hall every day 9:00-18:00, the park 5:00-24:00. The page names no ticket"}
+  season_rule: {value: "the hall is shut on New Year's Eve and the first day of the Lunar New Year, on 28 February and for yearly repairs", source: "https://www.cksmh.gov.tw/en/cp.aspx?n=6369"}
+  visible: something
+  commemorates: {value: Q16574, source: "https://www.cksmh.gov.tw/en/cp.aspx?n=6369", note: "Chiang Kai-shek; from 19 May 2007 to 21 August 2008 the government had the hall stand for Taiwan's democracy instead"}
+  website: "https://www.cksmh.gov.tw/en/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chiang_Kai-shek_Memorial_Hall"
+  picture: "Chiang Kai-shek memorial amk.jpg"
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://www.wikidata.org/wiki/Q540794"
+  - "https://en.wikipedia.org/wiki/Chiang_Kai-shek_Memorial_Hall"
+  - "https://zh.wikipedia.org/wiki/中正紀念堂"
+  - "https://de.wikipedia.org/wiki/Nationale_Chiang-Kai-shek-Gedächtnishalle"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/20071109000001"
+  - "https://www.cksmh.gov.tw/en/cp.aspx?n=6369"
+  - "https://www.cksmh.gov.tw/en/cp.aspx?n=6338"
+  - "https://www.taipeitimes.com/News/taiwan/archives/2026/05/12/2003857210"
+  - "https://www.taipeitimes.com/News/taiwan/archives/2024/07/13/2003820750"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=73"
+notes: |
+  A white hall of 70 metres under an eight-sided roof of blue tiles, at the end of a park of 25 hectares with ponds, a long roofed walk and a gate of 30 metres. Two flights of 89 steps, one for each year of his life, lead up to a seated bronze of Chiang, 6.3 metres high. Below are exhibition rooms.
+  Chiang ruled Taiwan under martial law until he died in 1975, and his regime exiled, imprisoned and killed thousands of its opponents. The hall's own page says now that the house speaks the language of authoritarian rule. Its square became the place where people asked for democracy, above all the students of the Wild Lily movement in March 1990.
+  The government of Chen Shui-bian renamed the hall for Taiwan's democracy in 2007; the old name came back in 2008 and 2009. The square before it has kept the name Liberty Square, which has stood over the gate since December 2007; the hall's own page calls it Democracy Square.
+  Since 7 April 2022 one half of the standing exhibition has told of the struggle for freedom, made anew on 24 November 2025, and the other half of Chiang; since 4 November 2026 a third one tells of the women in it. Some groups ask for the statue to be taken away and the hall shut; the statue has long been fiercely disputed. On 17 December 2026 the premier approved in principle a plan to turn the site into a park for teaching democracy. No page read says that the statue is to go.
+  The soldiers who stood guard by the statue left it in July 2024 and drill outside. The site is a national monument since 9 November 2007, under the name 臺灣民主紀念園區, the Taiwan democracy memorial park, which it has kept.

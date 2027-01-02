@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: 228-peace-memorial-park
+ids: {wikidata: Q697177}
+statements:
+  name: 228 Peace Memorial Park
+  alias: [Taipei New Park, Taihoku New Park, 二二八和平公園, 臺北新公園]
+  stood: {from: "1908", source: "https://ja.wikipedia.org/wiki/二二八和平公園", note: "when its southern half was opened. The English article has 1900, the tourist office 1899, the year in which the works began"}
+  construction:
+    - {from: "1899", until: "1908", source: "https://ja.wikipedia.org/wiki/二二八和平公園", note: "the southern half"}
+    - {from: "1913", until: "1915", source: "https://zh.wikipedia.org/wiki/二二八和平紀念公園", note: "the northern half, with what is now the National Taiwan Museum, on the ground of a temple of Mazu of 1888"}
+    - {from: "1930-02-01", until: "1930-11-08", source: "https://zh.wikipedia.org/wiki/二二八和平紀念公園", note: "the radio station, now the Taipei 228 Memorial Museum"}
+    - {until: "1950", source: "https://zh.wikipedia.org/wiki/二二八和平紀念公園", note: "the sculpture of penguins behind the bell tower"}
+    - {until: "1963", source: "https://zh.wikipedia.org/wiki/二二八和平紀念公園", note: "the pavilions of the 翠亨閣, for Sun Yat-sen and four men of Taiwan's past"}
+    - {until: "1995-02-28", source: "https://zh.wikipedia.org/wiki/二二八和平紀念公園", note: "the 228 Memorial Monument, without words at first; the text was added in February 1997. Another line of the same article has it unveiled on 28 February 1996"}
+    - {until: "1997", source: "https://zh.wikipedia.org/wiki/二二八和平紀念公園", note: "the statue Earth and Mother (大地與母親) beside the museum"}
+  maker:
+    - {value: Cheng Tzu-tsai, role: architect, source: "https://en.wikipedia.org/wiki/228_Peace_Memorial_Park", note: "of the monument, whose design he sent in from prison"}
+    - {value: 王俊雄, role: architect, source: "https://zh.wikipedia.org/wiki/二二八和平紀念公園", note: "of the monument"}
+    - {value: 陳振豐, role: architect, source: "https://zh.wikipedia.org/wiki/二二八和平紀念公園", note: "of the monument"}
+    - {value: 張安清, role: architect, source: "https://zh.wikipedia.org/wiki/二二八和平紀念公園", note: "of the monument"}
+    - {value: 張子隆, role: artist, source: "https://zh.wikipedia.org/wiki/二二八和平紀念公園", note: "of the statue of 1997"}
+    - {value: Kuriyama Shunichi, role: architect, source: "https://en.wikipedia.org/wiki/228_Peace_Memorial_Park", note: "of the radio station of 1930"}
+    - {value: 蒲添生, role: artist, source: "https://zh.wikipedia.org/wiki/二二八和平紀念公園", note: "of the penguins of 1950"}
+  shape: area
+  outline: {osm: relation/4638980}
+  location: {lat: 25.04222, lon: 121.515}
+  address: "No. 3, Ketagalan Boulevard, Zhongzheng District, Taipei"
+  placed_in: Taiwan > Taipei > Zhongzheng
+  access: {value: open, source: "https://en.wikipedia.org/wiki/228_Peace_Memorial_Park", note: "all the year. A fence with gates stands round it, and it can be shut when the quarter of the government is guarded; no page read names hours"}
+  visible: something
+  commemorates: {value: Q244939, source: "https://en.wikipedia.org/wiki/228_Peace_Memorial_Park", note: "the February 28 Incident of 1947, since 28 February 1996; the park had no dedication before"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/228_Peace_Memorial_Park"
+  picture: "228 Memorial Park Taipei.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://www.wikidata.org/wiki/Q697177"
+  - "https://en.wikipedia.org/wiki/228_Peace_Memorial_Park"
+  - "https://zh.wikipedia.org/wiki/二二八和平紀念公園"
+  - "https://ja.wikipedia.org/wiki/二二八和平公園"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/19850819000009"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/19850819000010"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=9666"
+notes: |
+  The first park in Taiwan laid out in the European manner, behind the museum and a short walk from the Presidential Office, with ponds and pavilions in the Chinese taste added after the war.
+  On 28 February 1947 a crowd angry at a killing by the tobacco police took the radio station in the park and told the island of it. Troops put the rising down by force and hunted people after it. It was first spoken of openly in the 1990s; the park was given its name on 28 February 1996, and the radio station of 1930 has been the Taipei 228 Memorial Museum since 28 February 1997.
+  Two stone arches of the Qing time stand here: one of 1888 for a man who gave ground for the examination hall, moved here in 1905, and one of 1882 for a widow's faithfulness, moved in 1901. So do two steam engines, one of them the first of Taiwan's railway, bought in 1888.
+  In the 1970s and 1980s the park was the meeting place of the city's gay men; it is the scene of Pai Hsien-yung's novel Crystal Boys.

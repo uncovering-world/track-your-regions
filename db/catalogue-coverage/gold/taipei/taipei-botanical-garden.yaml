@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taipei-botanical-garden
+ids: {wikidata: Q10914190}
+statements:
+  name: Taipei Botanical Garden
+  alias: [Taihoku Botanical Garden, 臺北植物園, 台北植物園]
+  founded: {from: "1896", source: "https://en.wikipedia.org/wiki/Taipei_Botanical_Garden", note: "as a nursery of trees; it took the name of a botanical garden on 22 January 1921 (https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=R137)"}
+  stood: {from: "1900", source: "https://zh.wikipedia.org/wiki/台北植物園", note: "when the nursery bought and planted the present ground, outside the south gate"}
+  construction:
+    - {until: "1924", source: "https://nchdb.boch.gov.tw/assets/overview/monument/20081110000001", note: "the herbarium"}
+    - {until: "1933", source: "https://zh.wikipedia.org/wiki/台北植物園", note: "a part of the guest house of the imperial envoys, moved here; the register has 1932"}
+    - {until: "1964", source: "https://zh.wikipedia.org/wiki/台北植物園", note: "the glass and frames of the three greenhouses, on their Japanese footings"}
+  shape: area
+  outline: {osm: relation/4601743}
+  location: {lat: 25.0323, lon: 121.51}
+  address: "No. 53, Nanhai Road, Zhongzheng District, Taipei"
+  placed_in: Taiwan > Taipei > Zhongzheng
+  access: {value: open, source: "https://supertaste.tvbs.com.tw/food/359119", note: "a page of 5 April 2026, renewed on 28 May: every day 5:30-20:00, no ticket"}
+  visible: something
+  website: {value: "https://tpbg.tfri.gov.tw/", source: "https://www.wikidata.org/wiki/Q10914190", note: "not opened: it did not answer"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taipei_Botanical_Garden"
+  picture: "Taipei Botanical Garden Greenhouse.jpg"
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://www.wikidata.org/wiki/Q10914190"
+  - "https://en.wikipedia.org/wiki/Taipei_Botanical_Garden"
+  - "https://zh.wikipedia.org/wiki/台北植物園"
+  - "https://ja.wikipedia.org/wiki/台北植物園"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/20081110000001"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/20130201000001"
+  - "https://supertaste.tvbs.com.tw/food/359119"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=R137"
+notes: |
+  Eight hectares of old trees, palms and ponds in the middle of the city, with some 2,000 kinds of plants in 17 quarters; the lotus pond is what people come for in summer. It belongs to the state's forestry institute.
+  Japan began it to try out useful plants of the tropics. Its trees were nearly all lost in the war, and new ones planted after.
+  In it stands the guest house of the imperial envoys, from the Qing city, built in 1892 by the register and in 1888 by the English article; the Japanese governed from it until 1919, and a part of it was set up here in 1933. The herbarium of 1924 is the first built in Taiwan, and 南門町三二三, a house in the Japanese style made anew in recent years, has a dry garden; the Chinese article has it open from Wednesday to Sunday, 9:30-16:30, free. The register has the guest house shut to visitors.
+  The National Museum of History stands on its edge. People have lived on this ground since about 2500 BC, by the Japanese article.

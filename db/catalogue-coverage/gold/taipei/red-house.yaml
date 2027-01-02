@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: red-house
+ids: {wikidata: Q7304386}
+statements:
+  name: The Red House
+  alias: [Red House Theater, Ximen Red House, 西門紅樓, 紅樓劇場, 八角堂, 新起街市場]
+  stood: {from: "1908", source: "https://nchdb.boch.gov.tw/assets/overview/monument/19970220000003"}
+  construction:
+    - {until: "1908-10-18", source: "https://zh.wikipedia.org/wiki/西門紅樓", note: "the octagon first, then the hall in the form of a cross behind it; the day is that on which the market opened. A wooden market had stood nearby since 1896"}
+    - {until: "2003-07-03", source: "https://zh.wikipedia.org/wiki/西門紅樓", note: "the hall of the cross anew, round the brick shell a fire had left on 22 July 2000; the day is that of the first stalls"}
+  maker:
+    - {value: Kondo Juro, role: architect, source: "https://en.wikipedia.org/wiki/Red_House_Theater"}
+    - {value: 松ヶ崎萬長, role: architect, attributed: true, source: "https://ja.wikipedia.org/wiki/西門紅楼", note: "by the Japanese article alone a joint designer; the state's register and the other pages name Kondo Juro only"}
+    - {value: 許伯元, role: architect, source: "https://zh.wikipedia.org/wiki/西門紅樓", note: "of the hall of the cross as it was built up again after the fire"}
+  shape: point
+  location: {lat: 25.04214, lon: 121.50628}
+  address: "No. 10, Chengdu Road, Wanhua District, Taipei"
+  placed_in: Taiwan > Taipei > Wanhua
+  within: {value: ximending, source: "https://en.wikipedia.org/wiki/Red_House_Theater"}
+  use:
+    - {value: market, from: "1908-10-18", until: "2000-07-22", source: "https://zh.wikipedia.org/wiki/西門紅樓", note: "for the Japanese of the city at first; the stalls in the hall of the cross stayed until the fire"}
+    - {value: theatre, from: "1949-03-14", until: "1958", source: "https://zh.wikipedia.org/wiki/西門紅樓", note: "in the octagon: operas of Beijing and Shaoxing, comic talk, singers"}
+    - {value: cinema, from: "1958", until: "1997", source: "https://zh.wikipedia.org/wiki/西門紅樓", note: "the French and the Japanese article have the cinema from 1963"}
+    - {value: theatre, from: "2002-07-26", source: "https://zh.wikipedia.org/wiki/西門紅樓", note: "upstairs in the octagon"}
+    - {value: market, from: "2003-07-03", until: "2007~", source: "https://zh.wikipedia.org/wiki/西門紅樓", note: "in the new hall of the cross, 67 stalls; they had failed by the beginning of 2007"}
+    - {value: "craft shops and exhibitions", from: "2007-11", source: "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=7387", note: "under the city's foundation for culture, with a tea room, a hall for concerts and market stalls on the square"}
+  access: {value: open, source: "https://www.redhouse.taipei/", note: "the house's page, read in January 2027: Tuesday to Sunday 11:00-21:30, on Fridays and Saturdays until 22:00; shut on Mondays. No page read names a price of entry"}
+  visible: something
+  website: "https://www.redhouse.taipei/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Red_House_Theater"
+  picture: "Bangkah Taipei - Red House Theater - facade (2025) - img 07.jpg"
+kinds:
+  architecture: {}
+  entertainment-venues: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q7304386"
+  - "https://en.wikipedia.org/wiki/Red_House_Theater"
+  - "https://zh.wikipedia.org/wiki/西門紅樓"
+  - "https://ja.wikipedia.org/wiki/西門紅楼"
+  - "https://fr.wikipedia.org/wiki/Red_House_Theater"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/19970220000003"
+  - "https://www.redhouse.taipei/"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=7387"
+notes: |
+  By the tourist office the first market the state built in Taiwan, of red brick with bands of white: an octagon of two floors for an entrance and a long hall in the form of a cross behind. By the tourist office the eight sides stand for the eight trigrams, and for goods from all quarters.
+  The ground had been a graveyard; over two thousand graves without a keeper were moved from it in 1908.
+  In the 1950s it was the stage of those who had come from Shanghai, and the President came to hear them. Later it showed films at second hand until it closed in 1997, the year it became a monument.
+  The octagon was mended from 1998 and again from August 2016 to 1 March 2018. The bars on the square south of it are a meeting place of gays and lesbians.

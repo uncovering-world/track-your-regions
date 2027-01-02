@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: temple-divination
+statements:
+  name: Temple divination with blocks and sticks
+  alias: [Kau chim, Jiaobei, Moon blocks, Fortune sticks, 求籤, 擲筊]
+  shape: none
+  placed_in: {value: Taiwan, source: "https://zh.wikipedia.org/wiki/求籤", note: "a custom of the temples of the whole country, and of China and Southeast Asia too"}
+  held_at:
+    - {value: longshan-temple, source: "https://www.lungshan.org.tw/en/visit", note: "the page lists the casting of blocks and the drawing of sticks among the rites"}
+    - {value: xingtian-temple, source: "https://www.ht.org.tw/en/p1_about3.php", note: "the faithful draw lots there every day; its blocks are of plastic by the Chinese article (https://zh.wikipedia.org/wiki/筊杯)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kau_chim"
+  picture: {value: "Chim bucket and Kau chim sticks plus moon blcoks in a Taoist temple in New Taipei City.jpg", note: "in a temple of New Taipei, 2022"}
+kinds:
+  intangible-heritage: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Kau_chim"
+  - "https://en.wikipedia.org/wiki/Jiaobei"
+  - "https://zh.wikipedia.org/wiki/求籤"
+  - "https://zh.wikipedia.org/wiki/筊杯"
+  - "https://www.lungshan.org.tw/en/visit"
+  - "https://www.ht.org.tw/en/p1_about3.php"
+unmodelled:
+  - fact: "Drawing lots and casting blocks before the gods is a custom of temples all over Taiwan and the Chinese world, which a traveller in Taipei expects to see there"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in Taiwan it is not listed in Taipei"
+  - fact: "Nearly every temple in Taipei has its blocks and its bucket of sticks"
+    class: one-of-many-places
+    missing: "a custom kept at an open set of places, of which held_at names only those with a file that a page names"
+notes: |
+  Two wooden blocks, each flat on one side and round on the other, are dropped on the floor. One flat and one round say yes; two round ones say no; two flat ones mean that the god laughs at the question or has not made up his mind. The English article on the blocks has the two last the other way round.
+  For a fuller answer one tells the god one's name and question, draws a numbered stick from a tall bucket, and casts the blocks to ask whether it is the right one, as a rule until three yeses follow each other. The number leads to a drawer with a printed poem, of which there are often a hundred; somebody at the temple may explain it.
+  At the new year the large temples of Taiwan draw a lot for the whole country.
+  The sticks are on record since the third century by the English article. Some temples of the god of healing had sticks whose poems were prescriptions.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: xingtian-temple
+ids: {wikidata: Q712387}
+statements:
+  name: Xingtian Temple
+  alias: [Hsing Tian Kong, Hsing-tian Temple, En Chu Kong Temple, 行天宮, 恩主公廟]
+  founded: {from: "1943-06-03", source: "https://zh.wikipedia.org/wiki/行天宮", note: "by the Taoist 郭得進, as the hall 行天堂 on the third floor of a house in today's Dihua Street. In 1949 it moved to the street 九臺街 and took its present name"}
+  stood: {from: "1967", source: "https://www.ht.org.tw/en/p1_about2.php", note: "the Chinese article has it finished, and the temple of 九臺街 moved in, on 25 January 1968"}
+  construction:
+    - {from: "1964", until: "1967", source: "https://zh.wikipedia.org/wiki/行天宮", note: "the first year is that article's, the last the temple's own (https://www.ht.org.tw/en/p1_about2.php)"}
+  maker: {value: Liao Shi-cheng, role: designer, source: "https://zh.wikipedia.org/wiki/行天宮", note: "the temple builder who designed it and carried it out; the page writes 廖石成"}
+  shape: point
+  location: {lat: 25.06307, lon: 121.53385}
+  address: "No. 109, Section 2, Minquan East Road, Zhongshan District, Taipei"
+  placed_in: Taiwan > Taipei > Zhongshan
+  use: {value: temple, from: "1967", source: "https://www.ht.org.tw/en/p1_about2.php", note: "of the folk faith, with much of Confucius, the Buddha and the Tao in it"}
+  access: {value: open, source: "https://www.ht.org.tw/en/p1_about3.php", note: "the temple's page, read in January 2027: every day 4:00-21:00, free. By the Chinese article it stays open day and night on some feasts, as the first day of the lunar year. No donation box stands in it. Neither incense nor offerings: one folds one's hands. One enters by the gate on the left and leaves by that on the right (https://www.ht.org.tw/en/p4_building.php). No page read tells how to dress"}
+  visible: something
+  dedicated_to: {value: Q222797, source: "https://www.ht.org.tw/en/p1_about2.php", note: "Guan Yu, the chief of the Five Saviours"}
+  website: "https://www.ht.org.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Xingtian_Temple"
+  picture: "行天宮臺北本宮.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://www.wikidata.org/wiki/Q712387"
+  - "https://en.wikipedia.org/wiki/Xingtian_Temple"
+  - "https://zh.wikipedia.org/wiki/行天宮"
+  - "https://www.ht.org.tw/en/p1_about2.php"
+  - "https://www.ht.org.tw/en/p1_about3.php"
+  - "https://www.ht.org.tw/en/p4_building.php"
+  - "https://www.ht.org.tw/p6_faq.htm"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=10595"
+notes: |
+  Its builder, Master Hsuan Kung, had grown rich by coal mines. He built three temples of one faith: this one, one in Beitou and one in Sanxia, both finished in 1965; the two others are its branches.
+  The temple keeps no mediums, burns no joss paper, and takes no gold medals, operas or animal sacrifices. Since 26 August 2014 there are no incense burners and no offering tables either; the English article calls it the first in Taiwan to give up incense.
+  Worshippers come for the lots and for the rite of calming the soul, called shoujing. Fortune tellers fill the underground arcade beside it.
+  Guan Yu, a general who died in 219, is the god of soldiers and policemen, and of merchants. His birthday is the 24th day of the sixth lunar month. A pair of qilin guards the middle door, where other temples have stone lions.
+  It covers over 7,000 square metres, and dragons are its chief ornament.

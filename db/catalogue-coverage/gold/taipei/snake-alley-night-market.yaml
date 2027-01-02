@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: snake-alley-night-market
+ids: {wikidata: Q5363313}
+statements:
+  name: Huaxi Street Night Market
+  alias: [Snake Alley, Huaxi Street Tourist Night Market, Huahsi Street Night Market, 華西街夜市, 華西街觀光夜市]
+  stood: true
+  shape: line
+  line: [{osm: way/79605812}, {osm: way/311087009}, {osm: way/311087010}, {osm: way/311087011}]
+  location: {lat: 25.03859, lon: 121.4985}
+  address: "Huaxi Street, Wanhua District, Taipei"
+  placed_in: Taiwan > Taipei > Wanhua
+  use: {value: market, source: "https://www.tcma.gov.taipei/News_Content.aspx?n=FAC14AD2DE4E01A4&sms=32F7BA052C5CA548&s=37321FAC116DD8EE", note: "for more than fifty years by the page of the city's market office, brought up to date in May 2024, which also tells of a roof put over the street and a new opening on 24 October 1987. No page read gives the year in which it began"}
+  access: {value: open, source: "https://www.tcma.gov.taipei/News_Content.aspx?n=FAC14AD2DE4E01A4&sms=32F7BA052C5CA548&s=37321FAC116DD8EE", note: "the market office's page, read in January 2027: 16:00-24:00, no day off. The city announced it open through the New Year holidays of February 2026 (https://www.cna.com.tw/news/aloc/202602100100.aspx)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Snake_Alley_(Taipei)"
+  picture: {value: "Huaxi Street Tourist Night Market paifang at night 20120101.jpg", note: "the gate, in January 2012"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q5363313"
+  - "https://en.wikipedia.org/wiki/Snake_Alley_(Taipei)"
+  - "https://zh.wikipedia.org/wiki/華西街夜市"
+  - "https://www.tcma.gov.taipei/News_Content.aspx?n=FAC14AD2DE4E01A4&sms=32F7BA052C5CA548&s=37321FAC116DD8EE"
+  - "https://www.cna.com.tw/news/aloc/202602100100.aspx"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=18"
+notes: |
+  By the tourist office the first night market of Taiwan laid out for tourists: two blocks under a roof, behind a Chinese gate hung with red lanterns, near Longshan Temple. Its roof follows a shopping street in Asagaya in Tokyo, which the traders went to see. One eats seafood, game, thick soups and steamed buns with pork here, and has one's feet rubbed.
+  It was known for its snake houses, where the animals were killed and skinned before the guests and their blood and meat sold as a tonic. The government banned the shows in the 2000s. The last house to serve snake, the Asia Snake Meat Store, closed on 21 May 2018, so there are no snakes in Snake Alley any more.
+  The lanes behind it were a licensed red-light quarter; the licences ended in the 1990s, in 1991 by the English article and in 1997 by the Chinese one.
+  The Michelin guide named the whole market in 2019 and three of its stalls in 2020.

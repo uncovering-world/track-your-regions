@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: presidential-office-building
+ids: {wikidata: Q55601}
+statements:
+  name: Presidential Office Building
+  alias: [Office of the President, Chieh Shou Hall, 總統府, 介壽館, 臺灣總督府]
+  stood: {from: "1919-03", source: "https://zh.wikipedia.org/wiki/總統府_(臺灣)", note: "the English article gives the 31st. Bombs and a fire of three days damaged the front and the north of it from 31 May 1945; it was mended until the end of 1948"}
+  construction: {from: "1912-06-01", until: "1919-03", source: "https://zh.wikipedia.org/wiki/總統府_(臺灣)", note: "the topping-out was kept in June 1915"}
+  maker:
+    - {value: Nagano Uheiji, role: architect, source: "https://en.wikipedia.org/wiki/Presidential_Office_Building,_Taipei", note: "his entry to the competition was the one chosen; Tokyo had it changed, and the tower raised from six floors to eleven"}
+    - {value: Moriyama Matsunosuke, role: architect, source: "https://nchdb.boch.gov.tw/assets/overview/monument/19980730000001", note: "of the governor-general's building office, who carried it out; he had lost in the same competition. The register names him alone"}
+  shape: point
+  location: {lat: 25.04001, lon: 121.51195}
+  address: "No. 122, Section 1, Chongqing South Road, Zhongzheng District, Taipei"
+  placed_in: Taiwan > Taipei > Zhongzheng
+  use:
+    - {value: seat of the Governor-General of Taiwan, from: "1919", until: "1945", source: "https://en.wikipedia.org/wiki/Presidential_Office_Building,_Taipei"}
+    - {value: seat of the military government of the south-east, from: "1949-08-15", until: "1950-03-15", source: "https://zh.wikipedia.org/wiki/總統府_(臺灣)", note: "東南軍政長官公署, of the general Chen Cheng"}
+    - {value: seat of the Executive Yuan, from: "1949-12-09", until: "1957", source: "https://zh.wikipedia.org/wiki/總統府_(臺灣)", note: "the cabinet, in one house with the President; another line of the same article has it leave in 1959"}
+    - {value: office of the President, from: "1950-03-01~", source: "https://zh.wikipedia.org/wiki/總統府_(臺灣)", note: "the day Chiang Kai-shek took up the presidency again, upon which he moved in"}
+  access: {value: open, source: "https://english.president.gov.tw/Page/124", note: "the Office's page, read in January 2027: on working days 9:00-12:00, last entry 11:30, only the ground-floor exhibition and the corridors; on chosen Saturdays and holidays, about one a month, 9:00-16:00, the entrance hall, the reception hall and the courts too. Free. Everybody shows an identity paper with a photograph and passes a security check; groups of 15 and more book three working days before"}
+  visible: something
+  website: "https://english.president.gov.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Presidential_Office_Building,_Taipei"
+  picture: "Taipei Taiwan Presidential-Office-Building-01.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q55601"
+  - "https://en.wikipedia.org/wiki/Presidential_Office_Building,_Taipei"
+  - "https://zh.wikipedia.org/wiki/總統府_(臺灣)"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/19980730000001"
+  - "https://english.president.gov.tw/Page/124"
+  - "https://www.president.gov.tw/Page/124"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=137"
+notes: |
+  The palace from which Japan governed Taiwan and from which its presidents have governed since: red brick with bands of white, two courts, and a tower of 60 metres, the tallest thing in Taipei under Japan. The front looks east, down Ketagalan Boulevard.
+  The competition was opened in 1907. The judges suspected that the first choice had been copied from the Peace Palace in The Hague, and in 1909 took the second.
+  After the war the house was mended with gifts for Chiang Kai-shek's sixtieth birthday and named Chieh Shou Hall, long life to Chiang; the name over the door was changed to Presidential Office on 25 March 2006. The entrance hall was rebuilt plainer than it had been.
+  It first let visitors in in 1995 and became a national monument on 30 July 1998. The flag is raised before it at the new year, and the National Day is kept there on 10 October.

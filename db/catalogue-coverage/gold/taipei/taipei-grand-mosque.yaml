@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taipei-grand-mosque
+ids: {wikidata: Q717882}
+statements:
+  name: Taipei Grand Mosque
+  alias: [Taipei Great Mosque, 台北清真寺, 臺北清真寺, 台北清真大寺]
+  founded: {from: "1948", source: "https://en.wikipedia.org/wiki/Taipei_Grand_Mosque", note: "in a Japanese house in Lishui Street, given by two Muslims; prayers began in August"}
+  stood: {from: "1960-01", source: "https://www.taipeimosque.org.tw/", note: "opened on 13 April of that year. The register of monuments counts it from 1958"}
+  construction:
+    - {from: "1958-11", until: "1960-01", source: "https://zh.wikipedia.org/wiki/台北清真寺", note: "the beginning is that article's, the end the mosque's own (https://www.taipeimosque.org.tw/)"}
+  maker:
+    - {value: Yang Cho-cheng, role: architect, source: "https://en.wikipedia.org/wiki/Taipei_Grand_Mosque"}
+    - {value: Continental Engineering Corporation, role: builder, source: "https://en.wikipedia.org/wiki/Taipei_Grand_Mosque"}
+  shape: point
+  location: {lat: 25.02793, lon: 121.53422}
+  address: "No. 62, Section 2, Xinsheng South Road, Da'an District, Taipei"
+  placed_in: Taiwan > Taipei > Da'an
+  use: {value: mosque, from: "1960", source: "https://www.taipeimosque.org.tw/guided.php"}
+  access: {value: open, source: "https://www.taipeimosque.org.tw/contact.php", note: "the mosque's page, read in January 2027: visits every day 10:30-16:00, a guided one by telephone or letter beforehand. Only Muslims who have washed may enter the prayer hall, and women pray on the floor above the entrance (https://www.taipeimosque.org.tw/guided.php). No page read names a price or a rule of dress"}
+  visible: something
+  dedicated_to: {value: Q2095353, source: "https://en.wikipedia.org/wiki/Taipei_Grand_Mosque", note: "God in Islam"}
+  website: "https://www.taipeimosque.org.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taipei_Grand_Mosque"
+  picture: "Taipei Grand Mosque 20060112.jpg"
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://www.wikidata.org/wiki/Q717882"
+  - "https://en.wikipedia.org/wiki/Taipei_Grand_Mosque"
+  - "https://zh.wikipedia.org/wiki/台北清真寺"
+  - "https://ja.wikipedia.org/wiki/台北清真寺"
+  - "https://de.wikipedia.org/wiki/Große_Moschee_von_Taipeh"
+  - "https://www.taipeimosque.org.tw/"
+  - "https://www.taipeimosque.org.tw/guided.php"
+  - "https://www.taipeimosque.org.tw/contact.php"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/19990629000001"
+notes: |
+  By the English article the largest and oldest mosque in Taiwan, built for the Muslims who came over with the government in 1949 and for guests from Muslim states. The Shah of Iran and the King of Jordan gave money for it, and King Faisal of Saudi Arabia visited it in 1971.
+  The dome over the prayer hall is fifteen metres high and as wide, without a column or a beam under it; two minarets of over twenty metres stand at the ends. The copper of the dome had turned green, and was painted gold again in 2015. On Fridays, by the Chinese article, a market sells halal food here from half past ten till two.
+  The land had never been written over to the mosque. A cement firm bought it and wanted the house pulled down; the city made the mosque a monument on 29 June 1999 and gave the firm building rights elsewhere.
+  Its architect also drew the Chiang Kai-shek Memorial Hall, the National Theater and Concert Hall and the Grand Hotel.

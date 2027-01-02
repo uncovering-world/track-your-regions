@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zhinan-temple
+ids: {wikidata: Q699324}
+statements:
+  name: Zhinan Temple
+  alias: [Chih Nan Temple, Chihnan Temple, Jhihnan Temple, 指南宮, 仙公廟]
+  founded: {from: "1882", source: "https://en.wikipedia.org/wiki/Zhinan_Temple", note: "the year in which, by the Chinese article, the god was brought over from Shanxi; he was first kept in a house in Bangka"}
+  stood: {from: "1890", source: "https://en.wikipedia.org/wiki/Zhinan_Temple", note: "the first hall on this hill. The tourist office has 1891"}
+  construction:
+    - {from: "1890", source: "https://en.wikipedia.org/wiki/Zhinan_Temple", note: "the Chunyang Hall, paid for by gold miners"}
+    - {from: "1933", source: "https://zh.wikipedia.org/wiki/指南宮", note: "the Guanyin Hall, which the Daxiong Hall replaced, and the shrine of the Earth God"}
+    - {from: "1963", until: "1966", source: "https://zh.wikipedia.org/wiki/指南宮", note: "the Lingxiao Hall of the Jade Emperor"}
+    - {from: "1973", source: "https://zh.wikipedia.org/wiki/指南宮", note: "the Daxiong Hall of the Buddha, of seven storeys"}
+    - {from: "1991", source: "https://zh.wikipedia.org/wiki/指南宮", note: "the Chunyang Hall anew in stone and metal, in its old look; seven years' work"}
+    - {from: "2018", until: "2020-01", source: "https://zh.wikipedia.org/wiki/指南宮", note: "the shrine of the Earth God anew, in concrete and stone"}
+  maker:
+    - {value: Liao Shi-cheng, role: designer, source: "https://zh.wikipedia.org/wiki/指南宮", note: "廖石成; the article's box does not say of which hall"}
+    - {value: 李重耀, role: architect, source: "https://zh.wikipedia.org/wiki/指南宮", note: "of the Lingxiao Hall"}
+    - {value: 張火廣, role: artist, source: "https://zh.wikipedia.org/wiki/指南宮", note: "of the stone carvings"}
+    - {value: 蔡龍進, role: artist, source: "https://zh.wikipedia.org/wiki/指南宮", note: "led the painting of the shrine of the Earth God, 2018-2020"}
+  shape: point
+  location: {lat: 24.9792, lon: 121.587}
+  address: "No. 115, Wanshou Road, Wenshan District, Taipei"
+  placed_in: Taiwan > Taipei > Wenshan
+  use: {value: temple, from: "1890", source: "https://en.wikipedia.org/wiki/Zhinan_Temple", note: "Taoist, with a hall of the Buddha and one of Confucius"}
+  access: {value: open, source: "https://www.cna.com.tw/news/aloc/202608250043.aspx", note: "a page of 25 August 2026: after the fire of the night before the temple stays open, and visitors may pray in the first hall and the Daxiong Hall; only the Lingxiao Hall is shut off. No page read names hours, a price or a rule of dress"}
+  visible: something
+  dedicated_to: {value: Q698314, source: "https://en.wikipedia.org/wiki/Zhinan_Temple", note: "Lü Dongbin, one of the Eight Immortals"}
+  website: {value: "https://www.chih-nan-temple.org/", source: "https://zh.wikipedia.org/wiki/指南宮", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zhinan_Temple"
+  picture: {value: "指南宮凌霄寶殿.jpg", note: "the Lingxiao Hall before the fire of August 2026"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://www.wikidata.org/wiki/Q699324"
+  - "https://en.wikipedia.org/wiki/Zhinan_Temple"
+  - "https://zh.wikipedia.org/wiki/指南宮"
+  - "https://www.cna.com.tw/news/aloc/202608250043.aspx"
+  - "https://news.ltn.com.tw/news/society/breakingnews/5551202"
+  - "https://www.taipeitimes.com/News/taiwan/archives/2026/08/26/2003863157"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=2171"
+unmodelled:
+  - fact: "The Lingxiao Hall of Zhinan Temple burnt on the night of 24 August 2026 and is shut off, while the rest of the temple stays open"
+    class: part-state
+    missing: "the state of one hall of a temple, shut after a fire"
+notes: |
+  The temple lies 285 metres above the sea on Houshan, the Monkey Mountain, with a wide view over the basin of Taipei. Some 1,200 stone steps lead up to it between lanterns that worshippers gave under Japan; the Maokong Gondola has a station beside it.
+  On the night of 24 August 2026 a fire took the ground floor of the Lingxiao Hall and a third of the floor above; some 1,500 square metres burnt and nobody was hurt. The Three Pure Ones and the Queen Mother of the West were damaged, the Jade Emperor upstairs was not. The city promised to help with the rebuilding; no page read tells that it has begun.
+  Unmarried couples keep away: the god is said to part them, for he never won the one woman among the Eight Immortals.
+  The pilgrims' house had rooms in which one slept to be given a dream by the god.
+  A Thai marshal gave a Buddha cast of nine metals in the Daxiong Hall. A white marble image of Lü Dongbin came from his home temple in Shanxi in 2002 or 2003.
