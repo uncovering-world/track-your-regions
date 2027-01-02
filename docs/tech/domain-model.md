@@ -48,7 +48,9 @@ For an overview of Domain-Driven Design (DDD) and key terms used in this documen
   neighbouring region, which then spans both territories (ADR-0356).
   Groupings above it and divisions below it are optional; a tick on a smaller
   part of a travel region counts for the region (ADR-0358). It does not exist
-  yet: until it does, the leaves of a world view are the regions counted.
+  yet: until it does, the leaves of a world view are the regions counted, and one of
+  them may lie in several political territories. How countries and counted regions are
+  read together is ADR-0361.
   "Canon" alone names nothing: say which division is meant (ADR-0292).
 - **Calibration list**: The famous places a kind's rule is checked against
   ([`catalogue-coverage.md`](catalogue-coverage.md)). It is never called a canon.
