@@ -23,6 +23,7 @@
     "catalogue:coverage:compare": "tsx src/scripts/compareLists.ts",
     "catalogue:run-on-copy": "tsx src/scripts/runOnCopy.ts",
     "catalogue:coverage:lookup": "tsx src/scripts/catalogueCoverageLookup.ts",
+    "article-years:measure": "tsx src/scripts/measureArticleYears.ts",
     "part-years:measure": "tsx src/scripts/measurePartYears.ts",
     "gold:check": "tsx src/scripts/goldStandardCheck.ts",
     "kinds:rank": "tsx src/scripts/rankMissingKinds.ts",
