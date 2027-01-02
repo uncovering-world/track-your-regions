@@ -133,7 +133,7 @@ interface JsPipelineParams {
   regionId: number; worldViewId: number; regionName: string;
   knownDivisionIds: Set<number>;
   childRegionMemberIds: Set<number>;
-  countryIds: number[]; countryDepth: number;
+  countryIds: number[]; divisionIds: number[];
   expectedRegionCount: number;
   sendEvent: SendEvent; logStep: LogStep; pushDebugImage: PushDebugImage;
   debugImages: Array<{ label: string; dataUrl: string }>;
@@ -180,7 +180,7 @@ export async function runJavaScriptPipeline(p: JsPipelineParams): Promise<void> 
     reclusterResult = await matchDivisionsFromClusters({
       worldViewId: p.worldViewId, regionId: p.regionId,
       knownDivisionIds: p.childRegionMemberIds,
-      countryIds: p.countryIds, countryDepth: p.countryDepth,
+      countryIds: p.countryIds, divisionIds: p.divisionIds,
       buf: ctx.colorBuf, origBuf: ctx.origDownBuf, mapBuffer,
       countryMask: ctx.countryMask,
       pixelLabels: ctx.pixelLabels, colorCentroids: ctx.colorCentroids,

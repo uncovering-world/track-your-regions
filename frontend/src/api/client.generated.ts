@@ -319,7 +319,7 @@ export type FocusBbox = [number, number, number, number];
 export type AnchorPoint = [number, number];
 
 /**
- * An official boundary from GADM: a continent, a country, a province, down to a municipality.
+ * An official boundary from GADM: a country, a province, down to a municipality.
  */
 export interface AdministrativeDivision {
   /**

@@ -185,6 +185,25 @@ function buildCoverageCandidates(
 }
 
 /**
+ * The largest division of a name, for a region that holds none, or null. A
+ * continent is no division where the roots are country units (#2982), so "Asia"
+ * names none there, and never one of the four villages called Asia.
+ */
+async function divisionNamed(name: string): Promise<number | null> {
+  const { rows } = await pool.query<{ id: number }>(`
+    SELECT d.id FROM administrative_divisions d
+    WHERE d.name_normalized = lower(immutable_unaccent($1))
+      AND d.geom_simplified_medium IS NOT NULL
+      AND (d.provider_level IS NULL OR d.provider_level = 0
+           OR NOT EXISTS (SELECT 1 FROM administrative_divisions c WHERE c.parent_id IS NULL
+                AND lower(immutable_unaccent(c.provider_continent)) = lower(immutable_unaccent($1))))
+    ORDER BY d.geom_area_km2 DESC NULLS LAST
+    LIMIT 1
+  `, [name]);
+  return rows[0]?.id ?? null;
+}
+
+/**
  * For regions without own divisions, attempt a GADM name match.
  * Pushes matched regions into `coverageCandidates`; returns those still unresolved.
  */
@@ -195,17 +214,11 @@ async function resolveByGadmName(
   const unresolved: Array<{ regionId: number; descendantDivIds: number[] }> = [];
   for (const { regionId, name, descendantDivIds } of needsNameLookup) {
     const cleanName = stripParentheticalSuffix(name);
-    const nameMatchResult = await pool.query(`
-      SELECT id FROM administrative_divisions
-      WHERE name_normalized = lower(immutable_unaccent($1))
-        AND geom_simplified_medium IS NOT NULL
-      ORDER BY geom_area_km2 DESC NULLS LAST
-      LIMIT 1
-    `, [cleanName]);
-    if (nameMatchResult.rows.length > 0) {
+    const divisionId = await divisionNamed(cleanName);
+    if (divisionId !== null) {
       coverageCandidates.push({
         regionId,
-        parentDivIds: [nameMatchResult.rows[0].id as number],
+        parentDivIds: [divisionId],
         descendantDivIds,
       });
     } else {
@@ -448,18 +461,9 @@ async function loadParentDivIdsWithFallback(worldViewId: number, regionId: numbe
   const regionName = regionNameResult.rows[0]?.name as string | undefined;
   if (!regionName) return [];
 
-  const nameMatchResult = await pool.query(`
-    SELECT id FROM administrative_divisions
-    WHERE name_normalized = lower(immutable_unaccent($1))
-      AND geom_simplified_medium IS NOT NULL
-    ORDER BY geom_area_km2 DESC NULLS LAST
-    LIMIT 1
-  `, [stripParentheticalSuffix(regionName)]);
+  const divisionId = await divisionNamed(stripParentheticalSuffix(regionName));
 
-  if (nameMatchResult.rows.length > 0) {
-    return [nameMatchResult.rows[0].id as number];
-  }
-  return [];
+  return divisionId === null ? [] : [divisionId];
 }
 
 /**

@@ -49,12 +49,15 @@ const DIVISIONS = [
 interface RegionRow { id: number; name: string; parent_region_id: number | null }
 
 /** Run the policy over an import tree and return regionId → divisionId. */
-async function run(regions: RegionRow[]): Promise<Map<number, number>> {
+/** The last argument gathers every (region, division) pair written, where a region may hold several. */
+async function run(
+  regions: RegionRow[], divisions: object[] = DIVISIONS, pairs: Array<[number, number]> = [],
+): Promise<Map<number, number>> {
   mockPoolQuery.mockReset();
   mockClientQuery.mockReset();
   mockClientQuery.mockResolvedValue({ rows: [] });
   mockPoolQuery.mockImplementation((sql: string) => {
-    if (sql.includes('administrative_divisions')) return Promise.resolve({ rows: DIVISIONS });
+    if (sql.includes('administrative_divisions')) return Promise.resolve({ rows: divisions });
     if (sql.includes('FROM regions')) return Promise.resolve({ rows: regions });
     return Promise.resolve({ rows: [] });
   });
@@ -66,14 +69,15 @@ async function run(regions: RegionRow[]): Promise<Map<number, number>> {
     const [sql, params] = call as [string, unknown[]];
     if (typeof sql === 'string' && sql.includes('INSERT INTO region_members')) {
       bindings.set(params[0] as number, params[1] as number);
+      pairs.push([params[0] as number, params[1] as number]);
     }
   }
   return bindings;
 }
 
 /** regionId → match_status, as written to region_import_state. */
-async function runStatuses(regions: RegionRow[]): Promise<Map<number, string>> {
-  await run(regions);
+async function runStatuses(regions: RegionRow[], divisions?: object[]): Promise<Map<number, string>> {
+  await run(regions, divisions);
   const statuses = new Map<number, string>();
   for (const call of mockClientQuery.mock.calls) {
     const [sql, params] = call as [string, unknown[]];
@@ -259,5 +263,67 @@ describe('matchHierarchical', () => {
     const last = mockClientQuery.mock.calls.at(-1)?.[0];
     expect(first).toBe('BEGIN');
     expect(last).toBe('COMMIT');
+  });
+});
+
+describe('matchHierarchical over country units', () => {
+  const unit = (id: number, name: string, parentId: number | null, continent: string | null) => ({
+    id, name, name_normalized: name.toLowerCase(), parent_id: parentId,
+    provider_level: parentId === null ? 0 : 1, provider_continent: continent,
+  });
+  // GADM's own: the continent Antarctica holds the unit Antarctica, and Belarus two units named Minsk.
+  const UNITS = [
+    unit(1, 'Antarctica', null, 'Antarctica'),
+    unit(2, 'Bouvet Island', null, 'Antarctica'),
+    unit(3, 'Belarus', null, 'Europe'),
+    unit(4, 'Minsk', 3, null),
+    unit(5, 'Minsk', 3, null),
+  ];
+  const REGIONS = [
+    { id: 100, name: 'Antarctica', parent_region_id: null },
+    { id: 101, name: 'Antarctica', parent_region_id: 100 },
+    { id: 102, name: 'Bouvet Island', parent_region_id: 100 },
+    { id: 110, name: 'Europe', parent_region_id: null },
+    { id: 111, name: 'Belarus', parent_region_id: 110 },
+    { id: 112, name: 'Minsk', parent_region_id: 111 },
+  ];
+
+  it('matches the countries under a continent, and never the continent itself', async () => {
+    const bindings = await run(REGIONS, UNITS);
+    expect([bindings.has(100), bindings.has(110)]).toEqual([false, false]);
+    expect([bindings.get(101), bindings.get(102), bindings.get(111)]).toEqual([1, 2, 3]);
+  });
+
+  it('gives one region every sibling division of its name, and matches what lies under each', async () => {
+    const pairs: Array<[number, number]> = [];
+    const under = [unit(6, 'Barysaw', 4, null), unit(7, 'Lyeninski', 5, null)];
+    await run([
+      ...REGIONS,
+      { id: 120, name: 'Barysaw', parent_region_id: 112 },
+      { id: 121, name: 'Lyeninski', parent_region_id: 112 },
+    ], [...UNITS, ...under], pairs);
+    expect(pairs.filter(([region]) => region >= 112)).toEqual([[112, 4], [112, 5], [120, 6], [121, 7]]);
+  });
+
+  it('gives one region the divisions of its name under each of the divisions its parent region holds', async () => {
+    const pairs: Array<[number, number]> = [];
+    const under = [unit(6, 'East', 4, null), unit(7, 'East', 5, null)];
+    await run([...REGIONS, { id: 120, name: 'East', parent_region_id: 112 }], [...UNITS, ...under], pairs);
+    expect(pairs.filter(([region]) => region === 120)).toEqual([[120, 6], [120, 7]]);
+  });
+
+  it('takes the shallower of two namesakes, whichever of the divisions its parent region holds it lies under', async () => {
+    const under = [
+      unit(6, 'North', 4, null), unit(7, 'Rural', 6, null), unit(8, 'Barysaw', 7, null),
+      unit(9, 'South', 5, null), unit(10, 'Barysaw', 9, null),
+    ];
+    const bindings = await run([...REGIONS, { id: 120, name: 'Barysaw', parent_region_id: 112 }], [...UNITS, ...under]);
+    expect(bindings.get(120)).toBe(10);
+  });
+
+  it('asks no review of a continent', async () => {
+    const statuses = await runStatuses(REGIONS, UNITS);
+    expect([statuses.get(100), statuses.get(110)]).toEqual(['children_matched', 'children_matched']);
+    expect([...statuses.values()].filter(status => status === 'auto_matched')).toHaveLength(4);
   });
 });

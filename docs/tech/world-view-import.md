@@ -178,7 +178,7 @@ The matcher identifies countries in the Wikivoyage tree by name-matching against
    - If matched and the node **has children**: try subdivision drill-down (see below)
    - If not matched: treat as a container (continent, sub-region), recurse into children
 
-   **Root-level countries**: GADM stores most countries under continents, but some (e.g., Australia) appear at the root level alongside continents. The matcher detects these by checking whether a root entry's children are countries (making it a continent) or subdivisions (making it a country).
+   **Which divisions are countries**: the units their provider states at level 0 (`countryIdsOf`, `matcherUtils.ts`). In a database loaded by name no level is stated: there most countries stand under continents and some (e.g., Australia) at the root, and the matcher tells them apart by checking whether a root entry's children are countries (making it a continent) or subdivisions (making it a country).
 
 3. **Subdivision drill-down** (all-or-nothing):
    - Get the GADM country's direct children (level-1 subdivisions)
@@ -190,7 +190,7 @@ The matcher identifies countries in the Wikivoyage tree by name-matching against
      - Fall back to marking the country itself as `auto_matched` with the GADM country division
      - Children remain unmatched containers
 
-4. **Multi-division countries**: Some countries span multiple continents in GADM (e.g., Spain has divisions under both Europe and Africa). When multiple GADM divisions match a single country name, all are suggested with `needs_review` status. The tree view lists each GADM division with its hierarchy path (e.g., "Europe > Spain" vs "Africa > Spain"), each with map preview, accept, and reject buttons. The admin can accept any combination — accepting one removes it from suggestions and adds it as an assigned division while keeping remaining suggestions visible. Rejecting dismisses a suggestion without assigning it
+4. **Multi-division countries**: In a database loaded by name, some countries span multiple continents (e.g., Spain has divisions under both Europe and Africa); loaded by GADM's keys, each is one unit. When multiple GADM divisions match a single country name, all are suggested with `needs_review` status. The tree view lists each GADM division with its hierarchy path (e.g., "Europe > Spain" vs "Africa > Spain"), each with map preview, accept, and reject buttons. The admin can accept any combination — accepting one removes it from suggestions and adds it as an assigned division while keeping remaining suggestions visible. Rejecting dismisses a suggestion without assigning it
 
 5. **Unmatched countries**: If a country name doesn't match any GADM country, it's marked as `needs_review` or `no_candidates`
 
@@ -748,8 +748,8 @@ Admin panel section "WorldView Import" (`WorldViewImportPanel.tsx`) with these v
 
 1. Open Admin Panel → WorldView Import, select "Administrative base layer" from the source selector
 2. Enter a WorldView name (default: "Administrative"), a provider label (names the dataset currently loaded), and a depth (1-3, default 2) — see "Base Layer Import" in `docs/tech/world-views.md` for what depth controls and the measured match outcome
-3. Click "Import base layer" — matches under the `hierarchical` policy (ADR-0019), which resolved all 3831 regions of a depth-2 mirror
-4. When it completes, the import card offers **Compute Geometries** below Review Matches (`ComputeGeometriesOffer`, `WorldViewGeometryCompute.tsx`, #621): every region of a mirror is one division, so its outlines can be drawn before any review. The button starts the same background job the review and the editor start, and the alert under it reports its progress, its error count, a job that stopped (in red) and, if it cannot start, the server's reason. A screen that opens while the job runs — the card after the review, or the review after the card — follows it rather than offering a second start. It is offered rather than started on its own: a continent-sized union can time out (#459), and the admin should be on the screen that reports it. An import of another source offers nothing here, since its matches are reviewed first
+3. Click "Import base layer" — matches under the `hierarchical` policy (ADR-0019), which resolves every region of a depth-2 mirror
+4. When it completes, the import card offers **Compute Geometries** below Review Matches (`ComputeGeometriesOffer`, `WorldViewGeometryCompute.tsx`, #621): every region of a mirror is divisions, or a continent over its countries, so its outlines can be drawn before any review. The button starts the same background job the review and the editor start, and the alert under it reports its progress, its error count, a job that stopped (in red) and, if it cannot start, the server's reason. A screen that opens while the job runs — the card after the review, or the review after the card — follows it rather than offering a second start. It is offered rather than started on its own: a continent-sized union can time out (#459), and the admin should be on the screen that reports it. An import of another source offers nothing here, since its matches are reviewed first
 5. Continue with match review as above
 
 ## AI Review Children

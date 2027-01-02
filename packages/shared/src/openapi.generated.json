@@ -22476,7 +22476,7 @@
           "anchorPoint"
         ],
         "additionalProperties": false,
-        "description": "An official boundary from GADM: a continent, a country, a province, down to a municipality."
+        "description": "An official boundary from GADM: a country, a province, down to a municipality."
       },
       "AdministrativeDivisions": {
         "type": "array",

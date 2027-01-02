@@ -20,7 +20,7 @@ export const AdministrativeDivision = z.strictObject({
   hasChildren: z.boolean(),
   focusBbox: FocusBbox.nullable().describe('Null while the division has no geometry.'),
   anchorPoint: AnchorPoint.nullable(),
-}).describe('An official boundary from GADM: a continent, a country, a province, down to a municipality.');
+}).describe('An official boundary from GADM: a country, a province, down to a municipality.');
 export type AdministrativeDivision = z.infer<typeof AdministrativeDivision>;
 
 export const AdministrativeDivisions = z.array(AdministrativeDivision)

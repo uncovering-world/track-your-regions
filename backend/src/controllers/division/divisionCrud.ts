@@ -18,7 +18,8 @@ export async function getRootDivisions(): Promise<AdministrativeDivisions> {
   const result = await pool.query<DivisionRow>(
     `SELECT ${DIVISION_COLUMNS}
      FROM administrative_divisions
-     WHERE parent_id IS NULL`,
+     WHERE parent_id IS NULL
+     ORDER BY name, id`,
   );
 
   return result.rows.map(divisionOf);
@@ -153,12 +154,14 @@ export async function getSiblings(
     ? await pool.query<DivisionRow>(
       `SELECT ${DIVISION_COLUMNS}
        FROM administrative_divisions
-       WHERE parent_id IS NULL`,
+       WHERE parent_id IS NULL
+       ORDER BY name, id`,
     )
     : await pool.query<DivisionRow>(
       `SELECT ${DIVISION_COLUMNS}
        FROM administrative_divisions
-       WHERE parent_id = $1`,
+       WHERE parent_id = $1
+       ORDER BY name, id`,
       [parentId],
     );
 
