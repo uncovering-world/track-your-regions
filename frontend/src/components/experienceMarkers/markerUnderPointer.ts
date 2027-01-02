@@ -21,7 +21,7 @@
  */
 
 import type { MapGeoJSONFeature, Point } from 'maplibre-gl';
-import { LAYER_HIGHLIGHT_POINT, MARKER_LAYERS } from './scene';
+import { LAYER_CHOSEN_REACH, LAYER_HIGHLIGHT_POINT, MARKER_LAYERS } from './scene';
 
 /** The feature under the pointer, read in the terms the gestures act on. */
 export type MarkerUnderPointer =
@@ -73,16 +73,19 @@ function readFeature(feature: MapGeoJSONFeature): MarkerUnderPointer | null {
 /** What a pointer finds the towns' circles by (`TownCircles.tsx`). */
 export const LAYER_TOWNS = 'exp-towns-reach';
 
+const OVER_THE_TOWNS: readonly string[] = [LAYER_HIGHLIGHT_POINT, LAYER_CHOSEN_REACH];
+
 export interface TownUnderPointer { name: string; at: [number, number]; places: number; been: number }
 
 /**
  * The town whose circle is under `point`, the nearest of several. A press on it goes to the town, never to a dot beside it
- * or an outline under it; the open place's own dot, which lies on top, answers before it.
+ * or an outline under it. What is drawn over the circles answers before them: the open place's own dot, and the pins
+ * of the person whose places the map shows together.
  */
 export function townUnderPointer(map: QueryableMap, point: Point): TownUnderPointer | null {
   if (!map.getLayer(LAYER_TOWNS)) return null;
-  const under = map.queryRenderedFeatures(point, { layers: [LAYER_TOWNS, LAYER_HIGHLIGHT_POINT].filter(id => map.getLayer(id)) });
-  if (under.length === 0 || under.some(({ layer }) => layer.id === LAYER_HIGHLIGHT_POINT)) return null;
+  const under = map.queryRenderedFeatures(point, { layers: [LAYER_TOWNS, ...OVER_THE_TOWNS].filter(id => map.getLayer(id)) });
+  if (under.length === 0 || under.some(({ layer }) => OVER_THE_TOWNS.includes(layer.id))) return null;
   const { properties, geometry } = nearestPin(map, point, under);
   return { ...properties as Omit<TownUnderPointer, 'at'>, at: (geometry as GeoJSON.Point).coordinates as [number, number] };
 }

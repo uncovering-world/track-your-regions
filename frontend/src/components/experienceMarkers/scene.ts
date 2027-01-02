@@ -23,6 +23,8 @@ import { HOVERED_PLACE, OPEN_PLACE, PIN, SPECK } from '../../theme/tokens';
 export const SCENE_SOURCES = {
   markers: 'exp-markers',
   turning: 'exp-turning',
+  /** One person's places while the map shows them together (#3462), taken out of the two above. */
+  chosen: 'exp-chosen',
   highlight: 'exp-highlight',
   hover: 'exp-hover',
 } as const;
@@ -31,8 +33,10 @@ export const SCENE_SOURCES = {
 export const LAYER_MARKERS = 'exp-markers-points';
 const LAYER_REACH = 'exp-markers-reach';
 const LAYER_TURNING_REACH = 'exp-turning-reach';
+export const LAYER_CHOSEN = 'exp-chosen-points';
+export const LAYER_CHOSEN_REACH = 'exp-chosen-reach';
 /** The layers a pointer over a pin is asked of. */
-export const MARKER_LAYERS = [LAYER_REACH, LAYER_TURNING_REACH] as const;
+export const MARKER_LAYERS = [LAYER_REACH, LAYER_TURNING_REACH, LAYER_CHOSEN_REACH] as const;
 export const LAYER_HOVER_GLOW = 'exp-hover-glow';
 export const LAYER_HOVER_RING = 'exp-hover-ring';
 export const LAYER_HIGHLIGHT_RING = 'exp-highlight-ring';
@@ -125,6 +129,29 @@ export const sceneTurningLayers: { small: CircleLayerSpecification; full: Circle
   small: { ...sceneMarkerLayer, ...turning, id: 'exp-turning-small', filter: ['all', STANDS_FOR_ITSELF, ['!', IS_FULL]] },
   full: { ...sceneMarkerLayer, ...turning, id: 'exp-turning-full', filter: ['all', STANDS_FOR_ITSELF, IS_FULL] },
   reach: { ...sceneReachLayer, ...turning, id: LAYER_TURNING_REACH, filter: STANDS_FOR_ITSELF },
+};
+
+/** How much larger than another full dot one of the person's is. */
+const CHOSEN_LARGER = 1.7;
+const chosenRadius = (zoom: number) => CHOSEN_LARGER * (FULL(zoom) + CLOSE_BY(zoom));
+/**
+ * The pins of one person's places while the map shows them together (#3462): each larger than any other and
+ * at every zoom, over the heat and the towns' circles, in the colour it always has.
+ */
+export const sceneChosenLayers: { pins: CircleLayerSpecification; reach: CircleLayerSpecification } = {
+  pins: {
+    ...sceneMarkerLayer,
+    id: LAYER_CHOSEN,
+    source: SCENE_SOURCES.chosen,
+    filter: UNTIL_ITS_GROUND,
+    paint: {
+      ...sceneMarkerLayer.paint,
+      // As much a value of each pin's own as the scene's, so the two share a drawing program.
+      'circle-radius': byZoom(chosenRadius, chosenRadius),
+      'circle-stroke-width': byZoom(() => ['case', ROUGH, 3, 2], () => 2),
+    },
+  },
+  reach: { ...sceneReachLayer, id: LAYER_CHOSEN_REACH, source: SCENE_SOURCES.chosen, filter: UNTIL_ITS_GROUND },
 };
 
 /**

@@ -93,7 +93,7 @@ const SELECTED: ExpressionSpecification = ['==', ['get', 'selected'], true];
  * rather than a property, so a hover writes one flag to the map and rebuilds no
  * source (`markHoveredGround`).
  */
-const HOVERED: ExpressionSpecification = ['boolean', ['feature-state', 'hovered'], false];
+export const HOVERED: ExpressionSpecification = ['boolean', ['feature-state', 'hovered'], false];
 
 /**
  * A place the traveller has been to. Beside its green it has a mark for a
@@ -342,12 +342,13 @@ function ringArea(ring: ReadonlyArray<ReadonlyArray<number>>, scale: number): nu
  * The ground source's payload: one feature per place drawn as its outline or
  * line, keyed by the place (`GROUND_PROMOTE_ID`). Each says whether it is
  * selected and whether the traveller has been there, which is what draws it so,
- * and carries its size, which orders the places under the pointer.
+ * and carries its size, which orders the places under the pointer. While the map shows one person's places,
+ * `chosen` are their ids, and each ground says whether it is one of them (`onePerson.ts`).
  */
 export function buildGroundFeatures(
   places: ReadonlyArray<GroundedPlace>,
   selectedExperienceId: number | null = null,
-  { mode = 'light', isBeen = () => false }: { mode?: keyof typeof GROUND; isBeen?: (placeId: number) => boolean } = {},
+  { mode = 'light', isBeen = () => false, chosen }: { mode?: keyof typeof GROUND; isBeen?: (placeId: number) => boolean; chosen?: ReadonlySet<number> } = {},
 ): GeoJSON.FeatureCollection {
   const isSelected = (place: GroundedPlace) => selectedExperienceId != null
     && (place.experienceId === selectedExperienceId || (place.alsoOf?.includes(selectedExperienceId) ?? false));
@@ -377,6 +378,7 @@ export function buildGroundFeatures(
         ...(place.ground.commons ? { commonsFile: place.ground.commons.file, commonsLicence: place.ground.commons.licence } : {}),
         selected: isSelected(place),
         size: groundSize(place.ground.geometry),
+        ...(chosen ? { chosen: [place.placeId, place.experienceId, ...(place.alsoOf ?? [])].some(id => chosen.has(id)) } : {}),
       },
     })),
   };

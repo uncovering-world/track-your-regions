@@ -11,12 +11,15 @@ import { OUT_OF_ITS_TOWN, STANDS_FOR_ITSELF } from './scene';
 
 export const LAYER_DOT_ROOM = 'exp-dot-room';
 export const LAYER_TURNING_DOT_ROOM = 'exp-turning-dot-room';
+export const LAYER_CHOSEN_DOT_ROOM = 'exp-chosen-dot-room';
 export const LAYER_OPEN_DOT_ROOM = 'exp-open-dot-room';
 export const LAYER_WORLD_DOT_ROOM = 'world-dot-room';
 /** The small dots are read through a name until the streets: with room of their own they would leave no town a free place. */
 const givenRoom = (whereDrawn: ExpressionSpecification): ExpressionSpecification => ['all', whereDrawn, ['any', ['>=', ['zoom'], STREETS_FROM], ['<=', ['coalesce', ['get', 'leads'], 0], ['zoom']]]];
 /** The dot of a city view with its white edge, in pixels. */
 const DOT = 12;
+/** The larger dot of a person whose places are shown together, with its edge. */
+export const CHOSEN_DOT = 20;
 /** The open place's dot with the ring round it. */
 export const DOT_AND_RING = 34;
 

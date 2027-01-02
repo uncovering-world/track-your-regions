@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import type { MapGeoJSONFeature, Point } from 'maplibre-gl';
 import { hoverKeyOf, LAYER_TOWNS, markerUnderPointer, POINTER_LAYERS, type QueryableMap, townUnderPointer } from './markerUnderPointer';
-import { LAYER_HIGHLIGHT_POINT, LAYER_MARKERS, MARKER_LAYERS } from './scene';
+import { LAYER_CHOSEN_REACH, LAYER_HIGHLIGHT_POINT, LAYER_MARKERS, MARKER_LAYERS } from './scene';
 
 /**
  * The one question hover and click both ask (#1916): what the pointer means,
@@ -104,5 +104,16 @@ describe('markerUnderPointer', () => {
     const orphan = feature(LAYER_MARKERS, { name: 'x' }, PILLAR);
     expect(markerUnderPointer(fakeMap(POINTER_LAYERS, [orphan]).map, point)).toBeNull();
     expect(markerUnderPointer(fakeMap(POINTER_LAYERS, []).map, point)).toBeNull();
+  });
+});
+
+describe("a pin of the person whose places are shown, over a town's circle", () => {
+  it('answers before the circle it is drawn over', () => {
+    const town = feature(LAYER_TOWNS, { name: 'Edinburgh' }, [0, 0]);
+    const pin = feature(LAYER_CHOSEN_REACH, { experienceId: 5, experienceName: 'Edinburgh Castle' }, [0, 0]);
+    const present = [...POINTER_LAYERS, LAYER_TOWNS];
+    expect(townUnderPointer(fakeMap(present, [pin, town]).map, point)).toBeNull();
+    expect(townUnderPointer(fakeMap(present, [town]).map, point)).not.toBeNull();
+    expect(markerUnderPointer(fakeMap(present, [pin, town]).map, point)).toMatchObject({ kind: 'pin', experienceId: 5 });
   });
 });

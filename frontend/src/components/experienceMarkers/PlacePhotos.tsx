@@ -14,10 +14,11 @@ import { MAP } from '../../theme/tokens';
 import { toThumbnailUrl } from '../../utils/imageUrl';
 import { pointPicture } from '../../utils/pointPicture';
 import { ImageCreditLine } from '../shared/ImageCreditLine';
-import type { MarkerData } from './buildMarkers';
+import { isPinOfAny, type MarkerData } from './buildMarkers';
 import { GROUND_LAYERS } from './groundLayers';
 import type { markHoveredGround } from './groundPointer';
 import { buildPointHoverData, EMPTY_FC } from './layers';
+import { PALE } from './onePerson';
 import { LAYER_HIGHLIGHT_POINT, MARKER_LAYERS } from './scene';
 import type { previewOfMarker } from './useMarkerInteractions';
 import { type Frame, frameOfGround, inOrder, isLarge, PHOTO, type PhotoShown, PHOTOS_FROM, placePhotos, type Side } from './photoRoom';
@@ -30,6 +31,8 @@ interface PlacePhotosProps {
   grounds: Readonly<Record<number, { extent: readonly number[]; geometry?: unknown }>>;
   /** The open place, whose picture its card shows. */
   openId: number | null;
+  /** One person's places while the map shows them together: the photographs of the rest stand back. */
+  chosen?: ReadonlySet<number>;
   open: (experienceId: number, locationId: number | null) => void;
   /** The pointer or the keyboard has come to a photograph, as to its dot, or has left it. `at` is what the card in the corner stands clear of. */
   point: (pin: MarkerData | null, at?: [longitude: number, latitude: number]) => void;
@@ -58,7 +61,7 @@ export function PhotosOnMap({ setHoverData, mark, previewOf, ...photos }: Photos
   return <PlacePhotos {...photos} point={point} />;
 }
 
-export function PlacePhotos({ map, pins, bestFirst, grounds, openId, open, point }: PlacePhotosProps) {
+export function PlacePhotos({ map, pins, bestFirst, grounds, openId, chosen, open, point }: PlacePhotosProps) {
   const ranked = useMemo(() => inOrder(pins.filter(pin => openId === null || !pin.experienceIds.includes(openId)), bestFirst), [pins, bestFirst, openId]);
   const [shown, setShown] = useState<PhotoShown[]>([]);
   useEffect(() => {
@@ -73,7 +76,7 @@ export function PlacePhotos({ map, pins, bestFirst, grounds, openId, open, point
     if (!map.isMoving()) look();
     return () => { map.off('zoomstart', clear); map.off('idle', look); };
   }, [map, ranked, grounds]);
-  return shown.map(photo => <Photo key={photo.pin.id} photo={photo} open={open} point={pin => point(pin, pin ? besideCard(map, photo) : undefined)} />);
+  return shown.map(photo => <Photo key={photo.pin.id} photo={photo} isPale={chosen !== undefined && !isPinOfAny(photo.pin, chosen)} open={open} point={pin => point(pin, pin ? besideCard(map, photo) : undefined)} />);
 }
 
 const isSame = (was: readonly PhotoShown[], now: readonly PhotoShown[]) => was.length === now.length
@@ -130,7 +133,7 @@ const CORNER: Record<Side, object | null> = {
   on: null,
 };
 
-function Photo({ photo: { pin, url, side, offset }, open, point }: { photo: PhotoShown; open: PlacePhotosProps['open']; point: (pin: MarkerData | null) => void }) {
+function Photo({ photo: { pin, url, side, offset }, isPale, open, point }: { photo: PhotoShown; isPale: boolean; open: PlacePhotosProps['open']; point: (pin: MarkerData | null) => void }) {
   const paper = MAP[useTheme().palette.mode].road;
   const [isHere, setIsHere] = useState(false);
   const pointed = useRef(false);
@@ -151,7 +154,10 @@ function Photo({ photo: { pin, url, side, offset }, open, point }: { photo: Phot
         onMouseMove={event => event.stopPropagation()}
         onMouseEnter={() => tell(true)}
         onMouseLeave={() => tell(false)}
-        sx={{ position: 'relative', width: PHOTO.width, height: PHOTO.height, visibility: isHere ? 'visible' : 'hidden', filter: 'drop-shadow(0 1px 2px rgba(30, 22, 10, 0.5))' }}
+        sx={{
+          position: 'relative', width: PHOTO.width, height: PHOTO.height, visibility: isHere ? 'visible' : 'hidden', filter: 'drop-shadow(0 1px 2px rgba(30, 22, 10, 0.5))',
+          ...(isPale && { opacity: PALE, '&:hover, &:focus-within': { opacity: 1 } }),
+        }}
       >
         {CORNER[side] && <Box sx={{ position: 'absolute', width: 10, height: 10, transform: 'rotate(45deg)', bgcolor: paper, ...CORNER[side] }} />}
         <ButtonBase
