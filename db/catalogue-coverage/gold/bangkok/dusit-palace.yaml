@@ -25,6 +25,7 @@ statements:
   outline: {osm: relation/12822616}
 kinds:
   palaces-and-residences: {}
+  famous-peoples-places: {type: residence}
 sources:
   - "https://en.wikipedia.org/wiki/Dusit_Palace"
   - "https://th.wikipedia.org/wiki/พระราชวังดุสิต"
