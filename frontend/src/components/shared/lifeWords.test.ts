@@ -8,6 +8,8 @@ describe('lifeLine', () => {
   it('says what happened there', () => {
     expect(said('Albert Einstein', ['worked'])).toBe('Albert Einstein worked here');
     expect(said('Franz Kafka', ['born'])).toBe('Franz Kafka was born here');
+    expect(said('Anne Frank', ['held', 'died'])).toBe('Anne Frank was held and died here');
+    expect(said('Anne Boleyn', ['lived', 'held'])).toBe('Anne Boleyn lived and was held here');
     expect(said('John Cockcroft', ['born', 'lived'])).toBe('John Cockcroft was born and lived here');
   });
 

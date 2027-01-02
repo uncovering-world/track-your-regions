@@ -2799,6 +2799,7 @@ export const MarkedLifeActsItem = {
   lived: 'lived',
   studied: 'studied',
   worked: 'worked',
+  held: 'held',
   died: 'died',
 } as const;
 
@@ -4366,6 +4367,7 @@ export const ExperienceDetailCommemoratesItemActsItem = {
   lived: 'lived',
   studied: 'studied',
   worked: 'worked',
+  held: 'held',
   died: 'died',
 } as const;
 
@@ -4561,6 +4563,7 @@ export const CommemoratedSubjectActsItem = {
   lived: 'lived',
   studied: 'studied',
   worked: 'worked',
+  held: 'held',
   died: 'died',
 } as const;
 

@@ -29,7 +29,7 @@ import { lifeLine } from './lifeWords';
 import { PersonPortraitField } from './PersonPortraitField';
 
 const ACT_LABELS: Record<LifeAct, string> = {
-  born: 'Was born', lived: 'Lived', studied: 'Studied', worked: 'Worked', died: 'Died',
+  born: 'Was born', lived: 'Lived', studied: 'Studied', worked: 'Worked', held: 'Was held prisoner', died: 'Died',
 };
 
 /** Whether the place is one of a famous person's life: a source of the kind holds it, or its card already says what somebody did there. */

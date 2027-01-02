@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { LIFE_ACTS } from '@tyr/shared/commemorates';
+import { ASKED_ACTS } from '@tyr/shared/commemorates';
 import { biographyQuestion, biographyReadingOf, LIFE_AT, SAME_AT, TOLD_AT } from './biographyQuestion.js';
 import type { JevChoiceOutcome } from './jevClient.js';
 
 /** The answers to the seven questions, by how likely each one's telling option is. */
-function answered({ same = 0.9, life = 0.9, ...acts }: Partial<Record<'same' | 'life' | (typeof LIFE_ACTS)[number], number>>): Record<string, JevChoiceOutcome> {
+function answered({ same = 0.9, life = 0.9, ...acts }: Partial<Record<'same' | 'life' | (typeof ASKED_ACTS)[number], number>>): Record<string, JevChoiceOutcome> {
   const said = (option: string, other: string, likely: number): JevChoiceOutcome =>
     ({ choice: likely >= 0.5 ? option : other, confidence: Math.max(likely, 1 - likely), probabilities: { [option]: likely, [other]: 1 - likely } });
   return {
     same: said('yes', 'no', same), tie: said('life', 'visit', life),
-    ...Object.fromEntries(LIFE_ACTS.map(act => [act, said('yes', 'no', acts[act] ?? 0)])),
+    ...Object.fromEntries(ASKED_ACTS.map(act => [act, said('yes', 'no', acts[act] ?? 0)])),
   };
 }
 

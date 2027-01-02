@@ -144,18 +144,30 @@ export const namesALife = (via: CommemorationVia | undefined): boolean => LIFE_V
  * at the place (ADR-0277, ADR-0293), in the order a sentence tells a life. The stele on Elin Pelin's
  * house in Sofia says he lived, worked and died there.
  */
-export const LIFE_ACTS = ['born', 'lived', 'studied', 'worked', 'died'] as const;
+export const LIFE_ACTS = ['born', 'lived', 'studied', 'worked', 'held', 'died'] as const;
 
 export type LifeAct = (typeof LIFE_ACTS)[number];
+
+/**
+ * The acts a text is asked about one by one. That somebody was held at a place
+ * against their will, as Nelson Mandela at Pollsmoor Prison, is asked apart, and
+ * only where a place is one people are held at (#3910).
+ */
+export const ASKED_ACTS = ['born', 'lived', 'studied', 'worked', 'died'] as const satisfies readonly LifeAct[];
+
+export type AskedAct = (typeof ASKED_ACTS)[number];
+
+/** The acts a sentence says with "was": "was born", "was held". */
+const DONE_TO_THEM: readonly LifeAct[] = ['born', 'held'];
 
 /** "A", "A and B", "A, B and C". */
 export function listed(words: readonly string[]): string {
   return words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}`;
 }
 
-/** What someone did, as a sentence says it of them, in the order of a life: "was born", "lived, worked and died". */
+/** What someone did, as a sentence says it of them, in the order of a life: "was born", "lived, worked and died", "was held and died". */
 export function actWords(acts: readonly LifeAct[]): string {
-  return listed(LIFE_ACTS.filter(act => acts.includes(act)).map(act => (act === 'born' ? 'was born' : act)));
+  return listed(LIFE_ACTS.filter(act => acts.includes(act)).map(act => (DONE_TO_THEM.includes(act) ? `was ${act}` : act)));
 }
 
 /** One person as a place's title reads them: their name, and what they did there where that is known. */
@@ -262,7 +274,7 @@ function clauseOf(people: string, deeds: string): { said: string; near: boolean 
   const words = deeds.toLowerCase().split(/\W+/);
   const acts = LIFE_ACTS.filter(act => words.includes(act));
   const did = acts.length ? actWords(acts) : SPENT_TIME;
-  return { said: `${people} ${people.includes(' and ') ? did.replace('was born', 'were born') : did}`, near: / near here/i.test(deeds) };
+  return { said: `${people} ${people.includes(' and ') ? did.replace(/\bwas\b/g, 'were') : did}`, near: / near here/i.test(deeds) };
 }
 
 /**
