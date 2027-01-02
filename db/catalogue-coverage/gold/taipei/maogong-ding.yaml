@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: maogong-ding
+ids: {wikidata: Q11126402}
+statements:
+  name: Maogong Ding
+  alias: [毛公鼎, Mao Gong ding, Ding Cauldron of Duke Mao, Cauldron of the Duke of Mao]
+  made: {from: "-0827", until: "-0782", source: "https://zh.wikipedia.org/wiki/毛公鼎", note: "the reign of King Xuan of Zhou, in the page's infobox; its text begins the reign in 828 BC, and the English article has about 805 BC"}
+  held_at: {value: national-palace-museum, from: "1965", source: "https://en.wikipedia.org/wiki/Mao_Gong_ding", note: "the year the museum opened in Taipei; the rooms of bronzes are 305 and 307 (https://travel.yam.com/post/2479)"}
+  found_at_item: {value: Q1201047, source: "https://en.wikipedia.org/wiki/Mao_Gong_ding", note: "dug up in Qishan County in Shaanxi in 1843"}
+  iconic: true
+  work_type: ritual bronze
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mao_Gong_ding"
+  picture: "Ding cauldron of Duke Mao.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mao_Gong_ding"
+  - "https://zh.wikipedia.org/wiki/毛公鼎"
+  - "https://ja.wikipedia.org/wiki/毛公鼎"
+  - "https://de.wikipedia.org/wiki/Mao_Gong_Ding"
+  - "https://travel.yam.com/post/2479"
+  - "https://www.wikidata.org/wiki/Q11126402"
+unmodelled: []
+notes: |
+  A bronze cauldron on three feet, 53.8 cm high and 34.7 kg, with 32 lines of writing cast inside it: 500 characters (497 by the German and
+  Japanese articles), the longest text on any ancient Chinese bronze. King Xuan charges the Duke of Mao with the affairs of the state and lists
+  his gifts; the Chinese article says that the duke had it cast in thanks.
+  A villager dug it up, and it passed to the collectors Chen Jieqi in 1852, Duanfang in 1910 and Ye Gongchuo. In the war the
+  Japanese army pressed Ye's nephew to say where it was; he did not, and his uncle had a false one made and handed over to get him out. The rich merchant Chen Yon Ren of Shanghai gave it to the state in 1946.
+  It went to the museum in Nanjing and came to Taiwan in 1948, by the English article in 1949.
+  It is a national treasure of Taiwan. Whether it is on show in January 2027 is on no page read; the bronze rooms are open.

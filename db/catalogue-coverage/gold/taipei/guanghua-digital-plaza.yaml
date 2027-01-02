@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: guanghua-digital-plaza
+statements:
+  name: Guang Hua Digital Plaza
+  alias: [Guanghua Digital Plaza, Guang Hua Market, 光華數位新天地, 光華商場]
+  shape: point
+  location: {value: {lat: 25.04527, lon: 121.5322}, source: "https://en.wikipedia.org/wiki/Guang_Hua_Digital_Plaza"}
+  address: {value: "8 Civic Boulevard, Section 3, Zhongzheng District, Taipei", source: "https://zh.wikipedia.org/wiki/光華商場"}
+  placed_in: {value: Taiwan > Taipei > Zhongzheng, source: "https://en.wikipedia.org/wiki/Guang_Hua_Digital_Plaza"}
+  founded: {from: "1973-04", source: "https://en.wikipedia.org/wiki/Guang_Hua_Digital_Plaza", note: "as a market under the Guanghua bridge"}
+  stood: {from: "2008-07", source: "https://en.wikipedia.org/wiki/Guang_Hua_Digital_Plaza"}
+  construction: {from: "2006", until: "2008-07", source: "https://en.wikipedia.org/wiki/Guang_Hua_Digital_Plaza"}
+  use: {value: shopping centre for electronics, from: "2008-07-19", source: "https://zh.wikipedia.org/wiki/光華商場", note: "the day it opened here"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Guang_Hua_Digital_Plaza"
+  picture: "台北市 光華數位商場 Guanghua Digital Mall(Taipei City) - panoramio.jpg"
+kinds:
+  shopping-centres: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Guang_Hua_Digital_Plaza"
+  - "https://zh.wikipedia.org/wiki/光華商場"
+unmodelled: []
+notes: |
+  Six floors of stalls with computers, sound equipment, telephones and parts, and repairs on the top floor. Streets of such shops lie round it, and
+  two bridges lead to Syntrend, a centre of the same trade opened in 2015.
+  It began as a market of old books under a bridge; antiques and jade came after 1979. In that year the American troops left Taiwan, and the
+  spare parts they left behind came into the hands of its second-hand dealers; computers followed in the 1980s. The market went underground in 1992 and into sheds in 2006, when the bridge was pulled down.
+  Whether it is open in January 2027 is not known: no page of 2025 or 2026 with its hours was found.
+  Wikidata has no item of the house; Q137376097 is the market that was pulled down.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jiantan-mountain
+ids: {wikidata: Q10900611}
+statements:
+  name: Jiantan Mountain
+  alias: [劍潭山, Chientan Mountain]
+  shape: area
+  location: {lat: 25.08428, lon: 121.52933}
+  placed_in: {value: Taiwan > Taipei, source: "https://zh.wikipedia.org/wiki/劍潭山", note: "in the districts of Shilin and Zhongshan"}
+  closure: {until: "1987", source: "https://zh.wikipedia.org/wiki/劍潭山", note: "a military zone after the war, opened step by step once martial law was lifted"}
+  access: {value: open, source: "https://travel.yam.com/article/131714", note: "day and night; the way up begins behind Jiantan station (page of 24 March 2025)"}
+  visible: something
+  wikipedia_url: "https://zh.wikipedia.org/wiki/劍潭山"
+  picture: "Chientan Mountain and Dajia Riverside Park.jpg"
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/劍潭山"
+  - "https://travel.yam.com/article/131714"
+  - "https://www.wikidata.org/wiki/Q10900611"
+unmodelled: []
+notes: |
+  A wooded hill of 153 m above the Keelung River, the last of its range, with the Grand Hotel on its southern end and the Martyrs' Shrine at
+  its foot. An easy path runs along it past platforms with views of the river, the city and the planes; the one called
+  老地方觀機平台 is the place for the planes.
+  The hill is some 2.7 km long with its lower slopes. The city laid out the path in 2007.
+  Its name is of a pool in the river, into which Koxinga is said to have thrown his sword to quell a monster; the article says that in truth he never came here.
+  Under Japan the Taiwan Shrine stood on its slope. On the wall of Jiantan Park on its west side is a mosaic of 1969 by Yen Shui-long,
+  從農業社會到工業社會 (from an agricultural society to an industrial one).

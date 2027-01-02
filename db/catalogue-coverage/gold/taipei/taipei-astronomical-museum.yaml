@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taipei-astronomical-museum
+ids: {wikidata: Q13511804}
+statements:
+  name: Taipei Astronomical Museum
+  alias: [臺北市立天文科學教育館, 臺北天文館]
+  shape: point
+  location: {lat: 25.0958, lon: 121.518}
+  address: "363 Jihe Road, Shilin District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Shilin, source: "https://en.wikipedia.org/wiki/Taipei_Astronomical_Museum"}
+  founded: {from: "1996-11-07", source: "https://zh.wikipedia.org/wiki/臺北市立天文科學教育館", note: "the day the city's observatory became the museum"}
+  stood: {from: "1997~", source: "https://zh.wikipedia.org/wiki/臺北市立天文科學教育館", note: "the first rooms opened on 5 February 1997, and all of it on 20 July; no page read gives the day the building was finished"}
+  construction: {from: "1993-10-27", until: "1997~", source: "https://tam.gov.taipei/cp.aspx?n=B572CD0C9C6434B7", note: "from the breaking of the ground"}
+  use: {value: astronomical museum and planetarium, from: "1997-02-05", source: "https://zh.wikipedia.org/wiki/臺北市立天文科學教育館"}
+  access: {value: open, source: "https://tam.gov.taipei/cp.aspx?n=D7A6936DE433333F", note: "Tuesday to Friday and Sunday 9:00-17:00, tickets until 16:30; Saturday until 20:00, tickets until 19:00. Exhibition 40 dollars (TWD); residents of Taipei, children of 6 to 11 and students 20; groups of 30 or more 28 a head; free under 6, from 65 and for the disabled with one companion. Each of the two theatres 100, reduced 50; the ride 宇宙探險 70, reduced 35 (https://tam.gov.taipei/cp.aspx?n=4193F69A8290441E, of 6 November 2026)"}
+  season_rule: {value: "Closed on Mondays, but for public holidays", source: "https://tam.gov.taipei/cp.aspx?n=D7A6936DE433333F"}
+  visible: something
+  website: "https://tam.gov.taipei/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taipei_Astronomical_Museum"
+  picture: "Meilun Park and Taipei Astronomical Museum 20040714.jpg"
+kinds:
+  observatories-and-planetariums: {}
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Taipei_Astronomical_Museum"
+  - "https://zh.wikipedia.org/wiki/臺北市立天文科學教育館"
+  - "https://tam.gov.taipei/cp.aspx?n=D7A6936DE433333F"
+  - "https://tam.gov.taipei/cp.aspx?n=4193F69A8290441E"
+  - "https://tam.gov.taipei/cp.aspx?n=B572CD0C9C6434B7"
+  - "https://www.wikidata.org/wiki/Q13511804"
+unmodelled: []
+notes: |
+  Three floors on the earth and spaceflight, the solar system, and the stars and galaxies, with a planetarium under a golden dome 35 metres
+  across. In two smaller domes on the roof visitors look through telescopes, 10:00 to 12:00 and 14:00 to 16:00, and on Saturdays from 19:00
+  to 21:00 as well.
+  It grew out of the observatory on the roof of the Taipei Public Hall (now Zhongshan Hall), given to the city in 1938, and the one on Yuanshan,
+  opened in 1963 and pulled down in 2000, of which a sundial is left.
+  The exhibition was laid out anew and opened again on 5 July 2018.
+  The ride 宇宙探險, a journey through space on the fourth floor since July 2002, goes along a track of some 200 metres, from 9:30 to 16:00.
+  Asteroid 300300 TAM is named after the museum.

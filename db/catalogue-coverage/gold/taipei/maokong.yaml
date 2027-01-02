@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maokong
+ids: {wikidata: Q6753633}
+statements:
+  name: Maokong
+  alias: [貓空, 猫空, Maokong Tea Garden]
+  shape: area
+  location: {value: {lat: 24.968, lon: 121.588}, source: "https://en.wikipedia.org/wiki/Maokong"}
+  placed_in: {value: Taiwan > Taipei > Wenshan, source: "https://en.wikipedia.org/wiki/Maokong"}
+  access: {value: open, source: "https://www.funliday.com/posts/mao-kong-gondola/", note: "hills with public roads and paths, free; the tea houses have their own hours, many of them to 22:00 and shut on Monday (page of 31 December 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Maokong"
+  picture: "Maokong Tea Plantations.jpg"
+kinds:
+  cultural-landscapes: {}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Maokong"
+  - "https://zh.wikipedia.org/wiki/貓空"
+  - "https://ja.wikipedia.org/wiki/猫空"
+  - "https://www.funliday.com/posts/mao-kong-gondola/"
+  - "https://supertaste.tvbs.com.tw/travel/356075"
+  - "https://www.wikidata.org/wiki/Q6753633"
+unmodelled: []
+notes: |
+  Tea hills above the south-eastern edge of the city, once its largest tea land. Its best-known tea is tieguanyin. One drinks it slowly in a tea
+  house with a view of the whole basin and of Taipei 101, by day or when the lights come on, and eats dishes cooked with the leaves.
+  Old paths by which tea was carried cross the hills. The Camphor Tree Trail ends at a terrace with a view over the tea gardens.
+  The name is most often derived from the potholes the stream has worn into the rock; a newer reading has it as the valley of the civet cats.
+  One comes up by the Maokong Gondola, by bus, or on foot from National Chengchi University.

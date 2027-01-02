@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: treasure-hill
+ids: {wikidata: Q55603}
+statements:
+  name: Treasure Hill
+  alias: [寶藏巖, 寶藏巖聚落, Treasure Hill Artist Village, 寶藏巖國際藝術村]
+  shape: area
+  outline: {osm: relation/10290072}
+  location: {value: {lat: 25.01053, lon: 121.53314}, source: "https://en.wikipedia.org/wiki/Treasure_Hill"}
+  address: {value: "2, Alley 14, Lane 230, Tingzhou Road, Section 3, Zhongzheng District, Taipei", source: "https://www.artistvillage.org/visit.php"}
+  placed_in: {value: Taiwan > Taipei > Zhongzheng, source: "https://en.wikipedia.org/wiki/Treasure_Hill"}
+  founded: {from: "1949~", source: "https://en.wikipedia.org/wiki/Treasure_Hill", note: "by soldiers at the end of the 1940s; the Chinese article has three to five houses in the 1950s, and the settlement grow from the 1960s"}
+  use:
+    - {value: anti-aircraft battery with ammunition bunkers, from: "1935~", until: "1945", source: "https://zh.wikipedia.org/wiki/寶藏巖聚落", note: "from the middle of the 1930s"}
+    - {value: army headquarters, from: "1950-06-01", until: "197X", source: "https://zh.wikipedia.org/wiki/寶藏巖聚落", note: "of the defence of the north of Taiwan; it left early in the 1970s"}
+    - {value: artists' village, from: "2010-10-02", source: "https://www.artistvillage.org/about.php"}
+  closure: {from: "2007", until: "2010-10-02", source: "https://en.wikipedia.org/wiki/Treasure_Hill", note: "shut by the police for the repair of the houses"}
+  access: {value: open, source: "https://www.artistvillage.org/visit.php", note: "Tuesday-Sunday, the lanes 11:00-22:00, the rooms 11:00-18:00 (the site as read on 2 January 2027)"}
+  visible: something
+  website: "https://www.artistvillage.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Treasure_Hill"
+  picture: "寶藏巖聚落.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Treasure_Hill"
+  - "https://zh.wikipedia.org/wiki/寶藏巖聚落"
+  - "https://fr.wikipedia.org/wiki/Colline_du_Trésor"
+  - "https://www.artistvillage.org/visit.php"
+  - "https://www.artistvillage.org/about.php"
+  - "https://travel.yam.com/article/140956"
+  - "https://www.bella.tw/articles/movies&culture/57133/treasure-hill-light-festival-2026-colors-of-a-hidden-mountain"
+  - "https://www.wikidata.org/wiki/Q55603"
+unmodelled: []
+notes: |
+  Small houses heaped up a slope above the Xindian River, built by old soldiers and people from the country out of river stones and the
+  bricks of bunkers, without leave. Some two hundred families lived here in the 1980s; 22 came back after the repair. Artists from many
+  countries now live and show their work among them.
+  The city wanted it pulled down for a park from 1980 on. Students and professors of the university fought for it for years; it has been on
+  the city's list of groups of houses worth keeping since 2011. The Finnish architect Marco Casagrande made a plan for it and built wooden stairs.
+  The name is that of the Buddhist temple beside it.
+  A festival of light is held here in spring: in 2026 until 3 May, with more than 130,000 visitors.

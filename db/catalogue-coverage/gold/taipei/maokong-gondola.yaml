@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maokong-gondola
+ids: {wikidata: Q710925}
+statements:
+  name: Maokong Gondola
+  alias: [貓空纜車, 貓纜]
+  shape: line
+  line: {osm: way/71266575}
+  location: {value: {lat: 24.99594, lon: 121.5762}, source: "https://en.wikipedia.org/wiki/Maokong_Gondola", note: "the lower station, by the zoo"}
+  placed_in: {value: Taiwan > Taipei > Wenshan, source: "https://en.wikipedia.org/wiki/Maokong_Gondola"}
+  length_km: {value: 4.03, source: "https://en.wikipedia.org/wiki/Maokong_Gondola"}
+  stood: {from: "2007-07-04", source: "https://en.wikipedia.org/wiki/Maokong_Gondola", note: "the day it was opened"}
+  construction: {from: "2005-11-10", until: "2007-07-04", source: "https://zh.wikipedia.org/wiki/貓空纜車"}
+  maker:
+    - {value: Poma, role: builder, source: "https://en.wikipedia.org/wiki/Maokong_Gondola", note: "of France, the cable car"}
+    - {value: 春原營造, role: builder, source: "https://zh.wikipedia.org/wiki/貓空纜車", note: "the works, by the infobox"}
+  use: {value: cable car, from: "2007-07-04", source: "https://en.wikipedia.org/wiki/Maokong_Gondola"}
+  closure:
+    - {from: "2007-10-22", until: "2007-10-30", source: "https://zh.wikipedia.org/wiki/貓空纜車", note: "the cable was shortened"}
+    - {from: "2008-10-01", until: "2010-03-30", source: "https://zh.wikipedia.org/wiki/貓空纜車", note: "a typhoon had washed the ground from under pylon 16, which was moved; the English article has 31 March"}
+    - {from: "2021-09-13", until: "2021-12-12", source: "https://zh.wikipedia.org/wiki/貓空纜車", note: "for a new cable"}
+    - {from: "2026-04-20", until: "2026-04-25", source: "https://www.gondola.taipei/cp.aspx?n=BFE4B2ABA0D9FB61", note: "the cable was shortened"}
+  season_rule: {value: "Every day but the eve of the lunar new year, the yearly repair, and one to four Mondays a month that the owner names", source: "https://www.gondola.taipei/cp.aspx?n=BFE4B2ABA0D9FB61", note: "in January 2027 shut on Monday 11 and 25, and on 5 February; the yearly repair of 2026 was from 8 to 28 June"}
+  access: {value: open, source: "https://www.gondola.taipei/cp.aspx?n=BFE4B2ABA0D9FB61", note: "9:00-21:00, on weekends and holidays to 22:00 (page of 6 November 2026). One ride 180 dollars (TWD), a day 300; people of Taipei, and citizens who are children of 6 to 11, from 65 or disabled, 50 and 100; free under 6 with an adult; a cabin with a glass floor 50 more (https://www.gondola.taipei/cp.aspx?n=E6E0CD5467B035F9, page of 16 November 2026)"}
+  visible: something
+  website: "https://www.gondola.taipei/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Maokong_Gondola"
+  picture: "Maokong Gondola 20150529.jpg"
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Maokong_Gondola"
+  - "https://zh.wikipedia.org/wiki/貓空纜車"
+  - "https://ja.wikipedia.org/wiki/猫空ロープウェイ"
+  - "https://fr.wikipedia.org/wiki/Télécabine_de_Maokong"
+  - "https://www.gondola.taipei/cp.aspx?n=BFE4B2ABA0D9FB61"
+  - "https://www.gondola.taipei/cp.aspx?n=E6E0CD5467B035F9"
+  - "https://www.gondola.taipei/News_Content.aspx?n=CD89BF7B570B52B7&sms=72544237BBE4C5F6&s=A803CFBEA48648B7"
+  - "https://www.wikidata.org/wiki/Q710925"
+unmodelled: []
+notes: |
+  Cabins for eight that float from the zoo over wooded ravines to the tea hills of Maokong, some 275 metres higher, with the city
+  behind. The whole way takes some 17 minutes by the Chinese article, 12 by the English one. One may
+  get out at the south gate of the zoo and at Zhinan Temple on the way.
+  31 of the 147 cabins have a floor of glass and take five.
+  A thunderstorm stops it.
+  On New Year's Eve 2026 it ran until two in the morning.

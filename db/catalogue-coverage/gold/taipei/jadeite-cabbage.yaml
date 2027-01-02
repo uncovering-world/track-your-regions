@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: jadeite-cabbage
+ids: {wikidata: Q536779}
+statements:
+  name: Jadeite Cabbage
+  alias: [翠玉白菜, Jadeite Cabbage with Insects]
+  made: {from: "18XX", source: "https://en.wikipedia.org/wiki/Jadeite_Cabbage", note: "the 19th century; the Japanese article has the 18th or the 19th, and the Chinese no more than the Qing dynasty"}
+  held_at:
+    - {value: national-palace-museum, from: "1965", source: "https://en.wikipedia.org/wiki/Jadeite_Cabbage", note: "the year the museum opened in Taipei; room 302 when it is here"}
+    - {value: npm-southern-branch, from: "2026-12-08", until: "2027-03-07", source: "https://www.peoplenews.tw/articles/lifestyle/73994", note: "on show in room S302, in the exhibition of immortals and Buddhas"}
+    - {value: beijing/forbidden-city, from: "1889?", until: "1933", source: "https://ja.wikipedia.org/wiki/翠玉白菜", note: "first heard of in the palace of Consort Jin, who married the emperor that year; part of the Palace Museum from 1925 and taken to Shanghai in 1933"}
+  iconic: true
+  work_type: sculpture
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jadeite_Cabbage"
+  picture: "Jadeite Cabbage, National Palace Museum.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Jadeite_Cabbage"
+  - "https://zh.wikipedia.org/wiki/翠玉白菜"
+  - "https://ja.wikipedia.org/wiki/翠玉白菜"
+  - "https://de.wikipedia.org/wiki/Jadekohl"
+  - "https://fr.wikipedia.org/wiki/Chou_en_jade"
+  - "https://www.peoplenews.tw/articles/lifestyle/73994"
+  - "https://www.setn.com/news/1962340"
+  - "https://travel.yam.com/post/2479"
+  - "https://www.cna.com.tw/news/acul/202507300049.aspx"
+  - "https://focustaiwan.tw/photos/20260129ENP0001m"
+  - "https://www.wikidata.org/wiki/Q536779"
+unmodelled: []
+notes: |
+  A head of Chinese cabbage cut from one piece of jadeite, white below and green above, 18.7 cm high: the carver, whose name nobody knows, made
+  the cracks and spots of the stone into the veins of the leaves. A locust and a katydid sit among them.
+  The public chose it as the most important piece of the museum, and it is no national treasure: the state lists it a rank lower, as a significant antiquity. With the
+  Maogong Ding and the Meat-shaped Stone, a piece of jasper cut and dyed like braised pork, it is called one of the museum's three treasures.
+  It is thought to have been in the dowry of Consort Jin, and to stand for purity and for many children.
+  The museum owns two other cabbages of jade, which took its place in room 302 while it was in Prague. It was shown in Tokyo from 24 June to 7 July
+  2014 and in Prague from 11 September to 31 December 2025, and was back in Taipei on 23 January 2026. Who goes to see it in Taipei before
+  7 March 2027 does not find it.
+  In 1925 it was taken out of the enamel flower pot in which it had stood upright.

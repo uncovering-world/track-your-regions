@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: din-tai-fung
+statements:
+  name: "Din Tai Fung, Xinyi Road"
+  alias: [Din Tai Fung, 鼎泰豐, 鼎泰豐信義店, 鼎泰豐信義本店]
+  shape: point
+  address: {value: "194 Xinyi Road, Section 2, Da'an District, Taipei", source: "https://zh.wikipedia.org/wiki/鼎泰豐"}
+  placed_in: {value: Taiwan > Taipei > Da'an, source: "https://zh.wikipedia.org/wiki/鼎泰豐"}
+  stood: true
+  founded: {from: "1958", source: "https://www.dintaifung.com.tw/about.php", note: "the business, a shop for cooking oil in another street; it came to this house in 1963"}
+  use:
+    - {value: shop for cooking oil, from: "1963", until: "1974", source: "https://zh.wikipedia.org/wiki/鼎泰豐", note: "in this house; half of it from 1972"}
+    - {value: restaurant, from: "1972", source: "https://en.wikipedia.org/wiki/Din_Tai_Fung", note: "the Chinese article has the whole house a restaurant from 1974. It now sells only to take away (https://www.funliday.com/posts/tw-dintaifung/, page of December 2026)"}
+  access: {value: open, source: "https://www.funliday.com/posts/tw-dintaifung/", note: "to take away only, by that page of 18 December 2026. One sits down at the Xinsheng shop, 277 Xinyi Road, Section 2, weekdays 11:00-20:30, Saturday, Sunday and holidays from 10:00"}
+  visible: something
+  website: "https://www.dintaifung.com.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Din_Tai_Fung"
+  picture: "Din Tai Fung Xinyi Branch 20230704.jpg"
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Din_Tai_Fung"
+  - "https://zh.wikipedia.org/wiki/鼎泰豐"
+  - "https://ja.wikipedia.org/wiki/鼎泰豊"
+  - "https://www.dintaifung.com.tw/about.php"
+  - "https://www.funliday.com/posts/tw-dintaifung/"
+  - "https://www.wikidata.org/wiki/Q699142"
+unmodelled: []
+notes: |
+  The first house of the chain that made small steamed dumplings with soup in them, xiaolongbao, known across the world. Each is closed with
+  eighteen folds.
+  Yang Bing-yi from Shanxi and his wife Lai Penmei sold cooking oil here. When oil came to be sold in tins, trade fell off, and a friend who
+  kept a Shanghai restaurant advised them to let half the shop to dumplings.
+  The New York Times put it among the ten best restaurants of the world in 1993. The shop in the basement of Taipei 101 is open 11:00-20:30;
+  one draws a number there and waits. No page read dates the house.
+  Wikidata's item Q699142 is the chain's; no item of this house was found.

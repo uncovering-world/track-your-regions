@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sun-yat-sen-memorial-hall
+ids: {wikidata: Q697314}
+statements:
+  name: National Sun Yat-sen Memorial Hall
+  alias: [Sun Yat-sen Memorial Hall, 國立國父紀念館, 國父紀念館]
+  shape: area
+  outline: {osm: relation/4727715}
+  location: {value: {lat: 25.04, lon: 121.56}, source: "https://en.wikipedia.org/wiki/Sun_Yat-sen_Memorial_Hall_(Taipei)"}
+  address: "505 Ren'ai Road, Section 4, Xinyi District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Xinyi, source: "https://en.wikipedia.org/wiki/Sun_Yat-sen_Memorial_Hall_(Taipei)"}
+  founded: {from: "1972-05-16", source: "https://zh.wikipedia.org/wiki/國立國父紀念館"}
+  stood: {from: "1972-05-16", source: "https://www.yatsen.gov.tw/cp.aspx?n=6494", note: "the day it was finished"}
+  construction:
+    - {from: "1968-05-03", until: "1972-05-16", source: "https://zh.wikipedia.org/wiki/國立國父紀念館", note: "the first stone was laid on 12 November 1965"}
+    - {until: "1981-03-12", source: "https://zh.wikipedia.org/wiki/國立國父紀念館", note: "the pavilion 翠亨亭 by the lake; the page has the year 70 of the Republic"}
+    - {until: "1994-11-12", source: "https://zh.wikipedia.org/wiki/國立國父紀念館", note: "the first part of the Zhongshan stones in the park, a sundial and three tablets with the writing of men of the revolution"}
+  maker:
+    - {value: Wang Da-hong, role: architect, source: "https://zh.wikipedia.org/wiki/國立國父紀念館"}
+    - {value: 毅成建設, role: builder, source: "https://zh.wikipedia.org/wiki/國立國父紀念館", note: "the building itself and its rooms; another firm laid the piles"}
+    - {value: 陳一帆, role: artist, source: "https://zh.wikipedia.org/wiki/國立國父紀念館", note: "the seated bronze of Sun Yat-sen in the entrance hall"}
+  use: {value: memorial hall with a theatre and exhibitions, from: "1972-05-20", source: "https://zh.wikipedia.org/wiki/國立國父紀念館", note: "opened to the public after the president was sworn in here that day"}
+  closure: {from: "2024-02-26", source: "https://www.cna.com.tw/postwrite/chi/364070", note: "the building, for a full renovation, planned to the last quarter of 2026. On 4 December 2026 the hall still spoke of its reopening as to come (https://www.yatsen.gov.tw/News_Content.aspx?n=6518&s=266221). The park round it is open"}
+  access: {value: none, source: "https://www.yatsen.gov.tw/News_Content.aspx?n=6518&s=266221", note: "the building; the notice, of 4 December 2026, still speaks of its reopening as to come. The park round it is open"}
+  visible: something
+  website: "https://www.yatsen.gov.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sun_Yat-sen_Memorial_Hall_(Taipei)"
+  picture: "SYS Memorial Hall view from Taipei 101 20070801.jpg"
+  commemorates: {value: Q8573, source: "https://zh.wikipedia.org/wiki/國立國父紀念館", note: "Sun Yat-sen, for the hundredth anniversary of his birth"}
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/Sun_Yat-sen_Memorial_Hall_(Taipei)"
+  - "https://zh.wikipedia.org/wiki/國立國父紀念館"
+  - "https://www.yatsen.gov.tw/cp.aspx?n=6494"
+  - "https://www.yatsen.gov.tw/News_Content.aspx?n=6518&s=266221"
+  - "https://www.cna.com.tw/postwrite/chi/364070"
+  - "https://www.wikidata.org/wiki/Q697314"
+unmodelled: []
+notes: |
+  A great yellow roof with turned-up corners on grey columns, 100 metres a side and 30.4 metres high (29.6 by the infoboxes), in the middle of
+  a park. Wang Da-hong won the competition with a modern design, and Chiang Kai-shek had him make it more Chinese.
+  Inside sits Sun Yat-sen in bronze, 5.8 metres high and 8.9 with its base. Until the building was shut, soldiers stood guard before him and
+  were changed every hour.
+  The park, Chung-shan Park, was laid out anew and opened again in November 2023. People come for its lake, for exercise, and on New Year's Eve
+  for the view of the fireworks on Taipei 101.
+  Chiang Kai-shek lay in state here in April 1975, and the presidents were sworn in here in 1972, 1978 and 1990.
+  The Golden Horse film prizes were given in its great hall of 2,518 seats.
+  The building is a monument of the city since 2019.
+  The café by the lake shut on 17 December 2026.

@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shilin-official-residence
+ids: {wikidata: Q7496651}
+statements:
+  name: Shilin Official Residence
+  alias: [士林官邸, Chiang Kai-shek Shilin Residence]
+  shape: area
+  outline: {osm: relation/6171020}
+  location: {lat: 25.09505, lon: 121.53037}
+  address: "60 Fulin Road, Shilin District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Shilin, source: "https://en.wikipedia.org/wiki/Shilin_Official_Residence"}
+  within: {value: jiantan-mountain, source: "https://zh.wikipedia.org/wiki/劍潭山", note: "at its foot"}
+  stood: {from: "1950", source: "https://zh.wikipedia.org/wiki/士林官邸", note: "the year Chiang moved into the house, built as a guest house of the government; its garden is older"}
+  construction:
+    - {until: "1950", source: "https://zh.wikipedia.org/wiki/士林官邸", note: "the residence, by the infobox; Chiang moved in on 31 March 1950"}
+    - {from: "1950", until: "1950", source: "https://zh.wikipedia.org/wiki/士林官邸", note: "the Victory Chapel (凱歌堂), red-roofed, where the Chiangs went to church"}
+    - {from: "1963", until: "1963", source: "https://zh.wikipedia.org/wiki/士林官邸", note: "the pavilion 慈雲亭 on the hill, in memory of Chiang's mother"}
+    - {from: "1977", until: "1977", source: "https://zh.wikipedia.org/wiki/士林官邸", note: "the house of the politician Chang Chun (張羣) in the south of the grounds"}
+  maker:
+    - {value: Yang Cho-cheng, role: architect, source: "https://en.wikipedia.org/wiki/Shilin_Official_Residence"}
+    - {value: Continental Engineering Corporation, role: builder, source: "https://en.wikipedia.org/wiki/Shilin_Official_Residence"}
+    - {value: Wang Da-hong, role: architect, source: "https://zh.wikipedia.org/wiki/士林官邸", note: "of Chang Chun's house; the page writes 王大閎"}
+  use:
+    - {value: horticultural station, from: "1908-01-18", until: "", source: "https://zh.wikipedia.org/wiki/士林官邸", note: "of the Japanese government of Taiwan, and after the war of the province"}
+    - {value: residence of the president, from: "1950-03-31", until: "1975-04-05", source: "https://zh.wikipedia.org/wiki/士林官邸", note: "of Chiang Kai-shek, until his death; his wife Soong Mei-ling lived here again from 1986 to 1991"}
+    - {value: public garden, from: "1996", source: "https://zh.wikipedia.org/wiki/士林官邸", note: "without the house"}
+    - {value: historic house museum, from: "2011-01-02", source: "https://zh.wikipedia.org/wiki/士林官邸"}
+  access: {value: open, source: "https://supertaste.tvbs.com.tw/travel/362657", note: "visitors came to the chrysanthemum show in the garden from 27 November to 13 December 2026 (page of 27 November 2026); the garden is free (https://supertaste.tvbs.com.tw/hot/357447). The house has a ticket of its own: 80 dollars (TWD) during the show of 2025, reduced (the same page, of 4 December 2025). Hours of the house: Tuesday to Sunday 9:30-12:00 and 13:30-17:00, closed on Mondays (the same page); last entry ten minutes before (https://zh.wikipedia.org/wiki/士林官邸, undated)"}
+  season_rule: {value: "The house is closed on Mondays, at the Lunar New Year, Tomb Sweeping Day, the Dragon Boat and the Mid-Autumn Festival, for a week in February or March and for two weeks in September", source: "https://zh.wikipedia.org/wiki/士林官邸", note: "the garden is open all year"}
+  visible: something
+  website: {value: "https://www.mbcksslr.taipei/", source: "https://zh.wikipedia.org/wiki/士林官邸", note: "its pages are drawn by a script and were not read"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shilin_Official_Residence"
+  picture: "Shilin Official Residence1.jpg"
+kinds:
+  historic-houses: {}
+  parks-and-gardens: {type: garden}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://en.wikipedia.org/wiki/Shilin_Official_Residence"
+  - "https://zh.wikipedia.org/wiki/士林官邸"
+  - "https://zh.wikipedia.org/wiki/劍潭山"
+  - "https://supertaste.tvbs.com.tw/travel/362657"
+  - "https://supertaste.tvbs.com.tw/hot/357447"
+  - "https://pkl.gov.taipei/News_Content.aspx?n=FB7F910135A5C649&sms=78D644F2755ACCAA&s=33A97C7BDE65C550"
+  - "https://www.wikidata.org/wiki/Q7496651"
+unmodelled:
+  - {fact: "Chiang Kai-shek lived in the Shilin Official Residence from 31 March 1950 until he died on 5 April 1975, and his wife Soong Mei-ling again from 1986 to 1991", class: person-tie, missing: "who lived at a place, and from when until when"}
+notes: |
+  The dark green two-storey house where Chiang Kai-shek and Soong Mei-ling lived, and the gardens round it, 12.9 hectares, laid out partly in
+  the Chinese and partly in the Western way. By the Chinese article the house repeats their residence in Nanjing.
+  The garden is known for its flower shows: chrysanthemums in November and December, tulips in February and March, roses and orchids. The
+  tulip show of 2027 was being prepared in December 2026.
+  The whole place was a closed military zone with bunkers and guard posts until 1987.
+  The house is a monument of the city since 14 July 2000 and a national one since 25 May 2005.
+  Guests of the Chiangs here were President Eisenhower, John Foster Dulles and, in 1971, Ronald Reagan.
+  The house of the politician Chang Chun at the south end of the grounds was built in 1977 to a design by Wang Da-hong and is a monument since 2014.

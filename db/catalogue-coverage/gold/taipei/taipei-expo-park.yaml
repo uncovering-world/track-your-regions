@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taipei-expo-park
+ids: {wikidata: Q14197588}
+statements:
+  name: Taipei Expo Park
+  alias: [花博公園]
+  shape: area
+  location: {lat: 25.0708, lon: 121.528}
+  address: "1 Yumen Street, Zhongshan District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Zhongshan, source: "https://en.wikipedia.org/wiki/Taipei_Expo_Park"}
+  stood: {from: "2010-11-06", source: "https://en.wikipedia.org/wiki/Taipei_Expo_Park", note: "the day the flower exposition opened on the three older parks it is made of"}
+  construction: {from: "2008-12-30", until: "2010-06", source: "https://zh.wikipedia.org/wiki/2010年臺北國際花卉博覽會", note: "the grounds and halls of the exposition; the first day is that of the halls in the Fine Arts Park and Xinsheng Park"}
+  use:
+    - {value: flower exposition, from: "2010-11-06", until: "2011-04-25", source: "https://zh.wikipedia.org/wiki/2010年臺北國際花卉博覽會"}
+    - {value: public park with exhibition halls, from: "2011", source: "https://zh.wikipedia.org/wiki/花博公園"}
+  access: {value: open, source: "https://zh.wikipedia.org/wiki/花博公園", note: "open all year; the halls and houses in it keep their own hours"}
+  visible: something
+  website: "https://www.expopark.taipei/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taipei_Expo_Park"
+  picture: "Taipei Expo Park Entry Plaza 2019.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Taipei_Expo_Park"
+  - "https://zh.wikipedia.org/wiki/花博公園"
+  - "https://zh.wikipedia.org/wiki/2010年臺北國際花卉博覽會"
+  - "https://zh.wikipedia.org/wiki/圓山公園_(臺北市)"
+  - "https://zh.wikipedia.org/wiki/臺北市立美術館"
+  - "https://www.expopark.taipei/"
+  - "https://www.wikidata.org/wiki/Q14197588"
+unmodelled:
+  - {fact: "The middle part, round the Taipei Fine Arts Museum, is a building site since 30 September 2022 for the museum's new house", class: part-state, missing: closure}
+notes: |
+  Three older parks side by side under the flight path of Songshan airport, joined for the flower exposition of 2010: Yuanshan Park (20.8
+  hectares) at the metro station, the Fine Arts Park (7.9) across Zhongshan North Road, and Xinsheng Park (15.1) with the rose garden and the
+  old Lin An-tai house. Dajia Riverside Park, the fourth ground of the exposition, is not part of it.
+  Yuanshan Park was opened in 1897, on a burial ground of the Japanese army, as Taiwan's first park; the city's zoo and a children's amusement ground stood in it.
+  The Expo Dome beside the station is let for fairs, and a farmers' market is held by it on Saturdays and Sundays from 10:00 to 18:00, but
+  for the weekends it announces. Of the halls of 2010, the Butterfly pavilion has been pulled down and the Pavilion of Dreams is shut.
+  In 2021 the Dome was the most important place of vaccination in the city.
+  The Fine Arts Museum and the Story House stand in the middle part.

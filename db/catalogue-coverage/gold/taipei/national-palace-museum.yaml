@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-palace-museum
+ids: {wikidata: Q540668}
+statements:
+  name: National Palace Museum
+  alias: [國立故宮博物院, 臺北故宮, Taipei Palace Museum, "National Palace Museum, Northern Branch"]
+  shape: area
+  outline: {osm: way/827791918}
+  location: {lat: 25.10222, lon: 121.54861}
+  address: "221 Zhishan Road, Section 2, Shilin District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Shilin, source: "https://en.wikipedia.org/wiki/National_Palace_Museum"}
+  founded: {from: "1925-10-10", source: "https://en.wikipedia.org/wiki/National_Palace_Museum", note: "as the Palace Museum in the Forbidden City in Beijing"}
+  stood: {from: "1965-08", source: "https://en.wikipedia.org/wiki/National_Palace_Museum", note: "the main building was finished; it opened on 12 November 1965"}
+  construction:
+    - {from: "1964-03", until: "1965-08", source: "https://en.wikipedia.org/wiki/National_Palace_Museum", note: "the main building; the Chinese article has the foundation stone laid on 18 June 1962"}
+    - {until: "1967-08", source: "https://zh.wikipedia.org/wiki/國立故宮博物院", note: "one of the wings"}
+    - {until: "1970-03", source: "https://zh.wikipedia.org/wiki/國立故宮博物院", note: "the other wing, which gave the house its plan of today"}
+    - {from: "1974", until: "1974", source: "https://zh.wikipedia.org/wiki/國立故宮博物院", note: "the store in a tunnel in the hill behind, lined with concrete"}
+    - {until: "1984-03", source: "https://zh.wikipedia.org/wiki/國立故宮博物院", note: "the administration building, in use from that month"}
+    - {until: "1985", source: "https://zh.wikipedia.org/wiki/國立故宮博物院", note: "Zhishan Garden"}
+    - {until: "1994", source: "https://zh.wikipedia.org/wiki/國立故宮博物院", note: "Zhide Garden"}
+    - {until: "1996-04", source: "https://zh.wikipedia.org/wiki/國立故宮博物院", note: "the library building, in use from that month; its ground floor has rooms for special exhibitions"}
+    - {until: "2008-06-25", source: "https://zh.wikipedia.org/wiki/國立故宮博物院", note: "the restaurant 故宮晶華, to the front right of the main building; the day it opened"}
+  maker:
+    - {value: Huang Baoyu, role: architect, source: "https://en.wikipedia.org/wiki/National_Palace_Museum", note: "the main building"}
+    - {value: Kris Yao, role: architect, source: "https://zh.wikipedia.org/wiki/國立故宮博物院", note: "the restaurant of 2008; the page writes his name in Chinese, 姚仁喜"}
+  use: {value: national museum, from: "1965-11-12", source: "https://zh.wikipedia.org/wiki/國立故宮博物院", note: "the day it opened here"}
+  access: {value: open, source: "https://travel.yam.com/post/2479", note: "Tuesday to Sunday 9:00-17:00, tickets sold until 16:30. 350 dollars (TWD); citizens with their identity card, foreigners with permanent residence and holders of an international student card 150, and 120 with a ticket of the same year from one of eight other museums; groups of ten or more 320 a head and 50 for the audio set; free under 18, for students of Taiwan, for citizens of 65 and over, for disabled people with one companion and for members of ICOM and AAM; 820 together with the observatory of Taipei 101 (page of 4 December 2026, from the museum's own prices of 1 December)"}
+  season_rule: {value: "Closed on Mondays, but for special Mondays (18 January, 1, 8 and 22 February and 1 March in 2027). Free on 1 January, at the Lantern Festival, on 18 May, 27 September and 10 October, in 2026 also on 17 October", source: "https://travel.yam.com/post/2479"}
+  visible: something
+  website: {value: "https://www.npm.gov.tw/", source: "https://en.wikipedia.org/wiki/National_Palace_Museum", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Palace_Museum"
+  picture: "NationalPalace MuseumFrontView.jpg"
+  commemorates: {value: Q8573, source: "https://en.wikipedia.org/wiki/National_Palace_Museum", note: "opened as the Chung-Shan Museum, named in honour of Sun Yat-sen, on the hundredth anniversary of his birth"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Palace_Museum"
+  - "https://zh.wikipedia.org/wiki/國立故宮博物院"
+  - "https://ja.wikipedia.org/wiki/国立故宮博物院"
+  - "https://de.wikipedia.org/wiki/Nationales_Palastmuseum"
+  - "https://fr.wikipedia.org/wiki/Musée_national_du_Palais"
+  - "https://travel.yam.com/post/2479"
+  - "https://www.peoplenews.tw/articles/lifestyle/73994"
+  - "https://www.setn.com/news/1962340"
+  - "https://en.wikivoyage.org/wiki/Taipei/Shilin"
+  - "https://www.wikidata.org/wiki/Q540668"
+unmodelled: []
+notes: |
+  The art and the archives of China's emperors, close to 700,000 pieces, of which some 7,000 are on show at a time (the
+  Chinese article; the English one has about 3,000). They were packed up in Beijing in 1933 before the Japanese army, kept in Shanghai, Nanjing and the west of China
+  through the war, and some of the very best shipped to Taiwan between December 1948 and February 1949, 2,972 crates from the Forbidden City
+  among them. Until 1965 they lay near Taichung, from 1950 in the mountain village of Beigou, where a small hall showed some of them from
+  March 1957.
+  China holds that the collection was taken away unlawfully. The museum sends its pieces only to countries whose law keeps them from being
+  seized; it holds no exhibitions in mainland China.
+  In January 2027 the Meat-shaped Stone is on show here in room 302, and the Jadeite Cabbage is in the southern branch in Chiayi until
+  7 March 2027. The rooms of jades are 306 and 308, of bronzes 305 and 307, of ceramics 201, 205 and 207. Paintings change every three
+  months.
+  Wang Da-hong had won the competition for the building with a modern design; the vice-president Chen Cheng did not like it, and Huang Baoyu
+  was asked for another, with yellow ridges and green glazed roofs. The main building and the gateway and steps before it are a historic
+  building of the city since 26 October 2020 (the Japanese article has 31 August).
+  From 2001 to the end of 2006 the house was made safe against earthquakes and its rooms laid out anew while parts of it were shut; all of it
+  opened again on 8 February 2007. A plan to rebuild the main building, changed after public hearings, went to the city's heritage office on
+  10 December 2026. A new library was to open in January 2027.
+  Zhishan Garden beside it, 1.88 hectares after gardens of the Song and the Ming, is free and keeps the museum's hours. The house of the
+  painter Chang Dai-chien, also in Shilin, belongs to the museum and stands elsewhere.
+  Bus 30 (red) runs from Shilin station to the door of the main building.

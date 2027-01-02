@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q10927084}
+statements:
+  name: Southern Branch of the National Palace Museum
+  alias: [國立故宮博物院南部院區, 故宮南院, NPMSB]
+  shape: area
+  location: {value: {lat: 23.47356, lon: 120.29228}, source: "https://en.wikipedia.org/wiki/Southern_Branch_of_the_National_Palace_Museum"}
+  address: "888 故宮大道, Taibao, Chiayi County"
+  placed_in: {value: Taiwan > Chiayi County > Taibao, source: "https://en.wikipedia.org/wiki/Southern_Branch_of_the_National_Palace_Museum"}
+  stood: {from: "2015-12-28", source: "https://en.wikipedia.org/wiki/Southern_Branch_of_the_National_Palace_Museum", note: "the day it opened on trial"}
+  construction:
+    - {from: "2013-02-06", until: "2015-12-28", source: "https://en.wikipedia.org/wiki/Southern_Branch_of_the_National_Palace_Museum", note: "the main building; the Zhimei Bridge over the lake was begun in November 2013, by the Chinese article on the museum in Taipei (https://zh.wikipedia.org/wiki/國立故宮博物院)"}
+    - {from: "2021-01", until: "2023", source: "https://zh.wikipedia.org/wiki/國立故宮博物院南部院區", note: "the footbridge 覽月橋, 80 m long, to the north"}
+  maker:
+    - {value: Kris Yao, role: architect, source: "https://en.wikipedia.org/wiki/Southern_Branch_of_the_National_Palace_Museum"}
+    - {value: Lee Ming Construction, role: builder, source: "https://en.wikipedia.org/wiki/Southern_Branch_of_the_National_Palace_Museum", note: "the main building"}
+    - {value: 廖偉立, role: designer, source: "https://zh.wikipedia.org/wiki/國立故宮博物院南部院區", note: "the footbridge of 2023; no page read writes the name in Latin letters"}
+  use: {value: museum of Asian art, from: "2015-12-28", source: "https://en.wikipedia.org/wiki/Southern_Branch_of_the_National_Palace_Museum"}
+  closure: {from: "2016-04", until: "2016-08-23", source: "https://en.wikipedia.org/wiki/Southern_Branch_of_the_National_Palace_Museum", note: "water leaked into the main hall"}
+  access: {value: open, source: "https://www.peoplenews.tw/articles/lifestyle/73994", note: "9:00-18:00 on 1 January 2027, by a newspaper of 18 December 2026 that follows the museum's notice"}
+  visible: something
+  website: {value: "https://south.npm.gov.tw/", source: "https://en.wikipedia.org/wiki/Southern_Branch_of_the_National_Palace_Museum", note: "not opened: it did not answer"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Southern_Branch_of_the_National_Palace_Museum"
+  picture: "Southern Branch of the National Palace Museum main building and zhimei bridge.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Southern_Branch_of_the_National_Palace_Museum"
+  - "https://zh.wikipedia.org/wiki/國立故宮博物院南部院區"
+  - "https://zh.wikipedia.org/wiki/國立故宮博物院"
+  - "https://www.peoplenews.tw/articles/lifestyle/73994"
+  - "https://www.setn.com/news/1962340"
+  - "https://www.wikidata.org/wiki/Q10927084"
+unmodelled: []
+notes: |
+  The palace museum's second house, for the arts of Asia, on former sugar cane land near the high-speed railway station of Chiayi, in the south of the
+  island. The Jadeite Cabbage is on show here in room S302 until 7 March 2027; the Meat-shaped Stone is to come from
+  8 June to 5 September 2027.
+  The building is three curved bodies drawn after the brush strokes of ink painting, thick, dry and washed, and stands for China, India and
+  Persia. The park round it is 70 hectares, lake included, with
+  works by nine artists set up in its eastern part in November 2020.
+  Antoine Predock had won the first competition in 2004; he withdrew in November 2008 over the cost.
+  A second hall has been building since September 2022, to be finished in the second half of 2027 and opened at the end of 2028.

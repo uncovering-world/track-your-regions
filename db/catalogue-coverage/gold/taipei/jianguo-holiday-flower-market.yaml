@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jianguo-holiday-jade-market
+ids: {wikidata: Q9574058}
+statements:
+  name: Jianguo Holiday Flower Market
+  alias: [臺北市建國假日花市, 建國花市, Weekend Flower Market]
+  shape: area
+  location: {value: {lat: 25.03526, lon: 121.53778}, source: "https://www.wikidata.org/wiki/Q9574058"}
+  address: "Under the Jianguo elevated road, from Xinyi Road to Ren'ai Road, Da'an District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Da'an, source: "https://zh.wikipedia.org/wiki/台北市建國假日花市"}
+  use: {value: flower market, from: "1982", source: "https://zh.wikipedia.org/wiki/台北市建國假日花市", note: "the infobox has 13 November, and the text a second phase from 18 December"}
+  season_rule: {value: "Saturday and Sunday; every day for ten days before the lunar new year", source: "https://applealmond.com/posts/305668", note: "the ten days by the year 2026, 7 to 16 February"}
+  access: {value: open, source: "https://applealmond.com/posts/327915", note: "Saturday 9:00-18:30, Sunday 9:00-18:00 (page of 7 October 2026)"}
+  visible: something
+  wikipedia_url: "https://zh.wikipedia.org/wiki/台北市建國假日花市"
+  website: {value: "http://www.fafa.org.tw/", source: "https://zh.wikipedia.org/wiki/台北市建國假日花市", note: "not opened"}
+  picture: "Jianguo Holiday Flower Market-02.2023-06-04.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/台北市建國假日花市"
+  - "https://applealmond.com/posts/327915"
+  - "https://applealmond.com/posts/305668"
+  - "https://en.wikivoyage.org/wiki/Taipei/East_District"
+  - "https://www.wikidata.org/wiki/Q9574058"
+unmodelled: []
+notes: |
+  Half a kilometre of orchids, bougainvillea, small trees, succulents and seeds under an elevated road, which is a car park on other days. Growers from
+  all over Taiwan keep more than two hundred stalls. The jade market (jianguo-holiday-jade-market) is next to the north.
+  Daan Forest Park lies beside it.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dajia-riverside-park
+ids: {wikidata: Q868969}
+statements:
+  name: Dajia Riverside Park
+  alias: [大佳河濱公園]
+  shape: area
+  outline: {osm: relation/11791159}
+  location: {lat: 25.076, lon: 121.535}
+  placed_in: {value: Taiwan > Taipei > Zhongshan, source: "https://en.wikipedia.org/wiki/Dajia_Riverside_Park"}
+  stood: {from: "1990", source: "https://en.wikipedia.org/wiki/Dajia_Riverside_Park", note: "the infobox; the text of the Chinese article has it laid out in the 1990s, once the river had been straightened"}
+  closure: {from: "2010-03-18", until: "2010-09-20", source: "https://zh.wikipedia.org/wiki/大佳河濱公園", note: "rebuilt for the flower exposition"}
+  use:
+    - {value: public park, from: "1990", source: "https://en.wikipedia.org/wiki/Dajia_Riverside_Park"}
+    - {value: flower exposition, from: "2010-11-06", until: "2011-04-25", source: "https://zh.wikipedia.org/wiki/2010年臺北國際花卉博覽會", note: "one of its four grounds"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Dajia_Riverside_Park", note: "all day; one goes in through the gates in the flood wall on Binjiang Street"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dajia_Riverside_Park"
+  picture: "Dajia Riverside Park Birdview.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Dajia_Riverside_Park"
+  - "https://zh.wikipedia.org/wiki/大佳河濱公園"
+  - "https://fr.wikipedia.org/wiki/Parc_riverain_de_Dajia"
+  - "https://zh.wikipedia.org/wiki/2010年臺北國際花卉博覽會"
+  - "https://www.wikidata.org/wiki/Q868969"
+unmodelled: []
+notes: |
+  Grass, sports grounds and cycle paths on the south bank of the Keelung River between Zhongshan Bridge and Dazhi Bridge, 42 hectares outside
+  the flood wall.
+  It has a fountain 125 metres across whose middle jet goes up to 75 metres; the articles have it play for half an hour from every full hour,
+  and no page of 2025 or 2026 read says that it still does.
+  Large open-air events are held here. Bicycles are let at the entrance.
+  The flower exposition of 2010 used 48 hectares along the river. The park is not part of the Taipei Expo Park, which was made of the other three grounds.

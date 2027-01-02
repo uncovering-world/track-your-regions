@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: elephant-mountain
+ids: {wikidata: Q15919621}
+statements:
+  name: Elephant Mountain
+  alias: [Xiangshan, 象山, Mount Elephant]
+  shape: area
+  location: {lat: 25.0269, lon: 121.57664}
+  placed_in: {value: Taiwan > Taipei > Xinyi, source: "https://en.wikipedia.org/wiki/Xiangshan,_Taipei"}
+  access: {value: open, source: "https://travel.yam.com/article/131714", note: "a hill one walks into, from exit 2 of Xiangshan station past Xiangshan Park to the steps (page of 24 March 2025). Crowded at weekends (https://www.geo.gov.taipei/News_Content.aspx?n=23285747C0511EC4&sms=72544237BBE4C5F6&s=0B1BFB6647BC988A)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Xiangshan,_Taipei"
+  picture: "2010 07 22210 6931 Xinyi District, Taipei, Buildings in Taipei, Taipei 101, Streets in Taipei, Taiwan.JPG"
+kinds:
+  viewpoints: {}
+  hiking-trails-and-walks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Xiangshan,_Taipei"
+  - "https://zh.wikipedia.org/wiki/象山_(臺北市)"
+  - "https://zh.wikipedia.org/wiki/四獸山"
+  - "https://travel.yam.com/article/131714"
+  - "https://www.geo.gov.taipei/News_Content.aspx?n=23285747C0511EC4&sms=72544237BBE4C5F6&s=0B1BFB6647BC988A"
+  - "https://www.geo.gov.taipei/News_Content.aspx?n=AFC545DE0EBF76A8&sms=78D644F2755ACCAA&s=8826D23D548E4171"
+  - "https://www.wikidata.org/wiki/Q15919621"
+unmodelled:
+  - {fact: "A stretch of the path up Elephant Mountain is closed for works from 20 July 2026, by the city until 13 April 2027", class: part-state, missing: "a closure of a part of a place, with its dates"}
+notes: |
+  The hill from which the pictures of Taipei 101 over the city are taken, 183 m high (184 by the Chinese article). About half an hour of steep
+  steps leads from the street to the top; the path is 1,450 metres long. There are platforms for photographers, and near the top six great
+  rocks of sandstone.
+  The notice of the closed stretch does not name it. On 2 January 2027 the city's office said that the steps, the gaps between the rocks and
+  the muddy parts are being mended, and that the rocks will not be cast in cement.
+  It is the highest of the Four Beasts, with the hills of the Lion, the Leopard and the Tiger, and named after its shape. On New Year's Eve
+  people climb it for the fireworks.
+  Ways go on along the ridge to Nangang Mountain and to the temple Songshan Fengtian.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-taiwan-science-education-center
+ids: {wikidata: Q10927242}
+statements:
+  name: National Taiwan Science Education Center
+  alias: [國立臺灣科學教育館, 科教館, NTSEC]
+  shape: point
+  location: {lat: 25.09611, lon: 121.51667}
+  address: "189 Shihshang Road, Shilin District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Shilin, source: "https://en.wikipedia.org/wiki/National_Taiwan_Science_Education_Center"}
+  founded: {from: "1956", source: "https://zh.wikipedia.org/wiki/國立臺灣科學教育館", note: "as the National Taiwan Science Hall, in Banqiao by the Chinese article's text; its infobox has 1957"}
+  stood: {from: "2003", source: "https://zh.wikipedia.org/wiki/國立臺灣科學教育館", note: "the year the house in Shilin was finished"}
+  use: {value: science centre, from: "2004-06", source: "https://zh.wikipedia.org/wiki/國立臺灣科學教育館", note: "the month it opened here; the English article has the move in 2003"}
+  access: {value: open, source: "https://www.ntsec.gov.tw/article/detail.aspx?a=23", note: "Tuesday to Friday 9:00-17:00, on Saturdays, Sundays, public holidays and in the school holidays 9:00-18:00, tickets until an hour before closing (https://www.ntsec.gov.tw/article/detail.aspx?a=80). Permanent exhibition 120 dollars (TWD); students, and groups of 20 or more, 90 a head, student groups 80; free up to 6, from 65 and for the disabled with one companion. The Sky Bike 80, reduced 50, and not for riders under 127 cm or of 113 kg and more, nor for the pregnant; the Small Black Box theatre 150, reduced 100 (page of 8 December 2026)"}
+  season_rule: {value: "Closed on Mondays, but for public holidays and the winter and summer school holidays", source: "https://www.ntsec.gov.tw/article/detail.aspx?a=80"}
+  visible: something
+  website: "https://www.ntsec.gov.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Taiwan_Science_Education_Center"
+  picture: "National Taiwan Science Education Center in Shilin District, Taipei 20070317.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Taiwan_Science_Education_Center"
+  - "https://zh.wikipedia.org/wiki/國立臺灣科學教育館"
+  - "https://www.ntsec.gov.tw/article/detail.aspx?a=23"
+  - "https://www.ntsec.gov.tw/article/detail.aspx?a=80"
+  - "https://www.wikidata.org/wiki/Q10927242"
+unmodelled:
+  - {fact: "The ninth floor of the National Taiwan Science Education Center is being rebuilt and is not open as the other floors are (page of 4 June 2026)", class: part-state, missing: "a closure of a part of a place, with its dates"}
+notes: |
+  A house of eleven storeys full of things to try, on life, matter, mathematics and the earth. On the fifth floor visitors ride the Sky
+  Bike along a wire 20 metres up; it rests from noon to 13:00 and stops an hour before closing.
+  From 1958 until the move the museum had a house in the Nanhai Academy in Zhongzheng, designed by 盧毓駿, which stands on and is another place.
+  The astronomical museum and the children's amusement park are next to it; the three sell tickets together.
+  The children's price is the student's: children up to 6 go in free.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taipei-101-observatory
+statements:
+  name: Taipei 101 Observatory
+  alias: [台北101觀景台]
+  shape: none
+  placed_in: {value: Taiwan > Taipei > Xinyi, source: "https://en.wikipedia.org/wiki/Taipei_101"}
+  held_at: {value: taipei-101, from: "2005-01-19", source: "https://zh.wikipedia.org/wiki/台北101", note: "the day the 89th floor was opened to visitors; the English article has the first of them on 31 December 2004"}
+  access: {value: open, source: "https://www.peoplenews.tw/articles/economic-news/72261", note: "600 dollars (TWD), and 800 from 18 January 2027 (page of 8 December 2026); with the 101st floor 980, by the fast lane 1,200, and Skyline 460 on the roof, booked ahead, 3,000, before the change (https://zh.wikipedia.org/wiki/台北101, undated), which has it open daily 10:00-21:00. Together with the National Palace Museum 820 (https://travel.yam.com/post/2479, of 4 December 2026). The prices for children, students and the old are on no page read"}
+  website: "https://www.taipei-101.com.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taipei_101"
+  picture: "Xinyi District viewed from Taipei 101 Observatory 20231107.jpg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Taipei_101"
+  - "https://zh.wikipedia.org/wiki/台北101"
+  - "https://www.peoplenews.tw/articles/economic-news/72261"
+  - "https://www.cna.com.tw/news/ahel/202701010002.aspx"
+  - "https://travel.yam.com/post/2479"
+unmodelled:
+  - {fact: "The open-air deck on the 91st floor is shut for rebuilding, and is to open on 18 January 2027", class: part-state, missing: "a closure of a part of a place, with its dates"}
+notes: |
+  The ride up from the fifth floor to the 89th takes 37 seconds, in lifts that were the fastest in the world when they were put in. On the
+  89th floor one looks over the city from 382 metres behind glass, and a floor below hangs the steel ball that steadies the tower.
+  The open deck on the 91st floor, 390 metres up, gets walls of clear glass in place of its bars, and its entry is then part of the ticket.
+  In bad weather it stays shut.
+  The 101st floor has been open to visitors since 14 June 2019. From there a few people a day, in harness, go out on the roof at 460 metres:
+  that is Skyline 460.
+  About 1.5 million visitors came in 2024, and more than that in 2025.
