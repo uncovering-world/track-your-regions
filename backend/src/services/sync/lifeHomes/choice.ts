@@ -6,7 +6,8 @@
  * - **Anybody else needs a house known of its own**, with an article in
  *   `KNOWN_HOUSE_WIKIS` Wikipedias or more.
  * - **Where a listed person is among them, the house is theirs alone.** Sabarmati
- *   Ashram is Gandhi's, though his family lived there too.
+ *   Ashram is Gandhi's, though his family lived there too. One whom their biography
+ *   alone brings there joins the others and takes nobody's place.
  * - **A tomb is no such place**, whatever names it.
  * - **A house whose article could not be read stands where the source holds it,**
  *   and so does one held for somebody the Wikidata copy no longer knows, or whose
@@ -92,7 +93,11 @@ export const isTheirMuseum = ({ place, lives }: ChosenHome): boolean =>
 
 const LIST_ORDER = ['world', 'local', null];
 
-/** Everyone the place was part of the life of, once each: the listed ones alone where there are any. */
+/**
+ * Everyone the place was part of the life of, once each. Where the house's article or a statement names a listed
+ * person, the listed ones alone; a biography adds its person and takes nobody off: Ivana Trump worked at Trump
+ * Tower, and it stays Donald Trump's.
+ */
 function livesOf(place: HomePlace, read: Exclude<ArticleLives, string>, listed: ReadonlyMap<string, ListedPerson>): HomeLife[] {
   const said = new Map<string, HomeLife>();
   for (const { person, name, article } of read) said.set(person, { person, name, article, list: null, statements: [] });
@@ -113,8 +118,8 @@ function livesOf(place: HomePlace, read: Exclude<ArticleLives, string>, listed: 
   });
   const famous = everyone.filter(({ list }) => list !== null)
     .sort((a, b) => LIST_ORDER.indexOf(a.list) - LIST_ORDER.indexOf(b.list));
-  if (famous.length > 0) return famous;
-  return wikisOf(place) >= KNOWN_HOUSE_WIKIS ? everyone : [];
+  if (famous.some(({ article, statements }) => article !== null || statements.length > 0)) return famous;
+  return [...famous, ...(wikisOf(place) >= KNOWN_HOUSE_WIKIS ? everyone.filter(({ list }) => list === null) : [])];
 }
 
 /**

@@ -68,6 +68,23 @@ describe('which houses become places (ADR-0293)', () => {
     ]);
   });
 
+  it('takes nobody off a house for a listed person whom their biography alone brings there', () => {
+    const [IVANA, DONALD, DALI, GALA] = ['Q242351', 'Q22686', 'Q5577', 'Q464056'];
+    const listed = new Map<string, ListedPerson>([
+      [IVANA, { wikidata: IVANA, name: 'Ivana Trump', list: 'world' }], [DALI, { wikidata: DALI, name: 'Salvador Dalí', list: 'world' }],
+    ]);
+    const told = (person: string) => ({ biographies: { lives: [{ person, acts: ['lived' as const] }], unread: false } });
+    const places = [
+      place('Trump Tower', 30, told(IVANA)), place('Castle of Púbol', 12, told(DALI)),
+      // At a house few Wikipedias write about nobody else enters, and a statement leaves the listed alone.
+      place('Q11', 2, told(IVANA)), place('Q12', 30, { ...told(IVANA), statements: born(IVANA) }),
+    ];
+    const read = { 'Trump Tower': says(DONALD), 'Castle of Púbol': says(GALA), Q11: says(DONALD), Q12: says(DONALD) };
+    const { chosen } = chooseHomes(places, new Map(Object.entries(read)), listed, new Map([['Trump Tower', [DONALD]], ['Castle of Púbol', [GALA]]]), new Set());
+    expect(chosen.map(home => [home.place.item, ...home.lives.map(({ person }) => person)]))
+      .toEqual([['Trump Tower', IVANA, DONALD], ['Castle of Púbol', DALI, GALA], ['Q11', IVANA], ['Q12', IVANA]]);
+  });
+
   it('leaves a held house standing where a biography went unread, and a new one waiting or in by what was read', () => {
     const unread = { lives: [], unread: true };
     const places = [

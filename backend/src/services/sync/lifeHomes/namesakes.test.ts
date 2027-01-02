@@ -221,6 +221,19 @@ describe('a house nobody of a list is at (ADR-0328)', () => {
     expect(vi.mocked(askJevChoices).mock.calls[0][1]).not.toHaveProperty('knownFor');
   });
 
+  it('keeps those who draw a traveller beside a listed person whom their biography alone brings there', async () => {
+    vi.mocked(askJevChoices).mockImplementation(answering(0.9, ['A Duke']));
+    const biographies = { lives: [{ person: GAGARIN, acts: ['worked' as const] }], unread: false };
+    const told = [place('Sanssouci', { biographies }), place('Clarence', { biographies })];
+    expect(await choose(told, [says('Sanssouci', DUKE, MORRIS), says('Clarence', DUKE)]))
+      .toMatchObject({ whose: { Sanssouci: ['Yuri Gagarin', 'William Morris'], Clarence: ['Yuri Gagarin'] }, undrawn: 0 });
+    kept.length = 0;
+    vi.mocked(askJevChoices).mockRejectedValue(new Error('Jev is down'));
+    // Nobody is taken off a held house on an answer that did not come.
+    expect(await choose(told, [says('Sanssouci', MORRIS), says('Clarence', MORRIS)], { held: ['Clarence'] }))
+      .toMatchObject({ whose: { Sanssouci: ['Yuri Gagarin'] }, standing: ['Clarence'] });
+  });
+
   it('waits where it is new and stands where it is held, while the one who might draw is unread', async () => {
     vi.mocked(askJevChoices).mockImplementation(async (state, questions) => {
       if (state.person === 'William Morris') throw new Error('Jev answered 500');
