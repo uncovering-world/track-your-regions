@@ -726,7 +726,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     earliest construction period the file states is used. If that period has no known end, the start is
     written at the precision the period's start allows. Where no page dates the start at all,
     `stood: true` says that the place stands, and that is no gap: `first-date` is for a subject that
-    states no `stood`, as a dish or a festival.
+    states no `stood`, as a dish or a festival. It is filed where a page dates that subject's own beginning:
+    the founding of the brewery says nothing of when Tanzania's lager was first brewed.
   - It ends with a reason from the model's list (`destroyed`, `demolished`, `removed`, `collapsed`,
     `closed`), dated where a page dates it. A place that stands today has an open end.
     `gold:check` refuses a dated end with no reason: a building begun at some time between two years has a `from` alone.
@@ -836,6 +837,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   - `access` rests on a page of this year or the last that shows people let in. Where only an undated or an older page
     speaks of a house, a tour or a ride, `access` is left out, and the notes say that its state is not known and give the
     last dated word: Havana's La Guarida. A street, a beach or a village one walks into needs no such page.
+  - An island whose reef takes visitors while its shore is closed is `open`, and the note says where one may not
+    land: Mnemba Atoll, whose island is for the guests of its lodge.
   - `access` states what holds on the day of writing. Where an exhibition or a festival replaces the ordinary ticket for
     a time, the note gives the last day of that and the ordinary price: seven monuments of Delhi let visitors in only on
     the pass of the India Biennale until 21 March 2027.
@@ -921,11 +924,15 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     tells the city's own houses, hours and way of making it. The two agree on the countries, on `is_class` and on
     `season`, which the comparison holds to one row of the catalogue: months only one city's guide gives go to
     the note of `season_rule`.
+    Where one file names a country and the other a region of it, both take the region: sugarcane juice is placed in
+    Zanzibar in Cairo's file too. A dish known everywhere keeps its item in a city that sells that very dish, as Stone
+    Town sells samosas; the pilau of Zanzibar is a form of its own and takes no item of pilaf.
   - A dish, a custom, a class or a festival is `held_at` each place with a file where a page says it is sold, kept or given
     today: a house, a market, a quarter. A square where it is sold only in the weeks of a yearly market is told in the notes:
     oscypek on Kraków's Main Market Square before Christmas. Those with no file are a gap of the class `one-of-many-places`,
     one ground as much as many: the Manukau Sports Bowl of Auckland's Lantern Festival. A market that moves from ground to
     ground in the week, and a shop with several houses, are the same gap.
+    It is never `held_at` an event: taarab is heard at Sauti za Busara, and the festival stands in taarab's notes.
     A house from a guide with no date is looked for first: Şampiyon Kokoreç left its corner of Istanbul's Fish Market in
     2020, and guides of 2026 still send readers there.
     A festival names the venues of its latest edition with that edition's days, and those its pages name for some years
