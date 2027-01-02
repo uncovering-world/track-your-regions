@@ -34,6 +34,7 @@
     "gold:gaps": "npm --prefix backend run -s gold:gaps",
     "gold:compare": "npm --prefix backend run -s gold:compare --",
     "gold:view": "npm --prefix backend run -s gold:view --",
+    "gold:whole": "npm --prefix backend run -s gold:whole --",
     "gold:quality": "npm --prefix backend run -s gold:quality --",
     "gold:review": "npm --prefix backend run -s gold:review --",
     "lint:scripts": "./backend/node_modules/.bin/eslint --config backend/eslint.config.mjs scripts",

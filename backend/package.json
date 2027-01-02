@@ -29,6 +29,7 @@
     "gold:gaps": "tsx src/scripts/goldStandardGaps.ts",
     "gold:compare": "tsx src/scripts/goldStandardCompare.ts",
     "gold:view": "tsx src/scripts/goldStandardView.ts",
+    "gold:whole": "tsx src/scripts/goldStandardWhole.ts",
     "gold:quality": "tsx src/scripts/goldStandardQuality.ts",
     "gold:review": "tsx src/scripts/goldStandardReview.ts",
     "pins:release-batch": "tsx src/scripts/releaseBatchPins.ts",
