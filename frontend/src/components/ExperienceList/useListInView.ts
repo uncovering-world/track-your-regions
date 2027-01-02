@@ -25,6 +25,8 @@ export function useListInView(opts: {
   isNamed: boolean;
   /** The reader is looking at the list, so the map's movements wait (`useKeptView`). */
   isReading: boolean;
+  /** Places listed wherever the map stands (`useInViewFilter`). */
+  keptIds?: ReadonlySet<number>;
 }) {
   const { experiences, tail, noLonger, locations, grounds, regionId, selectedExperienceId, isNamed, isReading } = opts;
   const { view: viewBounds, isBehind, catchUp } = useKeptView(opts.viewBounds, regionId, isReading);
@@ -32,7 +34,7 @@ export function useListInView(opts: {
     const listed = [...experiences, ...tailPins(experiences, tail.places)];
     return [...listed, ...tailPins(listed, new Map([[0, [...noLonger]]]))];
   }, [experiences, tail.places, noLonger]);
-  const view = useInViewFilter(all, locations, viewBounds, regionId, selectedExperienceId, grounds, isNamed);
+  const view = useInViewFilter(all, locations, viewBounds, regionId, selectedExperienceId, grounds, isNamed, opts.keptIds);
   const onMapNow = useIdsInView(all, locations, isBehind && view.followsMap ? opts.viewBounds : null, regionId, grounds);
   const counted = useTailCountsInView(regionId, viewBounds, view.followsMap && viewBounds !== null && tail.counts.length > 0);
   const tailVisible = useMemo(() => counted.data ? new Set(counted.data.ids) : null, [counted.data]);

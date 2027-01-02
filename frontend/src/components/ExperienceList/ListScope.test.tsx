@@ -8,6 +8,15 @@ const at = (over: Partial<Parameters<typeof ListScope>[0]>) =>
   render(<ListScope listed={12} total={12} points={12} followsMap hidesFolded={false} isCut={false} waiting={null} onToggle={vi.fn()} {...over} />);
 
 describe('ListScope', () => {
+  it("says whose places the map shows together instead of that it moved, with the way back", () => {
+    const onEnd = vi.fn();
+    at({ waiting: { onMap: 7, isAway: false, onCatchUp: vi.fn() }, person: { name: 'Mary, Queen of Scots', places: 7, onEnd } });
+    expect(screen.getByRole('status')).toHaveProperty('textContent', 'Showing the 7 places of Mary, Queen of Scots');
+    expect(screen.queryByText('The map has moved')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Show all places' }));
+    expect(onEnd).toHaveBeenCalledOnce();
+  });
+
   it('offers a single place on the moved map in words', () => {
     at({ waiting: { onMap: 1, isAway: false, onCatchUp: vi.fn() } });
     expect(screen.getByRole('button', { name: 'List the one on the map' })).toBeInTheDocument();

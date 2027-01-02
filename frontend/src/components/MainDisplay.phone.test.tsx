@@ -24,6 +24,11 @@ const { navState } = vi.hoisted(() => ({
 vi.mock('../hooks/useNavigation', () => ({ useNavigation: () => navState }));
 vi.mock('../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: false }) }));
 vi.mock('./RegionMapVT', () => ({ RegionMapVT: () => <div data-testid="map" /> }));
+const shownState = vi.hoisted(() => ({ shown: null as object | null, end: vi.fn() }));
+vi.mock('../hooks/useShownPerson', () => ({
+  useShownPerson: () => ({ people: new Map(), shown: shownState.shown, toggle: () => {}, end: shownState.end }),
+  ShownPersonProvider: ({ children }: { children: unknown }) => children,
+}));
 vi.mock('./MapPanel', () => ({ MapPanel: () => <div data-testid="panel" /> }));
 vi.mock('../api/experiences', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../api/experiences')>();
@@ -76,6 +81,27 @@ describe('the map screen', () => {
     again();
     expect(map().hasAttribute('inert')).toBe(false);
     navState.selectedDivision = null;
+  });
+
+  it("lowers the sheet for each press that shows a person's places, and says over the map whose they are", () => {
+    const { again } = openPage(390);
+    const sheet = () => getComputedStyle(screen.getByTestId('panel').closest('[data-sheet]') as HTMLElement).height;
+    const half = sheet();
+    const show = (press: object | null) => { shownState.shown = press && { qid: 'Q131412', name: 'Mary, Queen of Scots', placeIds: new Set([1, 2]), press, isWhole: true }; again(); };
+    show({});
+    const low = sheet();
+    expect(low).not.toBe(half);
+    fireEvent.click(screen.getByRole('button', { name: 'Show all places' }));
+    expect(shownState.end).toHaveBeenCalledOnce();
+
+    // Raised by the reader, it stays; the list in it says the same.
+    fireEvent.click(document.querySelector('[data-sheet-grip]') as HTMLElement);
+    expect(sheet()).toBe(half);
+    expect(screen.queryByText(/^Showing the/)).toBeNull();
+    show({});
+    expect(sheet()).toBe(low);
+    show(null);
+    expect(screen.queryByText(/^Showing the/)).toBeNull();
   });
 
   it('puts the panel beside the map on a laptop', () => {

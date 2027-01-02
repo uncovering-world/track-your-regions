@@ -74,6 +74,7 @@ vi.mock('./shared/lazyVisitTrips', () => ({ LazyVisitDateLine: ({ at }: { at: nu
 vi.mock('./shared/lazyCurationDialogs', () => ({ LazyAddExperienceDialog: ({ open }: { open: boolean }) => (open ? <div>Add dialog</div> : null) }));
 
 import { ExperienceList } from './ExperienceList';
+import { ShownPersonProvider } from '../hooks/useShownPerson';
 import { AWAY_MS } from './ExperienceList/useReading';
 
 // The list is virtualised and the test DOM has no layout: a height mounts its rows.
@@ -102,7 +103,7 @@ const nothing = () => {};
 /** A kind none of Vienna's places here is of. */
 const ARCHAEOLOGY = 905;
 const STILL = {
-  experiences: VIENNA, totalExperiences: VIENNA.length, allKindsCut: false, experiencesLoading: false, curatesRegion: true, regionId: REGION,
+  experiences: VIENNA, totalExperiences: VIENNA.length, allKindsCut: false, experiencesLoading: false, curatesRegion: true, regionId: REGION, isExploring: true, kindAwaited: false, listCut: null,
   noLonger: { rows: [], open: new Set(), toggle: nothing }, triggerFlyTo: reader.flyTo, tailPoints: {}, tailGrounds: {},
   tail: { counts: [], open: new Set(), places: new Map(), failed: new Set(), toggle: nothing },
   portraits: {
@@ -130,7 +131,7 @@ function Vienna({ experiences, viewBounds, kindId }: { experiences: Experience[]
     setPlaceFilter: (to: Partial<PlaceFilter>) => setFilter(held => ({ ...held, ...to })),
     narrowKind: (name: string, to: Narrowing) => setChosen(held => new Map(held).set(name, to)),
   };
-  return <held.Context.Provider value={context}><ExperienceList /></held.Context.Provider>;
+  return <held.Context.Provider value={context}><ShownPersonProvider><ExperienceList /></ShownPersonProvider></held.Context.Provider>;
 }
 
 function show(experiences = VIENNA, viewBounds: MapView | null = null, kindId: number | null = null) {
@@ -671,6 +672,51 @@ describe('choosing what to list', () => {
     show([]);
     expect(screen.getByText('No places are listed here yet.')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Show every place' })).toBeNull();
+  });
+});
+
+describe("a person's places shown together on the map", () => {
+  const haydn = [{ qid: 'Q7349', label: 'Joseph Haydn', who: null, acts: ['lived'], near: false }];
+  const places = [
+    place(5, 'Franz Schubert: lived here', famous, { marked_lives: schubert }), place(6, 'Franz Schubert: died here', famous, { marked_lives: schubert }),
+    place(7, 'Haydnhaus', famous, { marked_lives: haydn }),
+  ];
+  const theirs = () => screen.getByRole('button', { name: "Show Franz Schubert's places on the map" });
+  const fold = () => screen.getByRole('button', { name: /^Franz Schubert.*2 places$/ });
+  const line = () => screen.queryByText('Showing the 2 places of Franz Schubert');
+
+  it('has a button beside the head of a person with several, outside the fold', () => {
+    show(places, null, 11);
+    expect(screen.getAllByRole('button', { name: /places on the map$/ })).toEqual([theirs()]);
+    expect(fold().contains(theirs())).toBe(false);
+    expect(theirs().getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(theirs());
+    expect(theirs().getAttribute('aria-pressed')).toBe('true');
+    expect(line()).toBeVisible();
+    fireEvent.click(theirs());
+    expect(line()).toBeNull();
+  });
+
+  it('ends as the person is folded, and unfolds them as it begins', () => {
+    show(places, null, 11);
+    fireEvent.click(theirs());
+    fireEvent.click(fold());
+    expect(line()).toBeNull();
+    expect(listed()).toEqual([7]);
+    fireEvent.click(theirs());
+    expect(line()).toBeVisible();
+    expect(listed()).toEqual(expect.arrayContaining([5, 6]));
+  });
+
+  it('keeps them on the list wherever the map goes, and ends from the line with the keyboard on the list', () => {
+    show(places, { west: 16, south: 48, east: 17, north: 49, zoom: 12, center: [16.5, 48.5] }, 11);
+    fireEvent.click(theirs());
+    act(() => reader.moveMap({ west: 2, south: 48, east: 3, north: 49, zoom: 12, center: [2.5, 48.5] }));
+    expect(listed()).toEqual(expect.arrayContaining([5, 6]));
+    expect(screen.queryByText('The map has moved')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Show all places' }));
+    expect(line()).toBeNull();
+    expect(document.activeElement).not.toBe(document.body);
   });
 });
 

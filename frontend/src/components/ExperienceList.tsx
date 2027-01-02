@@ -5,6 +5,7 @@ import { listedPinsBy, type Experience, type ExperienceLocation, type PersonPort
 import { useAuth } from '../hooks/useAuth';
 import { useExperienceContext } from '../hooks/useExperienceContext';
 import { useHoverActions } from '../hooks/useHoverContext';
+import { useShownPerson } from '../hooks/useShownPerson';
 import { useNavigation } from '../hooks/useNavigation';
 import { useNewBadgeImpressions } from '../hooks/useNewBadgeImpressions';
 import { useCardsOfRows } from './ExperienceList/useCardsOfRows';
@@ -43,6 +44,7 @@ export function ExperienceList() {
     experiences, experiencesLoading, retryExperiences, curatesRegion, noLonger, regionId, viewBounds, selectedExperienceId, selectedPointId, setSelectedExperienceId,
     triggerFlyTo, placeFilter, setPlaceFilter, kindNarrowings, tail, tailPoints, tailGrounds, portraits, getExperienceById, showView, regionCut, openPoint,
   } = useExperienceContext();
+  const { people, shown: onMap, toggle: toggleOnMap, end: endOnMap } = useShownPerson();
   const { isAuthenticated, isCurator, user } = useAuth();
   const { selectedRegion } = useNavigation();
   const { locationsByExperience, groundsByExperience, locationsSettled } = useRegionLocations(regionId);
@@ -74,7 +76,9 @@ export function ExperienceList() {
   const inView = useListInView({
     experiences: shown, tail, noLonger: noLonger.rows, locations, grounds, viewBounds: listView, regionId, selectedExperienceId, isNamed,
     // An open place lies over the list, which is kept for whoever comes back to it, if they have seen it.
-    isReading: isReading || (selectedExperienceId !== null && hasBeenSeen),
+    // So is the list a person's places were asked from: the flight to them would bring others over their head.
+    isReading: isReading || (selectedExperienceId !== null && hasBeenSeen) || onMap !== null,
+    keptIds: onMap?.placeIds,
   });
   const curates = !!isCurator && curatesRegion && regionId !== null;
   const folds = useFolds({
@@ -83,11 +87,23 @@ export function ExperienceList() {
 
   const width = useRowsWidth(scrollRef, experiencesLoading);
   const [foldedPeople, setFoldedPeople] = useState<ReadonlySet<string>>(new Set());
-  const togglePerson = useCallback((qid: string) => setFoldedPeople((folded) => {
-    const next = new Set(folded);
-    if (!next.delete(qid)) next.add(qid);
-    return next;
-  }), []);
+  const shownQid = onMap?.qid ?? null;
+  // Shown on the map, a person is unfolded here, so that folding them is the end of it.
+  const togglePerson = useCallback((qid: string) => {
+    if (qid === shownQid) endOnMap();
+    setFoldedPeople((folded) => {
+      const next = new Set(folded);
+      if (!next.delete(qid)) next.add(qid);
+      return next;
+    });
+  }, [shownQid, endOnMap]);
+  const showOnMap = useCallback((qid: string) => {
+    setFoldedPeople(folded => (folded.has(qid) ? new Set([...folded].filter(each => each !== qid)) : folded));
+    toggleOnMap(qid);
+  }, [toggleOnMap]);
+  const heads = useMemo(
+    () => ({ folded: foldedPeople, onFold: togglePerson, people, shownQid, onShowOnMap: showOnMap }), [foldedPeople, togglePerson, people, shownQid, showOnMap],
+  );
   const rows = useMemo(
     () => (hasBeenSeen && width !== null ? listRows({ places: inView.listedExperiences, kindId, width, folds, foldedPeople, wholes }) : []),
     [hasBeenSeen, width, inView.listedExperiences, kindId, folds, foldedPeople, wholes],
@@ -166,6 +182,8 @@ export function ExperienceList() {
         <ListScope
           listed={inView.listedExperiences.length} total={shown.length} points={listView === viewBounds ? inView.points : null} withFarIslands={listView !== viewBounds} isCut={regionCut} followsMap={inView.followsMap} hidesFolded={inView.hidesFolded}
           onToggle={isNamed ? undefined : inView.toggleFollowsMap}
+          // The button pressed goes with what it ends, so the keyboard goes to the list, as after the ones under it.
+          person={onMap && { name: onMap.name, places: onMap.placeIds.size, onEnd: () => { endOnMap(); scrollRef.current?.focus({ preventScroll: true }); } }}
           waiting={waiting && {
             onMap: waiting.onMap,
             isAway: onScreen.length > 0 && onScreen.every(id => waiting.offMap.has(id)),
@@ -191,7 +209,7 @@ export function ExperienceList() {
             const row = rows[index];
             return row && (
               <VirtualRow key={key} virtualizer={virtualizer} index={index} start={start}>
-                <DrawnRow row={row} place={placeProps} portraits={portraits} foldedPeople={foldedPeople} onTogglePerson={togglePerson} partIdsOf={partIdsOf} unfolded={wholes.open} onOpenPart={openPart} onShowAll={showAll} />
+                <DrawnRow row={row} place={placeProps} portraits={portraits} heads={heads} partIdsOf={partIdsOf} unfolded={wholes.open} onOpenPart={openPart} onShowAll={showAll} />
               </VirtualRow>
             );
           })}
@@ -220,12 +238,15 @@ export function ExperienceList() {
 const NO_PLACES: never[] = [];
 
 /** A step of a scroll draws the list again, and of its rows only those that came with it. */
-const DrawnRow = memo(function DrawnRow({ row, place, portraits, foldedPeople, onTogglePerson, partIdsOf, unfolded, onOpenPart, onShowAll }: {
+const DrawnRow = memo(function DrawnRow({ row, place, portraits, heads, partIdsOf, unfolded, onOpenPart, onShowAll }: {
   row: ListRow;
   place: Omit<PlaceProps, 'place' | 'partIds' | 'isUnfolded'>;
   portraits: Readonly<Record<string, PersonPortrait>>;
-  foldedPeople: ReadonlySet<string>;
-  onTogglePerson: (qid: string) => void;
+  /** What the people's heads do: fold their places here, and show them together on the map. */
+  heads: {
+    folded: ReadonlySet<string>; onFold: (qid: string) => void;
+    people: ReadonlyMap<string, unknown>; shownQid: string | null; onShowOnMap: (qid: string) => void;
+  };
   partIdsOf: (id: number) => ReadonlySet<number> | undefined;
   unfolded: ReadonlySet<number>;
   onOpenPart: (whole: ListedPlace, part: ExperienceLocation) => void;
@@ -247,8 +268,10 @@ const DrawnRow = memo(function DrawnRow({ row, place, portraits, foldedPeople, o
       <PersonHeader
         person={row.person}
         portrait={portraits[row.person.qid]}
-        expanded={!foldedPeople.has(row.person.qid)}
-        onToggle={onTogglePerson}
+        expanded={!heads.folded.has(row.person.qid)}
+        onToggle={heads.onFold}
+        isOnMap={heads.people.has(row.person.qid) ? heads.shownQid === row.person.qid : null}
+        onShowOnMap={heads.onShowOnMap}
         worldwideOnly={place.worldwideSaid}
       />
     );
