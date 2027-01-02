@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: aga-khan-mosque
+ids: {wikidata: Q91829889}
+statements:
+  name: Aga Khan Mosque
+  alias: [Ismaili Jamatkhana, Aga Khan Jamaat Khana]
+  shape: point
+  location: {lat: -6.160487, lon: 39.19174}
+  placed_in: Tanzania > Zanzibar > Unguja > Zanzibar City
+  within: {value: stone-town-of-zanzibar, source: "https://sw.wikipedia.org/wiki/Aga_Khan_Jamaat_Khana,_Zanzibar"}
+  stood: {from: "1905", source: "https://sw.wikipedia.org/wiki/Aga_Khan_Jamaat_Khana,_Zanzibar", note: "the year most of it was built"}
+  construction: {until: "1905", source: "https://sw.wikipedia.org/wiki/Aga_Khan_Jamaat_Khana,_Zanzibar"}
+  use: {value: prayer house of the Ismaili community, from: "1905", source: "https://sw.wikipedia.org/wiki/Aga_Khan_Jamaat_Khana,_Zanzibar"}
+  visible: something
+  wikipedia_url: "https://sw.wikipedia.org/wiki/Aga_Khan_Jamaat_Khana,_Zanzibar"
+  picture: {value: "Front view of the Aga Khan Mosque, or Ismaili Jamatkhana.jpg", note: "in March 2021"}
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://www.wikidata.org/wiki/Q91829889"
+  - "https://sw.wikipedia.org/wiki/Aga_Khan_Jamaat_Khana,_Zanzibar"
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+unmodelled: []
+notes: |
+  The large prayer house of the Ismaili Muslims, whose families came from India in the 19th century. Its architecture mixes Islamic and Gothic forms, with carved wooden doors in the manner of Gujarat.
+  No page says whether people of other faiths may enter, nor how to dress; whether it can be visited in January 2027 is not known.

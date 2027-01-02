@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shakti-temple
+statements:
+  name: Shree Shiv Shakti Temple
+  alias: [Shakti Temple, Shiv Shakti Temple, Shree Shiv Shakti Mandir]
+  shape: point
+  location: {value: {lat: -6.1607, lon: 39.19103}, source: "https://www.openstreetmap.org/way/355717537"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://portfoliocollection.com/attractions/tanzania/stone-town/shiv-shakti-temple/"}
+  within: {value: stone-town-of-zanzibar, source: "https://portfoliocollection.com/attractions/tanzania/stone-town/shiv-shakti-temple/"}
+  stood: {from: "1958", source: "https://dome.mit.edu/handle/1721.3/164654"}
+  construction: {until: "1958", source: "https://dome.mit.edu/handle/1721.3/164654"}
+  use: {value: Hindu temple, from: "1958-05-02", source: "https://www.hinduismtoday.com/magazine/february-1996/1996-02-hindus-stand-strong-in-ancient-tanzania/"}
+  visible: something
+  picture: {value: "Shree Shiv Shakti Mandir Zanzibar 15.jpg", note: "the court, in July 2022"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+  - "https://portfoliocollection.com/attractions/tanzania/stone-town/shiv-shakti-temple/"
+  - "https://dome.mit.edu/handle/1721.3/164654"
+  - "https://commons.wikimedia.org/wiki/File:Front_facade_of_the_Hindu_Temple_in_Zanzibar.jpg"
+  - "https://www.hinduismtoday.com/magazine/february-1996/1996-02-hindus-stand-strong-in-ancient-tanzania/"
+  - "https://www.openstreetmap.org/way/355717537"
+unmodelled: []
+notes: |
+  A small Hindu temple at the end of a narrow lane, behind a pair of yellow wooden doors, with a court full of pigeons. Most Hindus of Zanzibar fled in the revolution of 1964 and few come now; the town's walking tours stop here.
+  It is one of two Hindu temples of the island by two of the pages. One of February 1996 names the other as the Arya Samaj's; photographs on Commons show a temple with the sign Shree Ram Mandir behind the Palace Museum.
+  No page says who may enter, at what hours or how to dress. Whether it is open to visitors in January 2027 is not known.

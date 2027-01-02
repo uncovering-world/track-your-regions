@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: house-of-wonders
+ids: {wikidata: Q2568900}
+statements:
+  name: House of Wonders
+  alias: [Beit al-Ajaib, Beit-el-Ajaib, Palace of Wonders]
+  shape: point
+  location: {lat: -6.1609, lon: 39.1896}
+  placed_in: Tanzania > Zanzibar > Unguja > Zanzibar City
+  within: {value: stone-town-of-zanzibar, source: "https://en.wikipedia.org/wiki/House_of_Wonders"}
+  address: Mizingani Road
+  stood: {from: "1883", source: "https://en.wikipedia.org/wiki/House_of_Wonders", note: "its seaward front with the clock tower fell on 25 December 2020; the rest stands"}
+  construction:
+    - {until: "1883", source: "https://en.wikipedia.org/wiki/House_of_Wonders"}
+    - {from: "1897", until: "1897", source: "https://en.wikipedia.org/wiki/House_of_Wonders", note: "a clock tower set into the front, in the repairs after the bombardment of 27 August 1896. It stood until December 2020"}
+  use:
+    - {value: ceremonial palace of the sultans, from: "1883", until: "1911", source: "https://en.wikipedia.org/wiki/House_of_Wonders", note: "the sultan and his household lived in it only after the bombardment of 1896"}
+    - {value: government offices, from: "1911", until: "1964~", source: "https://en.wikipedia.org/wiki/House_of_Wonders", note: "the main secretariat of the British authorities"}
+    - {value: school and museum of the Afro-Shirazi Party, from: "1964~", until: "", source: "https://en.wikipedia.org/wiki/House_of_Wonders", note: "after the revolution of 1964, with help from North Korea"}
+    - {value: museum of history and culture of Zanzibar and the Swahili coast, from: "2000", until: "2014~", source: "https://it.wikipedia.org/wiki/Stone_Town", note: "the English article has it opened in the early 2000s"}
+  closure: {from: "2014", source: "https://en.wikivoyage.org/wiki/Stone_Town", note: "after parts of the veranda fell in 2012; part of the roof followed in 2015. Still shut in November 2026, when The Fumba Times could not confirm when it will reopen (https://fumba.town/2019/12/16/house-of-wonders-miracle-museum/)"}
+  access: {value: none, source: "https://fumba.town/2019/12/16/house-of-wonders-miracle-museum/", note: "shut to visitors, with no known day of reopening (the page's update of November 2026). It is seen from the pavement and from Forodhani Gardens, by a page of 22 October 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/House_of_Wonders"
+  picture: {value: "House of wonders.jpg", note: "in November 2010, with the clock tower that fell in 2020"}
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2568900"
+  - "https://en.wikipedia.org/wiki/House_of_Wonders"
+  - "https://fr.wikipedia.org/wiki/House_of_Wonders"
+  - "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War"
+  - "https://de.wikipedia.org/wiki/Stone_Town"
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+  - "https://sw.wikipedia.org/wiki/Mji_Mkongwe"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://www.nomadotravel.app/en/attractions/house-of-wonders"
+  - "https://www.omanobserver.om/oman-to-renovate-zanzibars-house-of-wonders/"
+  - "https://fumba.town/2019/12/16/house-of-wonders-miracle-museum/"
+  - "https://fumba.town/2023/03/14/we-must-save-our-history-now/"
+  - "https://fumba.town/2025/03/24/the-big-make-over/"
+unmodelled: []
+notes: |
+  A palace of the seafront with verandas on cast-iron columns on every floor, 39 metres high with its tower by the English article. Sultan Barghash bin Said had it built for
+  ceremonies and receptions, it is said on the ground of the palace of Queen Fatuma, of the 17th century. It was the first house of Zanzibar with electric light and the first of East Africa with a lift, which
+  gave it its name. Its design is attributed to a British marine engineer whom no page names.
+  The bombardment of 27 August 1896 did it little harm and destroyed the lighthouse before it and the palace beside it.
+  Oman signed in 2019 to pay for its restoration, 5,931,770 rials (OMR). On 25 December 2020, while the works went on, the front and the clock tower came down; two
+  workers died and four were rescued. The Swahili article on Stone Town has 24 December.
+  A new agreement with Oman followed, 21 million dollars (USD) by The Fumba Times of 2023. In March 2025 the head of the conservation authority named 22 million and thought
+  that the work might be finished in 2027.
+  The museum had a Swahili sewn boat (mtepe) in its court, and two Portuguese bronze cannons of the 16th century stood at its entrance.

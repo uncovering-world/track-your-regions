@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hamamni-persian-baths
+ids: {wikidata: Q3632906}
+statements:
+  name: Hamamni Persian Baths
+  alias: [Hamamni Baths, Bafu za Hamamni]
+  shape: point
+  location: {lat: -6.16233, lon: 39.19098}
+  placed_in: Tanzania > Zanzibar > Unguja > Zanzibar City
+  within: {value: stone-town-of-zanzibar, source: "https://en.wikipedia.org/wiki/Hamamni_Persian_Baths"}
+  address: Hamamni Street
+  stood: {from: "1888~", source: "https://en.wikipedia.org/wiki/Hamamni_Persian_Baths", note: "built between 1870 and 1888, the reign of Barghash bin Said; 1888 by the English timeline of the city. The Swahili article says that the year was not recorded. The Italian article on the baths has 1850, before his reign"}
+  construction: {from: "1870", until: "1888", source: "https://en.wikipedia.org/wiki/Hamamni_Persian_Baths", note: "the bounds of the reign"}
+  maker: {value: Haji Gulam Hussein, role: architect, source: "https://sw.wikipedia.org/wiki/Bafu_za_Hamamni,_Zanzibar", note: "of Persian descent"}
+  use: {value: public baths, from: "1888~", until: "1920", source: "https://en.wikipedia.org/wiki/Hamamni_Persian_Baths", note: "a guide of 2026 has them in use until the revolution of 1964"}
+  access: {value: open, source: "https://altezzatravel.com/articles/stone-town-zanzibar-guide", note: "every day 9:00-18:00, 3 dollars (USD) with a guide (page revised on 26 May 2026). If the gate is locked, the arts centre opposite may help, by a page of 22 October 2026, which has 3-5 dollars"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hamamni_Persian_Baths"
+  picture: {value: "Hamamni Persian Baths 2.jpg", note: "the entrance, in June 2019"}
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3632906"
+  - "https://en.wikipedia.org/wiki/Hamamni_Persian_Baths"
+  - "https://it.wikipedia.org/wiki/Bagni_persiani_di_Hamamni"
+  - "https://sw.wikipedia.org/wiki/Bafu_za_Hamamni,_Zanzibar"
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+  - "https://en.wikipedia.org/wiki/Timeline_of_Zanzibar_City"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://altezzatravel.com/articles/stone-town-zanzibar-guide"
+  - "https://www.nomadotravel.app/en/attractions/hamamni-persian-baths"
+  - "https://allafrica.com/stories/202602200055.html"
+unmodelled:
+  - fact: "Part of the Hamamni Persian Baths, the old restaurant among them, is now private homes and cannot be visited"
+    class: part-state
+    missing: "a state of a part of a place: access is said of the whole place, and its parts have no state of their own"
+notes: |
+  Baths for the public that Sultan Barghash bin Said gave the town, with hot and cold rooms, a pool of six sides, shaving rooms and a restaurant. Men and women came at different hours, and the entrance fee kept the poor out.
+  They no longer work and are seen as a monument. The quarter around them has their name, "at the baths". They were repaired in the 1990s and again in 2006, by volunteers.
+  In February 2026 the government and Infinity Developments of Dubai signed an agreement to restore them together with the Old Fort; no page says that they were shut for it.

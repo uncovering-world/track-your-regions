@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tippu-tips-house
+ids: {wikidata: Q17094038}
+statements:
+  name: "Tippu Tip's House"
+  alias: [Nyumba ya Tippu Tip]
+  shape: point
+  location: {lat: -6.16403, lon: 39.187}
+  placed_in: Tanzania > Zanzibar > Unguja > Zanzibar City
+  within: {value: stone-town-of-zanzibar, source: "https://en.wikipedia.org/wiki/Tippu_Tip's_House"}
+  address: Suicide Alley
+  stood: {from: "18XX", source: "https://www.nomadotravel.app/en/attractions/tippu-tip-house"}
+  use:
+    - {value: private house, from: "18XX", until: "1964~", source: "https://en.wikipedia.org/wiki/Tippu_Tip's_House", note: "Tippu Tip bought it after he came back from his journeys in the Congo, by the Swahili article, and died in 1905"}
+    - {value: flats, from: "1964~", source: "https://en.wikipedia.org/wiki/Tippu_Tip's_House", note: "after the revolution of 1964"}
+  access: {value: none, source: "https://www.nomadotravel.app/en/attractions/tippu-tip-house", note: "people live in it; the door and the front are seen from the lane (page of 22 October 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tippu_Tip's_House"
+  picture: {value: "ZanzibarTipputip.jpg", note: "in January 2009"}
+kinds:
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://www.wikidata.org/wiki/Q17094038"
+  - "https://en.wikipedia.org/wiki/Tippu_Tip's_House"
+  - "https://sw.wikipedia.org/wiki/Nyumba_ya_Tippu_Tip,_Zanzibar"
+  - "https://en.wikipedia.org/wiki/Tippu_Tip"
+  - "https://en.wikipedia.org/wiki/List_of_landmarks_in_Stone_Town"
+  - "https://www.nomadotravel.app/en/attractions/tippu-tip-house"
+unmodelled:
+  - fact: "The trader Tippu Tip lived in Tippu Tip's House after his return from the Congo and died in his home in Stone Town in June 1905"
+    class: person-tie
+    missing: "who lived and died in a house and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The house of Hamad bin Muhammad el Murjebi, called Tippu Tip, who traded in ivory and enslaved people between the coast and the Congo. A large carved door and steps of black and white marble
+  are left of its wealth; the rest is in decay. It is in the Shangani quarter near Africa House, and no sign says whose it was.
+  The English article on him has him die on 13 June 1905 in one place and on the 14th in another.

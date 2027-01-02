@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-slave-market
+statements:
+  name: Old Slave Market
+  alias: [Slave Market, Slave Trade Museum, East Africa Slave Trade Exhibition]
+  shape: point
+  location: {value: {lat: -6.1634, lon: 39.19249}, source: "https://www.openstreetmap.org/way/355570249"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://en.wikipedia.org/wiki/Christ_Church_Cathedral,_Zanzibar"}
+  within: {value: stone-town-of-zanzibar, source: "https://en.wikipedia.org/wiki/Christ_Church_Cathedral,_Zanzibar"}
+  address: Mkunazini Road
+  stood: true
+  construction: {from: "1997", until: "1998", source: "https://slaverymonuments.org/items/show/1150", note: "the memorial Kumbukumbu ya Historia ya Watumwa: five figures of concrete in a pit, four of them chained at the neck. It was made in Bagamoyo in 1997 and 1998; the French article has 1898, a slip"}
+  maker: {value: Clara Sörnäs, role: artist, source: "https://slaverymonuments.org/items/show/1150", note: "the sculptor of the memorial"}
+  use:
+    - {value: slave market, until: "1873-06", source: "https://www.zanzibaranglican.or.tz/heritage/", note: "closed by the treaty of 6 June 1873; the mission bought the ground in September"}
+    - {value: exhibition on the slave trade, from: "2016", source: "https://www.christiancentury.org/article/2016-08/zanzibar-historic-cathedral-restored-featuring-center-slave-trade-heritage", note: "the heritage centre of the diocese, in English and Swahili; the chambers were shown to visitors before"}
+  access: {value: open, source: "https://altezzatravel.com/articles/stone-town-zanzibar-guide", note: "every day 10:00-18:00; 5 dollars (USD), with a guide and the cathedral (page revised on 26 May 2026). A page of 22 October 2026 has the guide paid separately, and steep stairs and very low ceilings in the chambers"}
+  visible: something
+  picture: {value: "Slave Market Memorial in Zanzibar.jpg", note: "the memorial, in November 2026"}
+kinds:
+  historical-sites: {}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Christ_Church_Cathedral,_Zanzibar"
+  - "https://fr.wikipedia.org/wiki/Cathédrale_Christ_Church_de_Stone_Town"
+  - "https://it.wikipedia.org/wiki/Cattedrale_di_Cristo_(Zanzibar)"
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+  - "https://sw.wikipedia.org/wiki/Kanisa_la_Kristo,_Zanzibar"
+  - "https://en.wikipedia.org/wiki/Timeline_of_Zanzibar_City"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://altezzatravel.com/articles/stone-town-zanzibar-guide"
+  - "https://www.nomadotravel.app/en/attractions/slave-trade-museum"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-slave-history-guide"
+  - "https://www.christiancentury.org/article/2016-08/zanzibar-historic-cathedral-restored-featuring-center-slave-trade-heritage"
+  - "https://www.zanzibaranglican.or.tz/heritage/"
+  - "https://slaverymonuments.org/items/show/1150"
+  - "https://www.zanzibar.com/places/slave-market/"
+  - "https://www.openstreetmap.org/way/355570249"
+unmodelled: []
+notes: |
+  The ground of the largest slave market of Zanzibar, which Sultan Barghash had to close by the treaty of 1873. Nothing of the market itself is seen: the Anglican cathedral was built over it from that year.
+  A visit has the exhibition, two low chambers below a house beside the church, and the memorial in the churchyard. The chains of the memorial are said to be real slave chains.
+  The guides, and two pages of 2026, say that people were held in the chambers before they were sold. The Italian article on Stone Town has it that the narrowest rooms may have been built by the missionaries, to keep food cool.
+  No page that was read says since when the market was held here or when the chambers were built.
+  Owning slaves went on in Zanzibar after 1873: the English timeline has slavery abolished in 1897, and wholly in 1909.

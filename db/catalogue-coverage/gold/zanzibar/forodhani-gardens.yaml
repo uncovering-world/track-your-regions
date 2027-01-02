@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: forodhani-gardens
+ids: {wikidata: Q3077682}
+statements:
+  name: Forodhani Gardens
+  alias: [Jubilee Gardens, Forodhani Park, Bustani za Forodhani]
+  shape: area
+  outline: {osm: way/1380038636}
+  location: {lat: -6.16056, lon: 39.18861}
+  placed_in: Tanzania > Zanzibar > Unguja > Zanzibar City
+  within: {value: stone-town-of-zanzibar, source: "https://en.wikipedia.org/wiki/Forodhani_Gardens"}
+  stood: {from: "1936", source: "https://sw.wikipedia.org/wiki/Bustani_za_Forodhani,_Zanzibar"}
+  construction: {until: "1936", source: "https://sw.wikipedia.org/wiki/Bustani_za_Forodhani,_Zanzibar", note: "opened on 21 December 1936"}
+  access: {value: open, source: "https://altezzatravel.com/articles/stone-town-zanzibar-guide", note: "day and night, free; the food stalls 19:00-23:00 (page revised on 26 May 2026). The public toilets are 500 shillings (TZS), by a page of 22 October 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Forodhani_Gardens"
+  picture: {value: "Forodhani jubilee gardens Zanzibar.jpg", note: "from the balconies of the House of Wonders, before the gardens were remade in 2009"}
+kinds:
+  parks-and-gardens: {}
+  markets: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3077682"
+  - "https://en.wikipedia.org/wiki/Forodhani_Gardens"
+  - "https://fr.wikipedia.org/wiki/Forodhani_Gardens"
+  - "https://it.wikipedia.org/wiki/Giardini_di_Forodhani"
+  - "https://sw.wikipedia.org/wiki/Bustani_za_Forodhani,_Zanzibar"
+  - "https://de.wikipedia.org/wiki/Stone_Town"
+  - "https://en.wikipedia.org/wiki/Timeline_of_Zanzibar_City"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://altezzatravel.com/articles/stone-town-zanzibar-guide"
+  - "https://www.nomadotravel.app/en/attractions/forodhani-gardens"
+  - "https://www.zanzibar.com/places/forodhani-gardens-night-market/"
+  - "https://fumba.town/2025/03/24/the-big-make-over/"
+unmodelled: []
+notes: |
+  A small park on the seafront, before the Old Fort and the House of Wonders. By day it is quiet. After sunset stalls sell grilled seafood, samosas, sugar-cane juice and Zanzibar pizza.
+  The price of grilled fish is best agreed before it goes on the fire.
+  It was opened for the 25 years of Sultan Khalifa bin Harub's reign and in honour of King George V, who had died, and was called Jubilee Gardens until the revolution of 1964. Forodhani is a landing place. The Aga Khan Trust for
+  Culture remade the paths, the lights and the sea wall for 3 million dollars (USD); the work was done in 2009. Six cannons of the 18th century stand in it. The fountain of 1936 ran again in March 2025.

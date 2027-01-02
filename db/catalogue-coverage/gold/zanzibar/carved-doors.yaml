@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: carved-doors
+statements:
+  name: The carved doors of Stone Town
+  alias: [Zanzibar doors, Zanzibari doors, Swahili doors]
+  shape: none
+  is_class: true
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://www.nomadotravel.app/en/attractions/zanzibar-doors"}
+  within: {value: stone-town-of-zanzibar, source: "https://www.nomadotravel.app/en/attractions/zanzibar-doors"}
+  access: {value: open, source: "https://altezzatravel.com/articles/stone-town-zanzibar-guide", note: "seen from the streets day and night, free (page revised on 26 May 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Swahili_door"
+  picture: {value: "Carved wooden door — in Stone Town, Zanzibar City.jpg", note: "one of many, in December 2008"}
+kinds: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Swahili_door"
+  - "https://en.wikipedia.org/wiki/Stone_Town"
+  - "https://de.wikipedia.org/wiki/Stone_Town"
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+  - "https://altezzatravel.com/articles/stone-town-zanzibar-guide"
+  - "https://www.nomadotravel.app/en/attractions/zanzibar-doors"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-stone-town-architecture-guide"
+unmodelled:
+  - fact: "The carved doors are in the fronts of hundreds of houses all over Stone Town"
+    class: one-of-many-places
+    missing: "the open set of houses a class of things is found at: each door is no record of its own"
+notes: |
+  Heavy double doors, often more than 2 metres high, which showed the wealth of the house. The frames and the beam above are carved: in the older, Omani style rectangular, in the Indian style of the 19th century with a
+  rounded top and flowers. Verses of the Quran, chains, fish and lotus flowers are common. The brass spikes come from India, where they are said to have kept elephants off.
+  The Shangani and Malindi quarters have the most. A count of the 1980s found about 800, and fewer are left. Many carry the year of the building in the Muslim calendar.
+  The English article is about such doors on the whole coast, from Mozambique to Kenya; Zanzibar City has the most of them and the largest.

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: darajani-market
+ids: {wikidata: Q5222054}
+statements:
+  name: Darajani Market
+  alias: [Darajani Bazaar, Estella Market, Marikiti Kuu, Soko la Darajani]
+  shape: point
+  location: {lat: -6.16244, lon: 39.19371}
+  placed_in: Tanzania > Zanzibar > Unguja > Zanzibar City
+  within: {value: stone-town-of-zanzibar, source: "https://en.wikipedia.org/wiki/Darajani_Market"}
+  address: Darajani Street
+  stood: {from: "1904", source: "https://en.wikipedia.org/wiki/Darajani_Market"}
+  construction: {until: "1904", source: "https://en.wikipedia.org/wiki/Darajani_Market", note: "the market hall, later extended"}
+  use: {value: food market, from: "188X", source: "https://www.nomadotravel.app/en/attractions/darajani-market", note: "the market held this corner before it had its hall"}
+  access: {value: open, source: "https://altezzatravel.com/articles/stone-town-zanzibar-guide", note: "every day 5:00-22:00, free; fullest 6:00-10:00 and after 16:00 (page revised on 26 May 2026). On Fridays many traders close around midday for prayers, by a page of 22 October 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Darajani_Market"
+  picture: {value: "Zanzibar 2012 06 06 4200 (7592242598).jpg", note: "in June 2012"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q5222054"
+  - "https://en.wikipedia.org/wiki/Darajani_Market"
+  - "https://sw.wikipedia.org/wiki/Soko_la_Darajani,_Zanzibar"
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+  - "https://en.wikipedia.org/wiki/Stone_Town"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://altezzatravel.com/articles/stone-town-zanzibar-guide"
+  - "https://www.nomadotravel.app/en/attractions/darajani-market"
+  - "https://www.zanzibar.com/places/darajani-bazaar/"
+unmodelled: []
+notes: |
+  The main market of the town, on its eastern edge along Creek Road, now Benjamin Mkapa Road. The hall sells fish and meat, with a fish auction early in the morning, and the stalls around it
+  fruit, vegetables, spices, cloth and household goods. The shared taxis (daladala) leave from beside it.
+  Bomanjee Maneckjee, the minister of public works, had the hall built for Sultan Ali bin Hamud. It was named for Estella, a sister of the prime minister Lloyd Mathews; Marikiti Kuu is "main market".
+  The floor of the fish hall is slippery, by the page of October 2026.

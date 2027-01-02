@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: peace-memorial-museum
+ids: {wikidata: Q106080587}
+statements:
+  name: Peace Memorial Museum
+  alias: [Beit el-Amani, Makumbusho ya Amani, National Museum of Zanzibar]
+  shape: point
+  location: {value: {lat: -6.16794, lon: 39.1913}, source: "https://www.openstreetmap.org/way/355564685"}
+  placed_in: Tanzania > Zanzibar > Unguja > Zanzibar City
+  address: Creek Road
+  stood: {from: "1925", source: "https://dome.mit.edu/handle/1721.3/164512"}
+  construction: {until: "1925", source: "https://dome.mit.edu/handle/1721.3/164512"}
+  maker: {value: John Houston Sinclair, role: architect, source: "https://dome.mit.edu/handle/1721.3/164512", note: "helped by P. C. Harris, the government's architect, by the ministry's page"}
+  use: {value: museum, from: "1925-11-11", source: "https://utaliismz.go.tz/tourism-sites/mnazi-mmoja", note: "opened on Armistice Day by Sultan Khalifa bin Harub, as a memorial to the peace after the First World War. For a time nearly all the exhibits were in the House of Wonders and a library was here, by the Swahili article"}
+  access: {value: open, source: "https://utaliismz.go.tz/tourism-sites/mnazi-mmoja", note: "the ministry's page of charges, which sells the tickets, read in January 2027: 5 dollars (USD) for a grown-up from abroad and 2 dollars (USD) for a child, 2,000 and 1,000 shillings (TZS) for residents. No hours are published"}
+  visible: something
+  wikipedia_url: "https://sw.wikipedia.org/wiki/Makumbusho_ya_Amani,_Zanzibar"
+  website: "https://utaliismz.go.tz/tourism-sites/mnazi-mmoja"
+  picture: {value: "Peace Memorial Museum Stone Town Zanzibar Tanzania.jpg", note: "in November 2026"}
+kinds:
+  history-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q106080587"
+  - "https://sw.wikipedia.org/wiki/Makumbusho_ya_Amani,_Zanzibar"
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+  - "https://en.wikipedia.org/wiki/Stone_Town"
+  - "https://en.wikipedia.org/wiki/Timeline_of_Zanzibar_City"
+  - "https://utaliismz.go.tz/tourism-sites/mnazi-mmoja"
+  - "https://dome.mit.edu/handle/1721.3/164512"
+  - "https://www.zanzibar.com/places/peace-memorial-museum/"
+  - "https://fumba.town/2023/03/14/we-must-save-our-history-now/"
+  - "https://fumba.town/2025/09/29/zanzibars-7-best-museums/"
+  - "https://commons.wikimedia.org/wiki/File:Peace_Memorial_Museum_(34651952142).jpg"
+  - "https://www.openstreetmap.org/way/355564685"
+unmodelled: []
+notes: |
+  A white building with domes at the corner of Creek Road and Kaunda Road, south of the old quarter. It shows the history of Zanzibar: David Livingstone's medical tools, pieces of the old railway, coins, stamps and crafts.
+  A guide of May 2024 has it open again that month with new displays; in March 2023 four of the five state museums were shut.
+  The small Natural History Museum is next door, open from Monday to Saturday 9:00-17:00 in September 2025.

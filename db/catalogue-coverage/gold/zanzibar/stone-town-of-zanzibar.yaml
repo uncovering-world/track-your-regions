@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stone-town-of-zanzibar
+ids: {wikidata: Q844417, whc: "173"}
+statements:
+  name: Stone Town of Zanzibar
+  alias: [Stone Town, Mji Mkongwe]
+  shape: area
+  outline: {osm: relation/5974457}
+  location: {value: {lat: -6.1624, lon: 39.1913}, source: "https://en.wikipedia.org/wiki/Stone_Town", note: "in the middle of the old town. Wikidata's point, 39.19879 east, is in the newer town across Benjamin Mkapa Road"}
+  placed_in: Tanzania > Zanzibar > Unguja > Zanzibar City
+  founded: {from: "183X", source: "https://it.wikipedia.org/wiki/Stone_Town", note: "the decade of the first stone houses; the German, Spanish and Swahili articles agree, and the English has them probably from the early 1800s. They took the place of a fishing village around the Old Fort. The English article has that village, Shangani, founded in the 11th century"}
+  use: {value: seat of the rulers and then of the government of Zanzibar, from: "1840~", source: "https://de.wikipedia.org/wiki/Stone_Town", note: "the year Said bin Sultan moved here from Muscat, by the German, Italian and Spanish articles; the English has 1824, the English timeline of the city 1832"}
+  access: {value: open, source: "https://altezzatravel.com/articles/stone-town-zanzibar-guide", note: "a town where people live, about 20 minutes by road from the airport and 5 minutes on foot from the ferry of Dar es Salaam; shoulders and knees covered, for women and men (page revised on 26 May 2026). Every visitor of Zanzibar has to buy a state insurance on or before arrival (airline's notice of 3 November 2026: https://www.rwandair.com/media-center/travel-alerts/important-information-zanzibar-health-insurance/)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Stone_Town"
+  picture: {value: "Stone Town Panorama.jpg", note: "from the sea, in June 2009, before the House of Wonders fell in part"}
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "2000", source: "https://en.wikipedia.org/wiki/Stone_Town"}
+    criterion: [ii, iii, vi]
+    area_ha: {value: 96, source: "https://en.wikipedia.org/wiki/Stone_Town", note: "the infobox"}
+    buffer_ha: {value: 84.79, source: "https://en.wikipedia.org/wiki/Stone_Town", note: "the infobox"}
+  neighbourhoods: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q844417"
+  - "https://en.wikipedia.org/wiki/Stone_Town"
+  - "https://de.wikipedia.org/wiki/Stone_Town"
+  - "https://es.wikipedia.org/wiki/Stone_Town"
+  - "https://fr.wikipedia.org/wiki/Stone_Town"
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+  - "https://sw.wikipedia.org/wiki/Mji_Mkongwe"
+  - "https://en.wikipedia.org/wiki/Zanzibar_City"
+  - "https://en.wikipedia.org/wiki/Timeline_of_Zanzibar_City"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://en.wikivoyage.org/wiki/Unguja"
+  - "https://en.wikivoyage.org/wiki/Tanzania"
+  - "https://altezzatravel.com/articles/stone-town-zanzibar-guide"
+  - "https://www.rwandair.com/media-center/travel-alerts/important-information-zanzibar-health-insurance/"
+  - "https://fumba.town/2025/03/20/enjoying-zanzibar-during-ramadan/"
+  - "https://fumba.town/2025/03/21/new-chance-for-stone-town/"
+  - "https://fumba.town/2025/03/24/the-big-make-over/"
+unmodelled:
+  - fact: "Freddie Mercury, born Farrokh Bulsara, was born in Stone Town in 1946"
+    class: person-tie
+    missing: "who was born in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The old part of Zanzibar City, between the sea and Benjamin Mkapa Road, which was Creek Road. Its lanes are too narrow for cars. The houses are
+  of coral stone, with long stone benches (baraza) along the walls, verandas and carved wooden doors. Ng'ambo, "the other side", is the far larger newer town.
+  In the 19th century it was a centre of the trade in spices, cloves above all, and in enslaved people. In the revolution of 1964 the sultan was overthrown; more than 20,000 people were killed by the English article, and many Arabs and Indians fled.
+  The English article counts 1,709 buildings, about 80 in 100 of them decaying, and has a conservation act of 1994. In March 2025 the head of the Stone Town Conservation and
+  Development Authority spoke of about 2,700 buildings, 1,000 of which needed urgent repair. He said that the state had given 5.5 million dollars (USD), and that the whole town
+  was being repainted with a private investor from Dubai. The Old Fort was shut for works in January 2026; the House of Wonders and the Palace Museum had been shut before.
+  In Ramadan visitors are asked not to eat or smoke in the streets during the hours of the fast (The Fumba Times, March 2025).
+  The insurance is 44 dollars (USD) for a grown-up, 22 for a child of 3 to 17 years and free below, and holds for 92 days, by the airline's notice. Wikivoyage's page on Tanzania also has 44 dollars;
+  it speaks of the mainland's insurer and says that the same one serves for Zanzibar; its page on Unguja names the Zanzibar Insurance Corporation.
