@@ -18,6 +18,14 @@
  *   in 1966, arrives with its end). Three of six museum end dates read on
  *   2026-11-17 dated the prison or the station the museum is in, the
  *   Hamburger Bahnhof's among them, so a trusted source asks it too.
+ * - **A start the place's article moves passes too** (#3477, ADR-0362), by our
+ *   own rule and filed as `article-date`: the Blue Mosque in Istanbul, 1609 by
+ *   its item and finished in 1617 by its Wikipedia article. Only the start of
+ *   the standing open today moves, or goes back where the article no longer
+ *   says it (`articleMoves`, `articleYears/rule.ts`); with any other difference
+ *   beside it the list is asked as any is. The kinds that follow the place
+ *   follow it there (`withFollowersMoved`), and where the article could not be
+ *   read the year an earlier run read stays (`withHeldArticleStart`).
  * - **Any other difference is asked** under a gated source where a reader
  *   sees the place: the run does not write it, and its record keeps the view
  *   it reports for the curator's answer. Under a trusted source, or on a
@@ -98,7 +106,8 @@ import {
   heldPeriodsOf, membershipStandingsOf, recordListOf, setRecordAsked, standingFromFounding, strandedPeriod, writeConditions, writePlacePeriods,
   writeRecordPeriods, type HeldPeriods, type PeriodsBy, type RecordPeriods, type SourcedDate, type SourcedPeriod, type StrandedPeriod,
 } from '../../db/placePeriodsWriter.js';
-import type { ChangeSetResult, FieldChange } from './changeSet.js';
+import { articleMoves, withHeldArticleStart } from './articleYears/rule.js';
+import type { ChangeSetResult, FieldChange, GatePass } from './changeSet.js';
 import { filedAs, nothingFiled, openVerdict, withFiled, writes, type GateQuestion, type ListAction } from './gate.js';
 import {
   decidedByCurator, fromTheBuilding, offerTheSpot, ofTheBuilding, sameList, settleMemberships, theSpotOf, unionOfStandings, type GatedPeriod, type MembershipStanding,
@@ -126,6 +135,14 @@ export interface LifetimeView {
    * holds those a dated class states, which the run sets meanwhile.
    */
   secularAsked?: readonly SourcedPeriod[];
+  /** The place is something built, and its item no designation's, so its article may say when it was finished (#3477). */
+  built?: true;
+  /**
+   * The place's article could not be read or asked about (#3477), so nothing
+   * is known of what it says now: a start an earlier run read from it stays
+   * (`withHeldArticleStart`).
+   */
+  articleUnread?: true;
 }
 
 /** What the gate needs to know of the run and the place. */
@@ -166,6 +183,8 @@ export interface LifetimeDecision {
 
 /** The field a membership's own standing is filed under. */
 export const MEMBERSHIP_STOOD_FIELD = 'stood-in-kind';
+/** The fields that say when a place stood, as itself or in a kind. */
+const STANDING_FIELDS: readonly string[] = [PLACE_STOOD, MEMBERSHIP_STOOD_FIELD];
 
 /**
  * The standings of the place's memberships in the other kinds that offer it
@@ -244,13 +263,22 @@ function listAction(
 const listVerdict = (gate: LifetimeGate, question: Pick<GateQuestion, 'pass' | 'asksAlways'>): ListAction =>
   openVerdict({ held: gate.gated && gate.held, ...question });
 
-/** What the gate does with a list the run reads otherwise than the place holds it: a fill passes, and a change is held on a place readers see. */
+/** What a list the gate passes is filed as: a start its place's article moves (#3477, ADR-0362), else a first date. */
+const passCode = (standing: boolean, stored: readonly SourcedPeriod[], next: readonly SourcedPeriod[]): GatePass =>
+  (standing && articleMoves(stored, next) ? 'article-date' : 'first-date');
+
+/**
+ * What the gate does with a list the run reads otherwise than the place holds
+ * it: a fill passes, and so does a start the place's article alone moves, by
+ * our own rule (`articleMoves`); any other change is held on a place readers see.
+ */
 function changeAction(
   standing: boolean, stored: readonly SourcedPeriod[], next: readonly SourcedPeriod[], gate: LifetimeGate, today: CalendarDay,
 ): ListAction {
   const endsStanding = standing && standsBy(stored, today) && !standsBy(next, today);
-  const fill = fills(standing, stored, next, today) && !(standing && opensLongGap(stored, next));
-  return listVerdict(gate, { pass: fill ? 'first-date' : null, asksAlways: endsStanding && gate.held });
+  const gap = standing && opensLongGap(stored, next);
+  const passes = !gap && ((standing && articleMoves(stored, next)) || fills(standing, stored, next, today));
+  return listVerdict(gate, { pass: passes ? passCode(standing, stored, next) : null, asksAlways: endsStanding && gate.held });
 }
 
 /** Whether a period is a named use (#3133, `places/uses.ts`): a use the run read from a class, with its item. */
@@ -361,6 +389,20 @@ function ownStanding(view: LifetimeView, storedMembership: HeldPeriods | undefin
   if (storedMembership && decidedByCurator(storedMembership)) return storedMembership.periods;
   const reading = membershipReading(view, true) ?? view.place[PLACE_STOOD] ?? [];
   return reading.length > 0 ? reading : storedMembership?.periods ?? [];
+}
+
+/**
+ * The other memberships' standings where the place's article alone moves its
+ * standing to the run's reading (`articleMoves`): each that stands as the place
+ * does moves with it, since it follows the place, and the year is the
+ * building's and no kind's. Otherwise the union would keep the Blue Mosque at
+ * the 1609 its World Heritage membership follows, whichever run read 1617. A
+ * standing a curator answered stays, and the place's with it.
+ */
+function withFollowersMoved(roles: OtherRoles, place: HeldPeriods | undefined, reading: readonly SourcedPeriod[]): OtherRoles {
+  const stood = place?.periods ?? [];
+  if (decidedByCurator(place) || !articleMoves(stood, reading) || roles.answered?.some((list) => sameList(list, stood))) return roles;
+  return { ...roles, others: roles.others.map((other) => (sameList(other, stood) ? reading : other)) };
 }
 
 /**
@@ -475,10 +517,11 @@ export function decideLifetime(
   roles: OtherRoles = { others: [] },
 ): LifetimeDecision {
   view = withCuratorsFounding(view, stored, today);
+  roles = withFollowersMoved(roles, stored[PLACE_STOOD], view.place[PLACE_STOOD] ?? []);
   const decision: LifetimeDecision = { write: {}, changes: [], asked: [] };
   const file = (field: string, held: HeldPeriods | undefined, next: readonly SourcedPeriod[], action: ListAction) => {
     if (action === 'keep') return;
-    decision.changes.push(filedAs(action, { field, old: filed(held?.periods ?? []), new: filed(next), significance: 'minor' }, 'first-date'));
+    decision.changes.push(filedAs(action, { field, old: filed(held?.periods ?? []), new: filed(next), significance: 'minor' }, passCode(STANDING_FIELDS.includes(field), held?.periods ?? [], next)));
   };
   const shared = roles.others.length > 0;
   const reading = view.place[PLACE_STOOD] ?? [];
@@ -752,19 +795,21 @@ export async function placeStandingsOf(
 /**
  * Settle the place's memberships once its standing moved or one of them was
  * decided (`settleMemberships`, #3093): each keeps the standing it had, and
- * `own` takes `standing`. Called by a run and by a curator's answer, under the
+ * `own` takes `standing`. `movedByArticle` where the place's article alone moved
+ * it, which those that follow the place follow (#3477). Called by a run and by a curator's answer, under the
  * place's lock.
  */
 export async function settleRoles(
   client: PoolClient, lock: LockedExperience,
   before: { periods: readonly SourcedPeriod[]; by: PeriodsBy },
   own: { kindId: number | null; standing: readonly SourcedPeriod[] | undefined; by: PeriodsBy },
+  movedByArticle = false,
 ): Promise<void> {
   const { stored, memberships } = await placeStandingsOf(client, lock.id, own.kindId);
   const placeAfter = stored[PLACE_STOOD]?.periods ?? [];
   const held = memberships.find((one) => one.kindId === own.kindId)?.held;
   const writes = settleMemberships({
-    placeBefore: before.periods, placeBy: before.by, placeAfter, memberships,
+    movedByArticle, placeBefore: before.periods, placeBy: before.by, placeAfter, memberships,
     own: { kindId: own.kindId, standing: own.standing ?? held?.periods ?? placeAfter, by: own.by },
   });
   for (const write of writes) await writePlacePeriods(client, lock, PLACE_STOOD, write.periods, write.by, write.kindId);
@@ -883,6 +928,10 @@ export async function writeLifetime(
 ): Promise<LifetimeDecision> {
   const standings = await placeStandingsOf(client, lock.id, record.kindId);
   const shared = standings.roles.others.length > 0;
+  if (view.articleUnread) {
+    const reported = await recordListOf(client, { recordId: record.id, ofMembership: false, says: PLACE_STOOD });
+    view = withHeldArticleStart(view, [reported, standings.stored[PLACE_STOOD]?.periods ?? []], latestDayOnEarth(new Date()));
+  }
   const place = { ...view.place, [PLACE_SITED]: view.positions ?? [] };
   // A run that read nothing of a condition (no layer, an end asked beside the ruins, a kind that reads no worship)
   // keeps the record's view of it, so a no a curator gave to it stays.
@@ -907,6 +956,7 @@ export async function writeLifetime(
   await settleRoles(
     client, lock, { periods: before?.periods ?? [], by: before ?? by },
     { kindId: record.kindId, standing: decision.role, by },
+    decision.write[PLACE_STOOD] !== undefined && articleMoves(before?.periods ?? [], decision.write[PLACE_STOOD]),
   );
   const lists: ViewList[] = [
     ...[...REPORTED_SAYS, PLACE_SITED, ...PLACE_CONDITIONS].map((says) => ({ says, ofMembership: false })),

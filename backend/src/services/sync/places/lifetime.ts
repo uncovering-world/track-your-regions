@@ -812,6 +812,19 @@ const FORMED_ON_ITS_INCEPTION: Readonly<Record<string, string>> = {
  */
 const BUILT_ROOT = 'Q811979';
 
+/**
+ * Which of the items' classes are a built structure's, themselves or by a class
+ * above them. Asked of the classes the items carry (`fetchRootsOfClasses`),
+ * never of the whole tree, which holds 19 226 classes in the subset of
+ * 2026-11-23.
+ */
+const builtAmong = async (sparql: SparqlFn, facts: ReadonlyMap<string, StandingFacts>): Promise<ReadonlySet<string>> =>
+  new Set((await fetchRootsOfClasses(sparql, [...facts.values()].flatMap((known) => known.classes), [BUILT_ROOT])).keys());
+
+/** The mark of a view whose article may say when the place was finished (#3477): a built structure's item, and no designation's. */
+const builtMark = (known: StandingFacts, built: ReadonlySet<string>, designation: boolean): Pick<LifetimeView, 'built'> =>
+  (!designation && known.classes.some((cls) => built.has(cls)) ? { built: true } : {});
+
 /** Whether one date lies within the other: a year holds each of its days. */
 const within = (a: Read, b: Read): boolean => (a.first <= b.first && b.last <= a.last) || (b.first <= a.first && a.last <= b.last);
 
@@ -881,16 +894,13 @@ async function roleClassesOf(sparql: SparqlFn, roots: readonly string[], designa
  * *memorial*, and the Church of the Ascension in Kolomenskoye, also an
  * *architectural landmark*, are not, and neither is the Jefferson Memorial,
  * whose designation's class is a built structure's too and whose item names
- * its architect. Whether a class is a built structure is asked of the few
- * classes these items carry (`fetchRootsOfClasses`), never of the whole tree,
- * which holds 19 226 classes in the subset of 2026-11-23.
+ * its architect. `built` says which classes are a built structure's (`builtAmong`).
  */
-async function designationsOf(
-  sparql: SparqlFn, facts: ReadonlyMap<string, StandingFacts>, today: CalendarDay, designated: ReadonlySet<string>,
-): Promise<ReadonlySet<string>> {
+function designationsOf(
+  facts: ReadonlyMap<string, StandingFacts>, today: CalendarDay, designated: ReadonlySet<string>, built: ReadonlySet<string>,
+): ReadonlySet<string> {
   const asked = [...facts].filter(([qid, known]) => !FORMED_ON_ITS_INCEPTION[qid]
     && (known.classes.some((cls) => designated.has(cls)) || beganWhenListed(known, today)));
-  const built = new Set((await fetchRootsOfClasses(sparql, asked.flatMap(([, known]) => known.classes), [BUILT_ROOT])).keys());
   // What was built: a class of its own under built structure outside the designations,
   // or a designation's that is a built structure's too, on an item that names its maker.
   const isBuilt = (known: StandingFacts) => known.classes.some((cls) => built.has(cls) && (known.made || !designated.has(cls)));
@@ -930,6 +940,10 @@ function usesReadingOf(
  * `buildingsOnly`, an institution's (`LifetimeReading.begins`, #3133). A
  * kind with a use reading reads its items' named uses (`usesOf`, #3133),
  * against the type it files each item under (`type`).
+ *
+ * An item that is a built structure's (`BUILT_ROOT`) and no designation's is
+ * marked `built`: its article may say when it was finished (#3477,
+ * `articleYears/`), where a mountain's, a lake's or a park's may not.
  */
 export async function readLifetimes(
   sparql: SparqlFn,
@@ -945,7 +959,8 @@ export async function readLifetimes(
   const designated = await designationClassesOf(sparql);
   const institutions = await institutionsOf(sparql, stated);
   const facts = new Map([...stated].map(([qid, known]) => [qid, institutions.has(qid) ? withoutBuildingsOpening(known, today) : known]));
-  const designations = await designationsOf(sparql, facts, today, designated);
+  const built = await builtAmong(sparql, facts);
+  const designations = designationsOf(facts, today, designated, built);
   const beginsOn = await beginsReader(sparql, reading.begins, facts, designated, institutions);
   const uses = reading.uses
     ? await usesReader(sparql, facts, { designations: Object.keys(DESIGNATION_ROOTS), remains: [RUINS_CLASS_ROOT, DESTROYED_CLASS_ROOT] }, reading.uses)
@@ -962,7 +977,7 @@ export async function readLifetimes(
       known, read?.end ?? null, today, membershipReading(houses, house), designations.has(qid), institutions.has(qid), beginsOn(qid),
       uses ? usesReadingOf(uses, secular, qid, read?.remains.remains === true, type ?? null) : null,
     );
-    out.set(key, read ? withRuins(view, read.remains, today) : view);
+    out.set(key, { ...(read ? withRuins(view, read.remains, today) : view), ...builtMark(known, built, designations.has(qid)) });
   }
   return out;
 }

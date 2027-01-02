@@ -251,6 +251,8 @@ export interface SettleInput {
   /** Whose the place's periods were before the write: a membership kept on them keeps them as theirs. */
   placeBy: PeriodsBy;
   placeAfter: readonly SourcedPeriod[];
+  /** The place's article alone moved it (#3477): a membership that followed the place follows it still. */
+  movedByArticle?: boolean;
   memberships: readonly MembershipStanding[];
   /** The membership whose standing the write decided, its standing, and whose that is. */
   own: { kindId: number | null; standing: readonly SourcedPeriod[]; by: PeriodsBy };
@@ -268,17 +270,19 @@ const keepsItsStanding = (membership: MembershipStanding, isOwn: boolean): boole
  * The lists of the place's memberships once its periods moved from
  * `placeBefore` to `placeAfter` and `own`'s standing was decided: `own` takes
  * its standing, every other membership keeps the standing it had, the place's
- * earlier periods where it followed them, and a list that says what the
+ * earlier periods where it followed them (the later, where the place's article
+ * alone moved it), and a list that says what the
  * place says is taken off. A curator's list stays as it is. Returns only the
  * lists that change.
  */
 export function settleMemberships(input: SettleInput): MembershipWrite[] {
   const { placeBefore, placeAfter, own } = input;
+  const followed = input.movedByArticle ? placeAfter : placeBefore;
   const writes: MembershipWrite[] = [];
   for (const membership of input.memberships) {
     const isOwn = membership.kindId === own.kindId;
     if (keepsItsStanding(membership, isOwn)) continue;
-    const standing = isOwn ? own.standing : membership.held?.periods ?? placeBefore;
+    const standing = isOwn ? own.standing : membership.held?.periods ?? followed;
     const periods = sameList(standing, placeAfter) ? [] : standing;
     if (sameList(periods, membership.held?.periods ?? [])) continue;
     const kept = membership.held ? { sourceId: membership.held.sourceId, decidedBy: null } : input.placeBy;

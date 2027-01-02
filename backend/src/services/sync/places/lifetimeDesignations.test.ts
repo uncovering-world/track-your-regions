@@ -134,7 +134,7 @@ const NAMED = ['Q3331815', 'Q220289', 'Q257598', 'Q6668852', 'Q45178', 'Q155743'
 const NAMED_2855 = ['Q326183', 'Q7889224', 'Q788488', 'Q178124', 'Q741636', 'Q28920023', 'Q184429', 'Q713628'];
 const keyed = (qids: readonly string[]) => qids.map((qid) => ({ key: qid, qid }));
 
-/** The classes the designations among the first eight carry, their own among them, each asked once. */
+/** The classes the designations among the first eight carry, their own among them. */
 const ASKED = ['Q1896949', 'Q1967454', 'Q1970725', 'Q2031836', 'Q2319498', 'Q34918903', 'Q46169', 'Q473972', 'Q5003624', 'Q9259'];
 
 beforeEach(() => {
@@ -154,14 +154,24 @@ describe('a designation\'s item reports no beginning, and a building keeps its o
     expect(read.get('Q213559')?.place).toEqual({ stood: [open(on(1922, { month: 5, day: 30, property: 'P571' }))] });
   });
 
-  it('asks whether a class is a built structure only of the classes the designations carry', async () => {
+  it('asks whether a class is a built structure once, of the classes the items carry and never of the tree', async () => {
     await readLifetimes(subsetOnlyDoor(), keyed(NAMED));
     // The other question is whether an item is an institution's (#3105, `institutionsOf`), asked of every item's classes.
     const asked = vi.mocked(subsetRootsOfClasses).mock.calls.filter(([, roots]) => roots.length === 1);
     expect(asked).toHaveLength(1);
     const [classes, roots] = asked[0];
     expect(roots).toEqual(['Q811979']);
-    expect([...classes].sort()).toEqual(ASKED);
+    expect([...classes]).toEqual(expect.arrayContaining(ASKED));
+    const carried = [...(await subsetStandingFacts(NAMED)).values()].flatMap((facts) => facts.classes);
+    expect([...classes].sort()).toEqual([...new Set(carried)].sort());
+  });
+
+  it('marks what is built, whose article may say when it was finished, and never a designation\'s item (#3477)', async () => {
+    const read = await readLifetimes(subsetOnlyDoor(), keyed([...NAMED, 'Q184429']));
+    // The Lincoln Memorial, a designation's class beside a building's; Grand Canyon National Park and the Danube Delta's like.
+    expect(read.get('Q213559')?.built).toBe(true);
+    expect(read.get('Q220289')?.built).toBeUndefined();
+    expect(read.get('Q184429')?.built).toBeUndefined();
   });
 
   it('reads the ends and gaps of a designation\'s item as on any place, with no beginning', async () => {
@@ -242,7 +252,7 @@ describe('the live service reads a designation as the subset does (#2850)', () =
     return [{ e: e(qid), known: lit('10') }, ...classes, ...designations, ...makers, ...dated];
   }
 
-  it('answers every named place as the subset does, asking the built structures of the designations\' classes alone', async () => {
+  it('answers every named place as the subset does, asking once which of their classes are a built structure\'s', async () => {
     const sparql = vi.fn(async (query: string, options?: { kind?: string }) => {
       if (options?.kind !== 'classes') return [...NAMED, ...NAMED_2855].flatMap(rowsOf);
       const under = /VALUES \?c \{([^}]*)\}/.exec(query);

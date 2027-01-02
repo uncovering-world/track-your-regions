@@ -122,6 +122,6 @@ describe('a museum\'s item reports its founding, and a building keeps its own be
   it('reads the Guggenheim as founded in 1937, and an institution that states no beginning with no founding', async () => {
     const read = await readLifetimes(subsetOnlyDoor(), keyed(['Q201469', 'Q100000021']));
     expect(read.get('Q201469')?.place.founded).toEqual([open(on(1937, { property: 'P571' }))]);
-    expect(read.get('Q100000021')).toEqual({ place: {} });
+    expect(read.get('Q100000021')?.place).toEqual({});
   });
 });
