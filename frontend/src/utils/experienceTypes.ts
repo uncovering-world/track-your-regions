@@ -101,7 +101,7 @@ const SQUARES: TypeVocabulary = {
 
 const FAMOUS_PEOPLES_PLACES: TypeVocabulary = {
   options: FAMOUS_PEOPLES_PLACES_TYPES,
-  what: 'What happened there in a famous person’s life: they were born, lived, studied, worked or died there. A place where two of these happened is found under both.',
+  what: 'What happened there in a famous person’s life: they were born, lived, studied, worked, were held prisoner or died there. A place where two of these happened is found under both.',
   whenItChanges: 'The inscription was read again, or a curator corrected what the person did there. The place is the same, and the filter chips it answers to change.',
 };
 
@@ -231,6 +231,7 @@ const IRREGULAR: Record<string, [string, string]> = {
   installation: ['installation or work of land art', 'installations and works of land art'],
   'lock-flight': ['flight of locks', 'flights of locks'],
   'place-of-study': ['place of study', 'places of study'],
+  'place-of-imprisonment': ['place of imprisonment', 'places of imprisonment'],
   'place-of-death': ['place of death', 'places of death'],
   'observation-deck': ['skyscraper with an observation deck', 'skyscrapers with an observation deck'],
 };

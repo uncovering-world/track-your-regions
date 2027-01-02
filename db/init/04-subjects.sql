@@ -86,7 +86,7 @@ ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_description_c
 -- What the inscription of a famous person's marker, the article of their house or their own statement
 -- says they did there (ADR-0279, ADR-0293), a list of
 -- LIFE_ACTS of @tyr/shared/commemorates in the order of a life: {lived,worked,died} on Elin Pelin's
--- stele in Sofia. Empty where the inscription says none of the five: J. R. R. Tolkien's in Oxford.
+-- stele in Sofia, {held} for Nelson Mandela at Pollsmoor Prison (#3910). Empty where the inscription says none of them: J. R. R. Tolkien's in Oxford.
 -- At a marker with no words a photo beside it says it: {lived} on Albert Einstein's in Berlin (ADR-0294).
 -- NULL on every other subject and on a place whose acts no run has read yet. The runs of sources 14
 -- and 15 write them with the line and leave the ones the place holds where no answer came; a curator who
@@ -97,7 +97,7 @@ ALTER TABLE experience_subjects ADD COLUMN IF NOT EXISTS acts varchar(8)[];
 ALTER TABLE experience_subjects ADD COLUMN IF NOT EXISTS near boolean;
 ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_acts_check;
 ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_acts_check
-    CHECK (acts <@ ARRAY['born', 'lived', 'studied', 'worked', 'died']::varchar[]);
+    CHECK (acts <@ ARRAY['born', 'lived', 'studied', 'worked', 'held', 'died']::varchar[]);
 ALTER TABLE experience_subjects DROP CONSTRAINT IF EXISTS experience_subjects_acts_read;
 ALTER TABLE experience_subjects ADD CONSTRAINT experience_subjects_acts_read
     CHECK ((acts IS NULL) = (near IS NULL) AND NOT (near AND acts = '{}')

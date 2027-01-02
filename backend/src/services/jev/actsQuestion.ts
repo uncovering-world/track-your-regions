@@ -16,7 +16,7 @@
  * digits alone (`yearsWritten`), are offered as options.
  */
 
-import { LIFE_ACTS, type LifeAct } from '@tyr/shared/commemorates';
+import { ASKED_ACTS, type AskedAct } from '@tyr/shared/commemorates';
 import type { JevChoiceAsked, JevChoiceOutcome } from './jevClient.js';
 import { sentInscription } from './lifeQuestion.js';
 
@@ -31,7 +31,7 @@ const INTRO = 'A small marker carries this inscription about the person. The pla
 /** One yes/no question, after the words that say what is being read. */
 export const yesOrNo = (intro: string, ask: string, yes: string, no: string): JevChoiceAsked => ({ instructions: intro + ask, criteria: { yes, no } });
 
-const QUESTIONS: Readonly<Record<LifeAct | 'near', JevChoiceAsked>> = {
+const QUESTIONS: Readonly<Record<AskedAct | 'near', JevChoiceAsked>> = {
   born: yesOrNo(
     INTRO,
     'Does the inscription say the person was born at this place?',
@@ -130,7 +130,7 @@ export function actsQuestion(name: string, inscription: string): ActsAsk {
  * each null where it is not said or not surely enough.
  */
 export interface ActsReading {
-  acts: LifeAct[];
+  acts: AskedAct[];
   near: boolean;
   fromYear: number | null;
   untilYear: number | null;
@@ -142,7 +142,7 @@ export interface ActsReading {
  * marker in Saint Petersburg names his birth in Votkinsk too. Two that run
  * backwards are none.
  */
-export function yearsOf(acts: readonly LifeAct[], from: number | null, until: number | null): Pick<ActsReading, 'fromYear' | 'untilYear'> {
+export function yearsOf(acts: readonly AskedAct[], from: number | null, until: number | null): Pick<ActsReading, 'fromYear' | 'untilYear'> {
   const only = acts.length === 1 ? acts[0] : null;
   if (from !== null && until !== null && from > until) return { fromYear: null, untilYear: null };
   return { fromYear: only === 'died' ? null : from, untilYear: only === 'born' ? null : until };
@@ -160,6 +160,6 @@ export function actsOf(questions: Readonly<Record<string, unknown>>, answers: Re
     const said = sure.get(key) ?? NO_YEAR;
     return said === NO_YEAR ? null : Number(said);
   };
-  const acts = LIFE_ACTS.filter(act => sure.get(act) === 'yes');
+  const acts = ASKED_ACTS.filter(act => sure.get(act) === 'yes');
   return { acts, near: sure.get('near') === 'yes', ...yearsOf(acts, year('from'), year('until')) };
 }

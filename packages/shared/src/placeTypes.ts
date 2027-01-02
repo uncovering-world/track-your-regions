@@ -153,6 +153,7 @@ export const FAMOUS_PEOPLES_PLACES_TYPES = [
   { value: 'residence', label: 'Residence', act: 'lived' },
   { value: 'place-of-study', label: 'Place of study', act: 'studied' },
   { value: 'workplace', label: 'Workplace', act: 'worked' },
+  { value: 'place-of-imprisonment', label: 'Place of imprisonment', act: 'held' },
   { value: 'place-of-death', label: 'Place of death', act: 'died' },
 ] as const satisfies readonly LifeTypeEntry[];
 

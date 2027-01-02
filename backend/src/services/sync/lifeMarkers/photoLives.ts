@@ -18,7 +18,7 @@
  * Pure: `photoStore.ts` brings the photos and `personNames.ts` the names.
  */
 
-import { LIFE_ACTS, type LifeAct } from '@tyr/shared/commemorates';
+import { ASKED_ACTS, type AskedAct } from '@tyr/shared/commemorates';
 import { commonsPictureUrl } from '@tyr/shared/pictures';
 import { isCommonsPictureUrl } from '../../../types/urlSafety.js';
 import type { ListedPerson } from '../../famousPeople/people.js';
@@ -28,7 +28,7 @@ import type { NearPhoto } from './photoStore.js';
 export interface PhotoLife {
   person: ListedPerson;
   /** In the order of a life; never empty. */
-  acts: LifeAct[];
+  acts: AskedAct[];
 }
 
 /** What a marker's photos say, where they say anything. */
@@ -51,9 +51,9 @@ const withoutNote = (text: string): string => (text.endsWith(')') && text.includ
 const HERE_CATEGORY = /\bhere-([a-z-]+) plaques\b/i;
 
 /** What a category of commemorative plaques says was done where they hang: "Here-was-born plaques in Prague" is born. */
-export function actsFiledAs(category: string): LifeAct[] {
+export function actsFiledAs(category: string): AskedAct[] {
   const said = new Set(HERE_CATEGORY.exec(category)?.[1].toLowerCase().split('-'));
-  return LIFE_ACTS.filter(act => said.has(act));
+  return ASKED_ACTS.filter(act => said.has(act));
 }
 
 /** What makes a name beside it a street's: "Irakli Abashidze Street", "Rue Jean Calvin". */
@@ -88,18 +88,18 @@ export function namesInFull({ file, categories }: Pick<NearPhoto, 'file' | 'cate
 }
 
 /** The acts once each, in the order of a life. */
-const joined = (acts: readonly LifeAct[]): LifeAct[] => LIFE_ACTS.filter(act => acts.includes(act));
+const joined = (acts: readonly AskedAct[]): AskedAct[] => ASKED_ACTS.filter(act => acts.includes(act));
 
 /** What may stand between a name and an act, or between two acts: "was born", "lived and worked here". */
 const BETWEEN_ACTS: ReadonlySet<string> = new Set(['was', 'and']);
 
 /** The acts the words right after a name say, up to the first word that is neither an act nor between two. */
-function actsRightAfter(words: string): LifeAct[] {
+function actsRightAfter(words: string): AskedAct[] {
   const said = words.split(' ');
-  const end = said.findIndex(word => !LIFE_ACTS.some(act => act === word) && !BETWEEN_ACTS.has(word));
+  const end = said.findIndex(word => !ASKED_ACTS.some(act => act === word) && !BETWEEN_ACTS.has(word));
   const phrase = end === -1 ? said : said.slice(0, end);
   // "Lived near here" speaks of a house that is not this one.
-  return said[phrase.length] === 'near' ? [] : LIFE_ACTS.filter(act => phrase.includes(act));
+  return said[phrase.length] === 'near' ? [] : ASKED_ACTS.filter(act => phrase.includes(act));
 }
 
 /**
@@ -107,7 +107,7 @@ function actsRightAfter(words: string): LifeAct[] {
  * they did: "In this house Apolinario Mabini died on 13 May 1903 historical
  * marker" is died. A name of one word counts only where the category begins with it.
  */
-export function actsSaidOf(category: string, names: readonly string[]): LifeAct[] {
+export function actsSaidOf(category: string, names: readonly string[]): AskedAct[] {
   const text = ` ${wordsOf(category)} `;
   return joined(names.map(name => wordsOf(withoutNote(name))).filter(name => name !== '').flatMap((name) => {
     const at = text.indexOf(` ${name} `);

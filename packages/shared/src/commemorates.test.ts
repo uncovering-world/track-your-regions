@@ -247,6 +247,8 @@ describe("a famous person's place inside a sentence (ADR-0289)", () => {
     ['Arthur Wellesley, 1st Duke of Wellington: born here', 'the place where Arthur Wellesley, 1st Duke of Wellington was born'],
     ['A: born here; B: lived here', 'the place where A was born and B lived'],
     ['A: born here; B: lived here; C: died here', 'the place where A was born, B lived and C died'],
+    ['Nelson Mandela: held here', 'the place where Nelson Mandela was held'],
+    ['A and B: born, lived, held and died here', 'the place where A and B were born, lived, were held and died'],
     ['Alfred Hitchcock: born near here', 'the place near where Alfred Hitchcock was born'],
     ['A: born near here; B: lived near here', 'the place near where A was born and B lived'],
     ['A: born here; B: lived near here', 'the place where A was born and near where B lived'],

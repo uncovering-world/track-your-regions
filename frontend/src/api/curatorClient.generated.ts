@@ -193,6 +193,7 @@ export const EditExperienceBodyCommemoratesItemActsItem = {
   lived: 'lived',
   studied: 'studied',
   worked: 'worked',
+  held: 'held',
   died: 'died',
 } as const;
 
@@ -207,7 +208,7 @@ export type EditExperienceBodyCommemoratesItem = {
   articleUrl: string | null;
   description?: string;
   role?: string;
-  /** @maxItems 5 */
+  /** @maxItems 6 */
   acts?: EditExperienceBodyCommemoratesItemActsItem[];
   near?: boolean;
   /**
@@ -8889,6 +8890,7 @@ export const HeldPeriodAnswerBodyUsesAddedItemWhat = {
   residence: 'residence',
   'place-of-study': 'place-of-study',
   workplace: 'workplace',
+  'place-of-imprisonment': 'place-of-imprisonment',
   'place-of-death': 'place-of-death',
 } as const;
 

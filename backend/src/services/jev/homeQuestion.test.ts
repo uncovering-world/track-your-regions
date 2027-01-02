@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LIFE_ACTS } from '@tyr/shared/commemorates';
+import { ASKED_ACTS } from '@tyr/shared/commemorates';
 import { DRAWS_AT, homeActsOf, homeActsQuestion, LIKELY_ACT_AT, namesakeOf, NAMESAKE_AT } from './homeActsQuestion.js';
 import { articleKey, FURTHER_CHARS, homeQuestions, homeReadingOf, OPENING_CHARS, sentText } from './homeQuestion.js';
 
@@ -66,7 +66,7 @@ describe('what Jev is asked of a house\'s article (ADR-0293)', () => {
     expect(Object.keys(questions)).toEqual(['born', 'lived', 'studied', 'worked', 'died', 'knownFor', 'comesFor']);
     expect(JSON.stringify(questions)).not.toMatch(/Morris/);
     const draws = (deeds: number, person: number) => homeActsOf(questions, {
-      ...Object.fromEntries(LIFE_ACTS.map(act => [act, { choice: 'no', confidence: 0.9, probabilities: {} }])),
+      ...Object.fromEntries(ASKED_ACTS.map(act => [act, { choice: 'no', confidence: 0.9, probabilities: {} }])),
       knownFor: { choice: 'deeds', confidence: 0.9, probabilities: { deeds, station: 1 - deeds } },
       comesFor: { choice: 'person', confidence: 0.9, probabilities: { person, place: 1 - person } },
     })?.draws;
@@ -76,7 +76,7 @@ describe('what Jev is asked of a house\'s article (ADR-0293)', () => {
   });
 
   it('takes the likeliest act where none is said surely enough, and none where all are unlikely (ADR-0327)', () => {
-    const read = (yes: Record<string, number>) => homeActsOf(yes, Object.fromEntries([...LIFE_ACTS, 'from', 'until'].map((key) => {
+    const read = (yes: Record<string, number>) => homeActsOf(yes, Object.fromEntries([...ASKED_ACTS, 'from', 'until'].map((key) => {
       if (key === 'from' || key === 'until') return [key, { choice: '1890', confidence: 0.9, probabilities: {} }];
       const likely = yes[key] ?? 0;
       return [key, { choice: likely > 0.5 ? 'yes' : 'no', confidence: Math.abs(2 * likely - 1), probabilities: { yes: likely, no: 1 - likely } }];

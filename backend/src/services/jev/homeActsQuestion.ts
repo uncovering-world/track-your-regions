@@ -25,7 +25,7 @@
  * Of the article only the years it writes are offered as options.
  */
 
-import { LIFE_ACTS, type LifeAct } from '@tyr/shared/commemorates';
+import { ASKED_ACTS, type AskedAct } from '@tyr/shared/commemorates';
 import { actsOf, NO_YEAR, yearsOf, yearsWritten, yesOrNo, type ActsAsk, type ActsReading } from './actsQuestion.js';
 import type { ReadArticle } from './homeQuestion.js';
 import type { JevChoiceAsked, JevChoiceOutcome } from './jevClient.js';
@@ -54,7 +54,7 @@ export const DRAWS_AT = 0.5;
 
 const INTRO = 'This is the text of an encyclopedia article about a house, a museum or a site. The place is that very building or site. Read it in its own language. ';
 
-const QUESTIONS: Readonly<Record<LifeAct, JevChoiceAsked>> = {
+const QUESTIONS: Readonly<Record<AskedAct, JevChoiceAsked>> = {
   born: yesOrNo(
     INTRO,
     'Does the text say the person was born at this place?',
@@ -172,8 +172,8 @@ function drawsOf(answers: Readonly<Record<string, JevChoiceOutcome>>): boolean |
 }
 
 /** The likeliest of the acts by their answers, where it is likely enough; none where it is not. */
-function likelyAct(answers: Readonly<Record<string, JevChoiceOutcome>>): LifeAct[] {
-  const said = LIFE_ACTS.map((act) => {
+function likelyAct(answers: Readonly<Record<string, JevChoiceOutcome>>): AskedAct[] {
+  const said = ASKED_ACTS.map((act) => {
     const answer = answers[act];
     return { act, yes: !answer || 'refused' in answer ? 0 : answer.probabilities.yes ?? 0 };
   });

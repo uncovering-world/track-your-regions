@@ -4,7 +4,7 @@
  * the preview of 2026-12-24; the openings are cut short.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { LifeAct } from '@tyr/shared/commemorates';
+import type { AskedAct } from '@tyr/shared/commemorates';
 import type { ListedPerson } from '../../famousPeople/people.js';
 import { askJevChoices, JEV_MODEL, jevConfigured, type JevChoiceAsked } from '../../jev/jevClient.js';
 import { runSpend, type RunSpend } from '../../jev/jevSpend.js';
@@ -19,6 +19,8 @@ vi.mock('../../jev/jevClient.js', async importOriginal => ({
 }));
 vi.mock('../../../db/index.js', () => ({ pool: {} }));
 
+/** What a biography says of a place; nothing here reads it. */
+const PASSAGES = { place: 'A house', text: 'They lived there.' };
 const [PRINCE, WILLIAM_IV, GAGARIN, VICTORIA, FREDERICK_WILLIAM_IV] = ['Q7542', 'Q130822', 'Q7327', 'Q9439', 'Q57180'];
 const LISTED = new Map<string, ListedPerson>([
   [PRINCE, { wikidata: PRINCE, name: 'Prince', list: 'world' }],
@@ -43,7 +45,7 @@ type Name = keyof typeof ARTICLES;
 const NAMESAKES: Array<[string, string]> = [['Prince', 'Kensington Palace'], ['William IV', 'Sanssouci']];
 
 const place = (item: Name, more: Partial<HomePlace> = {}): HomePlace => ({
-  item, titles: Object.fromEntries(['enwiki', 'dewiki', 'frwiki'].map(wiki => [wiki, ARTICLES[item].place])), tomb: false, museum: false, statements: [], ...more,
+  item, titles: Object.fromEntries(['enwiki', 'dewiki', 'frwiki'].map(wiki => [wiki, ARTICLES[item].place])), tomb: false, museum: false, confines: false, statements: [], ...more,
 });
 const says = (item: Name, ...people: Array<[person: string, name: string]>): [string, ArticleLives] =>
   [item, people.map(([person, name]) => ({ person, name, article: ARTICLES[item] }))];
@@ -55,6 +57,7 @@ const store: HomeReadingStore = {
   keptActs: async () => kept.flatMap(({ person, key, reading }) => (reading ? [{ person, key, reading }] : [])),
   keepActs: async (row) => { kept.push(row); },
   keptBiographies: async () => [], keepBiography: async () => undefined,
+  keptCaptivity: async () => [], keepCaptivity: async () => undefined,
 };
 const describedBy = (words: Record<string, string>) => vi.fn(async (people: readonly string[]) =>
   new Map(people.map((person): [string, WhoTheyWere] => [person, { articleUrl: null, description: words[person] ?? null }])));
@@ -125,7 +128,7 @@ describe('a namesake at a house (ADR-0317)', () => {
   });
 
   it('keeps whoever their own biography brings there, though the house\'s article means another or was not read (ADR-0336)', async () => {
-    const told = { biographies: { lives: [{ person: WILLIAM_IV, acts: ['lived' as const] }], unread: false } };
+    const told = { biographies: { lives: [{ person: WILLIAM_IV, acts: ['lived' as const], passages: PASSAGES }], unread: false } };
     const read = [says('Sanssouci', [WILLIAM_IV, 'William IV'])];
     expect(await choose([place('Sanssouci', told)], read)).toMatchObject({ whose: { Sanssouci: ['William IV'] }, namesakes: 1 });
     kept.length = 0;
@@ -159,7 +162,7 @@ describe('a namesake at a house (ADR-0317)', () => {
 });
 
 describe('somebody there for a post alone', () => {
-  const at = (name: string, acts: LifeAct[], description: string | null, title: string, more: { list?: 'local'; likely?: boolean } = {}) =>
+  const at = (name: string, acts: AskedAct[], description: string | null, title: string, more: { list?: 'local'; likely?: boolean } = {}) =>
     byTheirPost({ name, list: more.list ?? null }, { acts, likely: more.likely ?? false }, description, [title]);
 
   it('is a museum\'s director, and a governor in the mansion', () => {
@@ -223,7 +226,7 @@ describe('a house nobody of a list is at (ADR-0328)', () => {
 
   it('keeps those who draw a traveller beside a listed person whom their biography alone brings there', async () => {
     vi.mocked(askJevChoices).mockImplementation(answering(0.9, ['A Duke']));
-    const biographies = { lives: [{ person: GAGARIN, acts: ['worked' as const] }], unread: false };
+    const biographies = { lives: [{ person: GAGARIN, acts: ['worked' as const], passages: PASSAGES }], unread: false };
     const told = [place('Sanssouci', { biographies }), place('Clarence', { biographies })];
     expect(await choose(told, [says('Sanssouci', DUKE, MORRIS), says('Clarence', DUKE)]))
       .toMatchObject({ whose: { Sanssouci: ['Yuri Gagarin', 'William Morris'], Clarence: ['Yuri Gagarin'] }, undrawn: 0 });

@@ -17,7 +17,7 @@
  * so both are the questions' state and never their instructions or their options.
  */
 
-import { LIFE_ACTS, type LifeAct } from '@tyr/shared/commemorates';
+import { ASKED_ACTS, type AskedAct } from '@tyr/shared/commemorates';
 import { yesOrNo } from './actsQuestion.js';
 import type { ReadArticle } from './homeQuestion.js';
 import type { JevChoiceAsked, JevChoiceOutcome } from './jevClient.js';
@@ -35,7 +35,7 @@ export const TOLD_AT = 0.6;
 const INTRO = 'These are passages of an encyclopedia article about the person, each with the heading it stands under. The place is the building or site named between >>> and <<<. Where the name between the signs belongs to another place than the one described in place, nothing in the passage is about this place. Say only what the passage tells of the person at that very place. Read it in its own language. ';
 
 /** In the order they were asked in. */
-const QUESTIONS: Readonly<Record<'same' | 'tie' | LifeAct, JevChoiceAsked>> = {
+const QUESTIONS: Readonly<Record<'same' | 'tie' | AskedAct, JevChoiceAsked>> = {
   same: {
     instructions: 'The place is described by its name, its kind and its country. The passages name a place between >>> and <<<. Is it this very place?',
     criteria: {
@@ -94,7 +94,7 @@ export interface BiographyReading {
   /** Whether it is a place of their life (ADR-0336 decision 6). */
   life: boolean;
   /** The acts told, in the order of a life; `studied` alone makes no place of a life. */
-  acts: LifeAct[];
+  acts: AskedAct[];
 }
 
 /** The reading of the answers, kept or new, or null where any is missing or was refused: that is no no. */
@@ -105,7 +105,7 @@ export function biographyReadingOf(answers: Readonly<Record<string, JevChoiceOut
     return !answer || 'refused' in answer || Object.keys(answer.probabilities).length === 0 ? null : answer.probabilities[option] ?? 0;
   };
   const [same, tie] = [likelihood('same', 'yes'), likelihood('tie', 'life')];
-  const told = LIFE_ACTS.map(act => ({ act, yes: likelihood(act, 'yes') }));
+  const told = ASKED_ACTS.map(act => ({ act, yes: likelihood(act, 'yes') }));
   if (same === null || tie === null || told.some(({ yes }) => yes === null)) return null;
   const acts = told.flatMap(({ act, yes }) => (yes !== null && yes >= TOLD_AT ? [act] : []));
   return { life: same >= SAME_AT && tie >= LIFE_AT && acts.some(act => act !== 'studied'), acts };
