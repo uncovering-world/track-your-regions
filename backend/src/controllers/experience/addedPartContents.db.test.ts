@@ -5,11 +5,16 @@ vi.mock('../../services/dumps/wikidata/subsetTables.js', async (importOriginal) 
   heldSubset: vi.fn(async () => true),
 }));
 vi.mock('../../services/sync/commonsCredits.js', () => ({ creditsForRun: vi.fn() }));
+vi.mock('../../services/sync/articleYears/reading.js', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../../services/sync/articleYears/reading.js')>();
+  return { ...real, withArticleYears: vi.fn(real.withArticleYears) };
+});
 
 import { pool } from '../../db/index.js';
 import { answerSeriesQuestionRoute } from './seriesAnswers.js';
 import { getSeriesCandidates } from './seriesAdditions.js';
 import { heldSubset } from '../../services/dumps/wikidata/subsetTables.js';
+import { withArticleYears } from '../../services/sync/articleYears/reading.js';
 import { fillAddedParts } from '../../services/sync/addedPartContents.js';
 import { creditsForRun } from '../../services/sync/commonsCredits.js';
 import { askSeriesQuestions } from '../../services/sync/seriesCandidates.js';
@@ -107,6 +112,18 @@ afterAll(async () => {
 });
 
 describe('what a place added with a group shows (#3737)', () => {
+  it('stands since the year its article says it was finished (#3477)', async () => {
+    vi.mocked(withArticleYears).mockImplementationOnce(async (views) => ({
+      tally: null,
+      views: new Map([...views].map(([item, view]) => [item, { ...view, place: { ...view.place, stood: view.place.stood?.map(period => ({
+        ...period, from: { ...period.from!, year: 1955, property: null, statement: null, article: { url: 'https://en.wikipedia.org/wiki/Hilton', revision: 7 } },
+      })) } }])),
+    }));
+    expect(await fillAddedParts(progress)).toMatchObject({ changed: 1, failed: 0 });
+    expect(vi.mocked(withArticleYears).mock.calls[0][1](HILTON)).toBe(HILTON);
+    expect((await shown()).stood).toEqual([[1955, false]]);
+  });
+
   it('shows what its item states after a run, takes no kind, and is not written again', async () => {
     expect(await shown()).toEqual({ picture: null, author: null, subtitle: null, article: null, website: null, stood: null });
     expect(await fillAddedParts(progress)).toMatchObject({ changed: 1, failed: 0 });

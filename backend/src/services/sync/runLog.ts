@@ -13,7 +13,7 @@ import { sentenceFor } from '../../api/readerFacingError.js';
 import { recordSyncChanges, type ChangeRecord } from './changeRecorder.js';
 import { CHANGESET_LOST_MARKER } from './syncLogMarkers.js';
 import type { SyncServiceConfig } from './syncContract.js';
-import type { SyncProgress, RunVerdict, ErrorDetail, PinTally, VisitQuestionTally, KeptGatherNote, LifeHomesTally, PartYearsTally, LifeMarkersTally, AddressTally, LineCheckTally, PlacePhotosTally, TimeProposalTally } from './types.js';
+import type { SyncProgress, RunVerdict, ErrorDetail, PinTally, VisitQuestionTally, KeptGatherNote, LifeHomesTally, PartYearsTally, LifeMarkersTally, AddressTally, ArticleYearsTally, LineCheckTally, PlacePhotosTally, TimeProposalTally } from './types.js';
 
 /**
  * Persist the per-object changeset, or leave a marker saying it was lost.
@@ -142,6 +142,7 @@ export function completionMessage(
     + lifeMarkersSentence(progress.lifeMarkers)
     + lifeHomesSentence(progress.lifeHomes)
     + partYearsSentence(progress.partYears)
+    + articleYearsSentence(progress.articleYears)
     + lineChecksSentence(progress.lineChecks)
     + (progress.alone ? '; run alone, from the pass\'s whole gather: the pass\'s other kinds did not run' : '')
     + keptGatherSentence(progress.keptGather)
@@ -368,8 +369,8 @@ export function lifeHomesSentence(tally: LifeHomesTally | undefined): string {
   return `${read}${biographiesSentence(tally.biographies, why)}${unknown}${namesakes}${posts}${undrawn}${studiedSentence(tally.studied)}${standing}${alone}${waiting}${noArticle}${acts}${addresses}${jevCostSentence(tally)}${placePhotosSentence(tally.photos)}`;
 }
 
-/** Why the parts of some extended sites were left unread. */
-const PARTS_UNREAD_AS: Readonly<Record<NonNullable<PartYearsTally['why']>, string>> = {
+/** Why some articles a run reads were left unread, those on extended sites or on when a place was finished. */
+const ARTICLES_UNREAD_AS: Readonly<Record<NonNullable<PartYearsTally['why']>, string>> = {
   ...UNREAD_AS,
   articles: 'Wikipedia did not give their articles',
   requests: 'this run asked Wikipedia as often as it may',
@@ -391,8 +392,18 @@ export function partYearsSentence(tally: PartYearsTally | undefined): string {
   const unknown = tally.parts - tally.known;
   const known = `. Parts of extended sites: ${tally.known} of ${tally.parts} with the year they joined the List`;
   if (unknown === 0) return known + unwritten;
-  const left = tally.unread > 0 && tally.why ? `. Left for the next run, as ${PARTS_UNREAD_AS[tally.why]}: ${tally.unread}` : '';
+  const left = tally.unread > 0 && tally.why ? `. Left for the next run, as ${ARTICLES_UNREAD_AS[tally.why]}: ${tally.unread}` : '';
   return `${known}, ${unknown} not known${left}${unwritten}`;
+}
+
+/**
+ * The places whose Wikipedia article a run could not read for the year they
+ * were finished (ADR-0362), for its closing line; nothing where it read them all.
+ */
+export function articleYearsSentence(tally: ArticleYearsTally | undefined): string {
+  if (!tally?.why || tally.unread === 0) return '';
+  return `. Places whose Wikipedia article was not read for the year they were finished, as ${ARTICLES_UNREAD_AS[tally.why]}: `
+    + `${tally.unread} of ${tally.places}. They keep their dates, and the next run reads the articles`;
 }
 
 export async function recordSyncFailure(

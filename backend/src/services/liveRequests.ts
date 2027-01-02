@@ -78,6 +78,27 @@ export async function leavingLiveRequests<T>(left: () => number, work: () => Pro
   }
 }
 
+/**
+ * Do `work` with `most` requests of its own beside the run's share, which
+ * stays as it was for every other reading (#3477, ADR-0362): a source states
+ * its share for what it reads, and this is read by every source.
+ */
+export async function withLiveRequestsOfItsOwn<T>(most: number, work: () => Promise<T>): Promise<T> {
+  const tally = running.getStore();
+  if (!tally) return work();
+  const { share, left, refused, spent } = tally;
+  tally.share = spent + most;
+  tally.left = () => 0;
+  try {
+    return await work();
+  } finally {
+    // The run's own share is what it was, beside what the work spent of its own.
+    tally.share = share + tally.spent - spent;
+    tally.left = left;
+    tally.refused = refused;
+  }
+}
+
 /** Count one request that is about to leave. */
 export function countLiveRequest(url: string | URL): void {
   const tally = running.getStore();

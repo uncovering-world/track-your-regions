@@ -44,10 +44,13 @@ import { passOf } from './passes.js';
 import { countingLiveRequests, liveRequestsOfRun, logLiveRequests } from '../liveRequests.js';
 import { countingPaidQuestions, paidQuestionsOfRun } from '../ai/paidQuestions.js';
 import type { LifetimeView } from './lifetimeWrites.js';
+import { articleYearsRun } from './articleYears/run.js';
+import { withArticleYears } from './articleYears/reading.js';
 import { readLifetimes } from './places/lifetime.js';
 import { followCuratorWorks } from './museum/curatorWorks.js';
 import { ruinsTaggedInLayer } from './osm/ruinsTagged.js';
 import { wikidataReadDay, wikidataRunDoor } from './subset/runDoor.js';
+import type { SparqlFn } from './wikidataQueries.js';
 import { SPARQL_WAIT_BUDGET_MS, WaitBudget, wikidataDoor } from './wikidataUtils.js';
 
 // =============================================================================
@@ -99,6 +102,15 @@ const doorFor = <T>(config: SyncServiceConfig<T>, progress: SyncProgress) => wik
   return (query) => door(query);
 });
 
+/** The views with the years the places' articles say they were finished (#3477, ADR-0362), and what was left unread on the run's progress. */
+async function withYearsOfArticles(
+  views: ReadonlyMap<string, LifetimeView>, items: ReadonlyMap<string, string>, sparql: SparqlFn, progress: SyncProgress,
+): Promise<ReadonlyMap<string, LifetimeView>> {
+  const read = await withArticleYears(views, (key) => items.get(key), articleYearsRun(sparql, progress));
+  if (read.tally) progress.articleYears = read.tally;
+  return read.views;
+}
+
 /**
  * Each item's place's lifetime as the source sees it (#1719), read through the
  * source's own door to Wikidata, the subset or the live service, in one pass
@@ -119,7 +131,8 @@ async function runLifetimes<T>(config: SyncServiceConfig<T>, items: T[], progres
   try {
     progress.statusMessage = 'Reading when each place began and ended...';
     const sparql = await doorFor(config, progress);
-    return new Map([...empty, ...await readLifetimes(sparql, asked, config.lifetimeReading, ruinsTaggedInLayer)]);
+    const views = await readLifetimes(sparql, asked, config.lifetimeReading, ruinsTaggedInLayer);
+    return new Map([...empty, ...await withYearsOfArticles(views, new Map(asked.map(({ key, qid }) => [key, qid])), sparql, progress)]);
   } catch (error) {
     console.error('%s Could not read the places\' lifetimes; their records keep what they hold:', config.logPrefix, error);
     return new Map();

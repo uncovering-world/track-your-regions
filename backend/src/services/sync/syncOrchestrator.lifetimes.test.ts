@@ -104,6 +104,17 @@ describe('the places\' lifetimes a run reads (#1719)', () => {
     expect([lifetimes?.get('1'), lifetimes?.get('2'), lifetimes?.has('3')]).toEqual([STOOD, { place: {} }, false]);
   });
 
+  it('reads the article of a built place for the year it was finished, and says on the run what it could not read (#3477)', async () => {
+    vi.mocked(readLifetimes).mockResolvedValue(new Map([['1', { ...STOOD, built: true }]]));
+    const processItem = vi.fn().mockResolvedValue(processed('unchanged'));
+    // No key for Jev here, so nothing is asked and the year an earlier run read stays.
+    vi.stubEnv('JEV_API_KEY', '');
+    await orchestrateSync(makeConfig({ processItem, lifetimeItem: (item) => (item.id === '1' ? 'Q80541' : null) }), 1);
+    vi.unstubAllEnvs();
+    expect((processItem.mock.calls[0][2] as SyncRunContext).lifetimes?.get('1')).toEqual({ ...STOOD, built: true, articleUnread: true });
+    expect(vi.mocked(processItem).mock.calls[0][1]).toMatchObject({ articleYears: { places: 1, unread: 1, why: 'not-configured' } });
+  });
+
   it('reads none for a source that names no item', async () => {
     await orchestrateSync(makeConfig(), 1);
     expect(readLifetimes).not.toHaveBeenCalled();

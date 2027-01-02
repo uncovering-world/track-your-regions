@@ -110,6 +110,8 @@ export interface SyncProgress {
   lifeHomes?: LifeHomesTally;
   /** What the World Heritage run knows of when each part of an extended site joined (ADR-0322), once it has read it. */
   partYears?: PartYearsTally;
+  /** The built places whose articles a run read for the year they were finished (ADR-0362), and those it could not, once it has. */
+  articleYears?: ArticleYearsTally;
   /**
    * The step the run is on, of how many, and how far through it (#1356), for
    * a run that reports through the shared shape: the component item finder
@@ -255,6 +257,16 @@ export interface LifeBiographiesTally {
   unread: number;
   /** What this run paid for the reading, in US dollars. */
   usd: number;
+}
+
+/** The places a run reads the finishing year of in their Wikipedia articles (#3477, ADR-0362). */
+export interface ArticleYearsTally {
+  /** The built places with an item, which may have an article. */
+  places: number;
+  /** Of them, those whose article was not read or asked about: they keep the year they have. */
+  unread: number;
+  /** Why; null where every one was read. */
+  why: PartYearsTally['why'];
 }
 
 /**

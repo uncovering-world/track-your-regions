@@ -31,6 +31,8 @@ import { CURATOR_SOURCE_ID, MEMBERSHIPS, STATEMENT_SOURCE_ID, membershipAdmitted
 import { writePartPlaceFields } from '../../db/partFieldsWriter.js';
 import { isStorableHttpUrl } from '../../types/urlSafety.js';
 import { heldSubset } from '../dumps/wikidata/subsetTables.js';
+import { withArticleYears } from './articleYears/reading.js';
+import { articleYearsRun } from './articleYears/run.js';
 import { chosenArticles, heldArticles } from './articleChoice.js';
 import { creditsForRun } from './commonsCredits.js';
 import { decide, type ContentDecision } from './componentContentWriter.js';
@@ -96,7 +98,9 @@ async function readItems(items: string[], progress: SyncProgress): Promise<Map<s
   const run = subsetRunner();
   const terms = await termsOf(kept, ['en']);
   const articles = await chosenArticles(run, kept, { heldOf: heldArticles });
-  const lifetimes = await readLifetimes(run.sparql, kept.map(item => ({ key: item, qid: item })));
+  const { views: lifetimes } = await withArticleYears(
+    await readLifetimes(run.sparql, kept.map(item => ({ key: item, qid: item }))), item => item, articleYearsRun(run.sparql, progress),
+  );
   const pictures = new Map(kept.map(item => [item, pictureOf(entities.get(item)!.entity.claims?.P18)]));
   const credits = await creditsForRun(pictures.values(), progress);
   const address = (url: string | null | undefined) => (url && isStorableHttpUrl(url) ? url : null);

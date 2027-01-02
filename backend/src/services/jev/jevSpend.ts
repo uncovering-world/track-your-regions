@@ -47,6 +47,7 @@ export const isSpent = ({ mostUsd, inputTokens }: RunSpend): boolean => usdOfTok
  * this list, so a new question's table is counted by the limit too.
  */
 export const JEV_ASKED_TABLES = [
+  'article_year_readings',
   'experience_component_item_suggestions',
   'experience_kind_suggestions',
   'experience_merge_suggestions',
