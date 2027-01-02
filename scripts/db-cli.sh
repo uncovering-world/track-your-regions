@@ -558,7 +558,7 @@ cmd_load_gadm() {
     echo -e "${BLUE}Step 2/2: Computing geometries for all GADM levels...${NC}"
     echo -e "${YELLOW}Merging child geometries into parents (countries, states...)${NC}"
     docker compose run --rm -T \
-        -e DB_NAME="$active" -e DB_HOST=db -e DB_PORT=5432 \
+        -e DB_NAME="$active" -e DB_HOST=db -e DB_PORT=5432 -e GEOMETRY_WORKERS="${GEOMETRY_WORKERS:-}" \
         db-loader python3 /app/db/precalculate-geometries.py
 
     if ! verify_gadm_load "$active" "$continent"; then

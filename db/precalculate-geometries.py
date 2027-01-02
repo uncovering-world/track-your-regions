@@ -271,6 +271,15 @@ def _merge_worker(division_ids, db_params):
     return results
 
 
+def workers_wanted():
+    """How many units are merged at once: GEOMETRY_WORKERS, 2 where it is not set.
+
+    A country's merge holds all its units at once, so the number sets the peak of
+    memory. Over GADM 4.1 two held 2.6 GB in the database, and eight passed 4 GB.
+    """
+    return max(1, int(os.environ.get("GEOMETRY_WORKERS") or 2))
+
+
 def _get_db_params():
     """Get DB connection params from environment."""
     return {
@@ -282,7 +291,7 @@ def _get_db_params():
     }
 
 
-def precalculate_all_geometries(conn, cursor, workers=8):
+def precalculate_all_geometries(conn, cursor, workers):
     """Pre-calculate merged geometries for all non-leaf administrative divisions.
 
     Processes depth levels bottom-up (deepest first). Within each level,
@@ -371,7 +380,7 @@ def _simplify_worker(parent_ids_chunk, db_params):
     return len(parent_ids_chunk), failed
 
 
-def run_coverage_simplification(conn, cursor, workers=8):
+def run_coverage_simplification(conn, cursor, workers):
     """Apply coverage-aware simplification to sibling divisions.
 
     Uses ST_CoverageSimplify (PostGIS 3.4+, GEOS 3.12+) to create gap-free simplified
@@ -501,7 +510,7 @@ def main():
     print("done.")
 
     try:
-        precalculate_all_geometries(conn, cursor)
+        precalculate_all_geometries(conn, cursor, workers_wanted())
         print_stats(cursor)
         print("\n✓ Pre-calculation complete!")
     except Exception as e:
