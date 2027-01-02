@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q194533}
+statements:
+  name: "National Museum, Poznań"
+  alias: [Muzeum Narodowe w Poznaniu]
+  shape: point
+  location: {lat: 52.40865, lon: 16.9289}
+  placed_in: Poland > Greater Poland Voivodeship > Poznań
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Museum,_Poznań"
+notes: |
+  In the gold for its plaster of The Thinker.

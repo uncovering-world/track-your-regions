@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: null
+statements:
+  name: "The Burghers of Calais, Seoul"
+  alias: [Les Bourgeois de Calais]
+  held_at: {value: leeum, from: "2025", source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais", note: "on view since the spring of 2025, after nine years out of sight; before that at Plateau, the Samsung gallery first called Rodin Gallery, which shut in 2016"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  work_type: sculpture
+  copy_of: {value: world/the-burghers-of-calais, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  made: {from: "1995", source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais", note: "the twelfth and last cast"}
+  commemorates:
+    - {value: Q676340, source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais", note: "the siege of 1347: six citizens gave the keys of the town to the King of England to end it"}
+  picture: {rule: "the whole group in a hall of Leeum or of Plateau, the six figures of the Seoul cast", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"
+  - "https://www.koreatimes.co.kr/lifestyle/arts-theater/20250101/jeong-seon-rodin-louise-bourgeois-mark-bradford-art-to-see-in-korea-in-2025"
+  - "https://www.leeumhoam.org/upload/exhibition/TS-MobileBrochure-EN-v2.pdf"
+  - "https://fr.wikipedia.org/wiki/Les_Bourgeois_de_Calais"
+  - "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais"
+unmodelled: []
+notes: |
+  Cast for the Samsung Foundation a hundred years after the first was unveiled in Calais.
+  Leeum's booklet for the show of Tino Sehgal from 3 March to 28 June 2026 lists it, 252 by 283 by 223 cm, as the first of the
+  works shown. No page read says whether it stayed on view after that.

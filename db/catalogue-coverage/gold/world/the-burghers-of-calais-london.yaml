@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q25338408}
+statements:
+  name: "The Burghers of Calais, London"
+  alias: [Les Bourgeois de Calais]
+  shape: point
+  location: {lat: 51.4975, lon: -0.1249}
+  placed_in: United Kingdom > England > London
+  stood: {from: "1914", source: "https://en.wikipedia.org/wiki/Victoria_Tower_Gardens", note: "set in the gardens in 1914 and unveiled on 19 July 1915; the French, German and Japanese articles give 1915"}
+  construction: {from: "1908", source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais", note: "the fourth cast, the last in Rodin's life; the British government bought it in 1911"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  part_of: {value: the-burghers-of-calais, role: copy, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  commemorates:
+    - {value: Q676340, source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais", note: "the siege of 1347: six citizens gave the keys of the town to the King of England to end it"}
+  access: {value: open, source: "https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens", note: "in the public gardens; the gates for walkers are open from 7am to 8:30pm by the page as read in January 2027"}
+  visible: something
+  picture: "Burghers of Calais London 50593.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"
+  - "https://en.wikipedia.org/wiki/Victoria_Tower_Gardens"
+  - "https://fr.wikipedia.org/wiki/Les_Bourgeois_de_Calais"
+  - "https://de.wikipedia.org/wiki/Die_Bürger_von_Calais"
+  - "https://ja.wikipedia.org/wiki/カレーの市民"
+  - "https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens"
+  - "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais"
+unmodelled: []
+notes: |
+  In Victoria Tower Gardens, beside the Houses of Parliament. In January 2016 the same gardens were chosen for a national memorial
+  to the Holocaust. The High Court quashed its planning permission in April 2022, and an Act of 22 January 2026 opened the way to
+  a new one.

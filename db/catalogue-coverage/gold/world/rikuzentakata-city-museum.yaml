@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q117068227}
+statements:
+  name: Rikuzentakata City Museum
+  alias: [陸前高田市立博物館]
+  shape: point
+  location: {lat: 39.015556, lon: 141.628056}
+  placed_in: Japan > Iwate Prefecture > Rikuzentakata
+kinds:
+  history-museums: {}
+sources:
+  - "https://ja.wikipedia.org/wiki/陸前高田市立博物館"
+  - "https://www.city.rikuzentakata.iwate.jp/soshiki/kyouikusoumuka/hakubutsukan/index.html"
+notes: |
+  In the gold for the cast of The Thinker it has on loan from Nagoya. A museum of the town's nature, history and culture. The
+  earthquake and wave of 11 March 2011 destroyed it, and it opened again in a new house in November 2022.

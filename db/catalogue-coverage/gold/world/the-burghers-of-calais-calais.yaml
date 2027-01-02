@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q29273401}
+statements:
+  name: "The Burghers of Calais, Calais"
+  alias: [Les Bourgeois de Calais]
+  shape: point
+  location: {lat: 50.95228, lon: 1.85353}
+  placed_in: France > Hauts-de-France > Calais
+  stood: {from: "1945", source: "https://de.wikipedia.org/wiki/Die_Bürger_von_Calais", note: "at its present place before the town hall; unveiled on 3 June 1895 on a plinth opposite the Jardin du Front Sud, before the Parc Richelieu, set low in 1924 when the plinth was taken away, and put in store in the Second World War"}
+  construction: {from: "1895", source: "https://de.wikipedia.org/wiki/Die_Bürger_von_Calais", note: "the first of the twelve casts; the model was ready in 1889, and the cast waited for want of money and over quarrels"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  part_of: {value: the-burghers-of-calais, role: copy, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  commemorates:
+    - {value: Q676340, source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais", note: "the siege of 1347: six citizens gave the keys of the town to the King of England to end it"}
+  depicts:
+    - {value: Q3061073, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais", note: "Eustache de Saint Pierre, the leader of the six"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais", note: "in the open before the town hall, seen at any time"}
+  visible: something
+  picture: "Statue bourgeois calais rodin.jpg"
+kinds:
+  public-art: {type: sculpture}
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"
+  - "https://de.wikipedia.org/wiki/Die_Bürger_von_Calais"
+  - "https://fr.wikipedia.org/wiki/Les_Bourgeois_de_Calais"
+  - "https://ja.wikipedia.org/wiki/カレーの市民"
+  - "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais"
+  - "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais-0"
+  - "https://fr.wikipedia.org/wiki/Calais"
+unmodelled: []
+notes: |
+  The first cast, and the one the town ordered. It was set on a stone plinth in front of a park, large by the English article and
+  of middle height by the German one, and stood low only after Rodin's death.
+  Pages disagree on the move to the town hall. The German article puts the group there since 1945; the English one says only that
+  it moved to the newly completed hall later, and the Japanese one, as the German, has the plinth in use until 1924. Another page
+  of the Musée Rodin and the French article on Calais have the group unveiled before the town hall in 1895 already.
+  No page of 2025 or later was read that shows it there.

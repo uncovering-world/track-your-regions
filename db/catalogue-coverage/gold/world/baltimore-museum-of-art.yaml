@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q377579}
+statements:
+  name: Baltimore Museum of Art
+  alias: [BMA]
+  shape: point
+  location: {lat: 39.326, lon: -76.6195}
+  placed_in: United States > Maryland > Baltimore
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Baltimore_Museum_of_Art"
+notes: |
+  In the gold for its cast of The Thinker.

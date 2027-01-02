@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q160236}
+statements:
+  name: Metropolitan Museum of Art
+  alias: [The Met]
+  shape: point
+  location: {lat: 40.77944, lon: -73.96333}
+  placed_in: United States > New York > New York City
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Metropolitan_Museum_of_Art"
+notes: |
+  In the gold for its cast of The Burghers of Calais and its plaster of The Thinker.

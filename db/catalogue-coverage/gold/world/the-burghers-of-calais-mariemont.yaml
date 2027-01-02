@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: "The Burghers of Calais, Mariemont"
+  alias: [Les Bourgeois de Calais]
+  shape: point
+  placed_in: Belgium > Wallonia > Morlanwelz
+  stood: {source: "https://www.dhnet.be/regions/centre/2026/12/29/sculpture-de-rodin-a-mariemont-pas-de-coup-de-pouce-wallon-pour-completer-le-lot-de-consolation-de-la-tombola-du-patrimoine-7TNJJDS2PNFI5PRGKKNJ566MVQ/", note: "in the open for more than a century; no page read gives the year it was set up"}
+  construction: {from: "1905", source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais", note: "the third cast"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  part_of: {value: the-burghers-of-calais, role: copy, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  commemorates:
+    - {value: Q676340, source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais", note: "the siege of 1347: six citizens gave the keys of the town to the King of England to end it"}
+  visible: something
+  address: "Chaussée de Mariemont 100, Morlanwelz"
+  picture: "Auguste Rodin - Les Bourgeois de Calais, parc de Mariemont.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"
+  - "https://www.dhnet.be/regions/centre/2026/12/29/sculpture-de-rodin-a-mariemont-pas-de-coup-de-pouce-wallon-pour-completer-le-lot-de-consolation-de-la-tombola-du-patrimoine-7TNJJDS2PNFI5PRGKKNJ566MVQ/"
+  - "https://www.info-lux.com/domaine-de-mariemont-morlanwelz/"
+  - "https://www.info-lux.com/bourgeois-de-calais-rodin-mariemont-tombola-du-patrimoine-vote/pays/belgique/wallonie/hainaut/morlanwelz/"
+  - "https://fr.wikipedia.org/wiki/Musée_royal_de_Mariemont"
+  - "https://fr.wikipedia.org/wiki/Les_Bourgeois_de_Calais"
+  - "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais"
+unmodelled:
+  - {fact: "classed as a Trésor of the Fédération Wallonie-Bruxelles", class: designation, missing: "no field for a listing outside World Heritage"}
+notes: |
+  In the park of the Domain of Mariemont, near its main gate and the Royal Museum. It is the only cast kept in Belgium, and Rodin
+  himself watched over its casting. Raoul Warocqué left it to the Belgian State with the rest of his collection.
+  Weather and corrosion have worn the bronze, and the looks on the faces may be lost. In the first Tombola du Patrimoine, a lottery
+  for heritage, it came second with 7,254 votes, 252 behind the winner; the museum got 15,000 euros, too little for the whole
+  repair, by a paper of 29 December 2026. No page read says that the repair has begun.
+  The English article still says that it is lent to the city of Mons. The papers of October and December 2026 have it in the park.
+  Whether a visitor may walk up to it in January 2027 is not known for sure: one travel page of 2026 calls the park free to enter, and
+  no second page was read.
+  No point is given: no page read has one. Wikidata's point for the museum is the museum's, and a picture of the group on Commons
+  carries a point about a kilometre away.

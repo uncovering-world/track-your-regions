@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q14912870}
+statements:
+  name: "Musée Rodin, Meudon"
+  alias: [Musée Rodin]
+  shape: point
+  location: {lat: 48.814833, lon: 2.251554}
+  placed_in: France > Île-de-France > Meudon
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.meudon.musee-rodin.fr/en"
+  - "https://fr.wikipedia.org/wiki/Musée_Rodin_de_Meudon"
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+notes: |
+  In the gold for the plaster of The Burghers of Calais in its Plaster Gallery and for the large plaster of The Thinker, which the
+  English list of the casts places here. Rodin's grave in its park, under the bronze Thinker, has a file.

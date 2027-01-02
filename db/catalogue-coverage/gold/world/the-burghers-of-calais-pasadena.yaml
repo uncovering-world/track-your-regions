@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: "The Burghers of Calais, Pasadena"
+  alias: [Les Bourgeois de Calais]
+  shape: point
+  location: {value: {lat: 34.146262, lon: -118.158717}, source: "https://commons.wikimedia.org/wiki/File:The_Burghers_of_Calais_(Norton_Simon_Museum).jpg", note: "the group's own point by the picture's page"}
+  placed_in: United States > California > Pasadena
+  stood: true
+  construction: {from: "1968", source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais", note: "the German article gives 1967, the Dutch one 1969"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  part_of: {value: the-burghers-of-calais, role: copy, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  commemorates:
+    - {value: Q676340, source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais", note: "the siege of 1347: six citizens gave the keys of the town to the King of England to end it"}
+  visible: something
+  picture: "The Burghers of Calais (Norton Simon Museum).jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"
+  - "https://fr.wikipedia.org/wiki/Les_Bourgeois_de_Calais"
+  - "https://de.wikipedia.org/wiki/Die_Bürger_von_Calais"
+  - "https://nl.wikipedia.org/wiki/De_Burgers_van_Calais"
+  - "https://en.wikipedia.org/wiki/Norton_Simon_Museum"
+  - "https://commons.wikimedia.org/wiki/File:The_Burghers_of_Calais_(Norton_Simon_Museum).jpg"
+  - "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais"
+unmodelled: []
+notes: |
+  Outside the Norton Simon Museum. No page read says since when, or whether it is reached without a ticket; the museum's own site
+  may not be read by programs, so no access is stated. No page of 2025 or later was read that shows it there.

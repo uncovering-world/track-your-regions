@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q1140507}
+statements:
+  name: Ny Carlsberg Glyptotek
+  alias: [Glyptoteket]
+  shape: point
+  location: {lat: 55.6725, lon: 12.57194}
+  placed_in: Denmark > Copenhagen
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ny_Carlsberg_Glyptotek"
+notes: |
+  In the gold for its cast of The Burghers of Calais. Its bronze of The Thinker, in the garden, has a file too.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: "The Burghers of Calais, Basel"
+  alias: [Les Bourgeois de Calais]
+  shape: point
+  location: {value: {lat: 47.554149, lon: 7.594074}, source: "https://commons.wikimedia.org/wiki/File:Les_bourgeois_de_Calais_d'A._Rodin_(Kunstmuseum,_Bâle)_(28598894943).jpg", note: "where a photograph of the group was taken, in the courtyard; no page read gives its own point"}
+  placed_in: Switzerland > Basel-Stadt > Basel
+  stood: {from: "1948", source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  construction: {from: "1942", until: "1943", source: "https://kunstmuseumbasel.ch/en/74", note: "the English, French and German articles give 1943"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+    - {value: Alexis Rudier, role: builder, source: "https://de.wikipedia.org/wiki/Kunstmuseum_Basel", note: "the foundry"}
+  part_of: {value: the-burghers-of-calais, role: copy, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  commemorates:
+    - {value: Q676340, source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais", note: "the siege of 1347: six citizens gave the keys of the town to the King of England to end it"}
+  access: {value: open, source: "https://www.european-traveler.com/?p=43772", note: "anyone may walk into the museum's courtyard to see it, for free, by a page of September 2025"}
+  visible: something
+  picture: "Les Bourgeois de Calais von August Rodin (6).jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"
+  - "https://kunstmuseumbasel.ch/en/74"
+  - "https://www.european-traveler.com/?p=43772"
+  - "https://de.wikipedia.org/wiki/Kunstmuseum_Basel"
+  - "https://fr.wikipedia.org/wiki/Les_Bourgeois_de_Calais"
+  - "https://de.wikipedia.org/wiki/Die_Bürger_von_Calais"
+  - "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais"
+unmodelled: []
+notes: |
+  In the inner courtyard of the Kunstmuseum's main building, where it welcomes the visitors, by the museum's page. It is the
+  seventh of the twelve. Calder's Big Spider stands beside it.
