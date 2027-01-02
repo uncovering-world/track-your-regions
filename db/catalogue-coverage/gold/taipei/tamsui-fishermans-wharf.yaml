@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tamsui-fishermans-wharf
+ids: {wikidata: Q4708464}
+statements:
+  name: "Tamsui Fisherman's Wharf"
+  alias: [Tamsui Second Fishing Harbor, 淡水漁人碼頭, 淡水第二漁港]
+  shape: area
+  outline: {osm: way/126868437}
+  location: {lat: 25.183, lon: 121.411}
+  placed_in: {value: Taiwan > New Taipei > Tamsui, source: "https://en.wikipedia.org/wiki/Tamsui_Fisherman's_Wharf"}
+  construction:
+    - {until: "2001-03", source: "https://zh.wikipedia.org/wiki/淡水漁人碼頭", note: "the first stage of the fishing harbour's making over for visitors"}
+    - {until: "2003-02-14", source: "https://en.wikipedia.org/wiki/Tamsui_Fisherman's_Wharf", note: "the Lovers' Bridge"}
+  stood: true
+  use:
+    - {value: fishing harbour, source: "https://en.wikipedia.org/wiki/Tamsui_Fisherman's_Wharf"}
+    - {value: waterfront for visitors, from: "2001-03", source: "https://zh.wikipedia.org/wiki/淡水漁人碼頭"}
+  access: {value: open, source: "https://www.nownews.com/news/6866214", note: "one walks in at any hour, by the tram to its own stop or by boat from Tamsui; crowds were let onto the quays for the fireworks of August 2026"}
+  visible: something
+  website: "https://newtaipei.travel/zh-tw/attractions/detail/403143"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tamsui_Fisherman's_Wharf"
+  picture: "DanshuiBridge.jpg"
+kinds:
+  harbours-and-marinas: {}
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q4708464"
+  - "https://en.wikipedia.org/wiki/Tamsui_Fisherman's_Wharf"
+  - "https://zh.wikipedia.org/wiki/淡水漁人碼頭"
+  - "https://en.wikivoyage.org/wiki/Tamsui"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/403143"
+  - "https://newtaipei.travel/zh-tw/tour/986"
+  - "https://www.nownews.com/news/6866214"
+unmodelled: []
+notes: |
+  A fishing harbour at the river's mouth where people come for the sunset. About 150 boats lie at quays that float with the tide; a boardwalk on two levels, a fish market and a lawn with sculptures are round it, and a stage by the river holds 3,000.
+  The white Lovers' Bridge, a cable-stayed footbridge like a ship's sail, some 196 metres long (165 by another page of the tourist office), was opened on Valentine's Day of 2003 and lit in changing colours at night. One crosses it in about three minutes.
+  A tower 100 metres high gives a view all round, and a hotel like a castle stands by it. The tram has come here since 15 November 2020, and the Danjiang Bridge beside it has been open since May 2026.
+  The harbour's own year is on no page read, so its standing is stated without one.

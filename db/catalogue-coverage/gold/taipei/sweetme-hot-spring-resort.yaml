@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sweetme-hot-spring-resort
+ids: {wikidata: Q115966997}
+statements:
+  name: SweetMe Hotspring Resort
+  alias: [Sweetme Hot Spring Resort, Shuimei, 北投水美溫泉會館]
+  shape: point
+  location: {value: {lat: 25.13612, lon: 121.50502}, source: "https://en.wikivoyage.org/wiki/Taipei/Beitou", note: "the map link on the house's own page gives a point about 6 m away; Wikidata's, about 210 m to the south-west, is off the house"}
+  address: {value: "No. 224, Guangming Road, Beitou District, Taipei", source: "https://en.wikivoyage.org/wiki/Taipei/Beitou"}
+  placed_in: {value: Taiwan > Taipei > Beitou, source: "https://en.wikivoyage.org/wiki/Taipei/Beitou"}
+  within: {value: beitou-hot-springs, source: "https://eng.taiwan.net.tw/m1.aspx?sNo=0002090&id=4029"}
+  construction: {until: "2002", source: "https://www.sweetme.com.tw/tw/brand-story.html"}
+  stood: {from: "2002", source: "https://www.sweetme.com.tw/tw/brand-story.html"}
+  founded: {from: "2002", source: "https://www.sweetme.com.tw/tw/brand-story.html"}
+  use:
+    - {value: hotel, from: "2002", source: "https://www.sweetme.com.tw/tw/brand-story.html"}
+    - {value: hot-spring baths, from: "2002", source: "https://www.sweetme.com.tw/tw/brand-story.html"}
+  season_rule: {value: "Shut on Thursday mornings until noon for cleaning", source: "https://www.sweetme.com.tw/onsen.html"}
+  closure: {from: "2026-07", until: "2026-10-09", source: "https://www.sweetme.com.tw/tw/brand-story.html", note: "shut from July to September 2026 to be made over; 9 October is the day it opened again"}
+  access: {value: open, source: "https://www.sweetme.com.tw/onsen.html", note: "one need not stay the night. Friday to Wednesday 9:00-22:00, Thursday 12:00-22:00, last entry 21:00, no booking. The public bath, men and women apart and without clothes, costs 700 New Taiwan dollars (TWD) a head on weekdays and 900 on holidays from October to March, 650 and 850 from April to September; a room with one pool for two people for 90 minutes 1,100 and 1,300 (900 and 1,100 in summer), with a hot and a cold pool 1,300 and 1,600 (1,100 and 1,350), a guest room for two hours 2,200 and 2,600 (1,900 and 2,300). Each room is for two. Holders of the senior card save 180 in the public bath, 60 points of the card and 120 off; children must be 120 cm tall, and under twelve come with an adult (https://www.sweetme.com.tw/tw/offers.html). Read in January 2027"}
+  visible: something
+  website: "https://www.sweetme.com.tw/"
+  picture: "新北投景觀 Xinbeitou - panoramio (38).jpg"
+kinds:
+  baths-and-spas: {}
+  restaurants-and-hotels: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q115966997"
+  - "https://en.wikivoyage.org/wiki/Taipei/Beitou"
+  - "https://eng.taiwan.net.tw/m1.aspx?sNo=0002090&id=4029"
+  - "https://www.sweetme.com.tw/onsen.html"
+  - "https://www.sweetme.com.tw/tw/onsen.html"
+  - "https://www.sweetme.com.tw/tw/brand-story.html"
+  - "https://www.sweetme.com.tw/tw/offers.html"
+unmodelled: []
+notes: |
+  A hotel with baths across from Xinbeitou station, over Beitou Park. Its water is the white sulphur kind, milky and smelling faintly of sulphur. The public bath has a hot and a cold pool, a sauna and bubble seats, and the women's one a pool for water treatment; one may stay as long as one likes.
+  Its founder and head, 周水美, came from the building trade and gave it her own name. It opened in 2002, was made over from July to September 2026 and opened again on 9 October 2026.
+  Since 2010 it has kept a friendship with the springs of 道後 in Matsuyama in Japan, and a golden portable shrine from there stands in the lobby. Its restaurant cooks the dishes of Beitou's old wine houses.
+  Animals are not let in, save assistance dogs.

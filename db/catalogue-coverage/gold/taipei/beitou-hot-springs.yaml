@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beitou-hot-springs
+ids: {wikidata: Q10902995}
+statements:
+  name: Beitou Hot Springs
+  alias: [Beitou Hot Spring, Xinbeitou Hot Springs, 北投溫泉]
+  shape: area
+  location: {lat: 25.13616, lon: 121.50968}
+  placed_in: {value: Taiwan > Taipei > Beitou, source: "https://zh.wikipedia.org/wiki/北投溫泉"}
+  access: {value: open, source: "https://eng.taiwan.net.tw/m1.aspx?sNo=0002090&id=4029", note: "a quarter one walks into; the hours and prices are each bath house's own. The city's open-air bath in the park and the old public bath, now a museum, are both shut in January 2027 (https://pkl.gov.taipei/News_Content.aspx?n=68E4428AAD994DE1&s=C68320AA26E0DA81, https://hotspringmuseum.taipei/content.aspx?id=605&amp=&pid=2)"}
+  visible: something
+  wikipedia_url: "https://zh.wikipedia.org/wiki/北投溫泉"
+  picture: "Beitou Hell Valley 13.jpg"
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q10902995"
+  - "https://zh.wikipedia.org/wiki/北投溫泉"
+  - "https://ja.wikipedia.org/wiki/北投温泉"
+  - "https://eng.taiwan.net.tw/m1.aspx?sNo=0002090&id=4029"
+  - "https://en.wikivoyage.org/wiki/Taipei/Beitou"
+  - "https://pkl.gov.taipei/News_Content.aspx?n=68E4428AAD994DE1&s=C68320AA26E0DA81"
+  - "https://hotspringmuseum.taipei/content.aspx?id=605&amp=&pid=2"
+unmodelled:
+  - fact: "The first hot-spring club of Beitou was opened by the German sulphur dealer Ouely in 1894, and the first inn in 1896"
+    class: first-date
+    missing: "that the use of a place began in a year, where nobody founded or built it"
+notes: |
+  The hot-spring quarter at the foot of the volcanoes north of Taipei, by Xinbeitou station. In the narrow sense it is the land round Beitou Park, along Zhongshan, Guangming, Xinmin and Quanyuan Roads, where the largest hotels stand; in the wide one it takes in the springs of Longfeng, Fenghuang, Hushan and Xingyi Road too (the national tourist office).
+  Three waters come up here. The green sulphur of the Thermal Valley is clear with a touch of green, 50 to 75 degrees and as sour as pH 1 to 2. The white sulphur of the Sulfur Valley is a yellowish white and made by leading stream water over the hot gas. The iron spring of the valley of the 雙重溪 is a clear pale brown, neutral and without smell.
+  The first to open a bathing club was a German sulphur dealer, Ouely, in 1894; the first inn, 天狗庵, was opened by 平田源吾 of Osaka in 1896. Under Japanese rule Beitou was counted among the four famous springs of Taiwan. In the war between Japan and Russia the wounded were sent here to heal.
+  In 1905 岡本要八郎 found a radioactive mineral in the stream that is named after the place, hokutolite or Beitou stone; the Japanese article knows it from here and from the springs of 玉川 in Akita only.
+  After 1945 Beitou was a licensed red-light quarter until the licences were ended in 1979, and its wandering musicians, the nakashi, played from inn to inn. Over 70 inns stood here at the height; nearly 50 of them closed in the twenty years after 1975. The national tourist office named 1999 the year of the Beitou springs, and the Japanese inn Kagaya opened a house beside the site of that first inn on 18 December 2010.
+  In the old bath houses one bathes naked, men and women apart; in the open-air pools for both a swimming suit is worn (Wikivoyage).
+  The valley, the museum, the library, the park and two of the baths have files of their own.

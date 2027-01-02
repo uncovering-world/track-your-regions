@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fuguijiao-lighthouse
+ids: {wikidata: Q10954780}
+statements:
+  name: Fuguijiao Lighthouse
+  alias: [Cape Fugui Lighthouse, 富貴角燈塔]
+  shape: point
+  location: {lat: 25.2984, lon: 121.537}
+  placed_in: {value: Taiwan > New Taipei > Shimen, source: "https://en.wikipedia.org/wiki/Fuguijiao_Lighthouse"}
+  construction:
+    - {from: "1896", until: "1897", source: "https://zh.wikipedia.org/wiki/富貴角燈塔", note: "the first tower, eight-sided, of iron and 30 metres high, made by 田中鐵工場 in Tokyo; the English article gives an iron tower of that height to 1949 instead"}
+    - {from: "1962", until: "1962", source: "https://en.wikipedia.org/wiki/Fuguijiao_Lighthouse", note: "the tower of today, eight-sided, of concrete"}
+  stood: {from: "1897", source: "https://zh.wikipedia.org/wiki/富貴角燈塔", note: "rebuilt on its site in 1962"}
+  use: {value: lighthouse, from: "1897", source: "https://zh.wikipedia.org/wiki/富貴角燈塔"}
+  closure: {from: "2026-01-15", source: "https://www.cna.com.tw/news/ahel/202601120033.aspx", note: "the grounds, for new wiring, roofs and paths; they were to open again in May 2026, and no page read says that they did"}
+  season_rule: {value: "Shut on Mondays", source: "https://www.taiwan.net.tw/m1.aspx?sno=0001091&id=a12-00196"}
+  visible: something
+  website: "https://www.northguan-nsa.gov.tw/user/article.aspx?Lang=1&SNo=04002855"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fuguijiao_Lighthouse"
+  picture: "富貴角燈塔DSC 6721.JPG"
+kinds:
+  lighthouses: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q10954780"
+  - "https://en.wikipedia.org/wiki/Fuguijiao_Lighthouse"
+  - "https://zh.wikipedia.org/wiki/富貴角燈塔"
+  - "https://www.northguan-nsa.gov.tw/user/article.aspx?Lang=1&SNo=04002855"
+  - "https://www.taiwan.net.tw/m1.aspx?sno=0001091&id=a12-00196"
+  - "https://www.cna.com.tw/news/ahel/202601120033.aspx"
+  - "https://news.ltn.com.tw/news/life/breakingnews/5306893"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109642"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/110368"
+unmodelled: []
+notes: |
+  The northernmost light of the island of Taiwan, a black and white striped tower 14.3 metres high on Cape Fugui. In summer one sees the sun go down right behind it.
+  It was built when the Japanese laid a cable from their islands to Taiwan, which needed a light for the ships; everything came from Japan. Fog is thick here in autumn and winter, so it got stripes, and later a foghorn. Bombs of the Second World War damaged it, a steel frame stood in for it from 1954, and the new tower was made low so as not to be in the way of a radar station beside it.
+  The grounds have been open to visitors since 2015, before that on one day of the year; the tower itself is not entered. With the grounds open the hours are 9:00-18:00 from April to October and 9:00-17:00 from November to March, and nothing is charged. While they are shut one sees it from outside the eastern gate.
+  A flat path runs along the cape, past stones that wind and sand have cut to edges and past the Laomei reef, green with seaweed in April and May.
+  The name comes from the Dutch word hoek, a cape.

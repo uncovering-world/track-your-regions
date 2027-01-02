@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nanya-rock
+statements:
+  name: Nanya Rocks
+  alias: [Nanya Rock, 南雅奇岩, 南雅奇石]
+  shape: area
+  location: {value: {lat: 25.121805, lon: 121.88689}, source: "https://eng.taiwan.net.tw/m1.aspx?id=704&sNo=0002016", note: "the city's tourist site puts it some 640 metres to the south-east (25.1196, 121.8928)"}
+  address: {value: "台2線81.86K, Ruifang District, New Taipei City", source: "https://www.necoast-nsa.gov.tw/Attraction-Content.aspx?a=179&l=1"}
+  placed_in: {value: Taiwan > New Taipei > Ruifang, source: "https://eng.taiwan.net.tw/m1.aspx?id=704&sNo=0002016"}
+  access: {value: open, source: "https://www.necoast-nsa.gov.tw/Attraction-Content.aspx?a=179&l=1", note: "all year, free (page of 29 May 2026)"}
+  visible: something
+  website: "https://www.necoast-nsa.gov.tw/Attraction-Content.aspx?a=179&l=1"
+  picture: "Northeast corner and Yilan Coast National Scenic Area + 南雅奇岩.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.necoast-nsa.gov.tw/Attraction-Content.aspx?a=179&l=1"
+  - "https://eng.taiwan.net.tw/m1.aspx?id=704&sNo=0002016"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=704"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/110010"
+  - "https://n.yam.com/Article/20261206897839"
+  - "https://travel.yam.com/article/116823"
+  - "https://travel.yam.com/article/118123"
+unmodelled: []
+notes: |
+  Sandstone rocks on the shore beside the coast road, worn by wind and waves into shapes with names: the Ice Cream, the Bamboo Shoot, the Fur Seal. The layers are not equally hard, so some stand out and others are eaten away, and iron in the stone has rusted into bands that look like growth rings of a tree or like paint.
+  A path of some 300 metres, with the sea on one side and the hill on the other, leads among them from the fishing harbour of Nanya. Photographers come at sunrise and sunset.
+  It is counted among the 36 secret places of Taiwan.
+  By early December 2026 a city board had approved the rocks as part of a new geopark with Cape Bitou and 龍洞, of some 40 hectares; the city had still to proclaim it.
+  Bus 856 from Ruifang stops at Nanya.

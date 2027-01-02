@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tamsui-river-cycle-path
+statements:
+  name: Tamsui River cycle path
+  alias: [Tamsui River Bikeway, 淡水河自行車道, 淡水河河濱自行車道]
+  shape: line
+  line: [{osm: relation/5690500}, {osm: relation/5680692}]
+  length_km: {value: 19.6, source: "https://news.ltn.com.tw/news/Taipei/paper/1689098", note: "the path that starts at Dadaocheng Wharf; the newspaper, of 25 January 2025, does not say where it ends"}
+  placed_in: [Taiwan > Taipei, Taiwan > New Taipei > Tamsui]
+  access: {value: open, source: "https://n.yam.com/Article/20260516861998", note: "for people on foot and on bicycles (May 2026)"}
+  visible: something
+  picture: "金色水岸自行車道 Golden Waterfront Bike Path - panoramio.jpg"
+kinds:
+  cycling-routes: {}
+sources:
+  - "https://news.ltn.com.tw/news/Taipei/paper/1689098"
+  - "https://news.ltn.com.tw/news/life/breakingnews/5635193"
+  - "https://n.yam.com/Article/20260516861998"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/110618"
+  - "https://www.hrcm.ntpc.gov.tw/AssetsDetail/%E5%85%AB%E9%87%8C%E5%B7%A6%E5%B2%B8%E8%87%AA%E8%A1%8C%E8%BB%8A%E9%81%93"
+  - "https://en.wikivoyage.org/wiki/Tamsui"
+unmodelled:
+  - fact: "The Hongshulin stretch of the Tamsui waterfront path, some 1.9 km between the stations of Hongshulin and Tamsui, was being rebuilt at the end of 2026, due to be done by the end of May 2027"
+    class: part-state
+    missing: "that a stretch of an open way is being rebuilt, with its days"
+notes: |
+  The riverside way for bicycles from Dadaocheng Wharf in Taipei down the right bank of the Tamsui to Guandu and the river's mouth. It passes the old trading quarter of Dihua Street, a model of a trading junk and the mangroves of Hongshulin.
+  From Guandu Bridge to the sea wall of Tamsui's new town it bears the name Golden Shore (金色水岸) and is some 11 km long. New Taipei is widening it in five stretches: those of Guandu, Zhuwei and the sea wall were done in 2026, Hongshulin and 沙崙 are to follow by the end of 2027.
+  Over the bridge, on the left bank, the Bali Left Bank path goes on past the ferry and the mangroves of 挖子尾 to the Shihsanhang Museum. Its keeper counts 14 km for it, from the stream 觀音坑溪 to the shore of 八仙; the city's tourist office 4 km, from the ferry to the museum.
+  Boats on the river carry bicycles to Guandu, Tamsui and Bali, and shops by Tamsui station rent them out.

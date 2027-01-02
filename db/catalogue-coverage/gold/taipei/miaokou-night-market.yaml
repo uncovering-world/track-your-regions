@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: miaokou-night-market
+ids: {wikidata: Q10930446}
+statements:
+  name: Keelung Miaokou Night Market
+  alias: [Miaokou Night Market, Keelung Night Market, 廟口夜市, 基隆廟口夜市, 基隆廟口]
+  shape: area
+  outline: {osm: way/367812148}
+  location: {lat: 25.12854, lon: 121.74287}
+  address: {value: "Ren 3rd Road and Ai 4th Road, Ren'ai District, Keelung City", source: "https://en.wikivoyage.org/wiki/Keelung"}
+  placed_in: {value: "Taiwan > Keelung > Ren'ai", source: "https://en.wikipedia.org/wiki/Keelung_Miaokou_Night_Market"}
+  stood: true
+  season_rule: {value: "Shut for one day in May or June for the cleaning of the drains", source: "https://news.ltn.com.tw/news/life/breakingnews/5457906"}
+  access: {value: open, source: "https://www.cna.com.tw/news/aloc/202602270158.aspx", note: "streets one walks into; some stall is open at any hour, most of them from about noon to midnight (report of February 2026; the hours by the Chinese article and https://travel.yam.com/article/126231)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Keelung_Miaokou_Night_Market"
+  picture: "2017-07-15 Keelung Miaokou Night Market 02.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q10930446"
+  - "https://en.wikipedia.org/wiki/Keelung_Miaokou_Night_Market"
+  - "https://zh.wikipedia.org/wiki/基隆廟口"
+  - "https://en.wikivoyage.org/wiki/Keelung"
+  - "https://www.cna.com.tw/news/aloc/202602270158.aspx"
+  - "https://news.ltn.com.tw/news/life/breakingnews/5353293"
+  - "https://news.ltn.com.tw/news/life/breakingnews/5457906"
+  - "https://news.ltn.com.tw/news/life/breakingnews/4978350"
+  - "https://news.ltn.com.tw/news/Keelung/breakingnews/4888286"
+  - "https://travel.yam.com/article/126231"
+unmodelled: []
+notes: |
+  The food market of Keelung, at the gate of the Dianji Temple; miaokou means the temple's mouth. It is one of the best known night markets of Taiwan, though many stalls trade by day too. About sixty numbered stalls fill Ren 3rd Road, and the market of Ai 4th Road joins them in the form of an L.
+  One eats what the port brings in: 鼎邊趖, sheets of rice dough in a broth of dried shrimp and squid, tempura of fish, crab, eel and swordfish soup. Then there is the fried sandwich with egg, ham and dressing, and bubble ice beaten smooth.
+  The temple, for the lord who settled Zhangzhou and whom its emigrants brought here, was built in 1873. Hawkers gathered in its court for the pilgrims towards the end of Japanese rule, and the city later gave them their places along the road.
+  At night the streets are kept free of cars and motorcycles. The arcades of Ren 3rd Road were made level in December 2024; those of Ai 4th Road were to follow in March and April 2025.

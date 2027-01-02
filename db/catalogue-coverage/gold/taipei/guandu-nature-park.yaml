@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: guandu-nature-park
+ids: {wikidata: Q15896195}
+statements:
+  name: Guandu Nature Park
+  alias: [Kuantu Nature Park, 關渡自然公園]
+  shape: area
+  outline: {osm: way/174142793}
+  location: {value: {lat: 25.11911, lon: 121.47092}, source: "https://en.wikipedia.org/wiki/Guandu_Nature_Park", note: "by the gate and the nature centre, as the tourist office has it too; Wikidata's point lies about 340 m to the south, near the dyke"}
+  address: {value: "No. 55, Guandu Road, Beitou District, Taipei", source: "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=R173"}
+  placed_in: {value: Taiwan > Taipei > Beitou, source: "https://en.wikipedia.org/wiki/Guandu_Nature_Park"}
+  stood: {from: "2001", source: "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=R173", note: "the year it was opened"}
+  founded: {from: "1996", source: "https://zh.wikipedia.org/wiki/關渡自然公園", note: "the city set the park and its bounds; the Wild Bird Society of Taipei has run it since 1 December 2001"}
+  season_rule: {value: "Shut on Mondays", source: "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&s=9D54B4BFE5D6CAFA"}
+  access: {value: open, source: "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&s=9D54B4BFE5D6CAFA", note: "Tuesday to Sunday 9:00-17:00, on holidays to 17:30 from October to March and to 18:00 from April to September; 60 New Taiwan dollars (TWD), reduced 30, groups 40 a head (5 February 2026)"}
+  visible: something
+  website: {value: "https://gd-park.org.tw/", source: "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&s=9033FB3ABF854440", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Guandu_Nature_Park"
+  picture: "關渡宮前方的關渡自然公園（左）與關渡自然保留區（右）.JPG"
+kinds:
+  national-parks-and-reserves: {}
+  wildlife-encounters: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q15896195"
+  - "https://en.wikipedia.org/wiki/Guandu_Nature_Park"
+  - "https://zh.wikipedia.org/wiki/關渡自然公園"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=R173"
+  - "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&s=9D54B4BFE5D6CAFA"
+  - "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&s=9033FB3ABF854440"
+  - "https://news.ltn.com.tw/news/Taipei/breakingnews/5572419"
+  - "https://travel.yam.com/article/120839"
+unmodelled:
+  - fact: "Most of Guandu Nature Park, its core, is kept for the birds and shut to visitors, who watch it from the nature centre and from hides"
+    class: part-state
+    missing: "that a part of an open place may not be entered"
+notes: |
+  Ponds, mud and old rice fields behind the dyke where the Keelung River meets the Tamsui, 57 hectares in all, and a resting place of water birds on their way south and north in autumn and spring. Some 230 kinds have been seen.
+  From the upper floor of the nature centre one watches them through telescopes, and from four hides in the grounds; crabs have a platform of their own. Talks and walks are held at weekends, by a travel page of 2023.
+  The dyke of 1968 turned the fields outside it into marsh. Bird-watchers, three Americans the first, came from 1971, and from 1981 they asked for protection. In September 1983 the city set a zone for water birds, and on 27 June 1986 the mud outside the dyke became the Guandu Nature Reserve, which was given up in December 2021, because mangroves had spread over it and the birds had lost their room. Both the park and the old reserve count as a wetland of national importance.
+  The English article has the wetland saved from a plan for a stadium in 1996.
+  In 2026 a platform for bird-watching in the south-west was being mended and the hides made stronger. An art season with works made on the spot runs every autumn: in 2026 from 13 September to 31 December.

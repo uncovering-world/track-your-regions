@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yehliu-geopark
+ids: {wikidata: Q716932}
+statements:
+  name: Yehliu Geopark
+  alias: [Yeliu Geopark, Yehliu, 野柳地質公園, 野柳]
+  shape: area
+  outline: {osm: relation/10279515}
+  location: {lat: 25.20425, lon: 121.69111}
+  address: {value: "No. 167-1, 港東路, Wanli District, New Taipei City 207305", source: "https://www.ylgeopark.org.tw/VisitInformationView/CommonProblem"}
+  placed_in: {value: Taiwan > New Taipei > Wanli, source: "https://en.wikipedia.org/wiki/Yehliu"}
+  access: {value: open, source: "https://www.ylgeopark.org.tw/VisitInformationView/TicketPrice", note: "daily 8:00-17:00, in summer to 18:00. 120 New Taiwan dollars (TWD); students of Taiwan's schools, children of 6 to under 12 and anyone of 65 and over 60; free under 6 and for disabled people with one who helps them (by this page and https://newtaipei.travel/zh-tw/attractions/detail/109735, of 28 December 2026)"}
+  season_rule: {value: "Shuts early on the eve of the Lunar New Year", source: "https://www.ylgeopark.org.tw/VisitInformationView/CommonProblem"}
+  visible: something
+  website: "https://www.ylgeopark.org.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yehliu"
+  picture: "Yehliu, northern part.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q716932"
+  - "https://en.wikipedia.org/wiki/Yehliu"
+  - "https://fr.wikipedia.org/wiki/Yehliu"
+  - "https://zh.wikipedia.org/wiki/野柳女王頭"
+  - "https://ja.wikipedia.org/wiki/野柳風景特定区"
+  - "https://zh.wikipedia.org/wiki/野柳風景特定區"
+  - "https://www.ylgeopark.org.tw/VisitInformationView/TicketPrice"
+  - "https://www.ylgeopark.org.tw/VisitInformationView/CommonProblem"
+  - "https://www.ylgeopark.org.tw/AboutYehliuView/CenturyOldRocks"
+  - "https://www.ylgeopark.org.tw/YehliuKnowledgeView/HumanityHistory"
+  - "https://www.ylgeopark.org.tw/YehliuKnowledgeView/PuntoDiablos"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109735"
+unmodelled: []
+notes: |
+  A cape of grey and yellowish sandstone some 1,700 metres long, where the sea has cut the softer rock from under the harder and left rows of stone mushrooms. Beside them are candle stones, holes ground round by pebbles, tiles of rock like bean curd, and the Fairy Shoe.
+  One walks through three parts. The first shows mushrooms at every age, without a neck, with a thick one, a thin one and a broken one; among them is the Cute Princess, shaped in 2010 when a rock fell apart. The second has the Queen's Head. The third is a path over the ridge, rich in plants, which asks another hour and a half; the first two take about one.
+  A red line on the rock marks where it grows dangerous towards the sea, and whoever crosses it or climbs on the stones is fined. On 18 March 1964 the fisherman 林添禎 drowned here trying to save a student; a statue of him stands by the shore.
+  Photographs by 黃則修 and 吳東興 shown in Taipei made the cape known, in October 1962 by the Chinese article and in 1964 by the owner, and crowds came at once. The county laid out a scenic area in 1964; the firm that runs it came in 2006, and the name geopark is of that time by one Chinese article and of 1 July 2002 by the other.
+  The Spaniards wrote Punto Diablos, the devil's cape, on their maps, for the ships that broke on it. Yehliu may be what is left of that name.

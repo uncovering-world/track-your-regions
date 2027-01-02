@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: xiaoyoukeng
+ids: {wikidata: Q10959487}
+statements:
+  name: Xiaoyoukeng
+  alias: [Xiaoyoukeng Fumarole, 小油坑]
+  shape: area
+  location: {lat: 25.17537, lon: 121.54746}
+  placed_in: {value: Taiwan > Taipei > Beitou, source: "https://zh.wikipedia.org/wiki/七星山_(臺北市)"}
+  within: {value: yangmingshan-national-park, source: "https://zh.wikipedia.org/wiki/小油坑"}
+  access: {value: open, source: "https://news.pts.org.tw/article/747281", note: "by the car park of the park's station; the paths were opened again on 18 April 2025, a week after a fire"}
+  visible: something
+  wikipedia_url: "https://zh.wikipedia.org/wiki/小油坑"
+  picture: "XiaoyoukengJamesHuang002.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q10959487"
+  - "https://zh.wikipedia.org/wiki/小油坑"
+  - "https://zh.wikipedia.org/wiki/七星山_(臺北市)"
+  - "https://en.wikipedia.org/wiki/Yangmingshan"
+  - "https://news.pts.org.tw/article/747281"
+  - "https://n.yam.com/Article/20261231298585"
+unmodelled:
+  - fact: "The path from Xiaoyoukeng up to the main peak of Qixing Mountain has been shut since 27 October 2026, planned until 19 January 2027"
+    class: part-state
+    missing: "that the path starting at an open place is shut, with its days"
+notes: |
+  A steaming hollow in the north-western foot of Qixing Mountain, about 805 metres above the sea. Steam and sulphurous gas blow out of it all year, crystals of sulphur form there, and the slope above has slid down.
+  It was made after the eruptions had ended: heat left in the ground warmed the gas there until the pressure broke through the rock, near a fault or an old crater.
+  It is also one of the starting points for the climb of Qixing Mountain.
+  In April 2025 the slope burnt. The National Park Service first laid it to a measuring device of the science council that had caught fire by itself.

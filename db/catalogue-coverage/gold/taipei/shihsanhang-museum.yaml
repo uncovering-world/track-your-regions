@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shihsanhang-museum
+ids: {wikidata: Q7496482}
+statements:
+  name: Shihsanhang Museum of Archaeology
+  alias: [Shihsanhang Museum, 十三行博物館, 新北市立十三行博物館]
+  shape: area
+  outline: {osm: way/230093070}
+  location: {lat: 25.1567, lon: 121.405}
+  address: {value: "No. 200, 博物館路, Bali District, New Taipei City", source: "https://www.sshm.ntpc.gov.tw/xmdoc/cont?xsmsid=0G244536427773780175"}
+  placed_in: {value: Taiwan > New Taipei > Bali, source: "https://en.wikipedia.org/wiki/Shihsanhang_Museum_of_Archaeology"}
+  founded: {from: "2003-04-24", source: "https://www.sshm.ntpc.gov.tw/xmdoc/cont?xsmsid=0G244536427773780175", note: "the day it opened"}
+  construction:
+    - {from: "1998", until: "", source: "https://zh.wikipedia.org/wiki/新北市立十三行博物館", note: "no page read says when it was finished: it won the Taiwan Architecture Award in 2002 and was opened in 2003"}
+  stood: {from: "2003-04-24", source: "https://www.sshm.ntpc.gov.tw/xmdoc/cont?xsmsid=0G244536427773780175", note: "the day it was opened"}
+  maker: {value: 孫德鴻, role: architect, source: "https://www.sshm.ntpc.gov.tw/xmdoc/cont?xsmsid=0G244537195581528633"}
+  use: {value: museum, from: "2003-04-24", source: "https://www.sshm.ntpc.gov.tw/xmdoc/cont?xsmsid=0G244536427773780175"}
+  season_rule: {value: "Shut on the first Monday of the month, or on the day after when that Monday is a holiday, and on the eve and the first day of the Lunar New Year", source: "https://www.sshm.ntpc.gov.tw/xmdoc/cont?xsmsid=0G244537366769376687"}
+  access: {value: open, source: "https://www.sshm.ntpc.gov.tw/xmdoc/cont?xsmsid=0G244537366769376687", note: "Monday to Friday 9:30-17:00, weekends and holidays 9:30-18:00 (page of 24 December 2026). 80 New Taiwan dollars (TWD); free for residents of New Taipei, children under 12, students of the country's schools, citizens of 65 and over, and disabled people with who comes with them (https://www.sshm.ntpc.gov.tw/xmdoc/cont?xsmsid=0G244537677948124632, page of 23 August 2024)"}
+  visible: something
+  website: "https://www.sshm.ntpc.gov.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shihsanhang_Museum_of_Archaeology"
+  picture: "十三行博物館外觀.JPG"
+kinds:
+  archaeology: {type: museum}
+sources:
+  - "https://www.wikidata.org/wiki/Q7496482"
+  - "https://en.wikipedia.org/wiki/Shihsanhang_Museum_of_Archaeology"
+  - "https://zh.wikipedia.org/wiki/新北市立十三行博物館"
+  - "https://www.sshm.ntpc.gov.tw/xmdoc/cont?xsmsid=0G244536427773780175"
+  - "https://www.sshm.ntpc.gov.tw/xmdoc/cont?xsmsid=0G244537195581528633"
+  - "https://www.sshm.ntpc.gov.tw/xmdoc/cont?xsmsid=0G244537366769376687"
+  - "https://www.sshm.ntpc.gov.tw/xmdoc/cont?xsmsid=0G244537677948124632"
+unmodelled: []
+notes: |
+  A museum of Taiwan's Iron Age by the mouth of the Tamsui, for what was dug up at the Shihsanhang site, lived in from about 1,800 to 500 years ago. Its people smelted iron, which only one other community of the island did, and traded it far; they laid their dead on the side with the limbs bent. The best known find is a pot with a human face.
+  The geologist 林朝棨 named the site in 1957. A sewage works was to be built over it, and from 1989 to 1992 archaeologists dug in haste while people called for it to be saved; 3,136.9 square metres were kept and the works covers the rest. The museum was built on land that the works gave up.
+  Its architect made three groups of buildings of bare concrete, sandstone and weathered metal: a dune like a whale's back that one climbs for the view of river, sea and Mount Guanyin, and a leaning eight-sided tower that stands for a ruin no one can put together again. One goes in down a ramp, 1.5 metres below the ground.
+  Round it lie a lawn of some four hectares and an archaeology park of about 5.2, with huts, a granary and pits to dig in.
+  It was the county's until 2010, when the county became New Taipei City.

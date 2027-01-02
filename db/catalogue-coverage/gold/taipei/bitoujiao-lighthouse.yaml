@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bitoujiao-lighthouse
+ids: {wikidata: Q11180117}
+statements:
+  name: Bitoujiao Lighthouse
+  alias: [Pitou Chiao Lighthouse, 鼻頭角燈塔]
+  shape: point
+  location: {lat: 25.12889, lon: 121.92363}
+  placed_in: {value: Taiwan > New Taipei > Ruifang, source: "https://en.wikipedia.org/wiki/Bitoujiao_Lighthouse"}
+  construction:
+    - {from: "1896", until: "1897", source: "https://zh.wikipedia.org/wiki/鼻頭角燈塔", note: "the first tower, six-sided, of iron"}
+    - {from: "1971", until: "1971", source: "https://zh.wikipedia.org/wiki/鼻頭角燈塔", note: "the tower of today, round, of concrete; the English article calls it a repair"}
+  stood: {from: "1897", source: "https://zh.wikipedia.org/wiki/鼻頭角燈塔", note: "moved by 30 metres in 1906 and rebuilt there in 1971"}
+  use: {value: lighthouse, from: "1897", source: "https://zh.wikipedia.org/wiki/鼻頭角燈塔"}
+  access: {value: none, source: "https://www.necoast-nsa.gov.tw/Attraction-Content.aspx?a=183&l=1", note: "not open to visitors, and the branch of the cape's path that leads to it is shut because rock may fall (page of 14 October 2026)"}
+  visible: something
+  website: "https://www.necoast-nsa.gov.tw/Attraction-Content.aspx?a=183&l=1"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bitoujiao_Lighthouse"
+  picture: "鼻頭角燈台FUJI5003.JPG"
+kinds:
+  lighthouses: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q11180117"
+  - "https://en.wikipedia.org/wiki/Bitoujiao_Lighthouse"
+  - "https://fr.wikipedia.org/wiki/Phare_du_cap_Bitou"
+  - "https://zh.wikipedia.org/wiki/鼻頭角燈塔"
+  - "https://www.necoast-nsa.gov.tw/Attraction-Content.aspx?a=183&l=1"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001091&id=721"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/402713"
+unmodelled: []
+notes: |
+  A white round tower of 12.3 metres at the tip of Cape Bitou, its light 65.3 metres above the sea. A keeper still looks after it.
+  The Japanese put up the first tower in 1897 from iron. In 1906 the rock under it cracked, and it was moved 30 metres. American attacks in the Second World War wrecked it, and the concrete tower took its place in 1971.
+  No visitor gets in, and the path down to it is shut. One comes for the cape instead: a path of some 3.5 kilometres climbs along the ridge like a little Great Wall, with a view all round from the top, and takes two to three hours. It starts beside the village school and passes an old barracks of the marines, painted in camouflage colours, with a café.
+  Bus 856 from Ruifang stops at Bitoujiao.

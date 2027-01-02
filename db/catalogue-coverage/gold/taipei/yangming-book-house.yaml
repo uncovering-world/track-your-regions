@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yangming-book-house
+ids: {wikidata: Q8070981}
+statements:
+  name: Yangming Shuwu
+  alias: [Yangming Book House, Yangming Villa, Zhongxing Guesthouse, 陽明書屋, 中興賓館]
+  shape: point
+  location: {lat: 25.1618, lon: 121.539}
+  address: {value: "No. 12, Zhongxing Road, Beitou District, Taipei", source: "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=R140"}
+  placed_in: {value: Taiwan > Taipei > Beitou, source: "https://en.wikipedia.org/wiki/Zhongxing_Guesthouse"}
+  within: {value: yangmingshan-national-park, source: "https://en.wikipedia.org/wiki/Zhongxing_Guesthouse"}
+  construction:
+    - {from: "1969", until: "1970-05-09", source: "https://zh.wikipedia.org/wiki/陽明書屋", note: "the villa and the guards' houses round it"}
+    - {from: "1984-08-01", until: "1985-09-07", source: "https://zh.wikipedia.org/wiki/陽明書屋", note: "大忠館, a store of three storeys and a cellar for the party's archives"}
+  maker:
+    - {value: Huang Baoyu, role: architect, source: "https://zh.wikipedia.org/wiki/陽明書屋", note: "黃寶瑜, of the office 大壯建築師事務所; he also planned the National Palace Museum"}
+    - {value: Ret-Ser Engineering Agency, role: builder, source: "https://zh.wikipedia.org/wiki/陽明書屋", note: "榮民工程處 on the page, the veterans' building agency"}
+  stood: {from: "1970-05-09", source: "https://zh.wikipedia.org/wiki/陽明書屋"}
+  use:
+    - {value: "summer residence and guest house of President Chiang Kai-shek", from: "1970", until: "1975", source: "https://en.wikipedia.org/wiki/Zhongxing_Guesthouse", note: "it stood empty from his death in 1975; he himself was last there in 1972"}
+    - {value: archive of the Kuomintang, from: "1979", until: "1997", source: "https://zh.wikipedia.org/wiki/陽明書屋"}
+    - {value: historic house museum, from: "1998", source: "https://zh.wikipedia.org/wiki/陽明書屋"}
+  access: {value: open, source: "https://www.cna.com.tw/news/aipl/202607260078.aspx", note: "the villa is seen on a guided tour: 80 New Taiwan dollars (TWD), half or nothing for children up to 12, students, people of 65 and over, disabled people and one who helps them (26 July 2026). In July 2026 the government proposed 120 dollars for the full ticket; whether that holds yet is not known. One cannot go in alone, and inside no pictures may be taken, by a travel page of 2016 (https://travel.yam.com/article/94938); it gives 9:00-16:30, tours at 9:00 and 13:30 for those who have not booked, and has the house shut on the last Monday of the month and on the eve of the Lunar New Year"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zhongxing_Guesthouse"
+  picture: "陽明書屋中興賓館 01.jpg"
+kinds:
+  historic-houses: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q8070981"
+  - "https://en.wikipedia.org/wiki/Zhongxing_Guesthouse"
+  - "https://zh.wikipedia.org/wiki/陽明書屋"
+  - "https://zh.wikipedia.org/wiki/陽明山國家公園"
+  - "https://en.wikivoyage.org/wiki/Yangmingshan_National_Park"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=R140"
+  - "https://www.cna.com.tw/news/aipl/202607260078.aspx"
+  - "https://n.yam.com/Article/20260726152964"
+  - "https://travel.yam.com/article/94938"
+unmodelled:
+  - fact: "Chiang Kai-shek and Soong Mei-ling lived at the Zhongxing Guesthouse in summer from 1970, and he fell ill there in July 1972 and did not come back"
+    class: person-tie
+    missing: "that a person lived in a house, with the years"
+notes: |
+  The last and largest villa of Chiang Kai-shek, hidden in some 15 hectares of wood below Mount Qixing, and the only one he had built to his own choice of ground in Taiwan. It is a house of two storeys in the Chinese manner, painted green to hide it, with courtyards, covered walks and a fish pond.
+  He received guests and held councils downstairs, where films were shown in the hall too. Upstairs are the couple's rooms and the studio where Soong Mei-ling painted. On 22 July 1972 a cold turned into a grave inflammation of the lungs; he was taken to hospital on 5 August and never stayed here again.
+  While he lived here the road was shut to the public. A guards' path of about 1.5 km ran round the grounds past bunkers and sentry posts.
+  In 1979 the party moved its history commission and its papers in and renamed the house after Wang Yangming, the scholar Chiang revered. It gave the house to the national park, which opened it to all in 1998.

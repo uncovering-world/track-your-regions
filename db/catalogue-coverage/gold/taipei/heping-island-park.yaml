@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: heping-island-park
+ids: {wikidata: Q18125656}
+statements:
+  name: Heping Island GeoPark
+  alias: [Heping Island Park, 和平島公園, 和平島地質公園]
+  shape: area
+  outline: {osm: relation/7210301}
+  location: {lat: 25.161, lon: 121.764}
+  address: {value: "No. 360, Ping 1st Road, Zhongzheng District, Keelung City 202009", source: "https://www.hpigeopark.org/hours-admission"}
+  placed_in: {value: Taiwan > Keelung > Zhongzheng, source: "https://en.wikipedia.org/wiki/Heping_Island_Park"}
+  stood: true
+  access: {value: open, source: "https://www.hpigeopark.org/hours-admission", note: "daily, May to October 8:00-19:00, November to April 8:00-18:00, tickets until an hour before. 120 New Taiwan dollars (TWD), children from 6, students and people of 65 and over 60; free under 6 and for residents of Zhongzheng District (read in January 2027)"}
+  visible: something
+  website: "https://www.hpigeopark.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Heping_Island_Park"
+  picture: "Peace Island Coast Park 和平島公園 - panoramio.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+  natural-landmarks: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q18125656"
+  - "https://en.wikipedia.org/wiki/Heping_Island_Park"
+  - "https://en.wikivoyage.org/wiki/Keelung"
+  - "https://www.hpigeopark.org/hours-admission"
+  - "https://www.hpigeopark.org/faq"
+  - "https://www.hpigeopark.org/about-us"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=635"
+unmodelled:
+  - fact: "At Heping Island GeoPark the children's sea pool is shut from November to April for its living things to rest, and the reef with its rocks and 阿拉寶灣 are entered only on a booked tour"
+    class: part-state
+    missing: "that a part of a place has its own season or its own way in"
+notes: |
+  The seaward end of an island joined to Keelung by a bridge, where wind and waves have carved the rock into mushrooms, squares like bean curd, caves and the rows of small heads called the Ten Thousand People. Paths over the grass lead to lookouts, one of them at an old radar station up 101 coloured steps.
+  People also come to swim: a natural sea pool up to 2.5 metres deep is cut off from the waves, with one of about 60 centimetres beside it for children. They are cleared for an hour at 13:00, and shut when the sea is high.
+  The ticket does not cover the guarded rocks or the bay 阿拉寶灣, which one sees on a booked tour. Free tours leave the visitor centre in the afternoon, on holidays in the morning too.
+  The army long held this shore and let it go in the 1960s and 1970s. Parts were shut from the end of 2010 to June 2012. A firm of Keelung people has run the park since 2018.

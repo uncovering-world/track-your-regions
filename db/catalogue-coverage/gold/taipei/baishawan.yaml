@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baishawan
+ids: {wikidata: Q7217864}
+statements:
+  name: Baisha Bay
+  alias: [Baishawan, Baishawan Beach, 白沙灣, 白沙灣海水浴場]
+  shape: area
+  outline: {osm: way/207367460}
+  location: {lat: 25.2842, lon: 121.516}
+  placed_in: {value: Taiwan > New Taipei > Shimen, source: "https://en.wikipedia.org/wiki/Baisha_Bay"}
+  season: {value: "open:05-01/10-31", source: "https://www.northguan-nsa.gov.tw/user/article.aspx?Lang=1&SNo=04002491", note: "the months of its opening hours, with lifeguards"}
+  access: {value: open, source: "https://www.northguan-nsa.gov.tw/user/article.aspx?Lang=1&SNo=04002491", note: "free; May, June and October 9:00-17:00, July to September 9:00-18:00. A warm shower is 20 New Taiwan dollars (TWD) and a foot wash 10; parking 20 an hour, 30 on holidays (page of 3 December 2026)"}
+  visible: something
+  website: "https://www.northguan-nsa.gov.tw/user/article.aspx?Lang=1&SNo=04002491"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Baisha_Bay"
+  picture: "白沙灣海水浴場.jpg"
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q7217864"
+  - "https://en.wikipedia.org/wiki/Baisha_Bay"
+  - "https://fr.wikipedia.org/wiki/Baishawan"
+  - "https://zh.wikipedia.org/wiki/白沙灣海水浴場"
+  - "https://www.northguan-nsa.gov.tw/user/article.aspx?Lang=1&SNo=04002491"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/403570"
+  - "https://news.ltn.com.tw/news/NewTaipei/breakingnews/5544043"
+  - "https://travel.yam.com/article/128056"
+unmodelled: []
+notes: |
+  A half-moon of pale sand about a kilometre long, between the capes of 麟山鼻 and Fugui. The sea grinds shells and reef small and lays them over the darker sand, so the beach looks white; that is its name, White Sand Bay.
+  In summer people swim, surf, sail and fly kites here, under the eyes of lifeguards. At low tide the sand can be over 200 metres wide.
+  Lava from the Tatun volcanoes made the two capes some 800,000 years ago. Stones on the shore are cut to edges by the windblown sand, and there are old fish traps of heaped rock in which the ebb leaves fish behind.
+  Under Japanese rule it was known as the Kamakura of Taiwan.
+  A visitor centre of the scenic area stands by the beach, and the North Coast shuttle bus from Tamsui stops at it.

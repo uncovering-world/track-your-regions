@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beitou-hot-spring-museum
+ids: {wikidata: Q10902996}
+statements:
+  name: Beitou Hot Spring Museum
+  alias: [Beitou Public Bathhouse, 北投溫泉博物館, 北投公共浴場, 北投溫泉浴場]
+  shape: point
+  location: {lat: 25.13667, lon: 121.50722}
+  address: {value: "No. 2, Zhongshan Road, Beitou District, Taipei", source: "https://eng.taiwan.net.tw/m1.aspx?id=A12-00413&sNo=0002090"}
+  placed_in: Taiwan > Taipei > Beitou
+  within:
+    - {value: beitou-park, source: "https://en.wikipedia.org/wiki/Beitou_Hot_Spring_Museum"}
+    - {value: beitou-hot-springs, source: "https://eng.taiwan.net.tw/m1.aspx?sNo=0002090&id=4029"}
+  construction:
+    - {from: "1911", until: "1913-06-17", source: "https://en.wikipedia.org/wiki/Beitou_Hot_Spring_Museum", note: "the day by https://zh.wikipedia.org/wiki/北投溫泉博物館"}
+    - {from: "1923", until: "1923", source: "https://zh.wikipedia.org/wiki/北投溫泉博物館", note: "a resting room upstairs for the visit of the crown prince, later the emperor Hirohito"}
+  stood: {from: "1913-06-17", source: "https://zh.wikipedia.org/wiki/北投溫泉博物館"}
+  founded: {from: "1998-10-31", source: "https://eng.taiwan.net.tw/m1.aspx?id=A12-00413&sNo=0002090", note: "the museum's opening"}
+  use:
+    - {value: public bath, from: "1913-06-17", until: "", source: "https://zh.wikipedia.org/wiki/北投溫泉博物館"}
+    - {value: police station, until: "1988-02-09", source: "https://zh.wikipedia.org/wiki/北投溫泉博物館", note: "after 1945; for a time three users shared the house"}
+    - {value: party office, until: "", source: "https://zh.wikipedia.org/wiki/北投溫泉博物館", note: "the Kuomintang's for Beitou, after 1945; its hall was let for weddings"}
+    - {value: guest house, until: "", source: "https://zh.wikipedia.org/wiki/北投溫泉博物館", note: "of the Taipei County council, with a swimming pool, after 1945"}
+    - {value: museum, from: "1998-10-31", source: "https://eng.taiwan.net.tw/m1.aspx?id=A12-00413&sNo=0002090"}
+  closure: {from: "2026-11-09", source: "https://hotspringmuseum.taipei/content.aspx?id=605&amp=&pid=2", note: "for the repair of the building, planned to last to October 2027"}
+  access: {value: none, source: "https://eng.taiwan.net.tw/m1.aspx?id=A12-00413&sNo=0002090", note: "shut for repair, the full reopening expected by October 2027 (read in January 2027)"}
+  visible: something
+  website: "https://hotspringmuseum.taipei/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beitou_Hot_Spring_Museum"
+  picture: "Beitou Hotspring Museum 2015.jpg"
+kinds:
+  history-museums: {}
+  baths-and-spas: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q10902996"
+  - "https://en.wikipedia.org/wiki/Beitou_Hot_Spring_Museum"
+  - "https://zh.wikipedia.org/wiki/北投溫泉博物館"
+  - "https://ja.wikipedia.org/wiki/北投温泉博物館"
+  - "https://eng.taiwan.net.tw/m1.aspx?id=A12-00413&sNo=0002090"
+  - "https://eng.taiwan.net.tw/m1.aspx?sNo=0002090&id=4029"
+  - "https://hotspringmuseum.taipei/content.aspx?id=605&amp=&pid=2"
+  - "https://btdo.gov.taipei/News_Content.aspx?n=0AAD211992E8FC99&s=031E7A1ECF215A9B"
+unmodelled: []
+notes: |
+  The old public bath of Beitou, in its day said to be the largest in East Asia. It was built under Imura Daikichi, the head of Taipei prefecture, after the baths of Mount Izu in Japan, and looks like an English country house: brick below, where the pools are, weatherboarded timber above, with a hall of tatami mats to rest in.
+  Nobody bathes here now. One took off one's shoes and walked past the empty pools to rooms on the springs, the Beitou stone and the films once shot in Beitou.
+  After the police had left in 1988 people moved in, a store of film props among them, and the house fell to ruin. In 1994 teachers and pupils of Beitou Elementary School came upon it and asked for it to be kept. It became a listed monument on 20 February 1997 by the tourist office; the Chinese article gives the month only, and the English one February 1995. It was repaired from March 1998 and opened as a museum on 31 October 1998.
+  No page read names its architect.

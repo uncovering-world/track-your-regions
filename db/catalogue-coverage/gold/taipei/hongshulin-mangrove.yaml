@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hongshulin-mangrove
+ids: {wikidata: Q11152324}
+statements:
+  name: Tamsui Mangrove Nature Reserve
+  alias: [Hongshulin Mangrove, Tamsui River Mangrove Nature Reserve, Danshuei River Mangrove Nature Reserve, 淡水紅樹林, 淡水河紅樹林自然保留區, 淡水紅樹林自然保留區]
+  shape: area
+  outline: {osm: relation/7006150}
+  location: {value: {lat: 25.1563, lon: 121.45655}, source: "https://www.taiwan.net.tw/m1.aspx?id=10597&sNo=0001016"}
+  placed_in: {value: Taiwan > New Taipei > Tamsui, source: "https://www.taiwan.net.tw/m1.aspx?id=10597&sNo=0001016"}
+  founded: {from: "1986-06-27", source: "https://yilan.forest.gov.tw/0001088", note: "the order that set it up, changed on 29 April 1991"}
+  access: {value: open, source: "https://newtaipei.travel/zh-tw/attractions/detail/109656", note: "one walks a boardwalk along the edge from Hongshulin station all year (page of 15 April 2026). The reserve itself is for study and teaching only, not for a stroll. The Mangrove Ecocenter on the station's upper floor looks over it: free, Tuesday to Sunday 10:00-17:00 (https://recreation.forest.gov.tw/en/Education/EE?typ_id=HSL, read in January 2027)"}
+  visible: something
+  website: "https://yilan.forest.gov.tw/0001088"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/淡水紅樹林"
+  picture: "Danshuei River Mangrove Nature Reserve Wengyiling.jpg"
+kinds:
+  national-parks-and-reserves: {}
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q11152324"
+  - "https://zh.wikipedia.org/wiki/淡水紅樹林"
+  - "https://www.taiwan.net.tw/m1.aspx?id=10597&sNo=0001016"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109656"
+  - "https://yilan.forest.gov.tw/0001088"
+  - "https://recreation.forest.gov.tw/en/Education/EE?typ_id=HSL"
+  - "https://news.pts.org.tw/article/405920"
+  - "https://news.ltn.com.tw/news/life/breakingnews/5635193"
+unmodelled:
+  - fact: "The inside of the Tamsui River Mangrove Nature Reserve may be entered only for study and teaching; visitors keep to the walk along its edge"
+    class: part-state
+    missing: "that a part of an open place is restricted"
+notes: |
+  A wood of one kind of mangrove, Kandelia, on the mud of the Tamsui's right bank near Zhuwei: 76.41 hectares, which the forest office calls the largest and most complete pure stand of it in Taiwan and the tourist pages the largest of the world.
+  At high tide only the crowns stand out of the water; at low tide the mud lies bare, and fiddler crabs and mudskippers come out. Its young hang from the branches like pens before they drop, and gave the tree its Chinese name, the water brush. Egrets and sandpipers stay from the middle of September to the middle of March.
+  To fell or dig here is punished with six months to five years in prison.
+  A cycle path of 2.5 km runs between the trees and the railway to Tamsui; 1.9 km of it, from Hongshulin to Tamsui station, was being rebuilt at the end of 2026, until the end of May 2027.
+  In September 2013 waste water of a factory killed many of the trees.

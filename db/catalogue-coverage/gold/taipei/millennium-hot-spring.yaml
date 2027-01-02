@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: millennium-hot-spring
+ids: {wikidata: Q136668919}
+statements:
+  name: Millennium Hot Spring
+  alias: [Beitou Park Outdoor Hot Spring, Beitou Public Hot Spring, 千禧湯, 北投公園露天溫泉浴池]
+  shape: point
+  location: {value: {lat: 25.136922, lon: 121.508381}, source: "https://en.wikivoyage.org/wiki/Taipei/Beitou"}
+  placed_in: {value: Taiwan > Taipei > Beitou, source: "https://news.ltn.com.tw/news/Taipei/breakingnews/4926536"}
+  within:
+    - {value: beitou-park, source: "https://zh.wikipedia.org/wiki/北投公園"}
+    - {value: beitou-hot-springs, source: "https://zh.wikipedia.org/wiki/北投溫泉"}
+  construction: {until: "1999-12", source: "https://zh.wikipedia.org/wiki/北投公園", note: "the month it opened; a newspaper of 2025 and the Cantonese article have it built in 2000"}
+  stood: {from: "1999-12", source: "https://zh.wikipedia.org/wiki/北投公園"}
+  use: {value: public bath, from: "1999-12", source: "https://zh.wikipedia.org/wiki/北投公園"}
+  closure: {from: "2025-01-24", source: "https://pkl.gov.taipei/News_Content.aspx?n=68E4428AAD994DE1&s=C68320AA26E0DA81", note: "for a rebuilding, due to be done by 31 December 2026; the day it opens again is still to be told (page of 2 December 2026)"}
+  access: {value: none, source: "https://pkl.gov.taipei/News_Content.aspx?n=68E4428AAD994DE1&s=C68320AA26E0DA81", note: "shut for rebuilding. The page keeps its old terms: six sessions a day between 5:30 and 22:00, 60 Taiwan dollars (TWD), seniors 30; from 8:00 to 10:00 free for people of 65 and over and for native people of 55 and over who live in the city"}
+  visible: something
+  wikipedia_url: "https://yue.wikipedia.org/wiki/千禧湯"
+  website: "https://pkl.gov.taipei/News_Content.aspx?n=68E4428AAD994DE1&s=C68320AA26E0DA81"
+  picture: "Beitou Park Outdoor Hot Spring Bathing Pool.jpg"
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q136668919"
+  - "https://yue.wikipedia.org/wiki/千禧湯"
+  - "https://zh.wikipedia.org/wiki/北投公園"
+  - "https://zh.wikipedia.org/wiki/北投溫泉"
+  - "https://en.wikivoyage.org/wiki/Taipei/Beitou"
+  - "https://news.ltn.com.tw/news/Taipei/breakingnews/4926536"
+  - "https://pkl.gov.taipei/News_Content.aspx?n=68E4428AAD994DE1&s=C68320AA26E0DA81"
+unmodelled: []
+notes: |
+  The city's own open-air bath in Beitou Park, some 1,000 square metres in stone and wood after the Japanese manner, with six pools one above the other down the slope. Men and women bathe together here, in swimming suits, and one showers before going in.
+  The name is of the millennium in which it was made.
+  In 25 years the sulphur had eaten into the pools, the pipes and the timber, and people complained of dirt. The rebuilding makes slopes instead of steps between the pools and a larger entrance. It was first to be done in February 2026, then by the end of July, then by the end of the year. Whether it has opened since is not known.
