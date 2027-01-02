@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sangolqui
+ids: {wikidata: Q2361658}
+statements:
+  name: Sangolquí
+  alias: [San Juan Bautista de Sangolquí]
+  shape: area
+  location: {value: {lat: -0.32889, lon: -78.44835}, source: "https://de.wikipedia.org/wiki/Sangolquí"}
+  placed_in: Ecuador > Pichincha > Sangolquí
+  access: open
+  visible: something
+  website: "https://www.ruminahui.gob.ec/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sangolquí"
+  picture: "Iglesia y plaza central de Sangolquí.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2361658"
+  - "https://en.wikipedia.org/wiki/Sangolquí"
+  - "https://es.wikipedia.org/wiki/Sangolquí"
+  - "https://de.wikipedia.org/wiki/Sangolquí"
+  - "https://fr.wikipedia.org/wiki/Sangolquí"
+  - "https://it.wikipedia.org/wiki/Sangolquí"
+  - "https://pt.wikipedia.org/wiki/Sangolquí"
+  - "https://pichinchaesturismo.com/es-ec/pichincha/ruminahui/rutas-culturales/ruta-iglesias-sangolqui-aed5fbaa9"
+  - "https://www.elcomercio.com/tendencias/turismo/ruminahui-turismo-sangolqui-gastronomia-museos/"
+  - "https://www.ruminahui.gob.ec/maiz-y-turismo/"
+unmodelled:
+  - fact: "The painter Eduardo Kingman had a house in Sangolquí, which is now his museum"
+    class: person-tie
+    missing: "a person's tie to a place that is neither its maker nor its subject, with its date"
+notes: |
+  A town at 2,500 m in the valley of Los Chillos, half an hour from Quito and grown together with it; 96,647 people lived here in 2022.
+  Its centre has been on the nation's list of cultural heritage since 1992, and in 2020 the canton was named a Pueblo Mágico, a magical
+  town. It is the home of the football club Independiente del Valle.
+  People come above all to eat hornado, roast pork, of which the town calls itself the world capital.
+  The church on the main square, with a Greek front and small Roman-looking towers, is of the early 20th century. Beside it the chapel of
+  San Francisco stands on the ruins of the first parish church. The stone fountain in the square stood through colonial times on the
+  Plaza Grande of Quito.
+  Its best-known monuments are the maize cob and the hummingbird by Gonzalo Endara Crow, and Rumiñahui by Oswaldo Guayasamín.
+  The house of the painter Eduardo Kingman, La Posada de la Soledad, is a museum. The square bears the name of Colonel Juan de Salinas, one of
+  the leaders of the rising of 10 August 1809; the province's tourist page calls him the favourite son of the place, and his ashes lie in a
+  crypt beside the church, which is a small museum.
+  The valley was once called the granary of Quito for its maize. The Fiesta del Maíz y del Turismo has been held since 1960.
+  Along the river Pita there are 18 waterfalls by the Spanish article, and one of them, Cóndor Machay, falls about 80 m.
+  No article tells when the town was founded: the Spanish one takes its beginnings to the 16th century, and the German one has the bare
+  year 1786 in its table. It was made a parish in 1861 and the seat of the new canton of Rumiñahui in 1938.

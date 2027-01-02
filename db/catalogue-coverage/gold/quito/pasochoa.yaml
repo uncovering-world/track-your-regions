@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pasochoa
+ids: {wikidata: Q18901045}
+statements:
+  name: Pasochoa Wildlife Refuge
+  alias: [Refugio de Vida Silvestre Pasochoa, Bosque Protector Pasochoa, Pasochoa]
+  shape: area
+  outline: {osm: way/38193071}
+  location: {lat: -0.45291, lon: -78.49654}
+  placed_in: {value: Ecuador > Pichincha > Mejía, source: "https://es.wikipedia.org/wiki/Refugio_de_vida_silvestre_Pasochoa", note: "in the parish of Uyumbicho"}
+  founded: {from: "1982", source: "https://www.eltelegrafo.com.ec/noticias/de7en7/1/las-faldas-del-pasochoa-albergan-vida-silvestre", note: "as a protected forest; a wildlife refuge since an agreement of ministries of 11 December 1996 (https://es.wikipedia.org/wiki/Refugio_de_vida_silvestre_Pasochoa)"}
+  access: {value: open, source: "https://visitquito.ec/travel-to-quito/", note: "daily 8:00 to 17:00, free, by the tourist office's page of August 2026"}
+  visible: something
+  website: {value: "http://areasprotegidas.ambiente.gob.ec/areas-protegidas/refugio-de-vida-silvestre-pasochoa", source: "https://es.wikipedia.org/wiki/Refugio_de_vida_silvestre_Pasochoa", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Refugio_de_vida_silvestre_Pasochoa"
+  picture: "Pasochoa.jpg"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q18901045"
+  - "https://es.wikipedia.org/wiki/Refugio_de_vida_silvestre_Pasochoa"
+  - "https://de.wikipedia.org/wiki/Refugio_de_Vida_Silvestre_Pasochoa"
+  - "https://visitquito.ec/travel-to-quito/"
+  - "https://visitquito.ec/snow-capped-mountains-and-volcanism/"
+  - "https://pichinchaesturismo.com/es-ec/pichincha/mejia/refugios-vida-silvestre/refugio-vida-silvestre-pasochoa-af6239b0f"
+  - "https://www.eltelegrafo.com.ec/noticias/de7en7/1/las-faldas-del-pasochoa-albergan-vida-silvestre"
+unmodelled: []
+notes: |
+  One of the last native Andean forests near Quito, on the slopes of the extinct volcano Pasochoa. The volcano fell in on its western
+  side and left a horseshoe, and the forest grows inside it. The summit is at 4,199 m by the tourist office.
+  Paths of half an hour to several hours lead through the trees, and there are places to camp and to picnic.
+  It is a place for watching birds: more than 120 kinds are counted, hummingbirds among them. Pumas and white-tailed deer live here too.
+  The way in is a cobbled road of about 5 km from the church of Amaguaña.
+  The sources do not agree on the size: 979.93 ha by the Spanish article, 6.19 km² by the German one and 520 ha by a newspaper of
+  3 January 2016. Nor on the distance from Quito: 45 km by the Spanish article, 25 km by the German one.
+  A foundation, Fundación Natura, ran it until 2011. It is an Important Bird Area.

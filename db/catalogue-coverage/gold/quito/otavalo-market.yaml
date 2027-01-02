@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: otavalo-market
+statements:
+  name: Plaza de los Ponchos
+  alias: [Plaza de Ponchos, Mercado Centenario, Plaza Centenario, Otavalo Market]
+  shape: area
+  location: {value: {lat: 0.22997, lon: -78.26215}, source: "https://www.openstreetmap.org/way/353698077"}
+  outline: {osm: way/353698077}
+  address: {value: "Sucre y Salinas, Otavalo", source: "https://ecuador.travel/la-identidad-se-teje-de-colores-en-otavalo/"}
+  placed_in: Ecuador > Imbabura > Otavalo
+  within: {value: otavalo, source: "https://ecuador.travel/la-identidad-se-teje-de-colores-en-otavalo/"}
+  founded: {from: "1870", source: "https://ecuador.travel/la-identidad-se-teje-de-colores-en-otavalo/", note: "the president, Gabriel García Moreno, set the ground apart for the sale of crafts. A newspaper of 6 November 2025 has the market made formal in the 1960s (https://elnorte.ec/otavalo-artesania-es-un-pilar-de-la-economia/)"}
+  construction: {from: "1971", until: "1971", source: "https://www.elcomercio.com/tendencias/turismo/plaza-ponchos-otavalo-destinos-lonelyplanet/", note: "the concrete canopies, paid for by the Dutch government. Built in 1970 by the English article on the town, and designed in 1972 by the country's tourist page"}
+  maker: {value: Tonny Zwollo, role: architect, source: "https://en.wikipedia.org/wiki/Otavalo_(city)", note: "with the Instituto Otavaleño de Antropología (https://www.elcomercio.com/tendencias/turismo/plaza-ponchos-otavalo-destinos-lonelyplanet/)"}
+  stood: {from: "1870", source: "https://ecuador.travel/la-identidad-se-teje-de-colores-en-otavalo/", note: "the square, from the year the ground was set apart; the canopies are of 1971"}
+  use: {value: craft market, from: "1870", source: "https://ecuador.travel/la-identidad-se-teje-de-colores-en-otavalo/"}
+  access: {value: open, source: "https://www.eluniverso.com/noticias/ecuador/imbabura-movimiento-turistico-plaza-de-los-ponchos-otavalo-comercio-feraido-noviembre-nota/", note: "daily 8:00 to 18:00, by a newspaper of 4 November 2025"}
+  visible: something
+  picture: "Otavalo Ecuador 1684.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Otavalo_(city)"
+  - "https://es.wikipedia.org/wiki/Otavalo"
+  - "https://en.wikivoyage.org/wiki/Otavalo"
+  - "https://ecuador.travel/la-identidad-se-teje-de-colores-en-otavalo/"
+  - "https://www.elcomercio.com/tendencias/turismo/plaza-ponchos-otavalo-destinos-lonelyplanet/"
+  - "https://www.expreso.ec/actualidad/plaza-ponchos-atrapa-turistas-49272.html"
+  - "https://elnorte.ec/plaza-de-ponchos-declarada-zona-de-paz/"
+  - "https://elnorte.ec/otavalo-artesania-es-un-pilar-de-la-economia/"
+  - "https://www.eluniverso.com/noticias/ecuador/imbabura-movimiento-turistico-plaza-de-los-ponchos-otavalo-comercio-feraido-noviembre-nota/"
+  - "https://www.primicias.ec/sociedad/feriado-dia-difuntos-noviembre2025-imbabura-otavalo-ibarra-cotacachi-108348/"
+  - "https://www.roughguides.com/ecuador/northern-sierra/otavalo/"
+  - "https://www.openstreetmap.org/way/353698077"
+unmodelled: []
+notes: |
+  The craft market of the Otavalo people, counted among the largest of its kind in South America. Ponchos, shawls, rugs, blankets and
+  embroidered blouses hang over the lanes, with jewellery, leather, hats, paintings and musical instruments. Haggling is expected.
+  It is held every day, and Saturday is the great day, when the stalls spread through the streets around as far as the main square. Until the
+  1970s there was a market on Saturdays only. A second busy day is Wednesday by the country's tourist page, Rough Guides and a newspaper of
+  January 2017, and Thursday by a newspaper of October 2025.
+  Most stand under 99 concrete canopies shaped like mushrooms, on a square of 6,400 m² (a newspaper of 27 January 2017). In September 2025
+  there were more than 1,000 stalls.
+  Much is made by machine or comes from elsewhere, Peru and Colombia among the places (the English Wikivoyage).
+  On Saturdays there is also an animal market, which Rough Guides calls as real as they come. It is not held here: it has moved to a place
+  5 km north of the town (the English Wikivoyage).
+  Wikidata has no item for it, and no page read gives a point, so it is the map's.

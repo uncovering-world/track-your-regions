@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: otavalo
+ids: {wikidata: Q1020794}
+statements:
+  name: Otavalo
+  alias: [San Luis de Otavalo]
+  shape: area
+  location: {value: {lat: 0.23028, lon: -78.2625}, source: "https://en.wikipedia.org/wiki/Otavalo_(city)"}
+  placed_in: Ecuador > Imbabura > Otavalo
+  founded: {from: "1534-12", source: "https://es.wikipedia.org/wiki/Otavalo", note: "by Sebastián de Benalcázar, by the article's table; an older village was there before. The town was moved from the shore of the lake of San Pablo to where it stands on 5 June 1673"}
+  access: open
+  visible: something
+  website: {value: "https://www.otavalo.gob.ec/", source: "https://es.wikipedia.org/wiki/Otavalo", note: "still the town's own in January 2027, with links to casino advertisements slipped in by somebody else"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Otavalo_(city)"
+  picture: "Otavalo Imbabura nina urkuwan.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1020794"
+  - "https://en.wikipedia.org/wiki/Otavalo_(city)"
+  - "https://es.wikipedia.org/wiki/Otavalo"
+  - "https://de.wikipedia.org/wiki/Otavalo"
+  - "https://fr.wikipedia.org/wiki/Otavalo"
+  - "https://it.wikipedia.org/wiki/Otavalo"
+  - "https://en.wikivoyage.org/wiki/Otavalo"
+  - "https://es.wikivoyage.org/wiki/Otavalo"
+  - "https://www.roughguides.com/ecuador/northern-sierra/otavalo/"
+unmodelled:
+  - fact: "The poet Ariruma Kowii, born in 1961, and the pan flute player Leo Rojas, born in 1984, come from Otavalo"
+    class: person-tie
+    missing: "a person's tie to a place that is neither its maker nor its subject, with its date"
+notes: |
+  A town at about 2,530 m between the volcanoes Imbabura, Cotacachi and Mojanda, two hours by bus north of Quito. It had 41,718 people
+  in 2022. It is the home of the Otavalo, a Kichwa people of weavers and traders, many of whom wear their own dress every day: the men
+  white trousers and a dark poncho, the women a dark skirt and an embroidered white blouse.
+  The market on the Plaza de los Ponchos is what most travellers come for, and it has a file of its own, as have the lake of San Pablo,
+  the falls of Peguche and the bird park.
+  On the main square, Parque Bolívar, are the town hall and the church of San Luis with its eight-sided clock tower, built in 1676–79
+  and raised again in 1880–90. The church of El Jordán is of 1775; after two earthquakes its rebuilding went on from 1925 to 1964.
+  The earthquake of 16 August 1868 destroyed the town.
+  The town became a villa on 16 November 1811, and Simón Bolívar made it a city on 31 October 1829. In 2000 it elected Mario Conejo, the first
+  indigenous mayor of any town in Ecuador.
+  Inti Raymi and San Juan are kept in late June, and the Yamor feast in the first two weeks of September.

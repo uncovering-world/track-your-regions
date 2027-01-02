@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cayambe
+ids: {wikidata: Q754734}
+statements:
+  name: Cayambe
+  alias: [Volcán Cayambe, Nevado Cayambe, Cayambe volcano]
+  shape: area
+  location: {lat: 0.0239, lon: -77.9888}
+  placed_in:
+    - {value: Ecuador > Pichincha > Cayambe, source: "https://www.eldiario.ec/ecuador/ministerio-de-ambiente-habilita-el-acceso-a-la-cumbre-del-nevado-cayambe-con-restricciones-26092025/", note: "the page places the road and the climb in the canton of Cayambe"}
+    - {value: Ecuador > Napo, source: "https://pt.wikipedia.org/wiki/Cayambe_(vulcão)", note: "between the provinces of Pichincha and Napo-Pastaza, by the Portuguese article; the others name Pichincha alone"}
+  within: {value: cayambe-coca, source: "https://en.wikipedia.org/wiki/Cayambe_(volcano)"}
+  access: {value: open, source: "https://www.eldiario.ec/ecuador/ministerio-de-ambiente-habilita-el-acceso-a-la-cumbre-del-nevado-cayambe-con-restricciones-26092025/", note: "the summit was opened again on 27 September 2025, by one route, with registration and a permit beforehand. People still climbed it a year later (https://www.expreso.ec/quito/emergencia-cayambe-ocurrio-ascenso-murio-mujer-297360.html). The gate at Piamonte lets visitors in from 8:00 to 14:00, out by 17:00, by the rules of January 2024 (https://primicias.ec/noticias/sociedad/volcan-cayambe-vias-refugio-normas)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cayambe_(volcano)"
+  picture: "Volcan Cayambe.JPG"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q754734"
+  - "https://en.wikipedia.org/wiki/Cayambe_(volcano)"
+  - "https://es.wikipedia.org/wiki/Volcán_Cayambe"
+  - "https://de.wikipedia.org/wiki/Cayambe_(Vulkan)"
+  - "https://fr.wikipedia.org/wiki/Cayambe"
+  - "https://it.wikipedia.org/wiki/Cayambe_(vulcano)"
+  - "https://pt.wikipedia.org/wiki/Cayambe_(vulcão)"
+  - "https://www.igepn.edu.ec/cayambe"
+  - "https://www.eldiario.ec/ecuador/ministerio-de-ambiente-habilita-el-acceso-a-la-cumbre-del-nevado-cayambe-con-restricciones-26092025/"
+  - "https://www.primicias.ec/sociedad/ascenso-cumbre-volcan-cayambe-muerte-andinistas-ministerio-ambiente-85386/"
+  - "https://primicias.ec/noticias/sociedad/volcan-cayambe-vias-refugio-normas"
+  - "https://www.primicias.ec/sociedad/volcan-cayambe-restriccion-turismo-acumulacion-nieve-ministerio-ambiente-102075/"
+  - "https://www.expreso.ec/quito/emergencia-cayambe-ocurrio-ascenso-murio-mujer-297360.html"
+unmodelled:
+  - fact: "The slope below the Santa Bárbara ridge has been forbidden since December 2024 for the danger of avalanches, and the path through El Arenal was shut in September 2025, while the rest of the mountain is open"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  The third highest mountain of Ecuador, a volcano of 5,790 m under a wide cap of ice, about 60 km north-east of Quito. The line of the
+  equator crosses its southern slope at 4,690 m, which is the highest point of the equator anywhere. Lasting ice lay on that point until
+  about 2006, by the German article.
+  A dirt road climbs from the town of Cayambe to the refuge Ruales Oleas Berge, which has room for 40 people; ordinary cars get to
+  kilometre 7.4, and four-wheel drives to the refuge. The climb from there over the ice has a file of its own.
+  The volcano last erupted in 1785 and 1786 (the Geophysical Institute), and it still counts as active.
+  Edward Whymper and the Carrels, Jean-Antoine and Louis, were the first at the top, in 1880.
+  In April 2024 three climbers were carried into a crevasse by an avalanche, and the summit was shut until 16 December 2024.
+  From 1 August to 27 September 2025 deep snow closed everything above the refuge. In September 2026 a woman died on the way up.

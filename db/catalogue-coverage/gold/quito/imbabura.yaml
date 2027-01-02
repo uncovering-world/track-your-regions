@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: imbabura
+ids: {wikidata: Q1659771}
+statements:
+  name: Imbabura
+  alias: [Volcán Imbabura, Imbabura Volcano, Taita Imbabura]
+  shape: area
+  location: {lat: 0.25806, lon: -78.17972}
+  placed_in: {value: Ecuador > Imbabura, source: "https://en.wikipedia.org/wiki/Imbabura_Volcano"}
+  access: {value: open, source: "https://www.vistazo.com/actualidad/2026-12-29-nina-impactada-por-rayo-cerro-imbabura-bomberos-rescataron-cuatro-personas-ecuador-IL11387971", note: "people walked up it on 28 December 2026, by the page of the next day. There was no post at its foot to count the climbers in March 2025, when one was proposed (https://elnorte.ec/paseos-al-volcan-imbabura-seran-analizados/)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Imbabura_Volcano"
+  picture: "Muelle del lago San Pablo.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1659771"
+  - "https://en.wikipedia.org/wiki/Imbabura_Volcano"
+  - "https://es.wikipedia.org/wiki/Volcán_Imbabura"
+  - "https://de.wikipedia.org/wiki/Imbabura_(Vulkan)"
+  - "https://fr.wikipedia.org/wiki/Imbabura_(volcan)"
+  - "https://it.wikipedia.org/wiki/Imbabura_(vulcano)"
+  - "https://www.igepn.edu.ec/imbabura"
+  - "https://elnorte.ec/paseos-al-volcan-imbabura-seran-analizados/"
+  - "https://www.eluniverso.com/noticias/ecuador/imbabura-espera-a-los-turistas-en-este-feriado-con-una-ruta-de-10-paradas-en-el-geoparque-mundial-de-la-unesco-nota/"
+  - "https://www.vistazo.com/actualidad/2026-12-29-nina-impactada-por-rayo-cerro-imbabura-bomberos-rescataron-cuatro-personas-ecuador-IL11387971"
+unmodelled: []
+notes: |
+  The volcano that stands over Otavalo, Ibarra and the lake of San Pablo, 4,621 m high by the Geophysical Institute; the German article
+  has 4,609 m and the Spanish one 4,640 m. Its top is often in the clouds. Its slopes are fertile, and maize and beans are grown round it.
+  The people round it call it Taita, father, and hold it sacred. In their stories its wife is the volcano Cotacachi across the valley.
+  It last erupted about 8,000 years ago by the Geophysical Institute and about 5550 BCE by the tables of the articles, and it is watched as
+  a volcano that may wake. Two smaller cones stand against it, Loma Artezón to the north and Huarmi Imbabura to the south, or to the west
+  by the English and the German article.
+  A path from the village of La Esperanza leads to the top, and a guide is advised. Two people had died on the mountain in 2025 by
+  March of that year, and 65 had been rescued the year before. On 28 December 2026 lightning struck a girl of a party of four on the way down.
+  The province named after it has been a UNESCO Global Geopark since 17 April 2019.

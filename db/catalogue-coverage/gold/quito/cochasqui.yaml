@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cochasqui
+ids: {wikidata: Q5103621}
+statements:
+  name: Cochasquí
+  alias: [Parque Arqueológico Cochasquí, Cochasquí Archaeological Park, Cochasquí pyramids]
+  shape: area
+  location: {lat: 0.05506, lon: -78.30408}
+  placed_in: {value: Ecuador > Pichincha > Pedro Moncayo, source: "https://www.expreso.ec/quito/a-una-hora-de-quito-hay-15-piramides-llamas-y-un-museo-inmersivo-asi-es-cochasqui-295198.html", note: "in the parish of Tocachi"}
+  construction:
+    - {from: "1250~", until: "1550~", source: "https://en.wikipedia.org/wiki/Cochasquí", note: "the mounds and pyramids, raised at different times, some of them over smaller ones. Rough Guides dates the site to about 900"}
+  stood: {from: "12XX~", source: "https://en.wikipedia.org/wiki/Cochasquí", note: "the building of the mounds began about 1250; people had lived here since about 950"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Cochasquí", note: "earth mounds under grass; its people had moved away in the decades after 1561"}
+  use:
+    - {value: ceremonial centre, from: "1250~", until: "", source: "https://en.wikipedia.org/wiki/Cochasquí", note: "as it is thought"}
+    - {value: burial ground, until: "", source: "https://en.wikipedia.org/wiki/Cochasquí", note: "some of the round mounds"}
+    - {value: way station of the Incas, until: "", source: "https://en.wikipedia.org/wiki/Cochasquí"}
+    - {value: farming estate, from: "1655", until: "", source: "https://en.wikipedia.org/wiki/Cochasquí", note: "of the Freire family until the independence from Spain"}
+    - {value: archaeological park, from: "1981", source: "https://en.wikipedia.org/wiki/Cochasquí"}
+  access: {value: open, source: "https://www.expreso.ec/quito/a-una-hora-de-quito-hay-15-piramides-llamas-y-un-museo-inmersivo-asi-es-cochasqui-295198.html", note: "daily 8:00 to 16:30 (last tour 15:30), with a guide, in groups that leave about every 15 minutes; the page is of September 2026. It names a picnic at 1.50 dollars (USD) and camping at 3.08 a person and night, no pets there, and no price of entry. The province's tourist page of December 2019 has 1 dollar for nationals, children up to 12 years 0.50, and 3 for foreigners of any age (https://pichinchaesturismo.com/amg8kg5fk)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cochasquí"
+  picture: "Cochasquí Pyramid 13 seen from the northeast.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://www.wikidata.org/wiki/Q5103621"
+  - "https://en.wikipedia.org/wiki/Cochasquí"
+  - "https://es.wikipedia.org/wiki/Cochasquí"
+  - "https://de.wikipedia.org/wiki/Cochasquí"
+  - "https://pt.wikipedia.org/wiki/Cochasquí"
+  - "https://www.expreso.ec/quito/a-una-hora-de-quito-hay-15-piramides-llamas-y-un-museo-inmersivo-asi-es-cochasqui-295198.html"
+  - "https://pichinchaesturismo.com/amg8kg5fk"
+  - "https://www.roughguides.com/ecuador/northern-sierra/cayambe-around/"
+unmodelled:
+  - fact: "The astronomer Pierre Bouguer of the French Geodesic Mission took measurements from the top of one of the pyramids of Cochasquí on 20 March 1740"
+    class: person-tie
+    missing: "a person's tie to a place that is neither its maker nor its subject, with its date"
+notes: |
+  Fifteen flat-topped pyramids of earth and blocks of cangahua, a soft volcanic rock, now under grass, on the slopes of Mojanda,
+  52 km north of Quito. Nine have long ramps. The Caranqui people built them, by the Wikipedia articles and the press; Rough Guides
+  names the Cara or the Cayambi. They are thought to have been temples; others take the place for an observatory or a fortress. The highest
+  is 21 m, and the longest ramp 200 m by the Portuguese article and 290 m by the German one.
+  South of them stand burial mounds: at least 15 by the English article, nine by a newspaper of September 2026, 21 by the province's
+  tourist page.
+  The visit takes about two hours: the pyramids, and the museum named after Quilago, a woman who led Cochasquí against the Incas,
+  in three rooms. Fifty llamas graze here. Two Cara houses were rebuilt, with a garden of medicinal plants (Rough Guides, 2024). On a
+  clear day one sees Quito and Cotopaxi.
+  Legend has the Inca Huayna Capac marry the captive Quilago, who tried to kill him and was put to death.
+  Max Uhle dug here first, in 1932, paid by Jacinto Jijón y Caamaño; looters had already torn open one pyramid. Udo Oberem led a
+  group from Bonn in 1964 and 1965.
+  People of the villages nearby still gather here for the feasts of Mushak Nina and Inti Raymi.
+  The height is 3,040 m by the English article and 3,100 m by the others and Rough Guides. The site covers 83.9 ha by the Spanish article
+  and more than 85 by the newspaper.

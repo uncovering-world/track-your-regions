@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mindo-waterfalls
+statements:
+  name: Waterfalls of Mindo
+  alias: [Cascadas de Mindo, Santuario de Cascadas, Waterfall Sanctuary]
+  shape: area
+  location: {value: {lat: -0.07514, lon: -78.76797}, source: "https://www.openstreetmap.org/node/3505146753", note: "the way in by the cable basket"}
+  placed_in: {value: Ecuador > Pichincha > Mindo, source: "https://www.eluniverso.com/deportes/otros-deportes/mindo-se-prepara-para-el-feriado-del-10-de-agosto-con-deportes-extremos-entre-cascadas-rios-y-naturaleza-nota/"}
+  access: {value: open, source: "https://www.eluniverso.com/deportes/otros-deportes/mindo-se-prepara-para-el-feriado-del-10-de-agosto-con-deportes-extremos-entre-cascadas-rios-y-naturaleza-nota/", note: "about 5 dollars (USD) a person, the ride in the basket over the valley included (page of 5 August 2026). A tour firm's page of 11 December 2026 has the same 5 dollars, and 3 more for the platform at the top of the Nambillo waterfall (https://happygringo.com/blog/mindo-ecuador/). No page read gives the hours or a child's price"}
+  visible: something
+  picture: {value: "Waterfall in Mindo.JPG", note: "the Nambillo waterfall"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.eluniverso.com/deportes/otros-deportes/mindo-se-prepara-para-el-feriado-del-10-de-agosto-con-deportes-extremos-entre-cascadas-rios-y-naturaleza-nota/"
+  - "https://www.eltelegrafo.com.ec/noticias/viaja/1/mindo-iman-turismo-foraneo"
+  - "https://pichinchaesturismo.com/awxju41mg"
+  - "https://pichinchaesturismo.com/es-ec/pichincha/san-miguel-de-los-bancos/tips-viajar/historia-turismo-mindo-adavaa246"
+  - "https://en.wikivoyage.org/wiki/Mindo"
+  - "https://happygringo.com/blog/mindo-ecuador/"
+  - "https://www.openstreetmap.org/node/3505146753"
+unmodelled: []
+notes: |
+  Up to seven waterfalls in the cloud forest above Mindo, joined by footpaths. They are reached by the tarabita, an open basket on a cable
+  that carries a few people at a time over the gorge of the river Nambillo. The ride is 530 m long and about 150 m above the river (a newspaper of 17 April 2019).
+  Three paths start from the basket (the tour firm's page of December 2026). One reaches the Nambillo waterfall, where people bathe, in 20 minutes.
+  One goes to Reina, the most impressive and the hardest to reach, in 50. The third, of 35 minutes, passes five falls: Ondina, Guarumos,
+  Colibríes, Madre and Maderos. To see all of them takes about five hours, by Wikivoyage. Some paths are steep and narrow, and a swimsuit is
+  worth bringing. The land is private.
+  The basket is 7 km uphill from the village: on foot, by bicycle or by taxi. Shared trucks cost 1 dollar a person each way by
+  Wikivoyage.
+  The province's page of November 2024 names two more walks to falls at Mindo: a long one through the protected forest to the Nambillo
+  waterfall, and one in the reserve of Río Bravo.
+  No page read gives the height of these falls or the year the basket was built. A waterfall of about 45 m at Mindo is climbed down on ropes
+  (the newspaper of August 2026); the page does not name it.

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tulipe
+ids: {wikidata: Q116753992}
+statements:
+  name: Tulipe
+  alias: [Complejo Arqueológico Tulipe, Museo de Sitio Tulipe, Museo de Sitio de Tulipe]
+  shape: area
+  location: {value: {lat: 0.08605, lon: -78.73679}, source: "https://www.openstreetmap.org/way/1382171869", note: "the sunken pools"}
+  outline: {osm: way/1382171869}
+  placed_in: {value: Ecuador > Pichincha > Quito, source: "https://es.wikipedia.org/wiki/Tulipe"}
+  stood: true
+  ruined: {source: "https://es.wikipedia.org/wiki/Tulipe", note: "left after the Spanish conquest and grown over by the forest"}
+  use:
+    - {value: ceremonial centre, until: "", source: "https://es.wikipedia.org/wiki/Tulipe", note: "of the Yumbo, until after the Spanish conquest"}
+    - {value: museum of the site, from: "2007-03-24", source: "https://es.wikipedia.org/wiki/Tulipe"}
+  access: {value: open, source: "https://museosquito.gob.ec/espacios/complejo-arqueologico-tulipe/", note: "Wednesday to Sunday and on holidays 9:00 to 17:00, free, with a free guide (read in January 2027). The tourist office's page of September 2025 has 9:00 to 16:00 and 3 dollars (USD), children, students and seniors 1 (https://visitquito.ec/es/travel/cultura/complejo-arqueologico-tulipe/)"}
+  season_rule: {value: "Closed on Mondays and Tuesdays", source: "https://museosquito.gob.ec/espacios/complejo-arqueologico-tulipe/"}
+  address: {value: "Vía La Armenia - Pacto, km 9, Tulipe, Nanegalito", source: "https://museosquito.gob.ec/espacios/complejo-arqueologico-tulipe/"}
+  visible: something
+  website: "https://museosquito.gob.ec/espacios/complejo-arqueologico-tulipe/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Tulipe"
+  picture: "Tulipe-ruinas.jpg"
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://www.wikidata.org/wiki/Q116753992"
+  - "https://es.wikipedia.org/wiki/Tulipe"
+  - "https://museosquito.gob.ec/espacios/complejo-arqueologico-tulipe/"
+  - "https://visitquito.ec/es/travel/cultura/complejo-arqueologico-tulipe/"
+  - "https://www.elcomercio.com/actualidad/quito/tulipe-centro-ceremonial-y-residencial/"
+  - "https://www.openstreetmap.org/way/1382171869"
+unmodelled: []
+notes: |
+  Seven sunken pools walled with stone, which the Yumbo people built in the cloud forest north-west of Quito, with channels to fill
+  them. Two are half-moons and two are rectangles, and one is taken for the shape of a jaguar. They are thought to have served rites, or
+  to watch the stars mirrored in the water.
+  Six lie close together. The seventh, round and with an islet in the middle, is 500 m to the north-west by the Spanish article and
+  1 km away by a newspaper of 30 October 2011. South of the six is a small bath house held to be Inca for its niches.
+  A museum of three rooms tells of the Yumbo, and a path through the forest passes a hanging bridge.
+  No page read gives the years in which the pools were built: the article names the period of integration, and the tourist office says that
+  the Yumbo lived here more than 1,200 years ago.
+  Settlers of the late 19th century came upon the pools. Frank Salomon and Clark Erickson cleared and mapped them in 1978 and 1979, and
+  from 2001 to 2004 the city's heritage fund dug and restored them under Hólguer Jara. The work won Spain's Queen Sofía prize in 2011.
+  Terraces on the slope south of the pools were dug out in 2003. Of four mounds round the valley, two are gone through farming.
+  The place is at 1,450 m, 70 km from Quito (the newspaper). The turning is at kilometre 60 of the road from Calacalí to La
+  Independencia.

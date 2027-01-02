@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cotacachi-volcano
+ids: {wikidata: Q1136571}
+statements:
+  name: Cotacachi
+  alias: [Volcán Cotacachi, Cotacachi Volcano, Mama Cotacachi]
+  shape: area
+  location: {lat: 0.36083, lon: -78.34917}
+  placed_in: {value: Ecuador > Imbabura > Cotacachi, source: "https://es.wikipedia.org/wiki/Volcán_Cotacachi"}
+  within: {value: cotacachi-cayapas, source: "https://www.roughguides.com/ecuador/northern-sierra/around-otavalo/"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cotacachi_Volcano"
+  picture: "Cotacachi Ecuador736.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1136571"
+  - "https://en.wikipedia.org/wiki/Cotacachi_Volcano"
+  - "https://es.wikipedia.org/wiki/Volcán_Cotacachi"
+  - "https://de.wikipedia.org/wiki/Cotacachi_(Vulkan)"
+  - "https://fr.wikipedia.org/wiki/Cotacachi_(volcan)"
+  - "https://es.wikipedia.org/wiki/Volcán_Imbabura"
+  - "https://en.wikipedia.org/wiki/Cuicocha"
+  - "https://www.igepn.edu.ec/cuicocha"
+  - "https://www.roughguides.com/ecuador/northern-sierra/around-otavalo/"
+unmodelled: []
+notes: |
+  A volcano of 4,944 m above the town of Cotacachi and the lake of Cuicocha: dormant by the English and the French article, long extinct
+  by the German one. Snow still dusts the top, but its glacier is gone, which the older people of the valley take for a punishment.
+  The people of the valley call it Mama Cotacachi, and in their stories it is the wife of the volcano Imbabura.
+  The way up starts at some aerials on its eastern side, at the end of the dirt road that runs north from the gate of Cuicocha. It is
+  no technical climb, but there is scrambling near the top, stones fall, and fog often hides the way, so a guide is advised (Rough Guides, 2024).
+  Edward Whymper and the two Carrels were the first at the top, on 24 April 1880. In October 1737 the French Geodesic Mission had set up a
+  signal on the mountain for its measuring (the Spanish article).
+  With Cuicocha it is one volcanic complex, put in October 2022 among the 100 geological heritage sites of the International Union of
+  Geological Sciences.
+  Whether the way up is open in January 2027 is not known: no page of 2025 or 2026 read speaks of it.

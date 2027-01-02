@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cotopaxi-national-park
+ids: {wikidata: Q1851352}
+statements:
+  name: Cotopaxi National Park
+  alias: [Parque Nacional Cotopaxi]
+  shape: area
+  outline: {osm: relation/225642}
+  location: {lat: -0.68417, lon: -78.43722}
+  placed_in:
+    - {value: Ecuador > Cotopaxi, source: "https://es.wikipedia.org/wiki/Parque_nacional_Cotopaxi"}
+    - {value: Ecuador > Pichincha, source: "https://es.wikipedia.org/wiki/Parque_nacional_Cotopaxi"}
+    - {value: Ecuador > Napo, source: "https://es.wikipedia.org/wiki/Parque_nacional_Cotopaxi"}
+  founded: {from: "1975-08-11", source: "https://es.wikipedia.org/wiki/Parque_nacional_Cotopaxi", note: "by an agreement of ministries"}
+  access: {value: open, source: "https://www.expreso.ec/quito/ruta-en-bicicleta-por-el-cotopaxi-paseo-familiar-una-hora-de-quito-275083.html", note: "entry 8:00 to 15:00, out by 17:00; every visitor signs in at the gate (page of 20 February 2026). On 10 and 11 August 2026 the southern gate was to shut for some hours for the park's anniversary, the northern one not (https://www.vistazo.com/actualidad/2026-08-07-parque-nacional-cotopaxi-cerrara-temporalmente-accesos-estas-son-fechas-horarios-feriado-turismo-ecuador-GE11151575). No page read gives the price of entry"}
+  closure:
+    - {from: "2022-10-22", until: "2022-10-26", source: "https://www.elcomercio.com/actualidad/ecuador/parque-nacional-cotopaxi-atencion-publico/", note: "the whole park, after the eruption of 21 October (the first day: https://primicias.ec/noticias/sucesos/cuatro-areas-montanistas-parque-cotopaxi). The high mountain stayed shut longer"}
+  visible: something
+  website: {value: "http://www.ambiente.gob.ec/parque-nacional-cotopaxi/", source: "https://es.wikipedia.org/wiki/Parque_nacional_Cotopaxi", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cotopaxi_National_Park"
+  picture: "Cotopaxi volcano 2008-06-27T1322.jpg"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1851352"
+  - "https://en.wikipedia.org/wiki/Cotopaxi_National_Park"
+  - "https://es.wikipedia.org/wiki/Parque_nacional_Cotopaxi"
+  - "https://de.wikipedia.org/wiki/Nationalpark_Cotopaxi"
+  - "https://fr.wikipedia.org/wiki/Parc_national_du_Cotopaxi"
+  - "https://es.wikivoyage.org/wiki/Parque_Nacional_Cotopaxi"
+  - "https://www.roughguides.com/ecuador/central-sierra/parque-nacional-cotopaxi/"
+  - "https://www.expreso.ec/quito/ruta-en-bicicleta-por-el-cotopaxi-paseo-familiar-una-hora-de-quito-275083.html"
+  - "https://www.vistazo.com/actualidad/2026-08-07-parque-nacional-cotopaxi-cerrara-temporalmente-accesos-estas-son-fechas-horarios-feriado-turismo-ecuador-GE11151575"
+  - "https://www.elcomercio.com/actualidad/ecuador/parque-nacional-cotopaxi-atencion-publico/"
+  - "https://primicias.ec/noticias/sucesos/cuatro-areas-montanistas-parque-cotopaxi"
+  - "https://www.elcomercio.com/actualidad/ecuador/acenso-volcan-cotopaxi-turistas-andinistas/"
+unmodelled: []
+notes: |
+  The high grassland, the páramo, round the volcano Cotopaxi, which stands inside the park and has a file of its own. It was the
+  first national park on Ecuador's mainland and is the most visited one there, with about 300,000 visitors a year by a newspaper of
+  20 February 2026. Quito is 45 km away and Latacunga 31 km (the Spanish article).
+  There are two gates. The southern one, El Caspi, is reached from the highway at kilometre 42 between Quito and Latacunga; the
+  northern one by a cobbled road from Machachi by way of Güitig and El Pedregal (the Spanish Wikivoyage).
+  Ten kilometres from the main gate is the Museo Mariscal Sucre, with stuffed animals and finds from the old sites, and five
+  kilometres further the lake of Limpiopungo, which has a file of its own. The road ends 13 km beyond the lake at a car park 4,600 m up,
+  below the volcano's refuge (Rough Guides, 2023).
+  The track that goes round the volcano to the north-east passes the remains of an Inca fort, the Pucará del Salitre; there is not a
+  great deal to see. Near the
+  northern gate lie the lagoon of Santo Domingo and clear springs of meltwater. A level road of 13 km is a favourite for cycling.
+  Visitors see rabbits, deer and wild horses most often; the Andean fox, the puma, the spectacled bear and the condor live here too
+  (the newspaper), with over ninety species of birds (Rough Guides).
+  The park was also shut after the volcano woke on 14 August 2015. Its gates and the refuge opened again in 2016 or 2017, the summit last,
+  on 4 October 2017 (a newspaper of 10 October 2017).
+  March, April and May are the wettest months (the Spanish Wikivoyage).
+  The sources do not agree on the size: 33,393 ha by the French article and the Spanish Wikivoyage, 32,255 ha by the Spanish article,
+  322.72 km² by the German one. It lies between about 3,400 and 5,897 m.

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cotopaxi-volcano
+ids: {wikidata: Q181476}
+statements:
+  name: Cotopaxi
+  alias: [Volcán Cotopaxi, Cotopaxi volcano]
+  shape: area
+  location: {lat: -0.68056, lon: -78.43778}
+  placed_in:
+    - {value: Ecuador > Cotopaxi, source: "https://es.wikipedia.org/wiki/Volcán_Cotopaxi"}
+    - {value: Ecuador > Pichincha, source: "https://fr.wikipedia.org/wiki/Cotopaxi", note: "the French article gives both provinces, the Spanish one Cotopaxi alone"}
+  within: {value: cotopaxi-national-park, source: "https://en.wikipedia.org/wiki/Cotopaxi_National_Park", note: "inside the park's bounds"}
+  access: {value: open, source: "https://igepn.edu.ec/interactuamos-con-usted/2375-ig-epn-entrega-material-educativo-para-fortalecer-la-prevencion-en-la-ruta-de-ascenso-al-volcan-cotopaxi", note: "thousands of people go up to the refuge or the summit each year, by the Geophysical Institute's page of 21 July 2026. The summit was opened again on 21 February 2024, at first only to groups of tour operators and mountain clubs (https://primicias.ec/noticias/sociedad/ascenso-cumbre-volcan-cotopaxi-reabren). The hours are the park's"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cotopaxi"
+  picture: "Vólcan Cotopaxi.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q181476"
+  - "https://en.wikipedia.org/wiki/Cotopaxi"
+  - "https://es.wikipedia.org/wiki/Volcán_Cotopaxi"
+  - "https://de.wikipedia.org/wiki/Cotopaxi"
+  - "https://fr.wikipedia.org/wiki/Cotopaxi"
+  - "https://it.wikipedia.org/wiki/Cotopaxi"
+  - "https://pt.wikipedia.org/wiki/Cotopaxi"
+  - "https://en.wikipedia.org/wiki/Cotopaxi_National_Park"
+  - "https://www.igepn.edu.ec/cotopaxi"
+  - "https://igepn.edu.ec/interactuamos-con-usted/2375-ig-epn-entrega-material-educativo-para-fortalecer-la-prevencion-en-la-ruta-de-ascenso-al-volcan-cotopaxi"
+  - "https://primicias.ec/noticias/sociedad/ascenso-cumbre-volcan-cotopaxi-reabren"
+  - "https://www.roughguides.com/ecuador/central-sierra/parque-nacional-cotopaxi/"
+unmodelled: []
+notes: |
+  An active volcano of 5,897 m with an almost even cone under ice, the second highest mountain of Ecuador after Chimborazo. On a clear
+  day it is seen from Quito, about 50 km to the north, and from Latacunga. Its crater is 800 by 550 m wide and 250 m deep.
+  Most visitors drive to the car park at 4,600 m. A steep path leads on to the José Ribas refuge, built in 1971 and enlarged in 2005,
+  which many go up to for the day. It stands at
+  4,860 m by the Geophysical Institute and 4,864 m by the English article. The climb to the summit has a file of its own.
+  It is one of the most dangerous volcanoes of South America. The great eruption of 26 June 1877 melted the ice, and mud ran more
+  than 100 km and destroyed Latacunga, as eruptions of 1744 and 1768 had done. The last two were small: from 14 August 2015 to the end
+  of November of that year, and from October 2022 to July 2023 (the Geophysical Institute). The English article on the park has the one of 2015
+  end on 24 January 2016.
+  Wilhelm Reiss and Ángel María Escobar were the first at the top, on 28 November 1872; the German article has the day before.
+  Alexander von Humboldt had reached about 4,500 m in 1802. Frederic Edwin Church painted the mountain in 1855 and 1862.
+  On Easter Sunday 1996 an avalanche half buried the refuge, and 13 people died on the slope above it.
+  The name is said to mean the neck of the moon; the Spanish article says that its origin is not known.

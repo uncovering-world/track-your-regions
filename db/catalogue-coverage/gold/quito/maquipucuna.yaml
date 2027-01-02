@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maquipucuna
+ids: {wikidata: Q6754334}
+statements:
+  name: Maquipucuna Reserve
+  alias: [Reserva Maquipucuna, Maquipucuna]
+  shape: area
+  location: {value: {lat: 0.1244, lon: -78.6292}, source: "https://de.wikipedia.org/wiki/Reserva_Maquipucuna", note: "the map the article links to. The item's two points are both off: 0 and -78.35, which the articles' infoboxes have too, is a rounded one east of Quito, and 0.05387 and -78.67921 lies some 10 km to the south-west"}
+  placed_in: {value: Ecuador > Pichincha > Quito, source: "https://en.wikipedia.org/wiki/Maquipucuna", note: "in the parish of Nanegal"}
+  founded: {from: "1987", source: "https://en.wikipedia.org/wiki/Maquipucuna", note: "the owner's pages name 1988 for the foundation that runs it, and no year for the reserve"}
+  access: {value: open, source: "https://visitquito.ec/maquipucuna-reserve/", note: "all year round, best from June to November, by the tourist office's page of August 2026. People come for the day or stay at the lodge. No page read gives the price or the hours of a day visit"}
+  visible: something
+  website: "https://www.maquipucuna.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Maquipucuna"
+  picture: "Maquipucuna Reserve mountains.jpg"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6754334"
+  - "https://en.wikipedia.org/wiki/Maquipucuna"
+  - "https://es.wikipedia.org/wiki/Maquipucuna"
+  - "https://de.wikipedia.org/wiki/Reserva_Maquipucuna"
+  - "https://www.maquipucuna.org/"
+  - "https://www.maquipucuna.org/our-story"
+  - "https://www.maquipucuna.org/fundacion-maquipucuna"
+  - "https://www.maquipucuna.org/what-to-do"
+  - "https://www.maquipucuna.org/activities"
+  - "https://www.maquipucuna.org/how-to-get-here-what-to-bring"
+  - "https://visitquito.ec/maquipucuna-reserve/"
+  - "https://www.primicias.ec/quito/feriado-semana-santa-viajes-destinos-ecuador-119550/"
+unmodelled: []
+notes: |
+  A private reserve of cloud forest of more than 6,000 ha north-west of Quito, two hours by road (the owner) or an hour and a half (the
+  tourist office). It climbs from about 900 to 2,785 m.
+  It is known for the Andean or spectacled bears that come down to eat wild avocados. The season lasts four to ten weeks and falls
+  between July and February by the owner's page; the tourist office has it from July to November, the articles in November and December.
+  More than 400 kinds of birds have been counted here, 45 kinds of mammals, of which 19 are bats, and over 2,000 plants. A frog, Hyloxalus
+  maquipucuna, is known from nowhere else. BirdLife International named the reserve an Important Bird Area in 2005, and it lies in the
+  Chocó Andino biosphere reserve, which UNESCO recognised in July 2018.
+  There is a lodge by the river Umachaca, a campsite, and 32 or 40 km of paths (the owner's pages differ), the nearest to a waterfall about
+  ten minutes away. Old sunken paths and mounds of the Yumbo people lie in the forest.
+  Rubber boots are advised, and the rain comes mostly in the afternoon.
+  Rodrigo Ontaneda and Rebeca Justicia founded it. The foundation that runs it dates from 1988, a year after the year the articles give
+  for the reserve.

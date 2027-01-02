@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bellavista
+ids: {wikidata: Q4883553}
+statements:
+  name: Bellavista Cloud Forest Reserve
+  alias: [Bellavista Cloud Forest, Bellavista]
+  shape: area
+  location: {lat: -0.01583, lon: -78.68139}
+  placed_in: {value: Ecuador > Pichincha > Quito, source: judgement, note: "in the valley of Tandayapa, reached by way of Nanegalito; the English article names the province alone"}
+  founded: {from: "1991", source: "https://en.wikipedia.org/wiki/Bellavista_Cloud_Forest_Reserve", note: "Richard Parsons and Gloria Nichols bought the first land. On 26 June 2019 347 ha entered the state's system of protected areas (https://bellavistacloudforest.com/area-protegida/)"}
+  construction: {from: "1991", until: "", source: "https://en.wikipedia.org/wiki/Bellavista_Cloud_Forest_Reserve", note: "the lodge, its dome first; guest houses were added later"}
+  maker: {value: Richard Parsons, role: designer, source: "https://en.wikipedia.org/wiki/Bellavista_Cloud_Forest_Reserve", note: "of the dome, with local architects whom the article does not name"}
+  access: {value: restricted, source: "https://visitquito.ec/bellavista-cloud-forest-in-tandayapa-cloud-forest-90-minutes-from-quito/", note: "every day, by booking only; packages from 110 dollars (USD) a day, by the tourist office's page of August 2026. Guided walks leave at 6:15, 9:30 and 15:00 (https://bellavistacloudforest.com/senderos-y-caminatas-guiadas/)"}
+  visible: something
+  website: "https://bellavistacloudforest.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bellavista_Cloud_Forest_Reserve"
+  picture: "Bellavista View 2015-06-06 (1) (39599642954).jpg"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q4883553"
+  - "https://en.wikipedia.org/wiki/Bellavista_Cloud_Forest_Reserve"
+  - "https://bellavistacloudforest.com/"
+  - "https://bellavistacloudforest.com/el-lodge-nuestro-sueno/"
+  - "https://bellavistacloudforest.com/area-protegida/"
+  - "https://bellavistacloudforest.com/senderos-y-caminatas-guiadas/"
+  - "https://bellavistacloudforest.com/contacto/"
+  - "https://visitquito.ec/bellavista-cloud-forest-in-tandayapa-cloud-forest-90-minutes-from-quito/"
+unmodelled: []
+notes: |
+  A private cloud forest with a lodge above the valley of Tandayapa, 52 km from Quito or about an hour and a half by car. Hummingbirds come to the
+  feeders by the house, and some twenty paths, more than 10 km together, lead into the forest, where there are four waterfalls.
+  The lodge is a dome of wood and glass four storeys high, begun in 1991, with a restaurant and platforms to look out from.
+  Its owners call it the first private reserve to enter the state's system of protected areas. They bought 57 ha in 1991 and hold 400 ha today; the English
+  article writes 2,000 acres, and the tourist office about 700 ha.
+  The reserve lies in the Important Bird Area of Mindo, which BirdLife International named in 1997. Over 300 species of birds are recorded
+  in it, by its owners.
+  Mist is part of every day here: the tourist office advises being on the way back before 16:30 or 17:00, and dressing in layers.
+  Walkers may take the paths alone with a simple map or go with a guide; rubber boots are lent free.

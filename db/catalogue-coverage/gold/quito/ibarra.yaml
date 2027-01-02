@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ibarra
+ids: {wikidata: Q946384}
+statements:
+  name: Ibarra
+  alias: [San Miguel de Ibarra]
+  shape: area
+  location: {value: {lat: 0.35172, lon: -78.11845}, source: "https://de.wikipedia.org/wiki/Ibarra", note: "the old centre; the item's point lies some 1.8 km north-west of it"}
+  placed_in: Ecuador > Imbabura > Ibarra
+  founded: {from: "1606-09-28", source: "https://es.wikipedia.org/wiki/Ibarra_(Ecuador)", note: "by Cristóbal de Troya, on the order of Miguel de Ibarra; the German article has 29 September, the feast of the archangel Michael"}
+  access: open
+  visible: something
+  website: {value: "https://www.ibarra.gob.ec/", source: "https://it.wikipedia.org/wiki/Ibarra_(Ecuador)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ibarra,_Ecuador"
+  picture: "Iglesia y plazoleta de San Agustín.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q946384"
+  - "https://en.wikipedia.org/wiki/Ibarra,_Ecuador"
+  - "https://es.wikipedia.org/wiki/Ibarra_(Ecuador)"
+  - "https://de.wikipedia.org/wiki/Ibarra"
+  - "https://fr.wikipedia.org/wiki/Ibarra_(Équateur)"
+  - "https://it.wikipedia.org/wiki/Ibarra_(Ecuador)"
+  - "https://pt.wikipedia.org/wiki/Ibarra_(Equador)"
+  - "https://en.wikivoyage.org/wiki/Ibarra"
+  - "https://www.roughguides.com/ecuador/northern-sierra/ibarra-around/"
+  - "https://www.eluniverso.com/noticias/ecuador/escapate-a-ibarra-para-disfrutar-del-patrimonio-naturaleza-y-gastronomia-nota/"
+  - "https://www.eluniverso.com/comunidad/ecuador/una-navidad-sobre-rieles-el-expreso-polar-de-ibarra-conquista-a-los-turistas-nota/"
+  - "https://www.eluniverso.com/noticias/ecuador/imbabura-espera-a-los-turistas-en-este-feriado-con-una-ruta-de-10-paradas-en-el-geoparque-mundial-de-la-unesco-nota/"
+unmodelled:
+  - fact: "The painter Rafael Troya was born in Ibarra in 1845, and the journalist and politician Pedro Moncayo in a house of the town that still stands"
+    class: person-tie
+    missing: "a person's tie to a place that is neither its maker nor its subject, with its date"
+notes: |
+  The capital of the province of Imbabura, 115 km north-east of Quito at about 2,200 m, at the foot of the volcano Imbabura. It had
+  157,941 people in 2022. It is called the white city for its whitewashed houses.
+  The earthquake of 16 August 1868 killed more than 13,000 people and destroyed almost the whole town. Those who lived moved to the plain
+  of La Esperanza, and on 28 April 1872 they came back to a town built anew; the day is still kept as El Retorno, the return. The
+  cathedral is of 1872–78.
+  The cathedral, with apostles painted by Rafael Troya, and the clock tower El Torreón stand on the Parque Pedro Moncayo. A block to the
+  west the Basílica de la Merced faces the old barracks with their battlements, where stalls sell nogadas and arrope de mora.
+  The ice of the town is helado de paila, fruit juice beaten in a bronze pan over ice, salt and straw. The Spanish article has Rosalía
+  Suárez make it first about 1896, and her parlour is still there; the English one takes it back to Inca times.
+  The Inca ruler Atahualpa is said to have been born at Caranqui, some 2 km from the town as it then was.
+  On 17 July 1823 Simón Bolívar himself led the battle of Ibarra, which ended Spanish rule in these parts.
+  The tourist train Tayta Imbabura runs from here through San Antonio to Andrade Marín and back, Wednesday to Sunday at 8:00, 11:00 and
+  14:00 (a newspaper of 24 December 2026). The older train to Salinas and the lake of Yahuarcocha have files of their own.
+  The Fiesta de los Lagos is held at the end of September.
