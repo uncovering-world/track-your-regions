@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: calypso-tents
+ids: {wikidata: Q5024682}
+statements:
+  name: Calypso tents
+  alias: [Calypso tent]
+  shape: none
+  placed_in: {value: Trinidad and Tobago > Trinidad > Port of Spain, source: "https://www.guardian.co.tt/news/klassic-ruso-roars-to-life-with-humour-commentary-and-kaiso-fire-6.2.2494815.118b86df69"}
+  held_at: {value: frederick-street, source: "https://www.guardian.co.tt/news/klassic-ruso-roars-to-life-with-humour-commentary-and-kaiso-fire-6.2.2494815.118b86df69", note: "Klassic Ruso at City Hall, by an article of 18 January 2026"}
+  season: {value: "held:01/03~", source: "https://visittrinbago.tt/things-to-do/trinidad-carnival/", note: "the weeks before Carnival"}
+  season_rule: {value: "From the middle of January until Carnival; in 2026 the first of the tents read of opened on 15 January", source: "https://www.guardian.co.tt/news/klassic-ruso-roars-to-life-with-humour-commentary-and-kaiso-fire-6.2.2494815.118b86df69"}
+  access: {value: open, source: "https://visittrinbago.tt/things-to-do/trinidad-carnival/", note: "the season of 2027 was announced there in December 2026, with no dates of the tents; no page read gives the price of a ticket"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Calypso_tent"
+  picture: {rule: "Calypsonians on the stage of a tent of Port of Spain", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Calypso_tent"
+  - "https://www.guardian.co.tt/news/klassic-ruso-roars-to-life-with-humour-commentary-and-kaiso-fire-6.2.2494815.118b86df69"
+  - "https://www.guardian.co.tt/news/d-kaiso-dynasty-opens-with-politics-pan-and-passion-6.2.2498936.53c9532bba"
+  - "https://www.ttt.live/?p=139003"
+  - "https://www.ttt.live/?p=137790"
+  - "https://www.guardian.co.tt/business/a-new-vision-for-tts-100day-carnival-6.2.2530746.80ed7e62ed"
+  - "https://visittrinbago.tt/things-to-do/trinidad-carnival/"
+unmodelled:
+  - fact: "The calypso tents play at several houses of Port of Spain; in 2026 City Hall, the Radisson Hotel and the Little Carib Theatre were among them"
+    class: one-of-many-places
+    missing: "a show held at several houses; held_at names only the street of one, since none has a file"
+notes: |
+  Shows of calypso in the weeks before Carnival: one singer after another, with a host, comic numbers, and sharp songs about politics and daily life. The best go on to the contest for the Calypso Monarch.
+  They are tents in name only. The first ones were covered by a tent; since then the shows have moved into halls, cinemas and hotels, and the name has stayed.
+  Among those of 2026 in Port of Spain, Klassic Ruso, founded in 1997, opened at City Hall; D'Kaiso Dynasty, in its second year, at the Radisson Hotel; and the Divas Calypso Cabaret, in which only women sing, at the Little Carib Theatre, where most early shows were sold out.
+  Extempo is part of the fun, in which singers take each other on.
+  A writer of the Guardian in March 2026 found the public dwindling year by year; the English article still calls the tents popular.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: phase-ii-pan-groove
+ids: {}
+statements:
+  name: Phase II Pan Groove panyard
+  alias: [Hadco Phase II panyard, Phase II panyard]
+  shape: point
+  placed_in: {value: Trinidad and Tobago > Trinidad > Port of Spain, source: "https://www.panonthenet.com/tnt/2023/addresses.htm"}
+  stood: {source: "https://www.caribbean-beat.com/issue-180/beyond-iron-steel-personal-tour", note: "a large, high metal shed; no page read dates it"}
+  use: {value: steelband yard, from: "1972~", source: "https://en.wikipedia.org/wiki/Phase_II_Pan_Groove", note: "the band, formed in August 1972, moved to Hamilton Street; since about 1973, by an interview of 2005, https://www.panonthenet.com/tnt/2005/post/boogsie2005post.html"}
+  access: {value: open, source: "https://guardian.co.tt/article/i-became-a-panyard-junkie-6.2.2280793.cb4aadfc1d", note: "a visitor went in during the Carnival season of 2025, by an article of 13 April 2025; no page read gives a price"}
+  visible: something
+  address: "Hamilton Street, Woodbrook"
+  picture: {value: "U S Fleet Forces Band Performs at Phase II in Trinidad and Tobago (9250161).jpg", note: "a visiting band of the United States Navy in the yard, on 9 August 2025"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Phase_II_Pan_Groove"
+  - "https://www.caribbean-beat.com/issue-180/beyond-iron-steel-personal-tour"
+  - "https://www.panonthenet.com/tnt/2005/post/boogsie2005post.html"
+  - "https://www.panonthenet.com/tnt/2023/addresses.htm"
+  - "https://www.guardian.co.tt/news/us-secretary-of-state-at-visit-to-panyardcaribbean-music-unites-people-6.2.1747091.41d8389f42"
+  - "https://guardian.co.tt/article/i-became-a-panyard-junkie-6.2.2280793.cb4aadfc1d"
+  - "https://www.guardian.co.tt/news/exodus-reigns-in-panorama-thriller-6.2.2516840.9213cf3f9f"
+unmodelled: []
+notes: |
+  The yard where one of the country's great steelbands practises, at the end of a dead-end street in Woodbrook. In the weeks before Panorama people come at night to listen.
+  A writer of Caribbean Beat found it brightly lit at the end of 2023: pans on racks in rows, the drums and irons of the rhythm section high above them, a bar inside, and sellers of doubles, corn soup and peanuts near the gate. The band learns its tune by rote, with no sheet music, slowly at first and then faster.
+  Six players left the band Starlift in 1972 to found it, among them Len "Boogsie" Sharpe, who still arranges its music. It won Panorama in 1987 and 1988, then five times from 2005 to 2014, and became known for playing tunes of its own.
+  In 2005 Sharpe said that the city wanted the band moved for a building project. It was still there in 2025.
+  The American Secretary of State Antony Blinken was shown how to play here in July 2023.
+  No Wikidata item for the yard.

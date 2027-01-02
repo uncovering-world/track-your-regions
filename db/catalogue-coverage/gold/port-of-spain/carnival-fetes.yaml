@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: carnival-fetes
+ids: {}
+statements:
+  name: Carnival fetes
+  alias: [Fetes, Soca fetes]
+  shape: none
+  placed_in: {value: Trinidad and Tobago > Trinidad > Port of Spain, source: "https://www.guardian.co.tt/business/carnival-2026shorter-season-fewer-fetes-but-same-vibe-6.2.2514049.264b83619c"}
+  held_at: {value: queens-park-oval, source: "https://www.guardian.co.tt/business/carnival-2026shorter-season-fewer-fetes-but-same-vibe-6.2.2514049.264b83619c", note: "Fete Gala, in February 2026"}
+  season: {value: "held:01/03~", source: "https://visittrinbago.tt/things-to-do/trinidad-carnival/", note: "from as early as January until Carnival"}
+  season_rule: {value: "The weeks from January until Carnival", source: "https://visittrinbago.tt/things-to-do/trinidad-carnival/"}
+  occurrence: {from: "2026-02-07", until: "2026-02-07", source: "https://www.guardian.co.tt/business/carnival-2026shorter-season-fewer-fetes-but-same-vibe-6.2.2514049.264b83619c", note: "Fete Gala and Fete Royal of Queen's Royal College, both sold out: \"last week Saturday\" in an article of Thursday 12 February 2026"}
+  access: {value: open, source: "https://www.guardian.co.tt/business/carnival-2026shorter-season-fewer-fetes-but-same-vibe-6.2.2514049.264b83619c", note: "with a ticket; no page read gives a price"}
+  picture: {value: "TnT PoS Bunji Garlin Fire Fete 2014.jpg", note: "the Fire Fete on the Queen's Park Savannah, on 26 January 2014"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://visittrinbago.tt/things-to-do/trinidad-carnival/"
+  - "https://www.guardian.co.tt/business/carnival-2026shorter-season-fewer-fetes-but-same-vibe-6.2.2514049.264b83619c"
+  - "https://www.guardian.co.tt/news/mas-band-leaders-report-good-sales-ahead-of-carnival-climax-6.2.2513843.8cfa7c4678"
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_Carnival"
+unmodelled:
+  - fact: "Carnival fetes are held at a great many places of Port of Spain and the country, each with its own evening"
+    class: one-of-many-places
+    missing: "a custom held at many places, each with its own days; held_at names only those with a file"
+notes: |
+  The big parties of the season, with the soca stars of the year on stage. People learn there the songs that will be played on the road.
+  There are all-inclusive fetes, cooler fetes, boat rides and parties at sunrise.
+  In 2026 at least 40 events of the year before did not come back, among them Out in South and GT Sea. The season was about two weeks shorter, and the rules on alcohol prices and on places for parties had changed.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: playing-mas
+ids: {}
+statements:
+  name: Playing mas
+  alias: [Mas, Play mas]
+  shape: none
+  placed_in: {value: Trinidad and Tobago > Trinidad > Port of Spain, source: "https://www.guardian.co.tt/news/mas-band-leaders-report-good-sales-ahead-of-carnival-climax-6.2.2513843.8cfa7c4678"}
+  held_at:
+    - {value: queens-park-savannah, source: "https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b", note: "where the bands cross the stage"}
+    - {value: ariapita-avenue, source: "https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b", note: "on the bands' way"}
+  season: {value: "held:02/03~", source: "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_Carnival", note: "with the dates of Easter"}
+  season_rule: {value: "Carnival Monday and Tuesday, the two days before Ash Wednesday; on 8 and 9 February in 2027", source: "https://visittrinbago.tt/things-to-do/trinidad-carnival/"}
+  occurrence: {from: "2026-02-16", until: "2026-02-17", source: "https://www.guardian.co.tt/business/a-new-vision-for-tts-100day-carnival-6.2.2530746.80ed7e62ed", note: "Carnival ended at midnight on 17 February 2026, by the source; the Monday is by https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b"}
+  access: {value: open, source: "https://visittrinbago.tt/things-to-do/trinidad-carnival/", note: "visitors are invited to join, by the page as it stood in December 2026. A place in a band with its costume is bought in advance; in 2026 one small band of Belmont asked only for a donation, with 150 dollars (TTD) suggested, by https://www.guardian.co.tt/business/pay-what-you-can-to-play-mas-6.2.2510856.2acd8ce371"}
+  picture: {value: "Trinidad Carnival-5387.jpg", note: "a masquerader in blue and green, on 17 February 2015"}
+kinds:
+  intangible-heritage: {}
+sources:
+  - "https://visittrinbago.tt/things-to-do/trinidad-carnival/"
+  - "https://www.guardian.co.tt/news/mas-band-leaders-report-good-sales-ahead-of-carnival-climax-6.2.2513843.8cfa7c4678"
+  - "https://www.guardian.co.tt/business/pay-what-you-can-to-play-mas-6.2.2510856.2acd8ce371"
+  - "https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b"
+  - "https://www.guardian.co.tt/business/a-new-vision-for-tts-100day-carnival-6.2.2530746.80ed7e62ed"
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_Carnival"
+  - "https://fr.wikipedia.org/wiki/Carnaval_de_Trinité-et-Tobago"
+unmodelled: []
+notes: |
+  To play mas is to go on the road in costume with a band, and anybody may buy a place, visitors as well. Mas is short for masquerade.
+  A band takes one theme for the year and is split into sections, each with its own costume. The bands show their costumes months ahead: The Lost Tribe did so in July 2025 for the Carnival of 2026.
+  The costume is fetched in the last days before. In the week before the Carnival of 2026 The Lost Tribe was sold out, and the band of Ronnie and Caro had sold close to 1,200.
+  Beside the feathers and beads the old characters live on, such as the burrokeet, a dancer in a donkey, and Dame Lorraine, who parodies the ladies of the 18th century.

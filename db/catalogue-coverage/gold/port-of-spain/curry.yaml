@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: curry
+ids: {}
+statements:
+  name: Trinidadian curry
+  shape: none
+  placed_in: {value: Trinidad and Tobago, source: "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine"}
+  held_at: {value: st-james, source: "https://en.wikivoyage.org/wiki/Port_of_Spain", note: "in the roti of its stalls"}
+  picture: {value: "Dhalpuri roti, curry chicken, aloo and channa from Hi-Way Roti Shop Nelson Rd, Freeport Trinidad.jpg", note: "curried chicken with potato and chickpeas and a dhalpuri, from a shop at Freeport, in 2025"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine"
+  - "https://en.wikipedia.org/wiki/Curry"
+  - "https://www.guardian.co.tt/article-6.2.354499.40a6913c4b"
+  - "https://en.wikivoyage.org/wiki/Port_of_Spain"
+  - "https://visittrinbago.tt/things-to-do/cuisine/"
+unmodelled:
+  - fact: "Curry is eaten in the whole country, and a traveller in Port of Spain expects it there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it, it is not listed in Port of Spain"
+  - fact: "Curry is served in roti shops, at stalls and in homes all over the country"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Curry came with the Indian labourers, of whom over 140,000 landed between 1845 and 1917, and has become everybody's food.
+  Curried duck, with roti or rice, is among the best-known dishes of Trinidad. Goat, chicken, chickpeas with potato, and mango are curried as well. Tobago is known for its curried crab with dumplings.
+  The spices, such as coriander, cumin, turmeric and fenugreek, are ground to a powder, and the mixture has grown into one of the islands' own.

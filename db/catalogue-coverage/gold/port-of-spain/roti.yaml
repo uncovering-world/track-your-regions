@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: roti
+ids: {}
+statements:
+  name: Roti
+  alias: [Wrap roti, Roti wrap, Trinidadian roti]
+  shape: none
+  placed_in:
+    - {value: Trinidad and Tobago > Trinidad > San Fernando, source: "https://en.wikipedia.org/wiki/Roti", note: "where the filled, folded kind was first sold"}
+    - {value: Trinidad and Tobago, source: "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine", note: "sold in the whole country"}
+  held_at:
+    - {value: st-james, source: "https://en.wikivoyage.org/wiki/Port_of_Spain", note: "stalls along the Western Main Road"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Roti"
+  picture: {value: "Dhalpurie Roti, Pumpkin, Channa and Potato, Curry Goat, Trinidad and Tobago.JPG", note: "a dhalpuri with pumpkin, chickpeas and potato, and curried goat, in December 2011"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Roti"
+  - "https://en.wikipedia.org/wiki/Dal_puri"
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine"
+  - "https://www.caribbean-beat.com/issue-44/roti-to-for"
+  - "https://www.guardian.co.tt/article/kanhai-75-years-of-roadside-roti-6.2.1059779.cb5b4ff2cd"
+  - "https://www.cnc3.co.tt/roti-deyas-and-fireworks-fuel-divali-buzz-in-debe/"
+  - "https://visittrinbago.tt/things-to-do/cuisine/"
+  - "https://en.wikivoyage.org/wiki/Port_of_Spain"
+unmodelled:
+  - fact: "The roti wrap was first made in the 1930s or 1940s, by the pages that tell of it"
+    class: first-date
+    missing: "when a dish was first made; construction is a building's period, and a dish has no field for its beginning"
+  - fact: "Roti is eaten in the whole country, and a traveller in Port of Spain expects it there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it, it is not listed in Port of Spain"
+  - fact: "Roti is sold in roti shops and at stalls all over the city"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A big, soft flatbread folded round curry: chicken, goat, shrimp, potato and chickpeas, or pumpkin. Ask for a roti here and you get the whole parcel, not the bread alone.
+  There are several breads. Dhalpuri has ground split peas inside. Paratha ends up looking like a ragged, burst-up shirt, and is called buss-up-shut. Sada is plain and is for breakfast.
+  Labourers from India brought the bread. The wrap is Trinidad's own and comes from the Hummingbird Roti Shop in San Fernando: one article has Sackina Karamath make the first in the mid-1940s, the other has the shop open in 1937.
+  In St James the family of Kanhai sold roti by the road at night for more than 75 years, by an article of 2020.
+  Guyana, Suriname and Jamaica eat roti as well.

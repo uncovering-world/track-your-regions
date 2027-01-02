@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hosay
+ids: {wikidata: Q5907204}
+statements:
+  name: Hosay
+  alias: [Hosay Festival]
+  shape: none
+  placed_in:
+    - {value: Trinidad and Tobago > Trinidad > Port of Spain, source: "https://visittrinbago.tt/festivals/hosay-june", note: "in St James, the largest"}
+    - {value: Trinidad and Tobago > Trinidad > Siparia, source: "https://en.wikipedia.org/wiki/Siparia_(region)", note: "at Cedros, in the south-west, where Hosay is held too, by https://visittrinbago.tt/festivals/hosay-june"}
+  held_at:
+    - {value: st-james, source: "https://www.ttt.live/hosay-flag-night-commemorated-in-st-james/"}
+    - {value: queens-royal-college, source: "https://citizensforconservationtt.org/home/sites/hosay-festival/", note: "the prayer of the tenth day, on its grounds"}
+  season_rule: {value: "The first ten to twelve days of Muharram, the first month of the Islamic lunar calendar: Flag Night on the seventh day, the small Hosay on the eighth, the big Hosay on the ninth, and the tadjahs in the streets by day on the tenth", source: "https://visittrinbago.tt/festivals/hosay-june"}
+  occurrence: {from: "2026-06-23", until: "2026-06-26", source: "https://www.guardian.co.tt/opinion/the-tadjahs-still-rise-6.2.2614237.afaba7e244", note: "the nights and the day in the streets. The source, in the paper of Friday 26 June, has the tadjahs out \"today\"; Flag Night was on the Tuesday, by https://www.ttt.live/hosay-flag-night-commemorated-in-st-james/, and it was held, by https://www.guardian.co.tt/article/sacred-drums-and-colonial-guns-the-unyielding-story-of-hosay-6.2.2616622.fa21ac96ab"}
+  access: {value: open, source: "https://www.ttt.live/hosay-flag-night-commemorated-in-st-james/", note: "in the public streets; people of all faiths take part and watch"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hosay"
+  picture: {value: "A tadjah at Hosay.jpg", note: "a tadjah in St James, in the 1950s"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hosay"
+  - "https://visittrinbago.tt/festivals/hosay-june"
+  - "https://citizensforconservationtt.org/home/sites/hosay-festival/"
+  - "https://www.ttt.live/hosay-flag-night-commemorated-in-st-james/"
+  - "https://www.ttt.live/?p=159208"
+  - "https://www.guardian.co.tt/article/sacred-drums-and-colonial-guns-the-unyielding-story-of-hosay-6.2.2616622.fa21ac96ab"
+  - "https://www.guardian.co.tt/article/hosay-lives-on-in-cedros-6.2.2648714.e5db979b7e"
+  - "https://www.guardian.co.tt/opinion/the-tadjahs-still-rise-6.2.2614237.afaba7e244"
+  - "https://www.guardian.co.tt/article-6.2.463425.332ecf7f6a"
+  - "https://en.wikipedia.org/wiki/Saint_James,_Trinidad_and_Tobago"
+  - "https://en.wikipedia.org/wiki/Siparia_(region)"
+unmodelled:
+  - fact: "Hosay follows the Islamic lunar calendar and moves through the solar year; in 2026 it fell in June"
+    class: moving-season
+    missing: "the season of a feast of the lunar calendar, which wanders through all the months; season holds days of the solar year, and only season_rule can say it"
+  - fact: "Hosay was first observed in Trinidad in 1847 at San Fernando, and in 1865 at St James"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The mourning for Hussein, the Prophet Muhammad's grandson, killed at Karbala in 680, with towers of paper and bamboo carried through the night to the beat of tassa drums.
+  The towers, called tadjahs, stand for his tomb. Five are built in St James, three to ten metres high, along with two great half-moons, each carried on one man's shoulder.
+  The best nights are the ninth, when the big tadjahs come out on the Western Main Road, and the day after, when they go to the grounds of Queen's Royal College for the prayer at half past three. On the thirteenth of the month they are broken up by the sea at Cocorite.
+  Labourers from India brought the custom. It has long drawn Hindus, Christians and many others.
+  On 30 October 1884 the colonial police and troops fired on a procession near San Fernando that had defied a ban. More than twenty people were killed, 22 by one account, and over a hundred were hurt.
+  At Cedros each camp builds its own tadjah, and they are given to the sea at sunset.

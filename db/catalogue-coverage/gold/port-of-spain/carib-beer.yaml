@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: carib-beer
+ids: {wikidata: Q140089360}
+statements:
+  name: Carib
+  alias: [Carib Lager, Carib Lager Beer, Carib beer]
+  shape: none
+  placed_in:
+    - {value: Trinidad and Tobago > Trinidad > San Juan–Laventille, source: "https://de.wikipedia.org/wiki/San_Juan-Laventille", note: "at Champs Fleurs, where it is brewed, by https://en.wikipedia.org/wiki/Carib_Brewery"}
+    - {value: Trinidad and Tobago, source: "https://en.wikivoyage.org/wiki/Trinidad_and_Tobago", note: "sold in the whole country"}
+  website: "https://caribbrewery.com/business/trinidad-tobago/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Carib_Brewery"
+  picture: {value: "Carib Lager.jpg", note: "a bottle in Port of Spain, in March 2024"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Carib_Brewery"
+  - "https://de.wikipedia.org/wiki/San_Juan-Laventille"
+  - "https://caribbrewery.com/business/trinidad-tobago/"
+  - "https://caribbrewery.com/about/"
+  - "https://en.wikivoyage.org/wiki/Trinidad_and_Tobago"
+  - "https://en.wikivoyage.org/wiki/Port_of_Spain"
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine"
+unmodelled:
+  - fact: "Carib was first sold in September 1950"
+    class: first-date
+    missing: "when a drink was first made; construction is a building's period, and a brand has no field for its beginning"
+  - fact: "Carib is brewed at Champs Fleurs and drunk in the whole country, and a traveller in Port of Spain expects it there"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in it, it is not listed in Port of Spain"
+  - fact: "Carib is sold in bars and shops all over the country"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places, none of which a page read names"
+notes: |
+  The lager that leads the market in Trinidad, with 5 per cent alcohol. Stag, the other popular one, comes from the same brewery.
+  It came out in 1950 as the first beer of the Caribbean Development Company, founded in 1947 under Sir Gerald Wight to make Trinidad depend less on sugar and oil. The brewery now belongs to the group ANSA McAL.
+  By the English Wikivoyage a small bottle of beer costs 10 dollars (TTD) in a shop and 15 in a restaurant.
+  Carib is brewed on other islands and in Florida as well.

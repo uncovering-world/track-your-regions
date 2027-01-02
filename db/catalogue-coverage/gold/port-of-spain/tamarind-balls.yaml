@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tamarind-balls
+ids: {wikidata: Q140136338}
+statements:
+  name: Tamarind balls
+  alias: [Tamarind ball, Tambran balls, Tambran ball]
+  shape: none
+  placed_in: {value: Trinidad and Tobago, source: "https://www.simplytrinicooking.com/tambran-tamarind-balls/"}
+  picture: {value: "Tamarind ball.jpg", note: "the sweet as it is sold in the Caribbean, in 2011"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.simplytrinicooking.com/tambran-tamarind-balls/"
+  - "https://visittrinbago.tt/things-to-do/cuisine/"
+unmodelled:
+  - fact: "Tamarind balls are eaten in the whole country, and a traveller in Port of Spain expects them there"
+    class: belongs-elsewhere
+    missing: "a sweet of a whole country that a city's travellers expect: placed in it, it is not listed in Port of Spain"
+notes: |
+  A small ball of sour tamarind pulp kneaded with sugar, salt and pepper, and rolled in sugar: sweet, sour and hot at once.
+  Trinidadians call the fruit tambran. Some cooks add flour, which makes the ball firmer.
+  It is a children's sweet, often made at home, and known in other islands of the Caribbean too.

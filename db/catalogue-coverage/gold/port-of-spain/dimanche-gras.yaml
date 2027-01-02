@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dimanche-gras
+ids: {}
+statements:
+  name: Dimanche Gras
+  shape: none
+  placed_in: {value: Trinidad and Tobago > Trinidad > Port of Spain, source: "https://www.guardian.co.tt/news/backtoback-wins-for-eustace-omalo-as-carnival-king-and-queen-6.2.2517464.e448035cbe"}
+  part_of: {value: trinidad-and-tobago-carnival, role: component, source: "https://ncctt.org/history-of-carnival-and-its-elements/", note: "the Sunday before Carnival's two days"}
+  held_at: {value: queens-park-savannah, source: "https://www.guardian.co.tt/news/backtoback-wins-for-eustace-omalo-as-carnival-king-and-queen-6.2.2517464.e448035cbe"}
+  season: {value: "held:02/03~", source: "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_Carnival", note: "with the dates of Easter"}
+  season_rule: {value: "The Sunday before Carnival Monday, in the evening", source: "https://ncctt.org/history-of-carnival-and-its-elements/", note: "the evening by https://www.guardian.co.tt/news/backtoback-wins-for-eustace-omalo-as-carnival-king-and-queen-6.2.2517464.e448035cbe"}
+  occurrence: {from: "2026-02-15", until: "2026-02-15", source: "https://www.guardian.co.tt/news/backtoback-wins-for-eustace-omalo-as-carnival-king-and-queen-6.2.2517464.e448035cbe"}
+  access: {value: open, source: "https://www.guardian.co.tt/news/backtoback-wins-for-eustace-omalo-as-carnival-king-and-queen-6.2.2517464.e448035cbe", note: "a show with an audience on 15 February 2026; no page read gives the price of a ticket"}
+  picture: {value: "Trinidad Carnival.jpg", note: "Roxanne Omalo as the Queen of Carnival of 2024"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.ttt.live/?p=142319"
+  - "https://www.ttt.live/?p=142324"
+  - "https://www.guardian.co.tt/news/backtoback-wins-for-eustace-omalo-as-carnival-king-and-queen-6.2.2517464.e448035cbe"
+  - "https://ncctt.org/history-of-carnival-and-its-elements/"
+  - "https://en.wikipedia.org/wiki/Calypso_Monarch"
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_Carnival"
+unmodelled:
+  - fact: "The Calypso King contest was first held in 1939, and has crowned a Calypso Monarch since 1978"
+    class: first-date
+    missing: "the year a recurring contest was first held; occurrence holds the days of one edition"
+notes: |
+  The big show on the night before Carnival: the finals of the Calypso Monarch, and of the King and Queen of Carnival in their giant costumes.
+  In 2026 Terri Lyons won the calypso crown with "Blessings", and with it 1 million dollars (TTD) and a car. Curtis Eustace was King for the eleventh time, a record. Roxanne Omalo was Queen for the third year running, as "Duchess of the Dark Skies".
+  Eustace's costume was built to roll over the stage. Heavy rain had put off the semi-final of the Kings that year, which was then held at the Socadrome.
+  Calypso Rose won in 1978, and the title was changed from King to Monarch because of her.

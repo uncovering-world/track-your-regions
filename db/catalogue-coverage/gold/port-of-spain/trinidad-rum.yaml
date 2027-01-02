@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: trinidad-rum
+ids: {}
+statements:
+  name: Trinidad rum
+  alias: [Trinidadian rum]
+  shape: none
+  placed_in: {value: Trinidad and Tobago, source: "https://en.wikivoyage.org/wiki/Trinidad_and_Tobago"}
+  held_at: {value: house-of-angostura, source: "https://en.wikipedia.org/wiki/House_of_Angostura", note: "the country's main maker of rum"}
+  picture: {value: "Angostura 1919 (1).jpg", note: "a bottle of Angostura's 1919, in January 2014"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Trinidad_and_Tobago"
+  - "https://en.wikivoyage.org/wiki/Port_of_Spain"
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine"
+  - "https://en.wikipedia.org/wiki/House_of_Angostura"
+  - "https://visittrinbago.tt/plan-your-trip/travel-tips/"
+  - "https://www.caribbean-beat.com/issue-22/caribbean-christmas"
+unmodelled:
+  - fact: "Rum is drunk in rum shops and bars all over the country"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places, of which held_at names only those with a file"
+  - fact: "Rum is a drink of all Trinidad and Tobago, and a traveller in Port of Spain expects it there"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in it, it is not listed in Port of Spain"
+notes: |
+  The old sugar colony's drink, sold in rum shops all over the country. The main distiller is Angostura, the house of the bitters.
+  White Oak, a white rum, sells best. The 1824 is aged for at least twelve years. Fernandes Black Label comes from a distiller that Angostura bought in 1973.
+  Puncheon is a rum of at least 75 per cent alcohol; Wikivoyage warns that it may not be legal to take home.
+  At Christmas there is ponche-de-crème, a spiced drink like eggnog.

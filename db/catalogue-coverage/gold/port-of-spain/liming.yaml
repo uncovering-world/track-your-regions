@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: liming
+ids: {}
+statements:
+  name: Liming
+  alias: [Lime]
+  shape: none
+  placed_in: {value: Trinidad and Tobago, source: "https://www.guardian.co.tt/article/the-art-of-liming-6.2.2588444.f6ec510449"}
+  held_at:
+    - {value: independence-square, source: "https://en.wikivoyage.org/wiki/Port_of_Spain", note: "in the evening, when people chat there and eat from the stalls"}
+  access: {value: open, source: "https://www.guardian.co.tt/article/the-art-of-liming-6.2.2588444.f6ec510449", note: "a newcomer is welcome too, by the article of May 2026"}
+  picture: {rule: "Friends chatting with a drink at a bar, by the roadside or on a beach of Trinidad", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  local-customs: {}
+sources:
+  - "https://www.guardian.co.tt/article/the-art-of-liming-6.2.2588444.f6ec510449"
+  - "https://www.caribbean-beat.com/issue-71/trinidad-z"
+  - "https://en.wikivoyage.org/wiki/Port_of_Spain"
+  - "https://visittrinbago.tt/plan-your-trip/travel-tips/"
+unmodelled:
+  - fact: "People lime anywhere: at a bar, a grocery, by the road, on the beach or by a river"
+    class: one-of-many-places
+    missing: "a custom kept anywhere; held_at names only places with a file"
+  - fact: "Liming is a custom of the whole country, and a traveller in Port of Spain expects it there"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in it, it is not listed in Port of Spain"
+notes: |
+  Hanging out with friends, with no plan and no hurry, and with talk, jokes and perhaps a drink. People here call it an art.
+  A lime may start by chance at a corner shop, or be a day by the river. Who passes by with a good story can join.
+  In Port of Spain, the evening on Independence Square is a good place to see it.

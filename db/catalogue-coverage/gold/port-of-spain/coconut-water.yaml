@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coconut-water
+ids: {wikidata: Q633401}
+statements:
+  name: Coconut water
+  shape: none
+  placed_in:
+    - {value: Trinidad and Tobago, source: "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine", note: "sold all over the country"}
+    - {value: China > Hainan, source: "https://en.wikivoyage.org/wiki/Lingshui", note: "from stalls with heaps of fresh coconuts"}
+    - {value: Philippines, source: "https://en.wikipedia.org/wiki/Coconut_water", note: "as buko juice"}
+    - {value: Sri Lanka, source: "https://de.wikipedia.org/wiki/Kokoswasser", note: "from the king coconut, thambili"}
+    - {value: Costa Rica, source: "https://es.wikipedia.org/wiki/Agua_de_coco", note: "as agua de pipa"}
+    - {value: Panama, source: "https://es.wikipedia.org/wiki/Agua_de_coco", note: "as agua de pipa"}
+    - {value: Peru, source: "https://es.wikipedia.org/wiki/Agua_de_coco", note: "as agua de pipa"}
+    - {value: Ecuador, source: "https://es.wikipedia.org/wiki/Agua_de_coco", note: "as agua de pipa"}
+  held_at: {value: queens-park-savannah, source: "https://www.guardian.co.tt/news/dry-season-hoarding-blamed-for-shortage-of-coconuts-6.2.1992156.a268810ffa", note: "from sellers around it, 12 dollars (TTD) a coconut in May 2024"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Coconut_water"
+  picture: {value: "Coconut water vendor, Port of Spain.jpg", note: "a seller with his cart in the town centre, in the 1950s"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Coconut_water"
+  - "https://de.wikipedia.org/wiki/Kokoswasser"
+  - "https://es.wikipedia.org/wiki/Agua_de_coco"
+  - "https://en.wikivoyage.org/wiki/Lingshui"
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine"
+  - "https://www.guardian.co.tt/news/dry-season-hoarding-blamed-for-shortage-of-coconuts-6.2.1992156.a268810ffa"
+  - "https://www.guardian.co.tt/article-6.2.435355.300a2ac39b"
+  - "https://visittrinbago.tt/things-to-do/cuisine/"
+  - "https://www.caribbean-beat.com/issue-71/trinidad-z"
+  - "https://en.wikivoyage.org/wiki/Trinidad_and_Tobago"
+unmodelled:
+  - fact: "Coconut water is drunk in the whole country, and a traveller in Port of Spain expects it at the Savannah"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in it, it is not listed in Port of Spain"
+  - fact: "Coconut water is sold by the road all over the country"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  A green coconut, cut open with a machete while you wait and drunk cold by the Queen's Park Savannah. Ask for the soft jelly afterwards.
+  The sellers used to park trucks there. The city told them to use carts from January 2013 and to pay 700 dollars (TTD) a month. One family had begun some 45 years before that with a donkey cart.
+  In the dry season of 2024 nuts were few and small, and the price went from 10 to 12 dollars.
+  In Trinidad it is also drunk with whisky.

@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: trinidad-and-tobago-carnival
+ids: {wikidata: Q3345975}
+statements:
+  name: Trinidad and Tobago Carnival
+  alias: [Trinidad Carnival, Carnaval de Trinidad y Tobago, Carnaval de Trinité-et-Tobago]
+  shape: none
+  placed_in:
+    - {value: Trinidad and Tobago > Trinidad > Port of Spain, source: "https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b", note: "the capital's parade"}
+    - {value: Trinidad and Tobago > Trinidad > San Fernando, source: "https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b", note: "with a route of its own"}
+    - {value: Trinidad and Tobago > Trinidad > Chaguanas, source: "https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b", note: "with a route of its own"}
+  held_at:
+    - {value: queens-park-savannah, source: "https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b", note: "the stage of the capital's parade"}
+    - {value: ariapita-avenue, source: "https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b", note: "on both routes of 2026"}
+  season: {value: "held:02/03~", source: "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_Carnival", note: "with the dates of Easter; the parties and contests before it begin just after Christmas, by the tourism board's calendar"}
+  season_rule: {value: "The Monday and Tuesday before Ash Wednesday; on 8 and 9 February in 2027", source: "https://visittrinbago.tt/things-to-do/trinidad-carnival/", note: "from before dawn on the Monday, by https://en.wikipedia.org/wiki/J'ouvert"}
+  occurrence: {from: "2026-02-16", until: "2026-02-17", source: "https://www.guardian.co.tt/business/a-new-vision-for-tts-100day-carnival-6.2.2530746.80ed7e62ed", note: "the two days on the road. The source gives the season, from 7 November 2025 to midnight on 17 February 2026; the Monday is by https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b"}
+  access: {value: open, source: "https://visittrinbago.tt/things-to-do/trinidad-carnival/", note: "visitors are invited to join a band or to watch, by the page as it stood in December 2026. All schools and many businesses shut on both days, and hotels in Port of Spain double their prices, by the English Wikivoyage"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_Carnival"
+  picture: {value: "Orange Carnival Masqueraders in Trinidad.jpg", note: "masqueraders in orange, in 2006"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_Carnival"
+  - "https://es.wikipedia.org/wiki/Carnaval_de_Trinidad_y_Tobago"
+  - "https://fr.wikipedia.org/wiki/Carnaval_de_Trinité-et-Tobago"
+  - "https://ncctt.org/history-of-carnival-and-its-elements/"
+  - "https://ncctt.org/regional-carnival/"
+  - "https://visittrinbago.tt/things-to-do/trinidad-carnival/"
+  - "https://visittrinbago.tt/things-to-do/festivals-culture/"
+  - "https://www.ttt.live/?p=142640"
+  - "https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b"
+  - "https://www.guardian.co.tt/news/king-of-the-road-6.2.2519002.5408ae2f15"
+  - "https://www.guardian.co.tt/business/a-new-vision-for-tts-100day-carnival-6.2.2530746.80ed7e62ed"
+  - "https://en.wikipedia.org/wiki/J'ouvert"
+  - "https://en.wikivoyage.org/wiki/Port_of_Spain"
+  - "https://en.wikivoyage.org/wiki/Trinidad_and_Tobago"
+unmodelled:
+  - fact: "Carnival in Trinidad goes back to the 1780s, when French planters came to the island"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "Besides the capital, San Fernando and Chaguanas, towns all over the country hold a carnival; the National Carnival Commission counts 57 regional committees"
+    class: one-of-many-places
+    missing: "a feast held in an open set of towns; placed_in names those a page names"
+notes: |
+  Two days on the road in costume, to soca and calypso from trucks and steelbands, after weeks of parties, concerts and contests.
+  It starts in the dark of Monday morning with J'ouvert, in mud and oil. The big costumes come out later that day and on the Tuesday, when the bands cross the stage of the Queen's Park Savannah before the judges.
+  French planters brought the masked balls before Lent. Enslaved Africans, who were shut out, are said to have mocked them in gatherings of their own. Freed in the 1830s, they brought to it Canboulay, their own feast with drums and burning sugar cane.
+  The colonial police fought it: there were riots in 1881, and the Peace Preservation Act of 1884 forbade torches and drums. Since 1943 the street has belonged to Carnival on the Monday and Tuesday alone. During the Second World War it was banned.
+  Carnivals in Toronto, New York and Miami, and Notting Hill in London, were made after it.
+  In 2026 the song played most on the road, the Road March, was "Encore" by Machel Montano, his twelfth such title and a record.

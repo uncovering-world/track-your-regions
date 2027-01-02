@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: steelpan
+ids: {wikidata: Q6610630}
+statements:
+  name: Steelpan
+  alias: [Pan, Steel pan, Steel drum, Steeldrum]
+  shape: none
+  placed_in:
+    - {value: Trinidad and Tobago > Trinidad > Port of Spain, source: "https://de.wikipedia.org/wiki/Steelpan", note: "where steelbands were first heard in the streets at the end of the war"}
+    - {value: Trinidad and Tobago, source: "https://en.wikipedia.org/wiki/Steelpan", note: "whose national instrument it is"}
+  held_at:
+    - {value: phase-ii-pan-groove, source: "https://www.caribbean-beat.com/issue-180/beyond-iron-steel-personal-tour", note: "at practice before Panorama"}
+    - {value: renegades-panyard, source: "https://guardian.co.tt/article/i-became-a-panyard-junkie-6.2.2280793.cb4aadfc1d", note: "at practice, in the season of 2025"}
+    - {value: invaders-panyard, source: "https://guardian.co.tt/article/i-became-a-panyard-junkie-6.2.2280793.cb4aadfc1d", note: "at practice, in the season of 2025"}
+    - {value: queens-park-savannah, source: "https://en.wikipedia.org/wiki/Panorama_(music_competition)", note: "at the contest Panorama"}
+  access: {value: open, source: "https://guardian.co.tt/article/i-became-a-panyard-junkie-6.2.2280793.cb4aadfc1d", note: "a visitor went from yard to yard in the weeks before the Carnival of 2025 and listened to the bands at practice"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Steelpan"
+  picture: {value: "Pan player.jpg", note: "a player in the street, in August 2007"}
+kinds:
+  intangible-heritage: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Steelpan"
+  - "https://de.wikipedia.org/wiki/Steelpan"
+  - "https://es.wikipedia.org/wiki/Tambores_metálicos_de_Trinidad_y_Tobago"
+  - "https://fr.wikipedia.org/wiki/Pan_(instrument)"
+  - "https://ncctt.org/history-of-carnival-and-its-elements/"
+  - "https://www.guardian.co.tt/news/pan-trinbago-marks-two-years-of-national-steelpan-recognition-6.2.2629502.221297c6cb"
+  - "https://www.caribbean-beat.com/issue-180/beyond-iron-steel-personal-tour"
+  - "https://guardian.co.tt/article/i-became-a-panyard-junkie-6.2.2280793.cb4aadfc1d"
+  - "https://en.wikipedia.org/wiki/Panorama_(music_competition)"
+unmodelled:
+  - fact: "The steelpan grew out of metal pots and drums beaten in the Carnival bands of the 1930s, and took its form in the 1940s"
+    class: first-date
+    missing: "the time a custom began; a custom that is no building states no stood"
+  - fact: "Steelbands practise in yards all over the city and the country"
+    class: one-of-many-places
+    missing: "a custom held at many yards; held_at names only those with a file"
+notes: |
+  The sound of Trinidad: notes hammered into the end of an oil drum and struck with rubber-tipped sticks. A full steelband goes from tenor pans down to basses and plays calypso, soca and concert music alike.
+  After the riots of 1881 the colony banned African drums. People turned to tuned lengths of bamboo, the tamboo bamboo, and in the 1930s to biscuit tins, brake drums and dustbin lids. Oil drums came in after the war, from about 1946 or 1947.
+  Who was first is disputed. Winston "Spree" Simon is called the inventor of the ping pong, an early pan with a tune to it; Ellie Mannette is said to have been the first to use an oil drum. The National Carnival Commission speaks of a web of mystery.
+  The early bands fought each other in the streets. In 1951 a band called TASPO went to the Festival of Britain and made the instrument known abroad.
+  Prime Minister Patrick Manning declared it the national instrument in 1992, and a proclamation of 19 July 2024 made it so by law. World Steelpan Day, on 11 August, is the United Nations'.
+  The best time to hear it is before Panorama, when the bands practise into the night and the public wanders from yard to yard, which is called a panyard crawl.

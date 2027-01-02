@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jouvert
+ids: {wikidata: Q6103628}
+statements:
+  name: J'ouvert
+  alias: [Jouvay, Jour ouvert, Jouvé]
+  shape: none
+  placed_in: {value: Trinidad and Tobago > Trinidad > Port of Spain, source: "https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b", note: "where five zones were set apart for it in 2026"}
+  part_of: {value: trinidad-and-tobago-carnival, role: component, source: "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_Carnival", note: "its opening"}
+  season: {value: "held:02/03~", source: "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_Carnival", note: "with the dates of Easter"}
+  season_rule: {value: "Carnival Monday, from before dawn with its height by mid-morning", source: "https://en.wikipedia.org/wiki/J'ouvert"}
+  occurrence: {from: "2026-02-16", until: "2026-02-16", source: "https://www.guardian.co.tt/news/montano-smith-retain-pos-jouvert-crowns-6.2.2517427.90d5d22268"}
+  access: {value: open, source: "https://www.guardian.co.tt/news/montano-smith-retain-pos-jouvert-crowns-6.2.2517427.90d5d22268", note: "in the streets; in 2026 onlookers sat in the Kitchener Stands downtown"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/J'ouvert"
+  picture: {value: "2024 3Canal Jouvay.jpg", note: "masqueraders in Port of Spain, on 12 February 2024"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/J'ouvert"
+  - "https://de.wikipedia.org/wiki/J’ouvert"
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_Carnival"
+  - "https://www.guardian.co.tt/news/montano-smith-retain-pos-jouvert-crowns-6.2.2517427.90d5d22268"
+  - "https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b"
+unmodelled:
+  - fact: "J'ouvert is also held at the carnivals of many other Caribbean lands, and of cities abroad where their people live"
+    class: one-of-many-places
+    missing: "a custom held at many carnivals; this file is of Trinidad's, where it is believed to have begun"
+notes: |
+  Carnival's beginning, in the dark. People smear themselves with mud, paint or oil and dance through the streets behind a band or a DJ.
+  The word is French Creole for daybreak, jou ouvè, and is said "joo-vay".
+  It comes from Canboulay, a harvest feast of the enslaved Africans held by night, which they kept up once they were free. The Act of 1884 let Carnival start only at six in the morning; some historians trace J'ouvert to that. Some say the oil and paint recall the riots of 1881, when people blackened themselves so as not to be known.
+  The old mas of J'ouvert makes fun of politics in costume. In 2026 Richard Montano was its King again in Port of Spain and Laverne Smith its Queen, she with a piece on traffic fines.
+  The Guardian found fewer onlookers downtown than in the best years, though a few more than the year before.

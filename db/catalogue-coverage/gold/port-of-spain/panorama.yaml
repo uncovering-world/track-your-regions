@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: panorama
+ids: {wikidata: Q2049711}
+statements:
+  name: Panorama
+  alias: [National Panorama, Panorama (music competition)]
+  shape: none
+  placed_in: {value: Trinidad and Tobago > Trinidad > Port of Spain, source: "https://en.wikipedia.org/wiki/Panorama_(music_competition)"}
+  part_of: {value: trinidad-and-tobago-carnival, role: component, source: "https://en.wikipedia.org/wiki/Panorama_(music_competition)", note: "the steelbands' contest of its season"}
+  held_at: {value: queens-park-savannah, source: "https://en.wikipedia.org/wiki/Panorama_(music_competition)", note: "the finals of 2026 too; the German article has them at San Fernando since 2006"}
+  season: {value: "held:02/03~", source: "https://www.guardian.co.tt/news/exodus-reigns-in-panorama-thriller-6.2.2516840.9213cf3f9f", note: "the final of the large bands, with the dates of Easter; the rounds before it began in November for 2026"}
+  season_rule: {value: "The final of the large bands was on the Saturday before Carnival in 2026", source: "https://www.guardian.co.tt/news/exodus-reigns-in-panorama-thriller-6.2.2516840.9213cf3f9f", note: "the smaller classes have finals of their own; that of the small bands for 2027 was set for 19 December 2026, by https://ncctt.org/traffic-and-parking-guidelines-national-panorama-small-conventional-steelbands-finals-saturday-december-19-2026/"}
+  occurrence: {from: "2026-02-14", until: "2026-02-14", source: "https://www.guardian.co.tt/news/exodus-reigns-in-panorama-thriller-6.2.2516840.9213cf3f9f", note: "the final of the large bands"}
+  access: {value: open, source: "https://www.guardian.co.tt/news/exodus-reigns-in-panorama-thriller-6.2.2516840.9213cf3f9f", note: "a show with an audience on 14 February 2026; no page read gives the price of a ticket"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Panorama_(music_competition)"
+  picture: {value: "Despers 2016 Panorama.jpg", note: "the Desperadoes before the final, on 6 February 2016"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Panorama_(music_competition)"
+  - "https://de.wikipedia.org/wiki/Panorama_(Musik)"
+  - "https://www.guardian.co.tt/news/exodus-reigns-in-panorama-thriller-6.2.2516840.9213cf3f9f"
+  - "https://www.panonthenet.com/tnt/2026/411/large-band/order-of-appearance-large-band-finals-panorama-2026.htm"
+  - "https://ncctt.org/traffic-and-parking-guidelines-national-panorama-small-conventional-steelbands-finals-saturday-december-19-2026/"
+  - "https://www.caribbean-beat.com/issue-180/beyond-iron-steel-personal-tour"
+  - "https://www.ronfanfair.com/home/2023/9/15/fwiujiiweet45u0axtfla9oykudaoh"
+unmodelled:
+  - fact: "Panorama has been held since 1963"
+    class: first-date
+    missing: "the year a recurring contest was first held; occurrence holds the days of one edition"
+notes: |
+  The great contest of the steelbands. Each band brings a tune arranged anew for it. A large band has a hundred players or more: the German article gives 100 as the limit, and the Invaders had about 120 in 2023.
+  Bands play in classes, from a single pan round the neck to the large conventional orchestras.
+  In 2026 Republic Bank Exodus of Tunapuna won by one point over bp Renegades, its second title running and the sixth in all. Silver Stars were third, one point behind again; eleven bands played.
+  It was not held in 1979, when the bands, led by Rudolph Charles, stayed away to get higher prizes and more respect, nor in 2021 and 2022, in the pandemic.
+  In the weeks before, visitors can hear the bands practise at night in their yards.
