@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tonghua-night-market
+ids: {wikidata: Q6727208}
+statements:
+  name: Linjiang Street Night Market
+  alias: [Tonghua Night Market, Linjiang Night Market, Linjiang-Tonghua Night Market, 臨江街觀光夜市, 臨江街夜市, 通化街夜市, 通化夜市]
+  stood: true
+  shape: line
+  line: {osm: way/41605143}
+  location: {value: {lat: 25.0302, lon: 121.55424}, source: "https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_379000000a_001562"}
+  address: "Linjiang Street, Da'an District, Taipei"
+  placed_in: Taiwan > Taipei > Da'an
+  use: {value: market, source: "https://www.tcma.gov.taipei/News_Content.aspx?n=FAC14AD2DE4E01A4&sms=32F7BA052C5CA548&s=9A5FBF2E607D28CA", note: "allowed by the city in 1986 and given its present name in 1997, by the market office. No page read gives the year in which it began"}
+  access: {value: open, source: "https://www.tcma.gov.taipei/News_Content.aspx?n=FAC14AD2DE4E01A4&sms=32F7BA052C5CA548&s=9A5FBF2E607D28CA", note: "the market office's page, renewed on 31 May 2024 and read in January 2027: 18:00-24:00; no page read names a day off. The tourist office's page of 16 June 2026 (https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_379000000a_001562) has it in business. The city announced it open all the New Year holidays of February 2026 (https://www.cna.com.tw/news/aloc/202602100100.aspx). In the morning the street is a market for the neighbours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Linjiang_Night_Market"
+  picture: "Linjiang Street Night Market.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6727208"
+  - "https://en.wikipedia.org/wiki/Linjiang_Night_Market"
+  - "https://zh.wikipedia.org/wiki/臨江街觀光夜市"
+  - "https://www.tcma.gov.taipei/News_Content.aspx?n=FAC14AD2DE4E01A4&sms=32F7BA052C5CA548&s=9A5FBF2E607D28CA"
+  - "https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_379000000a_001562"
+  - "https://www.cna.com.tw/news/aloc/202602100100.aspx"
+notes: |
+  The night market of the people who live and work nearby: Linjiang Street from Tonghua Street to Keelung Road, among flats, ten minutes on foot from the station 信義安和. Many call it after Tonghua Street.
+  It is known for barbecue, steamed dumplings, sweet rice dumplings, fried sweet potato balls, stinky tofu, oyster noodles and omelettes. Tien Hsiang's stinky tofu and Yu Pin Yuan's sweet dumplings, hot or on ice, are in the Michelin guide. In 文昌街 beside it are furniture shops.

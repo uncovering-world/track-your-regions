@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: songshan-cultural-and-creative-park
+ids: {wikidata: Q11104372}
+statements:
+  name: Songshan Cultural and Creative Park
+  alias: [松山文創園區, 松菸, Songshan Tobacco Factory, 松山菸廠, 松山煙草工場]
+  shape: area
+  outline: {osm: way/229061328}
+  location: {value: {lat: 25.04361, lon: 121.5625}, source: "https://en.wikipedia.org/wiki/Songshan_Cultural_and_Creative_Park"}
+  address: "133 Guangfu South Road, Xinyi District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Xinyi, source: "https://en.wikipedia.org/wiki/Songshan_Cultural_and_Creative_Park"}
+  stood: {from: "1939", source: "https://www.songshanculturalpark.org/about", note: "the year the boiler house and the factory were finished; the English article puts the building in 1937"}
+  construction:
+    - {from: "1937", until: "1940", source: "https://www.songshanculturalpark.org/about", note: "three years and three months for the whole; the office house and the gate house came last, in 1940"}
+  maker:
+    - {value: 神戶組, role: builder, source: "https://zh.wikipedia.org/wiki/松山文創園區", note: "a firm, by its head 神戶駒一; the architect is on no page read"}
+  use:
+    - {value: tobacco factory, from: "1939-10", until: "1998", source: "https://www.songshanculturalpark.org/about"}
+    - {value: arts centre, from: "2011-11-15", source: "https://www.songshanculturalpark.org/about", note: "the day it was opened to all; a design centre had moved in on 25 December 2010 (https://zh.wikipedia.org/wiki/松山文創園區)"}
+  access: {value: open, source: "https://www.mirrormedia.mg/story/20260310cnt002", note: "the grounds day and night (page of March 2026); each show inside has its own hours and price"}
+  visible: something
+  website: "https://www.songshanculturalpark.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Songshan_Cultural_and_Creative_Park"
+  picture: "Songshan Tobacco Factory Warehouses & Taipei New Horizon 20190616.jpg"
+kinds:
+  architecture: {}
+  mines-and-industrial-heritage: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Songshan_Cultural_and_Creative_Park"
+  - "https://zh.wikipedia.org/wiki/松山文創園區"
+  - "https://ja.wikipedia.org/wiki/台湾総督府専売局松山煙草工場"
+  - "https://www.songshanculturalpark.org/about"
+  - "https://www.mirrormedia.mg/story/20260310cnt002"
+  - "https://www.wikidata.org/wiki/Q11104372"
+unmodelled: []
+notes: |
+  The first modern cigarette factory of Taiwan, built by the Japanese monopoly office in the plain style of early modern architecture: long
+  lines of windows, tiles and copper nails made for it. Some 1,200 people worked here at first and about 2,000 in 1987, with baths, a clinic
+  and a nursery of their own.
+  The factory is a rectangle of 165 by 93 metres round a garden with a fountain. Beside it stand the boiler house with its chimney, five
+  warehouses and a pond of lotus. All year there are shows of design and of comics, markets and fairs.
+  A monument of the city since 2001.
+  The bookshop Eslite is in the new house next to it, Taipei New Horizon, which is run by others. The Taipei Dome stands on the rest of
+  the factory's land.

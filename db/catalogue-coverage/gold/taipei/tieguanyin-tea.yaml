@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tieguanyin-tea
+ids: {wikidata: Q1328947}
+statements:
+  name: Muzha Tieguanyin tea
+  alias: [Tieguanyin, Ti Kuan Yin, Tie Guan Yin, Iron Goddess of Mercy tea, 木柵鐵觀音, 臺灣鐵觀音, 鐵觀音]
+  shape: none
+  placed_in:
+    - {value: Taiwan > Taipei > Wenshan, source: "https://zh.wikipedia.org/wiki/臺灣鐵觀音", note: "the hills of Muzha round Maokong"}
+    - {value: Taiwan > New Taipei > Shimen, source: "https://zh.wikipedia.org/wiki/臺灣鐵觀音", note: "from another tea bush, since the 1960s or 1980s by two parts of the page"}
+    - {value: Taiwan > New Taipei > Pinglin, source: "https://zh.wikipedia.org/wiki/臺灣鐵觀音", note: "and Shenkeng and Shiding beside it, where the growing spread from Muzha"}
+    - {value: China > Fujian, source: "https://en.wikipedia.org/wiki/Tieguanyin", note: "the county of Anxi, its home"}
+  held_at:
+    - {value: maokong, source: "https://eng.taiwan.net.tw/m1.aspx?sNo=0002090&id=22", note: "tasted and sold at its tea farms"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tieguanyin"
+  picture: "Tieguanyin2.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1328947"
+  - "https://en.wikipedia.org/wiki/Tieguanyin"
+  - "https://zh.wikipedia.org/wiki/臺灣鐵觀音"
+  - "https://zh.wikipedia.org/wiki/铁观音"
+  - "https://zh.wikipedia.org/wiki/貓空"
+  - "https://eng.taiwan.net.tw/m1.aspx?sNo=0002090&id=22"
+  - "https://english.gov.taipei/News_Content.aspx?n=90BDA5607E0723C3&s=D98067369EC9E7A4"
+  - "https://english.gov.taipei/News_Content.aspx?n=A11F01CFC9F58C83&s=3992622471F96DE7"
+  - "https://recreational-agriculture.gov.taipei/cp.aspx?n=A94C081005225EB4&s=01EF975A156B29A5"
+  - "https://en.wikivoyage.org/wiki/Taipei/Wenshan"
+unmodelled:
+  - fact: "The tea masters Zhang Nai-miao and 張迺乾 brought the first Tieguanyin bushes from Anxi to Muzha in 1895"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Tea shops all over Taipei sell Muzha Tieguanyin"
+    class: one-of-many-places
+    missing: "a tea sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  A dark, roasted oolong rolled into balls. The leaves are wrapped in a cloth and kneaded over and over between spells on a slow fire. The cup smells of ripe fruit, is a little sour, and tastes on for long.
+  Iron Guanyin is the name of a tea bush. In Taiwan it is that of a way of making too: tea made so from other bushes may bear it, and tea from the true bush is called 正欉鐵觀音.
+  Some 90 farms on the hill of Muzha live by it and by their guests. Spring and winter tea is the best. The farmers' association judges it twice a year, in spring and winter.
+  The Tea Promotion Center on Zhinan Road, founded in 1985, shows how it is made; volunteers explain it without charge on Saturday and Sunday.
+  Two legends tell of its finding in Anxi: Guanyin showed the bush to the farmer Wei Yin in a dream, or a scholar Wang found it and the emperor Qianlong named it.

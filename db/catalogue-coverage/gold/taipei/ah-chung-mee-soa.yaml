@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ah-chung-mee-soa
+statements:
+  name: Ay-Chung Flour-Rice Noodle
+  alias: [Ah Chung Mee Soa, Ay-Chung Flour Rice Noodles, 阿宗麵線]
+  founded: {from: "1975", source: "https://www.nownews.com/news/6462960", note: "as a street stall. The page has the year 64 of the Republic, which is 1975; the Taipei Times of June 2000 has it founded 25 years before (https://www.taipeitimes.com/News/feat/archives/2000/06/23/0000041204)"}
+  shape: point
+  location: {value: {lat: 25.0433, lon: 121.50781}, source: "https://en.wikivoyage.org/wiki/Taipei/Ximending", note: "the travel guide's point; Wikidata has no item of the shop"}
+  address: "No. 8-1, Emei Street, Wanhua District, Taipei City"
+  placed_in: Taiwan > Taipei > Wanhua
+  within: ximending
+  use: {value: eatery, from: "1975", source: "https://www.nownews.com/news/6462960"}
+  access: {value: open, source: "https://news.ltn.com.tw/news/life/paper/1726963", note: "open in October 2025, when it took its pork intestine off sale for a time. Hours by older guides: 10:00-22:30, Friday to Sunday until 23:00 (https://migrationology.com/ay-chung-flour-rice-noodles/, updated in May 2024). A small bowl cost 60 dollars (TWD) and a large one 75 in July 2024. No seats and no cooling: one eats standing in the street"}
+  visible: something
+  picture: "Ay-Chung Flour-Rice Noodle 20201213.jpg"
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://www.nownews.com/news/6462960"
+  - "https://news.ltn.com.tw/news/life/breakingnews/4723857"
+  - "https://news.ltn.com.tw/news/life/paper/1726963"
+  - "https://news.ltn.com.tw/news/life/breakingnews/1375921"
+  - "https://migrationology.com/ay-chung-flour-rice-noodles/"
+  - "https://www.taipeitimes.com/News/feat/archives/2000/06/23/0000041204"
+  - "https://www.cna.com.tw/postwrite/chi/391471"
+  - "https://en.wikivoyage.org/wiki/Taipei/Ximending"
+  - "https://zh.wikipedia.org/wiki/西門町"
+unmodelled:
+  - fact: "Ay-Chung has further shops, by the travel guide at Shilin Night Market and at Zhongxiao Fuxing"
+    class: one-of-many-places
+    missing: "one shop with several houses; the file is of the one on Emei Street"
+notes: |
+  One dish only: thin brown noodles in a thick soup of bonito, with pieces of pork intestine, scooped from a large pan. Vinegar, garlic and chilli stand at the side.
+  A crowd with bowls in their hands marks the place from far off. It moves fast.
+  People of the city call it a place for tourists and go on eating there. In 2015 it came first in a vote of a Japanese travel firm on the dishes one must eat in Taiwan.
+  Its founder 林明宗 gave it his name. In 2000 it was at No. 12-1 of the same street, and he still looked in while his children dished out the noodles.
+  In October 2025 the city sealed 75 kilos of its intestines, since the supplier had bleached them with a chemical for industry. The shop said it was sorry and broke with the supplier.

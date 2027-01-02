@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: qixing-mountain
+ids: {wikidata: Q7267977}
+statements:
+  name: Qixing Mountain
+  alias: [Qixingshan, Mount Qixing, Cising Mountain, Seven Star Mountain, 七星山]
+  shape: point
+  location: {lat: 25.17083, lon: 121.55333}
+  placed_in: {value: Taiwan > Taipei > Beitou, source: "https://en.wikipedia.org/wiki/Qixing_Mountain_(Taipei)"}
+  within: {value: yangmingshan-national-park, source: "https://en.wikipedia.org/wiki/Qixing_Mountain_(Taipei)"}
+  access: {value: open, source: "https://n.yam.com/Article/20261231298585", note: "on foot from Lengshuikeng or from the trailhead 苗圃 near the visitor centre; the park reckons two to three hours for the way up and back, 3.2 to 4 km (31 December 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Qixing_Mountain_(Taipei)"
+  picture: "Chihsingshan, Tatun volcanoes.jpg"
+kinds:
+  natural-landmarks: {}
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q7267977"
+  - "https://en.wikipedia.org/wiki/Qixing_Mountain_(Taipei)"
+  - "https://zh.wikipedia.org/wiki/七星山_(臺北市)"
+  - "https://ja.wikipedia.org/wiki/七星山"
+  - "https://n.yam.com/Article/20261231298585"
+unmodelled:
+  - fact: "The path from Xiaoyoukeng to the main peak of Qixing Mountain, some 1.6 km, has been shut since 27 October 2026, planned until 19 January 2027, after the ground under it was washed out about 560 m from the start"
+    class: part-state
+    missing: "that one of the ways of an open place is shut, with its days"
+notes: |
+  The highest mountain of Taipei, 1,120 metres, in the middle of Yangmingshan National Park, and by the English article the highest dormant volcano of Taiwan; the box of the Chinese one calls it active and puts its last eruption 5,000 years ago. Over the top one sees the whole basin of the city.
+  It began to erupt some 700,000 years ago. Its crater wore down into seven summits, which gave it the name Seven Stars, after the Dipper. The east peak is 1,107 metres high.
+  Two faults cut it, and along them lie hot springs and fumaroles: Xiaoyoukeng at its north-western foot, 大油坑 on the east. Shamao Mountain, round like an official's cap, grew on its side.
+  A rock on its slope that some call an altar of the Ketagalan is no work of people by the first result of a study for the park in 2004.
+  On the morning of 1 January 2027 the park was to hand out small gifts to those who climb. In winter the top is often in fog, below ten degrees.

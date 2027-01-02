@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zhongzheng-park-keelung
+ids: {wikidata: Q10875733}
+statements:
+  name: Zhongzheng Park
+  alias: ["Zhongzheng Park (Keelung)", 中正公園, 基隆中正公園]
+  shape: area
+  outline: {osm: way/220817255}
+  location: {lat: 25.13417, lon: 121.75111}
+  address: {value: "Shoushan Road, Zhongzheng District, Keelung City", source: "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=634"}
+  placed_in: {value: Taiwan > Keelung > Zhongzheng, source: "https://en.wikipedia.org/wiki/Zhongzheng_Park_(Keelung)", note: "the article names Xinyi District beside it"}
+  construction:
+    - {from: "1933", until: "1933", source: "https://en.wikipedia.org/wiki/Zhongzheng_Park_(Keelung)", note: "Ishizaka Park, the first part"}
+    - {from: "1950", until: "1950", source: "https://zh.wikipedia.org/wiki/中正公園_(基隆市)", note: "the park of the whole hill, by the city"}
+    - {from: "1969", until: "1969", source: "https://zh.wikipedia.org/wiki/中正公園_(基隆市)", note: "the Great Buddha temple with the white Guanyin before it, unveiled in that year"}
+    - {from: "2023", until: "2023", source: "https://n.yam.com/Article/20261019367411", note: "Keelung Tower"}
+  maker: {value: 邱文傑, role: architect, source: "https://n.yam.com/Article/20261019367411", note: "of Keelung Tower; no page read writes the name in Latin letters"}
+  stood:
+    - {from: "1933", source: "https://en.wikipedia.org/wiki/Zhongzheng_Park_(Keelung)", note: "as Ishizaka Park, given to the city by its maker; the city made a park of the whole hill in 1950, by https://zh.wikipedia.org/wiki/中正公園_(基隆市)"}
+  access: {value: open, source: "https://n.yam.com/Article/20260429467102", note: "new paths and ramps were opened in April 2026"}
+  visible: something
+  website: "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=634"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zhongzheng_Park_(Keelung)"
+  picture: "Keelung Tower and Tsú-phóo-tuânn 20231108.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q10875733"
+  - "https://en.wikipedia.org/wiki/Zhongzheng_Park_(Keelung)"
+  - "https://zh.wikipedia.org/wiki/中正公園_(基隆市)"
+  - "https://en.wikivoyage.org/wiki/Keelung"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=634"
+  - "https://www.cna.com.tw/news/aloc/202608010144.aspx"
+  - "https://n.yam.com/Article/20260429467102"
+  - "https://n.yam.com/Article/20261019367411"
+  - "https://news.ltn.com.tw/news/life/breakingnews/5372621"
+unmodelled:
+  - fact: "Keelung Tower, which lifts one from the harbour street to the back of Zhongzheng Park, has been shut for painting since 1 April 2026, to open again in the last quarter of that year"
+    class: part-state
+    missing: "that one part of a place is shut while the rest is open, and since when"
+notes: |
+  A park on the hill over Keelung harbour, on three levels, with the whole port and, after dark, its lights below. One climbs the steps from Xin 2nd Road or drives up Shoushan Road.
+  At the top a white Guanyin of 22.5 metres, 25 by the English article, put up in 1969, stands before the Great Buddha temple between two golden lions, with eighteen arhats round her. She has five floors inside and one can look out through her eyes.
+  On the middle level is the altar 主普壇, where the city holds its great Ghost Festival in the seventh lunar month. Lower down are the martyrs' shrine, in the place of the Japanese Shinto shrine, an old gun battery and grounds for sport.
+  Keelung Tower, like a harbour crane and 64 metres high, joins the streets by the port to the altar by a bridge of 87 metres; it opened in December 2023. A wooded corner with pavilions and verses cut in stone, the Swan Cave, was made good in 2026.
+  Sōsaku Ishizaka (石坂荘作) made the first park here, and the city named the larger one after Chiang Kai-shek.

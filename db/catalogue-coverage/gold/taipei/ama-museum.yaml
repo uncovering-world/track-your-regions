@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ama-museum
+ids: {wikidata: Q24837610}
+statements:
+  name: Ama Museum
+  alias: [阿嬤家, 阿嬤家-和平與女性人權館]
+  founded: {from: "2016-12-10", source: "https://en.wikipedia.org/wiki/Ama_Museum", note: "the day it was opened, in an old shop house at No. 256, Section 1, Dihua Street, which it left in November 2020; it let visitors in for good from 8 March 2017"}
+  stood: true
+  shape: point
+  location: {value: {lat: 25.06445, lon: 121.51805}, source: "https://en.wikipedia.org/wiki/Ama_Museum", note: "the present house, near Minquan West Road station"}
+  address: "5F, No. 32, Section 3, Chengde Road, Datong District, Taipei"
+  placed_in: Taiwan > Taipei > Datong
+  use: {value: museum, from: "2021-10-27", source: "https://zh.wikipedia.org/wiki/阿嬤家-和平與女性人權館", note: "in its present rooms, on trial at first; formally opened on 26 November 2021. The English article has April 2021, the month once planned"}
+  access: {value: open, source: "https://www.amamuseum.org.tw/tw/category/15", note: "the museum's page, read in January 2027: Tuesday to Saturday 10:00-17:00. 30 dollars; free for children under 6 and people of 65 and more"}
+  visible: something
+  website: "https://www.amamuseum.org.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ama_Museum"
+  picture: {value: "Ama Museum 20160723.jpg", note: "the first house, on Dihua Street, in July 2016; no picture of the present rooms was found on Commons in January 2027"}
+kinds:
+  history-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q24837610"
+  - "https://en.wikipedia.org/wiki/Ama_Museum"
+  - "https://zh.wikipedia.org/wiki/阿嬤家-和平與女性人權館"
+  - "https://www.amamuseum.org.tw/tw/category/15"
+  - "https://www.cna.com.tw/news/ahel/202111260076.aspx"
+notes: |
+  A small museum about the Taiwanese women whom the Japanese army held as sex slaves in the Second World War, called comfort women. Ama is Taiwanese for grandmother, for the survivors were old by then. The Chinese article counts 59 of them known by name among some two thousand.
+  The Taipei Women's Rescue Foundation, which has stood by the women since 1992, keeps it. The standing exhibition tells how they were tricked or forced, and how they lived on among people who looked down on them; the changing ones turn to the violence against women of today.
+  It lost money every year, entry being free then, and the epidemic brought it to shut its first house on 10 November 2020. It asked for gifts to move to an office building, whose age no page read names. The first house, built under Japan early in the twentieth century, has been on the city's register since 2 November 2021.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shenkeng-old-street
+ids: {wikidata: Q11153169}
+statements:
+  name: Shenkeng Old Street
+  alias: [Shenkeng Street, 深坑老街, 深坑街]
+  stood: {from: "1915", source: "https://zh.wikipedia.org/wiki/深坑老街", note: "when the street was widened and its houses rebuilt. A market was here in the reign of Jiaqing; a fire at a temple feast burnt its thatched houses in a year no page gives"}
+  construction: {from: "1915", source: "https://zh.wikipedia.org/wiki/深坑老街", note: "the widening under Japanese rule, which gave the houses their arcades; no end is given"}
+  shape: line
+  line: [{osm: way/261099702}, {osm: way/261099704}]
+  location: {lat: 25.00144, lon: 121.61408}
+  length_km: {value: 0.3, source: "https://zh.wikipedia.org/wiki/深坑老街"}
+  address: "Shenkeng Street, Shenkeng District, New Taipei City"
+  placed_in: Taiwan > New Taipei > Shenkeng
+  access: {value: open, source: "https://newtaipei.travel/zh-tw/attractions/detail/109911", note: "a street. The shops keep 9:00-21:00 daily (page of September 2026)"}
+  visible: something
+  website: "https://newtaipei.travel/zh-tw/attractions/detail/109911"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shenkeng_Old_Street"
+  picture: {value: "New Taipei, Banqiao District, New Taipei City, Taiwan - panoramio (8).jpg", note: "its name has Banqiao, but its coordinates and its category on Commons are this street's"}
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://www.wikidata.org/wiki/Q11153169"
+  - "https://en.wikipedia.org/wiki/Shenkeng_Old_Street"
+  - "https://zh.wikipedia.org/wiki/深坑老街"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109911"
+notes: |
+  The street of tofu. It is made by hand and set with brine, has a smoky taste, and is sold in dishes of every kind, even as an ice on a stick.
+  Tofu is one of the four treasures of Shenkeng; the others are tea, bamboo shoots and black pork.
+  The street lies on the old path from Taipei to Yilan. The tea of the Wenshan hills came down to its landing on the Jingmei River and went on by boat; when roads and railways took the trade, the place fell asleep.
+  The large bishopwood tree at its entrance is over a hundred years old. In 1981 it was to be felled for the road, and President Chiang Ching-kuo, who came by, had it spared.
+  In the 1980s the people of the street fought its widening. The old fronts were restored in a work that began in 2010 and ended in September 2012.
+  Of the houses of the Huang clan round the town, 永安居 and 興順居 are monuments of the city.
+  Bus 912 comes from Taipei City Hall station.

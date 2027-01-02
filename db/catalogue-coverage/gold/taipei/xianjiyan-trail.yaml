@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: xianjiyan-trail
+statements:
+  name: Xianjiyan Trail
+  alias: [仙跡岩步道, 仙跡岩親山步道]
+  shape: line
+  line: {osm: relation/7428662}
+  length_km: {value: 8, source: "https://zh.wikipedia.org/wiki/仙跡岩", note: "all the paths of the hill together"}
+  location: {value: {lat: 24.99261111, lon: 121.54852778}, source: "https://zh.wikipedia.org/wiki/仙跡岩", note: "the rock it is named after"}
+  construction: {until: "1959-10", source: "https://zh.wikipedia.org/wiki/仙跡岩", note: "the path widened and its stone steps laid, with the temple"}
+  address: "Lane 243, Jingxing Road, Wenshan District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Wenshan, source: "https://zh.wikipedia.org/wiki/仙跡岩"}
+  access: {value: open, source: "https://www.mirrormedia.mg/story/20261108tour001", note: "at any hour (page of 8 November 2026)"}
+  visible: something
+  wikipedia_url: "https://zh.wikipedia.org/wiki/仙跡岩"
+  picture: "仙跡岩親山步道 01. 20250118.jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/仙跡岩"
+  - "https://www.mirrormedia.mg/story/20261108tour001"
+  - "https://travel.yam.com/article/131714"
+unmodelled: []
+notes: |
+  Paths over a hill of 144 m between Jingmei and Muzha, up to a rock with a hollow like a footprint. The Immortal Lu Dongbin is said to have
+  stamped it there while he fought a toad spirit, which became Toad Mountain near Gongguan. A temple of Lu Dongbin stands below the rock.
+  The chief way up starts at a gateway on Jingxing Road: a stair of 78 steps, then more than a hundred
+  more, and about 30 minutes to the top. The magazine counts 16 ways in and 11 paths, the Chinese article 13 ways in. The article reckons about two hours for a walk.
+  From the platforms one sees Taipei 101 on a clear day. Dogs run wild here in autumn and winter, by the article.
+  Cherry trees were planted with the steps in 1959; the gateway is later.

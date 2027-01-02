@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: longshan-temple
+ids: {wikidata: Q706761}
+statements:
+  name: Longshan Temple
+  alias: [Lungshan Temple, Bangka Lungshan Temple, Mengjia Longshan Temple, 艋舺龍山寺, 龍山寺]
+  founded: {from: "1738", source: "https://www.lungshan.org.tw/en/visit", note: "the Chinese article has the work begun on the 18th day of the fifth month of that year"}
+  stood: {from: "1740", source: "https://zh.wikipedia.org/wiki/艋舺龍山寺", note: "the first temple finished, in the second month"}
+  construction:
+    - {from: "1738", until: "1740", source: "https://zh.wikipedia.org/wiki/艋舺龍山寺", note: "the first temple, paid for by traders from three counties of Quanzhou in Fujian"}
+    - {from: "1815", until: "", source: "https://zh.wikipedia.org/wiki/艋舺龍山寺", note: "rebuilt after an earthquake"}
+    - {from: "1919", until: "1924", source: "https://en.wikipedia.org/wiki/Longshan_Temple_(Taipei)", note: "the temple of today in its main lines. The temple's own page dates the master's design of the main hall to 1920, and the register of monuments the rebuilding to that year"}
+    - {from: "1953", until: "1959-09-20", source: "https://zh.wikipedia.org/wiki/艋舺龍山寺", note: "the main hall anew, after the bombs; the last day is that on which the statues were set in it. The temple's own page calls it the reconstruction of 1955 (https://www.lungshan.org.tw/en/about/architecture)"}
+    - {from: "196X", source: "https://www.lungshan.org.tw/en/about/architecture", note: "the gateway to the street, four columns and three bays"}
+  maker:
+    - {value: Wang Yi-shun, role: builder, source: "https://www.lungshan.org.tw/en/about/architecture", note: "the master builder of 1919-1924, from Hui'an; the page writes Wang Yishun"}
+    - {value: 王世南, role: designer, source: "https://zh.wikipedia.org/wiki/艋舺龍山寺", note: "of the main hall of the 1950s; the article has him as a great-nephew of Wang Yi-shun, whose drawings he followed. No page read writes his name in Latin letters"}
+    - {value: 陳己堂, role: designer, source: "https://zh.wikipedia.org/wiki/艋舺龍山寺", note: "named beside 王世南 for the same hall by the infobox of the article"}
+    - {value: Liao Shi-cheng, role: designer, source: "https://www.lungshan.org.tw/en/about/architecture", note: "of the gateway"}
+    - {value: Hung Kun-fu, role: artist, source: "https://www.lungshan.org.tw/en/visit", note: "modelled the bronze dragon columns of the front hall, in the rebuilding of 1919-1924"}
+    - {value: Li Lu-xing, role: artist, source: "https://www.lungshan.org.tw/en/visit", note: "of the Taipei Iron Workshop, cast them"}
+  shape: point
+  location: {lat: 25.03722, lon: 121.4999}
+  address: "No. 211, Guangzhou Street, Wanhua District, Taipei"
+  placed_in: Taiwan > Taipei > Wanhua
+  use:
+    - {value: temple, from: "1740", source: "https://zh.wikipedia.org/wiki/艋舺龍山寺", note: "Buddhist in its chief deity, with halls for Mazu, Guan Yu and other gods of the folk faith"}
+    - {value: ward office, from: "1896", until: "", source: "https://zh.wikipedia.org/wiki/艋舺龍山寺", note: "under Japan, in the temple"}
+    - {value: school, until: "", source: "https://ja.wikipedia.org/wiki/艋舺龍山寺", note: "taken over as a school for a time under Japan; the Chinese article has a hall for teaching set up in it in 1903"}
+    - {value: "soldiers' quarters and clinic", until: "", source: "https://nchdb.boch.gov.tw/assets/overview/monument/20181206000001", note: "after the war, when the army that came over from the mainland used the east and west wings"}
+  access: {value: open, source: "https://www.lungshan.org.tw/en/visit", note: "the temple's page, read in January 2027: every day 6:00-22:00, last entry 21:45, free; the hours change at the great feasts. Visitors who do not pray are welcome. One enters by the Dragon Gate on the right and leaves by the Tiger Gate on the left. No incense, candles or joss paper are burnt; photographs are allowed, filming only with leave; no animals but guide dogs. The page names no rule of dress"}
+  visible: something
+  dedicated_to: {value: Q715162, source: "https://www.lungshan.org.tw/en/visit", note: "Guanyin"}
+  website: "https://www.lungshan.org.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Longshan_Temple_(Taipei)"
+  picture: "台北市艋舺龍山寺.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://www.wikidata.org/wiki/Q706761"
+  - "https://en.wikipedia.org/wiki/Longshan_Temple_(Taipei)"
+  - "https://zh.wikipedia.org/wiki/艋舺龍山寺"
+  - "https://ja.wikipedia.org/wiki/艋舺龍山寺"
+  - "https://de.wikipedia.org/wiki/Longshan-Tempel_(Mengjia)"
+  - "https://fr.wikipedia.org/wiki/Temple_Longshan_(Taipei)"
+  - "https://www.lungshan.org.tw/en/visit"
+  - "https://www.lungshan.org.tw/en/about/architecture"
+  - "https://www.lungshan.org.tw/zh-Hant/about/history"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/20181206000001"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=93"
+notes: |
+  Settlers from three counties of Quanzhou built it as a branch of the Longshan Temple of their home town, and their trading guilds met and settled disputes in it. In the street fights of 1853 it was their camp against the men of Tong'an, who had the Bao'an Temple for theirs. In the war with France in 1884 the people of Bangka gathered in it to defend the city.
+  Three halls stand one behind the other with wings round them. The front hall has a pair of dragon columns cast in bronze, the only ones of their kind in Taiwan; the national tourist office dates them to 1918.
+  Worshippers burnt joss paper until 1 October 2000 and incense until 13 March 2020; seven censers had become three in June 2015 and one in June 2017.
+  A bomb of the American raid at the end of May 1945 destroyed the main hall with the Shakyamuni of the sculptor 黃土水, set in it in 1927; a bronze cast of it was given to the temple in 1989. The statue of Guanyin came through unharmed, by the national tourist office.
+  A typhoon of 1867 brought a great repair.
+  In the rear hall one prays to Mazu, Wenchang, Guan Yu, Hua Tuo and Yue Lao, the old man who ties couples with a red thread.
+  Its rites of the ghost month are on the city's list of living heritage since January 2014.
+  A monument of the city since 1985 and of the nation since November 2018.

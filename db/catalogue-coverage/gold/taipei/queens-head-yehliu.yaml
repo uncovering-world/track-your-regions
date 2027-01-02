@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: queens-head-yehliu
+ids: {wikidata: Q10942787}
+statements:
+  name: "Queen's Head"
+  alias: [女王頭, 野柳女王頭]
+  shape: point
+  location: {lat: 25.20881, lon: 121.69311}
+  placed_in: {value: Taiwan > New Taipei > Wanli, source: "https://zh.wikipedia.org/wiki/野柳女王頭"}
+  part_of: {value: yehliu-geopark, role: feature, source: "https://en.wikipedia.org/wiki/Yehliu"}
+  access: {value: open, source: "https://www.ylgeopark.org.tw/VisitInformationView/TicketPrice", note: "with the ticket of the geopark, in its hours; one looks from a ring of stones and does not touch (read in January 2027)"}
+  visible: something
+  website: "https://www.ylgeopark.org.tw/AboutYehliuView/CenturyOldRocks"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/野柳女王頭"
+  picture: "Queens Head Rock Yeliu North Coast Taiwan.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q10942787"
+  - "https://zh.wikipedia.org/wiki/野柳女王頭"
+  - "https://en.wikipedia.org/wiki/Yehliu"
+  - "https://www.ylgeopark.org.tw/AboutYehliuView/CenturyOldRocks"
+  - "https://www.ylgeopark.org.tw/VisitInformationView/TicketPrice"
+  - "https://www.nownews.com/news/6871859"
+  - "https://news.ltn.com.tw/news/life/breakingnews/5112875"
+  - "https://news.ltn.com.tw/news/NewTaipei/breakingnews/5112716"
+unmodelled: []
+notes: |
+  A stone mushroom like the head of a queen in profile, with her hair up and a long thin neck. Everyone wants a picture beside her.
+  She has been a queen only since 1962 or 1963, when the top of the rock broke along a crack. One of the photographers who made Yehliu known gave her the name, for her likeness to Elizabeth of England.
+  Wind, rain and hands wear the neck. Round it she measured 138.27 centimetres in 2008, 125.01 in 2017 and 116.59 in October 2024, and about 116 in a report of September 2026: a centimetre a year. Glue tried on four rocks like her made them flake or turn white. A crack across the neck, much shared in July 2025, is an old joint in the rock.
+  In September 1983 someone took a saw to her neck. A copy of glass fibre was set up in 2009, for people to touch in her place.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: daan-forest-park
+ids: {wikidata: Q114918}
+statements:
+  name: Daan Forest Park
+  alias: [大安森林公園, Daan Park, Da'an Forest Park, 七號公園]
+  shape: area
+  outline: {osm: way/1227733215}
+  location: {value: {lat: 25.03018, lon: 121.53569}, source: "https://zh.wikipedia.org/wiki/大安森林公園"}
+  address: "1 Xinsheng South Road, Section 2, Da'an District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Da'an, source: "https://en.wikipedia.org/wiki/Daan_Forest_Park"}
+  stood: {from: "1994-03-29", source: "https://zh.wikipedia.org/wiki/大安森林公園", note: "the day it was opened"}
+  construction:
+    - {from: "1992-04-01", until: "1994-03-29", source: "https://zh.wikipedia.org/wiki/大安森林公園"}
+    - {until: "1985", source: "https://zh.wikipedia.org/wiki/大安森林公園", note: "the standing statue of Guanyin, older than the park"}
+  maker:
+    - {value: Yuyu Yang, role: artist, source: "https://en.wikipedia.org/wiki/Daan_Forest_Park", note: "the statue of Guanyin"}
+  use: {value: public park, from: "1994-03-29", source: "https://en.wikipedia.org/wiki/Daan_Forest_Park"}
+  access: {value: open, source: "https://cna.com.tw/business/chinese/429947", note: "all year (https://zh.wikipedia.org/wiki/大安森林公園); the page, of 2 April 2026, tells of its programme from April to October"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Daan_Forest_Park"
+  picture: "Daan Park 20210817.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Daan_Forest_Park"
+  - "https://zh.wikipedia.org/wiki/大安森林公園"
+  - "https://ja.wikipedia.org/wiki/大安森林公園"
+  - "https://cna.com.tw/business/chinese/429947"
+  - "https://www.mirrormedia.mg/story/20260209cnt001"
+  - "https://www.wikidata.org/wiki/Q114918"
+unmodelled: []
+notes: |
+  Twenty-six hectares of trees and lawns in the middle of the city, called its lungs, with an open-air stage, a playground, a running loop
+  and ponds. On two islands in the big pond night herons and little egrets nest. 49 kinds of bird were counted in 2014 and 2015.
+  Azaleas and hydrangeas flower in March, fireflies shine in April and May, and the swamp cypresses turn gold from November to February.
+  The Japanese set the land aside for a park in 1932. After the war soldiers and refugees from China settled on it, several thousand of them,
+  and were moved out in 1992 after a long fight in the courts.
+  The band 五月天 gave its first concert on the stage in 1997.
+  The metro station of the park's name is on its north side.

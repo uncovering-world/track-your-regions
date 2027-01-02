@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: changing-of-the-guard-cks
+statements:
+  name: Changing of the guard at the Chiang Kai-shek Memorial Hall
+  alias: [Military Honor Guard Ceremonial Patrols and Drills, 衛兵交接, 三軍儀隊]
+  shape: none
+  placed_in: {value: Taiwan > Taipei > Zhongzheng, source: judgement, note: "the hall's"}
+  held_at: {value: chiang-kai-shek-memorial-hall, source: "https://www.cksmh.gov.tw/en/cp.aspx?n=6369", note: "on Democracy Boulevard, before the steps of the hall, since 15 July 2024; until then inside, before the statue"}
+  season_rule: {value: "every day on the hour from 9:00 to 17:00, but not when it rains", source: "https://www.cksmh.gov.tw/en/cp.aspx?n=6369"}
+  access: {value: open, source: "https://www.cksmh.gov.tw/en/cp.aspx?n=6369", note: "the hall's page, read in January 2027: nine times a day, about 15 minutes each, in the open park"}
+  website: "https://www.cksmh.gov.tw/en/cp.aspx?n=6369"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chiang_Kai-shek_Memorial_Hall"
+  picture: {value: "2011-10-03 Changing of the guard ceremony inside Chiang Kai-Shek Memorial Hall 01.jpg", note: "before the statue, in 2011, where it is no longer held; no picture of the drill outside was found on Commons in January 2027"}
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://www.cksmh.gov.tw/en/cp.aspx?n=6369"
+  - "https://en.wikipedia.org/wiki/Chiang_Kai-shek_Memorial_Hall"
+  - "https://zh.wikipedia.org/wiki/中正紀念堂"
+  - "https://focustaiwan.tw/politics/202407150014"
+  - "https://www.taipeitimes.com/News/taiwan/archives/2024/07/13/2003820750"
+unmodelled:
+  - fact: "The guard at the Chiang Kai-shek Memorial Hall in Taipei had been changed for 44 years in July 2024 (https://focustaiwan.tw/politics/202407150014)"
+    class: first-date
+    missing: "a start of an activity, which states no stood"
+notes: |
+  Soldiers of the honour guard of the three forces come out of the hall in two files, walk round it and meet before its steps for a drill.
+  Until July 2024 they stood guard by the seated Chiang, and the change took place at his feet. The Ministry of Culture ended that watch to end the worship of one man, as it said, and moved the show into the open.
+  The flag is raised at 6:00 and lowered at 18:10 from April to September, and at 6:30 and 17:10 from October to March, by the hall's page; a newspaper of July 2024 had 9:00 and 17:00, and gives the flag to the same guard, six men.

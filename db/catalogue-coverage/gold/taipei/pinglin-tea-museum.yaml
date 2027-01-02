@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pinglin-tea-museum
+ids: {wikidata: Q7195646}
+statements:
+  name: Pinglin Tea Museum
+  alias: [Ping-Lin Tea Museum, New Taipei City Pinglin Tea Museum, 坪林茶業博物館, 新北市坪林茶業博物館]
+  stood: {from: "1997", source: "https://en.wikipedia.org/wiki/Ping-Lin_Tea_Museum", note: "the year it opened; no page read tells when the house was finished"}
+  founded: {from: "1997-01-12", source: "https://en.wikipedia.org/wiki/Ping-Lin_Tea_Museum", note: "the opening, also in the table of the Chinese article"}
+  shape: point
+  location: {lat: 24.9344, lon: 121.7125}
+  address: "No. 19-1, 水聳淒坑, Pinglin District, New Taipei City"
+  placed_in: Taiwan > New Taipei > Pinglin
+  use: {value: museum, from: "1997-01-12", source: "https://en.wikipedia.org/wiki/Ping-Lin_Tea_Museum"}
+  access: {value: open, source: "https://www.tea.ntpc.gov.tw/xmdoc/cont?xsmsid=0G266540526907255656", note: "Monday to Friday 9:00-17:00, Saturday and Sunday 9:00-17:30, tickets until half an hour before closing (page of December 2026). 80 dollars (TWD); free for residents of New Taipei, citizens of 65 and over and under 12, indigenous citizens of 55 and over, students of schools in the country, disabled people with one companion, holders of a low-income card, volunteers with an honour card and members of the Chinese Association of Museums (https://www.tea.ntpc.gov.tw/xmdoc/cont?xsmsid=0G266540184006780639, May 2026)"}
+  season_rule: {value: "closed on the first Monday of each month (the next working day when that is a holiday), and on the eve and the first day of the Lunar New Year", source: "https://www.tea.ntpc.gov.tw/xmdoc/cont?xsmsid=0G266540526907255656"}
+  visible: something
+  website: "https://www.tea.ntpc.gov.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ping-Lin_Tea_Museum"
+  picture: "坪林茶業博物館一景.jpg"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q7195646"
+  - "https://en.wikipedia.org/wiki/Ping-Lin_Tea_Museum"
+  - "https://zh.wikipedia.org/wiki/坪林茶業博物館"
+  - "https://zh.wikipedia.org/wiki/坪林區"
+  - "https://www.tea.ntpc.gov.tw/xmdoc/cont?xsmsid=0G266540526907255656"
+  - "https://www.tea.ntpc.gov.tw/xmdoc/cont?xsmsid=0G266540184006780639"
+  - "https://www.tea.ntpc.gov.tw/xmdoc/cont?xsmsid=0G266540904359062141"
+  - "https://www.tea.ntpc.gov.tw/xmdoc/cont?xsmsid=0G266541347895416196"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109621"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/110183"
+notes: |
+  The museum of Taiwan's tea, in a mountain valley where more than four in five of the people grow it. What grows here is Wenshan baozhong.
+  The house follows the courtyard houses of Anxi in Fujian, with a garden in the manner of Jiangnan (江南), on some three hectares by the Beishi River.
+  One hall has changing shows on tea, how it is grown and made and how it spread over the world. In another one touches, smells and tries: a laboratory, a tea table, a workshop. In the tea room in the garden lessons are held and tea is tasted.
+  A stone with the character for tiger stands in the grounds.
+  Pinglin's old street, 200 metres round the temple 保坪宮 of 1862, sells tea eggs, noodles with tea oil and tofu made with spring water. Buses Green 12 and 923 come from Xindian station.
+  Entry was free for a time; the ticket came back on 1 July 2016.

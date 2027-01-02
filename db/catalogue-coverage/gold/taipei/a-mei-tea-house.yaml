@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: a-mei-tea-house
+ids: {wikidata: Q87472063}
+statements:
+  name: A-Mei Tea House
+  alias: [Amei Tea House, 阿妹茶樓]
+  shape: point
+  location: {value: {lat: 25.10863, lon: 121.843607}, source: "https://en.wikivoyage.org/wiki/Jiufen"}
+  address: {value: "No. 20, Shixia Lane, Ruifang District, New Taipei City 224", source: "https://www.a-meiteahouse.com/en/business-information"}
+  placed_in: {value: Taiwan > New Taipei > Ruifang, source: "https://www.a-meiteahouse.com/en/business-information"}
+  within: {value: jiufen, source: "https://newtaipei.travel/zh-tw/shop/detail/207203", note: "on the steps of Shuqi Road"}
+  stood: true
+  use:
+    - {value: smithy, until: "1971~", source: "https://www.a-meiteahouse.com/about", note: "it made tools for the miners, and turned to tea after the mines were shut in 1971"}
+    - {value: tea house, from: "1971~", source: "https://www.a-meiteahouse.com/about"}
+  access: {value: open, source: "https://www.a-meiteahouse.com/en/business-information", note: "daily 9:00-21:30, last orders 20:30 (read in January 2027). Tea leaves from 500 New Taiwan dollars (TWD) for the table and 100 a head for the water, drinks with a cake 300 (https://www.a-meiteahouse.com/menu)"}
+  visible: something
+  website: "https://www.a-meiteahouse.com/"
+  picture: "A-Mei Tea House in Jiufen.jpg"
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q87472063"
+  - "https://en.wikivoyage.org/wiki/Jiufen"
+  - "https://en.wikipedia.org/wiki/Jiufen"
+  - "https://www.a-meiteahouse.com/en/business-information"
+  - "https://www.a-meiteahouse.com/about"
+  - "https://www.a-meiteahouse.com/menu"
+  - "https://www.a-meiteahouse.com/en"
+  - "https://newtaipei.travel/zh-tw/shop/detail/207203"
+  - "https://travel.yam.com/article/117266"
+unmodelled: []
+notes: |
+  A wooden tea house of three floors on the steps of Jiufen, all red lanterns after dark, and the house one sees in many pictures of the town. Inside are old tables, bamboo chairs and brick walls, and terraces look over the roofs to the sea.
+  One orders a packet of Taiwan oolong, brews it at the table and nibbles sweets; rice and noodle dishes are served around noon.
+  The smiths who worked here made tools for the gold mines. When the mines shut they took to selling tea and water to the crowd of the theatre next door, and the house got its name from the daughter born soon after, A-Mei.
+  Many take it for the bath house of Spirited Away. That is only a rumour, and the film's maker, Hayao Miyazaki, has denied any tie with Jiufen.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jipai
+ids: {wikidata: Q15920051}
+statements:
+  name: Fried chicken cutlet
+  alias: [Jipai, Ji pai, Taiwanese fried chicken cutlet, Large fried chicken fillet, 香雞排, 雞排, 大雞排]
+  shape: none
+  placed_in: {value: Taiwan, source: "https://zh.wikipedia.org/wiki/香雞排"}
+  held_at:
+    - {value: shilin-night-market, source: "https://ja.wikipedia.org/wiki/士林夜市", note: "as large as a face"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taiwanese_fried_chicken_cutlet"
+  picture: "香雞排.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Taiwanese_fried_chicken_cutlet"
+  - "https://zh.wikipedia.org/wiki/香雞排"
+  - "https://en.wikipedia.org/wiki/Shilin_Night_Market"
+  - "https://ja.wikipedia.org/wiki/士林夜市"
+  - "https://en.wikivoyage.org/wiki/Taipei"
+unmodelled:
+  - fact: "The Chinese article puts the first fried chicken cutlet in the 1980s, by what a wholesaler of chicken told; the English one has it spread in the 1990s"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Night markets and street corners all over Taipei sell fried chicken cutlets"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+  - fact: "The fried chicken cutlet is eaten in the whole of Taiwan, and a traveller in Taipei expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Taiwan it is not listed in Taipei, and placing it in Taipei too would claim it as Taipei's"
+notes: |
+  A chicken breast steeped in a sauce, rolled in sweet potato flour or crumbs, fried, and dusted with pepper and salt. One eats it hot out of a paper bag in the street.
+  How much chilli goes on is asked at the stall. There are kinds glazed with honey, filled with cheese or grilled over charcoal.
+  In 2006 the ministry of farming looked for its maker, and a wholesaler named the eating house 鄭姑媽小吃店 as the first to buy breasts in quantity. The English article has street sellers in Tainan make it out of the fried chicken of the American South.
+  Who makes a bet in Taiwan, on an election above all, often wagers free cutlets for everybody.

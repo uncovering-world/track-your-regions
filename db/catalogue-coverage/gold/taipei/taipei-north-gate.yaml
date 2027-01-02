@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taipei-north-gate
+ids: {wikidata: Q6726554}
+statements:
+  name: Taipei North Gate
+  alias: [Beimen, Cheng'en Gate, 北門, 承恩門, 臺北府城北門]
+  stood: {from: "1884", source: "https://nchdb.boch.gov.tw/assets/overview/monument/19980903000001"}
+  construction:
+    - {from: "1882", until: "1884", source: "https://nchdb.boch.gov.tw/assets/overview/monument/19980903000001", note: "with the walls of the city"}
+  shape: point
+  location: {lat: 25.04772, lon: 121.51121}
+  address: "Zhongxiao West Road, Yanping South Road and Bo'ai Road, Zhongzheng District, Taipei"
+  placed_in: Taiwan > Taipei > Zhongzheng
+  access: {value: open, source: "https://ja.wikipedia.org/wiki/台北府城北門", note: "it stands on a square of August 2017, open at any hour. One may walk through the arch; the upper floor is shut to visitors"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taipei_North_Gate"
+  picture: "2022台北承恩門風景.jpg"
+kinds:
+  city-gates-and-walls: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6726554"
+  - "https://en.wikipedia.org/wiki/Taipei_North_Gate"
+  - "https://zh.wikipedia.org/wiki/臺北府城北門"
+  - "https://ja.wikipedia.org/wiki/台北府城北門"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/19980903000001"
+  - "https://news.ltn.com.tw/news/life/paper/1694396"
+notes: |
+  The one gate of the walled city of Taipei that still looks as it was built: a blockhouse of stone and brick with a second wall inside, slits for windows and a swallow-tail roof. The name over the arch, Cheng'en, tells of the emperor's favour, and bears the year 1882. Officials who came up the river by boat entered the city here, and so did the Japanese army on 7 June 1895, with nobody to stop it.
+  A smaller walled yard stood before it and was pulled down under Japan; the stone with its four characters, which call it the lock and key of the land, lies on the square today.
+  The Japanese razed the walls and the West Gate; learned men saved the others. In 1966 the city gave three of them palace roofs, and would have torn this one down for a flyover. The road was led round it instead, so close that it hid the gate for nearly forty years, until it was taken away in February 2016.
+  The woodwork, the roof and the walls were under repair from June 2024; a page of March 2025 expected the end in March 2026. Whether it is done is on no page read. A national monument since 1998.

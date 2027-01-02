@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: xiaolongbao
+ids: {wikidata: Q702662}
+statements:
+  name: Xiaolongbao
+  alias: [Xiao long bao, Soup dumplings, Xiaolong mantou, 小籠包, 小笼包, 小籠饅頭]
+  shape: none
+  placed_in:
+    - {value: China > Shanghai, source: "https://zh.wikipedia.org/wiki/小籠包", note: "the kind of Nanxiang, from which that of Taiwan comes"}
+    - {value: China > Jiangsu, source: "https://zh.wikipedia.org/wiki/小籠包", note: "Wuxi makes it larger and sweeter, Changzhou with crab"}
+    - {value: China > Zhejiang, source: "https://zh.wikipedia.org/wiki/小籠包", note: "that of Shengzhou is of risen dough, and is sold over all China as the xiaolongbao of Hangzhou"}
+    - {value: China > Hong Kong, source: "https://zh.wikipedia.org/wiki/小籠包"}
+    - {value: Taiwan, source: "https://zh.wikipedia.org/wiki/小籠包", note: "brought from Shanghai after the war, and counted as a style of its own"}
+  held_at:
+    - {value: din-tai-fung, source: "https://en.wikipedia.org/wiki/Din_Tai_Fung", note: "sold there since 1972 (https://zh.wikipedia.org/wiki/鼎泰豐)"}
+    - {value: yongkang-street, source: "https://en.wikivoyage.org/wiki/Taipei", note: "at Jin Ji Yuan; Kaochi, which the travel guide also has, is closed (https://zh.wikipedia.org/wiki/永康街_(臺北市))"}
+    - {value: tonghua-night-market, source: "https://en.wikipedia.org/wiki/Linjiang_Night_Market"}
+    - {value: shilin-night-market, source: "https://ja.wikipedia.org/wiki/士林夜市"}
+    - {value: taipei-101, source: "https://en.wikivoyage.org/wiki/Taipei", note: "in the branch of Din Tai Fung"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Xiaolongbao"
+  picture: "Xiaolongbao in a steamer, Taipei, March 2026.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Xiaolongbao"
+  - "https://zh.wikipedia.org/wiki/小籠包"
+  - "https://en.wikipedia.org/wiki/Din_Tai_Fung"
+  - "https://zh.wikipedia.org/wiki/鼎泰豐"
+  - "https://en.wikipedia.org/wiki/Linjiang_Night_Market"
+  - "https://zh.wikipedia.org/wiki/永康街_(臺北市)"
+  - "https://ja.wikipedia.org/wiki/士林夜市"
+  - "https://en.wikivoyage.org/wiki/Taipei"
+unmodelled:
+  - fact: "The cook 黄明贤 of Nanxiang made the small bun with a thin skin after he took over his shop in 1871"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Xiaolongbao are sold in many more houses of Taipei"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+  - fact: "Xiaolongbao are a dish of Shanghai, and a traveller in Taipei expects them for the sake of Din Tai Fung"
+    class: belongs-elsewhere
+    missing: "a dish of another land that a city's travellers expect: its home is Shanghai, and placing it in Taipei would claim it as Taipei's"
+notes: |
+  Small buns of thin dough round pork and its soup, steamed in a bamboo basket. The soup goes in as jelly and melts in the steam.
+  Take one up gently, bite a hole, drink the soup, then eat the rest, dipped in vinegar.
+  They come from Nanxiang near Shanghai, where a cook made them for the guests of the Guyi Garden. After the war they came from Shanghai to Taiwan.
+  Din Tai Fung, which sold cooking oil before, made them known in the world. Each bun there has eighteen folds.

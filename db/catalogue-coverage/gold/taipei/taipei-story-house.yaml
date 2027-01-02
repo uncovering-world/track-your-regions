@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taipei-story-house
+ids: {wikidata: Q7676322}
+statements:
+  name: Taipei Story House
+  alias: [台北故事館, 圓山別莊, Yuanshan Mansion, Yuanshan Villa, MAISON ACME]
+  shape: point
+  location: {lat: 25.0733, lon: 121.524}
+  address: "181-1 Zhongshan North Road, Section 3, Zhongshan District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Zhongshan, source: "https://en.wikipedia.org/wiki/Taipei_Story_House"}
+  within: {value: taipei-expo-park, source: "https://en.wikipedia.org/wiki/Taipei_Story_House"}
+  stood: {from: "1914", source: "https://zh.wikipedia.org/wiki/圓山別莊"}
+  construction: {from: "1913", until: "1914", source: "https://en.wikipedia.org/wiki/Taipei_Story_House"}
+  maker:
+    - {value: Kondo Juro, role: architect, source: "https://ja.wikipedia.org/wiki/台北故事館", note: "the page writes 近藤十郎 and states it as a fact; the builder's descendants name another architect"}
+  use:
+    - {value: guest house of a tea merchant, from: "1914", until: "1923~", source: "https://ja.wikipedia.org/wiki/台北故事館", note: "of Tan Tiau-chun (陳朝駿), who died in 1923; it passed to others some years later"}
+    - {value: quarters of the Japanese military police, from: "1939~", until: "1945", source: "https://ja.wikipedia.org/wiki/台北故事館", note: "requisitioned when the war began, and given a cell with water for prisoners; seized as enemy property when Japan had lost"}
+    - {value: shop of arts and crafts, from: "197X", until: "1975", source: "https://zh.wikipedia.org/wiki/圓山別莊", note: "中華藝品館, in a building added before the villa; it gave the ground up in 1983"}
+    - {value: meeting house for artists, from: "1988-03-25", until: "1988", source: "https://zh.wikipedia.org/wiki/圓山別莊", note: "shut again after a short time for repairs"}
+    - {value: meeting house for artists, from: "1990-07-15", until: "", source: "https://zh.wikipedia.org/wiki/圓山別莊"}
+    - {value: museum, from: "2003-04-18", until: "2015-04", source: "https://zh.wikipedia.org/wiki/圓山別莊", note: "as the Taipei Story House"}
+    - {value: museum, from: "2015-05-15", until: "", source: "https://zh.wikipedia.org/wiki/圓山別莊", note: "under another foundation"}
+    - {value: exhibition house, from: "2021-12", source: "https://supertaste.tvbs.com.tw/travel/334171", note: "as MAISON ACME, run by a café that has its own glass house beside it"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taipei_Story_House"
+  picture: "Taipei Story House 20100718a.jpg"
+kinds:
+  historic-houses: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Taipei_Story_House"
+  - "https://zh.wikipedia.org/wiki/圓山別莊"
+  - "https://ja.wikipedia.org/wiki/台北故事館"
+  - "https://zh.wikipedia.org/wiki/花博公園"
+  - "https://www.bella.tw/articles/travel&foodies/33184"
+  - "https://supertaste.tvbs.com.tw/travel/334171"
+  - "https://en.wikivoyage.org/wiki/Taipei/Zhongshan"
+  - "https://www.wikidata.org/wiki/Q7676322"
+unmodelled:
+  - {fact: "Matsunosuke Moriyama (森山松之助) designed the Taipei Story House, by the word of the builder's descendants, while another page names Kondo Juro", class: attributed-maker, missing: "a second, rival architect"}
+notes: |
+  A half-timbered villa in the English manner beside the Taipei Fine Arts Museum, brick below and timber above, with a copper roof. The tea
+  merchant Tan Tiau-chun (陳朝駿) had it built to receive his guests.
+  Whether it is open in January 2027 is not known. In December 2021 the café ACME took it over: free exhibitions in the old house, now and
+  then, and the café and a shop beside it. An undated line of the Chinese article on the Expo Park has the house shut for the time being. The
+  entrance fee of 50 dollars (TWD) in the English article is of the museum before that.
+  It is a monument of the city since 1998. The restoration that made it the Story House was designed by 李重耀; it was the first in
+  Taiwan for which parts of a house were taken apart to study it.
+  Sun Yat-sen came here on visits to Taiwan, by the word of a great-grandson of the builder.

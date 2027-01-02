@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bitan
+ids: {wikidata: Q4918747}
+statements:
+  name: Bitan
+  alias: [Bitan Scenic Area, 碧潭, 碧潭風景區, 石壁潭, 赤壁潭]
+  shape: area
+  outline: {osm: way/776135735}
+  location: {lat: 24.95724, lon: 121.53596}
+  address: "Xindian Road, Xindian District, New Taipei City"
+  placed_in: Taiwan > New Taipei > Xindian
+  construction: {from: "1936-06", until: "1937-08", source: "https://zh.wikipedia.org/wiki/碧潭吊橋", note: "the Bitan Suspension Bridge, which has no file of its own"}
+  maker:
+    - {value: 江石定, role: designer, source: "https://zh.wikipedia.org/wiki/碧潭吊橋", note: "the suspension bridge; an engineer of Wenshan County. The page gives his name in characters alone"}
+    - {value: 陳海沙, role: builder, source: "https://zh.wikipedia.org/wiki/碧潭吊橋", note: "the suspension bridge, with his firm 光智商會"}
+  access: {value: open, source: "https://newtaipei.travel/zh-tw/attractions/detail/109613", note: "free, at all hours (page of June 2025). Pedal boats and small electric boats are for hire"}
+  visible: something
+  website: "https://newtaipei.travel/zh-tw/attractions/detail/109613"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bitan"
+  picture: "碧潭 腳踏船20100314.JPG"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q4918747"
+  - "https://en.wikipedia.org/wiki/Bitan"
+  - "https://zh.wikipedia.org/wiki/碧潭"
+  - "https://zh.wikipedia.org/wiki/碧潭吊橋"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109613"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/110096"
+  - "https://newtaipei.travel/zh-tw/news/detail/1480"
+unmodelled:
+  - fact: "A part of the blue route of the trail 和美山步道 on the west bank of Bitan is closed because a boardwalk is broken"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  Not a lake but a wide green reach of the Xindian River under a cliff, a few minutes on foot from Xindian station, the south end of the metro's green line.
+  One pedals a boat, eats on the east bank with a view of the water, and in the evening looks at the lights of the bridge.
+  The Bitan Suspension Bridge, for walkers, is 186.6 metres long. It was finished in 1937, the first in Taiwan under Japanese rule that Taiwanese designed and built: 江石定 drew it, and the firm of 陳海沙 built it. A typhoon of 1963 damaged it badly; after 1999 all but its towers and anchors was replaced in the old form. A plan to build about a metre from its foot set off protests in 2012, and in the summer of 2013 the city made it a monument. The road bridge beside it is of 1956, the motorway's arch above of the 1990s.
+  From the west bank one climbs to the pavilion over the cliff with the two characters Bi and Tan, written by Sun Fo after the Second World War, and on to the trail 和美山步道. In summer there are fireflies.
+  The cliff gave the place its older name, 石壁潭, the pool of the stone wall; the poet 蔡玉麟 made it Bitan, the green pool.
+  The banks were laid out anew between 2006 and 2008. Dragon boats used to race here at their feast; since 2016 there is a yearly show of fountains, 碧潭水舞秀.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pineapple-cake
+ids: {wikidata: Q55167}
+statements:
+  name: Pineapple cake
+  alias: [Fengli su, Ông-lâi-so͘, 鳳梨酥]
+  shape: none
+  placed_in: {value: Taiwan, source: "https://en.wikipedia.org/wiki/Pineapple_cake"}
+  held_at:
+    - {value: miaokou-night-market, source: "https://zh.wikipedia.org/wiki/基隆廟口", note: "at the bakery Li Hu"}
+    - {value: taipei-101, source: "https://zh.wikipedia.org/wiki/台北101", note: "at the shop of Sunny Hills in the basement"}
+    - {value: din-tai-fung, source: "https://de.wikipedia.org/wiki/Fengli_Su", note: "sold under its name"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pineapple_cake"
+  picture: "Pineapple Pastry.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pineapple_cake"
+  - "https://zh.wikipedia.org/wiki/鳳梨酥"
+  - "https://de.wikipedia.org/wiki/Fengli_Su"
+  - "https://ja.wikipedia.org/wiki/鳳梨酥"
+  - "https://zh.wikipedia.org/wiki/基隆廟口"
+  - "https://zh.wikipedia.org/wiki/台北101"
+unmodelled:
+  - fact: "Bakeries all over Taipei sell pineapple cakes, Chia Te, Kuo Yuan Ye and Lee Chi among them"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+  - fact: "The pineapple cake is made in the whole of Taiwan, and a traveller in Taipei expects to take a box home"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Taiwan it is not listed in Taipei, and placing it in Taipei too would claim it as Taipei's"
+notes: |
+  A small block of short pastry round a jam of pineapple. It is one of the best-selling souvenirs of Taiwan.
+  The old filling is mostly winter melon, soft and sweet, with little pineapple or none. The newer kind, of sour native pineapple alone, is called 土鳳梨酥.
+  Pineapple in Taiwanese sounds like good luck coming, so the cakes are given at engagements.
+  It comes from the large filled cakes called 龍鳳大餅 and from the crust of Western biscuits. Who made the first is not known: a house in Taichung about 1950, by one tale. From 2005 the city held a contest of its bakers for some years.

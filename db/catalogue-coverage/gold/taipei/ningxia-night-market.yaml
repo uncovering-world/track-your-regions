@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ningxia-night-market
+ids: {wikidata: Q16926585}
+statements:
+  name: Ningxia Night Market
+  alias: [Ningxia Road Night Market, 寧夏夜市, 寧夏路夜市, 寧夏觀光夜市]
+  stood: true
+  shape: line
+  line: {osm: way/60793404}
+  location: {lat: 25.05538, lon: 121.5151}
+  address: "Ningxia Road, Datong District, Taipei"
+  placed_in: Taiwan > Taipei > Datong
+  use: {value: market, source: "https://www.tcma.gov.taipei/News_Content.aspx?n=FAC14AD2DE4E01A4&sms=32F7BA052C5CA548&s=0C985156C3DB7335", note: "for over half a century by the page of the city's market office, renewed on 31 May 2024, which licensed it on 20 October 1993. No page read gives the year in which it began"}
+  access: {value: open, source: "https://www.tcma.gov.taipei/News_Content.aspx?n=FAC14AD2DE4E01A4&sms=32F7BA052C5CA548&s=0C985156C3DB7335", note: "the market office's page, read in January 2027: 18:00-24:00; the Chinese article has every day 17:00-23:30. The tourist office's page of 16 June 2026 (https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_379000000a_001560) has it in business. The city announced it open all the New Year holidays of February 2026 (https://www.cna.com.tw/news/aloc/202602100100.aspx)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ningxia_Night_Market"
+  picture: "Ningxia Night Market 20250520.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q16926585"
+  - "https://en.wikipedia.org/wiki/Ningxia_Night_Market"
+  - "https://zh.wikipedia.org/wiki/寧夏夜市"
+  - "https://ja.wikipedia.org/wiki/寧夏路夜市"
+  - "https://www.tcma.gov.taipei/News_Content.aspx?n=FAC14AD2DE4E01A4&sms=32F7BA052C5CA548&s=0C985156C3DB7335"
+  - "https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_379000000a_001560"
+  - "https://www.cna.com.tw/news/aloc/202602100100.aspx"
+notes: |
+  A street of food stalls, with the walkers and the cars kept apart, that runs north from the old circle of Datong, where stalls gathered when the Japanese had laid it out. It lives above all from food: pork on rice, oyster omelettes, fried taro balls with egg yolk, pork liver soup, beef in satay sauce. On another side are toys and small wares. The chain of 鬍鬚張, known for pork on rice, began here.
+  Most of its stalls are more than fifty years old. Since 2010 they have cooked a banquet together, twenty dishes for a table of seven to ten, called the feast of a thousand years after the sum of their ages; it has to be booked.
+  Yuan Huan Pien's oyster omelette is in the Michelin guide.

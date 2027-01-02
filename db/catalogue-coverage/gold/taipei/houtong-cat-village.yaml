@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: houtong-cat-village
+ids: {wikidata: Q15903162}
+statements:
+  name: Houtong Cat Village
+  alias: [Houdong Cat Village, Houtong, 猴硐貓村, 猴硐貓街, 猴硐]
+  shape: area
+  location: {lat: 25.0871, lon: 121.827}
+  placed_in: Taiwan > New Taipei > Ruifang
+  access: {value: open, source: "https://newtaipei.travel/zh-tw/attractions/detail/403148", note: "a village one walks into, all year (page of November 2025). The cats' office, with advice and animals to adopt, is open daily 13:00-16:00 (https://newtaipei.travel/zh-tw/attractions/detail/302759, June 2025)"}
+  visible: something
+  website: "https://newtaipei.travel/zh-tw/attractions/detail/403148"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Houtong_Cat_Village"
+  picture: "Houtong, Taiwan 01.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q15903162"
+  - "https://en.wikipedia.org/wiki/Houtong_Cat_Village"
+  - "https://zh.wikipedia.org/wiki/猴硐貓村"
+  - "https://zh.wikipedia.org/wiki/猴硐車站"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/403148"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/302759"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/112430"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/110802"
+  - "https://newtaipei.travel/zh-tw/news/detail/1480"
+  - "https://www.cna.com.tw/news/aloc/202608060279.aspx"
+notes: |
+  A hillside of old houses behind a railway station, where a hundred cats and more live among the people and are used to being photographed.
+  Houtong was a coal town: 220,000 tons a year in its best time, and some 900 households with more than 6,000 people. In the 1990s the mining faded and the young left. In 2008 a lover of cats began to look after the strays and put their pictures on the web; on 31 October 2009 volunteers set about tidying the village, and visitors came.
+  From the station one crosses the tracks by the Cat Bridge of 2013, shaped like a brown cat, with a way of their own for the cats. It was shut for repairs when it had rusted, and opened again in March 2025 (page of November 2025). The city's list of closures of 30 December 2026 still names it as shut since a 14 May, with no year, and sends people by a side way.
+  By the station is the coal works of 瑞三; its washery has been restored in stages, and the last works were near their end in August 2026. A small train runs through the coal tunnel.
+  The name was once written with the sign for cave: monkeys lived in one here.
+  The fame has a price: people leave unwanted cats here. In July 2012 cat plague killed several of them, and cats were tormented in 2013. The city keeps a register of the cats, has them neutered and vaccinated. People who look after them ask visitors not to touch one cat after another, to bring no animals, and to disinfect their hands on leaving.
+  It is about an hour by train from Taipei.

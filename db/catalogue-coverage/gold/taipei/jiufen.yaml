@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jiufen
+ids: {wikidata: Q31093}
+statements:
+  name: Jiufen
+  alias: [Jioufen, Chiufen, Jiufen Old Street, 九份, 九份老街]
+  shape: area
+  location: {lat: 25.107, lon: 121.843}
+  placed_in: {value: Taiwan > New Taipei > Ruifang, source: "https://en.wikipedia.org/wiki/Jiufen"}
+  access: {value: open, source: "https://news.ltn.com.tw/news/life/breakingnews/5582784", note: "a town one walks into, most crowded at weekends and on holidays (report of September 2026)"}
+  visible: something
+  website: "https://newtaipei.travel/zh-tw/attractions/detail/109990"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jiufen"
+  picture: "180124 Jiufen, Taiwan 九份.jpg"
+kinds:
+  towns-and-villages: {}
+  markets: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q31093"
+  - "https://www.wikidata.org/wiki/Q10878674"
+  - "https://en.wikipedia.org/wiki/Jiufen"
+  - "https://en.wikipedia.org/wiki/Jiufen_Old_Street"
+  - "https://de.wikipedia.org/wiki/Jiufen"
+  - "https://fr.wikipedia.org/wiki/Jiufen"
+  - "https://ja.wikipedia.org/wiki/九份"
+  - "https://zh.wikipedia.org/wiki/九份"
+  - "https://zh.wikipedia.org/wiki/九份老街"
+  - "https://en.wikivoyage.org/wiki/Jiufen"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109990"
+  - "https://newtaipei.travel/zh-tw/calendar/detail/3917"
+  - "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0Q018377887368898201"
+  - "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0Q018378108389445286"
+  - "https://news.ltn.com.tw/news/life/breakingnews/5582784"
+unmodelled: []
+notes: |
+  A former gold town on a steep slope above the sea, now one of the tourist villages of Taiwan people like best. Its old street is a knot of lanes closed to cars. Jishan Street is a narrow alley of food stalls and shops; Shuqi Road is a stair of some 300 steps or more, hung with red lanterns and lined with tea houses; Qingbian Road lies where a mine tramway ran from 1931 to 1954.
+  One eats balls of taro and sweet potato, peanut ice cream rolls, herb cakes filled with radish and noodle soups, and sits over tea until the lights of the fishing boats show on the sea. The Shengping Theatre, a cinema, shows films again.
+  Gold was found here in 1893, and the lone village of a few houses became a town. From 1896 the Japanese firm of Fujita had the mines, from 1914 the merchant Yen Yun-nian. They were shut in 1971 and people left.
+  Hou Hsiao-hsien filmed A City of Sadness here, released in 1989, and visitors have come ever since. Japanese and others come for the bath house of Spirited Away, though Hayao Miyazaki has said that Jiufen was not its model.
+  The name means nine portions: by one story nine families ordered everything by nines, by another ninety stoves for boiling camphor stood here, ten to a share.
+  In 2026 red lantern shows were held from 18 July to 17 August. It is a rainy and windy place. Buses come up from Ruifang station in about 15 minutes.

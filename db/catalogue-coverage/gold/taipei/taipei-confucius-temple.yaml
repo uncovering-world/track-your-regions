@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taipei-confucius-temple
+ids: {wikidata: Q136181}
+statements:
+  name: Taipei Confucius Temple
+  alias: [Confucius Temple, 臺北孔廟, 臺北孔子廟, 大龍峒孔廟]
+  founded: {from: "1925", source: "https://tct.gov.taipei/cp.aspx?n=E7F52A3A5F1B68DF", note: "when men of the city met and gave the ground. It took the place of the temple of the prefecture, built inside the city walls from 1879 and pulled down in 1907"}
+  stood: {from: "1930", source: "https://tct.gov.taipei/cp.aspx?n=E7F52A3A5F1B68DF", note: "the main halls, in which the rite was held that year. The temple's own list of events has the lesser halls finished in 1931"}
+  construction:
+    - {from: "1927", until: "1930", source: "https://tct.gov.taipei/cp.aspx?n=E7F52A3A5F1B68DF", note: "the Dacheng Hall, finished in 1929, then the Chongsheng Shrine, the gate 儀門 and the two side halls"}
+    - {from: "1935", until: "1939", source: "https://tct.gov.taipei/cp.aspx?n=E7F52A3A5F1B68DF", note: "the Lingxing Gate, the other gates, the half-moon pool and the great wall, when there was money again"}
+    - {from: "1954", until: "1956-09-28", source: "https://zh.wikipedia.org/wiki/臺北孔子廟", note: "the hall 明倫堂, beside the temple"}
+    - {from: "2006", source: "https://zh.wikipedia.org/wiki/臺北孔子廟", note: "the shrine 弘道祠 for the teachers of the city, east of the gate 儀門"}
+  maker:
+    - {value: Wang Yi-shun, role: designer, source: "https://tct.gov.taipei/cp.aspx?n=E7F52A3A5F1B68DF", note: "the master from Quanzhou who designed it and led the first works"}
+    - {value: 王錦木, role: builder, source: "https://zh.wikipedia.org/wiki/臺北孔子廟", note: "of the Dacheng Hall, as carried out"}
+    - {value: 王樹發, role: builder, source: "https://tct.gov.taipei/cp.aspx?n=F38EDA1CEFD251C4", note: "Wang Yi-shun's nephew, who led the works from 1935"}
+    - {value: Hung Kun-fu, role: artist, source: "https://zh.wikipedia.org/wiki/臺北孔子廟", note: "of the glazed pottery reliefs on the Dacheng Hall"}
+    - {value: 李松林, role: artist, source: "https://zh.wikipedia.org/wiki/臺北孔子廟", note: "of the tablet of Confucius, with nine dragons carved in camphor wood"}
+    - {value: 姚自來, role: artist, source: "https://zh.wikipedia.org/wiki/臺北孔子廟", note: "of glazed pottery on the Lingxing Gate"}
+    - {value: 林再興, role: artist, source: "https://zh.wikipedia.org/wiki/臺北孔子廟", note: "of glazed pottery on the Lingxing Gate"}
+  shape: point
+  location: {lat: 25.0729, lon: 121.5166}
+  address: "No. 275, Dalong Street, Datong District, Taipei"
+  placed_in: Taiwan > Taipei > Datong
+  use:
+    - {value: temple of Confucius, from: "1930", source: "https://tct.gov.taipei/cp.aspx?n=E7F52A3A5F1B68DF"}
+    - {value: "seat of the Examination Yuan", from: "1945~", until: "1951", source: "https://en.wikipedia.org/wiki/Taipei_Confucius_Temple", note: "the state's board of examinations, for a time, beside the worship"}
+  access: {value: open, source: "https://tct.gov.taipei/cp.aspx?n=169A4BEABF7E0643", note: "the temple's page, read in January 2027: Tuesday to Sunday and on public holidays 8:30-21:00, free; shut on Mondays. One speaks softly; cooking, fire and dangerous goods are forbidden. The page names no rule of dress"}
+  visible: something
+  dedicated_to: {value: Q4604, source: "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=212", note: "Confucius"}
+  website: "https://tct.gov.taipei/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taipei_Confucius_Temple"
+  picture: "ConfuciusTempleTaipei.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://www.wikidata.org/wiki/Q136181"
+  - "https://en.wikipedia.org/wiki/Taipei_Confucius_Temple"
+  - "https://zh.wikipedia.org/wiki/臺北孔子廟"
+  - "https://ja.wikipedia.org/wiki/台北孔子廟"
+  - "https://tct.gov.taipei/cp.aspx?n=169A4BEABF7E0643"
+  - "https://tct.gov.taipei/cp.aspx?n=E7F52A3A5F1B68DF"
+  - "https://tct.gov.taipei/cp.aspx?n=F38EDA1CEFD251C4"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/19920110000002"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=212"
+notes: |
+  The families Chen and Koo gave most of the ground, next to Bao'an Temple. The English article calls it the only temple of Confucius in Taiwan with the glazed pottery of southern Fujian.
+  No image of the sage is in it, only his tablet, and no writing on its columns, doors and windows: nobody, it is said, would show off his style before Confucius. On the roof stand two tubes, told to be hiding places for books that an emperor wanted burnt, and clay owls, a wicked bird that even he could teach.
+  Confucius' birthday is kept on 28 September at dawn, with old music and a dance of pupils in rows of six; eight rows were danced in 2001 and 2008. From 1917, when men of the city took it up again, until 1930 the rite was held in schools and in the Longshan and Bao'an temples; during the war it was held in the Japanese manner.
+  In the hall 明倫堂 a cinema of moving seats has shown the temple's story since 22 March 2012.
+  The state was given the temple in the 1970s. A monument since 1992; repairs were finished in that year and in August 2008.

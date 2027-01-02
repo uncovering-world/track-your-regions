@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: oyster-vermicelli
+ids: {wikidata: Q697951}
+statements:
+  name: Oyster vermicelli
+  alias: [Oyster mee sua, Ô-á mī-sòaⁿ, 蚵仔麵線]
+  shape: none
+  placed_in:
+    - {value: Taiwan, source: "https://en.wikipedia.org/wiki/Oyster_vermicelli"}
+    - {value: China > Fujian, source: "https://zh.wikipedia.org/wiki/蚵仔麵線", note: "as 麵線糊 in Xiamen and Quanzhou, thicker and with hardly a noodle to be felt"}
+  held_at:
+    - {value: shilin-night-market, source: "https://en.wikipedia.org/wiki/Shilin_Night_Market"}
+    - {value: raohe-street-night-market, source: "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=R177"}
+    - {value: ximending, source: "https://www.cna.com.tw/postwrite/chi/391471", note: "at Ay-Chung, which is known for the kind with intestine too"}
+    - {value: dihua-street, source: "https://en.wikipedia.org/wiki/Oyster_vermicelli", note: "one of the places known for it"}
+    - {value: dadaocheng, source: "https://en.wikipedia.org/wiki/Oyster_vermicelli", note: "on Dihua Street"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Oyster_vermicelli"
+  picture: "Oyster Vermicelli.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Oyster_vermicelli"
+  - "https://zh.wikipedia.org/wiki/蚵仔麵線"
+  - "https://en.wikipedia.org/wiki/Shilin_Night_Market"
+  - "https://en.wikivoyage.org/wiki/Taipei"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=R177"
+  - "https://www.cna.com.tw/postwrite/chi/391471"
+unmodelled:
+  - fact: "Oyster vermicelli is sold at stalls and small shops all over Taipei"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+  - fact: "Oyster vermicelli is eaten in the whole of Taiwan, and a traveller in Taipei expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Taiwan it is not listed in Taipei, and placing it in Taipei too would claim it as Taipei's"
+notes: |
+  Very thin wheat noodles in a thick soup, with small oysters. The noodles are brown because they were steamed, which also keeps them from falling apart in the pot.
+  One adds black vinegar, garlic, coriander or chilli. Many stalls put in pieces of pork intestine instead of the oysters, or both.
+  The best-known house of the city, Ay-Chung in Ximending, makes it with intestine.

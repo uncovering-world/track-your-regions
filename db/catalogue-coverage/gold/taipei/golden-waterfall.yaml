@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: golden-waterfall
+ids: {wikidata: Q22569361}
+statements:
+  name: Golden Waterfall
+  alias: [黃金瀑布]
+  shape: point
+  location: {lat: 25.11717, lon: 121.8615}
+  placed_in: {value: Taiwan > New Taipei > Ruifang, source: "https://en.wikipedia.org/wiki/Golden_Waterfall"}
+  access: {value: open, source: "https://n.yam.com/Article/20261224915487", note: "seen from the road at any hour, and lit at night; a stand for taking one's own picture was set up in December 2026"}
+  visible: something
+  website: "https://newtaipei.travel/zh-tw/attractions/detail/110626"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Golden_Waterfall"
+  picture: "Jiufen Golden Waterfall 08.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q22569361"
+  - "https://en.wikipedia.org/wiki/Golden_Waterfall"
+  - "https://zh.wikipedia.org/wiki/黃金瀑布"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/110626"
+  - "https://n.yam.com/Article/20261224915487"
+  - "https://news.ltn.com.tw/news/NewTaipei/breakingnews/5347350"
+  - "https://news.ltn.com.tw/news/life/paper/1733924"
+unmodelled: []
+notes: |
+  Water running in four steps, about 100 metres wide, over rocks the colour of gold and rust beside the road from Shuinandong up to Jinguashi.
+  The colour is iron. Rain and ground water seep through the old mines, take up the iron and sulphur of the ore, and leave a yellow crust where they come out into the air; the Sixth and Seventh Tunnels of Benshan feed it. Lower down the same water colours the bay yellow beside the blue, which people call the Yin-Yang Sea.
+  The water is a strong acid, of about pH 3, with copper and arsenic in it. Signs warn not to touch the rocks, bathe or drink.
+  The tourist bus 856 and the 177 of Ruifang stop here; there are five parking places.

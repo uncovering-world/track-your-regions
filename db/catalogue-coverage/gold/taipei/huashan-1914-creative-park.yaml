@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: huashan-1914-creative-park
+ids: {wikidata: Q14594864}
+statements:
+  name: Huashan 1914 Creative Park
+  alias: [華山1914文化創意產業園區, 華山1914文創園區, 台北酒廠, Taipei Winery]
+  shape: area
+  outline: {osm: relation/5177809}
+  location: {value: {lat: 25.04461, lon: 121.52918}, source: "https://www.wikidata.org/wiki/Q14594864"}
+  address: "1 Bade Road, Section 1, Zhongzheng District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Zhongzheng, source: "https://en.wikipedia.org/wiki/Huashan_1914_Creative_Park"}
+  stood: {from: "1914", source: "https://www.huashan1914.com/w/huashan1914/history", note: "the winery's first house; most of what stands was built later, under a manager who was here from 1926 to 1944"}
+  construction:
+    - {until: "1914", source: "https://www.huashan1914.com/w/huashan1914/history", note: "the winery of the Houjou Sake Company (芳釀社)"}
+    - {from: "1918", until: "1930", source: "https://zh.wikipedia.org/wiki/華山1914文化創意產業園區", note: "the red brick houses, a camphor works beside the winery: first works 1918, stores 1919, one more works 1930"}
+    - {from: "1926", until: "1944", source: "https://www.huashan1914.com/w/huashan1914/history", note: "most of the houses that stand, put up under the manager 小松重一"}
+  use:
+    - {value: winery, from: "1914", until: "1987", source: "https://www.huashan1914.com/w/huashan1914/history", note: "private, and the government's from 1922"}
+    - {value: camphor works, from: "1918", until: "1967", source: "https://www.huashan1914.com/w/huashan1914/history", note: "the red brick houses"}
+    - {value: arts centre, from: "1999", source: "https://zh.wikipedia.org/wiki/華山1914文化創意產業園區", note: "under its present name since 6 December 2007"}
+  closure: {from: "2004", until: "2005", source: "https://en.wikipedia.org/wiki/Huashan_1914_Creative_Park", note: "for rebuilding"}
+  access: {value: open, source: "https://www.huashan1914.com/w/huashan1914/history", note: "the grounds day and night; each show and shop has its own hours (the site as read on 2 January 2027)"}
+  visible: something
+  website: "https://www.huashan1914.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Huashan_1914_Creative_Park"
+  picture: "Huashan 1914, Syntrend and Jinshan e01 20150701.jpg"
+kinds:
+  architecture: {}
+  mines-and-industrial-heritage: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Huashan_1914_Creative_Park"
+  - "https://zh.wikipedia.org/wiki/華山1914文化創意產業園區"
+  - "https://ja.wikipedia.org/wiki/華山1914文化創意産業園区"
+  - "https://www.huashan1914.com/w/huashan1914/history"
+  - "https://www.mirrormedia.mg/story/20260310cnt002"
+  - "https://www.wikidata.org/wiki/Q14594864"
+unmodelled: []
+notes: |
+  An old winery with a chimney and a lawn, where two thousand shows and concerts a year are held, and where cafés,
+  shops, a cinema and the concert hall Legacy have settled. It made sake at first, and later rice wine and wines of fruit.
+  It stood empty for ten years. In December 1997 a theatre company played here without leave, and its director was taken away by the police;
+  out of the outcry grew the arts centre, the first in Taiwan in an old factory.
+  The tower, the plum wine house and the chimney are monuments of the city since 2003, and the whole since 2022.
+  The name comes from 樺山町, the quarter's Japanese name, after the first governor-general, Sukenori Kabayama.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yangmingshan-national-park
+ids: {wikidata: Q709029}
+statements:
+  name: Yangmingshan National Park
+  alias: [Yangmingshan, Yangming Mountain, 陽明山國家公園, 陽明山]
+  shape: area
+  outline: {osm: relation/3518719}
+  location: {lat: 25.1775, lon: 121.5475}
+  placed_in: [Taiwan > Taipei > Beitou, Taiwan > Taipei > Shilin, Taiwan > New Taipei > Tamsui, Taiwan > New Taipei > Sanzhi, Taiwan > New Taipei > Shimen, Taiwan > New Taipei > Jinshan, Taiwan > New Taipei > Wanli]
+  founded: {from: "1985-09-16", source: "https://zh.wikipedia.org/wiki/陽明山國家公園", note: "the park and its office; the plan was made public on 1 September 1985"}
+  access: {value: open, source: "https://n.yam.com/Article/20261231298585", note: "roads and paths one walks into, with buses from the city; a page of 31 December 2026 sends climbers to the park's stations. Three nature areas, 鹿角坑, Menghuan Pond and 磺嘴山, want a permit"}
+  address: {value: "No. 1-20, Zhuzihu Road, Beitou District, Taipei", source: "https://eng.taiwan.net.tw/m1.aspx?id=R139&sNo=0002090", note: "the park's office"}
+  visible: something
+  website: {value: "https://www.ymsnp.gov.tw/", source: "https://www.wikidata.org/wiki/Q709029", note: "its pages are drawn by a script and could not be read"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yangmingshan"
+  picture: "Yangmingshan National Park - Chien Ying Lee - 01.jpg"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q709029"
+  - "https://en.wikipedia.org/wiki/Yangmingshan"
+  - "https://zh.wikipedia.org/wiki/陽明山國家公園"
+  - "https://ja.wikipedia.org/wiki/陽明山"
+  - "https://de.wikipedia.org/wiki/Yangmingshan-Nationalpark"
+  - "https://fr.wikipedia.org/wiki/Parc_national_de_Yangmingshan"
+  - "https://eng.taiwan.net.tw/m1.aspx?id=R139&sNo=0002090"
+  - "https://n.yam.com/Article/20261231298585"
+  - "https://www.peoplenews.tw/articles/lifestyle/22349"
+unmodelled:
+  - fact: "Three parts of the park, the nature areas of 鹿角坑, Menghuan Pond and 磺嘴山, may be entered only with a permit"
+    class: part-state
+    missing: "that a part of an open place is restricted"
+  - fact: "Chiang Kai-shek lived in the Grass Mountain Chateau (草山行館) in the park from December 1949 and kept it as a summer house from 1950 to 1970"
+    class: person-tie
+    missing: "that a person lived in a house, with the years"
+notes: |
+  The volcanoes at the city's back: 11,338 hectares from 200 to 1,120 metres up, with fumaroles, sulphur, hot springs and grassland. Over twenty dead volcanoes stand in it, and Qixing Mountain is the highest. The summers are cooler than in the city, the winters wet and foggy; snow falls seldom.
+  The hills were called Grass Mountain. Under the Qing the slopes were burnt off again and again to keep thieves from the sulphur, so that only grass grew. On 21 April 1950 they were renamed after Wang Yangming, the scholar of the Ming, by Chiang Kai-shek.
+  Under Japanese rule a Datun National Park was founded here on 27 December 1937, with Mount Guanyin across the river; it ended with the war in 1945. The park of today leaves Mount Guanyin and the coast out.
+  Xiaoyoukeng, Lengshuikeng with its milky lake, the meadows of Qingtiangang, the flower fields of Zhuzihu and the Yangming Shuwu are among the spots people go to. The Grass Mountain Chateau, a Japanese house of the 1920s in which Chiang lived, burnt down on 7 April 2007; it was built again and opened on 29 December 2011. In the Menghuan Pond grows a quillwort found nowhere else.
+  Yangming Park, with cherry trees and a clock of flowers (22 feet across by the tourist office, 13 metres in one place of the Chinese article), lies inside and is kept by the city, which holds a flower season there in spring; in 2026 the buses for it and for the lilies and hydrangeas after it ran from 6 February to 21 June, one line of them only to 15 March.
+  In June 2020 Quiet Parks International named it the first Urban Quiet Park of the world.

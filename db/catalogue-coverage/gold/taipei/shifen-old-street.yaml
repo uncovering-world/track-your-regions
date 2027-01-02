@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shifen-old-street
+ids: {wikidata: Q124540096}
+statements:
+  name: Shifen Old Street
+  alias: [Shihfen Old Street, 十分老街]
+  stood: {source: "https://newtaipei.travel/zh-tw/attractions/detail/110037", note: "no page read dates its houses; the settlement lived by the coal that the line of 1921 carried away"}
+  shape: line
+  line: [{osm: way/219150988}, {osm: way/219150987}, {osm: way/320336202}]
+  location: {lat: 25.04281, lon: 121.77678}
+  placed_in: Taiwan > New Taipei > Pingxi
+  access: {value: open, source: "https://newtaipei.travel/zh-tw/attractions/detail/110037", note: "a street, open at all hours (page of July 2026). The city asks visitors to heed the signals and not to cross the track as they please"}
+  visible: something
+  website: "https://newtaipei.travel/zh-tw/attractions/detail/110037"
+  picture: "New Taipei - Shifen Old Street 十分老街 (2025) - IMG 05.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://www.wikidata.org/wiki/Q124540096"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/110037"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/110699"
+  - "https://zh.wikipedia.org/wiki/十分車站"
+  - "https://www.taipeitimes.com/News/taiwan/archives/2025/08/19/2003842300"
+  - "https://news.pts.org.tw/article/796796"
+notes: |
+  A shopping street with a railway down its middle. The trains of the Pingxi Line roll slowly between the two rows of shops; people stand aside, take their photographs and close in again behind it.
+  The shops sell snacks, postcards and above all sky lanterns, on which one paints a wish with a brush before letting them go.
+  Shifen is the largest settlement of Pingxi. It was a place of miners; visitors have taken their part.
+  Shifen Square, at the end of the street before the visitor centre, is one of the two grounds of the Pingxi Sky Lantern Festival. The Jing'an hanging bridge is close by, and the way to Shifen Waterfall begins here.
+  To stand on the track is against the Railway Act, for all that many do it: two video makers were fined 10,000 dollars (TWD) in August 2025.

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-taiwan-university
+ids: {wikidata: Q32746}
+statements:
+  name: National Taiwan University
+  alias: [國立臺灣大學, 臺大, NTU, Taihoku Imperial University, 臺北帝國大學]
+  shape: area
+  outline: {osm: relation/4007738}
+  location: {value: {lat: 25.01638, lon: 121.53679}, source: "https://zh.wikipedia.org/wiki/國立臺灣大學"}
+  address: "1 Roosevelt Road, Section 4, Da'an District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Da'an, source: "https://zh.wikipedia.org/wiki/國立臺灣大學"}
+  founded: {from: "1928-03-16", source: "https://en.wikipedia.org/wiki/National_Taiwan_University", note: "as Taihoku Imperial University"}
+  stood: {from: "1923", source: "https://zh.wikipedia.org/wiki/國立臺灣大學", note: "a chemistry laboratory of the school of farming and forestry that was here before, the oldest of its houses dated on a page; the Administration Building of 1926 was that school's too"}
+  construction:
+    - {from: "1926", until: "1931", source: "https://en.wikipedia.org/wiki/National_Taiwan_University", note: "the houses of the Japanese time on the palm avenue: Administration Building 1926, College of Liberal Arts 1929, old library and main gate 1931"}
+    - {from: "1961", until: "1962", source: "https://zh.wikipedia.org/wiki/國立臺灣大學", note: "the First Student Activity Center; the English article has the design in 1961"}
+    - {until: "1998", source: "https://en.wikipedia.org/wiki/National_Taiwan_University", note: "the Main Library at the end of the avenue"}
+  maker:
+    - {value: Wang Da-hong, role: architect, source: "https://en.wikipedia.org/wiki/National_Taiwan_University", note: "twenty of the houses built after the war, among them the First Student Activity Center"}
+    - {value: 沈祖海, role: architect, source: "https://zh.wikipedia.org/wiki/國立臺灣大學", note: "the Main Library"}
+    - {value: 張肇康, role: architect, source: "https://zh.wikipedia.org/wiki/國立臺灣大學", note: "the Agricultural Exhibition Hall of 1963"}
+    - {value: Toyo Ito, role: architect, source: "https://en.wikipedia.org/wiki/National_Taiwan_University", note: "the College of Social Sciences with its library"}
+  use: {value: university, from: "1928", source: "https://en.wikipedia.org/wiki/National_Taiwan_University"}
+  access: {value: open, source: "https://www.ntu.edu.tw/spotlight/2026/2463_20260319.html", note: "the grounds; the page, of 19 March 2026, tells of the azaleas and of visitors at the festival"}
+  visible: something
+  website: "https://www.ntu.edu.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Taiwan_University"
+  picture: "National Taiwan University Library 20060802.jpg"
+kinds:
+  universities-and-libraries: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Taiwan_University"
+  - "https://zh.wikipedia.org/wiki/國立臺灣大學"
+  - "https://ja.wikipedia.org/wiki/国立台湾大学"
+  - "https://www.ntu.edu.tw/spotlight/2026/2463_20260319.html"
+  - "https://www.cna.com.tw/news/ahel/202603140100.aspx"
+  - "https://www.wikidata.org/wiki/Q32746"
+unmodelled: []
+notes: |
+  The oldest and largest university of Taiwan, in a campus where people come to walk, cycle and watch birds. An avenue of royal palms, planted about
+  1932, runs from the main gate past the Fu Bell to the library, with houses of the Japanese time in red brick and ribbed tile on both sides.
+  Azaleas along the avenue flower in March, with a festival held every year since 1997. In the grounds lie Drunken Moon Lake, an experimental farm and the
+  garden where the president Fu Ssu-nien is buried.
+  Toyo Ito's reading room stands on 88 columns set like a grove. The university has eleven museums, among them those of its history, of
+  anthropology, geology, insects and animals.
+  The square before the gate was the place for free speech in the 1970s, under martial law.

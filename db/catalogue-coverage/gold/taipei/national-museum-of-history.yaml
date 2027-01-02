@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-museum-of-history
+ids: {wikidata: Q3330688}
+statements:
+  name: National Museum of History
+  alias: [NMH, 國立歷史博物館, 史博館]
+  founded: {from: "1955-12-04", source: "https://zh.wikipedia.org/wiki/國立歷史博物館", note: "when the minister of education proposed it and named its first head; it opened on 12 March 1956 as a museum of historical objects and fine arts"}
+  stood: {from: "1975", source: "https://zh.wikipedia.org/wiki/國立歷史博物館", note: "the present house. The museum began on the same ground in a wooden exhibition hall of 1916, of which nothing is left"}
+  construction: {from: "1971", until: "1975", source: "https://zh.wikipedia.org/wiki/國立歷史博物館", note: "five floors of concrete and a cellar, in the form of a palace of the Ming and Qing time. The old wooden hall had been built on to from 1958 to 1967"}
+  maker: {value: 林柏年, role: architect, source: "https://zh.wikipedia.org/wiki/國立歷史博物館"}
+  shape: point
+  location: {lat: 25.03157, lon: 121.5112}
+  address: "No. 49, Nanhai Road, Zhongzheng District, Taipei"
+  placed_in: Taiwan > Taipei > Zhongzheng
+  within: {value: taipei-botanical-garden, source: "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=231"}
+  use: {value: museum, from: "1956-03-12", source: "https://zh.wikipedia.org/wiki/國立歷史博物館"}
+  closure: {from: "2018-07-01", until: "2024-02-21", source: "https://zh.wikipedia.org/wiki/國立歷史博物館", note: "while the house was mended and the offices and stores moved out of it"}
+  access: {value: open, source: "https://www.nmh.gov.tw/cp.aspx?n=7145", note: "the museum's page, read in January 2027: Tuesday to Sunday 10:00-18:00, last entry half an hour before; shut on Mondays, on New Year's Eve and the first day of the Lunar New Year. 80 dollars; 40 for children of 6 to 11, students, groups of ten and, at weekends, people of 65 and more, who pay nothing on other days, like children under 6; free for all on 18 May, 10 October and 17 October (https://www.nmh.gov.tw/cp.aspx?n=7146)"}
+  visible: something
+  website: "https://www.nmh.gov.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Museum_of_History_(Taiwan)"
+  picture: {value: "ROC-NHM 20240102.jpg", note: "in January 2024, some weeks before it opened again"}
+kinds:
+  history-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3330688"
+  - "https://en.wikipedia.org/wiki/National_Museum_of_History_(Taiwan)"
+  - "https://zh.wikipedia.org/wiki/國立歷史博物館"
+  - "https://www.nmh.gov.tw/cp.aspx?n=7145"
+  - "https://www.nmh.gov.tw/cp.aspx?n=7146"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=231"
+  - "https://supertaste.tvbs.com.tw/food/359119"
+notes: |
+  The first museum the government founded after it came to Taiwan, in a house with red walls and green tiles in the botanical garden.
+  Its first objects came from the museum of Henan and from what Japan gave back after the war: bronzes of Shang and Zhou, oracle bones, pottery of Han and three-coloured figures of Tang. Paintings of the last hundred years came after, and it showed the painters Chang Dai-chien and 常玉.
+  When it opened it had so few originals that people called it the museum of the void. Now it lives by changing exhibitions, with part of its own collection beside them.

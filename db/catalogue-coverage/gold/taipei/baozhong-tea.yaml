@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baozhong-tea
+ids: {wikidata: Q2106693}
+statements:
+  name: Wenshan Baozhong tea
+  alias: [Baozhong tea, Pouchong tea, Pinglin Baozhong tea, 文山包種茶, 包種茶, 坪林包種茶]
+  shape: none
+  placed_in:
+    - {value: Taiwan > New Taipei > Pinglin, source: "https://zh.wikipedia.org/wiki/文山包種茶", note: "the best of it; it is grown in Shiding, Shenkeng, Xindian and Xizhi too"}
+    - {value: Taiwan > Taipei > Wenshan, source: "https://zh.wikipedia.org/wiki/文山包種茶"}
+    - {value: Taiwan > Taipei > Nangang, source: "https://zh.wikipedia.org/wiki/文山包種茶"}
+    - {value: China > Fujian, source: "https://en.wikipedia.org/wiki/Baozhong_tea", note: "where the tea and its making came from"}
+  held_at:
+    - {value: pinglin-tea-museum, source: "https://news.ltn.com.tw/news/life/breakingnews/5452488", note: "its fair is on the square beside the museum, in June 2026"}
+    - {value: maokong, source: "https://eng.taiwan.net.tw/m1.aspx?sNo=0002090&id=22", note: "tasted and sold at its tea farms"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Baozhong_tea"
+  picture: "Spring pouchong tea leaves on plate.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2106693"
+  - "https://en.wikipedia.org/wiki/Baozhong_tea"
+  - "https://zh.wikipedia.org/wiki/文山包種茶"
+  - "https://zh.wikipedia.org/wiki/坪林區"
+  - "https://en.wikipedia.org/wiki/Taiwanese_tea_culture"
+  - "https://news.ltn.com.tw/news/life/breakingnews/5452488"
+  - "https://news.ltn.com.tw/news/life/breakingnews/5463701"
+  - "https://eng.taiwan.net.tw/m1.aspx?sNo=0002090&id=22"
+  - "https://www.tea.ntpc.gov.tw/xmdoc/cont?xsmsid=0G266541347895416196"
+unmodelled:
+  - fact: "Baozhong has been made in Taiwan since about 1885; in 1881 the merchant Wu Fuyuan of Quanzhou had built a works for it"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Tea shops all over Taipei sell Baozhong"
+    class: one-of-many-places
+    missing: "a tea sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  The lightest of the oolongs, close to a green tea: long twisted dark green leaves, a honey-green cup, and a scent of flowers that counts for more than the taste.
+  The spring tea is picked from about the end of March.
+  Only 7 to 13 parts in a hundred of it are oxidised. The name means wrapped, since the leaves were once packed in paper.
+  It grows on wet hills south and east of Taipei. In Pinglin more than four people in five grow it.
+  The farmers' association of Pinglin judges the spring tea each year. In June 2026 鄭永順 won for the second time, and his tea was sold out on the first day.

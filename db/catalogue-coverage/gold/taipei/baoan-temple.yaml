@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baoan-temple
+ids: {wikidata: Q699348}
+statements:
+  name: Bao'an Temple
+  alias: [Dalongdong Baoan Temple, Taipei Baoan Temple, Taipei Bao-an Temple, 大龍峒保安宮, 臺北保安宮]
+  founded: {from: "1742", source: "https://nchdb.boch.gov.tw/assets/overview/monument/20181206000002", note: "a small shrine for the god brought from 白礁 in Tong'an when a fever raged"}
+  stood: {from: "1742", source: "https://nchdb.boch.gov.tw/assets/overview/monument/20181206000002", note: "the small wooden shrine, which the great temple replaced"}
+  construction:
+    - {from: "1755", until: "1760", source: "https://www.baoan.org.tw/majorevent.php?lang=tw", note: "the shrine enlarged: the middle hall was finished in 1756, and the whole in 1760. The register of monuments knows of two small repairs alone, and calls the temple a small wooden one still at the end of the century"}
+    - {from: "1804", until: "1830", source: "https://nchdb.boch.gov.tw/assets/overview/monument/20181206000002", note: "the three halls of today, paid for by the merchants of the street of forty-four shops. The temple's own page has the money raised in 1805 (https://www.baoan.org.tw/history.php)"}
+    - {from: "1917", until: "1919", source: "https://www.baoan.org.tw/history.php", note: "the great rebuilding, for which two master builders worked in rivalry, one on each side of the middle line from the front hall to the main hall (https://zh.wikipedia.org/wiki/大龍峒保安宮)"}
+    - {until: "1921", source: "https://zh.wikipedia.org/wiki/大龍峒保安宮", note: "the bell and drum towers on the side wings"}
+    - {from: "1973", until: "1973", source: "https://www.baoan.org.tw/majorevent.php?lang=tw", note: "the seven murals on the outer walls of the main hall"}
+    - {from: "1979", until: "1981", source: "https://zh.wikipedia.org/wiki/大龍峒保安宮", note: "the Lingxiao Hall of the Jade Emperor, on the fourth floor of the house in the back court, finished in 1981. The temple's own list of events has the house built in 1979 and the gods set in the hall on 12 January 1984 (https://www.baoan.org.tw/majorevent.php?lang=tw)"}
+    - {until: "1991", source: "https://zh.wikipedia.org/wiki/大龍峒保安宮", note: "the Hall of Shakyamuni in the same house; its library opened in the winter of 1992"}
+  maker:
+    - {value: 陳應彬, role: builder, source: "https://zh.wikipedia.org/wiki/大龍峒保安宮", note: "one of the two masters of 1917-1919; no page read writes their names in Latin letters"}
+    - {value: 郭塔, role: builder, source: "https://zh.wikipedia.org/wiki/大龍峒保安宮", note: "the other; he was judged the loser and wrote his protest on the beams"}
+    - {value: 潘麗水, role: artist, source: "https://www.baoan.org.tw/majorevent.php?lang=tw", note: "of Tainan, of the murals of 1973"}
+    - {value: Hung Kun-fu, role: artist, source: "https://zh.wikipedia.org/wiki/大龍峒保安宮", note: "of the glazed pottery reliefs inside the main hall; the page writes 洪坤福"}
+  shape: point
+  location: {lat: 25.07318, lon: 121.51556}
+  address: "No. 61, Hami Street, Datong District, Taipei"
+  placed_in: Taiwan > Taipei > Datong
+  use:
+    - {value: temple, from: "1742", source: "https://nchdb.boch.gov.tw/assets/overview/monument/20181206000002", note: "of the folk faith, called Taoist by the English article; under Japan it joined a Japanese Zen order and bore the name 保安禪寺 for a time (https://zh.wikipedia.org/wiki/大龍峒保安宮)"}
+    - {value: school, from: "1896-08-29", until: "1904", source: "https://zh.wikipedia.org/wiki/大龍峒保安宮", note: "an attached school of the governor's language school, in the rear hall and the side wings. The temple's English page has it from 1898"}
+    - {value: academy, from: "185X", until: "", source: "https://nchdb.boch.gov.tw/assets/overview/monument/20181206000002", note: "the 樹人書院 of the scholar 陳維英; the Chinese article has it founded in the years 1851-1861 and moved out later"}
+    - {value: "weaving school", from: "1915", until: "", source: "https://www.baoan.org.tw/majorevent.php?lang=tw", note: "the rear hall, lent for some years to a company that taught women to weave mats"}
+    - {value: "homes of soldiers' families and refugees", from: "1950", until: "1966", source: "https://www.baoan.org.tw/history.php", note: "some 130 households that came over from the mainland and settled in the wings and the rear hall; the Chinese article counts over two hundred, and has the last of them moved out in 1966"}
+  access: {value: open, source: "https://www.cna.com.tw/news/acul/202604190189.aspx", note: "a page of 19 April 2026 shows a full forecourt at the feast. No page read names hours or a price, says how to dress or whether people of other faiths may enter"}
+  visible: something
+  dedicated_to: {value: Q700814, source: "https://www.baoan.org.tw/history.php", note: "Baosheng Dadi, the god of healing: 吳本, a doctor of the Song time"}
+  website: "https://www.baoan.org.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dalongdong_Baoan_Temple"
+  picture: "大龍峒保安宮20171210 1 (2).jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://www.wikidata.org/wiki/Q699348"
+  - "https://en.wikipedia.org/wiki/Dalongdong_Baoan_Temple"
+  - "https://zh.wikipedia.org/wiki/大龍峒保安宮"
+  - "https://ja.wikipedia.org/wiki/大龍峒保安宮"
+  - "https://www.baoan.org.tw/history.php"
+  - "https://www.baoan.org.tw/majorevent.php?lang=tw"
+  - "https://www.baoan.org.tw/unesco.php"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/20181206000002"
+  - "https://www.cna.com.tw/news/acul/202604190189.aspx"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=2178"
+notes: |
+  The name means to keep safe the people of Tong'an, the county in Fujian from which its builders came. Driven out of Bangka, many of them moved north to this quarter, and in the street fights of the 1850s the temple was their camp, as Longshan Temple was that of the other side.
+  The two stone lions at the gate both open their mouths, where one of a pair is usually shut. The dragon columns before the front hall are of the years of the Jiaqing Emperor.
+  The thirty-six officers of the god in the main hall were carved by Hsu Yen of Quanzhou from 1829, in five years. The seven murals round that hall show old Chinese tales. In the rear hall sits the god of farming, who was asked for rain.
+  From 1995 to 2002 the temple was restored to look old as it was, with wood and stone fetched from Fujian, led by its own vice-chairman Liao Wu-jyh; it won a UNESCO Asia-Pacific Heritage Award in 2003. Earlier repairs were those of 1854, after a typhoon, of 1868-1873 and of 1888-1889.
+  Before the Confucius Temple next door was built, the rites for Confucius were held here in 1926 and 1927.
+  A monument since 1985, a national one since November 2018. Its great feast is the Baosheng Cultural Festival; the rites of the god's birthday are on the city's list of living heritage since August 2021.

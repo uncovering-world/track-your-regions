@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museum-of-drinking-water
+ids: {wikidata: Q13499289}
+statements:
+  name: Museum of Drinking Water
+  alias: [自來水博物館, 臺北水道水源地, Taipei Water Park, 自來水園區]
+  shape: point
+  location: {value: {lat: 25.01306, lon: 121.53}, source: "https://en.wikipedia.org/wiki/Museum_of_Drinking_Water"}
+  address: "1 Siyuan Street, Zhongzheng District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Zhongzheng, source: "https://en.wikipedia.org/wiki/Museum_of_Drinking_Water"}
+  founded: {from: "2000-04-30", source: "https://ja.wikipedia.org/wiki/台北水道水源地", note: "the museum; the pump house had first been shown to the public on 27 September 1993"}
+  stood: {from: "1908", source: "https://waterpark.water.gov.taipei/cp.aspx?n=0873D01E4124E52B", note: "the pump house"}
+  construction: {from: "1907-04", until: "1908-10", source: "https://ja.wikipedia.org/wiki/台北水道水源地", note: "the pump house; the basins and pipes were ready in June 1909"}
+  maker:
+    - {value: Nomura Ichiro, role: architect, source: "https://ja.wikipedia.org/wiki/台北水道水源地"}
+    - {value: Moriyama Matsunosuke, role: architect, source: "https://ja.wikipedia.org/wiki/台北水道水源地"}
+    - {value: William K. Burton, role: designer, source: "https://waterpark.water.gov.taipei/cp.aspx?n=0873D01E4124E52B", note: "the waterworks, built to his advice after his death"}
+  use:
+    - {value: waterworks, from: "1908-10", until: "1977", source: "https://ja.wikipedia.org/wiki/台北水道水源地", note: "the pump house; the works beside it still run"}
+    - {value: museum, from: "2000-04-30", source: "https://ja.wikipedia.org/wiki/台北水道水源地"}
+  closure: {from: "1998-05", until: "2000-04-30", source: "https://ja.wikipedia.org/wiki/台北水道水源地", note: "for repair"}
+  access: {value: open, source: "https://waterpark.water.gov.taipei/cp.aspx?n=83AB9156FF18845C", note: "Tuesday-Sunday 9:00-17:00, last ticket 16:00, in July and August an hour longer. The whole water park 50 dollars (TWD), children under 12 and students 25; in July and August 80 and 40; free under 6, from 65, and for the disabled with one helper (page of 16 November 2026)"}
+  visible: something
+  website: "https://waterpark.water.gov.taipei/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_Drinking_Water"
+  picture: "Museum of drinking water 070729 1.jpg"
+kinds:
+  science-and-nature-museums: {}
+  mines-and-industrial-heritage: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_of_Drinking_Water"
+  - "https://zh.wikipedia.org/wiki/臺北水道水源地"
+  - "https://ja.wikipedia.org/wiki/台北水道水源地"
+  - "https://waterpark.water.gov.taipei/cp.aspx?n=0873D01E4124E52B"
+  - "https://waterpark.water.gov.taipei/cp.aspx?n=83AB9156FF18845C"
+  - "https://waterpark.water.gov.taipei/News_Content.aspx?n=D1177E1A87CBEC89&sms=78D644F2755ACCAA&s=F25B574C37DAC954"
+  - "https://www.wikidata.org/wiki/Q13499289"
+unmodelled: []
+notes: |
+  The first waterworks of Taipei. The pump house is baroque, with a row of Ionic columns spreading to both sides of its front, and
+  couples come to the park for their wedding pictures. Inside, half sunk in the ground, stand nine old pumps.
+  The British engineer William K. Burton planned the works and died before they were begun; his pupil 濱野彌四郎 carried the plan on.
+  Burton's bronze was set up again in 2021.
+  The park round it has a water garden with slides, open in summer, and cherry trees that flower in January and February.
+  A guide leads people into the old reservoir on the hill on Tuesday, Wednesday and from Friday to Sunday, booked ahead, 200 dollars (TWD).

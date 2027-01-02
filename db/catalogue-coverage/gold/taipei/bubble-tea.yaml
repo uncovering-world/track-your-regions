@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bubble-tea
+ids: {wikidata: Q715858}
+statements:
+  name: Bubble tea
+  alias: [Pearl milk tea, Boba, Boba tea, Zhenzhu naicha, 珍珠奶茶, 波霸奶茶, 珍奶]
+  shape: none
+  placed_in: {value: Taiwan, source: "https://en.wikipedia.org/wiki/Bubble_tea", note: "it began there in the 1980s and is sold in the whole world today"}
+  held_at:
+    - {value: shilin-night-market, source: "https://en.wikipedia.org/wiki/Shilin_Night_Market"}
+    - {value: ximending, source: "https://ja.wikipedia.org/wiki/西門町"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bubble_tea"
+  picture: {value: "Pearl Milk Tea in Chun Shui Tang.jpg", note: "in a house of Chun Shui Tang, one of the two that claim to have made it first"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q715858"
+  - "https://en.wikipedia.org/wiki/Bubble_tea"
+  - "https://zh.wikipedia.org/wiki/珍珠奶茶"
+  - "https://en.wikipedia.org/wiki/Shilin_Night_Market"
+  - "https://ja.wikipedia.org/wiki/西門町"
+  - "https://en.wikivoyage.org/wiki/Taipei/Shilin"
+  - "https://en.wikivoyage.org/wiki/Keelung"
+unmodelled:
+  - fact: "Hanlin of Tainan says it made the first bubble tea in 1986; Chun Shui Tang of Taichung says it sold it from 1987"
+    class: first-date
+    missing: "a drink's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+  - fact: "Bubble tea is sold on almost every street of Taipei"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places, of which held_at names only those with a file"
+  - fact: "Bubble tea is a drink of the whole of Taiwan, and a traveller in Taipei expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Taiwan it is not listed in Taipei, and placing it in Taipei too would claim it as Taipei's"
+notes: |
+  Cold milky tea with chewy balls of tapioca, drunk through a wide straw. One says how sweet it shall be and how much ice goes in.
+  Two tea houses claim it. Chun Shui Tang of Taichung says that Lin Hsiu Hui, who worked there, first put tapioca balls in her tea: in 1985, for friends and guests, by the article in Chinese, and at a staff meeting in 1988 by the one in English. Hanlin of Tainan says that its owner Tu Tsong-he had the thought when he saw white tapioca balls on a market.
+  They were at law over it for about ten years. In 2019 a court held that the drink could not be patented and that anybody may make it. It did not say who was first.
+  Shops of cold shaken tea spread in those years, and bubble tea grew out of them. The milk is a powder or fresh milk; the one with fresh milk usually has a name of its own on the menu.

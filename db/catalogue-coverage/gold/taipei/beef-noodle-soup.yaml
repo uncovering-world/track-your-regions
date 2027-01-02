@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beef-noodle-soup
+ids: {wikidata: Q10915604}
+statements:
+  name: Taiwanese beef noodle soup
+  alias: [Beef noodle soup, Niu rou mian, 臺灣牛肉麵, 台灣牛肉麵, 牛肉麵]
+  shape: none
+  placed_in: {value: Taiwan, source: "https://en.wikipedia.org/wiki/Taiwanese_beef_noodle_soup", note: "made by soldiers who had come from the mainland"}
+  held_at:
+    - {value: yongkang-street, source: "https://en.wikivoyage.org/wiki/Taipei", note: "the houses Yongkang Beef Noodle and Lao Zhang"}
+    - {value: shilin-night-market, source: "https://ja.wikipedia.org/wiki/士林夜市"}
+    - {value: miaokou-night-market, source: "https://zh.wikipedia.org/wiki/基隆廟口", note: "the stalls 中船牛肉麵 and 東北牛肉麵"}
+    - {value: ximending, source: "https://www.cna.com.tw/postwrite/chi/391471", note: "老山東牛肉麵, in the basement of a shopping house; the Michelin guide has named it six years running (page of December 2024)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taiwanese_beef_noodle_soup"
+  picture: "Yong Kang Beef Noodle 1.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Taiwanese_beef_noodle_soup"
+  - "https://zh.wikipedia.org/wiki/台灣牛肉麵"
+  - "https://en.wikivoyage.org/wiki/Taipei"
+  - "https://en.wikivoyage.org/wiki/Taipei/Xinyi"
+  - "https://ja.wikipedia.org/wiki/士林夜市"
+  - "https://zh.wikipedia.org/wiki/基隆廟口"
+  - "https://www.cna.com.tw/postwrite/chi/391471"
+  - "https://www.nownews.com/news/6882051"
+  - "https://news.ltn.com.tw/news/Taipei/paper/1773979"
+  - "https://www.nownews.com/news/6905039"
+unmodelled:
+  - fact: "The oldest house known to sell the Shandong kind, 劉山東牛肉麵, opened in 1951; the oldest known to sell the Sichuan kind opened at 岡山 in Kaohsiung in 1962"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+  - fact: "Beef noodle soup is sold in countless houses of Taipei"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+  - fact: "Beef noodle soup is a dish of the whole of Taiwan, and a traveller in Taipei expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Taiwan it is not listed in Taipei, and placing it in Taipei too would claim it as Taipei's"
+notes: |
+  Beef stewed for hours in soy sauce, in its broth, over wheat noodles, with pickled mustard greens and spring onion. That is the red-braised kind; the clear kind has no soy sauce, and a third has tomato in it.
+  It is a young dish. People in Taiwan once held that whoever ate beef would not get on in life, since the ox drew the plough. Soldiers who came with the government after the war made it, each from the cooking of his home and from what the island had.
+  The kind called Sichuan is not known in Sichuan: its hot bean paste was first made at 岡山 in the south of Taiwan, where families of airmen lived. The clear kind came with Muslims, most of them from Gansu, in 1949.
+  Each year Taipei holds a contest for the best bowl. In 2026 it was on 9 to 11 October at Taipei Expo Park, with 115 entrants and 80 stalls, and the first gold medals for the red-braised kind went to two houses of Taichung.
+  Lin Dong Fang on Bade Road serves it from 11:00 until 3:00 at night (page of December 2026).

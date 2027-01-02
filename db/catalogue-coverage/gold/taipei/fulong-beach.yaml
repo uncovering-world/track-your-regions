@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fulong-beach
+ids: {wikidata: Q31103}
+statements:
+  name: Fulong Beach
+  alias: [Fulong Bathing Beach, 福隆海水浴場]
+  shape: area
+  outline: {osm: way/371841621}
+  location: {lat: 25.02083, lon: 121.94528}
+  address: {value: "No. 40, Fulong Street, Gongliao District, New Taipei City (福隆街40號)", source: "https://www.necoast-nsa.gov.tw/Attraction-Content.aspx?a=193&l=1"}
+  placed_in: {value: Taiwan > New Taipei > Gongliao, source: "https://en.wikipedia.org/wiki/Fulong_Beach"}
+  access: {value: open, source: "https://newtaipei.travel/zh-tw/calendar/detail/3855", note: "with a ticket, 9:00-17:00 and otherwise by what is on (https://newtaipei.travel/zh-tw/attractions/detail/109679). During the sand sculptures of 29 May to 26 October 2026 Monday to Friday 8:00-19:00, weekends 8:00-19:30; 220 New Taiwan dollars (TWD), ages 3 to 12 145, 65 and over 110, under 3 and disabled visitors with one companion free (https://www.nownews.com/news/6841138)"}
+  visible: something
+  website: "https://www.necoast-nsa.gov.tw/Attraction-Content.aspx?a=193&l=1"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fulong_Beach"
+  picture: "Fulong Beach 03 20250715.jpg"
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q31103"
+  - "https://en.wikipedia.org/wiki/Fulong_Beach"
+  - "https://fr.wikipedia.org/wiki/Plage_de_Fulong"
+  - "https://zh.wikipedia.org/wiki/福隆海水浴場"
+  - "https://www.necoast-nsa.gov.tw/Attraction-Content.aspx?a=193&l=1"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001091&id=759"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109679"
+  - "https://newtaipei.travel/zh-tw/calendar/detail/3855"
+  - "https://www.nownews.com/news/6841138"
+  - "https://www.cna.com.tw/news/aloc/202605290168.aspx"
+  - "https://news.ltn.com.tw/news/NewTaipei/breakingnews/5544043"
+unmodelled: []
+notes: |
+  Some three kilometres of golden sand at the mouth of the Shuang River, a rare colour for Taiwan. The river parts an inner beach from an outer one, and one crosses by the curved Rainbow Bridge. The channel wanders, so in some years the bridge has ended in the water.
+  On the still river people sail and paddle canoes; on the sea side they swim, under lifeguards in the open season, and surf.
+  In summer sculptors from many countries build figures of sand here, every year since 2008; over 40 stood in 2026. The Hohaiyan rock festival has been held on the sand since 2000, for a few days in July or August.
+  It was opened as a bathing beach under the Japanese. The railway ran it from July 1959, with changing rooms, showers and a floating bridge of oil drums; now the scenic area does. The English article has it open to the public only from 22 June 1975.
+  The sand has been getting less year by year. Some blame the pier of the fourth nuclear power station, others the walls built along the streams above.
+  Fulong station is about five minutes' walk away.

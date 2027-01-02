@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: children-amusement-park
+ids: {wikidata: Q21139624}
+statements:
+  name: Taipei Children's Amusement Park
+  alias: [臺北市立兒童新樂園, 兒童新樂園, TCAP]
+  shape: area
+  outline: {osm: way/296123001}
+  location: {lat: 25.0972, lon: 121.515}
+  address: "55 Chengde Road, Section 5, Shilin District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Shilin, source: "https://en.wikipedia.org/wiki/Taipei_Children's_Amusement_Park"}
+  founded: {from: "2014-12-16", source: "https://en.wikipedia.org/wiki/Taipei_Children's_Amusement_Park"}
+  stood: {from: "2014", source: "https://www.tcap.taipei/cp.aspx?n=DD88535DBA8A9EB7", note: "the year it was finished; the English article has the opening on 16 December"}
+  use: {value: amusement park, from: "2014-12-16", source: "https://en.wikipedia.org/wiki/Taipei_Children's_Amusement_Park"}
+  access: {value: open, source: "https://www.tcap.taipei/cp.aspx?n=EE083F2DED91AB99", note: "Tuesday to Friday 9:00-17:00, Saturday and Sunday until 18:00; in the school holidays and on long weekends every day until 20:00. Entry 30 dollars (TWD); children of 7 to 11 and students 15; groups of 30 or more at 70%; free up to 6, from 65, for the disabled with one companion and, on Wednesdays, for residents of Taipei. Each large ride 20 or 30; a day ticket with entry and rides 1 to 13 is 200, an evening one from 16:00 in the school holidays 140 (page of 31 December 2026)"}
+  season_rule: {value: "Closed on Mondays outside the school holidays, and on the eve of the Lunar New Year", source: "https://www.tcap.taipei/cp.aspx?n=EE083F2DED91AB99"}
+  visible: something
+  website: "https://www.tcap.taipei/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taipei_Children's_Amusement_Park"
+  picture: "Taipei Children's Amusement Park 20141224.jpg"
+kinds:
+  theme-parks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Taipei_Children's_Amusement_Park"
+  - "https://zh.wikipedia.org/wiki/臺北市立兒童新樂園"
+  - "https://www.tcap.taipei/"
+  - "https://www.tcap.taipei/cp.aspx?n=EE083F2DED91AB99"
+  - "https://www.tcap.taipei/cp.aspx?n=DD88535DBA8A9EB7"
+  - "https://www.tcap.taipei/News_Content.aspx?n=B7109A388D0790CD&sms=0FCB29F20C9342DE&s=C31BA8D9982CA96B"
+  - "https://www.wikidata.org/wiki/Q21139624"
+unmodelled: []
+notes: |
+  A park of the city for children, 5 hectares, with a Ferris wheel, a swing ride, teacups and bumper cars, run by
+  the firm of Taipei's metro. By the English article it is the largest amusement park in public hands in Taiwan.
+  It took the place of the Children's Recreation Center at Yuanshan, which could not be rebuilt on its ground after that was made a national
+  archaeological site on 11 April 2006; the English article tells this of the new ground, and the park's own page of the old one.
+  Six small attractions have been stopped since 1 September 2026, their contracts having ended, and on Wednesdays rides 4 to 13 run only at set times.

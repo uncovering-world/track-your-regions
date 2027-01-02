@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jinshan-old-street
+ids: {wikidata: Q16929390}
+statements:
+  name: Jinshan Old Street
+  alias: [Jinbaoli Old Street, 金山老街, 金包里老街]
+  shape: line
+  line: {osm: way/61919922}
+  location: {value: {lat: 25.221824, lon: 121.63826}, source: "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=A12-00273"}
+  address: {value: "Jinbaoli Street, Jinshan District, New Taipei City", source: "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=A12-00273"}
+  placed_in: {value: Taiwan > New Taipei > Jinshan, source: "https://zh.wikipedia.org/wiki/金山老街"}
+  stood: true
+  access: {value: open, source: "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=A12-00273", note: "open all day; each shop has its own hours"}
+  visible: something
+  website: "https://newtaipei.travel/zh-tw/attractions/detail/109769"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/金山老街"
+  picture: "金山金包里老街.JPG"
+kinds:
+  squares-and-streets: {type: street}
+  markets: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q16929390"
+  - "https://zh.wikipedia.org/wiki/金山老街"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=A12-00273"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109769"
+  - "https://www.northguan-nsa.gov.tw/user/article.aspx?Lang=1&SNo=04002746"
+  - "https://travel.yam.com/article/133377"
+unmodelled: []
+notes: |
+  The only trading street of Qing times left on the north coast, said to be over three hundred years old. Farmers and fishers of Jinbaoli, the old name of Jinshan, sold their goods here. When the highway took the traffic to Zhongshan Road, the street fell asleep and so kept its barbers, rice shops and cloth shops.
+  On holidays it is packed. The crowd comes for the duck of the stall before the temple 廣安宮, where one fetches the plates oneself, and for sweet potatoes, taro cakes and sesame sweets to take home.
+  By 慈護宮, the temple of Mazu, stand the last few old row houses, narrow and deep, with an arcade to the street; some are in the Fujian way and some with a western front.
+  A rice mill said to be of the 59th year of Qianlong is now a café, with its wooden mill of three floors (page of 2024).
+  In August the town holds a sweet potato festival. The North Coast shuttle bus stops by the district office, next to the street.
+  No page read says when the street was laid out.

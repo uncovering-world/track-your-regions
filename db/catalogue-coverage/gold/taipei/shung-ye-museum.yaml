@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shung-ye-museum
+ids: {wikidata: Q5364427}
+statements:
+  name: Shung Ye Museum of Formosan Aborigines
+  alias: [順益台灣原住民博物館, 順益臺灣原住民博物館]
+  shape: point
+  location: {lat: 25.101, lon: 121.552}
+  address: "282 Zhishan Road, Section 2, Shilin District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Shilin, source: "https://en.wikipedia.org/wiki/Shung_Ye_Museum_of_Formosan_Aborigines"}
+  founded: {from: "1994-06-09", source: "https://www.museum.org.tw/about_A.php", note: "the day it opened; the foundation behind it is of 1985"}
+  stood: {from: "1994", source: "https://en.wikipedia.org/wiki/Shung_Ye_Museum_of_Formosan_Aborigines", note: "the year the museum opened in it; no page read gives the year the building was finished"}
+  maker:
+    - {value: Kao Er-pan, role: architect, source: "https://en.wikipedia.org/wiki/Shung_Ye_Museum_of_Formosan_Aborigines"}
+    - {value: Kuo Qing-Chi, role: artist, source: "https://en.wikipedia.org/wiki/Shung_Ye_Museum_of_Formosan_Aborigines", note: "the pole of white granite in front of the house; 郭清治"}
+    - {value: Sakuliu Pavavaljung, role: artist, source: "https://en.wikipedia.org/wiki/Shung_Ye_Museum_of_Formosan_Aborigines", note: "the steel lintel Honour over the entrance"}
+  use: {value: museum of the Taiwanese indigenous peoples, from: "1994-06-09", source: "https://www.museum.org.tw/about_A.php"}
+  closure: {from: "2026-12-01", source: "https://www.museum.org.tw/news_detail.php?id=52", note: "a complete renovation, announced until 28 February 2027"}
+  access: {value: none, source: "https://www.museum.org.tw/news_detail.php?id=52", note: "shut for a renovation, by the museum's notice of 10 September 2026 from 1 December 2026 to 28 February 2027"}
+  season_rule: {value: "Closed on Mondays and over the Lunar New Year", source: "https://www.museum.org.tw/visit.php"}
+  visible: something
+  website: "https://www.museum.org.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shung_Ye_Museum_of_Formosan_Aborigines"
+  picture: "Shung Ye Museum of Formosan Aborigines Entrance.jpg"
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Shung_Ye_Museum_of_Formosan_Aborigines"
+  - "https://zh.wikipedia.org/wiki/順益台灣原住民博物館"
+  - "https://www.museum.org.tw/about_A.php"
+  - "https://www.museum.org.tw/visit.php"
+  - "https://www.museum.org.tw/news_detail.php?id=52"
+  - "https://www.wikidata.org/wiki/Q5364427"
+unmodelled: []
+notes: |
+  A private museum of Taiwan's first peoples, some 200 metres diagonally across the road from the National Palace Museum: a fishing boat of the
+  Tao, slate carving of the Paiwan, models of houses, tools, dress, and in the basement the rites and headhunting. 2,228 objects in 2024,
+  409 of them Taiwanese paintings.
+  It was founded by the businessman Lin Qing-Fu (林清富), who gave it his own collection. It calls itself the first private museum of its subject in the country.
+  It is shut for works from 1 December 2026, by its own word until 28 February 2027. When it is open its hours are 9:00 to 17:00 from Tuesday
+  to Sunday. No page read gives the price.
+  The architect had in mind a house on posts of the first peoples, by the Chinese article, and not, as people take it, the helmet of the Tao.
+  The pole in front is 13.2 m high and weighs over 18 tonnes.
+  The Shung Ye Museum of Formosan Fine Arts in Zhongzheng, opened in 2020, is its branch.

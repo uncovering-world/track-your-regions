@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fort-san-domingo
+ids: {wikidata: Q713077}
+statements:
+  name: Fort Santo Domingo
+  alias: [Fort San Domingo, Fort Antonio, Tamsui Red Castle, Hongmao Castle, 紅毛城, 淡水紅毛城]
+  shape: area
+  outline: {osm: relation/3986680}
+  location: {value: {lat: 25.17543, lon: 121.43294}, source: "https://zh.wikipedia.org/wiki/紅毛城", note: "the fort; Wikidata's point, rounded, lies about 50 m away"}
+  address: {value: "No. 1, Lane 28, Zhongzheng Road, Tamsui District, New Taipei City", source: "https://en.wikivoyage.org/wiki/Tamsui"}
+  placed_in: {value: Taiwan > New Taipei > Tamsui, source: "https://en.wikipedia.org/wiki/Fort_Santo_Domingo"}
+  construction:
+    - {from: "1628", until: "1629", source: "https://zh.wikipedia.org/wiki/紅毛城", note: "the Spaniards' first fort, of clay, reeds, bamboo and timber"}
+    - {from: "1637", until: "", source: "https://zh.wikipedia.org/wiki/紅毛城", note: "built again by the Spaniards in stone and lime"}
+    - {from: "1643-05-07", until: "1646", source: "https://zh.wikipedia.org/wiki/紅毛城", note: "the Dutch fort that stands; its first stone was laid on that day. The English article puts it in 1644"}
+    - {from: "1724", until: "1724", source: "https://en.wikipedia.org/wiki/Fort_Santo_Domingo", note: "a wall with four gates, under the Qing official 王汧; the south gate is left"}
+    - {from: "1868", until: "", source: "https://zh.wikipedia.org/wiki/紅毛城", note: "made over by the British as a consulate: the terrace on the south, a flat roof with battlements, two corner turrets, cells on the ground floor, and the walls painted red"}
+    - {until: "1891", source: "https://zh.wikipedia.org/wiki/紅毛城", note: "the consul's residence, of two floors in red brick"}
+  stood:
+    - {from: "1629", until: "1636", reason: destroyed, source: "https://zh.wikipedia.org/wiki/紅毛城", note: "burnt by people of the land in a night attack"}
+    - {from: "1637", until: "1642", reason: demolished, source: "https://zh.wikipedia.org/wiki/紅毛城", note: "the Spaniards burnt it as they left; by another account on the page it was ordered down in 1638"}
+    - {from: "1646", source: "https://zh.wikipedia.org/wiki/紅毛城"}
+  use:
+    - {value: fort, from: "1629", until: "1642", source: "https://zh.wikipedia.org/wiki/紅毛城", note: "Spanish"}
+    - {value: fort, from: "1646", until: "1668", source: "https://zh.wikipedia.org/wiki/紅毛城", note: "Dutch; the garrison left the island that year and burnt what it could not carry"}
+    - {value: British consulate, from: "1868", until: "1941-12-08", source: "https://zh.wikipedia.org/wiki/紅毛城"}
+    - {value: British consulate, from: "1946", until: "1972-03", source: "https://zh.wikipedia.org/wiki/紅毛城"}
+    - {value: museum, from: "1984-12-25", source: "https://zh.wikipedia.org/wiki/紅毛城"}
+  season_rule: {value: "Shut on the first Monday of the month, or on the day after when that Monday is a holiday, and on the eve and the first day of the Lunar New Year", source: "https://www.tshs.ntpc.gov.tw/xmdoc/cont?xsmsid=0G245643771715011728"}
+  closure: {from: "2004-03", until: "2005-11-10", source: "https://zh.wikipedia.org/wiki/紅毛城", note: "the grounds shut for repair; the second day is the one they opened again"}
+  access: {value: open, source: "https://www.tshs.ntpc.gov.tw/xmdoc/cont?xsmsid=0G245643771715011728", note: "Monday to Friday 9:30-17:00, weekends and holidays 9:30-18:00, tickets until half an hour before (page of 30 December 2026). 80 New Taiwan dollars (TWD), good the same day for the customs officer's residence and Hobe Fort too; free for residents of New Taipei and for citizens of 65 and over, under 12, or of a native people and 55 and over, for students of the country's schools, and for disabled people with one companion (https://www.tshs.ntpc.gov.tw/xmdoc/cont?xsmsid=0G245643868344101231, page of 15 July 2026)"}
+  visible: something
+  website: "https://www.tshs.ntpc.gov.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fort_Santo_Domingo"
+  picture: "Fort Santo Domingo with ROC national flag 20190518.jpg"
+kinds:
+  castles-and-fortresses: {}
+  history-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q713077"
+  - "https://en.wikipedia.org/wiki/Fort_Santo_Domingo"
+  - "https://zh.wikipedia.org/wiki/紅毛城"
+  - "https://ja.wikipedia.org/wiki/紅毛城"
+  - "https://de.wikipedia.org/wiki/Fort_Santo_Domingo"
+  - "https://en.wikivoyage.org/wiki/Tamsui"
+  - "https://www.tshs.ntpc.gov.tw/xmdoc/cont?xsmsid=0G245643771715011728"
+  - "https://www.tshs.ntpc.gov.tw/xmdoc/cont?xsmsid=0G245643868344101231"
+  - "https://www.tshs.ntpc.gov.tw/xmdoc/cont?xsmsid=0G245599146694452838"
+unmodelled:
+  - fact: "The linguist Herbert Giles lived at the consulate in Fort Santo Domingo from 1885 to 1888 and finished part of his work on the romanisation of Chinese there"
+    class: person-tie
+    missing: "that a person lived and worked at a place, with the years"
+notes: |
+  A red cube on a hill over the mouth of the Tamsui, one of the oldest buildings of Taiwan. The Dutch fort is 15.25 metres square and some 13 high, with walls about two metres thick of local stone and of brick from Batavia; its two vaulted floors run crosswise to each other, so that an earthquake should not split it.
+  Spaniards from Manila were the first to build here. People of the land burnt their wooden fort in 1636 and killed over thirty of them; they built again in stone, and were gone when the Dutch took the north in 1642. The Dutch named theirs after their governor-general Anthony van Diemen. The Chinese called the Dutch the red-haired, and the castle has its name from that, not from its colour, which the British gave it.
+  Under the Qing it stood empty for some forty years before the repair of 1724. From 1867 the British held it on a lasting lease at ten taels of silver a year. In the battle of Tamsui in 1884 French guns fired on it and did no harm.
+  When Britain raised its tie with Beijing in 1972, the consulate was shut, and Australia and then the United States looked after the place, until the lease was ended and the keys were handed over on 30 June 1980. It opened to visitors on 25 December 1984 and became part of the Tamsui historic museum in 2005, when it opened again after twenty months of repair.
+  The residence has verandas with brick arches, the letters VR 1891 and furniture collected later. Four cannon of 1813 stand before the fort, and the flags of those who held it fly beside it.
+  The government has had it on its list of possible World Heritage sites since 2002.

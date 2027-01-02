@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: Jianguo Holiday Jade Market
+  alias: [建國假日玉市, Weekend Jade Market]
+  shape: point
+  location: {value: {lat: 25.0381, lon: 121.5379}, source: "https://en.wikivoyage.org/wiki/Taipei/East_District"}
+  address: {value: "Under the Jianguo elevated road, from Jinan Road to Ren'ai Road, Da'an District, Taipei", source: "https://zh.wikipedia.org/wiki/台北市建國假日花市"}
+  placed_in: {value: Taiwan > Taipei > Da'an, source: "https://en.wikivoyage.org/wiki/Taipei/East_District"}
+  use: {value: market of jade and antiques, from: "1988~", source: "https://zh.wikipedia.org/wiki/光華商場", note: "it began beside the Guanghua market in 1987 and was moved under this road a little over a year later"}
+  season_rule: {value: "Saturday and Sunday", source: "https://en.wikivoyage.org/wiki/Taipei/East_District", note: "until 18:00"}
+  visible: something
+  picture: "Jianguo Holiday Jade Market 20150425.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Taipei/East_District"
+  - "https://zh.wikipedia.org/wiki/光華商場"
+  - "https://zh.wikipedia.org/wiki/台北市建國假日花市"
+unmodelled: []
+notes: |
+  Stalls under an elevated road, at the weekend, of jade, jewellery and antiques. The flower market (jianguo-holiday-flower-market)
+  is next to the south, under the same road, and there is a market of handicrafts too.
+  Whether it is open in January 2027 is not known: no page of 2025 or 2026 on it was found.
+  Wikidata has no item of it.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dihua-street-lunar-new-year-market
+statements:
+  name: Dihua Street Lunar New Year Market
+  alias: [Taipei Lunar New Year Festival, 年貨大街, 台北年貨大街, 迪化街年貨大街]
+  shape: none
+  placed_in: Taiwan > Taipei > Datong
+  held_at: {value: dihua-street, source: "https://www.cna.com.tw/news/aloc/202601270159.aspx", note: "from Nanjing West Road to Guisui Street; the market also takes in the streets round the old railway station and the Ningxia Night Market"}
+  season: {value: "held:01/02~", source: "https://www.cna.com.tw/news/aloc/202601270159.aspx", note: "by the days of 2026; they move with the moon"}
+  season_rule: {value: "the two weeks or so before the Lunar New Year", source: "https://en.wikipedia.org/wiki/Dihua_Street"}
+  occurrence: {from: "2026-01-31", until: "2026-02-15", source: "https://news.ltn.com.tw/news/Taipei/paper/1744449", note: "a page of 24 February 2026 tells that it ended on the 15th; the first day is that of https://news.ltn.com.tw/news/Taipei/breakingnews/5327094, and a page of 7 February counts that day as the eighth (https://news.ltn.com.tw/news/Taipei/breakingnews/5336036)"}
+  access: {value: open, source: "https://www.cna.com.tw/news/aloc/202601270159.aspx", note: "a page of 27 January 2026: a street market, where smoking is forbidden on the street and in the lanes beside it. No page read names a price of entry"}
+  picture: {value: "Taipei Dihua Street 迪化街 年貨大街 - panoramio (3).jpg", note: "in February 2013"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dihua_Street"
+  - "https://zh.wikipedia.org/wiki/迪化街"
+  - "https://www.cna.com.tw/news/aloc/202601270159.aspx"
+  - "https://news.ltn.com.tw/news/Taipei/breakingnews/5327094"
+  - "https://news.ltn.com.tw/news/Taipei/breakingnews/5327199"
+  - "https://news.ltn.com.tw/news/Taipei/breakingnews/5336036"
+  - "https://news.ltn.com.tw/news/Taipei/paper/1744449"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=R108"
+unmodelled:
+  - fact: "The New Year market of Dihua Street in Taipei was first held in 1996"
+    class: first-date
+    missing: "the year a yearly market was first held"
+notes: |
+  Before the New Year all Taipei buys here what the feast needs: melon seeds, sweets, candied fruit, dried mushrooms and shrimps, mullet roe. The wholesalers then sell to everybody, and stalls are set up along the street. Food is sold from stalls in Guisui Street, which crosses it.
+  The city and the merchants held it first in 1996, when the street had just been saved from being widened. The Chinese article counts over a million visitors a year; the English one has 750,000 in the two weeks before the holiday.
+  In 2026 the street was shut to cars from noon to midnight on the days of the market, and free buses ran from Beimen station. The days of 2027 were on no page read.

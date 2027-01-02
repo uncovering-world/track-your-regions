@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shifen-waterfall
+ids: {wikidata: Q38369}
+statements:
+  name: Shifen Waterfall
+  alias: [Shihfen Waterfall, 十分瀑布, 十分瀑布公園]
+  shape: point
+  location: {lat: 25.04939, lon: 121.78774}
+  address: "No. 10, 乾坑, Pingxi District, New Taipei City"
+  placed_in: Taiwan > New Taipei > Pingxi
+  access: {value: open, source: "https://newtaipei.travel/zh-tw/attractions/detail/109612", note: "free, in a park of the city: June to September 9:00-18:00 with the last entry at 17:30, October to May 9:00-17:00 with the last entry at 16:30 (page of December 2024, read in January 2027)"}
+  visible: something
+  website: "https://newtaipei.travel/zh-tw/attractions/detail/109612"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shifen_Waterfall"
+  picture: "ShiFengWaterFall 002.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q38369"
+  - "https://en.wikipedia.org/wiki/Shifen_Waterfall"
+  - "https://zh.wikipedia.org/wiki/十分瀑布"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109612"
+unmodelled:
+  - fact: "Shifen Waterfall was opened by the city as a free park at noon on 29 December 2014; before, a private company took an entrance fee"
+    class: first-date
+    missing: "when a natural place was first opened to all; a waterfall has no stood and no founded"
+notes: |
+  A curtain of water 20 metres high and 40 metres wide on the Keelung River, the broadest waterfall of Taiwan, and for that called the Niagara of Taiwan. The rock leans against the current, as it does at Niagara.
+  When the sun falls on the spray a rainbow stands over the deep pool below, which gave it the name Rainbow Pool.
+  Under Japanese rule the Governor-General Den Kenjiro gave it the name 霹靂瀧, the fall of the thunderclap.
+  Platforms look at it from several heights, from the lip and from in front.
+  One walks from Shifen station by the visitor centre and a hanging bridge, some 2 km, past the potholes of 四廣潭 and the waterfall of the Glasses Hole (眼鏡洞). From Dahua station, nearer on the map, there is no path but the railway tunnel: one must not take it.

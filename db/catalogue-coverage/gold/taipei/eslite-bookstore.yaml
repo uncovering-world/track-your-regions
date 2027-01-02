@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eslite-bookstore
+statements:
+  name: "Eslite Bookstore, Songyan"
+  alias: [誠品書店, 誠品, 誠品生活松菸店, Eslite Spectrum Songyan, 誠品書店松菸]
+  shape: point
+  location: {value: {lat: 25.04499, lon: 121.56157}, source: "https://commons.wikimedia.org/wiki/File:Taipei_New_Horizon_entrance_20170715.jpg", note: "where a photograph of the door of its house was taken"}
+  address: {value: "88 菸廠路, 3rd floor, Xinyi District, Taipei", source: "https://www.bella.tw/articles/design&gadget/54035/eslite-spectrum-songyan-store-new-redecorated"}
+  placed_in: {value: Taiwan > Taipei > Xinyi, source: "https://www.bella.tw/articles/design&gadget/54035/eslite-spectrum-songyan-store-new-redecorated"}
+  founded: {from: "2013-08", source: "https://zh.wikipedia.org/wiki/誠品書店", note: "this shop; the chain on 12 March 1989 (https://en.wikipedia.org/wiki/Eslite_Bookstore)"}
+  use: {value: bookshop, from: "2013-08", source: "https://zh.wikipedia.org/wiki/誠品書店", note: "with shops, a cinema and a concert hall in the same house; open day and night since 20 January 2024 (https://en.wikipedia.org/wiki/Eslite_Bookstore)"}
+  access: {value: open, source: "https://www.setn.com/ampnews/1878650", note: "day and night, every day (page of 26 July 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Eslite_Bookstore"
+  website: {value: "http://www.eslite.com/", source: "https://en.wikipedia.org/wiki/Eslite_Bookstore", note: "the chain's; not opened, for another of its sites refuses programs"}
+  picture: "Eslite Spectrum Songyan Store 20150704.jpg"
+kinds:
+  shops: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Eslite_Bookstore"
+  - "https://zh.wikipedia.org/wiki/誠品書店"
+  - "https://ja.wikipedia.org/wiki/誠品書店"
+  - "https://www.bella.tw/articles/design&gadget/54035/eslite-spectrum-songyan-store-new-redecorated"
+  - "https://www.setn.com/ampnews/1878650"
+  - "https://www.wikidata.org/wiki/Q391988"
+  - "https://commons.wikimedia.org/wiki/File:Taipei_New_Horizon_entrance_20170715.jpg"
+unmodelled: []
+notes: |
+  The bookshop that never shuts. Since 1999 one house of the chain has always been open all night, for 10,000 nights in a row by 28 July 2026:
+  first the one on Dunhua South Road, which closed on 31 May 2020, then Xinyi, which closed on 24 December 2023, and now this one.
+  It lies in Taipei New Horizon, the house beside the old tobacco factory. It was done up in 2025 with steps to sit and read on, as
+  in the shop on Dunhua South Road, and holds some 250,000 books.
+  Robert Wu founded the chain in 1989 with books on art, in a shop on Dunhua South Road. Time called it the best bookshop of Asia in 2004.
+  Wikidata's item Q391988 is the chain's; no item of this shop was found.

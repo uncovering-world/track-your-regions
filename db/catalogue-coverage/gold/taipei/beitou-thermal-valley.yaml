@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beitou-thermal-valley
+ids: {wikidata: Q10928336}
+statements:
+  name: Beitou Thermal Valley
+  alias: [Thermal Valley, Hell Valley, Beitou Hell Valley, Geothermal Valley, 地熱谷, 地獄谷]
+  shape: area
+  outline: {osm: way/223069053}
+  location: {lat: 25.13786, lon: 121.51189}
+  address: {value: "No. 30-10, Zhongshan Road, Beitou District, Taipei", source: "https://www.water.gov.taipei/News_Content.aspx?n=30E4EDA27F6D9953&sms=87415A8B9CE81B16&s=CA22DFCC722E6905"}
+  placed_in: Taiwan > Taipei > Beitou
+  within: {value: beitou-hot-springs, source: "https://eng.taiwan.net.tw/m1.aspx?sNo=0002090&id=4029"}
+  season_rule: {value: "Shut on Mondays, save a Monday that is a public holiday, and on the eve and the first day of the Lunar New Year", source: "https://www.water.gov.taipei/News_Content.aspx?n=30E4EDA27F6D9953&sms=87415A8B9CE81B16&s=CA22DFCC722E6905"}
+  access: {value: open, source: "https://www.water.gov.taipei/News_Content.aspx?n=30E4EDA27F6D9953&sms=87415A8B9CE81B16&s=CA22DFCC722E6905", note: "free, Tuesday to Sunday 9:00-17:00, to 18:00 from 15 May to 14 September (the keeper's page of March 2023, read in January 2027; the district office's, of 6 January 2026, gives Tuesday to Sunday 9:00-17:00). One looks from a path with a rail round the pool, and may put the feet into a channel of warm water beside it"}
+  visible: something
+  website: "https://www.water.gov.taipei/News_Content.aspx?n=30E4EDA27F6D9953&sms=87415A8B9CE81B16&s=CA22DFCC722E6905"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Thermal_Valley"
+  picture: "Beitou Thermal Valley warning sign 20050814.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q10928336"
+  - "https://en.wikipedia.org/wiki/Thermal_Valley"
+  - "https://zh.wikipedia.org/wiki/地熱谷"
+  - "https://zh.wikipedia.org/wiki/北投溫泉"
+  - "https://eng.taiwan.net.tw/m1.aspx?sNo=0002090&id=4029"
+  - "https://www.water.gov.taipei/News_Content.aspx?n=30E4EDA27F6D9953&sms=87415A8B9CE81B16&s=CA22DFCC722E6905"
+  - "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&s=00C3BFBA19F5AEAD"
+  - "https://btdo.gov.taipei/News_Content.aspx?n=B154724D802DC488&sms=759A651A8E9BFAC0&s=83422AB5F005D50D"
+unmodelled: []
+notes: |
+  A steaming pool in a hollow at the end of Zhongshan Road, the source of the Beitou stream and the hottest natural spring of the Datun volcanoes. It covers some 3,500 square metres and may be the scar of a burst of steam.
+  The water is clear with a greenish tint, which gave it the name Jade Spring Valley, and so acid (pH 1.4 to 1.6) that it eats into things. How hot it is the pages tell differently: 65 to 80 degrees by the city in 2022, 90 by the articles, 98 at the mouths of the springs and 60 to 70 elsewhere by the district office.
+  It was called Hell Valley for its steam, and people have fallen in and been scalded to death. It was opened up in 1911. Visitors once boiled eggs in it; that has been stopped, for the burns and to spare the place, and its keeper warns of heavy metals in the water.
+  Under Japanese rule it was one of the twelve sights named beside the eight great views of Taiwan, as the jade mist of the sulphur spring.
+  The Taipei Water Department, which keeps it, laid the path round the pool anew for over a year and announced the opening of the whole park for 20 July 2022, with a basin to warm the hands in.
+  The water feeds the baths round Beitou Park.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yongkang-street
+ids: {wikidata: Q6766996}
+statements:
+  name: Yongkang Street
+  alias: [永康街, 永康商圈]
+  shape: line
+  line: [{osm: way/28473513}, {osm: way/197909810}, {osm: way/608525012}, {osm: way/312294941}, {osm: way/608525006}]
+  location: {value: {lat: 25.03169, lon: 121.5296}, source: "https://en.wikivoyage.org/wiki/Taipei/East_District"}
+  placed_in: {value: Taiwan > Taipei > Da'an, source: "https://zh.wikipedia.org/wiki/永康街_(臺北市)"}
+  access: {value: open, source: "https://supertaste.tvbs.com.tw/pack/346907", note: "a public street, with its eating houses at work (page of 6 July 2026)"}
+  visible: something
+  wikipedia_url: "https://zh.wikipedia.org/wiki/永康街_(臺北市)"
+  picture: "永康街商圈 - panoramio.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://zh.wikipedia.org/wiki/永康街_(臺北市)"
+  - "https://en.wikivoyage.org/wiki/Taipei/East_District"
+  - "https://www.setn.com/news/1664141"
+  - "https://supertaste.tvbs.com.tw/pack/346907"
+  - "https://www.wikidata.org/wiki/Q6766996"
+unmodelled: []
+notes: |
+  The street for eating in Taipei: beef noodles, dumplings, scallion pancakes, sweets of taro and shaved ice, round Yongkang Park, with shops for
+  tea and pottery on Lishui Street beside it. It runs south from Xinyi Road; the first shop of Din Tai Fung is round its corner.
+  Time Out put it among the coolest streets of the world in 2022.
+  From 10 May to 10 June 2025 the city shut its northern part to cars on weekend afternoons, to try it; whether that was made lasting was
+  not found.

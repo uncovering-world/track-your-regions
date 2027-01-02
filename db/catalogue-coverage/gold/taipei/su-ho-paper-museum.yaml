@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: su-ho-paper-museum
+statements:
+  name: Suho Paper Memorial Museum
+  alias: [Suho Memorial Paper Museum, Su Ho Paper Museum, 樹火紀念紙博物館, 紙博物館]
+  founded: {from: "1995-10", source: "https://zh.wikipedia.org/wiki/樹火紀念紙博物館"}
+  stood: true
+  shape: point
+  location: {value: {lat: 25.04835, lon: 121.53365}, source: "https://zh.wikipedia.org/wiki/樹火紀念紙博物館"}
+  address: "No. 68, Section 2, Chang'an East Road, Zhongshan District, Taipei"
+  placed_in: Taiwan > Taipei > Zhongshan
+  use: {value: museum, from: "1995-10", source: "https://zh.wikipedia.org/wiki/樹火紀念紙博物館"}
+  access: {value: open, source: "https://www.suhopaper.org.tw/pages/時間票價", note: "the museum's page, read in January 2027: Tuesday to Saturday 9:30-16:30. 150 dollars at any age since 18 March 2026, or 330 with a sheet of paper one makes oneself, 580 for two; half for people with a disability or a low income, nothing under two years. Paper is made with visitors at 10:30 and 14:30, on Saturdays at 15:30 too"}
+  season_rule: {value: "shut on 1 January, at the Lunar New Year, Tomb Sweeping Day, the Dragon Boat and the Mid-Autumn Festival", source: "https://www.suhopaper.org.tw/pages/時間票價"}
+  visible: something
+  website: "https://www.suhopaper.org.tw/"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/樹火紀念紙博物館"
+  picture: {rule: "a picture of the house front on Chang'an East Road or of paper being made in it", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/樹火紀念紙博物館"
+  - "https://www.suhopaper.org.tw/pages/時間票價"
+notes: |
+  Taiwan's only museum of paper, on four floors: a small mill where sheets are scooped by hand, a shop, a room for changing shows, a standing exhibition of how paper is made and used, and, half in the open at the top, a workshop where visitors make a sheet of their own.
+  It is named after 陳樹火, a paper maker of Puli, who wished for such a museum. He and his wife died on 2 October 1990, when a hijacked aeroplane from Xiamen crashed at the airport of Guangzhou; their children built the museum in five years.
+  The shop's goods and what the third floor shows may not be photographed. The age of the house is on no page read, only that the museum opened in it in October 1995.

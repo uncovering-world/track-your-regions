@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baosheng-cultural-festival
+statements:
+  name: Baosheng Cultural Festival
+  alias: [保生文化祭]
+  shape: none
+  placed_in: Taiwan > Taipei > Datong
+  held_at: {value: baoan-temple, source: "https://www.cna.com.tw/news/acul/202604190189.aspx", note: "in its forecourt; the parade goes through the streets of Dalongdong and Dadaocheng"}
+  season: {value: "held:04/06~", source: "https://en.wikipedia.org/wiki/Dalongdong_Baoan_Temple", note: "from mid-April to mid-June"}
+  season_rule: {value: "round the birthday of Baosheng Dadi, the 15th day of the third month of the lunar calendar; the parade and the fire lions on the 14th", source: "https://www.baoan.org.tw/intro.php"}
+  occurrence: {from: "2026-04-19", until: "2026-06-16", source: "https://www.cna.com.tw/news/acul/202604190189.aspx", note: "the 33rd by that page, written on the opening night; the end is as announced then, and no page read was written after it. The family operas were announced until 14 May, the troupes and the fire lion for 30 April, the birthday rite for 1 May; the fire lion burnt on the 30th (https://news.ltn.com.tw/news/life/breakingnews/5421613)"}
+  access: {value: open, source: "https://news.ltn.com.tw/news/life/breakingnews/5421613", note: "a page of 30 April 2026 has the forecourt full of worshippers and photographers at the fire lion. No page read names a price"}
+  website: "https://www.baoan.org.tw/intro.php"
+  picture: {value: "保生文化祭FUJI3013.JPG", note: "a puppet show of the festival before the temple, May 2015"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.baoan.org.tw/intro.php"
+  - "https://www.baoan.org.tw/famliyopera.php?lang=tw"
+  - "https://www.cna.com.tw/news/acul/202604190189.aspx"
+  - "https://news.ltn.com.tw/news/life/breakingnews/5421613"
+  - "https://en.wikipedia.org/wiki/Dalongdong_Baoan_Temple"
+  - "https://zh.wikipedia.org/wiki/大龍峒保安宮"
+unmodelled:
+  - fact: "The Baosheng Cultural Festival of Bao'an Temple in Taipei was first held under that name in 1994, out of the older temple fair for the god's birthday"
+    class: first-date
+    missing: "the year a festival was first held"
+notes: |
+  Troupes give folk operas before the temple in the evening, called the family-surname operas because families of one surname once put them on: in 2026 from 19 April to 14 May, and for 2027 the temple's programme has them from 11 April to 4 May, 19:00 to 21:30.
+  The height is the eve of the god's birthday, with bands, lion and dragon troupes before the temple. At seven in the evening a huge lion pasted of paper, with tens of thousands of firecrackers inside, is let off to drive sickness away.
+  On the birthday itself the three offerings are made. The temple's English page, which bears no date, also tells of a walk through fire on that day. Free visits of doctors, an art show, talks and a drawing contest go with the festival.
+  By the Chinese article the gods' litters are carried through the streets only every third year; the temple's page tells of a parade each year.
+  The city lists it as living heritage.

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taipei-101
+ids: {wikidata: Q83101}
+statements:
+  name: Taipei 101
+  alias: [台北101, Taipei World Financial Center, 台北國際金融中心]
+  shape: point
+  location: {value: {lat: 25.0336, lon: 121.5647}, source: "https://en.wikipedia.org/wiki/Taipei_101"}
+  address: "7 Xinyi Road, Section 5, Xinyi District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Xinyi, source: "https://en.wikipedia.org/wiki/Taipei_101"}
+  stood: {from: "2004-12-31", source: "https://en.wikipedia.org/wiki/Taipei_101", note: "the day it was finished and opened"}
+  construction:
+    - {from: "1999-07-31", until: "2004-12-31", source: "https://en.wikipedia.org/wiki/Taipei_101", note: "the tower; ground was broken for the whole on 31 January 1999 (13 January 1998 by the Chinese article), and the roof was reached on 1 July 2003"}
+    - {from: "1999-06-02", until: "2003-11-14", source: "https://zh.wikipedia.org/wiki/台北101", note: "the shopping centre at its foot, to the day it opened"}
+  maker:
+    - {value: C. Y. Lee, role: architect, source: "https://en.wikipedia.org/wiki/Taipei_101"}
+    - {value: C. P. Wang, role: architect, source: "https://en.wikipedia.org/wiki/Taipei_101", note: "the infoboxes of the English and the Chinese article; the English text names C. Y. Lee alone"}
+    - {value: Kumagai Gumi, role: builder, source: "https://en.wikipedia.org/wiki/Taipei_101", note: "at the head of a joint venture"}
+    - {value: Samsung C&T, role: builder, source: "https://en.wikipedia.org/wiki/Taipei_101"}
+  use:
+    - {value: shopping centre, from: "2003-11-14", source: "https://en.wikipedia.org/wiki/Taipei_101", note: "the lower house"}
+    - {value: offices with viewing floors, from: "2004-12-31", source: "https://en.wikipedia.org/wiki/Taipei_101"}
+  access: {value: open, source: "https://www.peoplenews.tw/articles/economic-news/72261", note: "the viewing floors, by ticket (page of 8 December 2026)"}
+  visible: something
+  website: "https://www.taipei-101.com.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taipei_101"
+  picture: "Taipei 101 from Xiangshan 20250731.jpg"
+kinds:
+  skyscrapers: {type: skyscraper}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Taipei_101"
+  - "https://zh.wikipedia.org/wiki/台北101"
+  - "https://www.skyscrapercenter.com/building/taipei-101/117"
+  - "https://www.peoplenews.tw/articles/economic-news/72261"
+  - "https://www.wikidata.org/wiki/Q83101"
+unmodelled: []
+notes: |
+  The sign of Taipei: 101 floors in eight equal segments of eight floors, like a stalk of bamboo or a pagoda, in blue-green glass. It is 508
+  metres high to the tip of the spire; the roof is at about 448 metres and the highest floor at 438.
+  It was the tallest building in the world from its opening on 31 December 2004, after the Petronas Towers, until the Burj Khalifa in Dubai
+  opened in January 2010, and the first higher than half a kilometre. It is the tallest in Taiwan and, as of 2026, the eleventh in the world.
+  Between the 87th and the 92nd floor hangs a steel ball of 660 tonnes, 5.5 metres across, which steadies the tower in storms and
+  earthquakes. Visitors to the observatory see it. In typhoon Soudelor on 8 August 2015 it swung a full metre.
+  On 31 March 2002 an earthquake threw two cranes from the 56th floor, and five workers died.
+  Works by Robert Indiana (1-0 and LOVE), Rebecca Horn, Ariel Moscovici and others stand in and round the house.
+  On 25 January 2026 Alex Honnold climbed it with no rope in an hour and a half.

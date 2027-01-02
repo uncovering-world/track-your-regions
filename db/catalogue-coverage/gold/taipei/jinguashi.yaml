@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jinguashi
+ids: {wikidata: Q5365867}
+statements:
+  name: Jinguashi
+  alias: [Chinkuashih, 金瓜石]
+  shape: area
+  location: {value: {lat: 25.11, lon: 121.858}, source: "https://de.wikipedia.org/wiki/Jinguashi", note: "the point of Wikidata and the English article, rounded to a minute, falls some 270 metres from the top of Keelung Mountain"}
+  placed_in: {value: Taiwan > New Taipei > Ruifang, source: "https://en.wikipedia.org/wiki/Jinguashi"}
+  access: {value: open, source: "https://n.yam.com/Article/20260221425079", note: "a village one walks into; the lookout at the start of the Teapot Mountain path was shut after a landslip, by the city's list of 30 December 2026 (https://newtaipei.travel/zh-tw/news/detail/1480)"}
+  visible: something
+  website: "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0Q018377887368898201"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jinguashi"
+  picture: "Jinguashi view from Jioufen 20100731.jpg"
+kinds:
+  towns-and-villages: {}
+  mines-and-industrial-heritage: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q5365867"
+  - "https://en.wikipedia.org/wiki/Jinguashi"
+  - "https://de.wikipedia.org/wiki/Jinguashi"
+  - "https://ja.wikipedia.org/wiki/金瓜石鉱山"
+  - "https://zh.wikipedia.org/wiki/金瓜石"
+  - "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0Q018377887368898201"
+  - "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0Q018378108389445286"
+  - "https://n.yam.com/Article/20260221425079"
+  - "https://news.ltn.com.tw/news/life/paper/1733924"
+  - "https://newtaipei.travel/zh-tw/news/detail/1480"
+unmodelled: []
+notes: |
+  A quiet mining village in a valley behind Jiufen, between green hills and the sea. People come for the gold museum and its tunnel, for the ruin of the thirteen-level ore works of 1933 at Shuinandong below, the golden waterfall and the path to Teapot Mountain, and for the guesthouses; it is less built up and less given to trade than Jiufen.
+  The hill where the ore came to light in 1894 looked like a pumpkin, kim-koe in Taiwanese, and gave the name. From 1896 the Japanese firm of Tanaka had the mines; copper was found with the gold in 1904, and in 1938 they yielded 2.6 tonnes of gold, a record by the museum; the Japanese article gives 5 tonnes for 1936. The state company that had them last closed in 1987.
+  From November 1942 Allied prisoners of war, most of them British, were made to dig copper here in the camp called Kinkaseki, over 1,100 by the English article and over 500 by the museum. Many died. A memorial park stands on the site, and people gather there each November.
+  The miners' Shinto shrine above the village, founded in 1898, is a protected monument.
+  In November 2025 the city's board approved the rocks of Jiufen, Jinguashi and Shuinandong as a protected geopark of 186.3 hectares.

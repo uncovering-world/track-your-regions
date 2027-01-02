@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shilin-night-market
+ids: {wikidata: Q697118}
+statements:
+  name: Shilin Night Market
+  alias: [Shihlin Night Market, Shilin Market, 士林夜市, 士林市場]
+  stood: {from: "1909", source: "https://zh.wikipedia.org/wiki/士林夜市", note: "when the market was set up before Cixian Temple; no page read gives the year in which it began to trade by night"}
+  construction:
+    - {from: "1913", until: "1915", source: "https://zh.wikipedia.org/wiki/士林夜市", note: "the brick market hall, now a monument; the tourist office has 1910, the register about the 1910s"}
+    - {from: "2006", until: "2011-12", source: "https://en.wikipedia.org/wiki/Shilin_Night_Market", note: "the new market hall round it, with the food court below; the month is the Chinese article's (https://zh.wikipedia.org/wiki/士林夜市)"}
+  shape: area
+  outline: {osm: way/375486258}
+  location: {lat: 25.0866, lon: 121.5254}
+  address: "Dadong Road, Danan Road, Wenlin Road and Jihe Road, Shilin District, Taipei"
+  placed_in: Taiwan > Taipei > Shilin
+  use: {value: market, from: "1909", source: "https://zh.wikipedia.org/wiki/士林夜市"}
+  access: {value: open, source: "https://www.tcma.gov.taipei/News_Content.aspx?n=FAC14AD2DE4E01A4&sms=32F7BA052C5CA548&s=AF2DC775A3AA076A", note: "the market office's page, renewed on 13 May 2025 and read in January 2027: 17:00-24:00. The Chinese article has no day off for it, and the food court in the basement from 15:00, at weekends and on holidays from 12:00, to midnight; each stall takes its own free days. The halls sell fresh food in the morning, but not on Mondays. The city announced it open all the New Year holidays of February 2026 (https://www.cna.com.tw/news/aloc/202602100100.aspx)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Shilin_Night_Market"
+  picture: {value: "ShiLin.jpg", note: "food stalls, in a year the file does not state"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q697118"
+  - "https://en.wikipedia.org/wiki/Shilin_Night_Market"
+  - "https://zh.wikipedia.org/wiki/士林夜市"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/19980901000002"
+  - "https://www.tcma.gov.taipei/News_Content.aspx?n=FAC14AD2DE4E01A4&sms=32F7BA052C5CA548&s=AF2DC775A3AA076A"
+  - "https://www.cna.com.tw/news/aloc/202309230165.aspx"
+  - "https://www.cna.com.tw/news/aloc/202504170293.aspx"
+  - "https://news.ltn.com.tw/news/Taipei/breakingnews/5045908"
+  - "https://news.ltn.com.tw/news/Taipei/paper/1739668"
+  - "https://www.cna.com.tw/news/aloc/202602100100.aspx"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=154"
+unmodelled:
+  - fact: "The food court under Shilin Market was shut from 2 October 2023 until 17 April 2025, while the night market round it went on (https://zh.wikipedia.org/wiki/士林夜市)"
+    class: part-state
+    missing: "a closure of a part of a market while the rest was open: closure speaks of the whole"
+notes: |
+  The largest and best known night market of Taipei: lanes of stalls and shops in the triangle between Wenlin Road and Jihe Road, round the old market hall. Besides food there are clothes, furniture, things for pets, video arcades and karaoke bars, at prices for the students of the schools nearby. It is fullest from 20:00 to 23:00.
+  It is known for large fried chicken cutlets, oyster omelettes, a small sausage in a large one of rice, a small cake wrapped in a large one, and fried squid in thick soup.
+  The food stalls stood in the market by the temple, from October 2002 in a temporary hall before Jiantan station, where the Taipei Performing Arts Center is now, and since December 2011 in the basement of the new hall. The basement was badly aired, and was made over from October 2023 to April 2025; of its 94 stalls there is room for 35 now. Within a month of the opening the fire office found its equipment faulty and was to fine it.
+  In January 2026 the mayor named too many stalls of one sort and overpriced fruit among its troubles and set up a group to bring life back to it.

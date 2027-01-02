@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beitou-park
+ids: {wikidata: Q17370636}
+statements:
+  name: Beitou Park
+  alias: [Xinbeitou Park, 北投公園, 新北投公園, 北投溫泉親水公園]
+  shape: area
+  outline: {osm: relation/7009035}
+  location: {lat: 25.1365, lon: 121.50633}
+  placed_in: Taiwan > Taipei > Beitou
+  within: {value: beitou-hot-springs, source: "https://eng.taiwan.net.tw/m1.aspx?sNo=0002090&id=4029"}
+  construction:
+    - {from: "1911", until: "1913-06-17", source: "https://zh.wikipedia.org/wiki/北投公園"}
+    - {from: "1910", until: "1910", source: "https://zh.wikipedia.org/wiki/北投公園", note: "the round fountain before the library, first the lowest point of the quarter's water pipes, where their pressure was let out"}
+    - {from: "1913", until: "1913", source: "https://zh.wikipedia.org/wiki/北投公園", note: "the fountain with bronze ducks, made of a valve of 1911, and the Ueno Pond, after the pond 不忍池 in Ueno in Tokyo"}
+    - {until: "1999-12", source: "https://zh.wikipedia.org/wiki/北投公園", note: "works planned in 1998, with the open-air bath; the park was opened again under the name 北投溫泉親水公園"}
+    - {from: "2009", until: "2010", source: "https://zh.wikipedia.org/wiki/北投公園", note: "a fountain that dances to light and music in place of the old one at the entrance, and a paved square"}
+    - {from: "2019", until: "2019", source: "https://zh.wikipedia.org/wiki/北投公園", note: "the fountain at the entrance designed anew"}
+  stood: {from: "1913-06-17", source: "https://zh.wikipedia.org/wiki/北投公園"}
+  access: {value: open, note: "a public park one walks into, across the road from Xinbeitou station"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beitou_Park"
+  picture: "Old Fountain in Beitou Park 北投公園噴水池 - panoramio.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.wikidata.org/wiki/Q17370636"
+  - "https://en.wikipedia.org/wiki/Beitou_Park"
+  - "https://zh.wikipedia.org/wiki/北投公園"
+  - "https://eng.taiwan.net.tw/m1.aspx?sNo=0002090&id=4029"
+  - "https://en.wikivoyage.org/wiki/Taipei/Beitou"
+unmodelled: []
+notes: |
+  A park along the warm Beitou stream, the third laid out in Taipei and the first hot-spring park of Taiwan. It was begun by the rules of 1911 for public parks and opened on 17 June 1913 together with the public bath, now the Hot Spring Museum. The English article has it made for the visit of Prince Hirohito, who came ten years later.
+  The library, the museum and the city's open-air bath stand in it, and the Plum Garden, a house of the late 1930s named in the calligraphy of Yu Youren; the first three have files of their own. An arched bridge of andesite is left from the Japanese years.
+  The bronze ducks were stolen in 2005; the fountain played again with new ones on 14 June 2013. Digging for a cable car, since stopped, broke up the Ueno Pond in 2006, and people of the quarter brought it back from old photographs after 2012.
+  A bust of Imura Daikichi, who had led the making of the park, was unveiled on 7 April 1934 and vanished not long after; the base was left, and other monuments were put on it. A memorial to him was set up near the site of the inn 天狗庵 on 15 June 2013.
+  In 2020 the park and what lies round it were registered as a cultural landscape of the city.
+  How large it is the pages tell differently: some 3.98 hectares in the text of the Chinese article, 61,129 square metres in its box, six hectares in the English one.
+  In the film Turn Left, Turn Right the two lovers meet at the fountain before the library.

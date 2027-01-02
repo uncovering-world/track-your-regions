@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lin-family-mansion-and-garden
+ids: {wikidata: Q6550027}
+statements:
+  name: Lin Family Mansion and Garden
+  alias: [Lin Ben Yuan Family Mansion and Garden, Lin Family Garden, 林本源園邸, 板橋林家花園, 林家花園]
+  stood: {from: "1853", source: "https://ja.wikipedia.org/wiki/林本源園邸", note: "when the Three-Courtyard Mansion was finished; the family's first house here, a rent house of 1847, is a car park today"}
+  construction:
+    - {from: "1851", until: "1853", source: "https://ja.wikipedia.org/wiki/林本源園邸", note: "the Three-Courtyard Mansion"}
+    - {from: "1888", until: "1893", source: "https://ja.wikipedia.org/wiki/林本源園邸", note: "the garden was finished in 1893. By the house's own page it was begun in the first years of Guangxu and enlarged in the fourteenth, and no exact proof is known (https://www.linfamily.ntpc.gov.tw/xmdoc/cont?xsmsid=0G245368629130386174&sid=0G246412097238318416)"}
+  shape: area
+  outline: {osm: relation/12038586}
+  location: {lat: 25.01028, lon: 121.45556}
+  address: "No. 9, Ximen Street, Banqiao District, New Taipei City"
+  placed_in: Taiwan > New Taipei > Banqiao
+  use:
+    - {value: house museum and public garden, from: "1987-01-01", source: "https://en.wikipedia.org/wiki/Lin_Family_Mansion_and_Garden"}
+    - {value: residence, from: "1853", until: "", source: "https://ja.wikipedia.org/wiki/林本源園邸", note: "of the Lin Ben Yuan family, whose head went to the mainland when Japan took the island and did not come back. After 1949 more than a thousand people who had fled the civil war, and others after them, lived in the grounds"}
+  closure:
+    - {from: "2015-10", until: "2017-07-01", source: "https://ja.wikipedia.org/wiki/林本源園邸", note: "for the third restoration"}
+    - {from: "1997-08-14", until: "2001-08-09", source: "https://ja.wikipedia.org/wiki/林本源園邸", note: "for the second restoration; it had been shut for its decay before that, since no day the page gives"}
+  access: {value: open, source: "https://www.linfamily.ntpc.gov.tw/xmdoc/cont?xsmsid=0G245356561322447606", note: "daily 9:00-17:00, tickets until 16:30, 80 dollars (TWD) (page of December 2026). Free for residents of New Taipei, citizens of 65 and over and under 12, indigenous citizens of 55 and over, students of schools in the country, disabled people with one companion and holders of a low-income card; a foreign visitor pays the full price. Narrow galleries, steps and high sills: poor ground for a wheelchair or a pram. No pets, no food indoors"}
+  season_rule: {value: "closed on the first Monday of each month (the next day when that is a holiday), and on the eve and the first day of the Lunar New Year", source: "https://www.linfamily.ntpc.gov.tw/xmdoc/cont?xsmsid=0G245356561322447606"}
+  visible: something
+  website: "https://www.linfamily.ntpc.gov.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Lin_Family_Mansion_and_Garden"
+  picture: "Lin Family Mansion and Garden 2006-6-28 11-16-18 0048.jpg"
+kinds:
+  historic-houses: {}
+  parks-and-gardens: {type: garden}
+sources:
+  - "https://www.wikidata.org/wiki/Q6550027"
+  - "https://en.wikipedia.org/wiki/Lin_Family_Mansion_and_Garden"
+  - "https://zh.wikipedia.org/wiki/林本源園邸"
+  - "https://ja.wikipedia.org/wiki/林本源園邸"
+  - "https://www.linfamily.ntpc.gov.tw/xmdoc/cont?xsmsid=0G245356561322447606"
+  - "https://www.linfamily.ntpc.gov.tw/xmdoc/cont?xsmsid=0G245368629130386174&sid=0G246412097238318416"
+  - "https://www.linfamily.ntpc.gov.tw/xmdoc/cont?xsmsid=0G245368629130386174&sid=0G246396184865830602"
+  - "https://en.linfamily.ntpc.gov.tw/xmdoc/cont?xsmsid=0G251619398254580513"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109673"
+unmodelled:
+  - fact: "The Three-Courtyard Mansion is private and seen only with a guide, 15 people at a time, by a free pass given out an hour before; it is shut on Mondays, holidays and the days of the family's rites"
+    class: part-state
+    missing: "a rule of access that holds for one part of a place while the rest is open"
+notes: |
+  The garden of the richest family of Taiwan under the Qing: pavilions, covered walks, rockwork and ponds behind a wall in the middle of Banqiao. It is the most complete garden of its kind left on the island, and one of its four great gardens.
+  The Lins came from Zhangzhou and grew rich on rice and salt. The brothers Lin Guohua and Lin Guofang built the mansion when men of Zhangzhou and Quanzhou were at war with each other; it has gun slits, and hundreds of armed men kept watch in it.
+  In the garden Laiqing Hall, of two floors, is the finest of the houses, for guests: from above one saw Guanyin Mountain and the Datun hills. Dingjing Hall is the largest, for banquets of a hundred and more. Fangjian Study has a stage across a pond. The openings in the walls are cut as bats and butterflies, pomegranates and peaches.
+  The cost of the garden is put at 300,000 taels of silver at the least, and by some at 500,000, more than twice what the walls of Taipei cost. Its model was the garden 留園 of Suzhou.
+  A second mansion, of five courtyards, begun in 1878 and finished in 1888, was pulled down in 1981, and blocks of flats stand there.
+  In 1977 the family gave the garden to the county with money for its repair; some 300 households had to move out. It was restored from 1982 to the end of 1986 by the plans of a team under Han Pao-teh, and opened on 1 January 1987. The last restoration ended in 2026: since 1 June of that year the whole garden is open again at the full price.
+  Guided walks in the garden start at 10:00, 11:00, 14:00 and 15:00, at weekends also at 14:30. It is a monument of the state.

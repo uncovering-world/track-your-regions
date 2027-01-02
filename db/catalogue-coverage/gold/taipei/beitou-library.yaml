@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beitou-library
+ids: {wikidata: Q618353}
+statements:
+  name: Beitou Public Library
+  alias: [Beitou Library, Taipei Public Library Beitou Branch, 北投圖書館, 臺北市立圖書館北投分館]
+  shape: point
+  location: {lat: 25.13639, lon: 121.50639}
+  address: {value: "No. 251, Guangming Road, Beitou District, Taipei", source: "https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&sms=CFFFC938B352678A&s=8D29886CA91B88A4"}
+  placed_in: Taiwan > Taipei > Beitou
+  within:
+    - {value: beitou-park, source: "https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&sms=CFFFC938B352678A&s=8D29886CA91B88A4"}
+    - {value: beitou-hot-springs, source: "https://eng.taiwan.net.tw/m1.aspx?sNo=0002090&id=4029"}
+  construction: {until: "2006-11", source: "https://en.wikipedia.org/wiki/Taipei_Public_Library_Beitou_Branch", note: "the month it opened"}
+  maker:
+    - {value: Bio-Architecture Formosana, role: architect, source: "https://en.wikipedia.org/wiki/Taipei_Public_Library_Beitou_Branch"}
+    - {value: 郭英釗, role: architect, source: "https://zh.wikipedia.org/wiki/臺北市立圖書館北投分館"}
+    - {value: 張清華, role: architect, source: "https://zh.wikipedia.org/wiki/臺北市立圖書館北投分館"}
+  stood: {from: "2006-11", source: "https://en.wikipedia.org/wiki/Taipei_Public_Library_Beitou_Branch"}
+  use: {value: library, from: "2006-11", source: "https://en.wikipedia.org/wiki/Taipei_Public_Library_Beitou_Branch"}
+  season_rule: {value: "Shut on public holidays and on the first Thursday of the month", source: "https://tpml.gov.taipei/cp.aspx?n=141EFA8D46038957", note: "the list of 2027; the Lunar New Year shuts it from 4 to 9 February 2027"}
+  access: {value: open, source: "https://tpml.gov.taipei/cp.aspx?n=141EFA8D46038957", note: "anybody may walk in and read: Tuesday to Saturday 8:30-21:00, Sunday and Monday 9:00-17:00; children under six with an adult (page of 28 December 2026)"}
+  visible: something
+  website: "https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&sms=CFFFC938B352678A&s=8D29886CA91B88A4"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taipei_Public_Library_Beitou_Branch"
+  picture: "Beitou Library front.jpg"
+kinds:
+  architecture: {}
+  universities-and-libraries: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q618353"
+  - "https://en.wikipedia.org/wiki/Taipei_Public_Library_Beitou_Branch"
+  - "https://zh.wikipedia.org/wiki/臺北市立圖書館北投分館"
+  - "https://zh.wikipedia.org/wiki/北投公園"
+  - "https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&sms=CFFFC938B352678A&s=8D29886CA91B88A4"
+  - "https://tpml.gov.taipei/News_Content.aspx?n=75DA95BBE1B7A60C&sms=B67A67BE6E46A270&s=A8A7534C28748DE4"
+  - "https://tpml.gov.taipei/cp.aspx?n=141EFA8D46038957"
+  - "https://eng.taiwan.net.tw/m1.aspx?sNo=0002090&id=4029"
+unmodelled: []
+notes: |
+  A library of wood and steel among the trees of Beitou Park, next to the Hot Spring Museum, and the first green library of Taiwan. Two storeys stand above the ground and one below it, where the children read; on each floor one can read out of doors on deep balconies.
+  The balconies and upright wooden slats keep the sun off, big windows bring in the daylight, the planted roof catches rain for the garden and the toilets, and panels on it give 16 kilowatts. Wood was taken because the sulphur in Beitou's air eats at other stuff. In July 2007 it got the diamond mark, the national one for green buildings.
+  It holds some 60,000 books, those on nature as its own field.
+  The library goes back to a reading place in the park of 1913 and to the library of the Yangmingshan administration of 1960, which came to the city in 1974. It was rebuilt and opened again in 1987; the concrete of that house was weak and made with sea sand, and it was pulled down in 2002. A television report on the opening of the new house is of 17 November 2006.
+  It won the Taiwan Architecture Award of 2007, and the website Flavorwire named it in 2012 among the 25 most beautiful public libraries of the world.

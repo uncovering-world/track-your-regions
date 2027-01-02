@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gold-museum
+ids: {wikidata: Q11081514}
+statements:
+  name: New Taipei City Gold Museum
+  alias: [Gold Museum, Gold Ecological Park, 黃金博物館, 新北市立黃金博物館, 黃金博物園區]
+  shape: area
+  outline: {osm: way/295176190}
+  location: {lat: 25.10835, lon: 121.85625}
+  placed_in: {value: Taiwan > New Taipei > Ruifang, source: "https://en.wikipedia.org/wiki/New_Taipei_City_Gold_Museum"}
+  within: {value: jinguashi, source: "https://zh.wikipedia.org/wiki/新北市立黃金博物館"}
+  founded: {from: "2004-11-04", source: "https://en.wikipedia.org/wiki/New_Taipei_City_Gold_Museum", note: "the day it opened"}
+  construction:
+    - {from: "1922", until: "1922", source: "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0G246370707303132265", note: "the Crown Prince Chalet"}
+    - {from: "193X", until: "193X", source: "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0G246370374868788211", note: "the row of four Japanese houses for the staff, by the museum's own guess"}
+    - {from: "1974", until: "1974", source: "https://zh.wikipedia.org/wiki/新北市立黃金博物館", note: "the company's club, now the hall of metal craft"}
+  stood:
+    - {from: "1922", source: "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0G246370707303132265", note: "the oldest of its buildings that a page dates"}
+  use:
+    - {value: buildings of the gold and copper mines, until: "1987", source: "https://zh.wikipedia.org/wiki/新北市立黃金博物館"}
+    - {value: museum, from: "2004-11-04", source: "https://en.wikipedia.org/wiki/New_Taipei_City_Gold_Museum"}
+  season_rule: {value: "Shut on the first Monday of the month, or on the day after when that Monday is a holiday, and on the eve and the first day of the Lunar New Year", source: "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0G246368552167800609"}
+  access: {value: open, source: "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0G246368552167800609", note: "Monday to Friday 9:30-17:00, weekends and holidays 9:30-18:00 (page of 15 December 2026). 80 New Taiwan dollars (TWD); free for residents of New Taipei, students of schools in Taiwan, disabled people with one who helps them, and citizens of 65 and over, under 12, or of a native people and 55 and over; panning for gold is 100 more"}
+  visible: something
+  website: "https://www.gep.ntpc.gov.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/New_Taipei_City_Gold_Museum"
+  picture: "Gold Museum at Jiufen Taiwan 01.jpg"
+kinds:
+  mines-and-industrial-heritage: {}
+  history-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q11081514"
+  - "https://en.wikipedia.org/wiki/New_Taipei_City_Gold_Museum"
+  - "https://de.wikipedia.org/wiki/New_Taipei_City_Gold_Museum"
+  - "https://zh.wikipedia.org/wiki/新北市立黃金博物館"
+  - "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0G246368552167800609"
+  - "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0G246370374868788211"
+  - "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0G246370465046536266"
+  - "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0G246370707303132265"
+  - "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0G246370798582080200"
+  - "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0G246370980849685209"
+  - "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0M014363358858590464"
+  - "https://www.gep.ntpc.gov.tw/xmdoc/cont?xsmsid=0Q018377887368898201"
+  - "https://www.gep.ntpc.gov.tw/xceventsnews/cont?xsmsid=0G266496700270752519&sid=0Q342607049065359986"
+unmodelled:
+  - fact: "The Crown Prince Chalet of the Gold Museum is not entered: it was shut for restoration by the museum's page of November 2023, and visitors see its garden"
+    class: part-state
+    missing: "that one part of a place is shut while the rest is open"
+notes: |
+  The offices, houses and a tunnel of a gold mine in the hills of Jinguashi, kept as a museum one walks through out of doors.
+  In the Gold Building one may touch a gold bar of 220.30 kilograms. Beside it is the Fifth Tunnel of Benshan: with a helmet on, one goes 70 metres in, past the air pipes, a mine engine and figures of miners at work, while behind the sign the old drift runs on for two kilometres. On the top floor visitors pan for gold at set hours.
+  Nearer the gate four Japanese houses in a row show how the staff lived under the Japanese and after the war. The brick Gold Refining Building has films and a game of panning.
+  The Crown Prince Chalet, a guesthouse of cypress put together without nails, was built in 1922 for a visit of the later emperor Hirohito, who never came.
+  The Gold Building is under repair from 8 December 2026 to the end of May 2027 and stays open, but without its step-free access.

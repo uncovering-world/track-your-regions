@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taipei-zoo
+ids: {wikidata: Q591131}
+statements:
+  name: Taipei Zoo
+  alias: [臺北市立動物園, 木柵動物園, Muzha Zoo, Maruyama Zoo]
+  shape: area
+  outline: {osm: way/135913533}
+  location: {value: {lat: 24.995, lon: 121.58417}, source: "https://en.wikipedia.org/wiki/Taipei_Zoo", note: "Wikidata's point, 25.0026 and 121.582, is some 900 metres off"}
+  address: "30 Xinguang Road, Section 2, Wenshan District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Wenshan, source: "https://en.wikipedia.org/wiki/Taipei_Zoo"}
+  founded: {from: "1914-04-05", source: "https://zh.wikipedia.org/wiki/臺北市立動物園", note: "a private zoo at Yuanshan; the government bought it in 1915"}
+  stood: {from: "1986-10-31", source: "https://zh.wikipedia.org/wiki/臺北市立動物園", note: "the day it opened here"}
+  construction:
+    - {until: "1998", source: "https://zh.wikipedia.org/wiki/臺北市立動物園", note: "the rainforest of Asia"}
+    - {until: "2005-04-24", source: "https://zh.wikipedia.org/wiki/臺北市立動物園", note: "the insect house, the day it opened"}
+    - {until: "2009-01-26", source: "https://zh.wikipedia.org/wiki/臺北市立動物園", note: "the Giant Panda House, the day it opened"}
+    - {until: "2018", source: "https://zh.wikipedia.org/wiki/臺北市立動物園", note: "the rainforest of Central and South America, and the Pangolin Dome, a hall of rainforest; the hall opened on 9 July 2019, and the English article has it finished in that year"}
+  maker:
+    - {value: 葉世宗建築師事務所, role: architect, source: "https://zh.wikipedia.org/wiki/臺北市立動物園", note: "the Pangolin Dome"}
+  use: {value: zoo, from: "1986-10-31", source: "https://zh.wikipedia.org/wiki/臺北市立動物園"}
+  closure:
+    - {from: "2015-08-08", until: "2015-08-11", source: "https://en.wikipedia.org/wiki/Taipei_Zoo", note: "after the typhoon Soudelor"}
+    - {from: "2021-05-15", until: "2021-06-09", source: "https://zh.wikipedia.org/wiki/臺北市立動物園", note: "the epidemic; 8 June was the last day shut"}
+  season_rule: {value: "Every day but the eve of the lunar new year, ten days late in June, and days when a typhoon shuts the city's offices", source: "https://www.zoo.gov.taipei/cp.aspx?n=7D54CBE2525F75B8", note: "in 2027 shut on 5 February and from 16 to 25 June; the indoor halls take turns to rest on a Monday"}
+  access: {value: open, source: "https://www.zoo.gov.taipei/cp.aspx?n=7D54CBE2525F75B8", note: "9:00-17:00, last entry 16:00 (page of 20 December 2026). 100 dollars (TWD), people of Taipei 60, reduced 50, groups 70 (https://www.zoo.gov.taipei/cp.aspx?n=763493FD7ECCAA11, page of 8 October 2025)"}
+  visible: something
+  website: "https://www.zoo.gov.taipei/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taipei_Zoo"
+  picture: "Taipei Zoo Entrance.jpg"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Taipei_Zoo"
+  - "https://zh.wikipedia.org/wiki/臺北市立動物園"
+  - "https://ja.wikipedia.org/wiki/台北市立動物園"
+  - "https://www.zoo.gov.taipei/cp.aspx?n=7D54CBE2525F75B8"
+  - "https://www.zoo.gov.taipei/cp.aspx?n=763493FD7ECCAA11"
+  - "https://www.wikidata.org/wiki/Q591131"
+unmodelled: []
+notes: |
+  One of the largest zoos in Asia, 165 hectares in the wooded hills at the city's south-east edge, by a metro station of its name.
+  The animals live in open country made after their homes: Taiwan, the rainforest, the desert, Australia and others.
+  Among them are a giant panda family and the animals of Taiwan: the black bear, the pangolin, the leopard cat and the sika deer. The
+  pandas Tuan Tuan and Yuan Yuan came from China in 2008; Tuan Tuan died on 19 November 2022, and two cubs were born here, in 2013
+  and 2020. The Panda House rests on the first Monday of the month.
+  On 14 September 1986 the animals went in procession through the city to their new home, the elephant Lin Wang among them.
+  A small train runs from near the gate to the bird park for 5 dollars (TWD). The Maokong Gondola starts next to the zoo.

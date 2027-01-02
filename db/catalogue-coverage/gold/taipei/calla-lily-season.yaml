@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: calla-lily-season
+statements:
+  name: Calla lily season at Zhuzihu
+  alias: [Zhuzihu Calla Lily Festival, Yangmingshan Calla Lily Festival, 竹子湖海芋季, 海芋季]
+  shape: none
+  placed_in: {value: Taiwan > Taipei > Beitou, source: "https://zh.wikipedia.org/wiki/竹子湖"}
+  held_at: {value: yangmingshan-national-park, source: "https://zh.wikipedia.org/wiki/竹子湖"}
+  season: {value: "held:03/04", source: "https://n.yam.com/Article/20260410929142", note: "the city's event; lilies flower from January (https://www.peoplenews.tw/articles/lifestyle/22349) or February (the Chinese article) to May"}
+  season_rule: {value: "From the middle of March to late April; the lilies are at their best from late March to the middle of April", source: "https://n.yam.com/Article/20260410929142"}
+  occurrence: {from: "2026-03-13", until: "2026-04-26", source: "https://www.peoplenews.tw/articles/lifestyle/22349"}
+  access: {value: open, source: "https://travel.yam.com/article/139579", note: "2026: three of the flower grounds are free, 頂湖入口 among them, and most of the farms take an entrance fee; free guided walks at 10:30 and 14:00 at weekends. On holidays cars were kept off the road up, so that one came by bus 128, 129, S8 or S9"}
+  picture: "竹子湖海芋田 Zhzihu calla fields - panoramio.jpg"
+kinds:
+  seasonal-phenomena: {}
+  festivals-and-events: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/竹子湖"
+  - "https://zh.wikipedia.org/wiki/陽明山國家公園"
+  - "https://n.yam.com/Article/20260410929142"
+  - "https://www.peoplenews.tw/articles/lifestyle/22349"
+  - "https://travel.yam.com/article/139579"
+unmodelled: []
+notes: |
+  White calla lilies fill the wet fields of Zhuzihu, a valley between Mounts Datun and Qixing some 670 metres up, in the national park. Visitors walk among the fields and pull the flowers themselves: one parts the leaves, takes hold of the stalk and draws it up with a steady pull.
+  The plant comes from South Africa. What looks like its petal is a white leaf round the yellow spike, on which the true flowers sit.
+  The valley was a lake once, dammed by lava, and the bamboo that waved on it like water gave it its name. Under Japanese rule it was where seed was raised for Ponlai rice; when farming failed after the war, the lilies and the visitors took its place. Hydrangeas follow from May; in 2026 their buses ran to 21 June.
+  The cherry trees of Yangmingshan flower earlier, in the city's flower season at Yangming Park; in 2026 the buses for it ran from 6 February, one line of them to 15 March.

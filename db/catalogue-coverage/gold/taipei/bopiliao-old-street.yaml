@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bopiliao-old-street
+ids: {wikidata: Q10899202}
+statements:
+  name: Bopiliao Historic Block
+  alias: [Bopiliao Old Street, Bopiliao, 剝皮寮, 剝皮寮老街, 剝皮寮歷史街區]
+  stood: {from: "1763~", source: "https://zh.wikipedia.org/wiki/剝皮寮", note: "the street's name first stands in a deed of that year; the houses are of the Qing time, the Japanese time and after"}
+  shape: area
+  outline: {osm: relation/207840}
+  location: {lat: 25.03639, lon: 121.50139}
+  address: "Lane 173, Kangding Road, Wanhua District, Taipei"
+  placed_in: Taiwan > Taipei > Wanhua
+  use: {value: "exhibitions and a school of local history", from: "2009", source: "https://zh.wikipedia.org/wiki/剝皮寮", note: "the western half, mended by 19 June of that year, is for shows and films; in the eastern half is the city's centre for teaching local history, decided on in August 2003"}
+  access: {value: open, source: "https://www.bopiliao.taipei/", note: "the block's page, read in January 2027: the lane Tuesday to Sunday 9:00-21:00, the houses 9:00-18:00; shut on Mondays. No page read names a price"}
+  visible: something
+  website: "https://www.bopiliao.taipei/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bopiliao_Historic_Block"
+  picture: "剝皮寮歷史街區20220617.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://www.wikidata.org/wiki/Q10899202"
+  - "https://en.wikipedia.org/wiki/Bopiliao_Historic_Block"
+  - "https://zh.wikipedia.org/wiki/剝皮寮"
+  - "https://fr.wikipedia.org/wiki/Bopiliao"
+  - "https://www.bopiliao.taipei/"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=A12-00068"
+notes: |
+  A lane of low brick houses with arcades, near Longshan Temple. Once a main street of Bangka, it became a back lane when the Japanese cut broad streets on either side of it; the ground was set aside for the school next door in 1941, so nobody built there, and the old houses stayed.
+  The name may mean the stripping of bark or of hides, or may only be an old name misheard; the Chinese article weighs all three and settles none.
+  In June 1999 the city began to pull houses down, was stopped by protests, and set about mending them instead. The film Monga, shot here, made the lane known, and on 29 March 2010 it was listed as a historic building. Two shows stay for good, on printing and on old Bangka; the others change.
+  Among the houses are a rice shop, an inn, a bath house, tea houses, a doctor's practice and the house where the scholar 章太炎 lived while he was in Taiwan.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moca-taipei
+ids: {wikidata: Q699040}
+statements:
+  name: Museum of Contemporary Art Taipei
+  alias: [MoCA Taipei, "Museum of Contemporary Art, Taipei", 臺北當代藝術館, 台北當代藝術館, 臺北市政府舊廈, 建成小學校]
+  founded: {from: "2001-05-27", source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Taipei", note: "the day it opened; the Chinese article has the 26th"}
+  stood: {from: "1921", source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Taipei", note: "the register has 1920; the Japanese article says that its papers give 1919, 1920 and 1921"}
+  construction:
+    - {until: "1921", source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Taipei", note: "as a primary school"}
+    - {until: "1934", source: "https://ja.wikipedia.org/wiki/台北当代芸術館", note: "built on to, and much as it is now"}
+    - {until: "1940", source: "https://ja.wikipedia.org/wiki/台北当代芸術館", note: "built on to again"}
+    - {from: "1995", until: "1996", source: "https://ja.wikipedia.org/wiki/台北当代芸術館", note: "made over for the museum and the junior high school"}
+  maker: {value: Kondo Juro, role: architect, source: "https://ja.wikipedia.org/wiki/台北当代芸術館"}
+  shape: point
+  location: {lat: 25.05078, lon: 121.51902}
+  address: "No. 39, Chang'an West Road, Datong District, Taipei"
+  placed_in: Taiwan > Taipei > Datong
+  use:
+    - {value: primary school, from: "1921", until: "1945", source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Taipei", note: "Kensei school, mostly for the children of Japanese"}
+    - {value: city hall, from: "1945", until: "1994", source: "https://zh.wikipedia.org/wiki/台北當代藝術館", note: "the English article has the move in 1993"}
+    - {value: art museum, from: "2001-05-27", source: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Taipei", note: "in the front of the house; the wings belong to Jiancheng Junior High School"}
+  closure: {from: "2027-01-01", source: "https://www.cna.com.tw/news/acul/202612290216.aspx", note: "for repairs that are to last three years, after a last day with free entry on 31 December 2026; a page of 29 December 2026. In the first days of January 2027 the museum's own page says that it is closed today and shows no exhibition after 31 December (https://www.mocataipei.org.tw/en/)"}
+  access: {value: none, source: "https://www.cna.com.tw/news/acul/202612290216.aspx", note: "shut since the new year of 2027. Until then Tuesday to Sunday 10:00-18:00 for 100 dollars, hours the museum's page still named in January 2027 (https://www.mocataipei.org.tw/en/Visit/時間與票價)"}
+  visible: something
+  website: "https://www.mocataipei.org.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Taipei"
+  picture: "臺北市政府舊址（原建成小學校）.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q699040"
+  - "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_Taipei"
+  - "https://zh.wikipedia.org/wiki/台北當代藝術館"
+  - "https://ja.wikipedia.org/wiki/台北当代芸術館"
+  - "https://www.cna.com.tw/news/acul/202612300285.aspx"
+  - "https://www.mocataipei.org.tw/en/"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/19980504000010"
+  - "https://www.cna.com.tw/news/acul/202612290216.aspx"
+  - "https://www.mocataipei.org.tw/en/Visit/時間與票價"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=36813"
+notes: |
+  Taiwan's first museum for contemporary art alone, in a long house of red brick and grey tiles with a small bell tower. One show follows another, by artists of Taiwan and from abroad.
+  The pupils of Jiancheng Junior High School have their classrooms in its wings.
+  A foundation of business people ran the museum for seven years; since 1 January 2008 it is run by the city's foundation for culture. It also brings art into the streets and the underground arcade round Zhongshan station, and means to go on with that while the house is shut. White ants in the beams, a leaking roof and worn-out cooling are the reasons for the repairs.

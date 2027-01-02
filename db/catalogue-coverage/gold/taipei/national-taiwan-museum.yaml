@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-taiwan-museum
+ids: {wikidata: Q706692}
+statements:
+  name: National Taiwan Museum
+  alias: [Taiwan Governor Museum, Taiwan Provincial Museum, 國立臺灣博物館, 臺博館, 臺灣總督府博物館]
+  founded: {from: "1908-10-24", source: "https://en.wikipedia.org/wiki/National_Taiwan_Museum", note: "in another house, that of the lottery office"}
+  stood: {from: "1915", source: "https://zh.wikipedia.org/wiki/國立臺灣博物館", note: "the present house"}
+  construction:
+    - {from: "1913-04-01", until: "1915", source: "https://zh.wikipedia.org/wiki/國立臺灣博物館", note: "paid by gifts, as a memorial hall for the Governor-General Kodama Gentaro and his civil governor Goto Shinpei"}
+    - {from: "1961", until: "1964", source: "https://de.wikipedia.org/wiki/Taiwan-Nationalmuseum", note: "a large renovation, for which the museum was shut"}
+    - {from: "1991", until: "1996", source: "https://zh.wikipedia.org/wiki/國立臺灣博物館", note: "a steel roof in place of the timber one, and a third floor under it; it was disputed"}
+  maker:
+    - {value: Nomura Ichiro, role: architect, source: "https://zh.wikipedia.org/wiki/國立臺灣博物館"}
+    - {value: 荒木榮一, role: architect, source: "https://zh.wikipedia.org/wiki/國立臺灣博物館"}
+    - {value: 高石組, role: builder, source: "https://zh.wikipedia.org/wiki/國立臺灣博物館", note: "the firm of 高石忠慥"}
+    - {value: 新海竹太郎, role: artist, source: "https://zh.wikipedia.org/wiki/國立臺灣博物館", note: "the bronzes of Kodama and Goto"}
+    - {value: 漢寶德, role: architect, source: "https://zh.wikipedia.org/wiki/國立臺灣博物館", note: "his office planned and oversaw the works of 1991-1996"}
+    - {value: 慶仁營造, role: builder, source: "https://zh.wikipedia.org/wiki/國立臺灣博物館", note: "of the works of 1991-1996"}
+  shape: point
+  location: {lat: 25.04275, lon: 121.51504}
+  address: "No. 2, Xiangyang Road, Zhongzheng District, Taipei"
+  placed_in: Taiwan > Taipei > Zhongzheng
+  within: {value: 228-peace-memorial-park, source: "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=9666"}
+  use: {value: museum, from: "1915", source: "https://zh.wikipedia.org/wiki/國立臺灣博物館", note: "shut from 3 October 1944 through the end of the war; the ground floor was then a library for a time"}
+  access: {value: open, source: "https://www.ntm.gov.tw/cp.aspx?n=5444", note: "the museum's page, read in January 2027: Tuesday to Sunday 9:30-17:00, no tickets in the last half hour; shut on Mondays, on New Year's Eve and the first day of the Lunar New Year. 30 dollars, 15 for students and children of 6 to 12 and, at weekends, for people of 65 and more, who pay nothing on other days, like children under 6; the ticket on the same day also lets one into the Natural History Branch across the street; 130 for all four houses within a month"}
+  visible: something
+  website: "https://www.ntm.gov.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Taiwan_Museum"
+  picture: "National Taiwan Museum front 20070912.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q706692"
+  - "https://en.wikipedia.org/wiki/National_Taiwan_Museum"
+  - "https://zh.wikipedia.org/wiki/國立臺灣博物館"
+  - "https://de.wikipedia.org/wiki/Taiwan-Nationalmuseum"
+  - "https://nchdb.boch.gov.tw/assets/overview/monument/19980610000001"
+  - "https://www.ntm.gov.tw/cp.aspx?n=5444"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=C100_32"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=9666"
+notes: |
+  Taiwan's oldest museum, of the land, its plants and animals and its first peoples, founded to mark the railway from north to south. The house is a temple front with Doric columns and a dome over a hall of 32 columns, at the head of the street that comes from the main station.
+  Among what it shows are a Formosan clouded leopard, a model of the skeleton of a fossil rhinoceros (早坂犀), and the blue flag with the yellow tiger in a digital copy. Kodama's and Goto's bronze statues, which stood in niches of the hall until 1945, are shown on the third floor.
+  Three more houses belong to it: the Natural History Branch in the old bank of 1933 across the street, opened in 2010; the Nanmen Branch in a camphor works, 2013; and the Railway Department Park, 2020.
+  The earthquake of 31 March 2002 brought part of the roof down; the museum opened again on 18 May 2005. Two bronze bulls from the Taiwan Shrine of the Japanese stand at the entrance from the street. A national monument since 1998.

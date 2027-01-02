@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: four-beasts-mountains-trail
+statements:
+  name: Four Beasts Mountains trail
+  alias: [四獸山步道, 四獸山森林步道]
+  shape: line
+  location: {value: {lat: 25.0293, lon: 121.5829}, source: "https://en.wikipedia.org/wiki/Xiangshan,_Taipei", note: "the top of the Leopard, about the middle"}
+  placed_in: {value: Taiwan > Taipei > Xinyi, source: "https://en.wikipedia.org/wiki/Xiangshan,_Taipei"}
+  access: {value: open, source: "https://travel.yam.com/article/131714", note: "paths over hills one walks into; the page, of 24 March 2025, has the Tiger's open at any hour"}
+  visible: something
+  wikipedia_url: "https://zh.wikipedia.org/wiki/四獸山"
+  picture: "Jiguang Bridge on Four Beasts Hiking Trail 20250301.jpg"
+kinds:
+  hiking-trails-and-walks: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/四獸山"
+  - "https://en.wikipedia.org/wiki/Xiangshan,_Taipei"
+  - "https://newtalk.tw/news/view/2021-09-03/630601"
+  - "https://travel.yam.com/article/131714"
+  - "https://www.geo.gov.taipei/News_Content.aspx?n=AFC545DE0EBF76A8&sms=78D644F2755ACCAA&s=8826D23D548E4171"
+unmodelled:
+  - {fact: "A stretch of the path over the Elephant, the first of the four hills, is closed for works from 20 July 2026, by the city until 13 April 2027", class: part-state, missing: "a closure of a part of a place, with its dates"}
+notes: |
+  The paths over the four wooded hills at the eastern edge of Xinyi: the Elephant (184 m), the Lion (151 m), the Leopard (142 m) and the Tiger
+  (142 m), by the Chinese article. The city made four loops of them, one for each hill, which can be walked on end, with the Yongchun Pond
+  wetland between them. Steep parts take turns with gentle ones.
+  From Xiangshan station the way starts at the Elephant; at the other end, behind the temple Songshan Fengtian, a path of 1,034 metres and
+  about 70 minutes goes up to the Tiger. No page read gives the length of the whole.
+  The round is a well-liked part of the Taipei Grand Trail. No page of 2025 or 2026 read speaks of the whole of it.

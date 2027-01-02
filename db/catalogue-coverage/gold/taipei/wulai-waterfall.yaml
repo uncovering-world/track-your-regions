@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wulai-waterfall
+ids: {wikidata: Q15912407}
+statements:
+  name: Wulai Waterfall
+  alias: [Wulai Falls, 烏來瀑布, 雲仙瀑布, 白絲瀑布]
+  shape: point
+  location: {lat: 24.8475, lon: 121.55232}
+  address: "No. 16, Pubu Road, Wulai District, New Taipei City"
+  placed_in: Taiwan > New Taipei > Wulai
+  within: {value: wulai, source: "https://en.wikipedia.org/wiki/Wulai_Waterfall"}
+  access: {value: open, source: "https://newtaipei.travel/zh-tw/attractions/detail/402224", note: "free, at all hours, seen from a platform across the river (page of June 2025)"}
+  visible: something
+  website: "https://newtaipei.travel/zh-tw/attractions/detail/402224"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wulai_Waterfall"
+  picture: "烏來瀑布下層.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q15912407"
+  - "https://en.wikipedia.org/wiki/Wulai_Waterfall"
+  - "https://zh.wikipedia.org/wiki/烏來瀑布"
+  - "https://ja.wikipedia.org/wiki/烏来瀑布"
+  - "https://en.wikivoyage.org/wiki/Wulai"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/402224"
+  - "https://www.cna.com.tw/news/aloc/202602190012.aspx"
+notes: |
+  A white thread some 80 metres high and 10 wide, where the Wulai Stream drops from a hanging valley into the gorge of the Nanshi River: the highest waterfall of northern Taiwan. After much rain it falls in two strands.
+  In Taiwanese it is called the high water; the Japanese called it the fall that comes out of the clouds.
+  The valley's little railway ends at its foot. On foot it is less than half an hour from the old street, along the gorge. The cable car to the Yun Hsien Resort passes beside it; from the cabin and from the top one sees two more steps of the fall that stay hidden below.
+  Cherry trees flower about it in spring.

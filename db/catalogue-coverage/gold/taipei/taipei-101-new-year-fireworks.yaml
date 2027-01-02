@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taipei-101-new-year-fireworks
+ids: {wikidata: Q10914090}
+statements:
+  name: Taipei 101 New Year's Eve fireworks
+  alias: [台北101跨年煙火表演, Taipei 101 New Year Fireworks]
+  shape: none
+  placed_in: {value: Taiwan > Taipei > Xinyi, source: "https://zh.wikipedia.org/wiki/台北101跨年煙火表演"}
+  held_at: {value: taipei-101, from: "2004-12-31", source: "https://zh.wikipedia.org/wiki/台北101跨年煙火表演", note: "fired from the tower itself"}
+  season: {value: "held:12-31/01-01", source: "https://zh.wikipedia.org/wiki/台北101跨年煙火表演"}
+  occurrence: {from: "2027-01-01", until: "2027-01-01", source: "https://www.cna.com.tw/news/ahel/202701010002.aspx", note: "at midnight, about six minutes, in the rain"}
+  access: {value: open, source: "https://www.cna.com.tw/news/aloc/202701010007.aspx", note: "watched from the streets and squares round the tower; the city's concert is on the square before the City Hall (page of 1 January 2027)"}
+  website: {value: "https://www.taipei-101.com.tw/tw/explore/fireshow", source: "https://zh.wikipedia.org/wiki/台北101跨年煙火表演", note: "its text is drawn by a script and was not read"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/台北101跨年煙火表演"
+  picture: "101煙火2026(gov).jpg"
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/台北101跨年煙火表演"
+  - "https://zh.wikipedia.org/wiki/台北101"
+  - "https://en.wikipedia.org/wiki/Taipei_101"
+  - "https://www.cna.com.tw/news/ahel/202701010002.aspx"
+  - "https://www.cna.com.tw/news/aloc/202701010007.aspx"
+  - "https://www.setn.com/news/1964953"
+  - "https://www.wikidata.org/wiki/Q10914090"
+unmodelled:
+  - {fact: "Fireworks were first fired from Taipei 101 on the night of 31 December 2004", class: first-date, missing: "the year a recurring event was first held; occurrence holds the days of one edition"}
+notes: |
+  At the first second of the year fireworks go off from the sides of the tower and from its spire, with music. The first show, on the night the building opened, lasted 35
+  seconds; the one that began 2027 took about six minutes (384 seconds by one station) and cost 30 million dollars (TWD).
+  It closes the city's concert before the City Hall, where some 123,000 people stood by 23:00 that night. People also watch from the ground
+  of the Sun Yat-sen Memorial Hall and from Elephant Mountain.
+  A year earlier, at the turn to 2004, only the lights of the unfinished tower counted down.
+  The number of rockets, 30,000 at its highest, was cut after the show that began 2016, for the sake of the environment.

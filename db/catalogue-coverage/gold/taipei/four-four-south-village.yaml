@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: four-four-south-village
+ids: {wikidata: Q10924612}
+statements:
+  name: Four Four South Village
+  alias: [四四南村, Forty-Four South Village, Sisinan Village, 信義公民會館]
+  shape: area
+  outline: {osm: way/330187862}
+  location: {value: {lat: 25.0313, lon: 121.5619}, source: "https://en.wikipedia.org/wiki/Four_Four_South_Village"}
+  address: "Alley 5, Lane 24, Xinyi Road, Section 5, Xinyi District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Xinyi, source: "https://ja.wikipedia.org/wiki/四四南村"}
+  founded: {from: "1948", source: "https://zh.wikipedia.org/wiki/四四南村"}
+  use:
+    - {value: village of the families of an arms factory, from: "1948", until: "1999", source: "https://ja.wikipedia.org/wiki/四四南村", note: "the year the people moved out; the Chinese article has a fire in that year, and the end of the village settled in 2001"}
+    - {value: community hall and park, from: "2003", source: "https://ja.wikipedia.org/wiki/四四南村", note: "the year the four houses that were kept were listed and given this use"}
+  access: {value: open, source: "https://travel.yam.com/post/2218", note: "the city's festival of these villages, free, was held here between 18 September and 10 October 2026 (page on it, read on 2 January 2027). The hours of the houses are on no page of 2025 or 2026 read"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Four_Four_South_Village"
+  picture: "Buildings at Four Four South Village (四四南村) at 9 March 2017 in Taipei, showing Taipei 101 (臺北101) and a new skyscraper being built in the background.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Four_Four_South_Village"
+  - "https://zh.wikipedia.org/wiki/四四南村"
+  - "https://ja.wikipedia.org/wiki/四四南村"
+  - "https://travel.yam.com/post/2218"
+  - "https://travel.yam.com/place/4319"
+  - "https://www.wikidata.org/wiki/Q10924612"
+unmodelled: []
+notes: |
+  Four low rows of houses with Taipei 101 behind them: what is left of the village where workers of the 44th Arsenal and
+  their families lived after they had come from China. By those who fought for it, it was the first such village the government founded in
+  Taiwan. The first homes were made in old stores of the Japanese army. They were under 10 ping each, some 33 square metres, with no running
+  water and a common privy.
+  Most of it was pulled down. One house shows how people lived here.
+  The café Good Cho's, known for its bagels, shut here on 23 November 2025. The Simple Market on the square before it, on Sundays
+  from 13:00 to 19:00, is told of by the Chinese article; no page of 2026 read confirms it.

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ju-ming-museum
+ids: {wikidata: Q6784542}
+statements:
+  name: Juming Museum
+  alias: [Ju Ming Museum, 朱銘美術館]
+  shape: area
+  outline: {osm: way/225807977}
+  location: {lat: 25.24639, lon: 121.61111}
+  address: {value: "No. 2, Xishihu, Jinshan District, New Taipei City 208402", source: "https://www.juming.org.tw/mainssl/modules/MySpace/index.php?sn=ec&pg=ZC143727"}
+  placed_in: {value: Taiwan > New Taipei > Jinshan, source: "https://en.wikipedia.org/wiki/Ju_Ming_Museum"}
+  founded: {from: "1999-09-19", source: "https://en.wikipedia.org/wiki/Ju_Ming_Museum", note: "the day it opened"}
+  construction:
+    - {from: "1987~", until: "1999", source: "https://en.wikipedia.org/wiki/Ju_Ming_Museum", note: "twelve years of work after the sculptor bought the land in 1987"}
+  stood:
+    - {from: "1999", source: "https://en.wikipedia.org/wiki/Ju_Ming_Museum"}
+  maker: {value: Ju Ming, role: designer, source: "https://en.wikipedia.org/wiki/Ju_Ming_Museum", note: "the sculptor designed the buildings and the grounds himself"}
+  use: {value: museum, from: "1999-09-19", source: "https://en.wikipedia.org/wiki/Ju_Ming_Museum"}
+  season_rule: {value: "Shut on Mondays that are no public holiday", source: "https://www.juming.org.tw/mainssl/modules/MySpace/index.php?sn=ec&pg=ZC143727"}
+  closure: {from: "2026-12-21", until: "2026-12-25", source: "https://www.juming.org.tw/mainssl/modules/MySpace/index.php?sn=ec&pg=ZC143727", note: "for the change of exhibitions"}
+  access: {value: open, source: "https://www.juming.org.tw/mainssl/modules/MySpace/index.php?sn=ec&pg=ZC143727", note: "10:00-17:00, tickets to 16:00. 350 New Taiwan dollars (TWD), students and people of 65 and over 320, disabled people and one who helps them 160, free for children up to 6 and for residents of Jinshan (read in January 2027)"}
+  visible: something
+  website: "https://www.juming.org.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ju_Ming_Museum"
+  picture: "Juming Museum.jpg"
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6784542"
+  - "https://en.wikipedia.org/wiki/Ju_Ming_Museum"
+  - "https://zh.wikipedia.org/wiki/朱銘美術館"
+  - "https://en.wikivoyage.org/wiki/New_Taipei"
+  - "https://www.juming.org.tw/mainssl/modules/MySpace/index.php?sn=ec&pg=ZC143727"
+  - "https://www.juming.org.tw/mainssl/modules/MySpace/index.php?sn=ec&pg=ZC844083"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109667"
+unmodelled: []
+notes: |
+  A sculpture park of 11 hectares on a hillside above Jinshan, 165 to 185 metres up with a view to the sea. The sculptor Ju Ming made it for his own large works and paid for it himself: it began as a place to store them.
+  Most of it is out of doors. One walks from the Sport Square to the Taichi Square, where huge cast figures turn and push in the positions of tai chi, and to the Human World Square. The main building is shaped like a pyramid. Inside hang and stand his paintings, woodcarvings and ceramics, works of his teachers 李金川 and Yuyu Yang (楊英風) and of his son, and pieces by Picasso, Miró, Dalí, Henry Moore and Warhol.
+  Children have an art centre of their own.
+  One may walk and sit on the grass from May to October; from November to April it is left to grow.

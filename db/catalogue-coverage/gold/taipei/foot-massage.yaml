@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: foot-massage
+statements:
+  name: Foot massage
+  alias: [Foot reflexology, 腳底按摩, 足部按摩, 足底按摩]
+  shape: none
+  is_class: true
+  placed_in: {value: Taiwan, source: "https://www.taipeitimes.com/News/feat/archives/2002/09/15/0000168188", note: "in nearly every city of the island by that page"}
+  held_at:
+    - {value: snake-alley-night-market, source: "https://zh.wikipedia.org/wiki/華西街夜市", note: "branches of foot massage houses opened there for the guests from abroad"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/腳底按摩"
+  picture: {rule: "a foot massage given in a parlour of Taiwan, taken with the guest's leave", note: "no picture of one in Taiwan was found on Commons in January 2027, only paths of pebbles to walk on"}
+kinds:
+  wellness: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/腳底按摩"
+  - "https://en.wikipedia.org/wiki/Reflexology"
+  - "https://www.taipeitimes.com/News/feat/archives/2002/09/15/0000168188"
+  - "https://www.taipeitimes.com/News/feat/archives/2007/01/14/2003344831"
+  - "https://www.taipeitimes.com/News/taiwan/archives/2008/07/02/2003416315"
+  - "https://zh.wikipedia.org/wiki/華西街夜市"
+unmodelled:
+  - fact: "Foot massage is given in parlours all over Taipei, many of them on Linsen North Road and Minquan East Road in 2002"
+    class: one-of-many-places
+    missing: "the open set of places that offer a treatment; of which held_at names only the one with a file"
+  - fact: "Foot massage is given in the whole of Taiwan, and a traveller in Taipei expects to try it there"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in Taiwan it is not listed in Taipei, and placing it in Taipei too would claim it as Taipei's"
+  - fact: "Father Josef Eugster brought reflexology to Taiwan in 1978"
+    class: first-date
+    missing: "a custom's first recorded date; construction is a building's period, and a custom has no field for when it began or was named"
+notes: |
+  The feet are first soaked in a bath of herbs, and then somebody presses the soles hard, spot by spot.
+  Each spot is said to answer to an organ, as the coloured foot on the signboards shows. There is no convincing proof that it heals any illness, and the health ministry of Taiwan counts it as folk care and not as medicine.
+  Father Josef Eugster, a Swiss priest in the east of Taiwan with arthritis, learned it from a book that another Swiss priest gave him, and tried it on himself and then on his flock. He is called Wu Ro-shih there, and many parlours bear the name Father Wu without having asked him.
+  The prices read are old: 500 to 700 dollars (TWD) for half an hour in 2002, and 200 for the feet at a plain parlour in 2007. By the law of that time only blind people might hold a masseur's licence.
+  On 1 July 2008 a thousand masseurs worked on nearly a thousand guests from abroad at once in the Taipei Arena, for a record.

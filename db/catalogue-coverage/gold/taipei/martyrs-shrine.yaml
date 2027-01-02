@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: martyrs-shrine
+ids: {wikidata: Q5956488}
+statements:
+  name: National Revolutionary Martyrs' Shrine
+  alias: [國民革命忠烈祠, 圓山忠烈祠, 大直忠烈祠, 臺北忠烈祠, "Martyrs' Shrine"]
+  shape: area
+  outline: {osm: relation/4627556}
+  location: {lat: 25.08046, lon: 121.53275}
+  address: "139 Bei'an Road, Zhongshan District, Taipei"
+  placed_in: {value: Taiwan > Taipei > Zhongshan, source: "https://en.wikipedia.org/wiki/National_Revolutionary_Martyrs'_Shrine"}
+  within: {value: jiantan-mountain, source: "https://zh.wikipedia.org/wiki/劍潭山", note: "at its foot, by the river"}
+  stood: {from: "1969-03-25", source: "https://afrc.mnd.gov.tw/faith_martyr_en/Content.aspx?ID=&MenuID=453&MP=2", note: "the day it was finished"}
+  construction: {from: "1967-12", until: "1969-03-25", source: "https://afrc.mnd.gov.tw/faith_martyr_en/Content.aspx?ID=&MenuID=453&MP=2"}
+  use: {value: shrine for the war dead of the Republic of China, from: "1969-03-25", source: "https://zh.wikipedia.org/wiki/國民革命忠烈祠"}
+  access: {value: open, source: "https://afrc.mnd.gov.tw/faith_martyr_en/Content.aspx?ID=&MenuID=453&MP=2", note: "free, every day 9:00-17:00 (page read on 2 January 2027). Neat dress: no singlets and no slippers, no bicycles, no smoking, no eating and no pets; the guards are not to be touched nor photographed with a flash, and nothing but the buildings is to be photographed without leave (https://afrc.mnd.gov.tw/faith_martyr/Content.aspx?ID=&MenuID=432)"}
+  season_rule: {value: "Closed on 28 March and 2 September, and on the mornings of 29 March and 3 September, for the rites of spring and autumn", source: "https://afrc.mnd.gov.tw/faith_martyr/Content.aspx?ID=&MenuID=432", note: "the page says the day before each rite and its morning"}
+  visible: something
+  website: "https://afrc.mnd.gov.tw/faith_martyr/index.aspx"
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Revolutionary_Martyrs'_Shrine"
+  picture: "National Martyrs Shrine (0732).JPG"
+kinds:
+  monuments-and-memorials: {type: memorial}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Revolutionary_Martyrs'_Shrine"
+  - "https://zh.wikipedia.org/wiki/國民革命忠烈祠"
+  - "https://ja.wikipedia.org/wiki/国民革命忠烈祠"
+  - "https://fr.wikipedia.org/wiki/Sanctuaire_national_des_Martyrs_de_la_révolution"
+  - "https://zh.wikipedia.org/wiki/劍潭山"
+  - "https://afrc.mnd.gov.tw/faith_martyr_en/Content.aspx?ID=&MenuID=453&MP=2"
+  - "https://afrc.mnd.gov.tw/faith_martyr/Content.aspx?ID=&MenuID=427"
+  - "https://afrc.mnd.gov.tw/faith_martyr/Content.aspx?ID=&MenuID=432"
+  - "https://afrc.mnd.gov.tw/faith_martyr/news.aspx?sn=31597"
+  - "https://en.wikivoyage.org/wiki/Taipei/Zhongshan"
+  - "https://www.wikidata.org/wiki/Q5956488"
+unmodelled:
+  - {fact: "Parts of the Martyrs' Shrine are closed in turn until 13 April 2027 while the eaves of the roofs are repaired, and the guards' duty and their changing are altered with it", class: part-state, missing: "a closure of a part of a place, with its dates"}
+notes: |
+  Halls with golden roofs round courtyards on 5.2 hectares, with the tablets of some 390,000 people who died for the Republic of China, from the revolution of 1911 to the crises in the Taiwan Strait, by the
+  English article; the Chinese one has over 400,000. The main hall is built after the Hall of Supreme Harmony in Beijing.
+  Visitors come for the changing of the guard on the hour: the men march from the gate to the hall, and the whole takes about 20 minutes. The
+  last one of the day is at 16:40. Until April 2027 it may be held otherwise, by what is announced at the gate.
+  On 29 March and 3 September the president leads the rites.
+  The ground was that of the Shinto shrine for Taiwan's war dead, built under Japan; it became the martyrs' shrine of the province in 1946, and
+  Chiang Kai-shek thought it too plain and had it rebuilt.
+  The funeral of Chiang Ching-kuo was held here in 1988. Since 1998 civilians can be honoured too: a teacher who died trying to save children
+  from a burning bus was the first.

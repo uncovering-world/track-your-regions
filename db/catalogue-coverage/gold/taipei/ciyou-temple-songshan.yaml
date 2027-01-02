@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ciyou-temple-songshan
+ids: {wikidata: Q701307}
+statements:
+  name: Ciyou Temple
+  alias: [Songshan Ciyou Temple, 松山慈祐宮, 錫口媽祖宮, 松山媽祖廟]
+  founded: {from: "1753", source: "https://en.wikipedia.org/wiki/Ciyou_Temple", note: "after the monk 林守義 and the people of the quarter had gathered money for some ten years"}
+  stood:
+    - {from: "1757", until: "1981", reason: destroyed, source: "https://en.wikipedia.org/wiki/Ciyou_Temple", note: "burnt. The Chinese article speaks of the main hall only"}
+    - {from: "198X", source: "https://en.wikipedia.org/wiki/Ciyou_Temple", note: "rebuilt two years after the fire by that article. The Chinese one has the standing of a monument given up for the rebuilding on 26 November 1985"}
+  construction:
+    - {from: "1753", until: "1757", source: "https://en.wikipedia.org/wiki/Ciyou_Temple"}
+    - {from: "1915", source: "https://zh.wikipedia.org/wiki/松山慈祐宮", note: "rebuilt as a whole by masters from Fuzhou; the work was taken up again in 1937"}
+    - {until: "198X", source: "https://en.wikipedia.org/wiki/Ciyou_Temple", note: "the main hall anew, after the fire"}
+  maker: {value: 葉星佑, role: artist, source: "https://zh.wikipedia.org/wiki/松山慈祐宮", note: "of the glazed pottery on the bell and drum towers"}
+  shape: point
+  location: {lat: 25.0511, lon: 121.578}
+  address: "No. 761, Section 4, Bade Road, Songshan District, Taipei"
+  placed_in: Taiwan > Taipei > Songshan
+  use: {value: temple, from: "1757", source: "https://en.wikipedia.org/wiki/Ciyou_Temple", note: "of the folk faith"}
+  access: {value: open, source: "https://www.ssjyg.org.tw/About.aspx?View=11", note: "the temple's page, read in January 2027: 5:30-22:30. No page read names a price or a rule of dress"}
+  visible: something
+  dedicated_to: {value: Q418226, source: "https://en.wikipedia.org/wiki/Ciyou_Temple", note: "Mazu, the goddess of the sea"}
+  website: "https://www.ssjyg.org.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ciyou_Temple"
+  picture: "松山慈祐宮正面照.jpg"
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://www.wikidata.org/wiki/Q701307"
+  - "https://en.wikipedia.org/wiki/Ciyou_Temple"
+  - "https://zh.wikipedia.org/wiki/松山慈祐宮"
+  - "https://www.ssjyg.org.tw/About.aspx?View=11"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=227"
+notes: |
+  The quarter was called 錫口 then, and grew round the temple as a river port. The Raohe Street Night Market begins beside it.
+  A house of six storeys rises behind; the topmost hall is that of the Jade Emperor. Before the main hall stand two stone lions of 1803, he with an open mouth and she with a closed one. In the corners of the stairs the floor tiles, laid in 2003, show cartoon animals.
+  The goddess of births has twelve helpers elsewhere and thirteen here: the last is 杜玉娘, a midwife of the place who never took money.
+  Mazu's birthday is the 23rd day of the third lunar month, with a parade. In the fourth month the thirteen old villages take turns to lead her through their streets.
+  The first classes of the Songshan school were held in the side wings. The city listed the temple as a monument in 1975 and struck it off in 1985, so that it could be built anew.

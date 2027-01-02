@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: raohe-street-night-market
+ids: {wikidata: Q707622}
+statements:
+  name: Raohe Street Night Market
+  alias: [Raohe Street Tourist Night Market, Rao He Night Market, 饒河街觀光夜市, 饒河夜市]
+  stood: {from: "1987-05-11", source: "https://zh.wikipedia.org/wiki/饒河街觀光夜市", note: "the day it was set up"}
+  shape: line
+  line: {osm: way/51813045}
+  location: {lat: 25.05017, lon: 121.57264}
+  address: "Raohe Street, Songshan District, Taipei"
+  placed_in: Taiwan > Taipei > Songshan
+  use: {value: market, from: "1987-05-11", source: "https://zh.wikipedia.org/wiki/饒河街觀光夜市"}
+  access: {value: open, source: "https://www.tcma.gov.taipei/News_Content.aspx?n=FAC14AD2DE4E01A4&sms=32F7BA052C5CA548&s=0CFD6ED2C96E9CC4", note: "the market office's page, renewed on 31 May 2024 and read in January 2027: 17:00-24:00. By the Chinese article it has no day off. The city announced it open all the New Year holidays of February 2026 (https://www.cna.com.tw/news/aloc/202602100100.aspx)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Raohe_Street_Night_Market"
+  picture: {value: "East Entrance of Raohe Street Night Market 20060118 night.jpg", note: "the eastern gate, in January 2006"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q707622"
+  - "https://en.wikipedia.org/wiki/Raohe_Street_Night_Market"
+  - "https://zh.wikipedia.org/wiki/饒河街觀光夜市"
+  - "https://www.tcma.gov.taipei/News_Content.aspx?n=FAC14AD2DE4E01A4&sms=32F7BA052C5CA548&s=0CFD6ED2C96E9CC4"
+  - "https://www.cna.com.tw/news/aloc/202602100100.aspx"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0001090&id=R177"
+notes: |
+  One straight street of some 600 metres with a lit gate at either end, carts and stalls between the shops of both sides. Ciyou Temple stands at the eastern gate, Songshan station close by.
+  The quarter, once called 錫口, was a harbour on the Keelung River where goods from Keelung and Yilan were landed for Taipei. When the river silted up and Bade Road was widened, trade left the street; the city then brought the licensed hawkers from under the bridge 南松山橋 here to help the shops.
+  By the market office it is the first tourist night market the government planned; the tourist office calls it the second of Taipei.
+  One eats oyster noodles, beef offal noodles and ices; clothes, shoes, toys and folk crafts are sold too, and the old arts of the country are performed from time to time.
