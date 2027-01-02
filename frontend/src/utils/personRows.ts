@@ -7,6 +7,9 @@
  * Grillparzer and Joseph von Eichendorff lived in one house in Vienna. A person
  * is told by their Wikidata item, since two people may share a name.
  *
+ * And which places of the region are one person's, for the map to show them
+ * together (`peopleOfSeveralPlaces`).
+ *
  * Pure, and about which rows stand where alone. What a row says is
  * `wordsUnderPerson` (`components/shared/lifeWords.ts`), and drawing it is each
  * list's own.
@@ -100,6 +103,29 @@ export function groupByPerson(places: readonly Experience[]): PlacesByPerson {
 /** A kind's places by the person where the kind is Famous people's places, null in every other. */
 export function peopleOfKind(places: readonly Experience[]): PlacesByPerson | null {
   return places[0]?.kind_id === FAMOUS_PEOPLES_PLACES_KIND_ID ? groupByPerson(places) : null;
+}
+
+/** A person with several places, and the ids of them all. */
+export interface PersonPlaces {
+  name: string;
+  placeIds: ReadonlySet<number>;
+}
+
+/**
+ * The people with several of the places, by their item: whose places the map can show together. `places`
+ * are the kind's in the whole region as the reader narrowed it, wherever the map stands. Nobody with one
+ * place is here: their row takes the map to it already.
+ */
+export function peopleOfSeveralPlaces(places: readonly Experience[]): ReadonlyMap<string, PersonPlaces> {
+  const people = new Map<string, { name: string; placeIds: Set<number> }>();
+  for (const place of places) {
+    for (const { qid, label } of place.marked_lives ?? []) {
+      const person = people.get(qid) ?? { name: label, placeIds: new Set() };
+      people.set(qid, person);
+      person.placeIds.add(place.id);
+    }
+  }
+  return new Map([...people].filter(([, { placeIds }]) => placeIds.size > 1));
 }
 
 /** Whether a row under a person shows an address read from OpenStreetMap, whose credit the list then carries (ADR-0312). A row under nobody shows no address. */

@@ -76,7 +76,7 @@ describe('useRegionList', () => {
     await waitFor(() => expect(result.current.listCut?.retry).toBeTruthy());
     expect(names(result.current.listed)).toEqual(['Acropolis', 'Pompeii']);
     down = false;
-    act(() => result.current.listCut!.retry!());
+    await act(() => result.current.listCut!.retry!());
     await waitFor(() => expect(names(result.current.listed)).toContain('Theatre of Marcellus'));
     expect(result.current.listCut).toBeNull();
   });
