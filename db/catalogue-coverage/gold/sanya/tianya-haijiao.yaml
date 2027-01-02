@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tianya-haijiao
+ids: {wikidata: Q857031}
+statements:
+  name: Tianya Haijiao
+  alias: [天涯海角, 天涯海角游览区, Edge of the Sky and Rim of the Sea]
+  shape: area
+  location: {lat: 18.2911, lon: 109.347}
+  placed_in: China > Hainan > Sanya
+  construction:
+    - {from: "1714", until: "1714", source: "https://www.thepaper.cn/newsDetail_forward_21300732", note: "Hai Pan Nan Tian, 海判南天, the oldest inscription of the place, cut in the 11th lunar month of the 53rd year of Kangxi; Travel China Guide has 1727 for the oldest"}
+    - {from: "1733", until: "1733", source: "https://zh.wikipedia.org/wiki/天涯海角", note: "the characters Tianya, 'edge of the sky', cut in the rock in the 11th year of Yongzheng"}
+    - {from: "1909", until: "1909", source: "https://zh.wikipedia.org/wiki/天涯海角", note: "Nantian Yizhu, 'one pillar of the southern sky'"}
+    - {from: "1939-01-08", until: "1939-01-08", source: "https://zh.wikipedia.org/wiki/天涯海角", note: "the characters Haijiao, 'corner of the sea'"}
+  maker:
+    - {value: Cheng Zhe, role: artist, attributed: true, source: "https://www.thepaper.cn/newsDetail_forward_34538099", note: "prefect of Yazhou, of the characters Tianya. By some scholars people of the place cut them under Yongzheng, and his name was joined to them later"}
+    - {value: Fan Yunti, role: artist, source: "https://zh.wikipedia.org/wiki/天涯海角", note: "prefect of Yazhou, of Nantian Yizhu"}
+    - {value: Wang Yi, role: artist, source: "https://zh.wikipedia.org/wiki/天涯海角", note: "a general of the garrison, of the characters Haijiao"}
+  use:
+    - {value: scenic area, from: "1984", source: "https://www.hainan.gov.cn/hainan/wxts/202305/1d4088a0b41346d28ef16dc05277d0bc.shtml", note: "Travel China Guide has 1988"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Sanya", note: "as of 8 December 2026: free, 07:30-18:00. Free since 1 June 2023; one registers with an identity card or takes a ticket of 0 yuan (https://www.thepaper.cn/newsDetail_forward_27562397, May 2024)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tianya_Haijiao"
+  picture: {value: "Beach of Tianya-Haijiao near Tianya Rock (20230325134441).jpg", note: "in March 2023"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Tianya_Haijiao"
+  - "https://zh.wikipedia.org/wiki/天涯海角"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.hainan.gov.cn/hainan/wxts/202305/1d4088a0b41346d28ef16dc05277d0bc.shtml"
+  - "https://www.thepaper.cn/newsDetail_forward_21300732"
+  - "https://www.thepaper.cn/newsDetail_forward_23235585"
+  - "https://www.thepaper.cn/newsDetail_forward_27562397"
+  - "https://www.thepaper.cn/newsDetail_forward_34538099"
+  - "https://m.thepaper.cn/newsDetail_forward_32979999"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/tianya.htm"
+  - "https://www.travelchinaguide.com/cityguides/hainan/beaches-in-sanya.htm"
+  - "https://www.chinahighlights.com/sanya/"
+unmodelled: []
+notes: |
+  Boulders on a long beach 24 km west of the city, with characters cut in them by officials: "the edge of the sky, the corner of the sea", the words Chinese poems use for the ends of the earth. Couples come for it, and an international wedding festival is held here every year.
+  The rocks people look for are Tianya, Haijiao, the pillar Nantian Yizhu, and the two of the Sun and the Moon. The oldest inscription is another, little noticed: Hai Pan Nan Tian, cut in 1714 by three envoys of the emperor, one of them the French missionary Pierre Vincent de Tartre, who were measuring China for its first map with degrees. The rock marked the south end of their survey, and its cut face still meets the sun at noon of the winter solstice. It is unsigned; the page thinks the hand may well be Kangxi's own.
+  The legends are told as such: two lovers who leapt into the sea and were turned to stone, and a fairy who stood as a rock to keep the fishermen from storms.
+  The place passes for the southernmost point of China's land; the English article gives that to Jinmu Cape.
+  The inscriptions are a monument of the province since 8 May 2009. A page of May 2024 counts the place among China's sights of the highest grade, 5A; a year earlier the city was still applying for it. On 22 and 30 April 2026, for the ceremonies of the Asian Beach Games, entry from 12:00 to 19:00 was held to 1,000 people who had booked. Travel China Guide still prints the old entry fees, though its page is of April 2026.

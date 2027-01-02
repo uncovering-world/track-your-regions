@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: shimei-bay
+statements:
+  name: Shimei Bay
+  alias: [石梅湾, Shimei Wan, 石梅湾旅游度假区]
+  shape: area
+  location: {value: {lat: 18.67093, lon: 110.28370}, source: "https://en.wikivoyage.org/wiki/Wanning"}
+  placed_in: {value: China > Hainan > Wanning, source: "https://www.hainan.gov.cn/hainan/sxian/202406/4e31dc48102f4704b49cdaf4c5666f78.shtml"}
+  length_km: {value: 6, source: "https://www.hainan.gov.cn/hainan/sxian/202406/4e31dc48102f4704b49cdaf4c5666f78.shtml"}
+  use:
+    - {value: national tourist resort, from: "2024", source: "https://www.hainan.gov.cn/hainan/sxian/202406/4e31dc48102f4704b49cdaf4c5666f78.shtml"}
+  access: open
+  visible: something
+  picture: {value: "海南石梅湾 - panoramio (3).jpg"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Wanning"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.chinahighlights.com/sanya/"
+  - "https://www.hainan.gov.cn/hainan/sxian/202406/4e31dc48102f4704b49cdaf4c5666f78.shtml"
+  - "https://hain.chinadaily.com.cn/a/202607/30/WS6a6b36b4a310d709c2fc0a07.html"
+  - "https://m.thepaper.cn/newsDetail_forward_24768976"
+  - "https://m.thepaper.cn/newsDetail_forward_32641482"
+unmodelled: []
+notes: |
+  A quiet beach of 6 km in Wanning, about 1 hour and 40 minutes by car from Sanya, with a few large hotels. Behind it stands a wood of 青皮 trees that the province calls the largest of its kind on a beach anywhere. A bookshop by the sea, Phoenix Jiuli, is a sight of its own.
+  Swimming from the beach is not allowed (China Highlights), and the bay is among the beaches with a high risk of rip currents (September 2023).
+  People snorkel and dive off two islands some 3 km out, Zhouzai and Jiajing, where landing is not allowed by the same guide. In February 2026 the city of Wanning looked into a visitor's complaint of having been pushed into the water at Jiajing though unable to swim.

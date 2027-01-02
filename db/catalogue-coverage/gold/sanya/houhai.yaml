@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: houhai
+statements:
+  name: Houhai
+  alias: [后海, 后海村, 藤海, Houhai Village, Houhai Fishing Village, Tenghai Fishing Village, Houhai Surf Village]
+  shape: area
+  location: {value: {lat: 18.27467, lon: 109.72561}, source: "https://www.openstreetmap.org/node/10862260080", note: "the village"}
+  placed_in: China > Hainan > Sanya
+  within: {value: haitang-bay, source: "https://www.thepaper.cn/newsDetail_forward_34589027"}
+  construction:
+    - {from: "2018", until: "2019", source: "https://www.thepaper.cn/newsDetail_forward_34589027", note: "the fishing village done up for visitors, largely finished at the end of 2019"}
+  access: {value: open, source: "https://www.thepaper.cn/newsDetail_forward_34589027", note: "page of 29 November 2026"}
+  visible: something
+  picture: {rule: "the crescent beach with surfers and the village behind", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/haitang-bay.htm"
+  - "https://www.chinahighlights.com/sanya/"
+  - "https://www.thepaper.cn/newsDetail_forward_34589027"
+  - "https://www.chinanews.com.cn/ty/2026/04-25/10610613.shtml"
+  - "https://m.thepaper.cn/newsDetail_forward_32636209"
+  - "https://m.thepaper.cn/newsDetail_forward_31990516"
+  - "https://m.thepaper.cn/newsDetail_forward_24768976"
+  - "https://www.openstreetmap.org/node/10862260080"
+unmodelled: []
+notes: |
+  A fishing village with a crescent of sand on Haitang Bay, beside the wharf for Wuzhizhou. Until 2017 hardly anybody knew it; now it is called the first surfing village of China, with surf schools, cafes and craft-beer bars in the lanes, and bars with music on the beach at night.
+  The sea is on three sides of it. Queen's Bay, 皇后湾, is the one with waves all the year, and has a public bathing place on the city's list of November 2025; it is also among the beaches with a high risk of rip currents (September 2023). Surfing here has a file of its own.
+  Some of the Tanka people's floating fish farms have been turned into guesthouses on the water. By Travel China Guide the sun can be seen to rise from the sea here, as in none of the other bays.

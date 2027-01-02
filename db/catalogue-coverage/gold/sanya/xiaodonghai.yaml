@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: xiaodonghai
+statements:
+  name: Xiaodonghai
+  alias: [小东海, Xiaodong Hai, Xiaodonghai Beach]
+  shape: area
+  location: {value: {lat: 18.20616, lon: 109.49994}, source: "https://www.openstreetmap.org/node/12821463228"}
+  placed_in: China > Hainan > Sanya
+  access: {value: open, source: "https://www.thepaper.cn/newsDetail_forward_34616411", note: "page of 3 December 2026, of the sailing race round Hainan: a place to walk and to gather shells at low tide, which the reserve forbade in November 2023"}
+  closure: {from: "2023~", until: "", source: "https://m.bjnews.com.cn/detail/1700657404129111.html", note: "on 22 November 2023 the shore stood behind a locked fence of the coral reserve, whose keepers sent people out who had got in; no page read says when it was opened again"}
+  visible: something
+  picture: {rule: "the reef and sand of Xiaodonghai at the foot of Luhuitou", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://m.bjnews.com.cn/detail/1700657404129111.html"
+  - "https://www.thepaper.cn/newsDetail_forward_34616411"
+  - "https://www.openstreetmap.org/node/12821463228"
+unmodelled:
+  - fact: "Paddle boards, motorboats and the gathering of sea creatures are forbidden without leave, under a heavy fine, by the reserve's notice of November 2023"
+    class: part-state
+    missing: "the state of a part of a place: what one may do in its water"
+notes: |
+  A shore of sand, rock and coral at the foot of Luhuitou. It was the quiet beach of the town until the crowds of the pandemic years found it.
+  It belongs to the national reserve of Sanya's coral reefs, 85 square kilometres of sea with three stations, which has had its office since 1990. In November 2023 its notice forbade paddle boards, motorboats and gleaning; the lock on the gate had been broken, and people went in and out.
+  Wikivoyage wrote in 2023 that the authorities and a company were closing the area, and that swimming was mostly prohibited. Whoever goes now should look for the notices first.

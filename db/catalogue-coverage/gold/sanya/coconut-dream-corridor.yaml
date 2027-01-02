@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coconut-dream-corridor
+statements:
+  name: Coconut Dream Corridor
+  alias: [椰梦长廊, Coconut Corridor, Yemeng Changlang]
+  shape: area
+  location: {value: {lat: 18.27829, lon: 109.46761}, source: "https://www.openstreetmap.org/relation/22578412"}
+  outline: {osm: relation/22578412}
+  length_km: {value: 22, source: "https://www.thepaper.cn/newsDetail_forward_33181815", note: "two guides have about 20, and one of them 10 on another page"}
+  placed_in: China > Hainan > Sanya
+  within: {value: sanya-bay, source: "https://www.travelchinaguide.com/attraction/hainan/sanya/bay.htm"}
+  access: open
+  visible: something
+  picture: {value: "三亞灣椰夢長廊鍛鍊點 01.jpg", note: "trees and a path by the road, in 2020"}
+kinds:
+  squares-and-streets: {type: promenade}
+sources:
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/bay.htm"
+  - "https://www.travelchinaguide.com/cityguides/hainan/beaches-in-sanya.htm"
+  - "https://www.chinahighlights.com/sanya/"
+  - "https://www.thepaper.cn/newsDetail_forward_33181815"
+  - "https://www.thepaper.cn/newsDetail_forward_24210488"
+  - "https://www.thepaper.cn/newsDetail_forward_34616411"
+  - "https://www.chinanews.com.cn/tp/2026/11-01/10724488.shtml"
+  - "https://www.openstreetmap.org/relation/22578412"
+unmodelled: []
+notes: |
+  The sea road of Sanya Bay, lined with coconut palms, with lawns and a belt of tropical trees up to 80 m wide between it and the sand. It is free, and the place in town for the sunset: on 1 November 2026 the crowd on it was in the news.
+  One walks a stretch or hires a bicycle. At night there are barbecues and street music (China Highlights).
+  No page read says when it was laid out.

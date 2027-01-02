@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: west-island
+ids: {wikidata: Q15924984}
+statements:
+  name: West Island
+  alias: [西岛, 西瑁洲, Xidao, Xi Dao, Ximaozhou, Western Hawksbill Island, 三亚西岛海洋文化旅游区]
+  shape: area
+  outline: {osm: relation/9443829}
+  location: {lat: 18.24083, lon: 109.36972}
+  placed_in: China > Hainan > Sanya
+  within: {value: sanya-bay, source: "https://en.wikipedia.org/wiki/Sanya_Bay"}
+  use:
+    - {value: holiday island, from: "1993", source: "https://zh.wikipedia.org/wiki/西瑁洲", note: "the village itself was hardly opened to visitors before 2017 (https://www.chinanews.com.cn/sh/2026/04-24/10610010.shtml)"}
+  construction:
+    - {from: "2017", until: "", source: "https://www.chinanews.com.cn/sh/2026/11-09/10728906.shtml", note: "the village's dirt lanes paved"}
+  access: {value: open, source: "https://www.chinanews.com.cn/sh/2026/11-09/10728906.shtml", note: "page of 9 November 2026: boats from Xiaoqi pier, about a quarter of an hour. The price is only on an older page: 95 yuan (CNY) with the ferry both ways, 08:30-17:30, last boat back 18:00, in July 2020 (https://en.wikivoyage.org/wiki/Sanya)"}
+  visible: something
+  wikipedia_url: "https://zh.wikipedia.org/wiki/西瑁洲"
+  picture: {value: "Ximaozhou in Sanya Bay.jpg", note: "in 2013"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/西瑁洲"
+  - "https://fr.wikipedia.org/wiki/Xidao"
+  - "https://en.wikipedia.org/wiki/Sanya_Bay"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.chinanews.com.cn/sh/2026/11-09/10728906.shtml"
+  - "https://www.chinanews.com.cn/sh/2026/04-24/10610010.shtml"
+  - "https://www.chinahighlights.com/sanya/"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/bay.htm"
+  - "https://m.thepaper.cn/newsDetail_forward_33010668"
+  - "https://m.thepaper.cn/newsDetail_forward_32636209"
+unmodelled:
+  - fact: "The first islanders came from Fujian under the Ming and settled here as fishermen"
+    class: first-date
+    missing: "when people first settled a place, given only by a dynasty"
+notes: |
+  The one island of Sanya where people live: about 3,600 of them, in a fishing village with more than a hundred old houses of coral stone under tiled roofs. It lies some 7 or 8 nautical miles west of the city. The Chinese article gives 2.12 square kilometres, China News 2.68; the south is the higher end, up to 123.3 m.
+  People come for the water and for the village: parasailing, motorboats, snorkelling and diving; seafood chosen on the boats and cooked next door; a reading room made of three old fishing boats; and a hall on the women's militia, which began with eight young women in 1959.
+  The village has more than 140 guesthouses and 70 places to eat. About 5,000 people land on a slow day and over 10,000 at the height of the season. In July 2020 most guesthouses did not take foreigners (Wikivoyage).
+  The sea around belongs to a national reserve of coral. Since 2019 it has a programme to be an island without plastic.
+  On 22 and 30 April 2026, for the ceremonies of the Asian Beach Games, entry was limited from 12:00 to 16:00 and had to be booked.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: diving-and-snorkelling
+statements:
+  name: Diving and snorkelling at Sanya
+  alias: [潜水, 浮潜]
+  shape: none
+  is_class: true
+  placed_in: {value: China > Hainan > Sanya, source: "https://www.thepaper.cn/newsDetail_forward_33982605"}
+  held_at:
+    - {value: wuzhizhou-island, source: "https://www.thepaper.cn/newsDetail_forward_33982605", note: "up to 350,000 divers a year"}
+    - {value: west-island, source: "https://en.wikivoyage.org/wiki/Sanya"}
+    - {value: yalong-bay, source: "https://m.thepaper.cn/newsDetail_forward_32636209"}
+    - {value: dadonghai, source: "https://www.travelchinaguide.com/attraction/hainan/sanya/dadonghai.htm"}
+    - {value: boundary-island, source: "https://www.chinanews.com.cn/tp/2026/06-22/10645073.shtml"}
+  access: {value: open, source: "https://www.thepaper.cn/newsDetail_forward_33982605", note: "page of 4 September 2026: 13 lawful places to dive in the city, with their instructors, are on the city's map in its Fangxin You program. A dive off Wuzhizhou is 400 to 500 yuan (CNY) by Wikivoyage of December 2026"}
+  picture: {rule: "a diver or snorkellers over the coral off Wuzhizhou or another of Sanya's reefs", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.thepaper.cn/newsDetail_forward_33982605"
+  - "https://m.thepaper.cn/newsDetail_forward_32636209"
+  - "https://www.thepaper.cn/newsDetail_forward_34616411"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/dadonghai.htm"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/boundary-island.htm"
+  - "https://www.chinanews.com.cn/tp/2026/06-22/10645073.shtml"
+  - "https://www.chinanews.com.cn/sh/2026/11-06/10727243.shtml"
+  - "https://www.chinanews.com.cn/sh/2026/09-14/10695919.shtml"
+  - "https://hain.chinadaily.com.cn/a/202601/02/WS695765baa310942cc4999d64.html"
+  - "https://www.chinahighlights.com/sanya/"
+unmodelled:
+  - fact: "The city's map of diving has 13 places, of which only those with a file are named here; people also dive off Zhouzai and Jiajing islands at Shimei Bay"
+    class: one-of-many-places
+    missing: "an open set of reefs; held_at would have to state it whole"
+notes: |
+  Wuzhizhou is the place for it above all, where the water is clear to 27 m at its best and some 500 former fishermen work as instructors and guides. Snorkelling, for which one need not be a diver, is sold beside it. Visitors can also go down to plant a coral.
+  The trade had a bad name, and the city has set about it: the lawful places and every licensed instructor are on one map, each instructor has a code to scan, and one can rate and complain there. Complaints fell by 44 per cent in the year to March 2025.
+  When a storm comes the city stops all trips by sea, as from 22:00 on 13 September 2026.

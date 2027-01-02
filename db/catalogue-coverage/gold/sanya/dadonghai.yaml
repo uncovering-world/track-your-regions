@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dadonghai
+ids: {wikidata: Q9857467}
+statements:
+  name: Dadonghai
+  alias: [大东海, 大东海旅游区, Dadonghai Beach, Dadong Hai]
+  shape: area
+  outline: {osm: way/157760619}
+  location: {lat: 18.22228, lon: 109.51943}
+  placed_in: China > Hainan > Sanya
+  access: {value: open, source: "https://m.thepaper.cn/newsDetail_forward_32636209", note: "page of 20 February 2026: the beach is free"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dadonghai"
+  picture: {value: "Dadonghai in Sanya.jpg", note: "in 2013"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Dadonghai"
+  - "https://zh.wikipedia.org/wiki/大东海"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/dadonghai.htm"
+  - "https://www.travelchinaguide.com/cityguides/hainan/beaches-in-sanya.htm"
+  - "https://www.chinahighlights.com/sanya/"
+  - "https://m.thepaper.cn/newsDetail_forward_32636209"
+  - "https://m.thepaper.cn/newsDetail_forward_32600085"
+  - "https://m.thepaper.cn/newsDetail_forward_31990516"
+  - "https://m.thepaper.cn/newsDetail_forward_24768976"
+  - "https://www.thepaper.cn/newsDetail_forward_33181815"
+  - "http://www.news.cn/politics/20261009/ccd9f4b058c74f68be5bd45e1ceec230/c.html"
+unmodelled:
+  - fact: "One bathes in numbered zones watched from towers, of which No. 2 is the largest with 0.56 hectares; as of 2023 only certain sections of the beach were open much of the time, and nobody swam near or after dark"
+    class: part-state
+    missing: "the state of a part of a place: where on a beach, and until when, one may bathe"
+notes: |
+  The town beach, between two hills a few kilometres south-east of the centre, with Luhuitou on its west. The Chinese article gives the sand about a kilometre, Travel China Guide the whole shore 2.9. The water is about 20 degrees in winter.
+  It is where most foreign visitors stay, Russians above all, and signs are in Russian too. In the evening the bars play music by the beach. It is the handiest of the bays for food and shops, and crowded; a page of May 2026 warns of touts and says to ask each price first.
+  Surfboards, windsurfers, motorboats, snorkelling and diving are for hire.
+  As of 2023 a private company had bought the beachfront and was trying to restrict access, and the beach is closed at night (Wikivoyage); the page of February 2026 has it free.
+  Lifeguards stand by the zones and a doctor is on the beach: on 11 February 2026 they saved two people in one day. It is among the beaches with a high risk of rip currents (a list of September 2023).

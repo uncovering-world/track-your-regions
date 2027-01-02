@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nanshan-temple
+ids: {wikidata: Q4494941}
+statements:
+  name: Nanshan Temple and Cultural Tourism Zone
+  alias: [Nanshan Temple, South Mountain Temple, 南山寺, 南山文化旅游区, Nanshan Cultural Tourism Zone, Nanshan Buddhism Cultural Zone]
+  shape: area
+  outline: {osm: way/1300132266}
+  location: {lat: 18.30434, lon: 109.20616}
+  placed_in: China > Hainan > Sanya
+  construction:
+    - {until: "1998-04-12", source: "https://www.travelchinaguide.com/attraction/hainan/sanya/nanshan-temple.htm", note: "the temple, in the manner of the Tang"}
+    - {from: "2009-10-29", until: "", source: "https://www.chinanews.com.cn/cul/news/2009/10-29/1938308.shtml", note: "the pagoda of Prabhutaratna west of the temple, of seven storeys and 68 m; it was to be ready in 2011, and a guide of 2027 names it among the sights (https://www.chinadiscovery.com/hainan/sanya/nanshan-temple.html)"}
+  stood: {from: "1998-04-12", source: "https://www.travelchinaguide.com/attraction/hainan/sanya/nanshan-temple.htm"}
+  access: {value: open, source: "http://www.hq.xinhuanet.com/20260702/d314ab9c85fc4d12aba28cfac874cc59/c.html", note: "page of 2 July 2026: 108 yuan (CNY), the sightseeing train 30. By Travel China Guide, 8 August 2025: 08:00-17:30, 129 yuan from October to April and 108 from May to September, half for a child of 1.2 to 1.4 m, free below. The statue at sea and the gold-and-jade Guanyin cost 25 and 20 more (https://www.chinadiscovery.com/hainan/sanya/nanshan-temple.html). In the temple one does not step on the threshold; no page read has a rule of dress"}
+  visible: something
+  address: "Nanshan Village, Yazhou District, Sanya"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nanshan_Temple_(Sanya)"
+  picture: {value: "三亚南山寺 - panoramio (1).jpg", note: "in 2015"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://en.wikipedia.org/wiki/Nanshan_Temple_(Sanya)"
+  - "https://zh.wikipedia.org/wiki/南山寺_(三亚)"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/nanshan-temple.htm"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/nanshan-cultural-tourism-zone/"
+  - "https://www.chinadiscovery.com/hainan/sanya/nanshan-temple.html"
+  - "https://www.chinanews.com.cn/cul/news/2009/10-29/1938308.shtml"
+  - "http://www.hq.xinhuanet.com/20260702/d314ab9c85fc4d12aba28cfac874cc59/c.html"
+  - "https://www.hi.chinanews.com.cn/hnnew/2026-07-03/742409.html"
+  - "http://hq.news.cn/20260613/feff324be25c4245aa03d298a5e504b9/c.html"
+  - "https://hain.chinadaily.com.cn/a/202602/18/WS69957915a310942cc499ffeb.html"
+  - "https://www.hainan.gov.cn/hainan/sxian/201504/9a30e947b54b421eae31b1501424ddfb.shtml"
+unmodelled: []
+notes: |
+  A Buddhist temple of the 1990s on a slope above the sea, about 40 km west of the city, and the large park round it, which takes one ticket for both. Zhao Puchu, head of China's Buddhist association, chose the place. It was finished for the two thousandth year of Buddhism in China.
+  One goes in by the Renwang Gate with its two guardians, on to the Doushuai hall with the Buddha to come and the Four Heavenly Kings, and then to the Golden Hall with three Buddhas. The terrace in front looks over the sea to the 108 m Guanyin. That statue, about 2 km from the temple and with the largest crowds, and the gold-and-jade Guanyin have files of their own.
+  The vegetarian kitchen is known; the buffet is at the Yuanqi house. The park has a longevity valley of 2,300 m and a set of 33 statues of Guanyin.
+  At the lunar New Year the bell is struck 108 times and the park stays open through the night, as on 16 February 2026. Guanyin's own days come in the 2nd, 6th and 9th lunar months, with prayers.
+  Special terms of 2026: those who sat that year's school-leaving exams came in free from 15 June to 31 August, and residents of Hainan had the train and a bowl of noodles with their ticket from July to September.
+  The English article, after a former analyst of an Australian institute, says that the temple is owned and run by two front groups of a Chinese state security bureau. Wikivoyage's "built in 1988" is a slip, and its winter price of 145 yuan is undated. The address http://www.synss.com/ has been marked dead there since November 2026 and was not opened.

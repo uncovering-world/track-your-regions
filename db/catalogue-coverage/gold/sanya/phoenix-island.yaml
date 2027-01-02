@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: phoenix-island
+ids: {wikidata: Q7186912}
+statements:
+  name: Phoenix Island
+  alias: [凤凰岛, 鳳凰島, Fenghuang Island, Fenghuang Dao, Phoenix Islet]
+  shape: area
+  outline: {osm: way/89355728}
+  location: {lat: 18.24167, lon: 109.48889}
+  placed_in: China > Hainan > Sanya
+  within: {value: sanya-bay, source: "https://en.wikipedia.org/wiki/Sanya_Bay"}
+  construction:
+    - {from: "2008", until: "201X", source: "https://ru.wikipedia.org/wiki/Феникс_(остров)", note: "the island filled in on a reef and its towers, to be ready in 2014; by the Spanish article the first stage was largely done in the first half of the 2010s"}
+    - {from: "2014-04", until: "2016", source: "https://www.thepaper.cn/newsDetail_forward_24446899", note: "the second island, to the west; taken down again from 2 July 2021 to 19 March 2022"}
+  maker:
+    - {value: Leisure Quest International, role: designer, source: "https://en.wikipedia.org/wiki/Phoenix_Island", note: "the concept and the master plan"}
+    - {value: MAD Architects, role: architect, source: "https://en.wikipedia.org/wiki/Phoenix_Island", note: "won the contract in 2007; the studio of Ma Yansong (https://es.wikipedia.org/wiki/Isla_Fénix)"}
+  use:
+    - {value: tourist and residential complex, from: "201X", source: "https://es.wikipedia.org/wiki/Isla_Fénix", note: "opened by steps, with hotels, flats and shops"}
+    - {value: cruise port, source: "https://www.thepaper.cn/newsDetail_forward_34779478", note: "a ship berthed there on 24 December 2026"}
+  stood: {from: "201X", source: "https://es.wikipedia.org/wiki/Isla_Fénix", note: "the first stage; the towers stand in a photograph of 2012"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Phoenix_Island"
+  picture: {value: "Phoenix Island, Sanya Bay - 02.jpg", note: "the towers with a cruise ship, in 2012"}
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Phoenix_Island"
+  - "https://zh.wikipedia.org/wiki/凤凰岛"
+  - "https://es.wikipedia.org/wiki/Isla_Fénix"
+  - "https://fr.wikipedia.org/wiki/Île_Phénix"
+  - "https://ru.wikipedia.org/wiki/Феникс_(остров)"
+  - "https://en.wikipedia.org/wiki/Sanya_Bay"
+  - "https://www.thepaper.cn/newsDetail_forward_24446899"
+  - "https://www.thepaper.cn/newsDetail_forward_34779478"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/bay.htm"
+unmodelled: []
+notes: |
+  Five curved towers of 28 storeys, like sails, on an island made by hand in Sanya Bay and tied to the town by a bridge of about 395 m. The island is about 1,250 m long and 350 wide, and has 36.5 hectares by the Chinese article and the press, 39.4 by the English one. It has flats, hotels and the pier for cruise ships.
+  A second island of 49.41 hectares was filled in to the west by 2016. Inspectors of the central government found that the works had changed the currents, worn away the beaches of Sanya Bay and harmed the coral, and it was pulled down in 262 days. Part of the rubble went back to the beaches as sand.
+  The Olympic torch began its way through China here on 4 May 2008, the year the Russian article gives for the start of the filling.
+  Cruise ships do call: the Nautica came for the first time on 24 December 2026. A new cruise port with one larger berth was being built in the city, to be ready in the first half of 2027. Whether a visitor without a booking is let over the bridge no page read says, so no access is written.

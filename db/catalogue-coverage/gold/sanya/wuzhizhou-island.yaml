@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wuzhizhou-island
+ids: {wikidata: Q8039419}
+statements:
+  name: Wuzhizhou Island
+  alias: [蜈支洲岛, Guqizhou Island, Lovers' Island]
+  shape: area
+  outline: {osm: relation/11567453}
+  location: {lat: 18.3115, lon: 109.762}
+  placed_in: China > Hainan > Sanya
+  within: {value: haitang-bay, source: "https://en.wikipedia.org/wiki/Wuzhizhou_Island"}
+  use:
+    - {value: holiday island, from: "199X", source: "https://www.travelchinaguide.com/attraction/hainan/sanya/wuzhizhou-island.htm"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Sanya", note: "as of 8 December 2026: 133 yuan (CNY) with the boat, 68 for people of 60 to 69 and children of 1.2 to 1.5 m, free below 1.2 m; 08:00-19:00, no entry after 16:00, last boat back 17:30. People over 70, pregnant women, people with a heart condition and people who walk with difficulty are not taken over. Travel China Guide, August 2025, has 144 from May to September and 136 from October to April"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wuzhizhou_Island"
+  picture: {value: "Wuzhizhou Island - 01.jpg", note: "in 2012"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wuzhizhou_Island"
+  - "https://es.wikipedia.org/wiki/Isla_Wuzhizhou"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/wuzhizhou-island.htm"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/haitang-bay.htm"
+  - "https://www.chinadiscovery.com/hainan/sanya/wuzhizhou-island.html"
+  - "https://www.chinahighlights.com/sanya/"
+  - "https://hain.chinadaily.com.cn/a/202601/02/WS695765baa310942cc4999d64.html"
+  - "https://www.chinanews.com.cn/sh/2026/11-06/10727243.shtml"
+  - "https://www.chinanews.com.cn/sh/2026/09-14/10695919.shtml"
+  - "https://www.thepaper.cn/newsDetail_forward_33982605"
+  - "https://www.thepaper.cn/newsDetail_forward_34439230"
+unmodelled: []
+notes: |
+  The diving island of Sanya: 1.48 square kilometres, 5.7 km round, in the shape of a butterfly or a heart, about 30 km north-east of the city. The wharf is at Houhai and the crossing takes about 15 minutes. Hills of up to 79.9 m stand in the east and the south; the beach for bathing lies to the left of the winter pier.
+  The boats stop when the sea is rough. On 9 November 2026 no tickets were sold after 10:00 and the last boat back left at 12:00, and all trips by sea were called off from 22:00 on 13 September 2026 for a storm.
+  On a busy day it is crowded: more than 10,000 people came on 1 January 2026, and over three million come in a year. Wikivoyage finds the water less clear and the fish fewer than they were.
+  The reefs are being mended. Since 2010 more than 70,000 corals have been planted, and the live coral has risen from under 15 per cent to 37.08 by China News of November 2026. Visitors can plant one themselves. Some 500 fishermen have become divers and guides.
+  Under the Qing a temple to Cang Jie, who by legend made the characters, was built here, and after the dynasty fell the villagers rebuilt it for Mazu. By the English article a Taoist priest, Wu Huacun, lived here to make the elixir of life. Sunrise Rock has a file of its own.

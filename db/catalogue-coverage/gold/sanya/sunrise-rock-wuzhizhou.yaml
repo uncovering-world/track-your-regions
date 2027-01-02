@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sunrise-rock-wuzhizhou
+statements:
+  name: Sunrise Rock
+  alias: [观日岩, Guanri Rock, Guanri Cliff, View Rock]
+  shape: point
+  location: {value: {lat: 18.30984, lon: 109.76649}, source: "https://www.openstreetmap.org/node/8099602566"}
+  placed_in: China > Hainan > Sanya
+  part_of: {value: wuzhizhou-island, role: feature, source: "https://en.wikivoyage.org/wiki/Sanya", note: "on the cliff in the south-east of the island"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Sanya", note: "as of 8 December 2026, with the island's ticket; the island's sightseeing bus stops here (https://www.chinadiscovery.com/hainan/sanya/wuzhizhou-island.html, guide of 2027)"}
+  visible: something
+  picture: {rule: "the rock on its cliff, with the sea below", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  viewpoints: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.chinadiscovery.com/hainan/sanya/wuzhizhou-island.html"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/wuzhizhou-island.htm"
+  - "https://www.chinahighlights.com/sanya/"
+  - "https://www.openstreetmap.org/node/8099602566"
+unmodelled: []
+notes: |
+  The place on Wuzhizhou from which one sees the whole island and the open sea, and the sun come up out of it. The rock is said to look like a seated stone Buddha facing the water, or like a great turtle crawling to it; the boulders below are shown as the turtle.
+  In wind the waves break more than ten metres high here. Another spot on the same south-east cliff, the Ocean Star, has the stair up to the Wish Pavilion, which also looks over the whole island.
+  Who wants the sunrise sleeps on the island: the first boat comes over in the morning, at 08:00 or 08:30 by the guides.

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: clearwater-bay
+statements:
+  name: Clearwater Bay
+  alias: [清水湾, Qingshui Bay, Qingshuiwan, Clear Water Bay]
+  shape: area
+  location: {value: {lat: 18.39201, lon: 109.87799}, source: "https://www.openstreetmap.org/node/12361359880"}
+  placed_in: {value: China > Hainan > Lingshui, source: "https://en.wikivoyage.org/wiki/Lingshui"}
+  length_km: {value: 12, source: "https://en.wikivoyage.org/wiki/Lingshui"}
+  access: {value: open, source: "https://www.thepaper.cn/newsDetail_forward_34624750", note: "page of 4 December 2026; free (https://en.wikivoyage.org/wiki/Lingshui, July 2020)"}
+  visible: something
+  picture: {rule: "the white beach of Clearwater Bay in Lingshui with its lighthouse", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Lingshui"
+  - "https://www.chinahighlights.com/sanya/"
+  - "https://www.thepaper.cn/newsDetail_forward_34624750"
+  - "https://www.chinanews.com.cn/sh/2026/02-26/10576752.shtml"
+  - "https://m.thepaper.cn/newsDetail_forward_24768976"
+  - "https://www.openstreetmap.org/node/12361359880"
+unmodelled: []
+notes: |
+  Twelve kilometres of white sand in Lingshui County, from Yingzhou to Xincun, about 80 minutes by car from Sanya. The sand is fine and rustles under the foot. A lighthouse on the shore is what people photograph, and shrimpers still work the shallows.
+  Swimming was prohibited because of the waves in July 2020 (Wikivoyage), and the bay is among the beaches with a high risk of rip currents (September 2023). A page of December 2026 offers water sports there.
+  Behind the beach are mostly flats and a few hotels, so it is quiet beside Sanya's own bays.

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: golden-jade-guanyin
+ids: {wikidata: Q131910587}
+statements:
+  name: Golden Jade Guanyin
+  alias: [金玉观音, 金玉观世音, 南山金玉观音, Gold and Jade Guanyin Bodhisattva Statue]
+  held_at: {value: nanshan-temple, source: "https://www.chinadiscovery.com/hainan/sanya/nanshan-temple.html", note: "in a pavilion of its own in the park; 20 yuan (CNY) on top of the park's ticket"}
+  iconic: true
+  work_type: statue
+  made: {until: "1997-06-28", source: "https://zh.wikipedia.org/wiki/金玉观世音", note: "the day the infobox gives for its completion"}
+  depicts: [Q11361835]
+  wikipedia_url: "https://zh.wikipedia.org/wiki/金玉观世音"
+  picture: {value: "World's Largest Gold & Jade Buddha, Nanshan Guanyin Park (10098528223).jpg", note: "in 2008"}
+kinds:
+  notable-works: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/金玉观世音"
+  - "https://en.wikipedia.org/wiki/Nanshan_Temple_(Sanya)"
+  - "https://www.chinadiscovery.com/hainan/sanya/nanshan-temple.html"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/nanshan-temple.htm"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/nanshan-cultural-tourism-zone/"
+unmodelled: []
+notes: |
+  Guanyin with one face and eight arms, each hand with its own sign or object: a white lotus, a vajra, the lasso she saves with, an arrow, a vase. The statue is 3.8 m high, of gold set with jade, diamonds, rubies, sapphires, emeralds, coral, turquoise and pearls.
+  By China Discovery it took more than 100 kg of gold, over 120 carats of South African diamonds and 100 kg of jade, and holds "the relic of Sakyamuni"; Travel China Guide has 100 kg of gold and silver together, 120 carats and two Buddhist relics. Its worth is put at 192 million yuan.
+  It was recognised as the largest Buddhist statue of gold and jade on 27 November 1998 and entered in the Guinness book of 1999. No page read names who made it. It is another statue than the white Guanyin at sea, which has a file of its own.

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: guanyin-of-nanshan
+ids: {wikidata: Q2976528}
+statements:
+  name: Guanyin of Nanshan
+  alias: [Guanyin of the South Sea, Guan Yin of the South Sea of Sanya, 南山海上观音, 南山海上观音圣像, 南海观音]
+  shape: point
+  location: {lat: 18.29222, lon: 109.20833}
+  placed_in: China > Hainan > Sanya
+  part_of: {value: nanshan-temple, role: feature, source: "https://www.chinadiscovery.com/hainan/sanya/nanshan-temple.html", note: "inside the park's gate, on an islet of its own"}
+  construction:
+    - {from: "1999-10-27", until: "2005-04-15", source: "https://zh.wikipedia.org/wiki/南山海上观音圣像", note: "begun on that day; finished on 15 April 2005 by http://www.chinanews.com.cn/news/2005/2005-04-24/26/566644.shtml"}
+  maker:
+    - {value: Shanghai Xiandai Architectural Design Group, role: designer, source: "https://zh.wikipedia.org/wiki/南山海上观音圣像", note: "上海现代设计集团, of the park round the statue"}
+    - {value: China Gezhouba Group First Engineering, role: builder, source: "https://zh.wikipedia.org/wiki/南山海上观音圣像", note: "葛洲坝集团第一工程有限公司, of the groundworks, 基础设施"}
+    - {value: Shanghai Yuandong International Bridge, role: builder, source: "https://zh.wikipedia.org/wiki/南山海上观音圣像", note: "上海远东国际桥梁有限公司, of the groundworks with the firm before"}
+    - {value: Aerosun Corporation, role: builder, source: "https://zh.wikipedia.org/wiki/南山海上观音圣像", note: "航天晨光股份有限公司, of the statue itself"}
+  stood: {from: "2005-04-15", source: "http://www.chinanews.com.cn/news/2005/2005-04-24/26/566644.shtml"}
+  dedicated_to: [Q715162]
+  depicts: [Q715162]
+  access: {value: open, source: "https://www.chinadiscovery.com/hainan/sanya/nanshan-temple.html", note: "guide of 2027: 25 yuan (CNY) on top of the park's ticket of 108; the park was open in July 2026 (http://www.hq.xinhuanet.com/20260702/d314ab9c85fc4d12aba28cfac874cc59/c.html)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Guanyin_of_Nanshan"
+  picture: {value: "Guanyin of the South Sea of Sanya 1.jpg", note: "in 2017"}
+kinds:
+  monuments-and-memorials: {type: monument}
+  public-art: {type: religious-statue}
+sources:
+  - "https://en.wikipedia.org/wiki/Guanyin_of_Nanshan"
+  - "https://zh.wikipedia.org/wiki/南山海上观音圣像"
+  - "https://en.wikipedia.org/wiki/Nanshan_Temple_(Sanya)"
+  - "https://de.wikipedia.org/wiki/Guanyin-Statue_von_Nanshan"
+  - "https://es.wikipedia.org/wiki/Guanyin_de_Nanshan"
+  - "https://fr.wikipedia.org/wiki/Guanyin,_déesse_marine_de_la_Miséricorde"
+  - "https://ru.wikipedia.org/wiki/Статуя_Гуаньинь_(Наньшань)"
+  - "http://www.chinanews.com.cn/news/2005/2005-04-24/26/566644.shtml"
+  - "https://www.chinadiscovery.com/hainan/sanya/nanshan-temple.html"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/nanshan-temple.htm"
+  - "http://www.hq.xinhuanet.com/20260702/d314ab9c85fc4d12aba28cfac874cc59/c.html"
+  - "https://www.hainan.gov.cn/hainan/sxian/201504/9a30e947b54b421eae31b1501424ddfb.shtml"
+unmodelled: []
+notes: |
+  A white Guanyin 108 m high, standing in the sea on an islet tied to the shore by a bridge of 280 m. The figure is 78 m and the base 30. She has three faces: the one to the land holds a sutra, the other two, over the sea, a string of beads and a lotus. In the base is a hall, Yuantong, of 15,000 square metres.
+  She was consecrated on 24 April 2005 by 108 monks from both sides of the Taiwan Strait, Hong Kong and Macau, before tens of thousands of pilgrims; the German article has the 14th. Zhao Puchu, who headed China's Buddhists, approved the model and wrote the name. The state office for religion and the province put it up together, and it cost 800 million yuan.
+  The pages do not agree on what she is made of: a titanium alloy (China Discovery), steel (the English article on the temple), copper (Travel China Guide).
+  The English and the Spanish article repeat a former analyst's claim that the temple and the statue belong to front groups of a state security bureau in Shanghai.

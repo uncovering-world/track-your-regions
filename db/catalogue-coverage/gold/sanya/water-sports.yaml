@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: water-sports
+statements:
+  name: Parasailing, jet-skiing and other water sports at Sanya
+  alias: [拖曳伞, 海上摩托, 摩托艇]
+  shape: none
+  is_class: true
+  placed_in: {value: China > Hainan > Sanya, source: "https://m.thepaper.cn/newsDetail_forward_31990516"}
+  held_at:
+    - {value: west-island, source: "https://m.thepaper.cn/newsDetail_forward_32636209", note: "parasails, motorboats, flyboards"}
+    - {value: wuzhizhou-island, source: "https://www.chinanews.com.cn/sh/2026/11-06/10727243.shtml", note: "more than thirty kinds"}
+    - {value: sanya-bay, source: "https://m.thepaper.cn/newsDetail_forward_32636209", note: "more than twenty kinds, in a park on the beach"}
+    - {value: dadonghai, source: "https://m.thepaper.cn/newsDetail_forward_32636209"}
+    - {value: yalong-bay, source: "https://m.thepaper.cn/newsDetail_forward_32636209"}
+    - {value: houhai, source: "https://www.chinanews.com.cn/ty/2026/04-25/10610613.shtml"}
+    - {value: tianya-haijiao, source: "https://www.thepaper.cn/newsDetail_forward_34616411"}
+    - {value: dongtian-park, source: "https://m.thepaper.cn/newsDetail_forward_32636209", note: "at its Xiaoyue Bay"}
+    - {value: boundary-island, source: "https://www.travelchinaguide.com/attraction/hainan/sanya/boundary-island.htm"}
+  access: {value: open, source: "https://m.thepaper.cn/newsDetail_forward_32636209", note: "page of 20 February 2026. Prices by one island, Boundary Island, in August 2025: a parasail 280 yuan (CNY), a motorboat 170, a banana boat 100 a head with at least three (https://www.travelchinaguide.com/attraction/hainan/sanya/boundary-island.htm)"}
+  picture: {value: "Coast of Lingshui.jpg", note: "a jet ski off Boundary Island, in 2016"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://m.thepaper.cn/newsDetail_forward_32636209"
+  - "https://m.thepaper.cn/newsDetail_forward_31990516"
+  - "https://www.thepaper.cn/newsDetail_forward_34616411"
+  - "https://www.chinanews.com.cn/sh/2026/11-06/10727243.shtml"
+  - "https://www.chinanews.com.cn/ty/2026/04-25/10610613.shtml"
+  - "https://www.chinanews.com.cn/sh/2026/09-14/10695919.shtml"
+  - "https://hain.chinadaily.com.cn/a/202601/02/WS695765baa310942cc4999d64.html"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/boundary-island.htm"
+  - "https://en.wikivoyage.org/wiki/Lingshui"
+unmodelled:
+  - fact: "In November 2025 the city listed 248 firms for water sports along its shore"
+    class: one-of-many-places
+    missing: "an open set of operators and beaches; held_at would have to state it whole"
+notes: |
+  What is sold on the beaches of Sanya: a parasail behind a boat, a jet ski, banana boats, flyboards, wakesurfing and paddle boards. One pays by the ride or buys a set of them; on Wuzhizhou a set with the boat over was 748 yuan (CNY) when booked ahead in January 2026.
+  The city has published which firms may work, with their craft and their waters: in November 2025 there were 45 in Haitang, 63 in Jiyang, 70 in Tianya and 3 in Yazhou. These make 181, not the 248 the same page gives for the whole city; it does not say why.
+  When a storm comes the city stops them all, as from 22:00 on 13 September 2026.

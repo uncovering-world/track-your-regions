@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yazhou-ancient-city
+ids: {wikidata: Q11054134}
+statements:
+  name: Yazhou Ancient City
+  alias: [Yacheng, Yacheng Town, Yazhou, 崖州古城, 崖城, 崖城镇, 崖州故城]
+  shape: area
+  location: {value: {lat: 18.37305, lon: 109.16179}, source: "https://en.wikivoyage.org/wiki/Sanya", note: "the Confucian academy's, right behind the south gate. Wikidata's point, of the former township, lies about 450 m to the north-east"}
+  placed_in: China > Hainan > Sanya
+  construction:
+    - {from: "1198", source: "https://www.hainan.gov.cn/hainan/lsyg/202605/d328683c12b84158998adbd1cdc98608.shtml", note: "the brick wall, in the place of a wooden stockade; the parapets followed a year later"}
+    - {from: "1384", source: "https://www.hainan.gov.cn/hainan/lsyg/202605/d328683c12b84158998adbd1cdc98608.shtml", note: "the town carried out to the west and the north, with a moat"}
+    - {from: "1927~", source: "https://www.hi.chinanews.com.cn/hnnew/2024-04-23/702783.html", note: "the arcaded shophouses outside the east gate, after the flood of October 1927; another page has the street begun at the end of the Qing (https://www.thepaper.cn/newsDetail_forward_2966666)"}
+    - {from: "2016", until: "2017", source: "https://www.hainan.gov.cn/hainan/lsyg/202605/d328683c12b84158998adbd1cdc98608.shtml", note: "Wenming Gate and the wall beside it put up again in the old manner, with the two-storey pavilion Zunjing Ge on top (https://www.hi.chinanews.com.cn/hnnew/2024-04-23/702783.html)"}
+  use:
+    - {value: prefecture seat, until: "1912", source: "https://zh.wikipedia.org/wiki/三亚市", note: "of Yazhou, until the prefecture was made Ya County; seat of its government under every dynasty by https://www.hainan.gov.cn/hainan/lsyg/202605/d328683c12b84158998adbd1cdc98608.shtml"}
+    - {value: county seat, from: "1912", until: "1958", source: "https://zh.wikipedia.org/wiki/三亚市", note: "of Ya County, until its government moved to Sanya"}
+  access: {value: open, source: "https://www.chinanews.com.cn/cul/2026/11-05/10726952.shtml", note: "page of 5 November 2026: visitors walk in by the gate to the lanes and the academy. The academy's hours are only on an older page: 09:00-17:00, closed on Sundays, free, in August 2020 (https://en.wikivoyage.org/wiki/Sanya)"}
+  visible: something
+  picture: {rule: "Wenming Gate with the pavilion on it, or the arcaded street", note: "no picture of the town was found on Commons in January 2027"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/崖州区"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/崖州区"
+  - "https://zh.wikipedia.org/wiki/三亚市"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.hainan.gov.cn/hainan/lsyg/202605/d328683c12b84158998adbd1cdc98608.shtml"
+  - "https://www.hainan.gov.cn/hainan/lsyg/202405/fc8df63403004c48bbc98627d5bd65f6.shtml"
+  - "https://www.hi.chinanews.com.cn/hnnew/2024-04-23/702783.html"
+  - "https://www.chinanews.com.cn/cul/2026/11-05/10726952.shtml"
+  - "https://www.xinhuanet.com/culture/20260427/f43e68ca00e9454e9171cf225b353b8e/c.html"
+  - "http://hq.news.cn/20231202/66c00b6768ae477c9e17baeb7c3856ad/c.html"
+  - "https://www.thepaper.cn/newsDetail_forward_2966666"
+  - "https://m.thepaper.cn/newsDetail_forward_1706871"
+unmodelled:
+  - fact: "Hu Quan, an official who stood for resisting the Jin, lived here in exile for eight years"
+    class: person-tie
+    missing: "a person's stay at a place, with its years"
+  - fact: "Huang Daopo learned the Li people's way of working cotton here and took it home to Songjiang"
+    class: person-tie
+    missing: "a person's work at a place"
+notes: |
+  The old seat of the south of Hainan, in Yazhou District about 46 km west of the centre of Sanya: one gate, a Confucian academy behind it, lanes with old houses, and a street of arcaded shops. The walk most visitors take is about 600 m, from Paifang Street by Zhong Street to the arcades.
+  The wall ran for about 2,270 m by two pages and about 1,640 m by a third, which sets it against the old chronicle. The east and the west gate were pulled down in about 1920 for a road, the north tower in 1928. Only Wenming Gate, in the south, is left, with a broken stretch of wall in the north. The platform of the gate is old; the pavilion on it is of 2017, when the wall on either side was done up too. The gate had been repaired once before, in 1993.
+  Three dates are given for that gate: 1198, with the wall (China News, November 2026); 1813 (a city page of 2019); and the years after the academy was moved in 1823, when the south gate was shifted to stand on its axis (Hainan's government, May 2024). The last rests on the older gate found in a dig in 2011.
+  The academy, Yacheng Xuegong, is called the southernmost temple of Confucius in China. It goes back to 1044 by two pages (Wikivoyage has 1054), was moved to this place in 1823, finished the year after and repaired in 1872. In 1950 little more than the main hall and its gate stood; the rest of the group was put in order again after Hainan became a province. It is a national monument since 2013, and the old town one of the province since 2009. A rite for Confucius is held there every year.
+  Baoping, a village to the west, keeps rows of Ming and Qing houses; one, the Zhang family's, is open as its history house. The township of Yacheng was dissolved in 2014, when Yazhou District was formed; since 26 October 2026 a subdistrict has the name again. Wikivoyage finds the district "incredibly touristy" as of 2026.

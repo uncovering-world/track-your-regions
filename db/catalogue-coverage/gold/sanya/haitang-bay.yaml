@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: haitang-bay
+ids: {wikidata: Q5639669}
+statements:
+  name: Haitang Bay
+  alias: [海棠湾, 海棠灣, Haitang Wan]
+  shape: area
+  location: {lat: 18.30923, lon: 109.73608}
+  placed_in:
+    - {value: China > Hainan > Sanya, source: "https://en.wikipedia.org/wiki/Haitang_Bay"}
+    - {value: China > Hainan > Lingshui, source: "https://en.wikipedia.org/wiki/Haitang_Bay", note: "its north end, by the town of Yingzhou"}
+  access: {value: open, source: "https://www.travelchinaguide.com/cityguides/hainan/beaches-in-sanya.htm", note: "page of 8 August 2025: free, day and night"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Haitang_Bay"
+  picture: {value: "Haitang Bay in Sanya.jpg", note: "in 2021"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Haitang_Bay"
+  - "https://zh.wikipedia.org/wiki/海棠湾"
+  - "https://es.wikipedia.org/wiki/Bahía_de_Haitang"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/haitang-bay.htm"
+  - "https://www.travelchinaguide.com/cityguides/hainan/beaches-in-sanya.htm"
+  - "https://www.chinahighlights.com/sanya/"
+  - "https://www.chinanews.com.cn/cj/2026/11-06/10727568.shtml"
+  - "https://www.thepaper.cn/newsDetail_forward_34490077"
+unmodelled:
+  - fact: "Stretches of the beach are closed to swimmers, with warning signs and patrols, for their rip currents (November 2026)"
+    class: part-state
+    missing: "the state of a part of a place: where on a beach one may bathe"
+notes: |
+  The bay of the big new hotels, 28 km north-east of the centre and the last of Sanya's bays to be built up: more than thirty of them by November 2026, with the duty-free city and the Atlantis water park behind the sand.
+  It is a beach to look at and walk on more than to swim from. The waves are large, and on 14 November 2026 a man who had gone in where it is forbidden was carried out by a rip current and had to be rescued.
+  The shore is 42.8 km long by the articles in English, Chinese and Spanish, and 19 by Travel China Guide. Wuzhizhou Island lies in the south of it, and the surfers' village of Houhai is on its shore; both have files of their own.

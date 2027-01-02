@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yalong-bay
+ids: {wikidata: Q8047513}
+statements:
+  name: Yalong Bay
+  alias: [亚龙湾, Yalong Wan, Asian Dragon Bay, Yalong Bay National Resort, 亚龙湾国家旅游度假区]
+  shape: area
+  outline: {osm: way/462460504}
+  location: {lat: 18.21083, lon: 109.65444}
+  placed_in: China > Hainan > Sanya
+  use:
+    - {value: national tourist resort, from: "1992", source: "https://www.travelchinaguide.com/attraction/hainan/sanya/yalongwan.htm", note: "by leave of the State Council"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/hainan/sanya/yalongwan.htm", note: "page of 8 August 2025: the beach is free all day. In May 2016 hotels had roped parts of it off; by 10 June 2016 the city had opened all of it again (https://www.chinanews.com.cn/m/sh/2016/06-10/7900081.shtml)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yalong_Bay"
+  picture: {value: "亚龙湾 (33491920734).jpg", note: "small sailing boats on the sand, in 2009"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Yalong_Bay"
+  - "https://zh.wikipedia.org/wiki/亚龙湾"
+  - "https://fr.wikipedia.org/wiki/Baie_de_Yalong"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/yalongwan.htm"
+  - "https://www.travelchinaguide.com/cityguides/hainan/beaches-in-sanya.htm"
+  - "https://www.chinahighlights.com/sanya/"
+  - "https://www.chinanews.com.cn/m/sh/2016/06-10/7900081.shtml"
+  - "https://m.thepaper.cn/newsDetail_forward_31990516"
+  - "https://m.thepaper.cn/newsDetail_forward_24768976"
+  - "https://m.thepaper.cn/newsDetail_forward_32636209"
+  - "https://www.thepaper.cn/newsDetail_forward_34616411"
+  - "https://www.thepaper.cn/newsDetail_forward_34439230"
+unmodelled:
+  - fact: "The city's list of November 2025 names seven public bathing places, at Yalong Bay, Queen's Bay and Dadonghai; outside them the bay has stretches marked for rip currents"
+    class: part-state
+    missing: "the state of a part of a place: where on a beach one may bathe"
+notes: |
+  A crescent of pale sand 7.5 km long, in the south-east of Sanya, lined with large hotels. China Highlights finds its sand the softest and its sea the cleanest of Sanya's beaches. The guides do not agree how far it is from the centre: 10 km by the Chinese article, about 25 by Travel China Guide.
+  Coral grows in the bay, which is part of the national reserve of Sanya's reefs. Diving, snorkelling, parasailing, banana boats and motorboats are sold on the beach. An island, Yezhu, stands in the middle of it. Jinmu Cape and Yalong Cape are good for rock climbing (the Chinese article).
+  It is among the beaches with a high risk of rip currents (a list of September 2023).
+  In the square of the seashore park by the beach stands a totem pole of about 27 m, and by it a hall of shells. The Undersea World on the beach stopped its trips on 9 November 2026 for the waves. The forest park on the hill, the valley of butterflies and the rose valley have files of their own.
