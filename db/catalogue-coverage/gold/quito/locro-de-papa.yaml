@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: locro-de-papa
+statements:
+  name: Locro de papa
+  alias: [Locro de papas, Locro quiteño]
+  shape: none
+  placed_in: {value: Ecuador, source: "https://primicias.ec/noticias/el-chat/locro-papa-quito-concurso", note: "a soup of the highlands"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Locro"
+  picture: "Locro de papa.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://primicias.ec/noticias/el-chat/locro-papa-quito-concurso
+  - https://es.wikipedia.org/wiki/Locro
+  - https://es.wikipedia.org/wiki/Gastronomía_de_Ecuador
+  - https://ecuador.travel/en/what-to-eat/
+  - https://visitquito.ec/travel-to-quito/
+  - https://www.expreso.ec/buenavida/ranking-taste-atlas-2026-llapingacho-y-el-locro-de-papa-entre-los-mejores-del-mundo-272294.html
+unmodelled:
+  - fact: "Locro de papa is a soup of Ecuador's highlands that a traveller in Quito expects to find there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Ecuador it is not listed in Quito, and placing it in Quito would claim it as Quito's"
+  - fact: "Locro de papa is served all over Quito: 27 hotels, restaurants and small eating houses entered the city's contest for it in August 2023, and 15 won"
+    class: one-of-many-places
+    missing: "a dish sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A thick, creamy potato soup. The potato is the papa chola, which gives off its starch as it boils; onion, garlic, cumin and achiote go in, then milk and cheese. Fresh cheese and slices of avocado are laid on top, and sometimes a piece of pork skin.
+  Quito's tourist office traces it to before the Spaniards and the word to the Quichua lucru. The Spanish article on the country's food names it as the dish of Pichincha, Quito's province. In January 2026 Taste Atlas, a food site, had it 28th among the world's potato dishes.
+  Locro is also the name of a family of stews eaten along the Andes from Colombia to Argentina, many of them of squash and white maize; the article linked is on all of them and has a section on Ecuador. Yahuarlocro, another of Ecuador's, has the offal and the fried blood of sheep.
+  No Wikidata item of the potato soup was found: Q1819455 is the whole family.

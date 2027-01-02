@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: horse-riding-cotopaxi
+statements:
+  name: Horse riding in Cotopaxi National Park
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Ecuador > Cotopaxi, source: "https://es.wikipedia.org/wiki/Parque_nacional_Cotopaxi"}
+    - {value: Ecuador > Pichincha, source: "https://es.wikipedia.org/wiki/Parque_nacional_Cotopaxi", note: "the park lies in both provinces, and in Napo"}
+  held_at: {value: cotopaxi-national-park, source: "https://www.andeantrails.co.uk/tour/cotopaxi-horse-riding-tour/"}
+  access: {value: open, source: "https://www.andeantrails.co.uk/tour/cotopaxi-horse-riding-tour/", note: "by booking, with a guide: three days from 885 dollars (USD), on a page changed in November 2026. A full day from Quito to a farm at 3,600 m is 193 dollars (https://www.adventure-life.com/south-america/ecuador/tours/4383/horseback-riding-full-day-tour, read in January 2027)"}
+  picture: {rule: "Riders on the high grassland below the cone of Cotopaxi", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://www.andeantrails.co.uk/tour/cotopaxi-horse-riding-tour/
+  - https://www.adventure-life.com/south-america/ecuador/tours/4383/horseback-riding-full-day-tour
+  - https://es.wikipedia.org/wiki/Parque_nacional_Cotopaxi
+unmodelled: []
+notes: |
+  Rides over the páramo, the high grassland at the foot of the volcano, from working farms. Chagras, the local horsemen, ride along.
+  The longer ride goes into the park past a shallow lake and an Inca fort on a hill, with herds of wild horses on the way. It asks for riders who can canter, and can be made easier for beginners. The day's ride, about five hours after a short lesson, keeps to the farm's own paths on the slopes of Rumiñahui.
+  The Spanish article places the wild horses in the north and east of the park.

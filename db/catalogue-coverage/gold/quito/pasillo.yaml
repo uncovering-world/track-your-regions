@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pasillo
+ids: {wikidata: Q7142141}
+statements:
+  name: Pasillo
+  alias: [Pasillo ecuatoriano]
+  shape: none
+  placed_in:
+    - {value: Ecuador, source: "https://en.wikipedia.org/wiki/Pasillo", note: "where it is held to be the national music"}
+    - {value: Colombia, source: "https://es.wikipedia.org/wiki/Pasillo_(música)", note: "its home by this article"}
+    - {value: Panama, source: "https://es.wikipedia.org/wiki/Pasillo_(música)", note: "with a form of its own"}
+    - {value: Venezuela, source: "https://en.wikipedia.org/wiki/Pasillo", note: "in the mountains, to a lesser extent, and there called vals"}
+  held_at: {value: teatro-sucre, source: "https://www.primicias.ec/entretenimiento/musica/dia-pasillo-ecuatoriano-1octubre-metro-quito-festival-nuestra-musica-teatro-sucre-133874/", note: "a concert on the Day of the Pasillo, 1 October 2026, at 19:00 for 10 dollars (USD)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pasillo"
+  picture: {rule: "Singers and guitars playing a pasillo in Ecuador", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  intangible-heritage:
+    listed: {from: "2021-12-14", source: "https://www.extra.ec/noticia/farandula/dia-pasillo-ecuatoriano-homenajes-eventos-recordar-grandes-leyendas-163809.html", note: "UNESCO's Representative List of the Intangible Cultural Heritage of Humanity, put forward by Ecuador"}
+sources:
+  - https://en.wikipedia.org/wiki/Pasillo
+  - https://es.wikipedia.org/wiki/Pasillo_(música)
+  - https://fr.wikipedia.org/wiki/Pasillo
+  - https://it.wikipedia.org/wiki/Pasillo
+  - https://www.extra.ec/noticia/farandula/dia-pasillo-ecuatoriano-homenajes-eventos-recordar-grandes-leyendas-163809.html
+  - https://www.primicias.ec/entretenimiento/musica/dia-pasillo-ecuatoriano-1octubre-metro-quito-festival-nuestra-musica-teatro-sucre-133874/
+  - https://www.expreso.ec/quito/dia-pasillo-ecuatoriano-metro-quito-tendra-musica-vivo-1-octubre-297756.html
+  - https://www.expreso.ec/buenavida/entre-guitarras-voces-y-memoria-el-pasillo-toma-los-escenarios-de-quito-260205.html
+  - https://www.gob.ec/pr/tramites/ingreso-museos-presidencia-republica-0
+unmodelled:
+  - fact: "The pasillo is the music of all Ecuador that a traveller in Quito expects to hear there"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in it, it is not listed in Quito"
+  - fact: "Pasillos are played in Quito in several theatres and halls, in the Metro's stations on 1 October, and have a museum at García Moreno N2-04"
+    class: one-of-many-places
+    missing: "a custom held at many houses, of which held_at names only those with a file"
+  - fact: "The pasillo began in the wars of independence, at the beginning of the 19th century, and is told of in Ecuador from about 1822 or from the 1870s"
+    class: first-date
+    missing: "when a kind of music began; a custom has no field for its beginning"
+notes: |
+  A song in three-four time, grown out of the European waltz in the years of the wars of independence, at the beginning of the 19th century. Ecuador's is slow and sad, of lost love and longing, with guitar and requinto; Colombia's can be quick. The Ecuadorian writer Alejandro Andrade Coello had it come into Ecuador in the 1870s; the Spanish article has military bands bring it about 1822.
+  UNESCO listed it as Pasillo, song and poetry. The Day of the Pasillo is 1 October, by a decree of 1993, the birthday of its most famous singer, Julio Jaramillo of Guayaquil. Concerts go on all that month.
+  The Presidency's Museo del Pasillo in the old town is free, Monday to Friday from 9:00 to 16:00, with a place asked for beforehand (undated page, read in January 2027).
+  Venezuela has the same music under the name vals. It is told of in Costa Rica, Nicaragua, El Salvador and the north of Peru as well.

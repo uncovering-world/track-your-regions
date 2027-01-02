@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tubing-mindo
+statements:
+  name: Tubing on the Mindo river
+  alias: [Regata]
+  shape: none
+  is_class: true
+  placed_in: {value: Ecuador > Pichincha > Mindo, source: "https://www.eluniverso.com/deportes/otros-deportes/mindo-se-prepara-para-el-feriado-del-10-de-agosto-con-deportes-extremos-entre-cascadas-rios-y-naturaleza-nota/"}
+  held_at: {value: mindo, source: "https://www.eluniverso.com/deportes/otros-deportes/mindo-se-prepara-para-el-feriado-del-10-de-agosto-con-deportes-extremos-entre-cascadas-rios-y-naturaleza-nota/"}
+  access: {value: open, source: "https://www.eluniverso.com/deportes/otros-deportes/mindo-se-prepara-para-el-feriado-del-10-de-agosto-con-deportes-extremos-entre-cascadas-rios-y-naturaleza-nota/", note: "about 6 dollars (USD), with guide, gear and the ride to the river, on 5 August 2026. A tour firm's guide to Mindo, changed in December 2026, has 6 to 10 dollars"}
+  picture: {value: "TUBING.jpg", note: "on the Mindo river, in June 2017"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://www.eluniverso.com/deportes/otros-deportes/mindo-se-prepara-para-el-feriado-del-10-de-agosto-con-deportes-extremos-entre-cascadas-rios-y-naturaleza-nota/
+  - https://happygringo.com/blog/mindo-ecuador/
+  - https://www.civitatis.com/en/quito/mindo-river-tubing-activity
+  - https://www.primicias.ec/entretenimiento/mindo-turismo-choco-andino-pichincha-feriado-ecuador-gastronomia-deportes-hospedaje-129761/
+  - https://en.wikivoyage.org/wiki/Mindo
+unmodelled: []
+notes: |
+  A ride down the river through the cloud forest on a raft of five or six inner tubes tied together, with a guide. Mindo's agencies all sell it.
+  A newspaper of August 2026 gives about 3 km and close to an hour, the tour firm 20 to 45 minutes, by the water. By Wikivoyage, which has the name regata, the Río Blanco offers a faster ride of two hours.
+  A day trip from Quito with the ride in it leaves at 7:30, is back about 19:30 and costs from 118.43 euros (Civitatis, in January 2027).

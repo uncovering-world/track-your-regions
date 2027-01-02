@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mountain-biking-cotopaxi
+statements:
+  name: Mountain biking in Cotopaxi National Park
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Ecuador > Cotopaxi, source: "https://es.wikipedia.org/wiki/Parque_nacional_Cotopaxi"}
+    - {value: Ecuador > Pichincha, source: "https://es.wikipedia.org/wiki/Parque_nacional_Cotopaxi", note: "the park lies in both provinces, and in Napo"}
+  held_at:
+    - {value: cotopaxi-national-park, source: "https://www.expreso.ec/quito/ruta-en-bicicleta-por-el-cotopaxi-paseo-familiar-una-hora-de-quito-275083.html"}
+    - {value: limpiopungo, source: "https://happygringo.com/ecuador-tours/cotopaxi-biking-day-tour/", note: "the ride down ends by the lake"}
+  access: {value: open, source: "https://www.expreso.ec/quito/ruta-en-bicicleta-por-el-cotopaxi-paseo-familiar-una-hora-de-quito-275083.html", note: "on one's own in February 2026, after signing in at the park's south gate. A day's tour from Quito is 350 dollars (USD) for one, 200 each for two or more (https://happygringo.com/ecuador-tours/cotopaxi-biking-day-tour/, its prices of 2027)"}
+  picture: {rule: "Riders on a dirt road below the cone of Cotopaxi", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://www.expreso.ec/quito/ruta-en-bicicleta-por-el-cotopaxi-paseo-familiar-una-hora-de-quito-275083.html
+  - https://happygringo.com/ecuador-tours/cotopaxi-biking-day-tour/
+  - https://www.adventure-life.com/ecuador/tours/4382/cotopaxi-volcano-mountain-biking
+  - https://es.wikipedia.org/wiki/Parque_nacional_Cotopaxi
+unmodelled: []
+notes: |
+  Two kinds of ride. The tours from Quito go down the volcano's slopes on dirt roads, through volcanic ash and grassland and past Inca ruins, to the lake of Limpiopungo, between 4,500 and 3,200 m. They leave at 7:00 and are back about 15:30, with helmet, gloves and lunch; the park's entry is not in the price.
+  A newspaper of 20 February 2026 describes an easy one for families: 13 km on a side road towards the north gate, nearly flat, close to 4,000 m, which cars may use too, and 6 km more to the lake of Santo Domingo.
+  Another firm asks 288 dollars for the ride from the car park at 4,600 m and rates it as demanding.

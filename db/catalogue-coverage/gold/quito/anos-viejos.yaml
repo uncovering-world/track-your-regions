@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: anos-viejos
+ids: {wikidata: Q2843915}
+statements:
+  name: Años viejos
+  alias: [Año Viejo, Quema de años viejos, Quema de monigotes]
+  shape: none
+  placed_in:
+    - {value: Ecuador, source: "https://es.wikipedia.org/wiki/Año_viejo", note: "its home by this article, and kept in the whole country"}
+    - {value: Colombia, source: "https://es.wikipedia.org/wiki/Año_viejo"}
+    - {value: Venezuela, source: "https://es.wikipedia.org/wiki/Año_viejo", note: "in the states of Lara, Táchira, Mérida and Zulia"}
+    - {value: Peru, source: "https://es.wikipedia.org/wiki/Año_viejo"}
+    - {value: Mexico, source: "https://es.wikipedia.org/wiki/Año_viejo", note: "in Veracruz, Oaxaca, Chiapas, Yucatán, Campeche and Tabasco"}
+    - {value: Argentina, source: "https://es.wikipedia.org/wiki/Año_viejo", note: "above all in La Plata and Mar del Plata, since 1956"}
+    - {value: Uruguay, source: "https://es.wikipedia.org/wiki/Año_viejo"}
+    - {value: Chile, source: "https://es.wikipedia.org/wiki/Año_viejo", note: "in the north"}
+    - {value: Cuba, source: "https://es.wikipedia.org/wiki/Año_viejo"}
+    - {value: Panama, source: "https://es.wikipedia.org/wiki/Año_viejo"}
+    - {value: Nicaragua, source: "https://es.wikipedia.org/wiki/Año_viejo"}
+    - {value: Honduras, source: "https://es.wikipedia.org/wiki/Año_viejo"}
+    - {value: El Salvador, source: "https://es.wikipedia.org/wiki/Año_viejo"}
+  season: {value: "held:12-31/01-01", source: "https://es.wikipedia.org/wiki/Año_viejo"}
+  season_rule: {value: "On New Year's Eve; the figures are burnt at midnight", source: "https://es.wikipedia.org/wiki/Año_viejo"}
+  occurrence: {from: "2025-12-31", until: "2025-12-31", source: "https://www.extra.ec/noticia/quito/quito-despues-ano-viejo-ciudad-apocaliptica-limpian-450-soldados-azules-144193.html", note: "Quito's, by a page of the next morning; the stalls of 2026 were open on 30 December, and no page written after that New Year's Eve was found by 2 January 2027"}
+  access: {value: open, source: "https://www.primicias.ec/quito/agenda-ano-viejo-nuevo-monigotes-testamentos-112625/", note: "in the street; the city's two shows of the figures were free in December 2025"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Año_viejo"
+  picture: {value: "Quema de años viejos (16141003976).jpg", note: "the same custom in Guayaquil, on 1 January 2015"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://es.wikipedia.org/wiki/Año_viejo
+  - https://www.primicias.ec/quito/quema-monigotes-anosviejos-restricciones-multas-140427/
+  - https://www.primicias.ec/quito/monigotes-anos-viejos-ventas-precios-personajes-populares-140580/
+  - https://www.primicias.ec/quito/agenda-ano-viejo-nuevo-monigotes-testamentos-112625/
+  - https://www.primicias.ec/guayaquil/primera-referencia-quema-monigote-ano-nuevo-ecuador-cortejo-funebre-enmascarados-112850/
+  - https://www.expreso.ec/quito/quema-de-monigotes-en-quito-termino-con-ocho-contenedores-incendiados-269738.html
+  - https://www.extra.ec/noticia/quito/quito-despues-ano-viejo-ciudad-apocaliptica-limpian-450-soldados-azules-144193.html
+unmodelled:
+  - fact: "Años viejos are a custom of all Ecuador that a traveller in Quito at the New Year expects to see there"
+    class: belongs-elsewhere
+    missing: "a custom of many countries that a city's travellers expect: placed_in names the countries, and nothing says that Quito keeps it in a way of its own"
+  - fact: "Años viejos are burnt in streets all over Quito; the figures of the contest stand on the avenida Amazonas at Naciones Unidas and on the avenida Teniente Hugo Ortiz in the south"
+    class: one-of-many-places
+    missing: "a feast held at an open set of places, none of which has a file"
+  - fact: "The burning of años viejos in Ecuador is first told of at Guayaquil in 1897, in the diary of the naturalist Enrico Festa, and no record of it in Quito is known from the 19th century"
+    class: first-date
+    missing: "when a custom is first recorded, in a country and in a city; neither has a field"
+notes: |
+  Each family, group of friends or street makes or buys a dummy of old clothes, cardboard or paper, the old year: a politician, a film hero, a footballer, a relative. It sits by the door on the last day, and at midnight it is burnt, while children and young people jump over the flames.
+  Men dressed as its widows weep for it and ask passers-by for coins, and its will, a satire on the year, is read aloud. In December 2025 the city held two shows with a contest, 10 figures in the north and 14 in the south, from 11:00.
+  At the end of 2026 a small figure cost 7 to 15 dollars (USD), a large one from 60, and an unfilled one 1.50; they were sold in Carcelén and in the streets of the centre. Burning one on asphalt, a pavement, a square or in a park cost a fine of 241 dollars.
+  The Spanish article has the first record in 1842, not in 1897. The days, prices and shows told here are Quito's.

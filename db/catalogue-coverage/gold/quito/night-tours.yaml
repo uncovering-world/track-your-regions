@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: night-tours
+statements:
+  name: Night tours of the historic centre
+  shape: none
+  is_class: true
+  placed_in: {value: Ecuador > Pichincha > Quito, source: "https://visitquito.ec/quito-at-night-another-city-other-lights/"}
+  held_at:
+    - {value: historic-centre-of-quito, source: "https://visitquito.ec/quito-at-night-another-city-other-lights/"}
+    - {value: la-ronda, source: "https://www.guruwalk.com/walks/12171-free-historical-centre-tour-of-quito", note: "on the way of the legends walks"}
+  access: {value: open, source: "https://visitquito.ec/quito-at-night-another-city-other-lights/", note: "with a guide and a group, by the tourist office's page of August 2026. The walks found in January 2027 are booked ahead and paid for with a tip (https://www.freetour.com/quito/free-tour-nocturno-por-quito-fotos-leyendas)"}
+  picture: {rule: "A guide with a group in a lit street of Quito's old town", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - https://visitquito.ec/quito-at-night-another-city-other-lights/
+  - https://www.guruwalk.com/walks/12171-free-historical-centre-tour-of-quito
+  - https://www.guruwalk.com/walks/51179-legends-mysteries-and-stories-of-quito
+  - https://www.freetour.com/quito/free-tour-nocturno-por-quito-fotos-leyendas
+  - https://quitotourbus.com/
+unmodelled: []
+notes: |
+  Walks after dark by the lit squares and churches of the old town, with the city's legends told on the way. They start in the early evening, in English or Spanish, and last two to three hours.
+  A legends walk crosses the Plaza Grande, the Cathedral, Pasaje Baca, the Plaza de Santo Domingo, La Ronda and the Plaza de San Francisco. Another sets out from the Plaza de las Conceptas and needs at least two people.
+  A double-decker bus makes a night round of the historic streets and monuments too.
+  The tourist office asks visitors to go through the old town at night in a group, with a guide or to an organised event.

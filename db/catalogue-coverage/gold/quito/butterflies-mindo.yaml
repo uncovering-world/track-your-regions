@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: butterflies-mindo
+statements:
+  name: Butterfly farms of Mindo
+  alias: [Granjas de mariposas de Mindo]
+  shape: none
+  is_class: true
+  placed_in: {value: Ecuador > Pichincha > Mindo, source: "https://www.eluniverso.com/deportes/otros-deportes/mindo-se-prepara-para-el-feriado-del-10-de-agosto-con-deportes-extremos-entre-cascadas-rios-y-naturaleza-nota/"}
+  held_at: {value: mindo, source: "https://www.eluniverso.com/deportes/otros-deportes/mindo-se-prepara-para-el-feriado-del-10-de-agosto-con-deportes-extremos-entre-cascadas-rios-y-naturaleza-nota/"}
+  access: {value: open, source: "https://mariposasdemindo.com/", note: "one farm's own hours, read in January 2027: Thursday to Monday 9:00 to 16:00, Tuesday and Wednesday 9:00 to 14:00. A newspaper of 8 August 2026 has 8.50 dollars (USD), children 5 (https://www.primicias.ec/entretenimiento/mindo-turismo-choco-andino-pichincha-feriado-ecuador-gastronomia-deportes-hospedaje-129761/)"}
+  picture: {value: "Mariposa-mindo.jpg", note: "in 2014"}
+kinds:
+  wildlife-encounters: {}
+sources:
+  - https://mariposasdemindo.com/
+  - https://www.eluniverso.com/deportes/otros-deportes/mindo-se-prepara-para-el-feriado-del-10-de-agosto-con-deportes-extremos-entre-cascadas-rios-y-naturaleza-nota/
+  - https://www.primicias.ec/entretenimiento/mindo-turismo-choco-andino-pichincha-feriado-ecuador-gastronomia-deportes-hospedaje-129761/
+  - https://happygringo.com/blog/mindo-ecuador/
+  - https://pichinchaesturismo.com/es-ec/pichincha/san-miguel-de-los-bancos/rurales/parroquia-mindo-aa7mi3xz1
+  - https://en.wikivoyage.org/wiki/Mindo
+unmodelled:
+  - fact: "Several houses round Mindo keep butterflies for visitors: Mariposas de Mindo, Mindogarden and the Jardín Nathaly"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at can name only those with a file, and here it is the village that has them"
+notes: |
+  Houses in the cloud forest where butterflies are bred and shown. Visitors walk among them, see how they change from stage to stage, and can feed them banana from the hand.
+  The one of the hours above, Mariposas de Mindo, lies 2 km from the village and says it has over 1,000 butterflies in flight; it breeds them for show and for keeping the species. It also has lookout towers of bamboo, a restaurant and a craft shop.
+  The province's tourist page counts about 90 kinds of butterfly round Mindo.

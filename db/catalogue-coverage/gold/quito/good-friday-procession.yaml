@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: good-friday-procession
+statements:
+  name: Procession of Jesús del Gran Poder
+  alias: [Good Friday procession, Procesión de Jesús del Gran Poder, Procesión Jesús del Gran Poder]
+  shape: none
+  placed_in: {value: Ecuador > Pichincha > Quito, source: "https://www.primicias.ec/quito/procesion-jesus-gran-poder-viernes-semana-santa-quito-3abril-imagen-119647/"}
+  held_at:
+    - {value: san-francisco, source: "https://www.vistazo.com/amp/actualidad/nacional/2026-04-03-miles-devotos-procesion-jesus-gran-poder-quito-JK10833208", note: "the image leaves the church at noon"}
+    - {value: plaza-san-francisco, source: "https://www.elcomercio.com/actualidad/quito/la-procesion-jesus-del-gran-poder-2026-ajusta-su-recorrido-por-el-centro-historico/", note: "start and end, with a Mass of the Passion"}
+    - {value: historic-centre-of-quito, source: "https://www.primicias.ec/quito/procesion-jesus-gran-poder-viernes-semana-santa-quito-3abril-imagen-119647/"}
+  season: {value: "held:03/04~", source: "https://www.primicias.ec/quito/procesion-jesus-gran-poder-viernes-semana-santa-quito-3abril-imagen-119647/", note: "Good Friday, which moves with Easter"}
+  season_rule: {value: "On Good Friday, from noon to about 16:00", source: "https://www.elcomercio.com/actualidad/quito/la-procesion-jesus-del-gran-poder-2026-ajusta-su-recorrido-por-el-centro-historico/"}
+  occurrence: {from: "2026-04-03", until: "2026-04-03", source: "https://www.primicias.ec/quito/procesion-jesus-gran-poder-viernes-semana-santa-quito-3abril-imagen-119647/", note: "by a report written that evening"}
+  access: {value: open, source: "https://www.primicias.ec/quito/procesion-jesus-gran-poder-viernes-semana-santa-quito-3abril-imagen-119647/", note: "watched from the street; foreign tourists were among the crowd in April 2026"}
+  picture: {value: "Quito Proc del Jesus del Gran Poder 2010 d.jpg", note: "in calle García Moreno, on 2 April 2010"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://www.primicias.ec/quito/procesion-jesus-gran-poder-viernes-semana-santa-quito-3abril-imagen-119647/
+  - https://www.primicias.ec/quito/procesion-jesus-gran-poder-recorrido-calles-viernes-santo-semana-santa-feriado-ecuador-119358/
+  - https://www.vistazo.com/amp/actualidad/nacional/2026-04-03-miles-devotos-procesion-jesus-gran-poder-quito-JK10833208
+  - https://www.elcomercio.com/actualidad/quito/la-procesion-jesus-del-gran-poder-2026-ajusta-su-recorrido-por-el-centro-historico/
+unmodelled:
+  - fact: "The procession was first held in 1961"
+    class: first-date
+    missing: "when a yearly procession was first held; a season holds one rule with no years of its own"
+notes: |
+  An image of Christ bearing the cross is carried through the narrow streets of the old town, and thousands follow in penance: cucuruchos in purple robes and tall pointed hoods, and Verónicas, in purple and wine-red. Some go barefoot, and many carry crosses or chains. The images of Saint John and of Our Lady of Sorrows go ahead.
+  It was begun in 1961 by the Franciscan Francisco Fernández, to win devotion for an image he had found in the sacristy of San Francisco, and was named the city's intangible heritage in 2015.
+  In 2026 it went down Bolívar, along Venezuela, Manabí and Vargas to Río de Janeiro, and back by Venezuela, past the Basilica, and by Oriente and Benalcázar, a new way home. One newspaper counted 1,500 in robes that day, a magazine more than 3,000.
+  In 2026 the streets were shut to cars from early morning, and people were asked to come by Metro. No Wikidata item was found.

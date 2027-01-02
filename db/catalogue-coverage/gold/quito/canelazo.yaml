@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: canelazo
+ids: {wikidata: Q5032256}
+statements:
+  name: Canelazo
+  shape: none
+  placed_in:
+    - {value: Ecuador, source: "https://es.wikipedia.org/wiki/Canelazo"}
+    - {value: Colombia, source: "https://es.wikipedia.org/wiki/Canelazo"}
+    - {value: Peru, source: "https://es.wikipedia.org/wiki/Canelazo", note: "in the northern highlands, round Ayabaca in Piura"}
+    - {value: Argentina, source: "https://es.wikipedia.org/wiki/Canelazo", note: "in the north"}
+  held_at: {value: la-ronda, source: "https://visitquito.ec/culture/", note: "the street is known for it, on the page of 22 December 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Canelazo"
+  picture: {value: "Canelazo.jpg", note: "one of Colombia, in 2008"}
+kinds:
+  regional-drinks: {}
+sources:
+  - https://es.wikipedia.org/wiki/Canelazo
+  - https://en.wikipedia.org/wiki/Canelazo
+  - https://fr.wikipedia.org/wiki/Canelazo
+  - https://it.wikipedia.org/wiki/Canelazo
+  - https://de.wikipedia.org/wiki/Canelazo
+  - https://ecuador.travel/en/what-to-eat/
+  - https://visitquito.ec/culture/
+unmodelled:
+  - fact: "Canelazo is drunk all over the northern Andes, and a traveller in Quito expects it as the drink of the city's feasts"
+    class: belongs-elsewhere
+    missing: "a drink of several countries that a city's travellers expect: placed_in names the countries, and nothing says how much Quito looks for it"
+  - fact: "Canelazo is sold by street vendors on feast days, in Quito above all during the Fiestas de Quito"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A hot drink of water boiled with cinnamon, raw sugar (panela) and aguardiente, a spirit of sugar cane. In Ecuador it mostly has the juice of the naranjilla in it, and often cloves. At times the spirit is left out.
+  It is the drink of the Fiestas de Quito in early December, and of Christmas. The country's tourist office has it begin in colonial times among Indians and mestizos, who called it agua gloriada. The English article gives Colombia as its home.

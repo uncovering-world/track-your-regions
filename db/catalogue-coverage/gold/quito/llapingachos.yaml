@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: llapingachos
+ids: {wikidata: Q3257494}
+statements:
+  name: Llapingachos
+  alias: [Llapingacho]
+  shape: none
+  placed_in:
+    - {value: Ecuador, source: "https://es.wikipedia.org/wiki/Llapingachos", note: "from the central highlands"}
+    - {value: Colombia, source: "https://es.wikipedia.org/wiki/Llapingachos", note: "in the south, as at Ipiales, where the dish came from Ecuador"}
+  held_at: {value: otavalo, source: "https://ecuador.travel/en/what-to-eat/", note: "the potato cakes beside the fritada of its 24 de Mayo market"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Llapingacho"
+  picture: {value: "Llapingachos. (40491622163).jpg", note: "at the market of Baños, in 2019"}
+kinds:
+  regional-food: {}
+sources:
+  - https://es.wikipedia.org/wiki/Llapingachos
+  - https://en.wikipedia.org/wiki/Llapingacho
+  - https://fr.wikipedia.org/wiki/Llapingacho
+  - https://pt.wikipedia.org/wiki/Llapingachos
+  - https://ecuador.travel/en/what-to-eat/
+  - https://www.primicias.ec/entretenimiento/gastronomia/taste-atlas-llapingacho-ecuador-noveno-mejor-plato-papa-mundo-114614/
+unmodelled:
+  - fact: "Llapingachos are a dish of Ecuador's highlands that a traveller in Quito expects to find there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Ecuador it is not listed in Quito, and placing it in Quito would claim it as Quito's"
+  - fact: "Llapingachos are served in Quito beside roast pork, and often come with fritada or hornado; no page read names a house there for them"
+    class: one-of-many-places
+    missing: "a dish sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Thick cakes of mashed potato, coloured orange by achiote, filled with cheese and browned on a hot griddle. Now and then they are made of cassava instead.
+  They come beside pork or sausage with a fried egg, avocado and salad, or alone with peanut sauce; the Portuguese article has them at breakfast too. Pichincha serves them with its hornado, and fritada often comes with them.
+  The English article gives Ambato as their home, the Spanish one the central highlands. In January 2026 Taste Atlas, a food site, had them ninth among the world's potato dishes.

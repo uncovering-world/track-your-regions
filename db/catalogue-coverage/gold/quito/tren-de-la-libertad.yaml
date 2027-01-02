@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tren-de-la-libertad
+statements:
+  name: Tren de la Libertad
+  alias: [Freedom Train]
+  shape: line
+  placed_in: {value: Ecuador > Imbabura > Ibarra, source: "https://es.wikipedia.org/wiki/Ibarra_(Ecuador)", note: "from the station of Ibarra to Salinas"}
+  held_at: {value: ibarra, source: "https://es.wikipedia.org/wiki/Ibarra_(Ecuador)", note: "it left from the town's station, by the obelisk"}
+  length_km: {value: 30.1, source: "https://www.eldiario.ec/ecuador/ecuador-avanza-en-la-recuperacion-del-sistema-ferroviario-y-fortalece-economias-locales-09012026/", note: "Ibarra to Salinas, one way"}
+  construction: {until: "1957", source: "https://en.wikipedia.org/wiki/Empresa_de_Ferrocarriles_Ecuatorianos", note: "the whole line from Quito to San Lorenzo on the coast; no page read dates the stretch from Ibarra to Salinas. The restoration before the opening of 13 December 2011 mended the old line and is no phase"}
+  stood: {from: "2011-12-13", until: "2020-03-17", reason: closed, source: "https://en.wikipedia.org/wiki/Empresa_de_Ferrocarriles_Ecuatorianos", note: "until all the country's trains were cancelled. The Spanish article on Ibarra has it run from January 2012 and close in May 2020"}
+  use: {value: tourist railway, from: "2011-12-13", until: "2020-03-17", source: "https://en.wikipedia.org/wiki/Empresa_de_Ferrocarriles_Ecuatorianos"}
+  access: {value: none, source: "https://trenecuador.org/en/freedom-train/", note: "no service to Salinas, on a guide site's page changed on 22 December 2026. By 9 January 2026 the ministry had only inspected the line, with a view to opening it again one day (https://www.eldiario.ec/ecuador/ecuador-avanza-en-la-recuperacion-del-sistema-ferroviario-y-fortalece-economias-locales-09012026/)"}
+  visible: something
+  picture: {value: "Tren de la Libertad Ibarra-Salinas.jpg", note: "the railcar at Ibarra, in January 2013"}
+kinds:
+  iconic-transport: {}
+sources:
+  - https://en.wikipedia.org/wiki/Empresa_de_Ferrocarriles_Ecuatorianos
+  - https://es.wikipedia.org/wiki/Ferrocarril_Transandino_del_Ecuador
+  - https://es.wikipedia.org/wiki/Ibarra_(Ecuador)
+  - https://en.wikivoyage.org/wiki/Ibarra
+  - https://www.eldiario.ec/ecuador/ecuador-avanza-en-la-recuperacion-del-sistema-ferroviario-y-fortalece-economias-locales-09012026/
+  - https://trenecuador.org/en/freedom-train/
+  - https://eloriente.com/articulo/la-reactivacion-del-sistema-ferroviario-nacional-es-impulsada/54868
+  - https://eloriente.com/articulo/el-tren-volvioacute-a-funcionar-en-imbabura/50491
+unmodelled: []
+notes: |
+  A tourist train from Ibarra, 2,225 m up, down to Salinas at 1,600 m, in a bus made over to run on rails, through seven tunnels and over high bridges. Murals in Salinas tell of the history and culture of Ecuador's people of African descent.
+  It ran from Thursday to Sunday and on holidays, 11:25 to 16:40, for 30 dollars (USD), children, seniors and disabled people 21, by Wikivoyage's entry of December 2017.
+  The English article has the route running in part in 2026. The site it goes by is a guide site and not the railway's own, and the part it means is another train, the Tren Tayta Imbabura: that one leaves the same station the other way, for the 13 km to Andrade Marín in Antonio Ante. It runs since 28 April 2025 and had sold 63,109 tickets by 28 December 2025.
+  The rails belong to the line from Quito to San Lorenzo on the coast, finished in 1957.

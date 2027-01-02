@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ceviche
+ids: {wikidata: Q121087688}
+statements:
+  name: Ecuadorian ceviche
+  alias: [Ceviche ecuatoriano, Cebiche, Ceviche]
+  shape: none
+  placed_in: {value: Ecuador, source: "https://es.wikipedia.org/wiki/Ceviche_ecuatoriano", note: "a dish of the coast, eaten in the whole country"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Ceviche_ecuatoriano"
+  picture: {value: "Ceviche ecuatoriano de camarón.jpg", note: "with shrimps, the commonest kind"}
+kinds:
+  regional-food: {}
+sources:
+  - https://es.wikipedia.org/wiki/Ceviche_ecuatoriano
+  - https://ecuador.travel/en/what-to-eat/
+  - https://en.wikivoyage.org/wiki/Quito
+  - https://en.wikivoyage.org/wiki/Ecuador
+  - https://www.primicias.ec/entretenimiento/gastronomia/mejores-huecas2026-quito-norte-sur-valle-chillos-mariscos-tipica-horno-130304/
+  - https://www.vistazo.com/amp/estilo-de-vida/cultura/recorrido-culinario-490-anos-quito-HD8445494
+unmodelled:
+  - fact: "Ceviche is a dish of Ecuador's coast that a traveller in Quito expects to find there too"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Ecuador it is not listed in Quito, and placing it in Quito would claim it as Quito's"
+  - fact: "Ceviche is served all over Quito: at the Cevichería Manolo and the many houses of Cebiches de la Rumiñahui among others"
+    class: one-of-many-places
+    missing: "a dish sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  In Ecuador the seafood is cooked first, except in the ceviche of black shells, which is raw. The most popular is of boiled shrimps in the juice of lime, orange and tomato, with red onion and coriander. It comes as a bowl with a good deal of juice, more like a soup, and with chifles (fried slices of plantain) or popcorn.
+  Manabí has one with peanut paste and avocado. The highlands, far from the sea and fond of pulses, made their own without fish: cevichocho, of lupin seeds, with toasted maize, popcorn and plantain chips, very popular in Riobamba, Ambato and Quito.
+  A shrimp ceviche cost 8.99 dollars (USD) in a restaurant in the south of Quito in August 2026.

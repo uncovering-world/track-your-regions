@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: climb-cayambe
+statements:
+  name: Climbing Cayambe
+  shape: none
+  placed_in: {value: Ecuador > Pichincha > Cayambe, source: "https://www.eldiario.ec/ecuador/ministerio-de-ambiente-habilita-el-acceso-a-la-cumbre-del-nevado-cayambe-con-restricciones-26092025/", note: "the road and the climb are in the canton of Cayambe"}
+  held_at:
+    - {value: cayambe, source: "https://en.wikipedia.org/wiki/Cayambe_(volcano)"}
+    - {value: cayambe-coca, source: "https://www.routard.com/guide_voyage_lieu/16791-volcan_cayambe.htm", note: "the volcano lies in the park"}
+  access: {value: open, source: "https://www.expreso.ec/quito/emergencia-cayambe-ocurrio-ascenso-murio-mujer-297360.html", note: "people climbed it on 27 September 2026. By the rules of September 2025 one registers and gets a permit beforehand, and only the route on the right, by El Pedrero, is open (https://www.eldiario.ec/ecuador/ministerio-de-ambiente-habilita-el-acceso-a-la-cumbre-del-nevado-cayambe-con-restricciones-26092025/). A tour firm offers the climb at any time, on a page changed in October 2026 (https://www.andeantrails.co.uk/tour/cayambe-climb)"}
+  closure:
+    - {from: "2024-04-05", until: "2024-12-16", source: "https://www.primicias.ec/sociedad/ascenso-cumbre-volcan-cayambe-muerte-andinistas-ministerio-ambiente-85386/", note: "the summit, after an avalanche swept three climbers into a crevasse; the volcano was shut on the day itself (https://www.eluniverso.com/noticias/ecuador/cayambe-avalancha-ecuador-turistas-desaparecidos-nota/)"}
+    - {from: "2025-08-01", until: "2025-09-27", source: "https://www.eldiario.ec/ecuador/ministerio-de-ambiente-habilita-el-acceso-a-la-cumbre-del-nevado-cayambe-con-restricciones-26092025/", note: "everything above the refuge, for the depth of the snow (https://www.primicias.ec/sociedad/volcan-cayambe-restriccion-turismo-acumulacion-nieve-ministerio-ambiente-102075/)"}
+  season_rule: {value: "best from June to August and in December and January", source: "https://www.routard.com/guide_voyage_lieu/16791-volcan_cayambe.htm"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cayambe_(volcano)"
+  picture: {value: "Mount Cayambe National Park (15).jpg", note: "in August 2015"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://en.wikipedia.org/wiki/Cayambe_(volcano)
+  - https://es.wikipedia.org/wiki/Volcán_Cayambe
+  - https://www.andeantrails.co.uk/tour/cayambe-climb
+  - https://www.routard.com/guide_voyage_lieu/16791-volcan_cayambe.htm
+  - https://www.expreso.ec/quito/emergencia-cayambe-ocurrio-ascenso-murio-mujer-297360.html
+  - https://www.eldiario.ec/ecuador/ministerio-de-ambiente-habilita-el-acceso-a-la-cumbre-del-nevado-cayambe-con-restricciones-26092025/
+  - https://www.primicias.ec/sociedad/ascenso-cumbre-volcan-cayambe-muerte-andinistas-ministerio-ambiente-85386/
+  - https://www.primicias.ec/sociedad/volcan-cayambe-restriccion-turismo-acumulacion-nieve-ministerio-ambiente-102075/
+  - https://www.eluniverso.com/noticias/ecuador/cayambe-avalancha-ecuador-turistas-desaparecidos-nota/
+unmodelled: []
+notes: |
+  The climb of Ecuador's third highest mountain, 5,790 m, over a large glacier with many crevasses. It sees fewer people than Cotopaxi.
+  A rough track for four-wheel drives, about 40 km from the town of Cayambe, ends at the Ruales-Oleas-Berge refuge, at about 4,600 m. It is named after three climbers whom an avalanche killed. Parties leave it at 1:00 in the night and are at the top about 9:00 to 10:00.
+  The way is mostly gentle and steepens to 45 degrees at the end; the English article has a great crevasse to cross at about 5,500 m, and a tour firm a slope of 60 degrees some 200 m below the top. The Spanish article grades it I/F and asks for great care with the crevasses. A certified mountain guide is a must, by Routard.
+  Edward Whymper and his guides Jean-Antoine and Louis Carrel made the first ascent, in 1880.
+  Three climbers died in the avalanche of 5 April 2024 and were not found, and a woman of 41 died on the way up on 27 September 2026.
+  Guides teach the use of axe and crampons on the glacier by the refuge, for people who do not go to the top.

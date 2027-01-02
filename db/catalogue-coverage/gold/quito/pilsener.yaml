@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pilsener
+statements:
+  name: Pilsener
+  alias: [Cerveza Pilsener]
+  shape: none
+  placed_in: {value: Ecuador, source: "https://www.elcomercio.com/sociedad/cerveza-consumo-ecuador-bebidasalcoholicas-historia/"}
+  picture: {rule: "A bottle or a glass of Ecuador's Pilsener", note: "no picture of the beer itself was found on Commons in January 2027, only its logo and a bottle of Pilsener Light"}
+kinds:
+  regional-drinks: {}
+sources:
+  - https://www.elcomercio.com/sociedad/cerveza-consumo-ecuador-bebidasalcoholicas-historia/
+  - https://www.eluniverso.com/noticias/economia/cerveceria-nacional-ab-inbev-planta-quito-nota
+  - https://en.wikivoyage.org/wiki/Quito
+unmodelled:
+  - fact: "Pilsener is the beer of all Ecuador that a traveller in Quito expects to find there"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in Ecuador it is not listed in Quito, and placing it in Quito would claim it as Quito's"
+  - fact: "Pilsener is sold all over Quito, and no page read names a place for it"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Pilsener was first sold in 1913"
+    class: first-date
+    missing: "when a drink was first made; a drink has no field for it"
+notes: |
+  A pale lager, the most widespread beer of the country by Wikivoyage; the other one a bar is likely to have is Club, a little dearer.
+  It was launched in 1913 by the brewery that is now the Cervecería Nacional, founded in 1887 as the Guayaquil Lager Beer Brewery Association. The company has a plant in Quito too, and belongs to the group AB InBev.
+  No Wikidata item and no article on the beer were found.

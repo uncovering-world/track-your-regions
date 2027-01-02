@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: birdwatching-mindo
+statements:
+  name: Birdwatching in the Mindo cloud forest
+  shape: none
+  is_class: true
+  placed_in: {value: Ecuador > Pichincha > Mindo, source: "https://happygringo.com/blog/mindo-ecuador/"}
+  held_at:
+    - {value: mindo, source: "https://happygringo.com/blog/mindo-ecuador/"}
+    - {value: bellavista, source: "https://happygringo.com/blog/mindo-ecuador/", note: "named for more serious birding"}
+  access: {value: open, source: "https://www.eluniverso.com/deportes/otros-deportes/mindo-se-prepara-para-el-feriado-del-10-de-agosto-con-deportes-extremos-entre-cascadas-rios-y-naturaleza-nota/", note: "hummingbird gardens from 5 dollars (USD) and walks of several hours with a guide, on 5 August 2026"}
+  season_rule: {value: "all year; from November or December to April or May migrant birds pass through", source: "https://happygringo.com/blog/mindo-ecuador/"}
+  picture: {value: "Mindo, Ecuador (14055693584).jpg", note: "a motmot, in 2014"}
+kinds:
+  wildlife-encounters: {}
+sources:
+  - https://happygringo.com/blog/mindo-ecuador/
+  - https://www.eluniverso.com/deportes/otros-deportes/mindo-se-prepara-para-el-feriado-del-10-de-agosto-con-deportes-extremos-entre-cascadas-rios-y-naturaleza-nota/
+  - https://www.primicias.ec/noticias/sociedad/ecuador-destino-observacion-aves/
+  - https://pichinchaesturismo.com/es-ec/pichincha/san-miguel-de-los-bancos/rurales/parroquia-mindo-aa7mi3xz1
+  - https://en.wikivoyage.org/wiki/Mindo
+unmodelled:
+  - fact: "Birds are watched on the roads out of Mindo, in gardens with feeders and in reserves such as Milpe and Río Silanche"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+notes: |
+  Hummingbirds, toucans, tanagers, quetzals and the Andean cock-of-the-rock in the cloud forest about two hours from Quito. A tour firm's guide counts over 550 kinds of bird, 132 of them hummingbirds; the province's page has about 500 and Wikivoyage over 450. At least 50 can be seen in one day, by a newspaper of 25 September 2023.
+  Dawn and dusk are best, and with a guide it is much easier to spot the birds and tell them apart. The usual walk goes up the road past the tarabita, the cable car to the waterfalls; the roads out of the village cost nothing.
+  In December Mindo takes part in the Christmas Bird Count. In December 2007 it counted 425 kinds within 24 hours.
