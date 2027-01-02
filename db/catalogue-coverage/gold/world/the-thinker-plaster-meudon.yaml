@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: null
+statements:
+  name: "The Thinker, plaster in Meudon"
+  alias: [Le Penseur, Le Penseur monumental, Le Poète]
+  held_at: {value: musee-rodin-meudon, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures", note: "the state's record of it, last changed on 23 February 2026, names the Musée Rodin alone, with Paris as its town (https://pop.culture.gouv.fr/notice/joconde/000SC005979); no page read says whether it is on view"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://pop.culture.gouv.fr/notice/joconde/000SC005979"}
+  work_type: sculpture
+  copy_of: {value: the-thinker, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  picture: "Rodin - Penseur monumental 01.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+  - "https://pop.culture.gouv.fr/notice/joconde/000SC005979"
+  - "https://commons.wikimedia.org/wiki/File:Rodin_-_Penseur_monumental_01.jpg"
+unmodelled: []
+notes: |
+  A tinted plaster, 182.5 cm high, from the artist's own collection; he gave it to the state in 1916. The English list dates the
+  plaster itself 1916; the picture's page on Commons has 1904, and the state's record dates only the model, 1880.
+  It is taken to be the plaster the list calls "bronze-tinted", since the list's source is a search of the same state records; the
+  picture shows it light yellow-brown. Only the list has it in Meudon; the state's record and the picture's page have it in Paris.
+  The picture was taken in 2019 at a show of Rodin and Maillol in the Musée Hyacinthe Rigaud. Its page contradicts itself: the
+  words name this plaster, S.00161, and the table beside them gives the number and the 38 cm of a small one, S.00106.
+  No page of 2025 or later was read that shows it in Meudon.
+  The list adds that the museum has plasters of other sizes and ages too.

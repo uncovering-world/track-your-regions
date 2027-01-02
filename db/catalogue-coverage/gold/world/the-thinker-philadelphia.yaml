@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: "The Thinker, Philadelphia"
+  alias: [Le Penseur]
+  shape: point
+  location: {value: {lat: 39.962, lon: -75.174}, source: "https://en.wikipedia.org/wiki/Rodin_Museum", note: "the point of the Rodin Museum; the statue sits before its gate, and no page read gives its own"}
+  placed_in: United States > Pennsylvania > Philadelphia
+  stood: {from: "1929", source: "https://www.associationforpublicart.org/artwork/the-thinker/", note: "for the opening of the museum"}
+  construction: {from: "1919", source: "https://www.philamuseum.org/collection/object/103355", note: "a conservation journal of 1998 gives 1928"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://www.associationforpublicart.org/artwork/the-thinker/"}
+    - {value: Alexis Rudier, role: builder, source: "https://cool.culturalheritage.org/jaic/articles/jaic37-02-002.html", note: "the foundry, which cast it"}
+  part_of: {value: the-thinker, role: copy, source: "https://www.associationforpublicart.org/artwork/the-thinker/"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Rodin_Museum", note: "outside the museum, in the entry court on the Benjamin Franklin Parkway"}
+  visible: something
+  picture: "The Thinker Rodin Phila.JPG"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://www.associationforpublicart.org/artwork/the-thinker/"
+  - "https://www.philamuseum.org/collection/object/103355"
+  - "https://www.philamuseum.org/rodin-museum"
+  - "https://en.wikipedia.org/wiki/Rodin_Museum"
+  - "https://cool.culturalheritage.org/jaic/articles/jaic37-02-002.html"
+unmodelled: []
+notes: |
+  The museum's page, read in January 2027, lists The Thinker among the artwork on view and has it meet the guests at the entrance
+  of its garden.
+  Before the gate of the Rodin Museum, which is a copy of the castle front at Meudon, so that the two together repeat Rodin's own
+  grave. The cinema owner Jules Mastbaum bought his Rodins from 1924, died before the museum was built, and left it to the city.

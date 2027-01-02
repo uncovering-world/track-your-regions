@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q111696473}
+statements:
+  name: "The Thinker, Buenos Aires"
+  alias: [El pensador, Le Penseur]
+  shape: point
+  location: {lat: -34.60918, lon: -58.3894}
+  placed_in: Argentina > Buenos Aires
+  stood: {from: "1907-11", source: "https://es.wikipedia.org/wiki/Plaza_del_Congreso", note: "the month it was unveiled; the same page has a monument still to be set up in this part of the squares in 1910, so it may have stood elsewhere first"}
+  construction: {from: "1907", source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures", note: "signed by Rodin"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  part_of: {value: the-thinker, role: copy, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  access: {value: open, source: "https://turismo.buenosaires.gob.ar/es/atractivo/plaza-del-congreso", note: "in the open on Plaza Mariano Moreno, next to the Plaza del Congreso"}
+  visible: something
+  picture: "Escultura El Pensador - Rodin.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+  - "https://turismo.buenosaires.gob.ar/es/atractivo/plaza-del-congreso"
+  - "https://es.wikipedia.org/wiki/El_pensador"
+  - "https://de.wikipedia.org/wiki/Der_Denker"
+  - "https://es.wikipedia.org/wiki/Plaza_del_Congreso"
+  - "https://en.wikipedia.org/wiki/Congressional_Plaza"
+unmodelled: []
+notes: |
+  On Plaza Mariano Moreno, east of the Plaza del Congreso and in sight of the Congress. The city calls it one of three that Rodin
+  cast from the first mould and signed, and so does the English list; the Spanish article on the square says two, the English one
+  has it as the third of eight. Eduardo Schiaffino, director of museums, ordered it for the city. He and Rodin had meant it for the
+  steps of the Congress. The ground it stands on was parted from the Plaza del Congreso and got its present name after the streets
+  were changed in 1968.

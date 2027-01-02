@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: "The Thinker, San Francisco"
+  alias: [Le Penseur]
+  shape: point
+  location: {value: {lat: 37.784673, lon: -122.500455}, source: "https://commons.wikimedia.org/wiki/File:Rodin_Thinker_-_panoramio.jpg", note: "where a photograph of the statue was taken; no page read gives its own point"}
+  placed_in: United States > California > San Francisco
+  stood: {source: "https://en.wikipedia.org/wiki/Legion_of_Honor_(museum)", note: "in the Court of Honor; no page read says since when"}
+  construction: {from: "1904", source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+    - {value: Alexis Rudier, role: builder, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures", note: "the foundry, which cast it"}
+  part_of: {value: the-thinker, role: copy, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  visible: something
+  picture: "Legion thinker2.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+  - "https://en.wikipedia.org/wiki/Legion_of_Honor_(museum)"
+unmodelled: []
+notes: |
+  In the Court of Honor of the Legion of Honor. It was bought in 1915 and given to San Francisco in 1922, by the English list.
+  The museum's own site may not be read by programs; no page read says whether the court is free to enter, so no access is stated.
+  No page of 2025 or later was read that shows it there.

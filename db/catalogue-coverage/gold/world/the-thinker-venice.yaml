@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: null
+ids: {wikidata: Q131825354}
+statements:
+  name: "The Thinker, Venice"
+  alias: [Le Penseur, Il pensatore]
+  held_at: {value: ca-pesaro-venice, from: "1907", source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures", note: "bought at the Biennale of that year"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  work_type: sculpture
+  copy_of: {value: the-thinker, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  made: {from: "1907", source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  picture: "(Venice) Le Penseur - Auguste Rodin - Museo d'arte moderna.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+  - "https://it.wikipedia.org/wiki/Galleria_internazionale_d'arte_moderna_(Venezia)"
+  - "https://fr.wikipedia.org/wiki/Le_Penseur"
+unmodelled: []
+notes: |
+  A large plaster tinted like bronze. The museum's own site may not be read by programs; no page of 2025 or later was read that
+  shows it.

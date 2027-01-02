@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q60759083}
+statements:
+  name: "The Thinker, Cleveland"
+  alias: [Le Penseur]
+  shape: point
+  location: {value: {lat: 41.508215, lon: -81.61152}, source: "https://commons.wikimedia.org/wiki/File:Cleveland_Museum_of_Art_(33767378602).jpg", note: "where a photograph of the statue was taken; no page read gives its own point"}
+  placed_in: United States > Ohio > Cleveland
+  stood: {from: "1917", source: "https://www.clevelandart.org/articles/rodin-100-years", note: "some months after January, when it was first shown in the rotunda; blown off its base by a bomb in March 1970 and set back unrepaired"}
+  construction: {from: "1916~", source: "https://www.clevelandart.org/articles/rodin-100-years", note: "the page says about 1916; another counts 110 years in 2017"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://www.clevelandart.org/articles/rodin-100-years"}
+    - {value: Alexis Rudier, role: builder, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures", note: "the foundry, which cast it"}
+  part_of: {value: the-thinker, role: copy, source: "https://www.clevelandart.org/articles/rodin-100-years"}
+  access: {value: open, source: "https://clevelandhistorical.org/items/show/575", note: "outside the old front door of the museum, on the south steps"}
+  visible: something
+  picture: "Clevelandart 1917.42.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://www.clevelandart.org/articles/rodin-100-years"
+  - "https://clevelandhistorical.org/items/show/575"
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+  - "https://cool.culturalheritage.org/jaic/articles/jaic37-02-002.html"
+unmodelled: []
+notes: |
+  Before the south front of the Cleveland Museum of Art, whose number for it is 1917.42. Ralph King gave it. Rodin saw to the
+  casting and died in the year it was set up.
+  On 24 March 1970 a bomb threw it from its base and tore the legs below the calf. It was put back unrepaired. Most hold that a
+  Cleveland group of the Weathermen did it.
+  No page of 2025 or later was read that shows it there.

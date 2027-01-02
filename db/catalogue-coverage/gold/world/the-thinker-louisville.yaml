@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: "The Thinker, Louisville"
+  alias: [Le Penseur]
+  shape: point
+  location: {value: {lat: 38.215113, lon: -85.760168}, source: "https://en.wikipedia.org/wiki/Grawemeyer_Hall", note: "the point of Grawemeyer Hall; the statue sits before it, and no page read gives its own"}
+  placed_in: United States > Kentucky > Louisville
+  stood: {from: "1949", source: "https://louisville.edu/visits/explore-campus/belknap-campus/thinker", note: "on a new base of Bedford limestone since 2012"}
+  construction: {from: "1903-12-25", until: "1904", source: "https://louisville.edu/visits/explore-campus/belknap-campus/thinker", note: "out of the mould on 25 December 1903 and finished early in 1904"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://louisville.edu/visits/explore-campus/belknap-campus/thinker"}
+    - {value: A. A. Hébrard, role: builder, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures", note: "the foundry, by the lost-wax method"}
+  part_of: {value: the-thinker, role: copy, source: "https://louisville.edu/visits/explore-campus/belknap-campus/thinker"}
+  access: {value: open, source: "https://news.louisville.edu/news/thinker-returns-uofls-grawemeyer-hall", note: "public art that anyone can see free of charge every day of the year, by the university in 2012"}
+  visible: something
+  picture: "Grawhallul.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://louisville.edu/visits/explore-campus/belknap-campus/thinker"
+  - "https://news.louisville.edu/news/thinker-returns-uofls-grawemeyer-hall"
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+  - "https://en.wikipedia.org/wiki/Grawemeyer_Hall"
+unmodelled: []
+notes: |
+  Before Grawemeyer Hall of the University of Louisville. The first large cast of all, made under Rodin's eye in Paris. It was
+  sent to the World's Fair of 1904, belonged to a private owner in Baltimore and stood in what is now the Walters Art Museum
+  there. When Baltimore bought another Thinker, the museum sold this one to the estate of the lawyer Arthur Hopkins, which bought
+  it for the city, and the city had it set up at the university.
+  Conservators cleaned it of its green rust between December 2011 and February 2012, and gave it a black patina over green.

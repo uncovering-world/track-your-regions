@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: null
+statements:
+  name: "The Thinker, Stanford"
+  alias: [Le Penseur]
+  held_at: {value: cantor-arts-center, source: "https://en.wikipedia.org/wiki/Cantor_Arts_Center", note: "in the rotunda of the new wing, by the picture in the article; no page of 2025 or later was read that shows it"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/The_Thinker"}
+    - {value: Georges Rudier, role: builder, source: "https://clintonwhitehouse3.archives.gov/WH/Tours/Garden_Exhibit7/thinker.html", note: "the foundry"}
+  work_type: sculpture
+  copy_of: {value: the-thinker, source: "https://en.wikipedia.org/wiki/The_Thinker"}
+  made: {from: "1960~", source: "https://clintonwhitehouse3.archives.gov/WH/Tours/Garden_Exhibit7/thinker.html", note: "the tenth of twelve"}
+  picture: "The Thinker by Rodin at the Cantor Arts Center of Stanford University.JPG"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Thinker"
+  - "https://clintonwhitehouse3.archives.gov/WH/Tours/Garden_Exhibit7/thinker.html"
+  - "https://en.wikipedia.org/wiki/Cantor_Arts_Center"
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+unmodelled: []
+notes: |
+  Cast no. 10 of an edition of twelve; the museum's number for it is 1988.106. It was shown at the White House in an exhibition of
+  sculpture in the garden, by the White House's page.

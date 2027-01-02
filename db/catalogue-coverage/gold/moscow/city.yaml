@@ -53,9 +53,9 @@ fields:
   ruined: 1
   not_in_worship: 1
 notes: |
-  Every line of the survey has a file; none is skipped. Four subjects are added, the
-  towers of the Seven Sisters the survey does not list: the buildings on Kotelnicheskaya Embankment, on Kudrinskaya
-  Square and at the Red Gates, and the Hotel Ukraina.
+  Every line of the survey has a file; none is skipped. Five subjects are added: the four
+  towers of the Seven Sisters the survey does not list, which are the buildings on Kotelnicheskaya Embankment, on Kudrinskaya
+  Square and at the Red Gates, and the Hotel Ukraina; and the Pushkin Museum's cast of Rodin's The Thinker.
   The outlines and lines are read from OpenStreetMap's planet data of December 2026. Eight subjects have none, since the
   map draws no ground of theirs or one that is not theirs alone: the kremlin of Kolomna, Krasny Oktyabr, the Kuzminki
   estate, which it draws with the park of Lyublino, Serebryany Bor, of which it draws a third, the Vernissage at

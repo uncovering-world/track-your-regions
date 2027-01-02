@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: "The Thinker, Stockholm"
+  alias: [Le Penseur, Tänkaren]
+  shape: point
+  location: {value: {lat: 59.319778, lon: 18.113167}, source: "https://commons.wikimedia.org/wiki/File:Danish-Ladies-views-statue-Le_Penseur-on-Waldemarsudde-391842751700.jpg", note: "the statue's own point by the picture's page"}
+  placed_in: Sweden > Stockholm
+  stood: true
+  construction: {from: "1908", source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures", note: "for Prince Eugen"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+    - {value: Alexis Rudier, role: builder, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures", note: "the foundry, which cast it"}
+  part_of: {value: the-thinker, role: copy, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  visible: something
+  picture: "Tänkaren 2006.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+  - "https://waldemarsudde.se/en/about-waldemarsudde/park-and-garden/"
+  - "https://waldemarsudde.se/en/about-waldemarsudde/prince-eugens-art-collection-2/"
+  - "https://sv.wikipedia.org/wiki/Prins_Eugens_Waldemarsudde"
+  - "https://cool.culturalheritage.org/jaic/articles/jaic37-02-002.html"
+unmodelled: []
+notes: |
+  On the terrace of the house of Prince Eugen, the painter prince, at Waldemarsudde on Djurgården, above the water. He bought the
+  sculptures of the park himself, often with a spot for them in mind, and this was one of the first. By the Swedish article it sits
+  on the terrace wall towards the water, on the other side of the house from its old main door and the Eagles of Carl Milles.
+  A conservation journal of 1998 has it bought in 1909 and cast by Hébrard, not by Rudier.
+  No page read says whether the terrace is free to enter, so no access is stated.

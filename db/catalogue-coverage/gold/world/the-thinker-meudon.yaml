@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: "The Thinker, Meudon"
+  alias: [Le Penseur]
+  shape: point
+  location: {value: {lat: 48.814975, lon: 2.2511}, source: "https://commons.wikimedia.org/wiki/File:Grave_of_the_sculptor_Auguste_Rodin_(1).jpg", note: "where a photograph of the statue was taken; no page read gives its own point"}
+  placed_in: France > Île-de-France > Meudon
+  stood: {from: "1917", source: "https://www.associationforpublicart.org/artwork/the-thinker/", note: "on the grave of Rodin's wife Rose, who died in February; he was buried beside her a few months later"}
+  construction: {from: "1916", source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+    - {value: Alexis Rudier, role: builder, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures", note: "the foundry, which cast it"}
+  part_of: {value: the-thinker, role: copy, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  commemorates:
+    - {value: Q30755, source: "https://www.associationforpublicart.org/artwork/the-thinker/", note: "Auguste Rodin, who lies under it beside his wife"}
+  season_rule: {value: Weekends from spring to the end of September, source: "https://www.meudon.musee-rodin.fr/en/plan-your-visit-meudon/practical-informations-meudon"}
+  access: {value: open, source: "https://www.meudon.musee-rodin.fr/en/plan-your-visit-meudon/practical-informations-meudon", note: "free, with the park of the Musée Rodin in Meudon: on Saturdays and Sundays from 10:00 to 18:00, last entry at 17:15, until the end of September 2026; shut for the winter, to open again in the spring of 2027"}
+  visible: something
+  picture: "Grave of the sculptor Auguste Rodin.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+  - "https://www.associationforpublicart.org/artwork/the-thinker/"
+  - "https://www.meudon.musee-rodin.fr/en"
+  - "https://www.meudon.musee-rodin.fr/en/plan-your-visit-meudon/practical-informations-meudon"
+  - "https://www.meudon.musee-rodin.fr/en/park"
+  - "https://fr.wikipedia.org/wiki/Villa_des_Brillants"
+unmodelled:
+  - {fact: "Auguste Rodin and Rose Beuret, who both died in 1917, are buried under it", class: person-tie, missing: "a person's burial at a place"}
+notes: |
+  On the grave of Rodin and Rose Beuret, in the park of the house where he lived from the end of 1893. Behind it stands the front
+  of the burnt castle of Issy, which he bought and had set up here.
+  In bad weather the park may be shut.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: "The Thinker, Bielefeld"
+  alias: [Der Denker, Le Penseur]
+  shape: point
+  location: {value: {lat: 52.01808, lon: 8.52597}, source: "https://commons.wikimedia.org/wiki/File:Le_Penseur_by_Rodin_(Kunsthalle_Bielefeld)_2014-04-10.JPG", note: "where a photograph of the statue was taken; no page read gives its own point"}
+  placed_in: Germany > North Rhine-Westphalia > Bielefeld
+  stood: {source: "https://de.wikipedia.org/wiki/Kunsthalle_Bielefeld", note: "before the Kunsthalle, which opened in 1968; no page read gives the year of the statue. It was lent to Switzerland from the end of November 2020 and came back at the end of November 2021"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://de.wikipedia.org/wiki/Kunsthalle_Bielefeld"}
+    - {value: Georges Rudier, role: builder, source: "https://cool.culturalheritage.org/jaic/articles/jaic37-02-002.html", note: "the foundry, printed George"}
+  part_of: {value: the-thinker, role: copy, source: "https://de.wikipedia.org/wiki/Kunsthalle_Bielefeld"}
+  access: {value: open, source: "https://de.wikipedia.org/wiki/Kunsthalle_Bielefeld", note: "in the open before the door of the Kunsthalle"}
+  visible: something
+  picture: "Le Penseur by Rodin (Kunsthalle Bielefeld) 2014-04-10.JPG"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://de.wikipedia.org/wiki/Kunsthalle_Bielefeld"
+  - "https://kunsthalle-bielefeld.de/skulpturenpark"
+  - "https://de.wikipedia.org/wiki/Der_Denker"
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+  - "https://cool.culturalheritage.org/jaic/articles/jaic37-02-002.html"
+unmodelled: []
+notes: |
+  Before the entrance of the Kunsthalle, on a polished granite base since 2021; it weighs 800 kg. While it was away a fir hung
+  with thoughts stood in its place.
+  It was bought in 1968 and bears the number 13/13, by a conservation journal of 1998. That is one more than the twelve the Musée
+  Rodin may cast, so the journal takes it for a slip or an illegal cast. No page read gives the year of its casting, and none of
+  2025 or later shows it there. The building is to be repaired and enlarged from 2027.
