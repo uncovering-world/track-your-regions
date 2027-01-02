@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q4745542}
+statements:
+  name: Cotacachi Cayapas National Park
+  alias: [Parque Nacional Cotacachi-Cayapas, {value: Cotacachi Cayapas Ecological Reserve, from: "1979-11-20", until: "2019-05-07", source: "https://es.wikipedia.org/wiki/Parque_nacional_Cotacachi-Cayapas"}]
+  shape: area
+  outline: {osm: relation/225653}
+  location: {lat: 0.58333, lon: -78.68333}
+  placed_in:
+    - {value: Ecuador > Imbabura, source: "https://es.wikipedia.org/wiki/Parque_nacional_Cotacachi-Cayapas"}
+    - {value: Ecuador > Esmeraldas, source: "https://es.wikipedia.org/wiki/Parque_nacional_Cotacachi-Cayapas"}
+  founded: {from: "1968-08-29", source: "https://es.wikipedia.org/wiki/Parque_nacional_Cotacachi-Cayapas", note: "as a national reserve; an ecological reserve since 20 November 1979 and a national park since 7 May 2019"}
+  access: {value: open, source: "https://www.eluniverso.com/noticias/ecuador/ruta-turistica-en-imbabura-ruta-turistica-en-imbabura-este-feriado-del-2-3-4-de-noviembre-que-hacer-en-imbabura-este-feriado-que-visitar-en-imbabura-este-feriado-nota/", note: "at the lake of Cuicocha, where people came for the boats by a newspaper of 29 October 2025, and where a swimming race was to bring more than 5,000 visitors on 11 and 12 July 2026 (https://cotacachi.gob.ec/cuicocha-recibe-a-los-mejores-nadadores-del-pais-y-el-mundo/). No page of 2025 or 2026 read speaks of the other ways in"}
+  visible: something
+  website: {value: "http://www.ambiente.gob.ec/reserva-ecologica-cotacachi-cayapas/", source: "https://es.wikipedia.org/wiki/Parque_nacional_Cotacachi-Cayapas", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cotacachi_Cayapas_Ecological_Reserve"
+  picture: "Visitor Center, Reserva Cotacachi, Ecuador, nice view.jpg"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q4745542"
+  - "https://en.wikipedia.org/wiki/Cotacachi_Cayapas_Ecological_Reserve"
+  - "https://es.wikipedia.org/wiki/Parque_nacional_Cotacachi-Cayapas"
+  - "https://de.wikipedia.org/wiki/Nationalpark_Cotacachi_Cayapas"
+  - "https://www.eluniverso.com/noticias/ecuador/ruta-turistica-en-imbabura-ruta-turistica-en-imbabura-este-feriado-del-2-3-4-de-noviembre-que-hacer-en-imbabura-este-feriado-que-visitar-en-imbabura-este-feriado-nota/"
+  - "https://cotacachi.gob.ec/cuicocha-recibe-a-los-mejores-nadadores-del-pais-y-el-mundo/"
+  - "https://www.roughguides.com/ecuador/northern-sierra/around-otavalo/"
+unmodelled: []
+notes: |
+  A park that reaches from the top of the volcano Cotacachi down to the rainforest near the coast in Esmeraldas. Travellers from
+  Otavalo see its south-eastern corner, with the lake of Cuicocha and the volcano, and each of the two has a file of its own.
+  It was the second protected area on the mainland of Ecuador. It has been made larger twice: from 204,420 ha to 243,638 in 2002, and to
+  272,030 in 2017; measured on the official map it is 260,961.44 ha.
+  The Chachi, also called Cayapas, and Afro-Ecuadorian villages live in the low part. About 500 kinds of birds are known here, and the
+  condor is its emblem.

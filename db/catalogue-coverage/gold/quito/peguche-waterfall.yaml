@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: peguche-waterfall
+statements:
+  name: Cascada de Peguche
+  alias: [Peguche Waterfall]
+  shape: point
+  location: {value: {lat: 0.23889, lon: -78.23889}, source: "https://commons.wikimedia.org/wiki/File:Panorámica_de_la_cascada_de_Peguche.jpg", note: "where the camera stood, by the page of the picture; no article has a point"}
+  placed_in: {value: Ecuador > Imbabura > Otavalo, source: "https://www.primicias.ec/sociedad/feriado-dia-difuntos-noviembre2025-imbabura-otavalo-ibarra-cotacachi-108348/", note: "in the parish of Miguel Egas Cabezas"}
+  access: {value: open, source: "https://www.eluniverso.com/noticias/ecuador/ruta-turistica-en-imbabura-ruta-turistica-en-imbabura-este-feriado-del-2-3-4-de-noviembre-que-hacer-en-imbabura-este-feriado-que-visitar-en-imbabura-este-feriado-nota/", note: "0.50 dollars (USD) a person, and 0.50 more for the rope ride, the hanging bridge and the other games, by a newspaper of 29 October 2025. It was still a stop for visitors on 7 August 2026 (https://www.eluniverso.com/noticias/ecuador/imbabura-espera-a-los-turistas-en-este-feriado-con-una-ruta-de-10-paradas-en-el-geoparque-mundial-de-la-unesco-nota/). No page read gives the hours"}
+  visible: something
+  picture: "Panorámica de la cascada de Peguche.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Otavalo"
+  - "https://es.wikivoyage.org/wiki/Otavalo"
+  - "https://es.wikipedia.org/wiki/Otavalo"
+  - "https://commons.wikimedia.org/wiki/File:Panorámica_de_la_cascada_de_Peguche.jpg"
+  - "https://www.eluniverso.com/noticias/ecuador/ruta-turistica-en-imbabura-ruta-turistica-en-imbabura-este-feriado-del-2-3-4-de-noviembre-que-hacer-en-imbabura-este-feriado-que-visitar-en-imbabura-este-feriado-nota/"
+  - "https://www.eluniverso.com/noticias/ecuador/imbabura-espera-a-los-turistas-en-este-feriado-con-una-ruta-de-10-paradas-en-el-geoparque-mundial-de-la-unesco-nota/"
+  - "https://www.primicias.ec/sociedad/feriado-dia-difuntos-noviembre2025-imbabura-otavalo-ibarra-cotacachi-108348/"
+  - "https://www.expreso.ec/actualidad/cascada-peguche-magico-lugar-ancestral-46372.html"
+  - "https://www.eltelegrafo.com.ec/noticias/regional/1/la-cascada-de-peguche-uno-de-los-atractivos-de-otavalo"
+  - "https://www.roughguides.com/ecuador/northern-sierra/otavalo/"
+unmodelled: []
+notes: |
+  A waterfall in a protected wood about 3 km from Otavalo, sacred to the Kichwa people, where they wash away bad energy. The water comes
+  from the lake of San Pablo.
+  From the gate it is a walk of five to fifteen minutes past stalls with food and crafts. A path leads on to a second, smaller fall of
+  6 m above, and there are small pools, a viewpoint and a place to camp.
+  The village Fakcha Llakta, whose name means village of the waterfall, looks after the place. Until 1980 it was the land of an hacienda.
+  The path is said to have been made in 1613 by the people of the village, for carrying food and driving cattle when they were bondsmen
+  (a newspaper of 29 October 2025).
+  At Inti Raymi, the feast of the sun in June, dancers from many villages bathe here in the evening before the dances begin. Rough Guides
+  asks travellers to come to it only when a local invites them.
+  The sources do not agree on the height: 30 m by two newspapers, 20 m by the village's guide and 18 m by a third newspaper and both
+  Wikivoyages.

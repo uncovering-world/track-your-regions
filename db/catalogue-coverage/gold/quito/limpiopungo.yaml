@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: limpiopungo
+ids: {wikidata: Q13189944}
+statements:
+  name: Laguna de Limpiopungo
+  alias: [Lago Limpiopungo, Limpiopungo]
+  shape: area
+  outline: {osm: way/169305819}
+  location: {lat: -0.61361, lon: -78.475}
+  placed_in: {value: Ecuador > Pichincha, source: "https://www.wikidata.org/wiki/Q13189944", note: "the item's province; no article or guide read names one"}
+  within: {value: cotopaxi-national-park, source: "https://www.roughguides.com/ecuador/central-sierra/parque-nacional-cotopaxi/", note: "about 15 km from the main gate"}
+  access: {value: open, source: "https://www.expreso.ec/quito/ruta-en-bicicleta-por-el-cotopaxi-paseo-familiar-una-hora-de-quito-275083.html", note: "with the park, entry 8:00 to 15:00, out by 17:00, by the page of 20 February 2026 on the park"}
+  visible: something
+  picture: "Cotopaxi National Park Laguna de Limpiopungo seen from the trail 04.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q13189944"
+  - "https://es.wikivoyage.org/wiki/Parque_Nacional_Cotopaxi"
+  - "https://www.roughguides.com/ecuador/central-sierra/parque-nacional-cotopaxi/"
+  - "https://www.elcomercio.com/tendencias/cotopaxi-guias-cuidan-limpiopungo-planeta"
+  - "https://www.expreso.ec/quito/ruta-en-bicicleta-por-el-cotopaxi-paseo-familiar-una-hora-de-quito-275083.html"
+unmodelled: []
+notes: |
+  A long, shallow lake on the plain at 3,800 m, edged with reeds, of about 20 ha by the Spanish Wikivoyage. When the clouds part it
+  mirrors Rumiñahui, a peak of 4,712 m to the north-west, and the cone of Cotopaxi.
+  A footpath goes round it in an hour, and a path to the lower slopes of Rumiñahui leaves from its north shore (Rough Guides, 2023).
+  It is a place for water birds, and wild horses, deer and rabbits come to drink (a newspaper of 6 April 2018). Rain keeps it filled.

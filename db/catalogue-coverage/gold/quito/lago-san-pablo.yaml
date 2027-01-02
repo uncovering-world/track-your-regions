@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lago-san-pablo
+ids: {wikidata: Q1800402}
+statements:
+  name: Lago San Pablo
+  alias: [Laguna de San Pablo, Imbacocha, Imbakucha]
+  shape: area
+  outline: {osm: way/7930326}
+  location: {lat: 0.20597, lon: -78.21913}
+  placed_in: {value: Ecuador > Imbabura > Otavalo, source: "https://es.wikipedia.org/wiki/Lago_San_Pablo"}
+  access: {value: open, source: "https://www.eluniverso.com/noticias/ecuador/ruta-turistica-en-imbabura-ruta-turistica-en-imbabura-este-feriado-del-2-3-4-de-noviembre-que-hacer-en-imbabura-este-feriado-que-visitar-en-imbabura-este-feriado-nota/", note: "by a newspaper of 29 October 2025: at the Parque Acuático daily 8:00 to 18:00, on weekends and holidays to 19:00, small boats 2 dollars (USD), children 1, and a larger boat 4, children 2; at the inn Puerto Lago rowing and pedal boats 5, a cruise 7"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Lago_San_Pablo"
+  picture: "Lago San Pablo.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1800402"
+  - "https://es.wikipedia.org/wiki/Lago_San_Pablo"
+  - "https://es.wikipedia.org/wiki/Otavalo"
+  - "https://de.wikipedia.org/wiki/Lago_San_Pablo"
+  - "https://de.wikipedia.org/wiki/Imbabura_(Vulkan)"
+  - "https://fr.wikipedia.org/wiki/Lac_San_Pablo"
+  - "https://www.roughguides.com/ecuador/northern-sierra/around-otavalo/"
+  - "https://www.eluniverso.com/noticias/ecuador/ruta-turistica-en-imbabura-ruta-turistica-en-imbabura-este-feriado-del-2-3-4-de-noviembre-que-hacer-en-imbabura-este-feriado-que-visitar-en-imbabura-este-feriado-nota/"
+  - "https://www.primicias.ec/sociedad/feriado-dia-difuntos-noviembre2025-imbabura-otavalo-ibarra-cotacachi-108348/"
+unmodelled: []
+notes: |
+  The largest lake of the province, 2,660 m up at the foot of the volcano Imbabura and close to Otavalo. Weavers' villages lie
+  along its reedy shore, and the reed, totora, goes into crafts and boats.
+  Visitors row, ride out in motor boats and eat by the water. In September swimmers cross the lake in a race of the Yamor feast. The town of
+  Otavalo stood on this shore until it was moved in 1673 (the Spanish article on Otavalo).
+  The villages keep feasts of their own: El Coraza in San Rafael on 19 August and Los Pendoneros in San Rafael and San Roque on
+  15 October (Rough Guides, 2024).
+  The sources do not agree on its size: 583 ha and 83 m deep by the text of the Spanish article, 6.7 km² and 35 m by the French one, about
+  1.8 km² by the German one. The water leaves it to the north and falls at Peguche; the Spanish article has it the other way round.

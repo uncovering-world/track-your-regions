@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-condor
+ids: {wikidata: Q117358068}
+statements:
+  name: Parque Cóndor
+  alias: [Condor Park, Parque del Condor]
+  shape: area
+  location: {lat: 0.23196, lon: -78.23996}
+  placed_in: {value: Ecuador > Imbabura > Otavalo, source: "https://www.eluniverso.com/noticias/ecuador/parque-condor-imbabura-reactivada-sitios-turisticos-en-imbabura-que-hacer-en-imbabura-como-llegar-al-parque-condor-en-imbabura-especies-de-aves-en-el-parque-condor-nota/"}
+  stood: {from: "2004-11", source: "https://www.eltelegrafo.com.ec/noticias/regional/1/joep-hendriks-dejo-holanda-para-crear-un-refugio-de-aves-rapaces-en-otavalo"}
+  founded: {from: "2004-11", source: "https://www.eltelegrafo.com.ec/noticias/regional/1/joep-hendriks-dejo-holanda-para-crear-un-refugio-de-aves-rapaces-en-otavalo", note: "by Joep Hendriks, a falconer from the Netherlands, with two birds"}
+  access: {value: open, source: "https://www.parquecondor.com/", note: "Wednesday to Sunday and on holidays 9:30 to 17:00: 6 dollars (USD), children of 3 to 11 years 3, disabled people 3 (read in January 2027); seniors pay 3 too by a newspaper of 29 October 2025 (https://www.eluniverso.com/noticias/ecuador/parque-condor-imbabura-reactivada-sitios-turisticos-en-imbabura-que-hacer-en-imbabura-como-llegar-al-parque-condor-en-imbabura-especies-de-aves-en-el-parque-condor-nota/). Birds are flown at 11:30 and 15:30, at 15:00 by the newspaper, and at other hours in rain. Pets may not come in"}
+  season_rule: {value: "Closed on Mondays and Tuesdays, holidays aside", source: "https://www.parquecondor.com/"}
+  visible: something
+  website: "https://www.parquecondor.com/"
+  address: {value: "Camino principal, comunidad Pucará Alto, parroquia Eugenio Espejo, Otavalo", source: "https://www.parquecondor.com/politica-de-privacidad/"}
+  picture: "Parque del Condor Ecuador 1260.jpg"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q117358068"
+  - "https://www.parquecondor.com/"
+  - "https://www.parquecondor.com/quienes-somos/"
+  - "https://www.parquecondor.com/nuestras-instalaciones/"
+  - "https://www.parquecondor.com/como-llegar/"
+  - "https://www.parquecondor.com/politica-de-privacidad/"
+  - "https://www.eluniverso.com/noticias/ecuador/parque-condor-imbabura-reactivada-sitios-turisticos-en-imbabura-que-hacer-en-imbabura-como-llegar-al-parque-condor-en-imbabura-especies-de-aves-en-el-parque-condor-nota/"
+  - "https://www.eltelegrafo.com.ec/noticias/regional/1/joep-hendriks-dejo-holanda-para-crear-un-refugio-de-aves-rapaces-en-otavalo"
+  - "https://www.eltelegrafo.com.ec/noticias/regional-norte/1/parque-condor-un-espacio-que-promueve-la-conservacion"
+unmodelled: []
+notes: |
+  A park of birds of prey on the hill Pucará de Curyloma, 2,800 m up, 5 km by a signed road from Otavalo, with a wide view of Imbabura, Cotacachi and the lake
+  of San Pablo. A taxi takes 15 minutes and costs about 5 dollars; on foot it is an hour to an hour and a half (the newspaper of October 2025).
+  Eagles, hawks, owls and four Andean condors live in large cages, about a hundred birds of more than fifty species by that newspaper; 18
+  species by one of March 2017. By the park's own word none was taken from the wild by it: they were rescued, given by other centres or brought by the
+  ministry. Some are nursed and set free, away from people.
+  Twice a day trained birds fly free before the visitors, after the manner of falconry, with a talk on birds of prey.
+  A foundation that works for no profit runs it, on 17 ha. The park has a café and a playground.

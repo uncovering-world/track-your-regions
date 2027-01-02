@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yahuarcocha
+ids: {wikidata: Q87628186}
+statements:
+  name: Laguna de Yahuarcocha
+  alias: [Yahuarcocha, Yaguarcocha]
+  shape: area
+  outline: {osm: way/28722516}
+  location: {lat: 0.37306, lon: -78.10057}
+  placed_in: {value: Ecuador > Imbabura > Ibarra, source: "https://es.wikipedia.org/wiki/Laguna_de_Yahuarcocha"}
+  access: {value: open, source: "https://www.eluniverso.com/noticias/ecuador/imbabura-espera-a-los-turistas-en-este-feriado-con-una-ruta-de-10-paradas-en-el-geoparque-mundial-de-la-unesco-nota/", note: "named among the stops for visitors by a newspaper of 7 August 2026. Rowing and pedal boats and fishing 5 dollars (USD) a person, paragliding 10 to 30, by the same newspaper of 29 October 2025 (https://www.eluniverso.com/noticias/ecuador/ruta-turistica-en-imbabura-ruta-turistica-en-imbabura-este-feriado-del-2-3-4-de-noviembre-que-hacer-en-imbabura-este-feriado-que-visitar-en-imbabura-este-feriado-nota/)"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Laguna_de_Yahuarcocha"
+  picture: "Laguna de Yahuarcocha, La Dolorosa del Priorato, Ecuador, 2015-07-21, DD 27-29 PAN.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q87628186"
+  - "https://es.wikipedia.org/wiki/Laguna_de_Yahuarcocha"
+  - "https://es.wikipedia.org/wiki/Ibarra_(Ecuador)"
+  - "https://www.eluniverso.com/noticias/ecuador/ruta-turistica-en-imbabura-ruta-turistica-en-imbabura-este-feriado-del-2-3-4-de-noviembre-que-hacer-en-imbabura-este-feriado-que-visitar-en-imbabura-este-feriado-nota/"
+  - "https://www.eluniverso.com/noticias/ecuador/imbabura-espera-a-los-turistas-en-este-feriado-con-una-ruta-de-10-paradas-en-el-geoparque-mundial-de-la-unesco-nota/"
+  - "https://www.eluniverso.com/noticias/ecuador/escapate-a-ibarra-para-disfrutar-del-patrimonio-naturaleza-y-gastronomia-nota/"
+  - "https://www.primicias.ec/sociedad/ministerio-ambiente-denuncia-contaminacion-quimica-laguna-yaguarcocha-92144/"
+unmodelled: []
+notes: |
+  A shallow lake at the northern way into Ibarra, 2,210 m up, where the people of the town come to row, walk, cycle and eat fried tilapia.
+  The name is Kichwa for lake of blood. On its shore the Inca army broke the last resistance of the peoples of the north; the chronicles
+  say that the dead were thrown into the water and turned it red. They do not agree on how many died or how. The national institute of
+  heritage has declared it the third sacred lake of Ecuador.
+  A motor-racing track runs round the lake, and car races are held on it through the year.
+  In March 2025 a spill of chemicals got into the water, and the ministry of the environment took it to the prosecutor.
+  The sources do not agree on the size: 240.51 ha and 7 m deep by the Spanish article, 187.5 ha and 5.5 m by a newspaper of 19 March
+  2025.

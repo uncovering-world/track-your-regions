@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: termas-de-papallacta
+ids: {wikidata: [Q23886729, Q111415057]}
+statements:
+  name: Termas de Papallacta
+  alias: [Termas Papallacta, Papallacta hot springs, Termas de Papallacta Spa and Resort]
+  shape: area
+  location: {lat: -0.35928, lon: -78.15004}
+  placed_in: {value: Ecuador > Napo > Papallacta, source: "https://es.wikipedia.org/wiki/Papallacta"}
+  construction:
+    - {from: "1994-06", until: "", source: "https://www.termaspapallacta.com/wp-content/uploads/2020/10/TERMAS-DE-PAPALLACTA-EL-INICIO-DE-UN-SUENO1.pdf", note: "the older baths and their restaurant rebuilt, in wood, stone and straw"}
+    - {from: "1996", until: "1997", source: "https://www.termaspapallacta.com/wp-content/uploads/2020/10/TERMAS-DE-PAPALLACTA-EL-INICIO-DE-UN-SUENO1.pdf", note: "new pools, the first 13 rooms of the hotel and the second baths, Jambiyacu, decided on at the end of 1995"}
+    - {from: "1998", until: "2001", source: "https://www.termaspapallacta.com/wp-content/uploads/2020/10/TERMAS-DE-PAPALLACTA-EL-INICIO-DE-UN-SUENO1.pdf", note: "the hotel's restaurant, six cabins, the Exploratorio of 1999 and 19 more rooms; some of the pools of the older baths were made over in 1998"}
+    - {until: "2003-12", source: "https://www.termaspapallacta.com/wp-content/uploads/2020/10/TERMAS-DE-PAPALLACTA-EL-INICIO-DE-UN-SUENO1.pdf", note: "the spa: Jambiyacu made over into its pools by 2002, and the Club Termal for treatments"}
+    - {until: "2005", source: "https://www.termaspapallacta.com/wp-content/uploads/2020/10/TERMAS-DE-PAPALLACTA-EL-INICIO-DE-UN-SUENO1.pdf", note: "the convention centre and seven more cabins"}
+    - {until: "2007-10", source: "https://www.termaspapallacta.com/wp-content/uploads/2020/10/TERMAS-DE-PAPALLACTA-EL-INICIO-DE-UN-SUENO1.pdf", note: "a new reception and a bar"}
+    - {until: "2013", source: "https://www.termaspapallacta.com/wp-content/uploads/2020/10/TERMAS-DE-PAPALLACTA-EL-INICIO-DE-UN-SUENO1.pdf", note: "the baths made over"}
+  stood: true
+  founded: {from: "1994-06", source: "https://www.termaspapallacta.com/wp-content/uploads/2020/10/TERMAS-DE-PAPALLACTA-EL-INICIO-DE-UN-SUENO1.pdf", note: "six Ecuadorians joined to rebuild the baths and gave them this name"}
+  use:
+    - {value: thermal baths, source: "https://www.termaspapallacta.com/balneario/"}
+    - {value: hotel, from: "1996", source: "https://www.termaspapallacta.com/wp-content/uploads/2020/10/TERMAS-DE-PAPALLACTA-EL-INICIO-DE-UN-SUENO1.pdf"}
+  access: {value: open, source: "https://www.termaspapallacta.com/balneario/", note: "the baths (balneario) daily 6:00 to 22:30 (last entry 21:00): 10.50 dollars (USD), children of 3 to 11 years and seniors 5.25, younger ones free, a towel 1. The spa Monday to Thursday 9:00 to 21:00, Friday to Sunday and on holidays 8:30 to 22:30: 25 dollars, children 17, seniors and disabled people 12.50, hotel guests 17 and their children 13.50; a bathing cap is a must there (https://www.termaspapallacta.com/spa/). Read in January 2027. No pets but assistance animals (https://www.termaspapallacta.com/preguntas-frecuentes/)"}
+  address: {value: "Km. 65 vía Quito - Baeza, Papallacta", source: "https://www.termaspapallacta.com/balneario/"}
+  visible: something
+  website: "https://www.termaspapallacta.com/"
+  picture: {rule: "the outdoor pools of the Termas de Papallacta among the green slopes", note: "no picture surely of these baths was found on Commons in January 2027"}
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q23886729"
+  - "https://es.wikipedia.org/wiki/Papallacta"
+  - "https://en.wikivoyage.org/wiki/Papallacta"
+  - "https://www.termaspapallacta.com/"
+  - "https://www.termaspapallacta.com/balneario/"
+  - "https://www.termaspapallacta.com/spa/"
+  - "https://www.termaspapallacta.com/nosotros/"
+  - "https://www.termaspapallacta.com/preguntas-frecuentes/"
+  - "https://www.termaspapallacta.com/wp-content/uploads/2020/10/TERMAS-DE-PAPALLACTA-EL-INICIO-DE-UN-SUENO1.pdf"
+  - "https://www.primicias.ec/economia/feriado-reservas-hoteleras-navidad-ecuador-turismo-fenomeno-nino-140144/"
+unmodelled: []
+notes: |
+  Hot pools in the open air on the Andean moor, 3,250 m up. The roofs were of straw until 2012 and have been of wooden tiles since. There are two parts, each with its own ticket. The baths have ten hot
+  pools of different heat and three cold ones. The spa, dearer, has five hot pools with jets and one ice-cold one. A hotel with pools for its
+  guests belongs to them, which the second item is of.
+  The water comes out of the ground at 60 to 70 degrees and is 36 to 38 in the pools. It is rain that has seeped into the old volcano
+  Chacana and been heated there (the baths' own site).
+  The house advises against the pools for pregnant women, people with heart trouble or high blood pressure, and after drinking.
+  Baths stood here before 1994, which guests took for the town's; no page read gives their year. The Spanish article on
+  Papallacta has the first pools of the area built once the road had come, in the 1970s. The house's second baths, Jambiyacu, were meant for
+  people of small means, who did not come as hoped.
+  They lie above the village of Papallacta, whose bus stop is 2.7 km away downhill. Other baths in the village belong to the parish and to private owners.
+  A newspaper of 23 December 2026 named them among the places to go to at the year's end.

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cotacachi
+ids: {wikidata: Q1001959}
+statements:
+  name: Cotacachi
+  alias: [Santa Ana de Cotacachi]
+  shape: area
+  location: {lat: 0.3, lon: -78.26667}
+  placed_in: Ecuador > Imbabura > Cotacachi
+  founded: {from: "1544", source: "https://es.wikipedia.org/wiki/Cotacachi", note: "by Fray Pedro de la Peña; the article calls the first founding uncertain, and people lived here before the Incas"}
+  access: open
+  visible: something
+  website: "https://cotacachi.gob.ec/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cotacachi_(city)"
+  picture: "Cotacachi Ecuador657.jpg"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1001959"
+  - "https://en.wikipedia.org/wiki/Cotacachi_(city)"
+  - "https://es.wikipedia.org/wiki/Cotacachi"
+  - "https://de.wikipedia.org/wiki/Cotacachi_(Stadt)"
+  - "https://it.wikipedia.org/wiki/Cotacachi"
+  - "https://www.roughguides.com/ecuador/northern-sierra/around-otavalo/"
+  - "https://www.primicias.ec/entretenimiento/turismo-cotacachi-cerca-quito-feriado-vacaciones-intag-naturaleza-aguas-termales-124672/"
+  - "https://www.eltelegrafo.com.ec/noticias/regional/1/cuicocha-o-laguna-de-los-dioses-el-principal-atractivo-de-cotacachi"
+unmodelled:
+  - fact: "The composer Segundo Luis Moreno was born in Cotacachi in 1882"
+    class: person-tie
+    missing: "a person's tie to a place that is neither its maker nor its subject, with its date"
+notes: |
+  The leather town of Ecuador, at 2,418 m in the valley between the volcanoes Cotacachi and Imbabura. Shops with bags, jackets, belts and
+  shoes line Calle 10 de Agosto, and there are more than 50 workshops. It had 10,526 people in 2022.
+  On the main square, Parque Abdón Calderón, stands the white-domed church La Matriz, begun in 1919 and finished in 1955. A few steps away
+  the Museo de las Culturas, in the old town hall of 1919–27, shows the crafts and feasts of the country round. A second museum, the Casa
+  de las Culturas, opened again in 2003 after a fire.
+  The dish of the town is carne colorada, pork cooked red with achiote.
+  In late June, at Inti Raymi, dancers of the villages stamp round the square in what they call the taking of the plaza. Men's day sometimes
+  ends in fights.
+  The lake of Cuicocha, 12 km away, has a file of its own. Many retired foreigners have settled here.
+  It has been the seat of its canton since 6 July 1861, or since 1824 by the German article. In 2002 the town was given a prize of UNESCO,
+  Cities for Peace, and since 2019 it has been one of the country's Pueblos Mágicos, magical towns.

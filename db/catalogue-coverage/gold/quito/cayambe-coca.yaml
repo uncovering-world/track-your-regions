@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cayambe-coca
+ids: {wikidata: Q4744643}
+statements:
+  name: Cayambe Coca National Park
+  alias: [Parque Nacional Cayambe Coca, {value: Cayambe Coca Ecological Reserve, until: "2010", source: "https://es.wikipedia.org/wiki/Parque_nacional_Cayambe-Coca"}]
+  shape: area
+  outline: {osm: relation/225646}
+  location: {lat: 0.05, lon: -77.8}
+  placed_in:
+    - {value: Ecuador > Pichincha, source: "https://www.primicias.ec/sociedad/feriado-10agosto-independencia-parque-cayambe-coca-lagunas-volcanes-quito-129719/"}
+    - {value: Ecuador > Imbabura, source: "https://www.primicias.ec/sociedad/feriado-10agosto-independencia-parque-cayambe-coca-lagunas-volcanes-quito-129719/"}
+    - {value: Ecuador > Napo, source: "https://www.primicias.ec/sociedad/feriado-10agosto-independencia-parque-cayambe-coca-lagunas-volcanes-quito-129719/"}
+    - {value: Ecuador > Sucumbíos, source: "https://www.primicias.ec/sociedad/feriado-10agosto-independencia-parque-cayambe-coca-lagunas-volcanes-quito-129719/"}
+  founded: {from: "1970-11-17", source: "https://es.wikipedia.org/wiki/Parque_nacional_Cayambe-Coca", note: "as an ecological reserve; a national park since 2010"}
+  access: {value: open, source: "https://www.primicias.ec/sociedad/feriado-10agosto-independencia-parque-cayambe-coca-lagunas-volcanes-quito-129719/", note: "entry is free (page of 7 August 2026); visitors sign in at the gate (https://www.expreso.ec/quito/a-45-minutos-de-quito-el-paraiso-de-paramo-y-lagunas-que-casi-nadie-explora-280523.html, 1 May 2026). No page of 2025 or 2026 gives the hours; Rough Guides, changed in May 2024, has the gate at Las Puntas open 7:00 to 18:00 and asks for an identity paper (https://www.roughguides.com/ecuador/northern-sierra/cayambe-around/)"}
+  visible: something
+  website: {value: "http://www.ambiente.gob.ec/parque-nacional-cayambe-coca/", source: "https://www.wikidata.org/wiki/Q4744643", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cayambe_Coca_National_Park"
+  picture: "LagunaBanosCayambeCocaNapoEcuador.jpg"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q4744643"
+  - "https://en.wikipedia.org/wiki/Cayambe_Coca_National_Park"
+  - "https://es.wikipedia.org/wiki/Parque_nacional_Cayambe-Coca"
+  - "https://de.wikipedia.org/wiki/Nationalpark_Cayambe_Coca"
+  - "https://fr.wikipedia.org/wiki/Parc_national_Cayambe-Coca"
+  - "https://en.wikivoyage.org/wiki/Cayambe_Coca_National_Park"
+  - "https://www.primicias.ec/sociedad/feriado-10agosto-independencia-parque-cayambe-coca-lagunas-volcanes-quito-129719/"
+  - "https://www.expreso.ec/quito/a-45-minutos-de-quito-el-paraiso-de-paramo-y-lagunas-que-casi-nadie-explora-280523.html"
+  - "https://www.roughguides.com/ecuador/northern-sierra/cayambe-around/"
+unmodelled: []
+notes: |
+  A park of more than 400,000 ha that falls from the ice of the volcano Cayambe, 5,790 m high, to the rainforest at 600 m. The volcano
+  has a file of its own.
+  The easiest way in from Quito is by the road to Papallacta, at the place called La Virgen, 45 minutes from the centre. Past the
+  gate a track of three kilometres climbs to the aerials, and from there the marked path Agua y Vida leads by the lagoons Negra,
+  Parcacocha and Anteojos. Mornings are best, for clouds come in early in the afternoon.
+  The Andean bear, the condor and the mountain tapir live here. More than 80 per cent of the water that reaches Quito comes from this
+  high grassland (a newspaper of 1 May 2026).
+  The park has two more entrances by the English Wikivoyage, at the town of Cayambe, for the volcano, and at Santa Rosa de Quijos on the
+  eastern side. That page writes an entry fee of 10 dollars (USD); the newspaper of August 2026, which has entry free, is the newer.
+  Kichwa people live in the park at Oyacachi, a village with hot springs of its own, and Cofán people at Sinangoé in the north-east.
+  The waterfall of San Rafael, 131 m high and once the highest in the country, fell dry on 2 February 2020 when the river broke a new way through the
+  rock above it.

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: quito-zoo
+ids: {wikidata: Q6171790}
+statements:
+  name: Wiwa Quito
+  alias:
+    - {value: Zoológico de Quito, until: "2026-06-10", source: "https://www.primicias.ec/ciencia-tecnologia/zoologico-quito-wiwa-cambio-nombre-habitat-sisa-oso-anteojos-125085/", note: "its name until that day"}
+    - Zoológico de Guayllabamba
+    - Quito Zoo
+    - Guayllabamba zoo
+  shape: area
+  outline: {osm: way/354962559}
+  location: {lat: -0.07082, lon: -78.35793}
+  placed_in: {value: Ecuador > Pichincha > Quito, source: "https://es.wikipedia.org/wiki/Wiwa_Quito", note: "in the parish of Guayllabamba"}
+  construction:
+    - {until: "2026-06-10", source: "https://www.primicias.ec/ciencia-tecnologia/zoologico-quito-wiwa-cambio-nombre-habitat-sisa-oso-anteojos-125085/", note: "the enclosure in the ravine for three spectacled bears"}
+  stood: {from: "1997-08-18", source: "https://es.wikipedia.org/wiki/Wiwa_Quito", note: "the opening at Guayllabamba"}
+  founded: {from: "1997-08-18", source: "https://es.wikipedia.org/wiki/Wiwa_Quito", note: "its animals came from the older Zoológico Amazonas of a military school in Quito"}
+  access: {value: open, source: "https://wiwaquito.org/", note: "Tuesday to Sunday 9:00 to 17:00: 8 dollars (USD), children 6, seniors 4, disabled people free (read in January 2027). A newspaper of 10 June 2026 has Tuesday to Sunday and holidays 9:00 to 16:00 (https://www.primicias.ec/ciencia-tecnologia/zoologico-quito-wiwa-cambio-nombre-habitat-sisa-oso-anteojos-125085/)"}
+  season_rule: {value: "Closed on Mondays", source: "https://wiwaquito.org/"}
+  address: {value: "Pasaje Pircabamba y calle Rumichupa, Guayllabamba", source: "https://www.primicias.ec/ciencia-tecnologia/zoologico-quito-wiwa-cambio-nombre-habitat-sisa-oso-anteojos-125085/"}
+  visible: something
+  website: "https://wiwaquito.org/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Wiwa_Quito"
+  picture: "Jaguar wiwa quito.jpg"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6171790"
+  - "https://es.wikipedia.org/wiki/Wiwa_Quito"
+  - "https://wiwaquito.org/"
+  - "https://www.primicias.ec/ciencia-tecnologia/zoologico-quito-wiwa-cambio-nombre-habitat-sisa-oso-anteojos-125085/"
+  - "https://www.vistazo.com/sostenibilidad/2026-06-26-zoologico-quito-wiwa-refugio-fauna-silvestre-FI11080005"
+unmodelled: []
+notes: |
+  The zoo of Quito, on 12 ha of steep ground at Guayllabamba, which calls itself a refuge for wild animals since it took a new name on 10 June
+  2026; a magazine has the day after. Wiwa is the Kichwa word for animal.
+  Most of its animals are Ecuador's own, and many were rescued from the trade, from captivity or after injuries: spectacled bears, jaguars,
+  pumas, tapirs, Andean condors, giant tortoises of Galápagos. There are lions from a circus too. Those that can are set free again.
+  The newest enclosure, of more than 3,000 m² in a ravine, was built for the bear Sisa, found chained to a house in 2024 as a cub, and
+  two other bears.
+  The zoo's own site counts 400 animals and 210,000 visitors a year; a newspaper of June 2026 counts 1,300 animals in its care.
+  The Fundación Zoológica del Ecuador has run it since 1999, and the city before. Its bigger plans, a new animal hospital among them, are for the
+  coming years.
+  Buses go to Guayllabamba from the stations of La Ofelia, Río Coca and Carapungo, and a taxi from there (the Spanish article).

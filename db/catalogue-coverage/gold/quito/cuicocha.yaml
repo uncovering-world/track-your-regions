@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cuicocha
+ids: {wikidata: Q1143300}
+statements:
+  name: Laguna de Cuicocha
+  alias: [Cuicocha, Laguna Cuicocha, Laguna de los Dioses]
+  shape: area
+  outline: {osm: relation/2551023}
+  location: {lat: 0.30056, lon: -78.36278}
+  placed_in: {value: Ecuador > Imbabura > Cotacachi, source: "https://www.primicias.ec/sociedad/feriado-dia-difuntos-noviembre2025-imbabura-otavalo-ibarra-cotacachi-108348/"}
+  within: {value: cotacachi-cayapas, source: "https://cotacachi.gob.ec/cuicocha-recibe-a-los-mejores-nadadores-del-pais-y-el-mundo/", note: "in the south-eastern tip of the park"}
+  access: {value: open, source: "https://www.eluniverso.com/noticias/ecuador/ruta-turistica-en-imbabura-ruta-turistica-en-imbabura-este-feriado-del-2-3-4-de-noviembre-que-hacer-en-imbabura-este-feriado-que-visitar-en-imbabura-este-feriado-nota/", note: "boat trips daily 9:00 to 17:00, 4 dollars (USD), children, disabled people and seniors 2, by a newspaper of 29 October 2025. The gate is free and open daily 8:00 to 16:00 by the English Wikivoyage, which gives no date for it"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cuicocha"
+  picture: "Cuicocha, Ecuador.jpg"
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1143300"
+  - "https://en.wikipedia.org/wiki/Cuicocha"
+  - "https://es.wikipedia.org/wiki/Cuicocha"
+  - "https://de.wikipedia.org/wiki/Cuicocha"
+  - "https://fr.wikipedia.org/wiki/Cuicocha"
+  - "https://en.wikivoyage.org/wiki/Laguna_Cuicocha"
+  - "https://www.igepn.edu.ec/cuicocha"
+  - "https://www.roughguides.com/ecuador/northern-sierra/around-otavalo/"
+  - "https://www.eluniverso.com/noticias/ecuador/ruta-turistica-en-imbabura-ruta-turistica-en-imbabura-este-feriado-del-2-3-4-de-noviembre-que-hacer-en-imbabura-este-feriado-que-visitar-en-imbabura-este-feriado-nota/"
+  - "https://www.primicias.ec/sociedad/feriado-dia-difuntos-noviembre2025-imbabura-otavalo-ibarra-cotacachi-108348/"
+  - "https://cotacachi.gob.ec/cuicocha-recibe-a-los-mejores-nadadores-del-pais-y-el-mundo/"
+  - "https://www.elcomercio.com/tendencias/caminata-al-natural-cuicocha/"
+  - "https://www.eltelegrafo.com.ec/noticias/regional/1/cuicocha-o-laguna-de-los-dioses-el-principal-atractivo-de-cotacachi"
+unmodelled:
+  - fact: "Nobody may land on the two islands, Yerovi and Teodoro Wolf, while the lake and its shore are open"
+    class: part-state
+    missing: "the closing of one part of a place while the rest stays open"
+notes: |
+  A round lake some 3 km across in the crater of a volcano, 3,068 m up at the foot of the volcano Cotacachi and 12 km from the town of that
+  name. Two wooded islands stand in the middle. The water is 200 m deep, and no river is known to leave it.
+  Boats go round the islands, and a clear path follows the rim of the crater. It is 10 km long by Rough Guides and 14 km by a newspaper
+  of 2014, and takes about five hours; there is no water to be had on the way. The newspaper names a shorter way of three hours too. A
+  visitor centre stands by the gate, and camping is forbidden (the English Wikivoyage).
+  A great eruption about 3,100 years ago made the crater. The last sign of life was about 2,900 years ago by the Geophysical Institute, and
+  about 650 CE by the English article. Since October 2022 the two volcanoes, Cotacachi and Cuicocha, have been among the 100 geological
+  heritage sites of the International Union of Geological Sciences.
+  Shamans bathe here to cleanse themselves on the second day of Inti Raymi, the feast of the sun at the June solstice. The name is read
+  both as the lake of the guinea pigs and as the lake of the rainbow.
+  Swimmers race in the lake in July; the race of 2026 was the 29th.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mindo
+ids: {wikidata: Q3081485}
+statements:
+  name: Mindo
+  shape: area
+  outline: {osm: way/199648804}
+  location: {lat: -0.05119, lon: -78.7783}
+  placed_in: {value: Ecuador > Pichincha > Mindo, source: "https://es.wikipedia.org/wiki/Mindo", note: "the village is the seat of its parish, in the canton of San Miguel de los Bancos"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mindo,_Ecuador"
+  picture: "ViewOfMindoEcuador.JPG"
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3081485"
+  - "https://en.wikipedia.org/wiki/Mindo,_Ecuador"
+  - "https://es.wikipedia.org/wiki/Mindo"
+  - "https://de.wikipedia.org/wiki/Mindo"
+  - "https://fr.wikipedia.org/wiki/Mindo"
+  - "https://en.wikivoyage.org/wiki/Mindo"
+  - "https://pichinchaesturismo.com/es-ec/pichincha/san-miguel-de-los-bancos/rurales/parroquia-mindo-aa7mi3xz1"
+  - "https://pichinchaesturismo.com/es-ec/pichincha/san-miguel-de-los-bancos/tips-viajar/historia-turismo-mindo-adavaa246"
+  - "https://www.primicias.ec/entretenimiento/mindo-turismo-choco-andino-pichincha-feriado-ecuador-gastronomia-deportes-hospedaje-129761/"
+  - "https://www.eluniverso.com/deportes/otros-deportes/mindo-se-prepara-para-el-feriado-del-10-de-agosto-con-deportes-extremos-entre-cascadas-rios-y-naturaleza-nota/"
+unmodelled: []
+notes: |
+  A village in the cloud forest on the western slope of the Andes, at about 1,250 m, some 80 km north-west of Quito. People come for birds first,
+  and for waterfalls, butterflies, chocolate, tubing on the river and gliding over the forest on cables. The waterfalls and the
+  chief activities have files of their own.
+  About 500 species of birds are known here. In October 1997 it became the first Important Bird Area of South America, by the Spanish article.
+  The Mindo-Nambillo protected forest round the village dates from 12 April 1988; it covers 19,537 ha by the Spanish article and about
+  19,200 by the German one. Young people of the village fought for it, and tourism grew out of their work: tubing began about 1990, and the first
+  course for guides was in 1991. In 1999 some 60 % of the inhabitants left for fear of the eruption of Guagua Pichincha, which brought ash but
+  little damage (the province's tourist page of November 2024). In 2001 and 2002 the village fought an oil pipeline through the forest;
+  it was built, and oil has run in it since November 2003 (the Spanish article).
+  The forest is part of the biosphere reserve Chocó Andino de Pichincha, which UNESCO named in July 2018.
+  Mindo was made a parish on 20 May 1861 by the Spanish article, and Wikivoyage counts that year as its founding; the German article has 1891. An older
+  halting place stood on the way from Quito to Esmeraldas.
+  It is drier from June to November. Direct buses leave from the station of La Ofelia in Quito for 3.10 dollars (USD) each way;
+  Wikivoyage advises buying the return ticket on arrival.
+  The English article uses the name for the whole valley, with parishes that belong to Quito.
