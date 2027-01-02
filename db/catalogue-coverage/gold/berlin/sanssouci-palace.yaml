@@ -32,6 +32,7 @@ statements:
   outline: {osm: way/142038726}
 kinds:
   palaces-and-residences: {}
+  famous-peoples-places: {type: residence}
 sources:
   - "https://en.wikipedia.org/wiki/Sanssouci"
   - "https://de.wikipedia.org/wiki/Schloss_Sanssouci"

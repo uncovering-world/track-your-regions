@@ -29,6 +29,7 @@ statements:
   outline: {osm: relation/7661}
 kinds:
   palaces-and-residences: {}
+  famous-peoples-places: {type: residence}
   historical-sites: {}
 sources:
   - "https://en.wikipedia.org/wiki/Cecilienhof"

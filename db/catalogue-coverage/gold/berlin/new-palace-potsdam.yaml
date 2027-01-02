@@ -30,6 +30,7 @@ statements:
   outline: {osm: way/13792205}
 kinds:
   palaces-and-residences: {}
+  famous-peoples-places: {type: residence}
 sources:
   - "https://en.wikipedia.org/wiki/New_Palace,_Potsdam"
   - "https://de.wikipedia.org/wiki/Neues_Palais"
