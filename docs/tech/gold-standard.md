@@ -719,6 +719,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     1755. Where one page has it fallen and another damaged, the owner's word is followed and the note names the other.
     A market whose hall was pulled down while the trade goes on in the streets round it still stands. The hall is told
     in the note and as a `part-state` gap: Dakar's Sandaga, whose hall went in August 2020.
+  - A first church that served on the same ground until the present one is that church's beginning, however poor it
+    was, where a page dates it: Quito's cathedral stands from the adobe church of 1534.
   - A thing brought from elsewhere starts when it was set up here: the Lateran obelisk in 1588.
   - It starts at the present site. A temple founded elsewhere and moved, or lapsed and founded again on
     the same ground, starts here; its own beginning is its `founded`, and its earlier house is prose.
@@ -730,6 +732,9 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     the founding of the brewery says nothing of when Tanzania's lager was first brewed.
   - It ends with a reason from the model's list (`destroyed`, `demolished`, `removed`, `collapsed`,
     `closed`), dated where a page dates it. A place that stands today has an open end.
+    A train or a ferry ends as `closed` when its company was wound up or its route given up, and no page shows it
+    running since: the train from Quito to Cotopaxi, on 17 March 2020. One that its owner only suspended keeps an
+    open end and states a `closure`, as Havana's Hershey train does.
     `gold:check` refuses a dated end with no reason: a building begun at some time between two years has a `from` alone.
   - A ruin still stands, and its `ruined` says how.
   - It is not written for what does not stand: a dish, a drink, a custom, an event, an activity, a tour
@@ -901,6 +906,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     where a page names who designed them; a refit with no designer stands in the notes.
   - What the ground was before the place began is told in the notes, never as a `use`: the abattoir
     where Sydney Olympic Park was laid out. An earlier use of the same building is a `use`.
+  - A use ends by a page's word, not by the start of the next one: no page says when the tanks of Quito's Yaku
+    fell dry, so the `waterworks` has no known end, though the museum opened in them in 2005.
   - A beach, a headland or an island states what was built on it as its `construction`, and what it was used for
     as its `use`, where the structure has no file of its own. The note names the structure: the rock pool of
     Bilgola Beach.
