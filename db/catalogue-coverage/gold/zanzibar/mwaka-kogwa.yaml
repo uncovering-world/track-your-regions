@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mwaka-kogwa
+ids: {wikidata: Q20624760}
+statements:
+  name: Mwaka Kogwa
+  alias: [Mwaka Koga, Siku ya Mwaka, Nairuzi, Shirazi New Year]
+  shape: none
+  placed_in:
+    - {value: Tanzania > Zanzibar > Unguja > Makunduchi, source: "https://sw.wikipedia.org/wiki/Mwaka_kogwa", note: "the best-known"}
+    - {value: Tanzania > Zanzibar > Pemba > Kojani, source: "https://sw.wikipedia.org/wiki/Mwaka_kogwa"}
+    - {value: Tanzania > Mafia Island > Jibondo, source: "https://sw.wikipedia.org/wiki/Mwaka_kogwa"}
+  season: {value: "held:07/07", source: "https://fr.wikipedia.org/wiki/Mwaka_Kogwa"}
+  season_rule: {value: "23 or 24 July by the Swahili article; the third or fourth week of July, on another date each year, by a guide of October 2026", source: "https://sw.wikipedia.org/wiki/Mwaka_kogwa", note: "the guide: https://www.nomadotravel.app/en/guides/zanzibar-in-july"}
+  occurrence: {from: "2022-07-17", until: "2022-07-17", source: "https://commons.wikimedia.org/wiki/File:Mwaka_Kogwa_in_Makunduchi_2022_064.jpg", note: "the day of the photographs, a Sunday; it is held every year, and no page read gives the day of a later one"}
+  access: {value: open, source: "https://fumba.town/the-let-go-festival/", note: "to everyone; stand back from the fight"}
+  wikipedia_url: "https://sw.wikipedia.org/wiki/Mwaka_kogwa"
+  picture: {value: "Mwaka Kogwa in Makunduchi 2022 064.jpg", note: "women singing round the field, on 17 July 2022"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q20624760"
+  - "https://sw.wikipedia.org/wiki/Mwaka_kogwa"
+  - "https://fr.wikipedia.org/wiki/Mwaka_Kogwa"
+  - "https://en.wikipedia.org/wiki/Makunduchi"
+  - "https://fumba.town/the-let-go-festival/"
+  - "https://fumba.town/2022/10/27/the-one-resort-makunduchi-review/"
+  - "https://funtimesmagazine.com/2024/08/29/503221/together-as-one-the-social-impact-of-mwaka-kogwa-festival-in-tanzania"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-in-july"
+  - "https://commons.wikimedia.org/wiki/File:Mwaka_Kogwa_in_Makunduchi_2022_064.jpg"
+unmodelled: []
+notes: |
+  The old New Year of the villages. On a sports field at Makunduchi women in bright kangas go round singing of family and love. Then the men, up to a thousand, fight with stalks of banana plants, so that the quarrels of the old year are over; they used sticks until the government stopped it.
+  The healer, the mganga, burns a small grass hut and reads the coming year from the way the smoke goes. Everybody eats together afterwards, pilau among other things, and there is loud music and dancing on the beach. Guests are welcome: a good year needs them.
+  Most pages call it the Persian New Year. The Swahili article denies that: that one is in March, and only the name is shared. The French article reads the name as "bath of the year".
+  It was once kept in Mombasa too. Nobody knows when it began: hundreds of years ago by the Swahili article, in the 19th century by a magazine of 2024. The day is best asked for a month before, and shoulders and knees should be covered.

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pweza
+statements:
+  name: Pweza
+  alias: [Octopus curry, Pweza wa nazi]
+  shape: none
+  placed_in: {value: Tanzania > Zanzibar, source: "https://altezzatravel.com/articles/zanzibar-food"}
+  held_at:
+    - {value: the-rock, source: "https://altezzatravel.com/articles/zanzibar-food", note: "by the page revised on 26 May 2026"}
+    - {value: lukmaan, source: "https://www.zanzibar.com/places/lukmaan/", note: "in curry with pilau, by the page of October 2023"}
+    - {value: chumbe-island, source: "https://matadornetwork.com/read/zanzibar-food/", note: "as a stew at the lunch of a day trip, by the page of January 2025"}
+    - {value: forodhani-gardens, source: "https://www.nomadotravel.app/en/guides/zanzibar-markets-guide", note: "grilled, by the page of 22 October 2026"}
+  picture: {rule: "Octopus in coconut curry, or grilled on a skewer, in Zanzibar", note: "no picture of the dish from Zanzibar was found on Commons in January 2027"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://altezzatravel.com/articles/zanzibar-food"
+  - "https://www.zanzibar.com/places/lukmaan/"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-markets-guide"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-food-guide"
+  - "https://matadornetwork.com/read/zanzibar-food/"
+unmodelled:
+  - fact: "Octopus curry is also served at the Aya Beach Restaurant"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places, of which held_at names only those with a file"
+notes: |
+  Pweza is Swahili for octopus. Pweza wa nazi is octopus in a thick coconut sauce with garlic, ginger, tomato, turmeric and cumin, eaten with rice or ugali. At the night market the octopus is grilled.
+  The Rock has to be booked ahead. No Wikidata item of the dish was found.

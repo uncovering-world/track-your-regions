@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sugarcane-juice
+ids: {wikidata: Q718680}
+statements:
+  name: Sugarcane juice
+  shape: none
+  placed_in:
+    - {value: Tanzania > Zanzibar, source: "https://altezzatravel.com/articles/zanzibar-food", note: "with lime and ginger"}
+    - {value: Egypt, source: "https://ar.wikipedia.org/wiki/عصير_قصب", note: "as asab, one of its most popular drinks"}
+    - {value: Brazil, source: "https://en.wikipedia.org/wiki/Sugarcane_juice", note: "as caldo de cana or garapa"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Sugarcane_juice"}
+    - {value: Indonesia, source: "https://en.wikipedia.org/wiki/Sugarcane_juice"}
+    - {value: Kenya, source: "https://en.wikipedia.org/wiki/Sugarcane_juice"}
+    - {value: Myanmar, source: "https://en.wikipedia.org/wiki/Sugarcane_juice"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Sugarcane_juice", note: "its national drink since 2019"}
+    - {value: Vietnam, source: "https://en.wikipedia.org/wiki/Sugarcane_juice"}
+    - {value: Saudi Arabia, source: "https://ar.wikipedia.org/wiki/عصير_قصب", note: "brought by Egyptians, Indians and Pakistanis"}
+    - {value: Bangladesh, source: "https://ar.wikipedia.org/wiki/عصير_قصب"}
+    - {value: China > Hong Kong, source: "https://ar.wikipedia.org/wiki/عصير_قصب", note: "sold since 1970"}
+  held_at: {value: forodhani-gardens, source: "https://www.nomadotravel.app/en/guides/zanzibar-food-guide", note: "1,000-2,000 shillings (TZS), by the page of 22 October 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sugarcane_juice"
+  picture: {value: "Sugar Cane Juicer, Zanzibar (8098662324).jpg", note: "a seller at his press in the evening, in October 2012"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q718680"
+  - "https://altezzatravel.com/articles/zanzibar-food"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-food-guide"
+  - "https://www.nomadotravel.app/en/attractions/forodhani-gardens"
+  - "https://www.zanzibar.com/places/forodhani-gardens-night-market/"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://en.wikipedia.org/wiki/Sugarcane_juice"
+  - "https://ar.wikipedia.org/wiki/عصير_قصب"
+unmodelled:
+  - fact: "Sugarcane juice is pressed by sellers in the streets and along the waterfront of Stone Town"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  The juice of the cane, pressed on the spot by a loud machine and drunk with lime, and often with a little ginger.
+  It is a drink of many hot countries.

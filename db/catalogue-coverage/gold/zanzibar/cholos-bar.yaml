@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cholos-bar
+statements:
+  name: Cholo's
+  alias: [Cholo's bar, Cholo's Beach Bar]
+  shape: point
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Nungwi, source: "https://en.wikivoyage.org/wiki/Nungwi"}
+  within: {value: nungwi, source: "https://en.wikivoyage.org/wiki/Nungwi"}
+  stood: {source: "https://sandbeds.com/beach_club/cholos-beach-bar-nungwi-zanzibar/", note: "no page read says since when"}
+  use: {value: bar, source: "https://en.wikivoyage.org/wiki/Nungwi", note: "no page read says since when"}
+  access: {value: open, source: "https://sandbeds.com/beach_club/cholos-beach-bar-nungwi-zanzibar/", note: "no booking needed; best at sunset, by one guide, the only page of these years (13 October 2026)"}
+  visible: something
+  picture: {rule: "The bar of driftwood on the beach of Nungwi", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Nungwi"
+  - "https://sandbeds.com/beach_club/cholos-beach-bar-nungwi-zanzibar/"
+  - "https://www.uppercrustindia.com/oldsite/19crust/nineteen/travel1.htm"
+unmodelled: []
+notes: |
+  A small bar of driftwood right on the beach, with reggae, snacks, simple cocktails and a sunset over the sea. Wikivoyage has hammocks above the bar, halved dhows for benches and a bath tub for a urinal, and beer at 3,500 shillings (TZS), without a date.
+  It is named after its owner. An old travel page has it full until five or six in the morning, close to Smiles Beach Hotel.
+  No page read gives its point, so no location is stated. No Wikidata item was found.

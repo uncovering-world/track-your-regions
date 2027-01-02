@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spiced-tea
+statements:
+  name: Spiced tea
+  alias: [Chai ya viungo, Chai ya mdalasini]
+  shape: none
+  placed_in: {value: Tanzania > Zanzibar, source: "https://altezzatravel.com/articles/zanzibar-food"}
+  held_at: {value: forodhani-gardens, source: "https://fumba.town/2026/05/19/serving-tea-for-33-years/", note: "at the stall of Babu Chai, every day from 17:00 to 22:00 at least, 1,000 shillings (TZS) small and 2,000 large (page of 19 May 2026)"}
+  picture: {rule: "A glass or cup of spiced tea, or the tea seller at the Forodhani Gardens", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://fumba.town/2026/05/19/serving-tea-for-33-years/"
+  - "https://altezzatravel.com/articles/zanzibar-food"
+  - "https://matadornetwork.com/read/zanzibar-food/"
+unmodelled: []
+notes: |
+  Hot tea with cinnamon and cardamom, and often cloves and other spices; mdalasini is cinnamon.
+  The man whom the night market knows as Babu Chai had sold it there for 33 years in May 2026, and ginger tea and coffee beside it, with or without condensed milk and sugar.
+  A page of January 2025 says that the British helped to shape the islands' habit of tea. No Wikidata item was found.

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zanzibar-pizza
+ids: {wikidata: Q143550735}
+statements:
+  name: Zanzibar pizza
+  shape: none
+  placed_in: {value: Tanzania > Zanzibar, source: "https://altezzatravel.com/articles/zanzibar-food"}
+  held_at: {value: forodhani-gardens, source: "https://www.nomadotravel.app/en/guides/zanzibar-food-guide", note: "3,000-5,000 shillings (TZS) by the filling, by the page of 22 October 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zanzibar_pizza"
+  picture: {value: "Zanzibar Night Market 03.jpg", note: "a cook at the night market throws the dough, in October 2017"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q143550735"
+  - "https://en.wikipedia.org/wiki/Zanzibar_pizza"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-food-guide"
+  - "https://altezzatravel.com/articles/zanzibar-food"
+  - "https://matadornetwork.com/read/zanzibar-food/"
+  - "https://gulfnews.com/world/africa/zanzibars-cultural-uniqueness-shines-through-during-eid-1.2240138"
+  - "https://africageographic.com/stories/walk-discovery-zanzibars-stone-town/"
+  - "https://en.wikivoyage.org/wiki/Zanzibar"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+unmodelled:
+  - fact: "Zanzibar pizza is also sold at street kiosks outside the Forodhani Gardens"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places, of which held_at names only those with a file"
+  - fact: "Zanzibar pizza was first made at the Forodhani Gardens in the 1990s, by one historian"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+notes: |
+  Nothing like an Italian pizza: a thin dough folded round a filling of egg, minced meat, vegetables or cheese, or all of them, and fried on a griddle with butter until it is crisp.
+  Sweet ones hold banana, chocolate or coconut. It is made to order in front of whoever buys it.
+  Prices are not posted at the gardens, so one agrees on them before the dough goes on the griddle.
+  By a historian of Zanzibar a street seller from Pemba made the first ones at the gardens, with egg, meat and onion, and called them pizza for want of a better name. They are thought to come from the keema chapati of the coast or from murtabak, the stuffed pancake of Asia. A travel magazine traces them to Oman.

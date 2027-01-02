@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dafu
+ids: {wikidata: Q633401}
+statements:
+  name: Dafu
+  alias: [Coconut water, Maji ya dafu]
+  shape: none
+  placed_in:
+    - {value: Tanzania > Zanzibar, source: "https://altezzatravel.com/articles/zanzibar-food"}
+    - {value: China > Hainan, source: "https://en.wikivoyage.org/wiki/Lingshui", note: "from stalls with heaps of fresh coconuts"}
+    - {value: Philippines, source: "https://en.wikipedia.org/wiki/Coconut_water", note: "as buko juice"}
+    - {value: Sri Lanka, source: "https://de.wikipedia.org/wiki/Kokoswasser", note: "from the king coconut, thambili"}
+    - {value: Costa Rica, source: "https://es.wikipedia.org/wiki/Agua_de_coco", note: "as agua de pipa"}
+    - {value: Panama, source: "https://es.wikipedia.org/wiki/Agua_de_coco", note: "as agua de pipa"}
+    - {value: Peru, source: "https://es.wikipedia.org/wiki/Agua_de_coco", note: "as agua de pipa"}
+    - {value: Ecuador, source: "https://es.wikipedia.org/wiki/Agua_de_coco", note: "as agua de pipa"}
+    - {value: Trinidad and Tobago, source: "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine", note: "sold all over the country"}
+  held_at: {value: darajani-market, source: "https://www.nomadotravel.app/en/attractions/darajani-market", note: "the sellers of coconuts open one on request (page of 22 October 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Coconut_water"
+  picture: {value: "Coconut water - Maji ya nazi in Zanzibar.jpg", note: "in October 2014"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q633401"
+  - "https://altezzatravel.com/articles/zanzibar-food"
+  - "https://sw.wikipedia.org/wiki/Dafu"
+  - "https://en.wikipedia.org/wiki/Coconut_water"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-food-guide"
+  - "https://www.nomadotravel.app/en/attractions/darajani-market"
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine"
+  - "https://de.wikipedia.org/wiki/Kokoswasser"
+  - "https://es.wikipedia.org/wiki/Agua_de_coco"
+  - "https://en.wikivoyage.org/wiki/Lingshui"
+unmodelled:
+  - fact: "Dafu is sold out of the nut in many places of Zanzibar"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Dafu is the young coconut, not yet ripe, and its water is drunk straight from the nut. A guide of October 2026 calls it safe where the water of the tap is not.
+  Coconut water is drunk throughout the tropics; dafu is its name in Swahili. No page read gives a price.

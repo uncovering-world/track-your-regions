@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: swahili-cooking-class
+statements:
+  name: Swahili cooking class
+  shape: none
+  is_class: true
+  placed_in: {value: Tanzania > Zanzibar > Unguja, source: "https://matadornetwork.com/read/zanzibar-food/", note: "just outside Stone Town and on a farm 20 minutes away, in Kendwa and in Jambiani"}
+  held_at:
+    - {value: kendwa, source: "https://kendwarocks.com/", note: "at the hotel Kendwa Rocks every Tuesday at 12:00, by its page in January 2027"}
+    - {value: jambiani, source: "https://en.wikivoyage.org/wiki/Jambiani", note: "with a family of the village, if asked beforehand; 25,000-30,000 shillings (TZS) or more, to the head of the family"}
+    - {value: kuza-cave, source: "https://www.kuzacave.com/", note: "30 dollars (USD) by the cave's page in January 2027"}
+  access: {value: open, source: "https://kendwarocks.com/", note: "to whoever books"}
+  picture: {rule: "Visitors cooking over clay stoves or grating coconut with a cook of Zanzibar", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  food-experiences: {}
+sources:
+  - "https://matadornetwork.com/read/zanzibar-food/"
+  - "https://kendwarocks.com/"
+  - "https://www.kuzacave.com/"
+  - "https://utengule.com/zanzibar-coffee-house"
+  - "https://www.expertafrica.com/zanzibar/excursions/jambiani-village-tour"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://en.wikivoyage.org/wiki/Jambiani"
+unmodelled:
+  - fact: "Cooking classes are also given by Mamas of Zanzibar in a home just outside Stone Town, at the Msonge Organic Family Farm and by the owner of Tangawizi Bistro there, in Stone Town, and at the spice farm of Dole"
+    class: one-of-many-places
+    missing: "an open set of kitchens, of which held_at names only those with a file"
+notes: |
+  Half a day, often at a family's home. With Mamas of Zanzibar it begins at the market with the women who cook, and goes on in an open kitchen: coconut is grated on a mbuzi, pots stand on clay charcoal stoves, seredani. At another family's table the guests grind the spices first and eat what they have cooked.
+  Dishes taught there are kisamvu (pounded cassava leaves), fish in coconut and plantains in coconut milk. The farm Msonge, 20 minutes from Stone Town, cooks what it grows and lays a lunch on mats every Sunday. This is by a page of January 2025.
+  The Zanzibar Coffee House sends its guests to lunch and cooking at a family's table. No Wikidata item: it is a class of activity.

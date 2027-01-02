@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tanzanian-lager
+statements:
+  name: Tanzanian lager
+  alias: [Kilimanjaro Premium Lager, Safari Lager]
+  shape: none
+  is_class: true
+  placed_in: {value: Tanzania, source: "https://en.wikipedia.org/wiki/Beer_in_Tanzania"}
+  held_at:
+    - {value: nungwi, source: "https://www.nomadotravel.app/en/guides/zanzibar-nightlife-guide", note: "in the beach bars, 2-5 dollars (USD) a beer, by the page of 22 October 2026"}
+    - {value: kendwa, source: "https://www.nomadotravel.app/en/attractions/kendwa-full-moon-party", note: "at the bar of the full moon party, by the page of 22 October 2026"}
+    - {value: paje, source: "https://en.wikivoyage.org/wiki/Paje", note: "in most bars"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Beer_in_Tanzania"
+  picture: {value: "Kilimanjaro Premium Lager.jpg", note: "in June 2017"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Beer_in_Tanzania"
+  - "https://en.wikipedia.org/wiki/Tanzania_Breweries_Limited"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-nightlife-guide"
+  - "https://www.nomadotravel.app/en/attractions/kendwa-full-moon-party"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-food-guide"
+  - "https://en.wikivoyage.org/wiki/Paje"
+unmodelled:
+  - fact: "Kilimanjaro and Safari are beers of all Tanzania that a traveller in Zanzibar is offered too"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in it it is not listed in Zanzibar"
+  - fact: "Kilimanjaro and Safari lager are sold in the bars of hotels and beaches all over Unguja"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  The two beers a guide of October 2026 finds everywhere on the island. No page read names a brewery in Zanzibar or says when either beer was first brewed.
+  Most people of the islands are Muslim. Alcohol is served in hotels, tourist bars and some restaurants, many local places have none, and in Ramadan it is hardly to be had outside hotels and places for tourists.
+  The oldest and largest brewer of the country, Tanzania Breweries, was founded in 1932 or 1933, the pages differ, and has breweries in Dar es Salaam, Arusha, Mwanza and Mbeya.

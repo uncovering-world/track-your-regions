@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: biryani
+ids: {wikidata: Q271555}
+statements:
+  name: Biryani
+  alias: [Biriyani]
+  shape: none
+  placed_in:
+    - {value: Tanzania > Zanzibar, source: "https://altezzatravel.com/articles/zanzibar-food"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Biryani", note: "in many kinds, most of them named after a town or a region"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Biryani", note: "among them the biryani of Karachi"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Biryani", note: "the kacchi biryani of Old Dhaka's weddings"}
+    - {value: Myanmar, source: "https://en.wikipedia.org/wiki/Biryani", note: "danpauk, for feasts"}
+    - {value: Thailand, source: "https://en.wikipedia.org/wiki/Biryani", note: "khao mhok, with fried garlic and a green sauce"}
+    - {value: Indonesia, source: "https://en.wikipedia.org/wiki/Biryani", note: "nasi kebuli, in goat broth and milk"}
+    - {value: Malaysia, source: "https://en.wikipedia.org/wiki/Biryani", note: "nasi briyani, at times with pandan leaf"}
+    - {value: Singapore, source: "https://en.wikipedia.org/wiki/Biryani", note: "nasi briyani, at times with pandan leaf"}
+  held_at:
+    - {value: zanzibar-coffee-house, source: "https://altezzatravel.com/articles/zanzibar-food", note: "in the restaurant on the roof, by the page revised on 26 May 2026"}
+    - {value: lukmaan, source: "https://altezzatravel.com/articles/restaurants-in-zanzibar", note: "with seafood, by the page revised on 26 May 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Biryani"
+  picture: {rule: "A plate of spiced rice with meat or fish, fried onions and egg, served in Zanzibar", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q271555"
+  - "https://altezzatravel.com/articles/zanzibar-food"
+  - "https://altezzatravel.com/articles/restaurants-in-zanzibar"
+  - "https://matadornetwork.com/read/zanzibar-food/"
+  - "https://en.wikipedia.org/wiki/Zanzibari_cuisine"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-food-guide"
+  - "https://www.zanzibar.com/places/lukmaan/"
+  - "https://gulfnews.com/world/africa/zanzibars-cultural-uniqueness-shines-through-during-eid-1.2240138"
+  - "https://en.wikipedia.org/wiki/Biryani"
+unmodelled:
+  - fact: "Biryani is cooked in most homes of Zanzibar on a Friday and served in local restaurants all over the islands"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places, of which held_at names only those with a file"
+notes: |
+  Basmati rice with tender chicken or goat, or with fish or seafood, and with cloves, cinnamon, cardamom, cumin and saffron, which makes it golden. Fried onions and boiled eggs go on top.
+  It is the dish of celebrations, of Eid, and of Fridays at home. It came from India, by the English article in the time of the Omani rulers, when the trade with India grew.
+  Biryani is a dish of many countries; what is told here is the way of Zanzibar.

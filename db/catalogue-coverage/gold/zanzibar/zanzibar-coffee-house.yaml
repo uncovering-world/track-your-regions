@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zanzibar-coffee-house
+statements:
+  name: Zanzibar Coffee House
+  alias: [Zanzibar Coffee House Cafe]
+  shape: point
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://utengule.com/zanzibar-coffee-house"}
+  within: {value: stone-town-of-zanzibar, source: "https://utengule.com/zanzibar-coffee-house"}
+  address: Mkunazini 1563/64
+  stood: {from: "1885", source: "https://utengule.com/zanzibar-coffee-house", note: "also https://www.zanzibar.com/places/zanzibar-coffee-house-cafe/; the same owner's first page, https://utengule.com/, has 1895, and https://altezzatravel.com/articles/zanzibar-food the late 18th century"}
+  construction: {until: "1885", source: "https://utengule.com/zanzibar-coffee-house", note: "built by Tharia Topan"}
+  use: {value: hotel with a café and a restaurant on the roof, from: "2005", source: "https://utengule.com/", note: "the house was bought in 1989 and let to several firms first"}
+  access: {value: open, source: "https://utengule.com/zanzibar-coffee-house", note: "the café on the ground floor every day 8:30-18:00, the roof 11:00-15:00, by the page in January 2027; also open by https://altezzatravel.com/articles/zanzibar-food, revised on 26 May 2026"}
+  visible: something
+  picture: {rule: "The roof terrace with its coloured windows, or the café", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  historic-hotels: {}
+  restaurants-and-hotels: {}
+sources:
+  - "https://utengule.com/zanzibar-coffee-house"
+  - "https://utengule.com/"
+  - "https://www.zanzibar.com/places/zanzibar-coffee-house-cafe/"
+  - "https://altezzatravel.com/articles/zanzibar-food"
+  - "https://en.wikipedia.org/wiki/Tharia_Topan"
+unmodelled: []
+notes: |
+  A merchant's house in the quarter Mkunazini with eight rooms, antique furniture and four-poster beds. The café below serves coffee from the owner's estate Utengule in the Southern Highlands of Tanzania, roasted in part in the house, with cakes, wraps and small pizzas.
+  The roof looks over the whole town, and its teak doors with coloured windows above them are as they were 120 years ago, by the hotel. The restaurant there has biryani and coconut rice.
+  No page read gives its point, so no location is stated. No Wikidata item was found.

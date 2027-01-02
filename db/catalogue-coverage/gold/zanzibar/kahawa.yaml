@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kahawa
+ids: {}
+statements:
+  name: Kahawa
+  alias: [Swahili coffee, Arabic-style coffee]
+  shape: none
+  placed_in: {value: Tanzania > Zanzibar, source: "https://www.nomadotravel.app/en/guides/zanzibar-markets-guide"}
+  held_at:
+    - {value: jaws-corner, source: "https://www.nomadotravel.app/en/guides/zanzibar-markets-guide", note: "200-500 shillings (TZS) a cup, by the page of 22 October 2026"}
+    - {value: forodhani-gardens, source: "https://fumba.town/2026/05/19/serving-tea-for-33-years/", note: "at the tea stall of Babu Chai, every day from 17:00, 1,000 shillings (TZS) small and 2,000 large (page of 19 May 2026)"}
+  picture: {rule: "Coffee poured from a metal pot into small cups in a lane of Stone Town", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.nomadotravel.app/en/guides/zanzibar-markets-guide"
+  - "https://www.nomadotravel.app/en/attractions/jaws-corner"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-swahili-culture-guide"
+  - "https://fumba.town/2026/05/19/serving-tea-for-33-years/"
+  - "https://uncorneredmarket.com/panorama-jaws-corner-stonetown-zanzibar/"
+  - "https://www.zanzibar.com/places/jaws-corner/"
+  - "https://gulfnews.com/world/africa/zanzibars-cultural-uniqueness-shines-through-during-eid-1.2240138"
+unmodelled: []
+notes: |
+  Strong coffee without sugar in very small cups, brewed in a metal kettle over charcoal; the newest pages have it spiced, one with cardamom. Kahawa is Swahili for coffee.
+  At Jaws Corner men drink it from early in the morning, play dominoes and bao and talk politics. At home it may be brewed with cinnamon, cardamom and ginger, as a family of Stone Town did at Eid in 2018.
+  The Wikidata item is of the Arabic coffee of other countries, so the file carries none.

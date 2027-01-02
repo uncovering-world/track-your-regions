@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lukmaan
+statements:
+  name: Lukmaan
+  alias: [Lukmaan Restaurant, Lukman]
+  shape: point
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://en.wikivoyage.org/wiki/Stone_Town"}
+  within: {value: stone-town-of-zanzibar, source: "https://www.zanzibar.com/places/lukmaan/"}
+  address: "the baobab tree of Mkunazini"
+  stood: {source: "https://www.zanzibar.com/places/lukmaan/", note: "there in 2023; no page read says since when"}
+  use: {value: restaurant, source: "https://www.zanzibar.com/places/lukmaan/", note: "no page read says since when"}
+  access: {value: open, source: "https://altezzatravel.com/articles/restaurants-in-zanzibar", note: "every day 8:00-22:00 (page revised on 26 May 2026); a meal about 5-8 dollars (USD), by https://altezzatravel.com/articles/stone-town-zanzibar-guide"}
+  visible: something
+  picture: {rule: "The counter with its dishes, or the front of the restaurant", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://altezzatravel.com/articles/restaurants-in-zanzibar"
+  - "https://altezzatravel.com/articles/zanzibar-food"
+  - "https://altezzatravel.com/articles/stone-town-zanzibar-guide"
+  - "https://www.zanzibar.com/places/lukmaan/"
+  - "https://fumba.town/2025/03/20/enjoying-zanzibar-during-ramadan/"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+unmodelled: []
+notes: |
+  A plain and cheap eating house for the cooking of the islands, popular with people of the town and visitors alike. One points at the dishes on the counter and is served at once: mishkaki, biryani with fish or seafood, octopus curry with pilau, chapati, and fresh juices.
+  It is on the street of the old slave market. In March 2025 The Fumba Times named it a favourite for iftar, the meal that ends the day's fast in Ramadan.
+  It stands by the big baobab of the quarter Mkunazini. No page read gives its point, so no location is stated. No Wikidata item was found.

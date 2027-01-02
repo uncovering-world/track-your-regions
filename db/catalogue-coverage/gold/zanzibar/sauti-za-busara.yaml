@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sauti-za-busara
+ids: {wikidata: Q7427625}
+statements:
+  name: Sauti za Busara
+  alias: [Sounds of Wisdom]
+  shape: none
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://en.wikipedia.org/wiki/Sauti_za_Busara"}
+  held_at:
+    - {value: forodhani-gardens, from: "2004", until: "2004", source: "https://de.wikipedia.org/wiki/Sauti_za_Busara", note: "the first one"}
+    - {value: old-fort, from: "2005", until: "2025", source: "https://de.wikipedia.org/wiki/Sauti_za_Busara", note: "until the fort was shut; not held in 2016. It moved in 2026: https://allafrica.com/stories/202601210190.html"}
+  season: {value: "held:02/03", source: "https://allafrica.com/stories/202610260042.html", note: "in February by custom; in 2027 on 19-21 March, because of Ramadan"}
+  occurrence: {from: "2026-02-05", until: "2026-02-08", source: "https://allafrica.com/stories/202601210190.html", note: "the 23rd; that it was held: the organisers on 13 February 2026, https://busaramusic.org/wp-content/uploads/2026/02/20260213_Press-Release_Closing-of-23rd-Edition-SzB.pdf. The next is announced for 19-21 March 2027"}
+  access: {value: open, source: "https://busaramusic.org/festival-tickets-passes/", note: "with a pass for all days; half price for holders of an African passport and residents of East Africa, a pass of their own for citizens of Tanzania, each with the paper that shows it; children up to 12 free, two to an adult. Inside one pays by wristband, not in cash"}
+  website: "https://busaramusic.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sauti_za_Busara"
+  picture: {value: "Zanzibar concert 480 eng 11feb12.jpg", note: "the stage in the Old Fort, in February 2012"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q7427625"
+  - "https://en.wikipedia.org/wiki/Sauti_za_Busara"
+  - "https://de.wikipedia.org/wiki/Sauti_za_Busara"
+  - "https://busaramusic.org/"
+  - "https://busaramusic.org/festival-tickets-passes/"
+  - "https://busaramusic.org/?p=8564"
+  - "https://busaramusic.org/wp-content/uploads/2026/02/20260213_Press-Release_Closing-of-23rd-Edition-SzB.pdf"
+  - "https://fumba.town/2026/05/04/long-live-busara/"
+  - "https://allafrica.com/stories/202601210190.html"
+  - "https://allafrica.com/stories/202610260042.html"
+  - "https://www.nomadotravel.app/en/attractions/sauti-za-busara"
+unmodelled:
+  - fact: "Sauti za Busara was first held in 2004"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "Sauti za Busara was held in 2026 at the Mnazi Mmoja grounds in Kikwajuni"
+    class: one-of-many-places
+    missing: "the places of a festival that have no file; held_at names only those with one"
+notes: |
+  Music from all over Africa, played live by known names and new ones, with taarab bands of Zanzibar often among them. A parade of over 200 artists through the town opens it. The main stage plays from 16:00 to 1:30.
+  For over twenty years it was in the Old Fort. With the fort under repair it moved in February 2026 to the football ground nearer to the sea, across from the Mnazi Mmoja hospital; 26 bands from 15 countries of Africa played. The festival draws over 10,000 people, by the page of May 2026. Salif Keita, its great name, was too ill to come.
+  The pages of 2027 say Stone Town and do not name the ground. That of 2016 was cancelled for want of money; the firm that builds Fumba Town has since signed to support it for five more years.
+  The name is Swahili for sounds, or voices, of wisdom.

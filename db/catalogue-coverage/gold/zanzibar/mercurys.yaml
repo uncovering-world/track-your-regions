@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mercurys
+statements:
+  name: Mercury's
+  alias: [Mercury's Restaurant]
+  shape: point
+  location: {value: {lat: -6.15838, lon: 39.19202}, source: "https://en.wikivoyage.org/wiki/Stone_Town"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://en.wikivoyage.org/wiki/Stone_Town"}
+  within: {value: stone-town-of-zanzibar, source: "https://en.wikivoyage.org/wiki/Stone_Town"}
+  address: Mizingani Road
+  stood: {source: "https://commons.wikimedia.org/wiki/File:Zanzibar_Stone_Town,_Freddie_Mercury_Bar_sea_(116752011).jpg", note: "there in December 2005, when a photograph was taken from it; no page read says since when"}
+  use: {value: restaurant and bar, source: "https://en.wikivoyage.org/wiki/Stone_Town", note: "no page read says since when"}
+  access: {value: open, source: "https://altezzatravel.com/articles/restaurants-in-zanzibar", note: "every day 9:00-24:00 (page revised on 26 May 2026)"}
+  visible: something
+  picture: {rule: "The open deck by the sea, or the front of the restaurant", note: "no picture of it was found on Commons in January 2027: the one named for it shows only the sea from its deck"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://altezzatravel.com/articles/restaurants-in-zanzibar"
+  - "https://commons.wikimedia.org/wiki/File:Zanzibar_Stone_Town,_Freddie_Mercury_Bar_sea_(116752011).jpg"
+unmodelled: []
+notes: |
+  A restaurant and bar with an open deck over the water, opposite the Big Tree and near the ferry port. It serves fish, soups, sandwiches, pizza and fajitas, has dishes without meat and many cocktails, and there is live music.
+  It is named for Freddie Mercury, the singer of Queen, who was born in Zanzibar on 5 September 1946. No page read says that he had anything to do with the house; his museum is on Kenyatta Road.
+  A guide of 2026 puts it near the Old Fort, which is some 450 metres farther along the shore. No Wikidata item was found.

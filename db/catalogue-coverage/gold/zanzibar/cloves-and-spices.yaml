@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cloves-and-spices
+ids: {}
+statements:
+  name: Cloves and spices of Zanzibar
+  alias: [Karafuu]
+  shape: none
+  placed_in: {value: Tanzania > Zanzibar, source: "https://sw.wikipedia.org/wiki/Karafuu", note: "on Unguja and on Pemba"}
+  held_at:
+    - {value: darajani-market, source: "https://www.nomadotravel.app/en/guides/zanzibar-markets-guide", note: "3,000-5,000 shillings (TZS) for 100 grams of whole cloves, by the page of 22 October 2026"}
+    - {value: spice-farms, source: "https://www.nomadotravel.app/en/guides/zanzibar-spice-tour-guide", note: "at the stalls where the tours end (page of 22 October 2026)"}
+  season_rule: {value: "Cloves are picked from July to September, vanilla pods are best seen from September to December", source: "https://www.nomadotravel.app/en/guides/zanzibar-spice-tour-guide"}
+  picture: {value: "Spice Market in Stone town Zanzibar.JPG", note: "packets of spices on a stall, in September 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://sw.wikipedia.org/wiki/Karafuu"
+  - "https://fr.wikipedia.org/wiki/Clou_de_girofle"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-markets-guide"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-spice-tour-guide"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-food-guide"
+  - "https://matadornetwork.com/read/zanzibar-food/"
+  - "https://fumba.town/2019/09/20/zanzibar-organic-spices-1001-organic/"
+  - "https://en.wikivoyage.org/wiki/Zanzibar"
+unmodelled:
+  - fact: "Cloves were brought to Zanzibar in 1812"
+    class: first-date
+    missing: "the year a food or a crop came to a land; a thing without a shape has no field for when it began there"
+  - fact: "Spices of Zanzibar are sold in many shops and stalls of Stone Town besides Darajani Market"
+    class: one-of-many-places
+    missing: "goods sold at an open set of places, of which held_at names only those with a file"
+notes: |
+  Cloves, dried flower buds, are the spice of these islands, and cinnamon, cardamom, nutmeg, black pepper, turmeric and vanilla grow there too.
+  Cloves go into pilau and curries.
+  An Omani, Saleh ben Haramil al Bray, brought the tree. Zanzibar became the first producer of the world, and the trade paid for the sultans' wealth. The work was done by enslaved people, nearly 7,000 on the sultan's cloves between 1830 and 1872 by the French article.
+  Near Forodhani the same cloves in a tourist's tin can cost three to five times the market price. By the manager of a spice firm, in 2019, much of what Darajani sells comes from abroad, from India among others, and by Wikivoyage many sellers offer fake saffron, which looks waxy.
+  The Wikidata item is of the clove as a spice everywhere, so the file carries none.
