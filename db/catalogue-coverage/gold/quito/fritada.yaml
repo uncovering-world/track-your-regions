@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fritada
+ids: {wikidata: Q1465158}
+statements:
+  name: Fritada
+  alias: [Fritada de chancho]
+  shape: none
+  placed_in: {value: Ecuador, source: "https://es.wikipedia.org/wiki/Fritada_(Ecuador)", note: "a dish of the highlands, known in the whole country"}
+  held_at:
+    - {value: mercado-central, source: "https://www.primicias.ec/entretenimiento/mercados-quito-ruta-turismo-comida-tipica-limpia-frutas-horarios-124080/", note: "one of the dishes the market is known for, on 30 May 2026"}
+    - {value: mercado-santa-clara, source: "https://www.elcomercio.com/actualidad/quito/fiestas-mercados-quito-comida-tradicion/", note: "in its food hall, in December 2024"}
+    - {value: otavalo, source: "https://ecuador.travel/en/what-to-eat/", note: "in its 24 de Mayo market"}
+    - {value: ibarra, source: "https://www.primicias.ec/noticias/sociedad/vacaciones-destinos-sierra-turismo-viajes", note: "told as a dish of the town, in July 2023"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Fritada_(Ecuador)"
+  picture: "Fritada ecuatoriana.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://es.wikipedia.org/wiki/Fritada_(Ecuador)
+  - https://en.wikipedia.org/wiki/Fritada
+  - https://pt.wikipedia.org/wiki/Fritada_(Equador)
+  - https://ecuador.travel/en/what-to-eat/
+  - https://www.primicias.ec/entretenimiento/mercados-quito-ruta-turismo-comida-tipica-limpia-frutas-horarios-124080/
+  - https://www.primicias.ec/entretenimiento/gastronomia/mejores-huecas2026-quito-norte-sur-valle-chillos-mariscos-tipica-horno-130304/
+  - https://www.primicias.ec/noticias/sociedad/vacaciones-destinos-sierra-turismo-viajes
+  - https://www.elcomercio.com/actualidad/quito/fiestas-mercados-quito-comida-tradicion/
+unmodelled:
+  - fact: "Fritada is a dish of all Ecuador's highlands that a traveller in Quito expects to find there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Ecuador it is not listed in Quito, and placing it in Quito would claim it as Quito's"
+  - fact: "Fritada is sold in Quito at the San Francisco market too, and at José Manuel Restaurante in the south of the city"
+    class: one-of-many-places
+    missing: "a dish sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Fritada is traced to the beginning of the 19th century"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made"
+notes: |
+  Chunks of pork, first boiled with onion, garlic and cumin until the water is gone, then browned in their own fat in a bronze or brass pan, the paila. Orange juice goes into the pan by the English and the Portuguese article.
+  With it come mote (boiled maize), fresh maize, potatoes or the potato cakes called llapingachos, fried ripe plantain and pickled onion. In many cantons of Imbabura the sides are potatoes in their skins, mote and toasted maize, with a sauce of hot pepper and squash seeds or peanut.
+  The Spaniards brought the pig, and the highland people added the maize and the potato. In the 1950s people who moved from the highlands to Guayaquil took the dish to the coast, where plantain joined it.
+  It is above all a weekend meal, for which families leave the city for the villages, by the Portuguese article. A restaurant in the south of Quito asked 12 dollars (USD) for it in August 2026.

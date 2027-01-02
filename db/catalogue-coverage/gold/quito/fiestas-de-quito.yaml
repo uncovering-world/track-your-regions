@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fiestas-de-quito
+ids: {wikidata: Q5447342}
+statements:
+  name: Fiestas de Quito
+  shape: none
+  placed_in: {value: Ecuador > Pichincha > Quito, source: "https://en.wikipedia.org/wiki/Fiestas_de_Quito"}
+  held_at:
+    - {value: historic-centre-of-quito, source: "https://www.elcomercio.com/actualidad/quito/fiestas-de-quito-2026-generaron-1561-millones-de-dolares-en-ventas-turisticas/", note: "walks of the tourist office in 2026"}
+    - {value: la-ronda, source: "https://www.elcomercio.com/actualidad/quito/fiestas-de-quito-2026-generaron-1561-millones-de-dolares-en-ventas-turisticas/", note: "1,000 people took part in its programme in 2026"}
+    - {value: teatro-sucre, source: "https://www.extra.ec/noticia/quito/ritmo-chullita-quiteno-arrancan-fiestas-quito-169460.html", note: "a concert of the Festival del Pasacalle, announced for 3 December 2026"}
+    - {value: la-mariscal, source: "https://en.wikipedia.org/wiki/Quito", note: "the Gran Desfile de Mariscal, a parade in early December"}
+    - {value: plaza-foch, source: "https://en.wikipedia.org/wiki/Fiestas_de_Quito", note: "a square people go to during the feast"}
+    - {value: museo-de-la-ciudad, source: "https://www.primicias.ec/quito/fiestas-fundacion-museos-actividades-gratis-feriado-138502/", note: "free games, music and tastings, announced for 4 and 5 December 2026"}
+    - {value: carmen-alto, source: "https://www.primicias.ec/quito/fiestas-fundacion-museos-actividades-gratis-feriado-138502/", note: "free games, music and tastings, announced for 4 and 5 December 2026"}
+    - {value: yaku, source: "https://www.primicias.ec/quito/fiestas-fundacion-museos-actividades-gratis-feriado-138502/", note: "free games, music and tastings, announced for 4 and 5 December 2026"}
+    - {value: centro-de-arte-contemporaneo, source: "https://www.primicias.ec/quito/fiestas-fundacion-museos-actividades-gratis-feriado-138502/", note: "free games, music and tastings, announced for 4 and 5 December 2026"}
+  season: {value: "held:11/12", source: "https://en.wikipedia.org/wiki/Fiestas_de_Quito"}
+  season_rule: {value: "From the end of November to 6 December, the day of the city's founding", source: "https://en.wikipedia.org/wiki/Fiestas_de_Quito", note: "in 2026 the local holiday ran to Monday 7 December, since the 6th was a Sunday (https://www.primicias.ec/quito/fiestas-agenda-eventos-feriado-diciembre-fundacion-138730/)"}
+  occurrence: {from: "2026-11-25", until: "2026-12-07", source: "https://www.primicias.ec/quito/fiestas-agenda-eventos-feriado-diciembre-fundacion-138730/", note: "from the parade of the markets on 25 November (https://www.extra.ec/noticia/quito/fiestas-quito-52-mercados-mantienen-viva-tradicion-niegan-abandonar-168926.html) to the end of the holiday; that they were held is on a page of 11 December (https://www.elcomercio.com/actualidad/quito/fiestas-de-quito-2026-generaron-1561-millones-de-dolares-en-ventas-turisticas/). Events in the south were announced up to 12 December"}
+  access: {value: open, source: "https://www.primicias.ec/quito/fiestas-agenda-eventos-feriado-diciembre-fundacion-138730/", note: "parades in the street and the free concerts of the Quitofest, in December 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fiestas_de_Quito"
+  picture: {rule: "A parade, a chiva or a street party of the Fiestas de Quito", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://en.wikipedia.org/wiki/Fiestas_de_Quito
+  - https://en.wikipedia.org/wiki/Quito
+  - https://en.wikipedia.org/wiki/Canelazo
+  - https://www.elcomercio.com/actualidad/quito/fiestas-de-quito-2026-generaron-1561-millones-de-dolares-en-ventas-turisticas/
+  - https://www.primicias.ec/quito/fiestas-agenda-eventos-feriado-diciembre-fundacion-138730/
+  - https://www.primicias.ec/quito/fiestas-fundacion-museos-actividades-gratis-feriado-138502/
+  - https://www.primicias.ec/quito/fiestas-agenda-quitofest-eventos-gratis-municipio-pabel-munoz-136887/
+  - https://www.extra.ec/noticia/quito/ritmo-chullita-quiteno-arrancan-fiestas-quito-169460.html
+  - https://www.extra.ec/noticia/quito/habra-serenata-quitena-daniel-noboa-fiestas-quito-2026-169654.html
+  - https://www.extra.ec/noticia/quito/fiestas-quito-52-mercados-mantienen-viva-tradicion-niegan-abandonar-168926.html
+  - https://www.expreso.ec/quito/bicentenario-vibro-con-bandas-bastoneras-y-carros-alegoricos-por-fiestas-de-quito-265448.html
+  - https://www.expreso.ec/quito/plaza-de-toros-quito-sociedad-civil-se-organiza-para-evitar-un-posible-derrocamiento-256451.html
+  - https://www.expreso.ec/actualidad/votos-insuficientes-corte-regresen-corridas-toros-117542.html
+  - https://www.eluniverso.com/noticias/politica/corte-constitucional-aun-delibera-sobre-demanda-en-contra-de-la-ordenanza-que-regula-los-espectaculos-taurinos-en-quito-nota/
+unmodelled:
+  - fact: "The Fiestas de Quito fill streets, parks and theatres all over the city, the former airport that is now the Bicentenario park among them"
+    class: one-of-many-places
+    missing: "a festival held at an open set of places, of which held_at names only those with a file"
+notes: |
+  The birthday of the Spanish city, founded on 6 December 1534: in 2026 it was 492 years old. Parades with school bands and baton twirlers, concerts, open buses with a band on board (chivas), street parties in the quarters, and canelazo, the hot cinnamon drink.
+  The large events are the Desfile de la Confraternidad, which drew 70,000 people to the Bicentenario park in November 2025, the Mascarada Nocturna, the parade of the city's 52 markets, and the Quitofest, a free music festival whose three days drew 52,130 people in 2026. The song of the feast is El Chullita Quiteño.
+  The city sang a serenade to the president from 1959, but not in 2025, when his followers sang him one of their own, nor in its programme of 2026: contracts suspended by the state's purchasing service cut the events of both years.
+  Bullfights were once part of the feast. In the vote of 7 May 2011, 50.8 % in Quito were for a ban on shows whose end is the killing of the animal and 42.5 % against, and the city's rules were changed that September. Bullfights in Quito ended with that vote. A case against the ban was still undecided in the constitutional court in December 2021, and in September 2025 the bullring stood decaying, with its demolition feared.

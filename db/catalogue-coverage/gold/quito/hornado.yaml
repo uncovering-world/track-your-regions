@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hornado
+ids: {wikidata: Q16886847}
+statements:
+  name: Hornado
+  shape: none
+  placed_in: {value: Ecuador, source: "https://es.wikipedia.org/wiki/Hornado", note: "from the highlands, and typical of the whole country"}
+  held_at:
+    - {value: mercado-santa-clara, source: "https://www.primicias.ec/entretenimiento/mercados-quito-ruta-turismo-comida-tipica-limpia-frutas-horarios-124080/", note: "in its food hall, on 30 May 2026"}
+    - {value: sangolqui, source: "https://es.wikipedia.org/wiki/Sangolquí", note: "the town's own dish, for which it is called the world's capital of hornado"}
+    - {value: otavalo, source: "https://ecuador.travel/en/what-to-eat/", note: "in its 24 de Mayo market"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Hornado"
+  picture: {value: "Hornado en Iñaquito.jpg", note: "at the Iñaquito market in Quito, in 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - https://es.wikipedia.org/wiki/Hornado
+  - https://en.wikipedia.org/wiki/Hornado
+  - https://es.wikipedia.org/wiki/Sangolquí
+  - https://ecuador.travel/en/what-to-eat/
+  - https://visitquito.ec/travel/tours/secrets-flavors-chillos/
+  - https://www.primicias.ec/entretenimiento/mercados-quito-ruta-turismo-comida-tipica-limpia-frutas-horarios-124080/
+  - https://www.vistazo.com/amp/estilo-de-vida/cultura/recorrido-culinario-490-anos-quito-HD8445494
+unmodelled:
+  - fact: "Hornado is a dish of all Ecuador that a traveller in Quito expects to find there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Ecuador it is not listed in Quito, and placing it in Quito would claim it as Quito's"
+  - fact: "Hornado is sold at Quito's Iñaquito market, which is known for it, and in the eating houses of El Tingo in the valley of Los Chillos"
+    class: one-of-many-places
+    missing: "a dish sold in an open set of places, of which held_at names only those with a file"
+  - fact: "The history of hornado is said to begin in the 16th century"
+    class: first-date
+    missing: "a dish's first date; construction is a building's period, and a dish has no field for when it was first made"
+notes: |
+  A pig roasted whole. It is steeped in chicha, onion, garlic and a good deal of cumin, with achiote, and cooked slowly, mostly over wood, until the skin is crisp. The name comes from hornear, to bake in an oven.
+  In Pichincha, Quito's province, it is served with mote (boiled maize), llapingachos, avocado and lettuce. With it comes agrio, which tastes a little different from place to place by each cook's secret ingredient. Carchi adds toasted maize, Chimborazo chiriucho, an uncooked hot-pepper sauce whose name means cold pepper. The cooks at the stalls hand out a morsel to taste, the probana.
+  The Spaniards brought the pig, and the roast descends from the suckling pig of Segovia. The Spanish article begins its history in the 16th century; a former chronicler of Quito has the dish with potato cakes appear in the 19th.
+  At El Tingo a plate costs 5 to 10 dollars (USD) by the city's tourist office (page of January 2026).

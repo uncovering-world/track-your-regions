@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spanish-classes
+statements:
+  name: Spanish classes in Quito
+  shape: none
+  is_class: true
+  placed_in: {value: Ecuador > Pichincha > Quito, source: "https://ailolaquito.com/en/spanish-courses"}
+  held_at: {value: historic-centre-of-quito, source: "https://ailolaquito.com/en/spanish-school/locations/learn-spanish-in-quito", note: "one school, in a colonial house of the old town"}
+  access: {value: open, source: "https://ailolaquito.com/en/spanish-courses", note: "by booking; at one school, read in January 2027, a group course of 20 hours a week starts at 139 dollars (USD), a course for two at 199 and a private one of up to 35 hours a week at 249"}
+  picture: {value: "(Spanish School Quito) Classroom pic b5.JPG", note: "a classroom, in 2015"}
+kinds: {}
+sources:
+  - https://ailolaquito.com/en/spanish-courses
+  - https://ailolaquito.com/en/spanish-school/locations/learn-spanish-in-quito
+  - https://en.wikivoyage.org/wiki/Quito
+unmodelled:
+  - fact: "Spanish is taught to visitors at several schools of Quito"
+    class: one-of-many-places
+    missing: "an activity offered at an open set of places; held_at states its venues whole, and the gold can name only the few it has files for"
+  - fact: "A course of Spanish at a language school is a class a visitor takes"
+    class: no-kind
+    missing: "a kind of the register for classes; the survey files the line under none, and a language is neither food nor craft"
+notes: |
+  Courses of Spanish for visitors, by the week. Wikivoyage calls Quito an excellent city to learn the language before travelling on, as it is spoken here clearly and slowly, and says that the schools also find a family to stay with.
+  The school named above teaches groups of six at most, in the mornings, and has free cooking classes on Wednesdays.

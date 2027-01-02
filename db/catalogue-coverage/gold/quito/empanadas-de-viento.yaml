@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: empanadas-de-viento
+statements:
+  name: Empanadas de viento
+  alias: [Empanada de viento]
+  shape: none
+  placed_in: {value: Ecuador, source: "https://es.wikipedia.org/wiki/Empanada"}
+  held_at:
+    - {value: la-ronda, source: "https://www.expreso.ec/quito/empanadas-viento-morocho-gourmet-probar-deliciosas-quito-250263.html", note: "on 18 July 2025 a giant one cost 5 dollars (USD) and an ordinary one 2"}
+    - {value: mercado-santa-clara, source: "https://www.primicias.ec/entretenimiento/mercados-quito-ruta-turismo-comida-tipica-limpia-frutas-horarios-124080/", note: "in its food hall, on 30 May 2026"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Empanada"
+  picture: "Empanadas de viento (gastronomía Ecuatoriana).jpg"
+kinds:
+  regional-food: {}
+sources:
+  - https://es.wikipedia.org/wiki/Empanada
+  - https://en.wikipedia.org/wiki/Fanesca
+  - https://www.expreso.ec/quito/empanadas-viento-morocho-gourmet-probar-deliciosas-quito-250263.html
+  - https://www.primicias.ec/entretenimiento/mercados-quito-ruta-turismo-comida-tipica-limpia-frutas-horarios-124080/
+  - https://pichinchaesturismo.com/es-ec/pichincha/quito/tips-viajar/ronda-quito-ac73771d9
+  - https://www.primicias.ec/entretenimiento/gastronomia/empanadas-viento-ecuador-variedades-taste-atlas-lista-preparacion-137531/
+  - https://www.extra.ec/noticia/ecuador/empanadas-ecuatoriana-origen-variedades-mitos-cocina-169252.html
+  - https://www.vistazo.com/amp/estilo-de-vida/cultura/recorrido-culinario-490-anos-quito-HD8445494
+unmodelled:
+  - fact: "Empanadas de viento are a snack of all Ecuador that a traveller in Quito expects to find there"
+    class: belongs-elsewhere
+    missing: "a food of a whole country that a city's travellers expect: placed in Ecuador it is not listed in Quito, and placing it in Quito would claim it as Quito's"
+  - fact: "Empanadas de viento are sold all over Quito: at La Tortilla in La Concepción, and at a café by the Middle of the World among others"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A turnover of wheat dough with cheese, and often a little onion, fried until it puffs up, as if wind blew inside it: viento is wind. Sugar is strewn over it. Those of La Ronda are famous for their size, and one restaurant in the north of Quito makes them 33 cm long.
+  Small ones are laid on fanesca, the soup of Holy Week. Other Ecuadorian empanadas are of green plantain, of cassava and of white maize (morocho), the last filled with meat.
+  The article linked is on empanadas of every country, with a section on Ecuador. No Wikidata item of this one was found.

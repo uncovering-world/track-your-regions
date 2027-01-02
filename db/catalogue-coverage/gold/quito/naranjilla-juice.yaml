@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: naranjilla-juice
+statements:
+  name: Naranjilla juice
+  alias: [Jugo de naranjilla]
+  shape: none
+  placed_in: {value: Ecuador, source: "https://www.extra.ec/noticia/buena-vida/naranjilla-perla-andina-98476.html"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Solanum_quitoense"
+  picture: {value: "Lulo juice.jpg", note: "juice of the same fruit, called lulo in Colombia"}
+kinds:
+  regional-drinks: {}
+sources:
+  - https://www.extra.ec/noticia/buena-vida/naranjilla-perla-andina-98476.html
+  - https://en.wikipedia.org/wiki/Solanum_quitoense
+  - https://es.wikipedia.org/wiki/Solanum_quitoense
+  - https://en.wikivoyage.org/wiki/Ecuador
+unmodelled:
+  - fact: "Naranjilla juice is a drink of all Ecuador that a traveller in Quito expects to find there"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in Ecuador it is not listed in Quito, and placing it in Quito would claim it as Quito's"
+  - fact: "Fruit juices, that of the naranjilla among them, are offered in eating places all over the country, and no page read names one in Quito for it"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A sharp juice, from a yellow to orange fruit with fine hairs and greenish flesh, which looks like a tomato. It is thinned with water and sweetened with sugar, and drunk at once, since it oxidises quickly. It is mixed with milk or other fruit as well. Juice at a table is often served lukewarm, by Wikivoyage.
+  The fruit's Latin name means from Quito. It grows in the damp forests of the Andean provinces, Pichincha and Imbabura among them. In Colombia it is called lulo, and its drinks have names of their own, so that country is not stated here. A cook quoted in the press says the Incas drank it.
+  It also gives canelazo and colada morada their taste. The article linked is on the plant, whose Wikidata item is not the drink's; none of the drink was found.

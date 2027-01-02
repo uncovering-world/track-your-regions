@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: climb-cotopaxi
+statements:
+  name: Climbing Cotopaxi
+  shape: none
+  placed_in:
+    - {value: Ecuador > Cotopaxi, source: "https://es.wikipedia.org/wiki/Parque_nacional_Cotopaxi", note: "the volcano, in the national park"}
+    - {value: Ecuador > Pichincha, source: "https://fr.wikipedia.org/wiki/Cotopaxi", note: "the volcano stands in both provinces by the French article"}
+  held_at: {value: cotopaxi-volcano, source: "https://en.wikipedia.org/wiki/Cotopaxi"}
+  access: {value: open, source: "https://www.elcomercio.com/actualidad/ecuador/esto-deben-revisar-montanistas-antes-ascender-cotopaxi/", note: "parties reached the summit on 14 March 2026, and the guide quoted there advises a guide certified by the country's association. Since 21 February 2024 the summit is open again, at first only to groups of tour operators and mountain clubs, who enter from 8:00 to 16:00 (https://www.primicias.ec/noticias/sociedad/ascenso-cumbre-volcan-cotopaxi-reabren/)"}
+  closure:
+    - {from: "2015-08-14", until: "2017-10-04", source: "https://www.elcomercio.com/actualidad/ecuador/acenso-volcan-cotopaxi-turistas-andinistas/", note: "the summit, after the volcano woke"}
+    - {from: "2022-10-22", until: "2024-02-21", source: "https://www.primicias.ec/noticias/sociedad/ascenso-cumbre-volcan-cotopaxi-reabren/", note: "after the eruption that began on 21 October 2022. The whole park was shut that weekend (https://primicias.ec/noticias/sucesos/cuatro-areas-montanistas-parque-cotopaxi); it opened again on 26 October 2022, but not for high mountain climbs (https://www.elcomercio.com/actualidad/ecuador/parque-nacional-cotopaxi-atencion-publico/)"}
+  season_rule: {value: "all year; best from June to September and in December and January, the dry times of the western Andes", source: "https://www.andeantrails.co.uk/tour/cayambe-climb", note: "Rough Guides has December and January best, then February to April, and August and September windy"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Cotopaxi"
+  picture: {rule: "Climbers with ropes and crampons on the glacier of Cotopaxi", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - https://en.wikipedia.org/wiki/Cotopaxi
+  - https://es.wikipedia.org/wiki/Volcán_Cotopaxi
+  - https://fr.wikipedia.org/wiki/Cotopaxi
+  - https://de.wikipedia.org/wiki/Cotopaxi
+  - https://es.wikipedia.org/wiki/Parque_nacional_Cotopaxi
+  - https://www.elcomercio.com/actualidad/ecuador/esto-deben-revisar-montanistas-antes-ascender-cotopaxi/
+  - https://www.elcomercio.com/actualidad/ecuador/acenso-volcan-cotopaxi-turistas-andinistas/
+  - https://www.primicias.ec/noticias/sociedad/ascenso-cumbre-volcan-cotopaxi-reabren/
+  - https://primicias.ec/noticias/sucesos/cuatro-areas-montanistas-parque-cotopaxi
+  - https://www.elcomercio.com/actualidad/ecuador/parque-nacional-cotopaxi-atencion-publico/
+  - https://www.elcomercio.com/actualidad/ecuador/parque-cotopaxi-visitas-avalancha/
+  - https://www.primicias.ec/deportes/mas-deportes/montanismo-cumbre-subir-emergencias-preparacion-ecuador-117223/
+  - https://igepn.edu.ec/interactuamos-con-usted/2375-ig-epn-entrega-material-educativo-para-fortalecer-la-prevencion-en-la-ruta-de-ascenso-al-volcan-cotopaxi
+  - https://www.roughguides.com/ecuador/central-sierra/parque-nacional-cotopaxi/
+  - https://www.andeantrails.co.uk/tour/cayambe-climb
+unmodelled: []
+notes: |
+  The night climb of an active volcano of 5,897 m, over snow and ice of up to 50 degrees and past crevasses. Rough Guides calls it the most popular climb in Ecuador, possible with little or no technical experience.
+  A road goes up to the car park at about 4,600 m, and the José Ribas refuge stands above it at 4,864 m, built in 1971 and enlarged in 2005. It had 48 beds in October 2017. Parties leave it shortly after midnight; used to the height, they need six to eight hours to the top.
+  Crampons and ice axes are needed, by the English article, and in October 2017 a guide and a signed waiver were compulsory. The German article says that no permit is needed, which the rules of 2024 contradict.
+  Wilhelm Reiss and Ángel María Escobar were the first at the top, on 28 November 1872. Edward Whymper and the Carrels slept a night on the summit in 1880.
+  On Easter Sunday 1996 an avalanche half buried the refuge, and 13 people died. On 16 March 2025 another caught some 30 climbers at about 5,800 m and hurt eight. On 14 March 2026 rock from the wall of Yanasacha broke the upper glacier and set off one more, with no eruption behind it.

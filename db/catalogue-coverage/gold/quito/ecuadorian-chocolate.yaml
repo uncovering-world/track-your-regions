@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ecuadorian-chocolate
+statements:
+  name: Ecuadorian chocolate
+  alias: [Chocolate ecuatoriano]
+  shape: none
+  placed_in: {value: Ecuador, source: "https://ecuador.travel/en/what-to-eat/"}
+  held_at:
+    - {value: historic-centre-of-quito, source: "https://visitquito.ec/experiences/", note: "República del Cacao, a chocolate shop, workshop and museum, on the page of 22 December 2026"}
+    - {value: mitad-del-mundo, source: "https://mitaddelmundo.gob.ec/experiencias-turisticas/", note: "visitors make and taste their own chocolate, on the page of 16 October 2025"}
+    - {value: la-floresta, source: "https://www.primicias.ec/noticias/entretenimiento/gastronomia/feriado-quito-chocolate-cacao-fabrica-barra/", note: "tastings at the house of the maker Paccari, in May 2024"}
+    - {value: casa-museo-guayasamin, source: "https://www.primicias.ec/noticias/entretenimiento/gastronomia/feriado-quito-chocolate-cacao-fabrica-barra/", note: "a private tour with a tasting by the maker To'ak, in May 2024"}
+  picture: {value: "Chocolate Pacari, Ecuador.jpg", note: "taken at Archidona in 2018"}
+kinds:
+  regional-food: {}
+sources:
+  - https://ecuador.travel/en/what-to-eat/
+  - https://es.wikipedia.org/wiki/Gastronomía_de_Ecuador
+  - https://visitquito.ec/experiences/
+  - https://mitaddelmundo.gob.ec/experiencias-turisticas/
+  - https://www.primicias.ec/noticias/entretenimiento/gastronomia/feriado-quito-chocolate-cacao-fabrica-barra/
+  - https://www.expreso.ec/economia-y-negocios/salon-chocolate-2026-60-marcas-bombones-bebidas-cafe-cacao-exponen-quito-287224.html
+  - https://www.primicias.ec/noticias/economia/denominacion-origen-mercados-productos-ecuador
+  - https://www.eluniverso.com/entretenimiento/columnistas-vida/las-denominaciones-de-origen-en-ecuador-nota/
+unmodelled:
+  - fact: "Cacao Arriba, the fine cacao that much Ecuadorian chocolate is made of, is a protected designation of origin"
+    class: product-label
+    missing: "a protected name of a product and the year it was granted; no page read gives the year"
+  - fact: "Ecuadorian chocolate is a product of the whole country, and a traveller in Quito expects to taste and buy it there"
+    class: belongs-elsewhere
+    missing: "a product of a whole country that a city's travellers expect: placed in Ecuador it is not listed in Quito, and placing it in Quito would claim it as Quito's"
+  - fact: "Ecuadorian chocolate is made, tasted and sold in many shops of Quito, Minka and Huma in the old town among them"
+    class: one-of-many-places
+    missing: "a product sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Chocolate of fine-flavour cacao, by makers such as Paccari, Minka, To'ak and República del Cacao. The local cacao is called Nacional or Arriba. The oldest traces of cacao used by people, more than 5,000 years old, were found in Zamora Chinchipe, in the land of the Mayo Chinchipe culture.
+  In Quito one tastes it, or makes a bar or a cup of it: a tasting of 15 chocolates cost 10 dollars (USD) and making one's own bar 15 at Minka, at the corner of Bolívar and Benalcázar, in May 2024.
+  More than 60 makers showed their chocolate and coffee at the Salón del Chocolate, on until 28 June in 2026, for 3 to 5 dollars at the door.
+  Cacao was 64 % of what the country exported in 1913.

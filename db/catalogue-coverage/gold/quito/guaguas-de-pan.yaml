@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: guaguas-de-pan
+ids: {wikidata: Q5613295}
+statements:
+  name: Guaguas de pan
+  alias: [Wawas de pan, "T'anta wawa", Tantawawas]
+  shape: none
+  placed_in:
+    - {value: Ecuador, source: "https://es.wikipedia.org/wiki/Guaguas_de_pan", note: "in the whole highlands, with colada morada"}
+    - {value: Peru, source: "https://es.wikipedia.org/wiki/Guaguas_de_pan"}
+    - {value: Bolivia, source: "https://es.wikipedia.org/wiki/Guaguas_de_pan"}
+    - {value: Argentina, source: "https://es.wikipedia.org/wiki/Guaguas_de_pan", note: "in the provinces of Salta, Jujuy and Tucumán"}
+    - {value: Colombia, source: "https://es.wikipedia.org/wiki/Guaguas_de_pan", note: "in the department of Nariño"}
+  held_at: {value: la-mariscal, source: "https://www.primicias.ec/entretenimiento/gastronomia/guaguas-pan-quito2026-colada-morada-cafeterias-restaurantes-precios-131333/", note: "at the Hotel Río Amazonas, one of them of cassava dough filled with figs and cheese, in August 2026"}
+  season: {value: "held:10/11", source: "https://en.wikipedia.org/wiki/Colada_morada", note: "the months in which it is sold for the Day of the Dead, with the drink"}
+  season_rule: {value: "For the Day of the Dead, 2 November", source: "https://es.wikipedia.org/wiki/Guaguas_de_pan", note: "Quito's bakeries begin in August: on 28 August in 2026 (https://www.primicias.ec/entretenimiento/gastronomia/guaguas-pan-quito2026-colada-morada-cafeterias-restaurantes-precios-131333/)"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Guaguas_de_pan"
+  picture: {value: "Guaguas de pan on display at Cyrano bakery in Quito, Ecuador.jpg", note: "taken on 30 October 2026"}
+kinds:
+  regional-food: {}
+sources:
+  - https://es.wikipedia.org/wiki/Guaguas_de_pan
+  - https://en.wikipedia.org/wiki/T'anta_wawa
+  - https://en.wikipedia.org/wiki/Colada_morada
+  - https://visitquito.ec/tourist-areas-of-quito-a-heritage-city-that-always-surprises/
+  - https://www.primicias.ec/entretenimiento/gastronomia/guaguas-pan-quito2026-colada-morada-cafeterias-restaurantes-precios-131333/
+  - https://www.primicias.ec/entretenimiento/gastronomia/mejor-colada-morada-guagua-pan-ganadoras-concurso2026-quito-turismo-136072/
+unmodelled:
+  - fact: "Guaguas de pan are made all over the Andes, and a traveller in Quito in October and November expects to find them there"
+    class: belongs-elsewhere
+    missing: "a food of several countries that a city's travellers expect: placed_in names the countries, and nothing says that Quito looks for it too"
+  - fact: "Guaguas de pan are sold in Quito's markets, bakeries, cafés and restaurants"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  Sweet wheat bread in the shape of a small child, decorated with sugar and sometimes filled. Guagua, or wawa, is baby in Quechua and Aymara. They are eaten with colada morada, the thick purple drink of the same days, and given to relatives, friends and godchildren.
+  Country people and indigenous communities, as in the province of Tungurahua, lay them on the graves. In Azuay they belong to Christmas as well. Peru and Bolivia give theirs plaster faces; round Pasto in Colombia they are built into altars called castles on 29 June, the day of Saints Peter and Paul.
+  In Quito in 2026 a loaf cost from about 1.15 dollars (USD) without a filling to about 5, with jam, chocolate or pistachio inside. Quito's tourist office and the university UTE hold a contest each year: on 30 October 2026 they named 20 winners for the bread and the drink.

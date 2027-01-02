@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: free-walking-tour
+statements:
+  name: Free walking tour of the Old Town
+  shape: none
+  is_class: true
+  placed_in: {value: Ecuador > Pichincha > Quito, source: "https://www.civitatis.com/en/quito/free-walking-tour"}
+  held_at: {value: historic-centre-of-quito, source: "https://www.civitatis.com/en/quito/free-walking-tour"}
+  access: {value: open, source: "https://www.guruwalk.com/walks/12171-free-historical-centre-tour-of-quito", note: "by booking, paid for with a tip at the end; 33 tours of Quito stood on the page on 2 January 2027. It suggests 15 to 50 euros a person"}
+  picture: {rule: "A guide with a group in a square of Quito's old town", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - https://www.civitatis.com/en/quito/free-walking-tour
+  - https://www.guruwalk.com/walks/12171-free-historical-centre-tour-of-quito
+unmodelled: []
+notes: |
+  Walks led by local guides, in English or Spanish, daily at about 9:30 or 10:00 and again at 14:00. They take from two and a half to almost four hours.
+  Most go from the Basílica del Voto Nacional by the Plaza Grande, the Archbishop's Palace and La Compañía to the Plaza de San Francisco, and many end with a tasting of chocolate. One sets out from the Parque de la Alameda, goes inside the Basílica and on to the Arco de la Reina and the Plaza de Santo Domingo, and takes no party of more than six.
+  Walkers of September to December 2026 praise the guides; one, in November, found too many stops at shops.

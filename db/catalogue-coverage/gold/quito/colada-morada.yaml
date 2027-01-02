@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: colada-morada
+ids: {wikidata: Q838099}
+statements:
+  name: Colada morada
+  shape: none
+  placed_in: {value: Ecuador, source: "https://es.wikipedia.org/wiki/Colada_morada"}
+  held_at: {value: la-ronda, source: "https://visitquito.ec/tourist-areas-of-quito-a-heritage-city-that-always-surprises/", note: "in season"}
+  season: {value: "held:10/11", source: "https://es.wikipedia.org/wiki/Colada_morada"}
+  season_rule: {value: "For the Day of the Dead, 2 November", source: "https://es.wikipedia.org/wiki/Colada_morada", note: "Quito's cafés begin in August: on 28 August in 2026 (https://www.primicias.ec/entretenimiento/gastronomia/guaguas-pan-quito2026-colada-morada-cafeterias-restaurantes-precios-131333/)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Colada_morada"
+  picture: {value: "Colada morada with guagua de pan from Cyrano bakery in Quito.jpg", note: "taken on 30 October 2026"}
+kinds:
+  regional-drinks: {}
+sources:
+  - https://es.wikipedia.org/wiki/Colada_morada
+  - https://en.wikipedia.org/wiki/Colada_morada
+  - https://de.wikipedia.org/wiki/Colada_morada
+  - https://fr.wikipedia.org/wiki/Colada_morada
+  - https://visitquito.ec/tourist-areas-of-quito-a-heritage-city-that-always-surprises/
+  - https://www.primicias.ec/entretenimiento/gastronomia/guaguas-pan-quito2026-colada-morada-cafeterias-restaurantes-precios-131333/
+  - https://www.primicias.ec/entretenimiento/gastronomia/mejor-colada-morada-guagua-pan-ganadoras-concurso2026-quito-turismo-136072/
+unmodelled:
+  - fact: "Colada morada is a drink of all Ecuador that a traveller in Quito in October and November expects to find there"
+    class: belongs-elsewhere
+    missing: "a drink of a whole country that a city's travellers expect: placed in Ecuador it is not listed in Quito, and placing it in Quito would claim it as Quito's"
+  - fact: "Colada morada is sold in Quito's markets, bakeries, cafés and restaurants"
+    class: one-of-many-places
+    missing: "a drink sold in an open set of places, of which held_at names only those with a file"
+notes: |
+  A thick purple drink of maize flour and fruit: blackberries and mortiño, the wild blueberry of the high moors, with naranjilla, pineapple, strawberry or babaco, and cinnamon, cloves, ishpingo, orange leaf and lemon verbena. The Spanish article counts up to 25 ingredients. It is drunk with guaguas de pan, the bread in the shape of a baby.
+  It is traced to before the Spaniards, when the highland peoples honoured their dead in the rainy season with a drink of ground purple maize and the blood of llamas.
+  In Quito in 2026 a litre cost from about 8 to about 13 dollars (USD), and a glass 3.75 at a café in Cumbayá. Quito's tourist office and the university UTE hold a contest each year: on 30 October 2026 they named 20 winners for the drink and the bread, and the market of La Carolina was given a prize too.

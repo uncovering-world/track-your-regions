@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fanesca
+ids: {wikidata: Q3065399}
+statements:
+  name: Fanesca
+  alias: [Juanesca]
+  shape: none
+  placed_in:
+    - {value: Ecuador, source: "https://es.wikipedia.org/wiki/Fanesca", note: "in the whole country; most popular in the northern highlands by the English article"}
+    - {value: Colombia, source: "https://es.wikipedia.org/wiki/Fanesca", note: "in the department of Nariño, where it is still called juanesca"}
+  season: {value: "held:02/04~", source: "https://es.wikipedia.org/wiki/Fanesca", note: "Lent, which moves with Easter"}
+  season_rule: {value: "In Lent, and above all in Holy Week up to Good Friday", source: "https://www.primicias.ec/entretenimiento/gastronomia/fanescas-ganadoras-concurso-quito-norte-sur-mejores-precios-119450/", note: "the Spanish article has it all through Lent, the English one only in Holy Week"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Fanesca"
+  picture: {value: "SEMANA SANTA QUITEÑA (33169380043).jpg", note: "pots of it at Quito's contest, on 11 April 2017"}
+kinds:
+  regional-food: {}
+sources:
+  - https://es.wikipedia.org/wiki/Fanesca
+  - https://en.wikipedia.org/wiki/Fanesca
+  - https://fr.wikipedia.org/wiki/Fanesca
+  - https://it.wikipedia.org/wiki/Fanesca
+  - https://pt.wikipedia.org/wiki/Fanesca
+  - https://www.primicias.ec/entretenimiento/gastronomia/fanescas-ganadoras-concurso-quito-norte-sur-mejores-precios-119450/
+unmodelled:
+  - fact: "Fanesca is a Lenten dish of all Ecuador that a traveller in Quito before Easter expects to find there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Ecuador it is not listed in Quito, and placing it in Quito would claim it as Quito's"
+  - fact: "Fanesca is served in Quito's markets, hotels and restaurants: 22 places won the city's contest of 2026, the markets of Iñaquito and Chiriyacu among them"
+    class: one-of-many-places
+    missing: "a dish sold in an open set of places, of which held_at names only those with a file"
+  - fact: "A recipe for fanesca stands in the first cookery book printed in Quito, by Juan Pablo Sanz, of about 1882"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first written down"
+notes: |
+  A thick soup of twelve kinds of grain and pulse, among them maize, lupin seeds, broad beans, peas, lentils and beans, with two sorts of squash, cooked in milk with salt cod. The twelve stand for the apostles and the cod for Christ.
+  On top go hard-boiled egg, fried plantain, parsley and little shapes of fried dough, sometimes small cheese empanadas. In Quito the meal often ends with figs in syrup and cheese, or rice pudding. It is eaten at midday, and families cook it together over days.
+  The dish is traced to uchucuta, tender grains cooked with hot pepper and herbs for the new fire of the March equinox, to which the Spaniards added milk and fish. Two other stories are told: of a French cook, and of a Juana in a convent of Quito, after whom it would have been called juanesca.
+  In Holy Week of 2026 a plate cost from 5 dollars (USD) in the markets to about 25 in hotels and restaurants.

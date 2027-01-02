@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: helados-de-paila
+ids: {wikidata: Q60071727}
+statements:
+  name: Helados de paila
+  alias: [Helado de paila]
+  shape: none
+  placed_in:
+    - {value: Ecuador, source: "https://es.wikipedia.org/wiki/Helado_de_paila", note: "from the north, in the province of Imbabura"}
+    - {value: Colombia, source: "https://es.wikipedia.org/wiki/Helado_de_paila", note: "from the south, in the department of Nariño"}
+  held_at:
+    - {value: ibarra, source: "https://www.primicias.ec/noticias/sociedad/vacaciones-destinos-sierra-turismo-viajes", note: "the town's own sweet, as its guide on Wikivoyage also has it"}
+    - {value: la-ronda, source: "https://visitquito.ec/tourist-areas-of-quito-a-heritage-city-that-always-surprises/"}
+    - {value: historic-centre-of-quito, source: "https://visitquito.ec/travel/experience/heladeria-san-agustin/", note: "the Heladería San Agustín on calle Guayaquil, on the page of September 2025"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Helado_de_paila"
+  picture: {value: "Quito, helado de paila, street food, ice cream.jpg", note: "sold in a street of Quito, in 2016"}
+kinds:
+  regional-food: {}
+sources:
+  - https://es.wikipedia.org/wiki/Helado_de_paila
+  - https://en.wikipedia.org/wiki/Helado_de_paila
+  - https://en.wikipedia.org/wiki/Ecuadorian_cuisine
+  - https://en.wikipedia.org/wiki/Ibarra,_Ecuador
+  - https://es.wikipedia.org/wiki/Ibarra_(Ecuador)
+  - https://en.wikivoyage.org/wiki/Otavalo
+  - https://www.primicias.ec/noticias/sociedad/vacaciones-destinos-sierra-turismo-viajes
+  - https://visitquito.ec/tourist-areas-of-quito-a-heritage-city-that-always-surprises/
+  - https://visitquito.ec/cultural-experiences-in-la-ronda/
+  - https://visitquito.ec/travel/experience/heladeria-san-agustin/
+  - https://www.elcomercio.com/tendencias/turismo/heladospaila-sabores-quito-fruta-postres/
+  - https://www.expreso.ec/quito/heladeria-san-agustin-vive-fascina-127016.html
+unmodelled:
+  - fact: "Helados de paila come from Ibarra, and a traveller in Quito expects to find them there too"
+    class: belongs-elsewhere
+    missing: "a food of one region that the travellers of another city expect: placed_in names its home, and nothing says that Quito looks for it too"
+  - fact: "Helados de paila were sold in April 2015 in shops from Pomasqui to Chilibulo, at the stall La Quinta of the Mercado Artesanal and from handcarts in Quito's streets"
+    class: one-of-many-places
+    missing: "a food sold in an open set of places, of which held_at names only those with a file"
+  - fact: "Helados de paila are said to have been invented by Rosalía Suárez of Ibarra about 1896"
+    class: first-date
+    missing: "a food's first date; construction is a building's period, and a food has no field for when it was first made"
+notes: |
+  A sorbet of fruit juice and sugar, stirred by hand with a wooden spatula in a big bronze pan, the paila, that turns on ice, salt and straw. Six litres take about half an hour. Blackberry, soursop, naranjilla, coconut, tree tomato, mango and passion fruit are common flavours; one shop in Pomasqui offered more than 80 in 2015.
+  Before there were refrigerators the ice came from the high moors. In Ibarra the sweet is credited to Rosalía Suárez, about 1896 by the Spanish article on the town; her descendants sell it there, and in 2015 some did so in Quito. The English article has it older, made by the people of the place in the time of the Incas.
+  The Heladería San Agustín in the old town gives a free demonstration, to be booked (page of September 2025). By its owner it has sold ice cream since 1858.

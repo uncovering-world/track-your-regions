@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: train-to-cotopaxi
+statements:
+  name: Train from Quito to Cotopaxi National Park
+  alias: [Avenida de los Volcanes]
+  shape: line
+  placed_in:
+    - {value: Ecuador > Pichincha > Quito, source: "https://en.wikipedia.org/wiki/Empresa_de_Ferrocarriles_Ecuatorianos", note: "from the station of Chimbacalle"}
+    - {value: Ecuador > Cotopaxi, source: "https://en.wikipedia.org/wiki/Empresa_de_Ferrocarriles_Ecuatorianos", note: "to Latacunga, by way of Cotopaxi National Park"}
+  held_at: {value: cotopaxi-national-park, source: "https://es.wikipedia.org/wiki/Parque_nacional_Cotopaxi", note: "it stopped at the park's station, El Boliche"}
+  construction: {until: "1908-06-25", source: "https://es.wikipedia.org/wiki/Ferrocarril_Transandino_del_Ecuador", note: "the last stretch of the line from Guayaquil, whose first engine came into Quito that day; no page read dates the beginning of this stretch. The restoration before the opening of 30 December 2008 mended the old line and is no phase"}
+  stood: {from: "2008-12-30", until: "2020-03-17", reason: closed, source: "https://en.wikipedia.org/wiki/Empresa_de_Ferrocarriles_Ecuatorianos", note: "the train on the restored line between Chimbacalle and Latacunga, the first stretch of the country's railway to be opened again, until all the country's trains were cancelled. Tourist trains ran between Quito and Latacunga at the end of the 20th century too, by the Spanish article"}
+  use: {value: tourist railway, from: "2008-12-30", until: "2020-03-17", source: "https://en.wikipedia.org/wiki/Empresa_de_Ferrocarriles_Ecuatorianos"}
+  access: {value: none, source: "https://trenecuador.org/en/volcanoes-train/", note: "no train, on a guide site's page changed on 22 December 2026; only the Devil's Nose and the train from Ibarra to Andrade Marín ran then. On 27 June 2025 the neighbours of Quito's station asked for theirs back (https://www.expreso.ec/quito/moradores-chimbacalle-luchan-regreso-tren-quito-247825.html)"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Ferrocarril_Transandino_del_Ecuador"
+  picture: {value: "Ama la Vida - Flickr - Estación del Tren El Boliche Parque Nacional Cotopaxi (8226332943).jpg", note: "the station of El Boliche, in November 2012"}
+kinds:
+  iconic-transport: {}
+sources:
+  - https://en.wikipedia.org/wiki/Empresa_de_Ferrocarriles_Ecuatorianos
+  - https://es.wikipedia.org/wiki/Ferrocarril_Transandino_del_Ecuador
+  - https://es.wikipedia.org/wiki/Parque_nacional_Cotopaxi
+  - https://en.wikivoyage.org/wiki/Quito
+  - https://en.wikivoyage.org/wiki/Ecuador
+  - https://www.expreso.ec/quito/moradores-chimbacalle-luchan-regreso-tren-quito-247825.html
+  - https://www.primicias.ec/economia/ferrocarriles-ecuador-kilometros-tren-reactivacion-daniel-noboa92287-92287
+  - https://trenecuador.org/en/volcanoes-train/
+unmodelled: []
+notes: |
+  A day's outing by rail that no longer runs. All trains in Ecuador were cancelled from 17 March 2020, and a decree of 19 May 2020 wound up the state's railway company. In 2026 only a few tourist stretches ran again, by Wikivoyage.
+  The train left the south of Quito from Thursday to Sunday at 8:00, stopped for breakfast and at the park, reached Latacunga at 12:00 and was back at 18:00, for 10 dollars (USD) return, by Wikivoyage's old entry. The stop in the park was an hour and a half from Quito, by the Spanish article on the park. The Spanish article on the railway calls the trip Avenida de los Volcanes and has it turn round at El Boliche.
+  The rails are those of the line from Guayaquil, whose first engine, No. 8, came into Quito on 25 June 1908.
+  The station of Chimbacalle stands in the south of the city. Its neighbours cleaned its rusting carriages, and a railway fair was held there from 25 to 29 June 2025, with a railway museum open for the days of the fair. Whether the museum is open in January 2027 is not known.

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: carnaval
+statements:
+  name: Carnival in Quito
+  alias: [Carnaval de Quito]
+  shape: none
+  placed_in: {value: Ecuador > Pichincha > Quito, source: "https://es.wikipedia.org/wiki/Carnaval_en_Ecuador"}
+  held_at:
+    - {value: historic-centre-of-quito, source: "https://www.eluniverso.com/noticias/ecuador/quito-vibro-con-el-corso-de-carnaval-en-el-centro-de-la-capital-nota/", note: "the parade of 16 February 2026, from the Basilica to the boulevard of the avenida 24 de Mayo"}
+    - {value: parque-el-ejido, source: "https://www.expreso.ec/quito/quito-abre-sus-calles-los-carnavales-mas-famosos-del-mundo-273850.html", note: "the opening concert, announced for 14 February 2026"}
+    - {value: plaza-san-francisco, source: "https://www.primicias.ec/quito/agenda-feriado-carnaval-2026-desfiles-conciertos-recorridos-monasterios-museos-115947/", note: "the Carnaval Quiteño, announced for 15 February 2026"}
+    - {value: plaza-foch, source: "https://www.primicias.ec/quito/agenda-feriado-carnaval-2026-desfiles-conciertos-recorridos-monasterios-museos-115947/", note: "a Mardi Gras of New Orleans, announced for 15 February 2026"}
+  season: {value: "held:02/03~", source: judgement, note: "the days before Ash Wednesday, which move with Easter"}
+  season_rule: {value: "The four days up to Shrove Tuesday", source: "https://www.primicias.ec/quito/agenda-feriado-carnaval-2026-desfiles-conciertos-recorridos-monasterios-museos-115947/", note: "14 to 17 February in 2026"}
+  occurrence: {from: "2026-02-14", until: "2026-02-17", source: "https://www.primicias.ec/quito/agenda-feriado-carnaval-2026-desfiles-conciertos-recorridos-monasterios-museos-115947/", note: "the days of the programme; that the parades of the 15th and the 16th were held is on reports of those days"}
+  access: {value: open, source: "https://www.eluniverso.com/noticias/ecuador/quito-vibro-con-el-corso-de-carnaval-en-el-centro-de-la-capital-nota/", note: "in the street, for whoever is there; foam is sprayed on all, as in February 2026"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Carnaval_en_Ecuador"
+  picture: {value: "P Quito-Carnaval (55) (17383663722).jpg", note: "on 9 February 2013"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - https://es.wikipedia.org/wiki/Carnaval_en_Ecuador
+  - https://www.eluniverso.com/noticias/ecuador/quito-vibro-con-el-corso-de-carnaval-en-el-centro-de-la-capital-nota/
+  - https://www.eluniverso.com/noticias/ecuador/corso-carnaval-desfile-musica-feriado-carnaval-quito-festejos-nota/
+  - https://www.expreso.ec/quito/carnaval-de-amaguana-2026-comparsas-y-musica-encendieron-el-valle-de-los-chillos-274587.html
+  - https://www.expreso.ec/quito/quito-abre-sus-calles-los-carnavales-mas-famosos-del-mundo-273850.html
+  - https://www.primicias.ec/quito/agenda-feriado-carnaval-2026-desfiles-conciertos-recorridos-monasterios-museos-115947/
+unmodelled:
+  - fact: "Carnival is kept in streets and parks all over Quito, and in its rural parishes, above all Amaguaña"
+    class: one-of-many-places
+    missing: "a feast held at an open set of places, of which held_at names only those with a file"
+  - fact: "The city has held Carnival as a festival of its own since 2018, and Amaguaña has had its carnival since 1959"
+    class: first-date
+    missing: "when a yearly feast was first held; a season holds one rule with no years of its own"
+notes: |
+  A holiday of parades, floats and dance groups, and of games with water, foam and dye. In the old town the Corso de Carnaval Quiteño goes some ten blocks on the Monday; in 2024 it went through La Mariscal instead.
+  Amaguaña, a rural parish in the valley of Los Chillos, has kept its own since 1959: the Corso de Flores y Colores on the Sunday, with flower floats, and on the Tuesday a Mass for the Niñito Carnavalero. It is on the country's list of intangible heritage.
+  For Carnival of 2026 four of the city's museums were announced at one dollar (USD) on set days, and some monasteries with rooms that are shut at other times.
+  The carnival of Guaranda, in the province of Bolívar, is famous in the whole country. No Wikidata item of Quito's was found.
