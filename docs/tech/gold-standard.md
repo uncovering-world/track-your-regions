@@ -602,7 +602,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
 - **A point stands on the place, so it is set beside a second page's.** Wikidata's point of Jiankou lay 5 km from that
   stretch of the Great Wall. Maps made in China are shifted by law, some 550 m in Beijing, and points in the Chinese
   Wikipedia often come from one: the one it gives for the North Cathedral lies 500 m east of the church. The note says
-  which point was off. A part of a ground takes its own point from the map, not the ground's.
+  which point was off. A part of a ground takes its own point from the map, not the ground's. A point given to the whole
+  minute can be over a kilometre off: Wikidata's of Jinguashi stood near the top of the mountain beside the village.
 - **An outline comes from OpenStreetMap where it draws the place, and from another open source where it does not**
   (#3430). The gold is not tied to what the catalogue reads.
   - A big park or range can reach beyond a city's extract of the map and be missing from it, as Bolivia's Amboró was. It is
@@ -677,6 +678,7 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     Before 1941 the Thai year began in April or at an older New Year in the spring. A year with no month may then be either
     of two, so it is written with `~`, and a day of January to March falls in the later one: Wat Ratchabophit in Bangkok
     was founded on 22 January 2412, which is `1870-01-22`, and pages that subtract alone print 1869.
+  - Taiwan's year of the Republic is worked out too, 1911 added to it: 民國53年 is 1964. It starts on 1 January.
 - **A place built in phases states each phase as a construction period of its own.** The Quirinal Palace
   has eight, from Mascherino's wing of 1583–1585 to Fuga's end of the Manica Lunga in 1730–1732. A phase
   whose end no source gives ends `''`. A restoration that rebuilt nothing is no phase, and neither is a
