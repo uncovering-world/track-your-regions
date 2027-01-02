@@ -8,15 +8,16 @@
  * name and credit, a coordinate, a component and the item found beside it, a
  * marker's inscription and the famous person it names (ADR-0277), a house's
  * Wikipedia article and a person it names (ADR-0293), a World Heritage site's
- * parts and passages of its Wikipedia articles (ADR-0322) — and never
+ * parts and passages of its Wikipedia articles (ADR-0322), a place's article
+ * about when it was finished (ADR-0362) — and never
  * anything about a user. Jev answers a `choice` with the option it picks, a
  * probability per option and a confidence; a curator decides, and the answer
  * is applied on its own only where ADR-0264 says: a component candidate read
  * as the same place, sure of it, with nothing against it. A marker's
  * inscription and a house's article are the exception: a run reads them as it
  * reads its source, and the reading admits the place with no curator asked
- * (ADR-0277 decision 5, ADR-0293 decision 3), or dates a World Heritage
- * site's part (ADR-0322).
+ * (ADR-0277 decision 5, ADR-0293 decision 3), dates a World Heritage
+ * site's part (ADR-0322), or says in which year a place was finished (ADR-0362).
  *
  * One ask carries one question or many (`askJevChoices`): the service's own
  * guidance is to batch the questions of one decision into one call, which is
