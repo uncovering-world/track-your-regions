@@ -252,7 +252,10 @@ and is switched off in June 2027, and its hostname does not move over.
   the leads are), and sends the passages that tell when a part joined to Jev, at most 45,000 bytes a
   call (ADR-0322). The first run asks about 45 times,
   beside about 75 requests to Commons for the pictures' credits, so the source states a share of its own
-  (`liveRequestsPerRun`, `unescoSyncService.ts`). An edition's `ai-input=no` keeps its articles out.
+  (`liveRequestsPerRun`, `unescoSyncService.ts`). Every run that reads its places' periods reads the English
+  article of each built place whole through the same door, and sends up to 6,000 characters of it to Jev for the
+  year the place was finished (ADR-0362). That is about 270 requests for some 13,400 articles, once, at most 160 in a run
+  beside its share (`ARTICLE_YEAR_REQUESTS`), and then at most 100 renewals. An edition's `ai-input=no` keeps its articles out.
 
 **Commons thumbnails** (`commons.wikimedia.org/wiki/Special:FilePath/…?width=N`, drawn by the
 reader's browser, `frontend/src/utils/imageUrl.ts` `toThumbnailUrl`).
@@ -529,7 +532,10 @@ ADR-0256). No code calls it yet; #3023 adopts it for Places of worship in Brazil
   about 0.80 US dollars by what such a call cost when the question was measured, spread over two or three runs by that limit, and admits a place on the answer: of 300 read by hand it took 51, 43 right, 7 on the line and 1 wrong. A World Heritage run writes the year each part of an extended
   site joined on its reading (ADR-0322), some 770,000 tokens in 74 calls on its first run and only what
   changed after it. Its output was evaluated independently before that use, on 2026-12-24 against a
-  reference of 996 parts: 858 years right, 1 wrong, 75 left not known and 1 the reference is silent on, of the 935 asked about. A
+  reference of 996 parts: 858 years right, 1 wrong, 75 left not known and 1 the reference is silent on, of the 935 asked about. A run writes the year a place was finished on its
+  reading too (ADR-0362), in one call an article of some 1,200 tokens, and then only for an article that changed.
+  It was evaluated on 2027-01-02 against the gold standard of the reference cities: of 508 answers it takes 419 were
+  right or within two years, 57 another stage of the building, and 32 neither. A
   curator decides on every other reading (ADR-0087) but three kinds: the *Find component items* pass, and the same search after a World Heritage run
   and after each new Wikidata copy unless AI Settings turns those off (#3138), records a component
   candidate read as the same place at 0.9 or more (ADR-0264). Its output was evaluated independently

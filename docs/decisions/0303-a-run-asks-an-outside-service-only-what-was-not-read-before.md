@@ -1,7 +1,7 @@
 # ADR-0303: A run asks an outside service only what was not read before, and at most fifty times
 
 **Date:** 2026-12-23
-**Status:** Accepted
+**Status:** Accepted — decision 2 narrowed by [ADR-0362](0362-the-year-a-place-was-finished-is-read-from-its-wikipedia-article.md): the articles on when places were finished have an allotment of their own
 **Narrows:** [ADR-0101](0101-bulk-reads-come-from-public-dumps-and-wikidata-is-kept-as-a-wide-subset.md)
 decision 1 (what stays live, and what happens at fifty requests)
 

@@ -868,6 +868,41 @@ already written a Julian day as the Gregorian one. The live works and public-art
 inception's year the same way (§ Reading Wikidata from the local subset, the paragraph on a year
 before the common era).
 
+**The year a place was finished, by its article** (`services/sync/articleYears/`,
+[ADR-0362](../decisions/0362-the-year-a-place-was-finished-is-read-from-its-wikipedia-article.md), #3477).
+An item often gives no inception, or the year the works began: the Blue Mosque in Istanbul states 1609
+and was finished in 1617. So once a run has read its places' periods it reads the English article of each
+built one (`withArticleYears`, `reading.ts`), and so does the step that fills the places a curator added with
+a group (`addedPartContents.ts`). A place is built where its item names a class under *built structure* and is
+no designation's (`LifetimeView.built`, set by `readLifetimes`), so a park, a lake and a bare
+archaeological site are not asked about.
+
+- **What is asked.** Of the article go to Jev the telling lines of its table of facts, its opening and the
+  later sentences that date building, up to 6,000 characters (`sentOf`, `text.ts`). One question
+  (`services/jev/articleYearQuestion.ts`) asks in which of the years the text names the place was finished,
+  or whether it does not say. An answer counts from 0.9 up (`FINISHED_AT`), and not where the article's own
+  categories name other years alone (`yearsFiled`, `contradicted`): Marble Arch was *completed in 1833* and
+  moved by 1851.
+- **What it changes** (`withArticleStart`, `rule.ts`). The start of the standing open today becomes the
+  article's year where the item gives that standing no start, or one 1 to 25 years earlier
+  (`EARLIER_THAN_FINISHED`). A later year is often a rebuilding's. Nothing else of the reading moves, and the
+  item's date stays where the rest of the reading would not hold beside the new one: a ruin or a museum older
+  than the building.
+- **How it is written.** The gate passes such a start, and its return to the item's date once the article no
+  longer says the year (`articleMoves`). Every kind that follows the place follows it there
+  (`withFollowersMoved`, `settleMemberships`), so two kinds that read one item do not pull it back and forth.
+  The place and the record hold the article's address and revision (`from_article`, `from_revision`) in place
+  of a statement, and the curate dialog's Dates section names Wikipedia and links the article.
+- **What it keeps.** Each answer is in `workbench.article_year_readings`, found again by everything that was
+  sent, so an article that did not change is not asked about again. An article or an answer that did not come
+  marks the view `articleUnread`, and the start an earlier run read stays (`withHeldArticleStart`). The closing
+  line says how many were left and why (`articleYearsSentence`).
+- **What it asks Wikipedia.** At most 160 requests a run, of its own beside the run's share
+  (`ARTICLE_YEAR_REQUESTS`, `withLiveRequestsOfItsOwn`), and renewals of its own.
+
+`npm run article-years:measure` prints how the answers agree with the gold standard of the reference cities, and
+what they would change, asking nothing; `-- --ask` asks about what is not kept yet.
+
 **How a run writes a place's periods** (`services/sync/lifetimeWrites.ts`, ADR-0217 decision 3).
 The orchestrator reads every item's periods once, before the first item is written
 (`runLifetimes` in `syncOrchestrator.ts`, `readLifetimes`), through the source's own door to
@@ -889,6 +924,8 @@ third:
   it has no period fewer, keeps every start the place holds as a start and every end as an end,
   told the same way where the place says how it ended, and leaves the place standing or not as it
   was. The cathedral held as "1883 → open" and reported as "1883 → 1931, 2000 → open" is one;
+- a start the place's Wikipedia article moves is written unasked and filed as passed
+  (`article-date`, *The year a place was finished* below);
 - any other difference on a place a reader sees, under a gated source, is held back and asked:
   not written, its record keeps the view it reports and the list is marked asked
   (`record_period_questions.asked_at`), which the held-period card reads, and the run counts the
@@ -2879,7 +2916,7 @@ Generic `getSyncStatus(sourceId)` and `cancelSync(sourceId)` replace per-service
 
 **A run starts only with every copy it reads in place** (#3493, [ADR-0334](../decisions/0334-a-run-does-not-start-without-the-copies-it-reads.md)). A crash of the database empties the copies built from dumps, and a step reads an empty one as an answer. Without readership, the Art Museums run would turn away the Kelvingrove, which stands on the readers of one painting. So `sourceToRun` refuses the start (409) and names what is missing, in the order to build it (`copiesMissing`). A copy the source does not read stops nothing (`copiesUnread`, `sourceRun.ts`): the Wikivoyage usage is the place pass's alone, for one. Two copies are asked for by their own readers, whose run fails by the copy's name: the articles about houses, and the pictures of Wikimedia Commons, which the runs of Famous people's markers and houses need alone (`needCommonsCopy`, `lifeMarkers/photoStore.ts`).
 
-**A run asks Wikipedia, Commons and Wikidata at most fifty times, all three together** ([ADR-0303](../decisions/0303-a-run-asks-an-outside-service-only-what-was-not-read-before.md), `services/liveRequests.ts`). `orchestrateSync` counts what one run sends to each outside service, and the door to the Action API refuses the request after the run's last. A reader that can do without stops before that (`mayAskLive()`): the credits left unread are absent, and the leads left unread are named among the failed, so their places keep the line they have. The run then finishes, and its closing line says how often it asked. Every run logs its count by host as it ends, Jev's among them, and keeps it on its row beside what its paid questions cost, by model (`live_requests` and `paid_questions` of `experience_sync_logs`, `ai/paidQuestions.ts`), which *Sync History* shows in the run's details. What the steps after a pass paid is added to its last run (`afterRun`), and their requests are not counted. A host's `robots.txt` is read once a day whatever number of runs asks it (`robotsSignals.ts`). Archaeology states a larger number (`liveRequestsPerRun`) until the articles its sites are found through are read from the copy (#3439), and so does World Heritage, since on a new database one run asks who took every picture and reads the articles that date the parts of extended sites (ADR-0322).
+**A run asks Wikipedia, Commons and Wikidata at most fifty times, all three together** ([ADR-0303](../decisions/0303-a-run-asks-an-outside-service-only-what-was-not-read-before.md), `services/liveRequests.ts`). `orchestrateSync` counts what one run sends to each outside service, and the door to the Action API refuses the request after the run's last. A reader that can do without stops before that (`mayAskLive()`): the credits left unread are absent, and the leads left unread are named among the failed, so their places keep the line they have. The run then finishes, and its closing line says how often it asked. Every run logs its count by host as it ends, Jev's among them, and keeps it on its row beside what its paid questions cost, by model (`live_requests` and `paid_questions` of `experience_sync_logs`, `ai/paidQuestions.ts`), which *Sync History* shows in the run's details. What the steps after a pass paid is added to its last run (`afterRun`), and their requests are not counted. A host's `robots.txt` is read once a day whatever number of runs asks it (`robotsSignals.ts`). Archaeology states a larger number (`liveRequestsPerRun`) until the articles its sites are found through are read from the copy (#3439), and so does World Heritage, since on a new database one run asks who took every picture and reads the articles that date the parts of extended sites (ADR-0322). The articles on when places were finished have an allotment of their own in every run, beside its share (`withLiveRequestsOfItsOwn`, ADR-0362).
 
 ### Several kinds from one gather ([ADR-0132](../decisions/0132-several-kinds-are-filled-from-one-gather-each-by-a-source-of-its-own.md))
 
@@ -3539,6 +3576,8 @@ class where a range only adds a last date to the one date readers see ([ADR-0306
 `madePass` in `contentsChangeSet.ts`): "about 1503" becomes "1503–1506", "1490s" becomes "1494–1498".
 A date the range does not meet (2000, and 1899 to 1900), a range in place of a range, and a date a
 curator claimed or answered on a card are not passed.
+`article-date` is the start of a standing that the place's Wikipedia article moves, or moves back
+(ADR-0362), decided there too.
 A twelfth, `first-makers`, is a list of makers where the place shows none (#2710), decided by
 `makerWrites.ts` the same way (§ A place's makers). `unstated-maker` is a building's creator taken
 off, or filed under their trade, decided there too (#3376). `maker-attribution` is the same makers,
@@ -10042,7 +10081,8 @@ kept lead goes to a model only where the edition's `robots.txt` allows that on t
 The check of a line (ADR-0295) reads the same leads in plain words and asks `plainOpeningsOfRun`,
 which keeps them in `workbench.article_plain_openings` by the same rules, 20 articles an ask.
 The reading of when a World Heritage site's parts joined takes whole articles by the same rules
-(`wholeArticlesOfRun`, `workbench.article_texts`, § A site's list lines, ADR-0322).
+(`wholeArticlesOfRun`, `workbench.article_texts`, § A site's list lines, ADR-0322), and so does the reading
+of the year a place was finished (ADR-0362).
 
 **A war narrowed to what the memorial is for** (`warNarrowing.ts`, #2404, #2412). Wikidata's
 *commemorates* or a category often names the whole war where a memorial is one event's. Where a
