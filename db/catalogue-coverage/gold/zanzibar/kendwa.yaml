@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kendwa
+ids: {wikidata: Q6389105}
+statements:
+  name: Kendwa Beach
+  alias: [Kendwa]
+  shape: area
+  location: {lat: -5.75375, lon: 39.29061}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Kendwa, source: "https://en.wikipedia.org/wiki/Kendwa"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/kendwa-beach", note: "free; the hotels let sunbeds (page of 22 October 2026)"}
+  season_rule: {value: "One can swim at any hour, for high and low tide differ by a few metres only; the walk to Nungwi along the sand is possible at low tide alone", source: "https://en.wikivoyage.org/wiki/Kendwa"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kendwa"
+  picture: {value: "Zazibar, kendwa beach (8300433141).jpg", note: "in August 2012"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6389105"
+  - "https://en.wikipedia.org/wiki/Kendwa"
+  - "https://fr.wikipedia.org/wiki/Kendwa"
+  - "https://en.wikivoyage.org/wiki/Kendwa"
+  - "https://en.wikivoyage.org/wiki/Unguja"
+  - "https://www.nomadotravel.app/en/attractions/kendwa-beach"
+  - "https://www.nomadotravel.app/en/places/kendwa"
+  - "https://www.nomadotravel.app/en/guides/best-beaches-in-zanzibar"
+unmodelled: []
+notes: |
+  A wide beach of fine white sand on the north-west coast, three kilometres south of Nungwi, facing the islands of Daloni and Tumbatu. It looks west, and its sunsets draw a crowd. Hotels and beach bars stand behind it, and the village
+  lives by tourism. The party of the full moon is held here, at the Kendwa Rocks hotel.
+  The guide calls June to October the best months; the long rains fall in April and May. The walk to or from Nungwi takes about half an hour. Soft sand and no paved way make it hard for wheelchairs.

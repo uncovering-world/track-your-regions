@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jambiani-village-tour
+statements:
+  name: Jambiani village tour
+  shape: none
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Jambiani, source: "https://www.expertafrica.com/zanzibar/excursions/jambiani-village-tour"}
+  held_at: {value: jambiani, source: "https://www.expertafrica.com/zanzibar/excursions/jambiani-village-tour"}
+  season_rule: {value: "A morning with lunch; the walk out to the seaweed needs low tide, and the kindergarten is open in term time", source: "https://www.expertafrica.com/zanzibar/excursions/jambiani-village-tour"}
+  access: {value: open, source: "https://www.kuzacave.com/", note: "one of several sellers, its page read in January 2027: village, seaweed farm and cave together, 80 dollars (USD) a head for four or more and 95 dollars (USD) for two or three, with the ride from a hotel of the south-east coast. Shoulders and knees covered"}
+  picture: {rule: "Visitors with a guide among the houses or the seaweed lines of Jambiani", note: "no picture of a tour was found on Commons in January 2027"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.expertafrica.com/zanzibar/excursions/jambiani-village-tour"
+  - "https://www.kuzacave.com/"
+  - "https://en.wikivoyage.org/wiki/Jambiani"
+unmodelled: []
+notes: |
+  A walk through the village with a guide who lives there: the kindergarten, women who twist rope from coconut husks, a healer who works with herbs, a family's house, the seaweed on the flats at low tide, and lunch. What one sees changes from
+  day to day.
+  A local association has run it for many years, and much of the money goes to the village. One firm sells it only with a whole journey; others sell it alone. Ask before photographing people, women and children above all.

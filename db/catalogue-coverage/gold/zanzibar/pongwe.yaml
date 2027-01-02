@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pongwe
+ids: {wikidata: Q13124702}
+statements:
+  name: Pongwe Beach
+  alias: [Pongwe]
+  shape: area
+  location: {value: {lat: -6.04843, lon: 39.40519}, source: "https://www.openstreetmap.org/node/3950187335", note: "the village"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Pongwe, source: "https://it.wikipedia.org/wiki/Pongwe"}
+  access: open
+  season_rule: {value: "At low tide one can walk round the headlands to the next coves; at high tide the sea comes up to the palms", source: "https://www.expertafrica.com/zanzibar/east-coast-zanzibar/pongwe-beach-hotel/in-detail"}
+  visible: something
+  wikipedia_url: "https://it.wikipedia.org/wiki/Pongwe"
+  picture: {value: "Pongwe Beach Zanzibar.jpg", note: "in March 2012"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q13124702"
+  - "https://it.wikipedia.org/wiki/Pongwe"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://www.arrivalguides.com/en/Travelguide/Zanzibar/beaches/pongwe-beach-132938"
+  - "https://www.expertafrica.com/zanzibar/east-coast-zanzibar/pongwe-beach-hotel/in-detail"
+  - "https://fumba.town/2025/06/23/beach-club-fever/"
+  - "https://www.openstreetmap.org/node/3950187335"
+unmodelled: []
+notes: |
+  A small sheltered cove of white sand with palms between two heads of coral rock, on the east coast south of Kiwengwa. It is quiet and rather remote, with little built for tourists, so a bed is booked ahead. One can sail on a dhow.
+  The ward of Pongwe had 800 people in 2012. Another Pongwe is a ward of the city of Tanga on the mainland.
+  A lodge here opens its pool to the public on the third Sunday of each month, a page of June 2025 says.

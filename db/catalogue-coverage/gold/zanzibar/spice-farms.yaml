@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: spice-farms
+statements:
+  name: Spice farms of Kizimbani and Kidichi
+  alias: [Spice tour, Kidichi Spice Farm]
+  shape: area
+  placed_in:
+    - {value: Tanzania > Zanzibar > Unguja > Kizimbani, source: "https://www.nomadotravel.app/en/guides/zanzibar-spice-tour-guide"}
+    - {value: Tanzania > Zanzibar > Unguja > Kidichi, source: "https://www.nomadotravel.app/en/guides/zanzibar-spice-tour-guide"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/guides/zanzibar-spice-tour-guide", note: "with a guide, all year; a shared tour costs 10 to 20 dollars (USD), one with lunch and the ride 25 to 50 dollars (USD) (page of 22 October 2026). Ask what the price holds: the ride is often extra"}
+  season_rule: {value: "Tours from Stone Town leave about 9:30 and 14:00. Cloves are picked from July to September; the paths are slippery in the rains of March to May", source: "https://www.nomadotravel.app/en/guides/zanzibar-spice-tour-guide"}
+  visible: something
+  picture: {value: "Spice tour 4 (14701829634).jpg", note: "a guide cuts a root of turmeric, in June 2014"}
+kinds:
+  farms-and-workshops: {}
+  tours-and-cruises: {}
+sources:
+  - "https://www.nomadotravel.app/en/guides/zanzibar-spice-tour-guide"
+  - "https://www.nomadotravel.app/en/attractions/kidichi-spice-farm"
+  - "https://www.zanzibar.com/places/spice-tour/"
+  - "https://en.wikivoyage.org/wiki/Unguja"
+  - "https://fumba.town/2019/09/20/zanzibar-organic-spices-1001-organic/"
+unmodelled:
+  - fact: "Spice farms are also shown at Dole, Tangawizi and other places inland"
+    class: one-of-many-places
+    missing: "a thing at an open set of places, of which the file names two"
+notes: |
+  Working plots some 20 to 30 kilometres inland from Stone Town where a guide breaks leaves, bark and pods for visitors to smell and taste: cloves, nutmeg, cinnamon, pepper, vanilla, cardamom, turmeric, and fruit of the season. Often a man climbs a tree with a loop of rope round
+  his ankles. A walk takes one and a half to two hours, and many tours add a cooked lunch.
+  The farms of Kizimbani are on the main round; that of Kidichi is quieter and lies beside the Persian baths, which have a file of their own. In the 19th century cloves made the sultans of Zanzibar rich.
+  There is no single best farm: the guide matters more. Spices are sold at the end, and the price can be talked over. Wikivoyage warns against paying a tout in the street for a tour.

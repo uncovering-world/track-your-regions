@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kizimkazi-mosque
+ids: {wikidata: Q1137520}
+statements:
+  name: Kizimkazi Mosque
+  alias: [Kizimkazi Dimbani Mosque, Misikiti wa kale wa Kizimkazi Dimbani, Msikiti wa Kizimkazi]
+  shape: point
+  location: {value: {lat: -6.43611, lon: 39.4625}, source: "https://en.wikipedia.org/wiki/Kizimkazi_Mosque", note: "Wikidata's point is rounded to the minute and lies 555 m away"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Kizimkazi, source: "https://en.wikipedia.org/wiki/Kizimkazi_Mosque", note: "in the village of Dimbani, the northern of the two villages of the name"}
+  within: {value: kizimkazi, source: "https://www.nomadotravel.app/en/places/kizimkazi"}
+  stood: {from: "1107", source: "https://en.wikipedia.org/wiki/Kizimkazi_Mosque", note: "the year of its inscription in Kufic letters; most of what stands is of the 18th century"}
+  construction:
+    - {until: "1107", source: "https://en.wikipedia.org/wiki/Kizimkazi_Mosque"}
+    - {from: "1772", until: "1773", source: "https://www.nomadotravel.app/en/attractions/kizimkazi-mosque", note: "rebuilt for the most part; the articles say only the 18th century"}
+  use: {value: mosque, from: "1107", source: "https://en.wikipedia.org/wiki/Kizimkazi_Mosque", note: "in use today"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/kizimkazi-mosque", note: "page of 22 October 2026: at the times of prayer for worshippers alone; at other times a visitor asks the caretaker before going in. Shoulders and knees covered, hair covered for women, shoes off; a gift is usual. The ministry's page, read in January 2027, asks 5 dollars (USD) of a grown-up from abroad and 2 dollars (USD) for a child, 2,000 and 1,000 shillings (TZS) of residents"}
+  visible: something
+  website: "https://utaliismz.go.tz/tourism-sites/kizimkazi"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kizimkazi_Mosque"
+  picture: {value: "Eastern view of historic Kizimkazi Mosque, Kusini DC, South Zanzibar, Tanzania.jpg", note: "from the east, in December 2023"}
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://www.wikidata.org/wiki/Q1137520"
+  - "https://en.wikipedia.org/wiki/Kizimkazi_Mosque"
+  - "https://de.wikipedia.org/wiki/Kizimkazi-Moschee"
+  - "https://sw.wikipedia.org/wiki/Msikiti_wa_Kizimkazi"
+  - "https://it.wikipedia.org/wiki/Kizimkazi"
+  - "https://www.nomadotravel.app/en/attractions/kizimkazi-mosque"
+  - "https://www.nomadotravel.app/en/places/kizimkazi"
+  - "https://utaliismz.go.tz/tourism-sites/kizimkazi"
+unmodelled: []
+notes: |
+  A plain low mosque of coral stone, one of the oldest Islamic buildings on the East African coast. The inscription and some carved pieces of coral are of the first building, which the German article gives to settlers from
+  Shiraz in Persia; the rest was rebuilt in the 18th century. The prayer niche, framed by carved flowers and writing, is the heart of the room. People still pray here. It is a National Historic Site of Tanzania.
+  It stands in Dimbani, not in the larger village of Kizimkazi: three kilometres from it by the German article and the ministry, 4.8 by the English one. The ministry notes that the town of Kizimkazi was a walled city in the twelfth century.
+  Do not photograph people at prayer without asking. Minibus 326 runs between Kizimkazi and Kwerekwe, by the guide of October 2026; it knows of no sure direct bus from Stone Town.

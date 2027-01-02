@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zanzibar-butterfly-centre
+statements:
+  name: Zanzibar Butterfly Centre
+  shape: point
+  location: {value: {lat: -6.28552, lon: 39.41543}, source: "https://www.openstreetmap.org/node/8420145118"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Pete, source: "https://zanzibarbutterfly.com/"}
+  founded: {from: "1998~", source: "https://altezzatravel.com/articles/jozani-forest-zanzibar"}
+  access: {value: open, source: "https://zanzibarbutterfly.com/", note: "every day 9:00-16:30, 15,000 shillings (TZS) for a grown-up, by its own page, read in January 2027; no page gives a child's price"}
+  visible: something
+  website: "https://zanzibarbutterfly.com/"
+  picture: {rule: "Butterflies in the netted garden of the centre at Pete", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://zanzibarbutterfly.com/"
+  - "https://www.nomadotravel.app/en/attractions/zanzibar-butterfly-centre"
+  - "https://altezzatravel.com/articles/jozani-forest-zanzibar"
+  - "https://en.wikivoyage.org/wiki/Unguja"
+  - "https://www.openstreetmap.org/node/8420145118"
+unmodelled: []
+notes: |
+  A garden under nets beside the road from Stone Town to Paje, in the village of Pete, one kilometre from the gate of Jozani. Butterflies of East Africa fly about the visitor, and their eggs, caterpillars and pupae are shown. Villagers
+  breed the butterflies, and the entry pays them. They fly most once the morning has warmed.
+  Another list, by the guide of October 2026, has 17:00 as the hour of closing.

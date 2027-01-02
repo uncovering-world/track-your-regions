@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kizimkazi
+ids: {wikidata: Q1009166}
+statements:
+  name: Kizimkazi
+  alias: [Kizimkazi Mkunguni, Kizimkazi Mtendeni, Kizimkasi]
+  shape: area
+  location: {lat: -6.44889, lon: 39.47278}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Kizimkazi, source: "https://en.wikipedia.org/wiki/Kizimkazi"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/places/kizimkazi", note: "two villages where people live and the beaches before them; about 58 to 60 km by road from the city (page of 22 October 2026)"}
+  season_rule: {value: "The sea goes far out at low tide and leaves the beach, the reef and its pools bare", source: "https://www.arrivalguides.com/en/Travelguide/Zanzibar/beaches/pongwe-beach-132938"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kizimkazi"
+  picture: {value: "Kizimkazi11.jpg", note: "boats on the sand at low tide, in September 2015"}
+kinds:
+  beaches-and-swimming: {}
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1009166"
+  - "https://en.wikipedia.org/wiki/Kizimkazi"
+  - "https://de.wikipedia.org/wiki/Kizimkazi"
+  - "https://it.wikipedia.org/wiki/Kizimkazi"
+  - "https://sw.wikipedia.org/wiki/Kizimkazi"
+  - "https://www.nomadotravel.app/en/places/kizimkazi"
+  - "https://www.arrivalguides.com/en/Travelguide/Zanzibar/beaches/pongwe-beach-132938"
+  - "https://en.wikipedia.org/wiki/Menai_Bay_Conservation_Area"
+unmodelled:
+  - fact: "Samia Suluhu Hassan, president of Tanzania since 2021, is named by the English article among the residents of note"
+    class: person-tie
+    missing: "a person's tie to a place that is neither its maker nor its subject"
+notes: |
+  A fishing place at the southern tip of Unguja, in two villages on Menai Bay: Dimbani in the north, with the old mosque, and Mkunguni in the south, from whose beach the boats leave. The guide of October 2026 has a walk of about 1.5 kilometres along the
+  shore between them; the articles set the mosque three to five kilometres from Mkunguni, though their own points lie 1.8 kilometres apart. It was once a walled town. It had 1,848 people in 2002 by the German article, and its school kept its hundredth year in 2010.
+  Most visitors come for the boats to the dolphins, which leave in the morning, and are gone by the early afternoon. Some skippers chase the animals or crowd them with several boats; the guide advises boats that keep their distance and stop their engines, and no boat that promises a swim with
+  dolphins. Kizimkazi has been the seat of the Menai Bay Conservation Area since 2001, by the English article on it.
+  Samia Suluhu Hassan, president of Tanzania since 2021, is named by the English article among its people of note.

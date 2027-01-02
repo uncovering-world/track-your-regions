@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: moto-handicrafts
+statements:
+  name: Moto Handicrafts
+  alias: [Moto Zanzibar, Moto Museum and Workshop, "MOTO & DADA Shop"]
+  shape: point
+  location: {value: {lat: -6.28333, lon: 39.40813}, source: "https://www.openstreetmap.org/node/14306531290", note: "the workshop at Pete"}
+  placed_in:
+    - {value: Tanzania > Zanzibar > Unguja > Pete, source: "https://fumba.town/2021/06/28/the-new-it-bag-from-africa/"}
+    - {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://fumba.town/2021/06/28/the-new-it-bag-from-africa/"}
+  visible: something
+  website: {value: "https://motozanzibar.wordpress.com/", note: "last changed in 2018"}
+  picture: {rule: "Women of the cooperative plaiting palm leaf at Pete", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  markets: {}
+  farms-and-workshops: {}
+sources:
+  - "https://fumba.town/2021/06/28/the-new-it-bag-from-africa/"
+  - "https://motozanzibar.wordpress.com/"
+  - "https://www.openstreetmap.org/node/14306531290"
+unmodelled: []
+notes: |
+  A women's cooperative that plaits mats, baskets and bags from palm leaf with plant dyes. In 2021 it was some twenty years old, and about 200 people in ten villages round Pete, near Jozani, lived by it. Moto means fire.
+  Its workshop at Pete has a small museum of crafts and was shown on a tour; the shop is at 416 Hurumzi Street in Stone Town, shared with the Dada cooperative. A bag or mat takes about a week.
+  Half of the takings goes to the makers, the article of 2021 says, and half back into the work. No page of 2025 or 2026 was found that says whether the workshop and the shop are open, so ask before the trip.

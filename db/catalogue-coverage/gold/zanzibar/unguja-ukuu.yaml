@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: unguja-ukuu
+ids: {wikidata: Q4004662}
+statements:
+  name: Unguja Ukuu
+  alias: [Mji wa Kale wa Unguja Ukuu, Makumbusho ya Unguja Ukuu]
+  shape: area
+  location: {value: {lat: -6.3172, lon: 39.3744}, source: "https://en.wikipedia.org/wiki/Unguja_Ukuu", note: "the ruins; Wikidata's point is 2.7 kilometres away, in the village"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Unguja Ukuu, source: "https://sw.wikipedia.org/wiki/Unguja_Ukuu"}
+  stood: {from: "0500~", source: "https://utaliismz.go.tz/tourism-sites/makumbusho-ya-unguja-ukuu", note: "the ministry's date for the settlement; the lowest finds are of the 5th or 6th century"}
+  access: {value: open, source: "https://utaliismz.go.tz/tourism-sites/makumbusho-ya-unguja-ukuu", note: "the ministry sells a ticket, read in January 2027: 5 dollars (USD) for a grown-up and 2 dollars (USD) for a child from abroad, 2,000 and 1,000 shillings (TZS) for local people. It gives no hours"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Unguja_Ukuu"
+  picture: {value: "Eroded Mosque ruin of Unguja Ukuu Historic site, Kusini DC, South Zanzibar, Tanzania.jpg", note: "in December 2023"}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://www.wikidata.org/wiki/Q4004662"
+  - "https://en.wikipedia.org/wiki/Unguja_Ukuu"
+  - "https://it.wikipedia.org/wiki/Unguja_Ukuu"
+  - "https://sw.wikipedia.org/wiki/Unguja_Ukuu"
+  - "https://utaliismz.go.tz/tourism-sites/makumbusho-ya-unguja-ukuu"
+unmodelled: []
+notes: |
+  The oldest trading town known on the island, some 25 kilometres south-east of the city, between a village and a creek. Most of it was mud and timber, so little stands above the ground: the worn stub of a stone building
+  that is thought to be a mosque, of about 900 by the Swahili article, and a stone well.
+  Diggers found pots from Persia, China, Egypt and the late Roman Empire, beads from Sri Lanka, glass and iron. Gold coins of 798 or 799, struck in Baghdad, were carried off long before. The ministry puts the
+  town's life at about 500 to 900; a survey of 1984 found traces down to the 16th century.
+  The site covers some 16 hectares. Work on it began with Pearce in 1920 and went on with Chittick, Horton and Clark, Juma and Chami.

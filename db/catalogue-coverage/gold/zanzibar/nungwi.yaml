@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nungwi
+ids: {wikidata: Q3376139}
+statements:
+  name: Nungwi
+  alias: [Ras Nungwi, Nungwi Beach]
+  shape: area
+  location: {lat: -5.726, lon: 39.296}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Nungwi, source: "https://en.wikipedia.org/wiki/Nungwi"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/nungwi-beach", note: "the beach is public and free; the beach clubs charge (page of 22 October 2026). Shoulders and knees covered in the village"}
+  season_rule: {value: "One can swim at most hours, since the tide changes little here; at low tide a few stretches are too shallow", source: "https://www.nomadotravel.app/en/attractions/nungwi-beach"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nungwi"
+  picture: {value: "Nungwi (2010-011-1318-T).jpg", note: "the beach with a dhow"}
+kinds:
+  beaches-and-swimming: {}
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3376139"
+  - "https://en.wikipedia.org/wiki/Nungwi"
+  - "https://fr.wikipedia.org/wiki/Nungwi"
+  - "https://it.wikipedia.org/wiki/Nungwi"
+  - "https://sw.wikipedia.org/wiki/Nungwi"
+  - "https://en.wikivoyage.org/wiki/Nungwi"
+  - "https://www.nomadotravel.app/en/attractions/nungwi-beach"
+  - "https://www.nomadotravel.app/en/attractions/nungwi-dhow-building-yards"
+  - "https://www.nomadotravel.app/en/places/nungwi"
+  - "https://fumba.town/2025/08/25/the-new-nungwi/"
+  - "https://www.africanews.com/2026/11/23/tanzania-towering-flames-engulf-beachfront-hotels-in-zanzibar/"
+  - "https://www.africanews.com/2026/11/23/investigation-underway-into-cause-of-zanzibar-hotel-blaze/"
+unmodelled:
+  - fact: "Six hotels of the beach, with four restaurants and about 40 shops, were destroyed or damaged by fire in November 2026"
+    class: part-state
+    missing: "a closure that holds for one stretch of a place while the rest is open"
+notes: |
+  The northern tip of Unguja, 56 kilometres from the city: a fishing village that has become the most built-up beach of Zanzibar. It had 30,762 people in 2022, the second largest settlement of the island by the English article. The west beach has the hotels, the
+  bars and the sunsets; the east side is quieter. There, in the open boatyards, men build wooden dhows with hand tools; the morning is the time to watch, and one asks before photographing them. About fifty boats sail out at
+  sunset to fish by night, Wikivoyage says.
+  Until the 1990s the village did not want tourism; from 2008 to 2013 hotel capacity grew by 129 per cent. June to October are the dry months, and the long rains fall in April and May.
+  A fire on the Saturday before 23 November 2026 destroyed or damaged six hotels, among them the Z Hotel and the Makofi, with four restaurants and about 40 shops. All 183 tourists came away unharmed, and several of the staff were hurt. No page read tells what has been rebuilt.
+  The turtle ponds of Mnarani and Baraka and the fish market have files of their own. Traders on the beach can be insistent, and after dark things are stolen there.

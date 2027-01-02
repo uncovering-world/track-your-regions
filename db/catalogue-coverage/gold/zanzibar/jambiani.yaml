@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jambiani
+ids: {wikidata: Q3428310}
+statements:
+  name: Jambiani
+  alias: [Jambiani Beach]
+  shape: area
+  location: {lat: -6.31667, lon: 39.55}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Jambiani, source: "https://en.wikipedia.org/wiki/Jambiani"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/jambiani-beach", note: "free, without gate (page of 22 October 2026). Shoulders and knees covered in the village"}
+  season_rule: {value: "One can swim at high tide only; at low tide the sea goes far out over the sand", source: "https://www.nomadotravel.app/en/attractions/jambiani-beach"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jambiani"
+  picture: {value: "Jambiani village.jpg", note: "the main street in September 2018"}
+kinds:
+  beaches-and-swimming: {}
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3428310"
+  - "https://en.wikipedia.org/wiki/Jambiani"
+  - "https://fr.wikipedia.org/wiki/Jambiani"
+  - "https://it.wikipedia.org/wiki/Jambiani"
+  - "https://sw.wikipedia.org/wiki/Jambiani"
+  - "https://en.wikivoyage.org/wiki/Jambiani"
+  - "https://www.nomadotravel.app/en/attractions/jambiani-beach"
+  - "https://www.nomadotravel.app/en/attractions/jambiani-seaweed-farm"
+  - "https://www.nomadotravel.app/en/places/jambiani"
+  - "https://en.wikipedia.org/wiki/Kuumbi_Cave"
+  - "https://utaliismz.go.tz/tourism-sites/kuumbi"
+unmodelled: []
+notes: |
+  A chain of fishing villages along some five to six kilometres of beach on the south-east coast, between Paje and Makunduchi. It had about 7,000 people in 2012. It is quieter than the north: guesthouses, small restaurants, fishing boats, and
+  the women's seaweed farms on the flats, which once gave work to nearly 400 people and now to about 50 by the English article. Do not walk through the lines, and ask before taking anyone's picture.
+  A village tour and the cave of Kuza have files of their own. The cave of Kuumbi, some three kilometres from the beach, held people more than 20,000 years ago; the ministry asks 5 dollars (USD) there of a grown-up from abroad.
+  The women's pottery group sells its work in its shop. There is no cash machine in the village.

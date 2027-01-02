@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: the-rock
+statements:
+  name: The Rock
+  alias: [The Rock Restaurant Zanzibar]
+  shape: point
+  location: {value: {lat: -6.15203, lon: 39.51941}, source: "https://www.openstreetmap.org/node/2197344794"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Michamvi, source: "https://www.therockrestaurantzanzibar.com/"}
+  within: {value: michamvi-peninsula, source: "https://www.nomadotravel.app/en/attractions/the-rock-restaurant"}
+  stood: true
+  use:
+    - {value: fishing post, source: "https://www.zanzibar.com/places/the-rock/"}
+    - {value: restaurant, from: "2011", source: "https://www.therockrestaurantzanzibar.com/", note: "a guide of October 2026 has 2010"}
+  access: {value: open, source: "https://www.therockrestaurantzanzibar.com/terms-and-conditions/", note: "with a table booked and 15 dollars (USD) a head paid beforehand, which the bill takes off (terms changed on 4 December 2026); a guide of October 2026 still has 10 dollars (USD)"}
+  season_rule: {value: "Five sittings a day, at 12:00, 14:00, 16:00, 18:00 and in the evening at 20:00, with a later one at 20:30 that has live music. On foot at low tide, by the restaurant's boat at high tide", source: "https://www.nomadotravel.app/en/attractions/the-rock-restaurant"}
+  visible: something
+  website: "https://www.therockrestaurantzanzibar.com/"
+  picture: {value: "The Rock Restaurant, Zanzibar (53801362304).jpg", note: "in June 2024"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://www.therockrestaurantzanzibar.com/"
+  - "https://www.therockrestaurantzanzibar.com/terms-and-conditions/"
+  - "https://www.therockrestaurantzanzibar.com/menu/"
+  - "https://www.zanzibar.com/places/the-rock/"
+  - "https://www.nomadotravel.app/en/attractions/the-rock-restaurant"
+  - "https://www.nomadotravel.app/en/guides/best-beaches-in-zanzibar"
+  - "https://en.wikivoyage.org/wiki/Paje"
+  - "https://www.openstreetmap.org/node/2197344794"
+unmodelled: []
+notes: |
+  A small restaurant on a lump of coral some 50 metres off the beach of Pingwe; the guide calls it one of the most photographed restaurants of Africa. At low tide guests wade or walk to it, at high tide a boat brings them without charge. Before it was a
+  restaurant it was a fishermen's post. Andrea Brunetti, Claudio Moras and Nigel Firman founded it, by its own page; no page read says when the house on the rock was built.
+  It serves mostly fish and seafood, with pasta: starters cost 24 to 26 dollars (USD), and main dishes up to 87 dollars (USD), on the menu of January 2027. A guest may stay two hours. The rock is uneven and the guide found no word of a way in for wheelchairs.
+  Whoever only wants the picture takes it from the beach, best in the early afternoon. No dala-dala runs to Pingwe.

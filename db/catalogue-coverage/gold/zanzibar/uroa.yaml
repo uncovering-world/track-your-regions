@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: uroa
+ids: {wikidata: Q4006484}
+statements:
+  name: Uroa Beach
+  alias: [Uroa, Urowa]
+  shape: area
+  location: {lat: -6.1, lon: 39.4167}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Uroa, source: "https://en.wikipedia.org/wiki/Uroa"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Uroa"
+  picture: {value: "Uroa Beach in Uroa Village, Zanzibar.jpg", note: "in August 2012"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q4006484"
+  - "https://en.wikipedia.org/wiki/Uroa"
+  - "https://it.wikipedia.org/wiki/Uroa"
+  - "https://en.wikivoyage.org/wiki/Zanzibar"
+unmodelled: []
+notes: |
+  The beach of a long, slow fishing village on a bay of the east coast, about nine kilometres north of Chwaka and eleven south of Kiwengwa. People live on fishing and on seaweed, and since 2008 also on visitors, though fewer come than to the south-east.
+  The hotels lie at the two ends of the bay. The village has no centre and a few small shops. Dala-dala 214 comes from the city.

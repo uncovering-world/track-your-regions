@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mangapwani-beach
+statements:
+  name: Mangapwani Beach
+  shape: area
+  location: {value: {lat: -5.97463, lon: 39.18961}, source: "https://commons.wikimedia.org/wiki/File:Laika_ac_Mangapwani_Beach_(9724554589).jpg", note: "where the photograph was taken; other photographs of the beach were taken further north-east along the shore"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Mangapwani, source: "https://www.nomadotravel.app/en/places/mangapwani"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/places/mangapwani", note: "20 to 25 kilometres north of Stone Town (page of 22 October 2026)"}
+  visible: something
+  picture: "Laika ac Mangapwani Beach (9724554589).jpg"
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.nomadotravel.app/en/places/mangapwani"
+  - "https://en.wikipedia.org/wiki/Mangapwani"
+  - "https://it.wikipedia.org/wiki/Mangapwani"
+  - "https://sw.wikipedia.org/wiki/Mangapwani"
+  - "https://commons.wikimedia.org/wiki/File:Laika_ac_Mangapwani_Beach_(9724554589).jpg"
+unmodelled: []
+notes: |
+  A beach of a village on the north-west coast, with fishing boats and few visitors. The sand is pale and the water mostly calm, as the channel shelters this side of the island. Most people come for a half-day from
+  Stone Town that takes in the coral cave and the slave chamber too, and are gone by the evening.
+  The name of the village means the shore of the Arabs. The Swahili article says that a new main port of Zanzibar is planned at Mangapwani, to take the place of the one at Malindi in the city; no page tells how far it has come or what it does to the beach.

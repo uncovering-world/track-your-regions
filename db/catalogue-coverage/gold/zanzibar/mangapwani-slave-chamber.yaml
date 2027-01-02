@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mangapwani-slave-chamber
+statements:
+  name: Mangapwani Slave Chamber
+  alias: [Mangapwani Slave Cave]
+  shape: point
+  location: {value: {lat: -5.98712, lon: 39.18564}, source: "https://www.openstreetmap.org/node/5877679803"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Mangapwani, source: "https://www.nomadotravel.app/en/attractions/mangapwani-slave-caves"}
+  stood: {from: "1880~", source: "https://www.nomadotravel.app/en/attractions/mangapwani-slave-caves", note: "the cave guide has 1880; its wooden roof has been replaced by one of concrete"}
+  use: {value: hiding place for enslaved people, from: "1880~", until: "1905", source: "https://www.nomadotravel.app/en/attractions/mangapwani-slave-caves", note: "the year to which the forbidden trade is reported to have gone on here"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/mangapwani-slave-caves", note: "page of 22 October 2026. Its last known charges are of 2022 and unconfirmed: about 5 dollars (USD) for a grown-up from abroad, 3 dollars (USD) for a child, 3,000 shillings (TZS) for citizens. Hours of an older source, 8:30-10:30 and 13:30-17:30 every day, are not vouched for"}
+  visible: something
+  picture: {rule: "The stone stair and the two sunken rooms of the chamber cut into the coral rock", note: "the pictures on Commons named slaves' cave show the natural cave, or do not say which of the two they show (January 2027)"}
+kinds:
+  historical-sites: {}
+sources:
+  - "https://www.nomadotravel.app/en/attractions/mangapwani-slave-caves"
+  - "https://www.nomadotravel.app/en/places/mangapwani"
+  - "https://showcaves.com/english/tz/subterranea/Mangapwani.html"
+  - "https://showcaves.com/english/tz/caves/Mangapwani.html"
+  - "https://it.wikipedia.org/wiki/Mangapwani"
+  - "https://www.openstreetmap.org/node/5877679803"
+unmodelled: []
+notes: |
+  An underground cell cut by hand into the coral rock on the north-west coast, about 20 kilometres north of Stone Town. The trader Mohammed bin Nassor Al-Alwi had it made to hide enslaved people after the treaty of
+  1873 had forbidden the trade by sea. It is about 3 metres wide, 14 metres long and 3.5 metres deep. A stone stair leads down between two rooms; by the cave guide each held more than fifty people, men and women apart, and a sunken path led unseen to the beach.
+  There are no panels inside. The steps are uneven and can be slippery; a torch helps. The last stretch is a narrow dirt road with few signs.
+  It is not the natural coral cave nearby, which many tours show as a slave cave as well.

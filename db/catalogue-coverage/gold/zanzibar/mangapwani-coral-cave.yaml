@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mangapwani-coral-cave
+statements:
+  name: Mangapwani Coral Cave
+  alias: [Mangapwani Coral Cavern]
+  shape: point
+  location: {value: {lat: -6.00327, lon: 39.18974}, source: "https://www.openstreetmap.org/node/8460609717"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Mangapwani, source: "https://www.nomadotravel.app/en/places/mangapwani"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/places/mangapwani", note: "shown with the slave chamber on one visit, by a short path from the road (page of 22 October 2026); the cave guide has it open every day, for 1,000 shillings (TZS) a grown-up, in 2011; no newer charge of its own was found"}
+  visible: something
+  picture: {value: "Slaves cave near Mangapwani (3187667914).jpg", note: "the stair into the cave; its author calls it the slaves' cave"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.nomadotravel.app/en/places/mangapwani"
+  - "https://www.nomadotravel.app/en/attractions/mangapwani-slave-caves"
+  - "https://showcaves.com/english/tz/caves/Mangapwani.html"
+  - "https://showcaves.com/english/tz/subterranea/Mangapwani.html"
+  - "https://it.wikipedia.org/wiki/Mangapwani"
+  - "https://www.openstreetmap.org/node/8460609717"
+unmodelled: []
+notes: |
+  A large natural cave in old coral rock. A part of its roof has fallen in, and stone steps lead through the gap into the cave. A wide passage runs down to a pool of fresh water, from which people of the
+  village have long drawn water; bats live there. There is no path beyond the steps and no electric light.
+  By the cave guide it was known in early times, was lost under the bushes and was found again early in the 19th century by a boy who looked for a goat. A landowner, Hamed Salim El Hathy, sent enslaved people to it for water.
+  It is often shown as a place where enslaved people were hidden after the trade was forbidden in 1873. No document proves it; the cave guide takes the story for a mix-up with the chamber cut for that use nearby.

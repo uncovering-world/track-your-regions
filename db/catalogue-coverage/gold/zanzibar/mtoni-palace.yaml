@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mtoni-palace
+statements:
+  name: Mtoni Palace
+  alias: [Beit el-Mtoni, Bet il Mtoni, Bait El Mtoni]
+  shape: point
+  location: {value: {lat: -6.13554, lon: 39.2135}, source: "https://www.openstreetmap.org/node/929169141"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://www.nomadotravel.app/en/attractions/mtoni-palace-ruins"}
+  address: Malawi Road
+  stood: {from: "1829~", source: "https://www.nomadotravel.app/en/attractions/mtoni-palace-ruins", note: "the English timeline of the city has it built in 1830, another page of the same guide in the 1820s, and an older guidebook between 1828 and 1834"}
+  ruined: {from: "1914", source: "https://en.wikipedia.org/wiki/Emily_Ruete", note: "for the most part pulled down in that year; an older guidebook says that a fire destroyed it then, and that the rest was cleared for an oil depot. Walls, arches and a round tank stand without a roof"}
+  use: {value: palace of Sultan Said bin Sultan, from: "1829~", until: "", source: "https://www.nomadotravel.app/en/attractions/mtoni-palace-ruins", note: "no page says when the household left it"}
+  access: {value: open, source: "https://utaliismz.go.tz/tourism-sites/mtoni", note: "the ministry's page of charges, read in January 2027: 5 dollars (USD) for a grown-up from abroad and 2 dollars (USD) for a child, 2,000 and 1,000 shillings (TZS) for residents. No hours are published"}
+  visible: something
+  website: "https://utaliismz.go.tz/tourism-sites/mtoni"
+  picture: {value: "Mtoni Palace, Zanzibar 2010.jpg", note: "the inner court with its arches in 2010"}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://utaliismz.go.tz/tourism-sites/mtoni"
+  - "https://utaliismz.go.tz/sites"
+  - "https://www.nomadotravel.app/en/attractions/mtoni-palace-ruins"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-hidden-gems"
+  - "https://en.wikipedia.org/wiki/Emily_Ruete"
+  - "https://en.wikipedia.org/wiki/Timeline_of_Zanzibar_City"
+  - "https://en.wikipedia.org/wiki/Slavery_in_Zanzibar"
+  - "https://fr.wikipedia.org/wiki/Stone_Town"
+  - "https://blog.tanzaniaodyssey.com/cadogan-guide-to-tanzania-zanzibar/"
+  - "https://www.openstreetmap.org/node/929169141"
+unmodelled:
+  - fact: "Princess Salme, later Emily Ruete, was born in the palace and lived there until she was seven"
+    class: person-tie
+    missing: "a person's tie to a place that is neither its maker nor its subject"
+notes: |
+  The ruin of the oldest palace of Sultan Said bin Sultan on the island, by the sea north of Stone Town: five to six kilometres by one page, eight by another, about five miles by the ministry. It is
+  the outer shell of a house of many rooms, with parts of arches, coral-stone walls and a large round tank that was a bath. The sultan kept a large household in it, with concubines, enslaved people and
+  animals such as flamingos and gazelles. His daughter Salme wrote of it in her memoirs; in 1851 she moved to the house of her brother Majid.
+  The ground is uneven, and there are no panels worth the name. Minibuses towards Bububu pass near it. The ruin of Maruhubi lies between it and the town.

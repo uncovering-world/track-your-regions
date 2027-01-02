@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kuza-cave
+statements:
+  name: Kuza Cave
+  alias: [Kuza Cave Culture Centre, Kuza Swimming Cave, Swahili Cave]
+  shape: point
+  location: {value: {lat: -6.3038, lon: 39.5334}, source: "https://www.openstreetmap.org/node/10084983286"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Jambiani, source: "https://www.kuzacave.com/"}
+  within: {value: jambiani, source: "https://en.wikipedia.org/wiki/Jambiani"}
+  access: {value: open, source: "https://www.kuzacave.com/", note: "every day 7:30-20:30, without booking, by its own page read in January 2027. 15 dollars (USD) a head, 8 dollars (USD) for residents and citizens of East Africa, 5 dollars (USD) for children under 13, free under 6, with the Swahili house; Wikivoyage had 10 dollars (USD) in February 2024. At most twenty people are let into the cave at a time; children need a grown-up with them"}
+  season_rule: {value: "Mornings are emptiest; most people come between 13:00 and 16:00", source: "https://www.kuzacave.com/"}
+  visible: something
+  website: "https://www.kuzacave.com/"
+  picture: {rule: "The clear pool inside the cave", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  natural-landmarks: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://www.kuzacave.com/"
+  - "https://www.kuzacave.com/product/kuza-cave-culture-tradition/"
+  - "https://www.zanzibar.com/places/kuza-cave/"
+  - "https://en.wikipedia.org/wiki/Jambiani"
+  - "https://sw.wikipedia.org/wiki/Jambiani"
+  - "https://en.wikivoyage.org/wiki/Jambiani"
+  - "https://www.openstreetmap.org/node/10084983286"
+unmodelled: []
+notes: |
+  A limestone cave in a small wood behind Jambiani, with a pool of clear fresh water up to three metres deep in which visitors swim. Steps and uneven rock lead down, so it does not suit wheelchairs, and who cannot swim stays out of the water.
+  A social enterprise runs it with people of the village, and the visits help a local school. Above the cave it gives lessons in cooking, drumming, dancing and painting, and shows finds from the cave, a traditional house with its kitchen and a history of the Swahili coast. Music is
+  played by the fire on Wednesday evenings. A review on its page says that the cave was once used for healing and prayer.
+  It lies about 1.5 kilometres from the village; Wikivoyage calls it Swahili Cave.
