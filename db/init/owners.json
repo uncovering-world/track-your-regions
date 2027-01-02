@@ -1385,13 +1385,19 @@
    "table": "article_texts",
    "writer": "services/sync/places/articleOpenings.ts",
    "reader": "services/sync/places/articleOpenings.ts",
-   "when": "a run of World Heritage Sites, after its sites are written, and the measurement of its reading: one row per article of an extended site Wikipedia answered about, as each edition is read"
+   "when": "a run that reads when its places were finished, before they are written, a run of World Heritage Sites after its sites are written, and the measurements of both readings: one row per article Wikipedia answered about, as each edition is read"
   },
   {
    "table": "part_year_readings",
    "writer": "services/sync/partYears/readingStore.ts",
    "reader": "services/sync/partYears/readingStore.ts",
    "when": "a run of World Heritage Sites, after its sites are written, and the measurement of its reading where it is told to ask: one row per call to Jev about parts of one site"
+  },
+  {
+   "table": "article_year_readings",
+   "writer": "services/sync/articleYears/readingStore.ts",
+   "reader": "services/sync/articleYears/readingStore.ts",
+   "when": "a run of a kind whose places have Wikidata items, a dry run included, before its places are written, and the measurement of its reading where it is told to ask: one row per call to Jev about one article"
   },
   {
    "table": "commons_credits",

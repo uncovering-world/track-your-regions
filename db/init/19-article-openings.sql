@@ -32,8 +32,9 @@ CREATE TABLE IF NOT EXISTS workbench.article_plain_openings (
 COMMENT ON TABLE workbench.article_plain_openings IS 'The opening of a Wikipedia article in plain words, its first 1,500 characters, a run read to check what a place commemorates, by edition and title (#3365, ADR-0303): read once, renewed a few at a time after ninety days. A row with no revision is an answer too: the edition has no such article, or one without an opening.';
 
 -- A whole Wikipedia article as wikitext, for the reading of when each part of an extended World
--- Heritage site joined the List (#3562, ADR-0322): the sentence that names a part's decision stands
--- anywhere in the article, often in a table of the parts. Kept so that it is asked for once, and so
+-- Heritage site joined the List (#3562, ADR-0322), where the sentence that names a part's decision
+-- stands anywhere in the article, often in a table of the parts, and of the year a place was finished
+-- (#3477, ADR-0362), which most often stands in the article's table of facts. Kept so that it is asked for once, and so
 -- that a site whose parts changed is read again without asking Wikipedia. Writer and reader:
 -- services/sync/places/articleOpenings.ts.
 CREATE TABLE IF NOT EXISTS workbench.article_texts (
@@ -47,7 +48,7 @@ CREATE TABLE IF NOT EXISTS workbench.article_texts (
     CONSTRAINT article_texts_read_whole_check CHECK ((revid IS NULL) = (wikitext IS NULL))
 );
 
-COMMENT ON TABLE workbench.article_texts IS 'A whole Wikipedia article, as wikitext, read to date the parts of an extended World Heritage site, by edition and title (#3562, ADR-0303): read once, renewed a few at a time after ninety days. A row with no revision is an answer too: the edition has no such article.';
+COMMENT ON TABLE workbench.article_texts IS 'A whole Wikipedia article, as wikitext, read to date the parts of an extended World Heritage site (#3562) or to say when a place was finished (#3477), by edition and title (ADR-0303): read once, renewed a few at a time after ninety days. A row with no revision is an answer too: the edition has no such article.';
 
 -- Which Wikidata item an article a run asked an edition about is of (#3439, ADR-0303). Asked only
 -- where the local copies do not say it: the article Монумент is of no item the copy keeps.

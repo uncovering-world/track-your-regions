@@ -141,13 +141,16 @@ export type FieldSignificance = 'major' | 'minor';
  * unless a curator wrote or confirmed it; `subjectWrites.ts` decides both.
  * The same makers with a mark that one is held by attribution, or without it
  * again (`maker-attribution`, ADR-0320), replace no name a reader holds.
+ * The start of a standing that moves because the place's article says the
+ * place was finished in another year, or no longer says so (`article-date`,
+ * #3477, ADR-0362), passes by our own rule, decided by `lifetimeWrites.ts`.
  * Every other rewrite is held as before (ADR-0099).
  */
 export const GATE_PASSES = [
   'qualifier', 'same-file-credit', 'remeasured', 'own-item', 'first-subtitle', 'type-outside-vocabulary',
   'type-within-vocabulary', 'unseen', 'typography', 'short-move', 'first-date', 'first-makers', 'named-object',
   'first-name', 'first-article', 'unstated-maker', 'first-commemorates', 'commemorates-checked',
-  'maker-attribution',
+  'maker-attribution', 'article-date',
 ] as const;
 export type GatePass = (typeof GATE_PASSES)[number];
 

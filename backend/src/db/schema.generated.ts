@@ -115,6 +115,21 @@ export interface ArticleTextsRow {
   read_at: Date;
 }
 
+/** The table `article_year_readings`. */
+export interface ArticleYearReadingsRow {
+  id: number;
+  item: string;
+  asked_sha256: string;
+  question: number;
+  model: string;
+  title: string;
+  revid: string;
+  answer: string | null;
+  sure: number | null;
+  input_tokens: number;
+  asked_at: Date;
+}
+
 /** The table `attributions`. */
 export interface AttributionsRow {
   pov_id: number;
@@ -1570,6 +1585,8 @@ export interface PlacePeriodsRow {
   part: string | null;
   location: string | null;
   use_class: string | null;
+  from_article: string | null;
+  from_revision: string | null;
 }
 
 /** The table `place_seasons`. */
@@ -1776,6 +1793,8 @@ export interface RecordPeriodsRow {
   location: string | null;
   use_class: string | null;
   class_label: string | null;
+  from_article: string | null;
+  from_revision: string | null;
 }
 
 /** The table `record_rule_reads`. */
@@ -2460,6 +2479,7 @@ export const RELATION_SCHEMAS = {
   article_openings: "workbench",
   article_plain_openings: "workbench",
   article_texts: "workbench",
+  article_year_readings: "workbench",
   attributions: "public",
   commons_credits: "workbench",
   commons_files: "workbench",
@@ -2657,6 +2677,11 @@ export const COLUMN_WIDTHS = {
   ai_usage_log: {
     feature: 100,
     model: 100,
+  },
+  article_year_readings: {
+    asked_sha256: 64,
+    model: 40,
+    answer: 10,
   },
   attributions: {
     no_country_basis: 15,
@@ -3310,7 +3335,7 @@ export const CHECK_VALUES = {
     signal: ["editions", "readers", "guided_readers"],
   },
   experience_sync_change_fields: {
-    passed_as: ["qualifier", "same-file-credit", "remeasured", "own-item", "first-subtitle", "type-outside-vocabulary", "type-within-vocabulary", "unseen", "typography", "short-move", "first-date", "first-makers", "named-object", "first-name", "first-article", "unstated-maker", "first-commemorates", "commemorates-checked", "maker-attribution"],
+    passed_as: ["qualifier", "same-file-credit", "remeasured", "own-item", "first-subtitle", "type-outside-vocabulary", "type-within-vocabulary", "unseen", "typography", "short-move", "first-date", "first-makers", "named-object", "first-name", "first-article", "unstated-maker", "first-commemorates", "commemorates-checked", "maker-attribution", "article-date"],
     significance: ["major", "minor"],
   },
   experience_sync_changes: {

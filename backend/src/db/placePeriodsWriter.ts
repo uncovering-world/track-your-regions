@@ -81,6 +81,17 @@ export interface SourcedDate extends PlaceDate {
   property: string | null;
   /** The Wikidata statement it was read from (`Q194474$…`), or null. */
   statement: string | null;
+  /**
+   * The Wikipedia article it was read from in place of a statement, on a start
+   * alone (#3477, ADR-0362): the Blue Mosque's 1617. Absent on any other date.
+   */
+  article?: SourceArticle;
+}
+
+/** An article a date was read from, at the revision that was read. */
+export interface SourceArticle {
+  url: string;
+  revision: number;
 }
 
 /** One period as a source or a curator states it. */
@@ -164,6 +175,7 @@ export type RecordPeriods = Partial<Record<PeriodSays, readonly SourcedPeriod[]>
 const PERIOD_COLUMNS = [
   ['from_year', 'integer'], ['from_month', 'smallint'], ['from_day', 'smallint'], ['from_span', 'text'],
   ['from_circa', 'boolean'], ['from_property', 'text'], ['from_statement', 'text'],
+  ['from_article', 'text'], ['from_revision', 'bigint'],
   ['ended', 'boolean'],
   ['until_year', 'integer'], ['until_month', 'smallint'], ['until_day', 'smallint'], ['until_span', 'text'],
   ['until_circa', 'boolean'], ['until_property', 'text'], ['until_statement', 'text'],
@@ -177,14 +189,16 @@ const COLUMN_TYPES = [...PERIOD_COLUMNS, ['lat', 'float8'], ['lon', 'float8'], [
 const pointOf = (prefix: string): string =>
   `CASE WHEN ${prefix}.lat IS NULL THEN NULL ELSE ST_SetSRID(ST_MakePoint(${prefix}.lon, ${prefix}.lat), 4326) END`;
 /** The columns of a period as `prefix` holds them. */
-const columnsOf = (prefix: string): string => COLUMN_NAMES.map((name) => `${prefix}.${name}`).join(', ');
+const columnsOf = (prefix: string, names: readonly string[] = COLUMN_NAMES): string => names.map((name) => `${prefix}.${name}`).join(', ');
+/** The columns a source's view is told apart by: the revision its start's article was read at is none of them. */
+const SAID = COLUMN_NAMES.filter((name) => name !== 'from_revision');
 const SET_FROM_EXCLUDED = [...COLUMN_NAMES, 'location'].map((name) => `${name} = EXCLUDED.${name}`).join(', ');
 /** The rows of a statement's one JSON parameter, as a row set: what each says, its number, and the period. */
 const recordset = (parameter: string): string =>
   `jsonb_to_recordset(${parameter}::jsonb) AS p(says text, ordinal smallint, ${COLUMN_TYPES})`;
 /** A row the statement would leave as it is, so a run that reports what it reported writes nothing. */
-const differs = (table: string): string =>
-  `(${columnsOf(table)}, ${table}.location) IS DISTINCT FROM (${columnsOf('EXCLUDED')}, EXCLUDED.location)`;
+const differs = (table: string, names: readonly string[] = COLUMN_NAMES): string =>
+  `(${columnsOf(table, names)}, ${table}.location) IS DISTINCT FROM (${columnsOf('EXCLUDED', names)}, EXCLUDED.location)`;
 
 /** Refuse a list the rule refuses, naming what it says, so a caller's bug never reaches the table as a CHECK error. */
 function checked(says: PeriodSays, periods: readonly SourcedPeriod[]): readonly SourcedPeriod[] {
@@ -200,8 +214,16 @@ function checked(says: PeriodSays, periods: readonly SourcedPeriod[]): readonly 
     checkedClosure(says, period);
     checkedUse(says, period);
     checkedSite(says, period);
+    checkedArticle(period);
   }
   return periods;
+}
+
+/** Refuse a start read from a statement and an article at once, and an end read from an article (#3477). */
+function checkedArticle({ from, until }: SourcedPeriod): void {
+  if ((from?.article && from.statement !== null) || until?.article) {
+    throw new RangeError('placePeriodsWriter: an article is named by a start alone, in place of a statement');
+  }
 }
 
 /** Refuse a closure's reason that is not on its list, and a proposal or a part named by any period but a closure (#2649, #3378). */
@@ -250,6 +272,7 @@ function rowsOf(says: PeriodSays, periods: readonly SourcedPeriod[]): Record<str
       from_year: from?.year ?? null, from_month: from?.month ?? null, from_day: from?.day ?? null,
       from_span: from?.span ?? null, from_circa: from?.circa ?? false,
       from_property: from?.property ?? null, from_statement: from?.statement ?? null,
+      from_article: from?.article?.url ?? null, from_revision: from?.article?.revision ?? null,
       ended: period.ended,
       until_year: until?.year ?? null, until_month: until?.month ?? null, until_day: until?.day ?? null,
       until_span: until?.span ?? null, until_circa: until?.circa ?? false,
@@ -559,10 +582,19 @@ export async function writeRecordPeriods(
        FROM ${recordset('$2')}
      ON CONFLICT (record_id, of_membership, says, ordinal) DO UPDATE
         SET ${SET_FROM_EXCLUDED}, class_label = EXCLUDED.class_label, read_at = NOW()
-      WHERE ${differs('record_periods')}
+      WHERE ${differs('record_periods', SAID)}
      RETURNING says`,
     [recordId, JSON.stringify(rows), ofMembership],
   );
+  // Nor is a later revision of the article that gives the same start.
+  if (rows.some((row) => row.from_article !== null)) {
+    await client.query(
+      `UPDATE record_periods r SET from_revision = p.from_revision, read_at = NOW() FROM ${recordset('$2')}
+        WHERE r.record_id = $1 AND r.of_membership = $3 AND r.says = p.says AND r.ordinal = p.ordinal
+          AND r.from_article = p.from_article AND r.from_revision IS DISTINCT FROM p.from_revision`,
+      [recordId, JSON.stringify(rows), ofMembership],
+    );
+  }
   // A label read anew is no new view: it changes no question, and a curator's no to the view stands.
   if (rows.some((row) => row.class_label !== null)) {
     await client.query(
@@ -734,7 +766,7 @@ async function refuseAsked(
 interface PeriodRow {
   says: PeriodSays;
   from_year: number | null; from_month: number | null; from_day: number | null; from_span: SourcedDate['span']; from_circa: boolean;
-  from_property: string | null; from_statement: string | null;
+  from_property: string | null; from_statement: string | null; from_article: string | null; from_revision: number | null;
   ended: boolean;
   until_year: number | null; until_month: number | null; until_day: number | null; until_span: SourcedDate['span']; until_circa: boolean;
   until_property: string | null; until_statement: string | null;
@@ -748,7 +780,7 @@ const endOf = (
   property: string | null, statement: string | null,
 ): SourcedDate | null => (year === null ? null : { year, month, day, span, circa, property, statement });
 
-const PERIOD_SELECT = `says, from_year, from_month, from_day, from_span, from_circa, from_property, from_statement, ended,
+const PERIOD_SELECT = `says, from_year, from_month, from_day, from_span, from_circa, from_property, from_statement, from_article, from_revision::float8 AS from_revision, ended,
   until_year, until_month, until_day, until_span, until_circa, until_property, until_statement, ending, what, use_class,
   ST_Y(location) AS lat, ST_X(location) AS lon`;
 
@@ -756,9 +788,16 @@ const PERIOD_SELECT = `says, from_year, from_month, from_day, from_span, from_ci
 const byOfRows = (rows: readonly PeriodRow[]): PeriodsBy =>
   ({ ...statedByOf(rows.find((row) => row.decided_text) ?? rows[0]), sourceId: rows[0].source_id });
 
+/** A row's start, with the article it was read from where it was (#3477). */
+function startOfRow(row: PeriodRow): SourcedDate | null {
+  const from = endOf(row.from_year, row.from_month, row.from_day, row.from_span, row.from_circa, row.from_property, row.from_statement);
+  return from && row.from_article != null && row.from_revision != null
+    ? { ...from, article: { url: row.from_article, revision: row.from_revision } } : from;
+}
+
 /** A row as the period it holds. */
 const periodOfRow = (row: PeriodRow): SourcedPeriod => ({
-  from: endOf(row.from_year, row.from_month, row.from_day, row.from_span, row.from_circa, row.from_property, row.from_statement),
+  from: startOfRow(row),
   ended: row.ended,
   until: endOf(row.until_year, row.until_month, row.until_day, row.until_span, row.until_circa, row.until_property, row.until_statement),
   ending: row.ending,

@@ -335,6 +335,19 @@ ALTER TABLE place_periods ADD CONSTRAINT place_periods_use_class_of_use
 ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_worship_no_use;
 ALTER TABLE place_periods ADD CONSTRAINT place_periods_worship_no_use CHECK (says <> 'used' OR what IS DISTINCT FROM 'not-in-worship');
 
+-- The article a start was read from (#3477, ADR-0362): the Blue Mosque in Istanbul was finished in 1617 by its
+-- English Wikipedia article, where its Wikidata item states 1609, the year its works began. The
+-- article's address and the revision read, in place of a statement: a start has one or the other, or
+-- neither on a curator's date. from_property stays P1619 where the source's own start was an opening,
+-- since that alone words the start.
+ALTER TABLE place_periods ADD COLUMN IF NOT EXISTS from_article text;
+ALTER TABLE place_periods ADD COLUMN IF NOT EXISTS from_revision bigint;
+ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_from_article_read;
+ALTER TABLE place_periods ADD CONSTRAINT place_periods_from_article_read CHECK (
+    (from_article IS NULL) = (from_revision IS NULL)
+    AND (from_article IS NULL OR (from_year IS NOT NULL AND from_statement IS NULL
+        AND from_article ~ '^https://[a-z][a-z-]{1,15}[.]wikipedia[.]org/wiki/[^[:space:]]+$' AND from_revision > 0)));
+
 COMMENT ON TABLE place_periods IS 'A place''s periods (#2578, #2649, #3135, ADR-0217, ADR-0267): one row per period, saying that the place stood, was used, was closed, was held, stood at a site it has since left, was founded as an institution, stood in ruins, or was not in worship (#3254, ADR-0274). Written by db/placePeriodsWriter.ts alone (ADR-0069); read by services/sync/lifetimeWrites.ts, controllers/experience/heldPeriods.ts and, for its closures, controllers/experience/closureMarks.ts.';
 
 -- Each source's view of a place's periods (ADR-0217 decision 3, ADR-0084): the periods the record's
@@ -414,6 +427,15 @@ ALTER TABLE record_periods ADD COLUMN IF NOT EXISTS class_label text;
 ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_class_label_of_secular;
 ALTER TABLE record_periods ADD CONSTRAINT record_periods_class_label_of_secular
     CHECK (class_label IS NULL OR (says = 'secular' AND btrim(class_label) <> ''));
+
+-- The article a start was read from (#3477, ADR-0362), as place_periods holds it.
+ALTER TABLE record_periods ADD COLUMN IF NOT EXISTS from_article text;
+ALTER TABLE record_periods ADD COLUMN IF NOT EXISTS from_revision bigint;
+ALTER TABLE record_periods DROP CONSTRAINT IF EXISTS record_periods_from_article_read;
+ALTER TABLE record_periods ADD CONSTRAINT record_periods_from_article_read CHECK (
+    (from_article IS NULL) = (from_revision IS NULL)
+    AND (from_article IS NULL OR (from_year IS NOT NULL AND from_statement IS NULL
+        AND from_article ~ '^https://[a-z][a-z-]{1,15}[.]wikipedia[.]org/wiki/[^[:space:]]+$' AND from_revision > 0)));
 
 COMMENT ON TABLE record_periods IS 'Each source''s view of a place''s periods (#2578, #2649, ADR-0217 decision 3, ADR-0084), written whole by the run. Written by db/placePeriodsWriter.ts alone (ADR-0069); read by controllers/experience/heldPeriods.ts.';
 
