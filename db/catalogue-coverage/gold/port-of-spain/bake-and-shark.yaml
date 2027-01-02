@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bake-and-shark
+ids: {wikidata: Q15785303}
+statements:
+  name: Bake and shark
+  alias: [Shark and bake]
+  shape: none
+  placed_in:
+    - {value: Trinidad and Tobago > Trinidad > San Juan–Laventille, source: "https://www.guardian.co.tt/article/the-shark-that-found-a-home-at-maracas-6.2.2679534.1a1d67d995", note: "at Maracas Bay, where it was first sold, by the family of its first cook"}
+    - {value: Trinidad and Tobago, source: "https://en.wikipedia.org/wiki/Bake_and_shark", note: "sold in the whole country"}
+  held_at: {value: maracas-bay, source: "https://www.guardian.co.tt/article/the-shark-that-found-a-home-at-maracas-6.2.2679534.1a1d67d995", note: "at stalls by the beach, in September 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bake_and_shark"
+  picture: {value: "MISC Bake & Shark.jpg", note: "at Maracas Bay, in January 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Bake_and_shark"
+  - "https://de.wikipedia.org/wiki/Bake_and_Shark"
+  - "https://fr.wikipedia.org/wiki/Bake_and_shark"
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine"
+  - "https://www.guardian.co.tt/article/the-shark-that-found-a-home-at-maracas-6.2.2679534.1a1d67d995"
+  - "https://www.caribbean-beat.com/issue-128/save-sharks"
+  - "https://www.simplytrinicooking.com/bake-and-shark/"
+  - "https://visittrinbago.tt/things-to-do/cuisine/"
+  - "https://visittrinbago.tt/things-to-do/our-beaches/maracas-bay/"
+  - "https://en.wikivoyage.org/wiki/Maracas_Bay"
+unmodelled:
+  - fact: "Bake and shark was first sold at Maracas Bay by a cook who came to Trinidad in the late 1950s"
+    class: first-date
+    missing: "when a dish was first made; construction is a building's period, and a dish has no field for its beginning"
+  - fact: "Bake and shark is sold in the whole country, most famously at Maracas Bay, and a traveller in Port of Spain expects it there"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it, it is not listed in Port of Spain"
+  - fact: "Bake and shark is sold at a great many stalls and cookshops of the country"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  Fried shark in a pocket of fried bread, which is called a bake. You take it to a counter and heap on what you like: lettuce, pineapple, mango chutney, garlic sauce, pepper.
+  The family behind one of the stalls, Uncle Sam and Sons, tells how it began. Fishermen threw shark away, and Adelta Pierre, who came from Saint Vincent, fried it for visitors. At first it went into a hops roll, later into a "float", the old word for a fried bake.
+  Sharks are overfished, and demand is greater than the catch. Catfish or ray is sometimes sold as shark. At Uncle Sam's a salmon fillet called butterfish was offered in 2026 when shark ran short.
+  It is also eaten for breakfast at the beach, at Maracas and at Store Bay in Tobago.

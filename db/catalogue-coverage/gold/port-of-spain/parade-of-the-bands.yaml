@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parade-of-the-bands
+ids: {}
+statements:
+  name: Parade of the Bands
+  alias: [Parade of Bands]
+  shape: none
+  placed_in: {value: Trinidad and Tobago > Trinidad > Port of Spain, source: "https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b"}
+  part_of: {value: trinidad-and-tobago-carnival, role: component, source: "https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b", note: "the parade on its two days"}
+  held_at:
+    - {value: queens-park-savannah, source: "https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b", note: "over the stage, and on to the Grand Stand at the end"}
+    - {value: ariapita-avenue, source: "https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b", note: "on the way"}
+  season: {value: "held:02/03~", source: "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_Carnival", note: "with the dates of Easter"}
+  season_rule: {value: "Carnival Monday and Tuesday, the two days before Ash Wednesday; on 8 and 9 February in 2027", source: "https://visittrinbago.tt/things-to-do/trinidad-carnival/"}
+  occurrence: {from: "2026-02-16", until: "2026-02-17", source: "https://www.guardian.co.tt/business/a-new-vision-for-tts-100day-carnival-6.2.2530746.80ed7e62ed", note: "Carnival ended at midnight on 17 February 2026, by the source; the Monday is by https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b, the results by https://www.ttt.live/?p=142640"}
+  access: {value: open, source: "https://visittrinbago.tt/things-to-do/trinidad-carnival/", note: "along the streets, or as a masquerader of a band, by the page as it stood in December 2026; no page read gives the price of a seat in the stands"}
+  picture: {value: "Stage Crossing at Trinidad Carnival.jpg", note: "masqueraders on the stage of the Queen's Park Savannah, in March 2006"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.guardian.co.tt/news/two-routes-for-mas-bands-in-portofspain-as-carnival-traffic-plans-announced-6.2.2516980.b7a439dd5b"
+  - "https://www.ttt.live/?p=142640"
+  - "https://www.guardian.co.tt/business/a-new-vision-for-tts-100day-carnival-6.2.2530746.80ed7e62ed"
+  - "https://www.guardian.co.tt/news/lost-tribe-cops-2026-triple-crown-6.2.2520435.2cdce8f63d"
+  - "https://visittrinbago.tt/things-to-do/trinidad-carnival/"
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_Carnival"
+  - "https://fr.wikipedia.org/wiki/Carnaval_de_Trinité-et-Tobago"
+unmodelled: []
+notes: |
+  The two days on which the mas bands dance through Port of Spain in costume, each behind its music, and cross a stage to be judged for Band of the Year.
+  In 2026 there were two routes. The old one went from South Quay by Chacon Street, Piccadilly Street and Park Street to the Queen's Park Savannah, and on by Ariapita Avenue to the Grand Stand. The other left out Piccadilly Street and on the Tuesday turned off to the Socadrome at the Jean Pierre Complex.
+  More than a hundred bands passed the judges at Piccadilly Greens that year, from the Sunday to the Tuesday.
+  Band of the Year 2026 was The Lost Tribe with "The Island Circus", its fourth large-band title in a row and the fifth in all. The steelband Trinidad All Stars came second with "Sailors Ashore in Japan".
+  The children's bands have a title of their own, Junior Band of the Year.

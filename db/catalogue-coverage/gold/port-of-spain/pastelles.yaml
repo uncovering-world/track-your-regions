@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pastelles
+ids: {wikidata: Q104840853}
+statements:
+  name: Pastelles
+  alias: [Pastelle, Trinidadian pastelles]
+  shape: none
+  placed_in: {value: Trinidad and Tobago, source: "https://en.wikipedia.org/wiki/Pasteles"}
+  season: {value: "held:12/12~", source: "https://de.wikipedia.org/wiki/Pastelles", note: "eaten almost only at Christmas"}
+  wikipedia_url: "https://de.wikipedia.org/wiki/Pastelles"
+  picture: {value: "FOOD Pastelle open.jpg", note: "an opened one on its leaf, in November 2014, taken in Hamburg by its coordinates"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pasteles"
+  - "https://de.wikipedia.org/wiki/Pastelles"
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine"
+  - "https://www.caribbean-beat.com/issue-22/caribbean-christmas"
+  - "https://www.caribbean-beat.com/issue-88/sugar-and-spice"
+unmodelled:
+  - fact: "Pastelles are eaten in the whole country, and a traveller in Port of Spain expects them there at Christmas"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it, it is not listed in Port of Spain"
+  - fact: "Pastelles are made at home and sold by street sellers all over the country"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, none of which a page read names"
+notes: |
+  Christmas in a leaf: a small pie of cornmeal with minced meat, raisins, olives and capers, steamed in a banana leaf or in the leaf of the soharee plant. You eat what is inside and leave the leaf.
+  There are some with chicken, fish or tofu, and a sweet kind without filling, paime, with coconut and raisins.
+  They are thought to go back to the Spanish time. In Venezuela much the same is called hallaca. Puerto Rico and the Dominican Republic have pasteles of their own, mostly of green banana or plantain.
+  In December guests are offered them at house after house.

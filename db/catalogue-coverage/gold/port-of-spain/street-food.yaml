@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: street-food
+ids: {}
+statements:
+  name: Street food of Port of Spain
+  alias: [Trinidadian street food]
+  shape: none
+  placed_in: {value: Trinidad and Tobago > Trinidad > Port of Spain, source: "https://en.wikivoyage.org/wiki/Port_of_Spain"}
+  held_at:
+    - {value: independence-square, source: "https://en.wikivoyage.org/wiki/Port_of_Spain", note: "in the evening, from stalls all over it"}
+    - {value: st-james, source: "https://en.wikivoyage.org/wiki/Port_of_Spain", note: "along the Western Main Road, a street of bars and night life"}
+    - {value: ariapita-avenue, source: "https://visittrinbago.tt/things-to-do/cuisine/"}
+    - {value: queens-park-savannah, source: "https://visittrinbago.tt/things-to-do/cuisine/", note: "coconuts from a roadside seller"}
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Port_of_Spain", note: "in public streets and squares"}
+  picture: {value: "Doubles vendor - Trinidad & Tobago.jpg", note: "a seller of doubles, in April 2017"}
+kinds:
+  food-experiences: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Port_of_Spain"
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine"
+  - "https://visittrinbago.tt/things-to-do/cuisine/"
+  - "https://www.caribbean-beat.com/issue-71/trinidad-z"
+  - "https://www.caribbean-beat.com/issue-109/phulourie-prasad-and-scotch-bonnet-pepper"
+unmodelled:
+  - fact: "Street food is sold at stalls all over the city and the country"
+    class: one-of-many-places
+    missing: "a custom kept at an open set of places, of which held_at names only those with a file"
+notes: |
+  Food bought from a stall and eaten in the street. The morning is for doubles; at night the stalls of St James have roti too. Corn soup and geera pork are others to look for.
+  Much of it is Indian in origin: aloo pie, saheena, and pholourie, fried balls of split-pea flour with chutney. Beside them are pows, Chinese steamed buns with meat, and souse, pig's or chicken's feet with lemon and hot pepper.
+  For the heat there are snow cones, with syrup and condensed milk over shaved ice, and coconut water.

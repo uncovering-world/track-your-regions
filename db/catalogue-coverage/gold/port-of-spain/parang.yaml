@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parang
+ids: {wikidata: Q3365745}
+statements:
+  name: Parang
+  alias: [House parang]
+  shape: none
+  placed_in: {value: Trinidad and Tobago > Trinidad, source: "https://de.wikipedia.org/wiki/Parang_(Musikrichtung)"}
+  held_at: {value: paramin, source: "https://en.wikipedia.org/wiki/Parang", note: "one of the places where it is strongest, beside Lopinot and Arima"}
+  season: {value: "held:10/01", source: "https://en.wikipedia.org/wiki/Parang", note: "staged shows; the singing from house to house is for Christmas"}
+  season_rule: {value: "At Christmas, with shows from October; the season ends at Epiphany in January", source: "https://guardian.co.tt/article/parang-season-ends-with-epiphany-celebration-at-st-michaels-6.2.2487997.af65503da4", note: "the source has the end, 10 January in 2026; October is by https://en.wikipedia.org/wiki/Parang"}
+  access: {value: open, source: "https://www.ttt.live/parang-takes-the-stage-festival-de-villancicos-grand-finale/", note: "the finale of a parang festival was announced on 23 December 2026 for the 27th, at the First Peoples Heritage Village, with numbers to call"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Parang"
+  picture: {rule: "A group of parang singers with cuatro and maracas in Trinidad", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  intangible-heritage: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Parang"
+  - "https://de.wikipedia.org/wiki/Parang_(Musikrichtung)"
+  - "https://en.wikipedia.org/wiki/Paramin"
+  - "https://guardian.co.tt/article/parang-season-ends-with-epiphany-celebration-at-st-michaels-6.2.2487997.af65503da4"
+  - "https://www.guardian.co.tt/news/junior-parang-season-kicks-off-6.2.2709838.b4a8abeb1c"
+  - "https://www.ttt.live/parang-takes-the-stage-festival-de-villancicos-grand-finale/"
+  - "https://visittrinbago.tt/festivals/christmas"
+  - "https://www.caribbean-beat.com/issue-22/caribbean-christmas"
+unmodelled:
+  - fact: "Parang is sung all over Trinidad, most of all at Paramin, Lopinot and Arima, and a traveller in the city expects it at Christmas"
+    class: belongs-elsewhere
+    missing: "a custom of a whole island that a city's travellers expect: placed in it, it is not listed in Port of Spain"
+notes: |
+  Trinidad's Christmas music, sung in Spanish: a band goes from house to house with a small four-stringed guitar, the cuatro, and maracas, which are called chac-chac here. The household gives food and drink in return.
+  It came from Venezuela, nobody knows quite when: in the Spanish time, or later with migrants. The word is from parranda, a spree.
+  The songs tell of the birth of Christ. Others are for dancing or for taking leave.
+  Since the 1960s large groups have met in contests, and the youth has come to it. Schools have a festival of their own, for which 36 were entered at Moruga in November 2026.
+  Soca parang, which began in 1979, is sung in English, often with a double meaning, and sells better than the old kind.

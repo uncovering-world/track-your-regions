@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sorrel
+ids: {wikidata: Q20855190}
+statements:
+  name: Sorrel
+  alias: [Sorrel drink]
+  shape: none
+  placed_in:
+    - {value: Trinidad and Tobago, source: "https://en.wikivoyage.org/wiki/Trinidad_and_Tobago"}
+    - {value: Jamaica, source: "https://es.wikipedia.org/wiki/Agua_de_Jamaica", note: "as sorrel"}
+    - {value: Senegal, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "as bissap"}
+    - {value: Burkina Faso, source: "https://en.wikipedia.org/wiki/Hibiscus_tea", note: "as bissap"}
+    - {value: Guinea, source: "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa", note: "a national drink"}
+    - {value: Mali, source: "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa", note: "a national drink"}
+    - {value: Benin, source: "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa", note: "in its north"}
+  season_rule: {value: "at Christmas in Trinidad and Tobago", source: "https://en.wikivoyage.org/wiki/Trinidad_and_Tobago"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hibiscus_tea"
+  picture: {value: "Homemade sorrel drink.jpg", note: "a homemade one, in 2000"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hibiscus_tea"
+  - "https://es.wikipedia.org/wiki/Agua_de_Jamaica"
+  - "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa"
+  - "https://en.wikivoyage.org/wiki/Trinidad_and_Tobago"
+  - "https://en.wikivoyage.org/wiki/Port_of_Spain"
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine"
+  - "https://www.caribbean-beat.com/issue-22/caribbean-christmas"
+  - "https://www.caribbean-beat.com/issue-88/sugar-and-spice"
+unmodelled:
+  - fact: "Sorrel is drunk in many islands of the Caribbean, and a traveller in Port of Spain expects it there at Christmas"
+    class: belongs-elsewhere
+    missing: "a drink of several countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
+notes: |
+  The red drink of Christmas: the flower cups of the roselle, a hibiscus, boiled with sugar and spice and served cold. It is dark red and sweet, with an edge like cranberry.
+  The plant bears at the end of the year, and guests are offered it at every house.
+  In most islands it has no alcohol, by Caribbean Beat; in Jamaica it is made with white rum.
+  Carib Brewery bottles a shandy of beer and sorrel.
+  The same infusion is bissap in West Africa and agua de Jamaica in Mexico.

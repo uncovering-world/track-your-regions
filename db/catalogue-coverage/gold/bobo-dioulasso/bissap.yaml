@@ -12,12 +12,16 @@ statements:
     - {value: Guinea, source: "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa", note: "a national drink"}
     - {value: Mali, source: "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa", note: "a national drink"}
     - {value: Benin, source: "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa", note: "in its north"}
+    - {value: Trinidad and Tobago, source: "https://en.wikivoyage.org/wiki/Trinidad_and_Tobago", note: "as sorrel, at Christmas"}
+    - {value: Jamaica, source: "https://es.wikipedia.org/wiki/Agua_de_Jamaica", note: "as sorrel"}
   wikipedia_url: "https://en.wikipedia.org/wiki/Hibiscus_tea"
   picture: "Bissap.jpg"
 kinds:
   regional-drinks: {}
 sources:
   - "https://en.wikipedia.org/wiki/Hibiscus_tea"
+  - "https://es.wikipedia.org/wiki/Agua_de_Jamaica"
+  - "https://en.wikivoyage.org/wiki/Trinidad_and_Tobago"
   - "https://fr.wikipedia.org/wiki/Hibiscus_sabdariffa"
   - "https://en.wikivoyage.org/wiki/Bobo-Dioulasso"
 unmodelled:

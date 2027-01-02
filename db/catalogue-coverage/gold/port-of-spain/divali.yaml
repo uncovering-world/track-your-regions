@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: divali
+ids: {}
+statements:
+  name: Divali
+  alias: [Diwali, Festival of Lights]
+  shape: none
+  placed_in:
+    - {value: Trinidad and Tobago > Trinidad > Chaguanas, source: "https://www.ttt.live/felicity-lights-up-for-divali-with-designated-traffic-route/", note: "the lights of the village of Felicity, and the fair Divali Nagar"}
+    - {value: Trinidad and Tobago > Trinidad, source: "https://en.wikivoyage.org/wiki/Trinidad_and_Tobago", note: "kept in most parts of the island"}
+  season: {value: "held:10/11", source: "https://en.wikivoyage.org/wiki/Trinidad_and_Tobago"}
+  season_rule: {value: "One night in October or November; on 8 November in 2026, a public holiday", source: "https://www.cnc3.co.tt/divali-holiday-set-for-november-8/"}
+  occurrence: {from: "2026-11-08", until: "2026-11-08", source: "https://www.ttt.live/felicity-lights-up-for-divali-with-designated-traffic-route/", note: "the day by https://www.cnc3.co.tt/divali-holiday-set-for-november-8/; the fair Divali Nagar ran from 30 October to 7 November 2026, by https://www.cnc3.co.tt/beckles-pledges-support-for-ncic/"}
+  access: {value: open, source: "https://www.cnc3.co.tt/visiting-tourists-enjoy-divalis-culmination-in-felicity/", note: "visitors walk and drive through Felicity on the night, by an article of 9 November 2026; entry to Divali Nagar was free in 2025, by https://www.guardian.co.tt/article/nine-nights-of-light-unity-and-cultural-splendour-6.2.2420154.ae11579e60"}
+  picture: {value: "Divalinagar.jpg", note: "the gate of the fair Divali Nagar, in 2006"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://visittrinbago.tt/festivals/divali-oct-dec"
+  - "https://visittrinbago.tt/attractions/divali-nagar-site"
+  - "https://en.wikipedia.org/wiki/Divali_Nagar"
+  - "https://www.cnc3.co.tt/divali-holiday-set-for-november-8/"
+  - "https://www.ttt.live/felicity-lights-up-for-divali-with-designated-traffic-route/"
+  - "https://www.cnc3.co.tt/visiting-tourists-enjoy-divalis-culmination-in-felicity/"
+  - "https://www.cnc3.co.tt/roti-deyas-and-fireworks-fuel-divali-buzz-in-debe/"
+  - "https://www.cnc3.co.tt/pm-urges-responsible-divali-celebrationsreminds-public-of-fireworks-restrictions/"
+  - "https://www.cnc3.co.tt/when-the-lamps-go-out/"
+  - "https://www.cnc3.co.tt/beckles-pledges-support-for-ncic/"
+  - "https://www.cnc3.co.tt/divali-nagar-opens-to-modest-crowds-amid-funding-controversy/"
+  - "https://www.guardian.co.tt/article/nine-nights-of-light-unity-and-cultural-splendour-6.2.2420154.ae11579e60"
+  - "https://www.guardian.co.tt/news/mayor-aims-to-make-chaguanas-a-divali-tourism-hub-6.2.2429606.475c97801d"
+  - "https://en.wikivoyage.org/wiki/Trinidad_and_Tobago"
+unmodelled:
+  - fact: "Divali is kept in Hindu homes and villages all over Trinidad, with the best-known lights at Felicity near Chaguanas"
+    class: one-of-many-places
+    missing: "the place of a festival, for which the gold has no file that held_at could name"
+  - fact: "Divali is a feast of the whole island, best seen at Chaguanas, and a traveller in Port of Spain expects it there"
+    class: belongs-elsewhere
+    missing: "a feast of a whole island that a city's travellers expect: placed in it, it is not listed in Port of Spain"
+  - fact: "The fair Divali Nagar was first held in 1986"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The Hindu feast of light in Trinidad, where the descendants of Indian labourers keep it. Families light deyas, small oil lamps, clean the house and share food, for Mother Lakshmi and for the return of Rama and Sita.
+  The sight for a visitor is Felicity by Chaguanas, a village with arches of lights over its streets. The borough set a route for the traffic in 2026, and about 70 people from foreign yachts came on one tour.
+  In the nine nights before, the National Council of Indian Culture holds Divali Nagar on its own ground by the highway: song, dance, stalls and speakers. It began in 1986 in the car park of a shopping centre and has been on its present site since 1991.
+  The fortieth fair, in 2026, lost several state sponsors. Its organisers were satisfied with the crowds all the same.
+  Divali has been a public holiday since 1966. Fireworks without a permit are allowed only from 8 to 9 pm.

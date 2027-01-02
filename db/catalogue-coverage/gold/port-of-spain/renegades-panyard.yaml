@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: renegades-panyard
+ids: {}
+statements:
+  name: Renegades panyard
+  alias: [bp Renegades panyard, bpTT Renegades panyard]
+  shape: point
+  placed_in: {value: Trinidad and Tobago > Trinidad > Port of Spain, source: "https://www.guardian.co.tt/article/bp-renegades-strengthening-the-presentbuilding-future-from-rich-history-modernisation-and-music-energy-6.2.1553579.4fba9a0416"}
+  stood: {source: "https://www.guardian.co.tt/article/bp-renegades-strengthening-the-presentbuilding-future-from-rich-history-modernisation-and-music-energy-6.2.1553579.4fba9a0416", note: "the band's compound; no page read dates it"}
+  use: {value: steelband yard, from: "199X", source: "https://www.panonthenet.com/tnt/bios/bands/renegades-bio.htm", note: "the band's home by the 1990s; before that it was in Basilon Street and, from 1963, at La Cour Harpe"}
+  access: {value: open, source: "https://guardian.co.tt/article/i-became-a-panyard-junkie-6.2.2280793.cb4aadfc1d", note: "a visitor went in during the Carnival season of 2025, by an article of 13 April 2025; no page read gives a price"}
+  visible: something
+  address: {value: "138 Charlotte Street", note: "138 Renegades Way, by https://www.ttt.live/?p=99738 of February 2025"}
+  picture: {rule: "The yard of the Renegades in Charlotte Street, with the band at practice or the gate", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.panonthenet.com/tnt/bios/bands/renegades-bio.htm"
+  - "https://www.panonthenet.com/tnt/2023/addresses.htm"
+  - "https://www.guardian.co.tt/article/bp-renegades-strengthening-the-presentbuilding-future-from-rich-history-modernisation-and-music-energy-6.2.1553579.4fba9a0416"
+  - "https://www.guardian.co.tt/article/a-partnership-in-steel-and-sound-6.2.2533813.48aed5e03b"
+  - "https://www.ttt.live/?p=99738"
+  - "https://guardian.co.tt/article/i-became-a-panyard-junkie-6.2.2280793.cb4aadfc1d"
+  - "https://www.guardian.co.tt/news/exodus-reigns-in-panorama-thriller-6.2.2516840.9213cf3f9f"
+unmodelled:
+  - fact: "Jit Samaroo was the musical director of the Renegades from 1971 until he retired in 2007"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The home of the steelband with the most Panorama titles, thirteen of them, in upper Charlotte Street. In the weeks before Carnival people come to hear it practise.
+  Nine of the titles, from 1982 to 1997, were won with the arranger Jit Samaroo. Duvone Stewart, the arranger since 2012, came within one point of another in February 2026 with "The Lizard".
+  The band began in the late 1940s with boys of fourteen or fifteen, who kept their pans in an unused kiln of a quarry. It took its name from a western. For years it was feared for its street fights, and in 1960 and 1961 it was refused a permit for Carnival.
+  The oil company bp has paid for it for 56 years, by an article of March 2026, and has its name before the band's.
+  Charles III, then Prince of Wales, was once played to in this yard.
+  No Wikidata item for the yard or the band.

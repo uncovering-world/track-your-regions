@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mauby
+ids: {wikidata: Q3813358}
+statements:
+  name: Mauby
+  shape: none
+  placed_in:
+    - {value: Trinidad and Tobago, source: "https://en.wikipedia.org/wiki/Mauby", note: "as mauby"}
+    - {value: Barbados, source: "https://en.wikipedia.org/wiki/Mauby", note: "as mauby"}
+    - {value: Guyana, source: "https://es.wikipedia.org/wiki/Mabí", note: "as mauby"}
+    - {value: Grenada, source: "https://es.wikipedia.org/wiki/Mabí", note: "as mauby"}
+    - {value: Saint Lucia, source: "https://es.wikipedia.org/wiki/Mabí", note: "as mauby"}
+    - {value: Saint Vincent and the Grenadines, source: "https://es.wikipedia.org/wiki/Mabí", note: "as mauby"}
+    - {value: Puerto Rico, source: "https://en.wikipedia.org/wiki/Mauby", note: "as maví"}
+    - {value: Dominican Republic, source: "https://en.wikipedia.org/wiki/Mauby", note: "as mabí"}
+    - {value: Haiti, source: "https://en.wikipedia.org/wiki/Mauby", note: "as mabi"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mauby"
+  picture: {value: "Mauby-fizzz-bottle-glass.jpg", note: "the bottled kind made in Trinidad, in 2007"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mauby"
+  - "https://de.wikipedia.org/wiki/Mauby"
+  - "https://es.wikipedia.org/wiki/Mabí"
+  - "https://www.simplytrinicooking.com/mauby/"
+  - "https://www.stabroeknews.com/2024/05/12/sunday/tastes-like-home/my-moms-mauby/"
+  - "https://en.wikivoyage.org/wiki/Port_of_Spain"
+  - "https://en.wikivoyage.org/wiki/Trinidad_and_Tobago"
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine"
+unmodelled:
+  - fact: "Mauby is drunk in many islands of the Caribbean, and a traveller in Port of Spain expects it there"
+    class: belongs-elsewhere
+    missing: "a drink of several countries that a city's travellers expect: its countries are placed, and nothing says that the city's visitor looks for it"
+  - fact: "Mauby is sold in bottles and made at home all over the country"
+    class: one-of-many-places
+    missing: "a drink served at an open set of places, none of which a page read names"
+notes: |
+  A cold drink from the bark of a small tree, boiled with sugar, cinnamon, clove and aniseed. The first sip is sweet, a little like root beer; then it turns bitter, and stays so. It is a taste to get used to.
+  The bark is sold at the market in packets with the spices already in. There is a syrup too, and a fizzy bottled mauby, Mauby Fizzz.
+  The Taíno and Caribs drank a fermented one before the Europeans came. In Puerto Rico it is still fermented and foams; Trinidad's bottled kind is not.
+  It is taken as a home remedy as well. It can loosen the bowels of those who try it for the first time.

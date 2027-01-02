@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: invaders-panyard
+ids: {}
+statements:
+  name: Invaders panyard
+  alias: [Shell Invaders panyard]
+  shape: point
+  placed_in: {value: Trinidad and Tobago > Trinidad > Port of Spain, source: "https://www.caribbean-beat.com/issue-101/pan-yard-under-breadfruit-tree"}
+  stood: {source: "https://www.ronfanfair.com/home/2023/9/15/fwiujiiweet45u0axtfla9oykudaoh", note: "the yard with its sign at the gate, in September 2023; no page read dates a building"}
+  use: {value: steelband yard, from: "1940~", source: "https://www.panonthenet.com/tnt/2007/news/invaders_homeless.htm", note: "the band's home for 67 years, by its statement of February 2007; the boys had played under the tree since the late 1930s, by https://www.caribbean-beat.com/issue-101/pan-yard-under-breadfruit-tree. They were put out for a time in 1979, until a court let them back"}
+  access: {value: open, source: "https://guardian.co.tt/article/i-became-a-panyard-junkie-6.2.2280793.cb4aadfc1d", note: "a visitor went in during the Carnival season of 2025, by an article of 13 April 2025; no page read gives a price"}
+  visible: something
+  address: "147 Tragarete Road, Woodbrook"
+  picture: {rule: "The yard of the Invaders in Tragarete Road, with the band at practice or the gate", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  live-music-venues: {}
+sources:
+  - "https://www.caribbean-beat.com/issue-101/pan-yard-under-breadfruit-tree"
+  - "https://www.caribbean-beat.com/issue-47/invaders-coming"
+  - "https://www.panonthenet.com/tnt/bios/bands/invaders-bio.htm"
+  - "https://www.panonthenet.com/tnt/2007/news/invaders_homeless.htm"
+  - "https://www.ronfanfair.com/home/2023/9/15/fwiujiiweet45u0axtfla9oykudaoh"
+  - "https://www.panonthenet.com/tnt/2023/addresses.htm"
+  - "https://guardian.co.tt/article/i-became-a-panyard-junkie-6.2.2280793.cb4aadfc1d"
+unmodelled:
+  - fact: "Ellie Mannette, later called the father of the modern steel drum, lived at the yard, tuned the band's pans and worked on the instrument there until he left for New York in 1967"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  One of the oldest steelbands practises here, across the road from the Queen's Park Oval. The yard is famous for its breadfruit tree.
+  In the late 1930s boys who fetched balls for the cricketers began to beat tins under that tree. They were the Oval Boys. At the end of the war they renamed themselves after a film, The Night Invader.
+  Ellie Mannette, later called the father of the modern steel drum, tuned their pans. He gave them the sunken playing surface and the sticks wrapped in rubber, left for New York in 1967 and died in 2018.
+  The ground belonged to others and was nearly lost more than once. The band's history on a steelband website has it own the yard since November 2007; a report of September 2023 says that the state handed over a lease that month, and a list of panyards of 2023 has the band in the car park of the Oval. Shortly before 2010 the government made the yard a national historical site, by Caribbean Beat.
+  In 1960 it was the first steelband to be sponsored by a big company, Shell, whose name it bears again. It has never won Panorama.
+  No Wikidata item for the yard or the band.
