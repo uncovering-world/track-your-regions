@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stollmeyers-castle
+statements:
+  name: Stollmeyer's Castle
+  alias: [Killarney, Castle Killarney]
+  shape: point
+  address: "31 Maraval Road, Port of Spain"
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  part_of: {value: magnificent-seven, role: component, source: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
+  construction:
+    - {from: "1902", until: "1904", source: "https://citizensforconservationtt.org/home/sites/killarney-stollmeyers-castle/"}
+  stood: {from: "1904", source: "https://citizensforconservationtt.org/home/sites/killarney-stollmeyers-castle/"}
+  maker:
+    - {value: Robert Gillies, role: architect, source: "https://citizensforconservationtt.org/home/sites/killarney-stollmeyers-castle/", note: "a Scotsman, of the building firm Taylor and Gillies by the German article"}
+  use:
+    - {value: home of the Stollmeyer family, from: "1904", until: "1940", source: "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
+    - {value: quarters of the United States forces, from: "1940", until: "1944", source: "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
+    - {value: home of the Stollmeyer family, from: "1944", until: "1972", source: "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
+    - {value: offices of the Prime Minister, until: "2007", source: "https://udecott.com/projects/refurbishment-of-stollmeyers-castle/", note: "no page read says since when; the government bought the house in 1979"}
+    - {value: house for events and exhibitions, source: "https://en.wikipedia.org/wiki/Queen's_Park_Savannah", note: "under the name Castle Killarney; handed to the Ministry of Community Development, Culture and the Arts in May 2018, by UDeCOTT"}
+  access: {value: restricted, source: "https://visittrinbago.tt/attractions/stollmeyers-castle/", note: "by appointment only, 08:00-16:00; the page prints 50 dollars an adult, 20 dollars a child, and free under five (page of April 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)#Stollmeyer's_Castle"
+  picture: "Stollmeyer's Castle (13448056215).jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://citizensforconservationtt.org/home/sites/killarney-stollmeyers-castle/"
+  - "https://udecott.com/projects/refurbishment-of-stollmeyers-castle/"
+  - "https://visittrinbago.tt/attractions/stollmeyers-castle/"
+  - "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
+  - "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
+  - "https://en.wikipedia.org/wiki/Queen's_Park_Savannah"
+unmodelled: []
+notes: |
+  The northernmost of the seven and the first to be built: a small turreted castle in the Scottish manner, said to follow a wing of Balmoral.
+  Charles Fourier Stollmeyer had it built. His wife found it too showy, and he gave it to their son Conrad, who was about to marry; Conrad's wife named it after Killarney in Ireland. It was called the Castle when American troops held it in the Second World War.
+  The walls are of imported pale yellow brick trimmed with local blue-grey limestone, and the verandah has a floor of Italian marble, by the German article.
+  The family sold it in 1972 to Jessy Henry Mahabir, an insurance executive, and the state bought it in 1979. Citizens for Conservation undertook restoration in the late 1990s; a second restoration began in 2008.

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: house-of-angostura
+ids: {wikidata: Q5914657}
+statements:
+  name: House of Angostura
+  alias: [Angostura Limited, Angostura Museum and Barcant Butterfly Collection]
+  shape: point
+  location: {lat: 10.64939, lon: -61.4744}
+  address: "Corner of Eastern Main Road and Trinity Avenue, Laventille"
+  placed_in: Trinidad and Tobago > Trinidad > San Juan–Laventille
+  stood: {from: "197X", source: "https://de.wikipedia.org/wiki/House_of_Angostura", note: "the decade in which the firm moved here from the town centre"}
+  founded: {from: "1830~", source: "https://en.wikipedia.org/wiki/House_of_Angostura", note: "the firm, by the German doctor Johann Gottlieb Benjamin Siegert in Angostura in Venezuela; it came to Port of Spain in 1876"}
+  use:
+    - {value: distillery and bitters works with a museum, from: "197X", source: "https://de.wikipedia.org/wiki/House_of_Angostura"}
+  access: {value: restricted, source: "https://visittrinbago.tt/attractions/angostura-museum-and-barcant-butterfly-collection/", note: "only on a guided tour booked beforehand, Monday to Friday at 10:00 and 13:00; 80 Trinidad and Tobago dollars (TTD), 40 dollars for children of 12 and under; closed shoes, long trousers or skirt and sleeves are asked for, and hats are not allowed (page of October 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/House_of_Angostura"
+  picture: "Multi-Column Distillation Column at Angostura.jpg"
+kinds:
+  farms-and-workshops: {}
+sources:
+  - "https://visittrinbago.tt/attractions/angostura-museum-and-barcant-butterfly-collection/"
+  - "https://en.wikipedia.org/wiki/House_of_Angostura"
+  - "https://de.wikipedia.org/wiki/House_of_Angostura"
+  - "https://www.gov.uk/foreign-travel-advice/trinidad-and-tobago/safety-and-security"
+  - "https://www.wikidata.org/wiki/Q5914657"
+unmodelled: []
+notes: |
+  Where Angostura bitters come from, and most of the country's rum. It lies on the eastern edge of the city.
+  The tour takes two hours, by the tourism board's page: the museum of the firm, the bottling plant, the distillery, a gallery of over 175 works by local and Caribbean artists, and a tasting from the age of 18.
+  It also shows the Barcant collection of butterflies, and tells of the nearly 700 species of the country.
+  Siegert was a surgeon in Simón Bolívar's army and made the bitters in 1824 to help the soldiers' appetite and digestion. There is no bark of the angostura tree in them: the name is that of the town.
+  Rum has been its main business since a daughter firm was set up for it in 1949. Britain's travel advice asks for care in the quarter of Laventille.

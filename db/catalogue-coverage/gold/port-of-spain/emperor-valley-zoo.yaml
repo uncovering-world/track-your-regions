@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: emperor-valley-zoo
+ids: {wikidata: Q2198266}
+statements:
+  name: Emperor Valley Zoo
+  shape: area
+  location: {lat: 10.6742, lon: -61.51875}
+  address: "Zoo Road, Port of Spain"
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  construction:
+    - {from: "2014", until: "2014", source: "https://de.wikipedia.org/wiki/Emperor_Valley_Zoo", note: "the enclosure for tigers"}
+    - {until: "2013-12", source: "https://en.wikipedia.org/wiki/Emperor_Valley_Zoo", note: "the giraffes' enclosure"}
+    - {from: "1947-04", until: "1952-11-08", source: "https://de.wikipedia.org/wiki/Emperor_Valley_Zoo", note: "the first zoo, ten cages; the day of the opening is the English article's"}
+  stood: {from: "1952-11-08", source: "https://en.wikipedia.org/wiki/Emperor_Valley_Zoo", note: "opened by the governor, Sir Hubert Rance"}
+  founded: {from: "1952-11-08", source: "https://en.wikipedia.org/wiki/Emperor_Valley_Zoo", note: "the Zoological Society that runs it is of 1947, by the German article"}
+  use:
+    - {value: zoo, from: "1952-11-08", source: "https://en.wikipedia.org/wiki/Emperor_Valley_Zoo"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/emperor-valley-zoo/", note: "Monday to Friday 08:00-17:30, weekends and holidays 08:00-18:00; 40 Trinidad and Tobago dollars (TTD) from the age of 13, 20 dollars for children of 12 and under (page of April 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Emperor_Valley_Zoo"
+  picture: "Melman and Mandela - Emperor Valley Zoo's two giraffes.JPG"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://visittrinbago.tt/attractions/emperor-valley-zoo/"
+  - "https://en.wikipedia.org/wiki/Emperor_Valley_Zoo"
+  - "https://de.wikipedia.org/wiki/Emperor_Valley_Zoo"
+  - "https://es.wikipedia.org/wiki/Zoológico_Valle_del_Emperador"
+  - "https://www.wikidata.org/wiki/Q2198266"
+unmodelled: []
+notes: |
+  The only public zoo in the country, 2.9 hectares in a valley between the Savannah and the hills, beside the Botanic Gardens. It is named after the large blue emperor butterfly that used to fly here in numbers. By the German article the ground lies formally in the region of San Juan–Laventille, and the zoo is run from Port of Spain.
+  The English article counts over 2,300 animals of more than 200 species. Of the animals of Trinidad one sees the scarlet ibis, which is the national bird, ocelots, caimans and macaws; from elsewhere there are lions, giraffes and tigers.
+  It opened with 127 animals, most of them native. Two giraffes came in 2013, three tigers in 2014, and two cubs were born in January 2015. Six llamas came from Texas in 2016.
+  In 2013 the zoo was criticised for the small size of a temporary enclosure for the giraffes, and answered that it kept to international standards.

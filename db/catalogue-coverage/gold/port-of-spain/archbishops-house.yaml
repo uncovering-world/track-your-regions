@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: archbishops-house
+statements:
+  name: Archbishop's House
+  alias: [Archbishop's Palace]
+  shape: point
+  address: "27 Maraval Road, Port of Spain"
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  part_of: {value: magnificent-seven, role: component, source: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
+  construction:
+    - {from: "1968", until: "1969", source: "https://citizensforconservationtt.org/home/sites/archbishops-palace/", note: "the ground floor rebuilt inside, a chancery added on the west and a flat in place of the summer house and stables"}
+    - {from: "1903", until: "1904", source: "https://citizensforconservationtt.org/home/sites/archbishops-palace/"}
+  stood: {from: "1904", source: "https://citizensforconservationtt.org/home/sites/archbishops-palace/"}
+  maker:
+    - {value: George Brown, role: builder, source: "https://citizensforconservationtt.org/home/sites/archbishops-palace/", note: "of the Trinidad Trading Company, to plans drawn in Ireland by an Irish architect whom no page read names; the German article has Brown as the architect and calls him Irish"}
+    - {value: Sonny Sellier, role: architect, source: "https://citizensforconservationtt.org/home/sites/archbishops-palace/", note: "the rebuilding of 1968-1969"}
+    - {value: Kevin Devenish, role: builder, source: "https://citizensforconservationtt.org/home/sites/archbishops-palace/", note: "a priest, the contractor of the same rebuilding"}
+  use:
+    - {value: residence of the Roman Catholic Archbishop of Port of Spain, from: "1904", source: "https://citizensforconservationtt.org/home/sites/archbishops-palace/"}
+  access: {value: none, source: "https://visittrinbago.tt/attractions/archbishops-palace/", note: "nobody is let in; seen from the street on a city tour (page of April 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)#Archbishop's_Palace"
+  picture: "TnT PoS M7-5 Archbishop's Palace.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://citizensforconservationtt.org/home/sites/archbishops-palace/"
+  - "https://visittrinbago.tt/attractions/archbishops-palace/"
+  - "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
+  - "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
+unmodelled: []
+notes: |
+  The house of the Catholic archbishop: two storeys of round arches and a tower with battlements. The English article calls the style Indian Empire, the German one neo-Romanesque. The stone is red granite and Irish marble.
+  Patrick Vincent Flood, the fifth archbishop, had it built and was the first to live in it. Before, the archbishops lived in the convent of St Joseph in Pembroke Street.
+  Anthony Pantin, the first archbishop born in Trinidad, moved in after the rebuilding of 1968-1969. That put concrete and aluminium in place of panelled walls and wooden doors on the ground floor; the chapel and sacristy on the first floor were left as they were.
+  The tourism board calls it Archbishop's Palace, the English article Archbishop's House.

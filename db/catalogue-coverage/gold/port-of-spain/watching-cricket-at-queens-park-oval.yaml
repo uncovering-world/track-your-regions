@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: watching-cricket-at-queens-park-oval
+statements:
+  name: Watching cricket at the Queen's Park Oval
+  shape: none
+  is_class: true
+  placed_in: {value: Trinidad and Tobago > Trinidad > Port of Spain, source: judgement, note: "the ground's"}
+  held_at: {value: queens-park-oval, source: "https://www.windiescricket.com/series/republic-bank-caribbean-premier-league-2026-22129/"}
+  season_rule: {value: "No fixed season; in 2026 the Caribbean Premier League was played here from 26 August to 2 September", source: "https://www.windiescricket.com/series/republic-bank-caribbean-premier-league-2026-22129/"}
+  access: {value: open, source: "https://www.windiescricket.com/series/republic-bank-caribbean-premier-league-2026-22129/", note: "by ticket for the match"}
+  picture: "Queens Park Oval Eastern Side.jpg"
+kinds:
+  regional-sports-and-games: {}
+sources:
+  - "https://www.windiescricket.com/series/republic-bank-caribbean-premier-league-2026-22129/"
+  - "https://www.guardian.co.tt/sports/tkr-face-mustwin-clash-at-queens-park-oval-6.2.2658253.05cde212cb"
+  - "https://www.guardian.co.tt/sports/tt-to-host-historic-pakistan-test-series-as-cwi-unveils-home-schedule-6.2.2593858.351d606195"
+  - "https://en.wikipedia.org/wiki/Queen's_Park_Oval"
+unmodelled: []
+notes: |
+  What a visitor is most likely to catch here are the matches of the Trinbago Knight Riders in the Caribbean Premier League, twenty overs a side.
+  In 2026 the Knight Riders had five home matches here in eight days and won one of them, against the Barbados Tridents on 28 August.
+  Test cricket comes in some years: the second Test against Pakistan was set for the Oval from 2 to 6 August 2026, and the first for the Brian Lara Cricket Academy in Tarouba, which had never had one.
+  The stand named after Learie Constantine is known for its merry crowd, by the English article.

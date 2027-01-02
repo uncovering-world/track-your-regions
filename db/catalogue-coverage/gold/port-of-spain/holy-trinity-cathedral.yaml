@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: holy-trinity-cathedral
+ids: {wikidata: Q16844445}
+statements:
+  name: Holy Trinity Cathedral
+  alias: [Cathedral Church of the Holy Trinity, Trinity Cathedral]
+  shape: point
+  location: {value: {lat: 10.65233, lon: -61.51036}, source: "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Port_of_Spain"}
+  address: "30A Abercromby Street, Port of Spain"
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  construction:
+    - {from: "1816-05-30", until: "1823", source: "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Port_of_Spain", note: "the day is that of the cornerstone, by the cathedral's own page; the German article has the building finished in 1818"}
+  stood: {from: "1823", source: "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Port_of_Spain", note: "consecrated on 25 May 1823"}
+  maker:
+    - {value: Philip Reinagle, role: architect, source: "https://de.wikipedia.org/wiki/Holy_Trinity_Cathedral_(Port_of_Spain)", note: "the governor's private secretary, son of the painter of the same name"}
+  use:
+    - {value: Anglican parish church, from: "1823-05-25", source: "https://htctt.org/our-story/"}
+    - {value: Anglican cathedral, from: "1872", source: "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Port_of_Spain", note: "1871 by the German article"}
+  closure: {from: "2018-08-21", source: "https://htctt.org/restoration/", note: "since the earthquake of that day; no page read gives an end, and in May 2025 the money for the repair was still being looked for"}
+  access: {value: none, source: "https://www.guardian.co.tt/news/anglican-bishop-hopes-new-govt-helps-restore-holy-trinity-cathedral-6.2.2317558.36ab618cc2", note: "the church is closed until it is repaired; the article of May 2025 has the repair still to be paid for. The tourism board's page of June 2026 prints hours, Tuesday to Friday 08:00-16:00 and the second and fourth Saturday 09:00-12:00, and names the labyrinth and the garden in the grounds, with no word on the closing"}
+  visible: something
+  website: "https://htctt.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Port_of_Spain"
+  picture: "TnT PoS Cathedral of the Holy Trinity (front view).jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://htctt.org/"
+  - "https://htctt.org/our-story/"
+  - "https://htctt.org/restoration/"
+  - "https://htctt.org/services/"
+  - "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Port_of_Spain"
+  - "https://de.wikipedia.org/wiki/Holy_Trinity_Cathedral_(Port_of_Spain)"
+  - "https://www.guardian.co.tt/news/anglican-bishop-hopes-new-govt-helps-restore-holy-trinity-cathedral-6.2.2317558.36ab618cc2"
+  - "https://www.guardian.co.tt/news/200yearold-holy-trinity-cathedral-in-dire-need-of-restoration-works-6.2.1409769.e95a4f56fc"
+  - "https://visittrinbago.tt/attractions/holy-trinity-cathedral/"
+  - "https://www.wikidata.org/wiki/Q16844445"
+unmodelled: []
+notes: |
+  The Anglican cathedral, a neo-Gothic church of blue limestone and English stone on the south side of Woodford Square. The earthquake of 21 August 2018 cracked its walls, steeple and chancel roof, and it has been closed since.
+  The cathedral's site offers guided tours and a walk of the labyrinth in the grounds, to be booked, on a page of February 2025 that does not say whether one goes inside. The labyrinth and a garden of peace were laid out in 1998.
+  Inside is a hammerbeam roof of mahogany, and a life-size marble of Governor Woodford, who had the church built, by Francis Leggatt Chantrey. The organ of 1914 is by J. W. Walker and Sons.
+  The cathedral's own site, in December 2026, shows its prayers and services on livestreams.
+  The first church was of wood, stood at the corner of Prince and Frederick Streets and burnt in the fire of 1808. Its successor was begun on the square itself and pulled down when the townspeople won in court.
+  The repair was reckoned at 70 to 75 million Trinidad and Tobago dollars in May 2025, of which an earlier government had promised 20 million.
+  For a visit the tourism board asks for smart casual dress.

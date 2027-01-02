@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-museum-and-art-gallery
+ids: {wikidata: Q6974436}
+statements:
+  name: National Museum and Art Gallery
+  alias: [Royal Victoria Institute]
+  shape: point
+  location: {lat: 10.6629, lon: -61.5103}
+  address: "117 Frederick Street, Port of Spain"
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  construction:
+    - {until: "1923-06", source: "https://de.wikipedia.org/wiki/National_Museum_and_Art_Gallery", note: "the main part rebuilt to the old plan, within the outer walls that the fire had left"}
+    - {until: "1913-04-18", source: "https://de.wikipedia.org/wiki/National_Museum_and_Art_Gallery", note: "the Marie Louise Hall, in the King Edward memorial wing on the east"}
+    - {from: "1902", until: "1902", source: "https://de.wikipedia.org/wiki/National_Museum_and_Art_Gallery", note: "a reading room and a common room; 1901 by the French and Russian articles"}
+    - {until: "1892-09-17", source: "https://de.wikipedia.org/wiki/National_Museum_and_Art_Gallery", note: "decided on in 1887, for the fiftieth year of Queen Victoria's reign"}
+  stood:
+    - {from: "1892-09-17", until: "1920-05-19", reason: destroyed, source: "https://de.wikipedia.org/wiki/National_Museum_and_Art_Gallery", note: "by fire; only the outer walls were left. Citizens for Conservation prints 1902 for the opening"}
+    - {from: "1923-06", source: "https://de.wikipedia.org/wiki/National_Museum_and_Art_Gallery"}
+  founded: {from: "1892", source: "https://en.wikipedia.org/wiki/National_Museum_and_Art_Gallery,_Trinidad", note: "as the Victoria Institute; given the status of a museum in 1945, under its present name since 1965, by the German article"}
+  maker:
+    - {value: Daniel Meinerts Hahn, role: architect, source: "https://de.wikipedia.org/wiki/National_Museum_and_Art_Gallery"}
+  use:
+    - {value: museum and institute for art classes and the stage, from: "1892-09-17", until: "1920-05-19", source: "https://de.wikipedia.org/wiki/National_Museum_and_Art_Gallery"}
+    - {value: theatre and concert house and school of commerce, from: "1923-06", until: "1945", source: "https://de.wikipedia.org/wiki/National_Museum_and_Art_Gallery"}
+    - {value: museum, from: "1945", source: "https://de.wikipedia.org/wiki/National_Museum_and_Art_Gallery", note: "the collections were in the President's House from 1962 to 1965"}
+  closure:
+    - {from: "1980", until: "", source: "https://citizensforconservationtt.org/home/sites/national-museum-and-art-gallery-royal-victoria-institute/", note: "the collection and the building had decayed"}
+    - {source: "https://www.ttt.live/caribbean-museums-chart-a-new-course/", note: "for a large refurbishment, and still closed on 14 November 2026. No page read says since when; the Guardian of 7 August 2025 already has it under renovation"}
+  access: {value: none, source: "https://www.ttt.live/caribbean-museums-chart-a-new-course/", note: "closed for refurbishment (14 November 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Museum_and_Art_Gallery,_Trinidad"
+  picture: "National Museum and Art Gallery (13368516323).jpg"
+kinds:
+  art-museums: {}
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/National_Museum_and_Art_Gallery,_Trinidad"
+  - "https://de.wikipedia.org/wiki/National_Museum_and_Art_Gallery"
+  - "https://fr.wikipedia.org/wiki/National_Museum_and_Art_Gallery_(Trinité-et-Tobago)"
+  - "https://ru.wikipedia.org/wiki/Национальный_музей_и_художественная_галерея_(Тринидад)"
+  - "https://citizensforconservationtt.org/home/sites/national-museum-and-art-gallery-royal-victoria-institute/"
+  - "https://www.ttt.live/caribbean-museums-chart-a-new-course/"
+  - "https://www.guardian.co.tt/news/columbus-statue-removed-from-independence-square-6.2.2372285.bb7f9c333c"
+  - "https://www.wikidata.org/wiki/Q6974436"
+unmodelled: []
+notes: |
+  The country's national museum, in a house in the German Renaissance style at the top of Frederick Street, opposite Memorial Park. It is shut for a large refurbishment, by the last page read, of November 2026, and only its outside can be seen.
+  It keeps some 10,000 objects in seven galleries: art, social, natural and economic history, oil and geology. Its oldest collection is the paintings of Michel-Jean Cazabon, of 1847 to 1857. There is an anchor said to be from a ship of Columbus, dug up in 1877.
+  The governor was late for the opening in 1892, and M. S. Devenish opened the house in his place.
+  The Federal Court of the West Indies Federation held its first sitting here in 1958.
+  Its branches are the Museum of the City of Port of Spain in Fort San Andrés and the Police Museum; the English article adds the Money Museum in the Central Bank.
+  In November 2026 its chairman said that a virtual museum was being prepared while the house is closed.

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ariapita-avenue
+statements:
+  name: Ariapita Avenue
+  alias: [The Avenue, D' Avenue]
+  shape: line
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  stood: {source: "https://en.wikipedia.org/wiki/Woodbrook,_Port_of_Spain", note: "no page read dates the street; Woodbrook was a sugar estate until the town bought it in 1911 and had it built over"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/ariapita-avenue-d-avenue/", note: "a public street; restaurants from about 11:00 to 22:00, street food into the early morning (page of September 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Woodbrook,_Port_of_Spain"
+  picture: "Woodbrookginger.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://visittrinbago.tt/attractions/ariapita-avenue-d-avenue/"
+  - "https://en.wikipedia.org/wiki/Woodbrook,_Port_of_Spain"
+  - "https://de.wikipedia.org/wiki/House_of_Angostura"
+  - "https://en.wikivoyage.org/wiki/Port_of_Spain"
+  - "https://www.caribbean-beat.com/issue-76/twin-island-pleasures-trinidad-tobago"
+unmodelled: []
+notes: |
+  The street to eat and go out in, in the quarter of Woodbrook west of the centre: restaurants, bars and food stalls. People call it the Avenue. West of Murray Street it is the more upmarket stretch, by the English article.
+  Woodbrook was a sugar estate of the Siegerts, the family of Angostura bitters, and many of its cross streets bear their first names: Carlos, Luis, Petra, Alfredo.
+  Caribbean Beat set it against St James in 2005: the Avenue is the smart place, St James the one with the dive bars.
+  Adam Smith Square, one of the old parks of the quarter, lies on it near Murray Street. At Carnival the masquerade bands that choose to cross its stage are judged there. The tourism board names entertainment and cultural events in the open-air parks and in the restaurants.

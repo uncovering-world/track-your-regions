@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: magnificent-seven
+ids: {wikidata: Q20828956}
+statements:
+  name: The Magnificent Seven
+  alias: [Magnificent Seven Houses, Magnificent Seven]
+  shape: area
+  location: {lat: 10.66992, lon: -61.51907}
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  stood: {from: "1904", source: "https://citizensforconservationtt.org/home/sites/killarney-stollmeyers-castle/", note: "the row starts with the first of its houses to be finished, Stollmeyer's Castle among them; the last, Hayes Court, was finished in 1910"}
+  access: {value: open, source: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)", note: "all seven are seen from Maraval Road, a public street; which of them one may enter is told in each house's file"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
+  picture: "Archbishop's Residence ^ White Hall - panoramio.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
+  - "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
+  - "https://citizensforconservationtt.org/home/sites/hayes-court/"
+  - "https://citizensforconservationtt.org/home/sites/killarney-stollmeyers-castle/"
+  - "https://www.guardian.co.tt/news/history-enthusiast-repurpose-whitehall-as-tourist-attraction-6.2.2699467.cb42236e58"
+  - "https://www.guardian.co.tt/news/red-house-named-among-30-new-heritage-sites-6.2.974641.9a898ebf74"
+  - "https://visittrinbago.tt/blog/magnificent-seven-in-port-of-spain-trinidad/"
+  - "https://www.wikidata.org/wiki/Q20828956"
+unmodelled: []
+notes: |
+  Seven large houses in a row on Maraval Road in St Clair, along the western edge of the Savannah, each in a style of its own. From south to north: Queen's Royal College, Hayes Court, Mille Fleurs, Roomor, Archbishop's House, Whitehall and Stollmeyer's Castle.
+  The government's stock farm stood here until 1899, when it moved to Valsayn. By the German article the ground was cut into seven plots in 1902; three were kept for public buildings and four were auctioned.
+  Whitehall, Mille Fleurs, the college and Stollmeyer's Castle belong to the state, the other three to private owners, by the Guardian of 31 October 2026. Roomor is the only one that is still a family's home.
+  They were built between 1902 and 1910; each house carries its own construction in its own file.
+  All seven are on the National Trust's list of protected sites. Mille Fleurs and, by appointment, Stollmeyer's Castle take visitors, by the tourism board's pages of April and September 2026.
+  The picture shows two of them, Archbishop's House and Whitehall.

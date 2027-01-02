@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: independence-square
+ids: {wikidata: Q16999332}
+statements:
+  name: Independence Square
+  alias: [Marine Square]
+  shape: area
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  stood: {source: "https://en.wikipedia.org/wiki/Independence_Square_(Port_of_Spain)", note: "no page read says when it was laid out: it was the Plaza de la Marina before the British came in 1797; the shore ran through it until land was won from the sea in the early 19th century, by https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/brian-lara-promenade/", note: "at all hours (page of September 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Independence_Square_(Port_of_Spain)"
+  picture: "Brian lara promena.jpg"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Independence_Square_(Port_of_Spain)"
+  - "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  - "https://de.wikipedia.org/wiki/Frederick_Street"
+  - "https://visittrinbago.tt/attractions/brian-lara-promenade/"
+  - "https://visittrinbago.tt/attractions/cipriani-statue/"
+  - "https://www.guardian.co.tt/news/columbus-statue-removed-from-independence-square-6.2.2372285.bb7f9c333c"
+  - "https://www.guardian.co.tt/article-6.2.457291.6569a77daf"
+  - "https://www.caribbean-beat.com/issue-76/twin-island-pleasures-trinidad-tobago"
+  - "https://en.wikivoyage.org/wiki/Port_of_Spain"
+  - "https://www.gov.uk/foreign-travel-advice/trinidad-and-tobago/safety-and-security"
+  - "https://www.wikidata.org/wiki/Q16999332"
+unmodelled: []
+notes: |
+  A long, narrow square across the breadth of downtown, from Wrightson Road in the west to the Catholic cathedral in the east. In the evening it is full of people sitting, talking and eating from the stalls.
+  The paved walk down its middle is the Brian Lara Promenade, named after the batsman; a bronze of him with his bat stands at the west end. The English article on downtown dates the paving of the walk to the early 1970s; no page read says when it took his name.
+  Where Frederick Street crosses it stands the statue of Captain Arthur Andrew Cipriani, a mayor and politician of the early 20th century, put up on 17 April 1959. No page read names its sculptor.
+  It was the Spaniards' Plaza de la Marina, then Marine Square, and has had its present name since independence in 1962. South of it stand the towers of the Central Bank and the Ministry of Finance, and the Nicholas Tower.
+  At its eastern end, in the part called Columbus Square, a statue of Christopher Columbus stood from 1881. The city took it down on the night of 6 August 2025, after nearly ten years of campaigning against it, and gave it to the care of the National Trust.
+  Britain's travel advice of 2 December 2026 asks for care in the streets north of the square and east of Charlotte Street.

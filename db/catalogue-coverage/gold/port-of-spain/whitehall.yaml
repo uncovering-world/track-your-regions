@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: whitehall
+statements:
+  name: Whitehall
+  alias: [White Hall, Rosenweg]
+  shape: point
+  address: "29 Maraval Road, Port of Spain"
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  part_of: {value: magnificent-seven, role: component, source: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
+  construction:
+    - {from: "1904", until: "1907", source: "https://citizensforconservationtt.org/home/sites/white-hall-rosenweg/", note: "the roof was finished only when the house changed hands, in 1907 by this page and in 1910 by the English article"}
+  stood: {from: "1907", source: "https://citizensforconservationtt.org/home/sites/white-hall-rosenweg/", note: "1910 by the English article, which dates the roof to that year"}
+  maker:
+    - {value: Joseph Leon Agostini, role: designer, source: "https://citizensforconservationtt.org/home/sites/white-hall-rosenweg/", note: "the owner, a cocoa planter, to his own design"}
+    - {value: James Moore, role: builder, source: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)", note: "of Barbados"}
+  use:
+    - {value: home of the Henderson and Siegert families, from: "1907", until: "1940", source: "https://citizensforconservationtt.org/home/sites/white-hall-rosenweg/"}
+    - {value: headquarters of the air raid precautions under the United States forces, from: "1940", until: "1944", source: "https://citizensforconservationtt.org/home/sites/white-hall-rosenweg/"}
+    - {value: cultural centre of the British Council, from: "1944", until: "1949", source: "https://citizensforconservationtt.org/home/sites/white-hall-rosenweg/", note: "the Central Library, the National Archives, the Government Broadcasting Unit, the Trinidad Art Society and the Cellar Club had rooms in the house too. The German article has the lease last ten years"}
+    - {value: seat of the Pre-Federal Interim Government, from: "1957", until: "1958", source: "https://citizensforconservationtt.org/home/sites/white-hall-rosenweg/", note: "before the West Indies Federation of 1958"}
+    - {value: Office of the Prime Minister, from: "1963", until: "2009", source: "https://citizensforconservationtt.org/home/sites/white-hall-rosenweg/", note: "the tourism board has 1959 to 1988 and 1999 to 2008, the German article 1961 to 1986 and 1999 to 2009"}
+    - {value: Office of the Prime Minister, from: "2019-08", source: "https://www.guardian.co.tt/news/history-enthusiast-repurpose-whitehall-as-tourist-attraction-6.2.2699467.cb42236e58", note: "the same article also gives September 2019"}
+  access: {value: none, source: "https://visittrinbago.tt/attractions/whitehall/", note: "not open to the public; seen from the street on a city tour (page of May 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)#Whitehall"
+  picture: "TnT PoS M7-6 White Hall.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://citizensforconservationtt.org/home/sites/white-hall-rosenweg/"
+  - "https://visittrinbago.tt/attractions/whitehall/"
+  - "https://www.guardian.co.tt/news/history-enthusiast-repurpose-whitehall-as-tourist-attraction-6.2.2699467.cb42236e58"
+  - "https://www.guardian.co.tt/news/national-trust-seeks-access-to-whitehall-amid-heritage-concerns-6.2.2700160.a1bf78cc75"
+  - "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
+  - "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
+  - "https://caribbeanhistoryarchives.blogspot.com/2011/10/white-hall.html"
+unmodelled:
+  - fact: "Eric Williams, the first prime minister of Trinidad and Tobago, had his office in Whitehall from 1963"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The largest of the private houses on the road, white, with Moorish arches, built of coral stone from Barbados. The style is said to recall Corsica, where the Agostini family came from.
+  Agostini called it Rosenweg. He died in 1906, and the lender William Gordon Grant took the house. Some say the family lived in it until 1910, others that it never did. Robert Henderson, an American businessman from Venezuela, gave it its present name.
+  The state bought it on 7 October 1954, after it had stood empty for five years. Eric Williams was the first prime minister to work here.
+  It was restored in 2000 and again from 2016 to 2019. In 2025 a minister called it unfit for the prime minister to use, because of flooding and mould; a former minister disputes that. In October 2026 the government said there was no money for the repairs it needs, and that the Cabinet Secretariat had moved out.

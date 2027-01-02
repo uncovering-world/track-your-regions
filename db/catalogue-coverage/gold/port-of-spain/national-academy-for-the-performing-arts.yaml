@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: national-academy-for-the-performing-arts
+ids: {wikidata: Q134274222}
+statements:
+  name: National Academy for the Performing Arts
+  alias: [NAPA]
+  shape: point
+  address: "Frederick Street, Port of Spain"
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  construction:
+    - {from: "2006", until: "2009-11-09", source: "https://en.wikipedia.org/wiki/National_Academy_for_the_Performing_Arts", note: "the day is that of the opening, by the tourism board's page"}
+  stood: {from: "2009-11-09", source: "https://visittrinbago.tt/attractions/the-national-academy-for-the-performing-arts/"}
+  founded: {from: "2009-11-09", source: "https://visittrinbago.tt/attractions/the-national-academy-for-the-performing-arts/"}
+  maker:
+    - {value: Shanghai Construction Group, role: builder, source: "https://www.stabroeknews.com/2009/11/11/news/regional/national-academy-for-the-performing-arts-a-masterpiece-manning/"}
+  use:
+    - {value: theatre and school of the performing arts, from: "2009-11-09", source: "https://udecott.com/projects/national-academy-for-performing-arts-north/"}
+  closure: {from: "2014-04", until: "", source: "https://www.guardian.co.tt/news/serious-structural-flaws-keep-napa-closed-6.2.364152.bb8ae47d34", note: "found unsafe by the labour inspectors and still shut a year later; no page read says when it opened again"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/the-national-academy-for-the-performing-arts/", note: "08:00-16:00, and by ticket in the evening when something is on (page of April 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/National_Academy_for_the_Performing_Arts"
+  picture: "National Academy for the Performing Arts Centre (13380620295).jpg"
+kinds:
+  entertainment-venues: {}
+  architecture: {}
+sources:
+  - "https://visittrinbago.tt/attractions/the-national-academy-for-the-performing-arts/"
+  - "https://udecott.com/projects/national-academy-for-performing-arts-north/"
+  - "https://www.stabroeknews.com/2009/11/11/news/regional/national-academy-for-the-performing-arts-a-masterpiece-manning/"
+  - "https://www.guardian.co.tt/news/serious-structural-flaws-keep-napa-closed-6.2.364152.bb8ae47d34"
+  - "https://en.wikipedia.org/wiki/National_Academy_for_the_Performing_Arts"
+  - "https://de.wikipedia.org/wiki/Frederick_Street"
+  - "https://www.wikidata.org/wiki/Q134274222"
+unmodelled:
+  - fact: "Who designed the building: the English article names China Jiangsu International, while the newspapers name Shanghai Construction Group and speak of it as the builder only"
+    class: attributed-maker
+    missing: "two claims about who made a thing, held side by side"
+notes: |
+  A cluster of domes with a curved glass front at the top of Frederick Street, near the Savannah. They are shaped after the chaconia, the national flower, and the tallest is 100 feet high.
+  The hall has 1,500 seats. There are rooms for teaching and practice as well, and a hotel for visiting performers.
+  It was quarrelled over from the start. The prime minister, Patrick Manning, opened it in November 2009 at a cost of 480 million Trinidad and Tobago dollars, and the opposition stayed away.
+  In April 2014 it was shut as unsafe. An engineers' report then found failed welds and bolts among other serious flaws. The tourism board's page of April 2026 gives its daily hours again.
