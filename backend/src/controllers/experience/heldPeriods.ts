@@ -87,10 +87,12 @@ import type { AnswerRefusal } from './lifecycleController.js';
  * from (#3254).
  */
 function periodJsonSql(alias: string, record = false): string {
+  const article = ` || CASE WHEN ${alias}.from_article IS NULL THEN '{}'::jsonb ELSE jsonb_build_object(
+      'article', jsonb_build_object('url', ${alias}.from_article, 'revision', ${alias}.from_revision)) END`;
   const date = (end: 'from' | 'until') => `CASE WHEN ${alias}.${end}_year IS NULL THEN NULL ELSE jsonb_build_object(
       'year', ${alias}.${end}_year, 'month', ${alias}.${end}_month, 'day', ${alias}.${end}_day,
       'span', ${alias}.${end}_span, 'circa', ${alias}.${end}_circa,
-      'property', ${alias}.${end}_property, 'statement', ${alias}.${end}_statement) END`;
+      'property', ${alias}.${end}_property, 'statement', ${alias}.${end}_statement)${end === 'from' ? article : ''} END`;
   const label = record
     ? `
     || CASE WHEN ${alias}.class_label IS NOT NULL THEN jsonb_build_object('classLabel', ${alias}.class_label) ELSE '{}'::jsonb END`

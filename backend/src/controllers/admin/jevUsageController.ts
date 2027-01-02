@@ -52,6 +52,8 @@
  * marker's card: the rows of `life_act_readings`, one per call of six questions.
  * And when the parts of an extended World Heritage site joined the List
  * (ADR-0322): the rows of `part_year_readings`, one per call of up to thirty parts.
+ * And in which year a place was finished (ADR-0362): the rows of
+ * `article_year_readings`, one per article.
  * A run applies these readings and asks no curator, so nothing is compared.
  */
 
@@ -262,6 +264,9 @@ export async function getJevUsage(): Promise<JevUsage> {
   const partYears = await pool.query<Pick<Counted, 'calls' | 'input_tokens'>>(`
     SELECT count(*)::int AS calls, COALESCE(sum(input_tokens), 0)::float8 AS input_tokens FROM part_year_readings
   `);
+  const articleYears = await pool.query<Pick<Counted, 'calls' | 'input_tokens'>>(`
+    SELECT count(*)::int AS calls, COALESCE(sum(input_tokens), 0)::float8 AS input_tokens FROM article_year_readings
+  `);
   const visits = arrivals.rows[0];
   const asked = questions.rows[0];
   const byQuestion = [
@@ -274,6 +279,7 @@ export async function getJevUsage(): Promise<JevUsage> {
     figures('lifeHomeActs', { ...homeActs.rows[0], compared: 0, agreed: 0 }),
     figures('lifeBiographies', { ...biographies.rows[0], compared: 0, agreed: 0 }),
     figures('partYears', { ...partYears.rows[0], compared: 0, agreed: 0 }),
+    figures('articleYears', { ...articleYears.rows[0], compared: 0, agreed: 0 }),
   ];
   const inputTokens = byQuestion.reduce((sum, q) => sum + q.inputTokens, 0);
   return {

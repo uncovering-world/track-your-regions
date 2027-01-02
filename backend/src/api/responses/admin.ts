@@ -557,7 +557,7 @@ export const UserSearchResults = z.array(UserSearchResult)
 export type UserSearchResults = z.infer<typeof UserSearchResults>;
 
 const JevQuestionUsage = z.strictObject({
-  question: z.enum(['views', 'componentItems', 'mergeProposals', 'visits', 'pointHints', 'kinds', 'lifeMarkers', 'lifeActs', 'lifeHomes', 'lifeHomeActs', 'lifeBiographies', 'partYears']).describe(
+  question: z.enum(['views', 'componentItems', 'mergeProposals', 'visits', 'pointHints', 'kinds', 'lifeMarkers', 'lifeActs', 'lifeHomes', 'lifeHomeActs', 'lifeBiographies', 'partYears', 'articleYears']).describe(
     'What asked: the sources card (#1260), the component-items card (#1272), the near-places card (#1249), '
     + 'an arriving place\'s card on what a visitor finds (#1768), the Where is it? card\'s hints (#1913), an '
     + 'arriving place\'s card on which kind it belongs to (#2342), or a run of Famous people\'s markers on whether an '
@@ -565,6 +565,7 @@ const JevQuestionUsage = z.strictObject({
     + ' or of Famous people\'s houses on whether an article says so of a house (`lifeHomes`) and what they did there (`lifeHomeActs`, #3349)'
     + ' and on what a person\'s biography tells of a place it names (`lifeBiographies`, #3384),'
     + ' or of World Heritage Sites on when each part of an extended site joined the List (`partYears`, #3562),'
+    + ' or of any source on the year a place was finished, by its Wikipedia article (`articleYears`, #3477),'
     + ' none of which a curator answers, so their compared and agreed are 0.',
   ),
   calls: z.number().int().describe('Suggestions asked for: one call each on the sources card and per reading of an arriving place, one question each on the component-items and near-places cards and per hint on the Where is it? card.'),

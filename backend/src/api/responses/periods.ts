@@ -16,6 +16,12 @@ export const PeriodDate = z.strictObject({
   circa: z.boolean(),
   property: z.string().nullable().describe('The Wikidata property it was read from (`P576`), or null.'),
   statement: z.string().nullable().describe('The Wikidata statement it was read from, or null.'),
+  article: z.strictObject({
+    url: z.string(),
+    revision: z.number().int().describe('The revision of the article that was read.'),
+  }).optional().describe(
+    'On a start read from a Wikipedia article and not from a statement: the article that says the place was finished then (#3477).',
+  ),
   opening: z.boolean().optional().describe(
     'On the start of a period: whether it is stated as an opening (#3355), so a founding of 1902 reads "Opened 1902".'
     + ' False on a start before 1700 or known to a decade or coarser. Not given on an end.',

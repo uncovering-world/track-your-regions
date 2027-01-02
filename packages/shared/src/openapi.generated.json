@@ -25189,7 +25189,8 @@
               "unstated-maker",
               "first-commemorates",
               "commemorates-checked",
-              "maker-attribution"
+              "maker-attribution",
+              "article-date"
             ]
           },
           "regionCrossings": {
@@ -40250,9 +40251,10 @@
                     "lifeHomes",
                     "lifeHomeActs",
                     "lifeBiographies",
-                    "partYears"
+                    "partYears",
+                    "articleYears"
                   ],
-                  "description": "What asked: the sources card (#1260), the component-items card (#1272), the near-places card (#1249), an arriving place's card on what a visitor finds (#1768), the Where is it? card's hints (#1913), an arriving place's card on which kind it belongs to (#2342), or a run of Famous people's markers on whether an inscription says a place was part of a person's life (`lifeMarkers`) and what they did there (`lifeActs`, #1884), or of Famous people's houses on whether an article says so of a house (`lifeHomes`) and what they did there (`lifeHomeActs`, #3349) and on what a person's biography tells of a place it names (`lifeBiographies`, #3384), or of World Heritage Sites on when each part of an extended site joined the List (`partYears`, #3562), none of which a curator answers, so their compared and agreed are 0."
+                  "description": "What asked: the sources card (#1260), the component-items card (#1272), the near-places card (#1249), an arriving place's card on what a visitor finds (#1768), the Where is it? card's hints (#1913), an arriving place's card on which kind it belongs to (#2342), or a run of Famous people's markers on whether an inscription says a place was part of a person's life (`lifeMarkers`) and what they did there (`lifeActs`, #1884), or of Famous people's houses on whether an article says so of a house (`lifeHomes`) and what they did there (`lifeHomeActs`, #3349) and on what a person's biography tells of a place it names (`lifeBiographies`, #3384), or of World Heritage Sites on when each part of an extended site joined the List (`partYears`, #3562), or of any source on the year a place was finished, by its Wikipedia article (`articleYears`, #3477), none of which a curator answers, so their compared and agreed are 0."
                 },
                 "calls": {
                   "type": "integer",
@@ -47189,6 +47191,26 @@
               "null"
             ]
           },
+          "article": {
+            "description": "On a start read from a Wikipedia article and not from a statement: the article that says the place was finished then (#3477).",
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "The revision of the article that was read."
+              }
+            },
+            "required": [
+              "url",
+              "revision"
+            ],
+            "additionalProperties": false
+          },
           "opening": {
             "description": "On the start of a period: whether it is stated as an opening (#3355), so a founding of 1902 reads \"Opened 1902\". False on a start before 1700 or known to a decade or coarser. Not given on an end.",
             "type": "boolean"
@@ -50774,7 +50796,8 @@
               "unstated-maker",
               "first-commemorates",
               "commemorates-checked",
-              "maker-attribution"
+              "maker-attribution",
+              "article-date"
             ]
           },
           "regionCrossings": {

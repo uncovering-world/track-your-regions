@@ -957,6 +957,7 @@ export const ProposedFieldPassedTheGate = {
   'first-commemorates': 'first-commemorates',
   'commemorates-checked': 'commemorates-checked',
   'maker-attribution': 'maker-attribution',
+  'article-date': 'article-date',
 } as const;
 
 /**
@@ -1145,6 +1146,7 @@ export const ChangedFieldPassedTheGate = {
   'first-commemorates': 'first-commemorates',
   'commemorates-checked': 'commemorates-checked',
   'maker-attribution': 'maker-attribution',
+  'article-date': 'article-date',
 } as const;
 
 /**
@@ -2405,6 +2407,19 @@ export const PeriodDateSpan = {
   millennium: 'millennium',
 } as const;
 
+/**
+ * On a start read from a Wikipedia article and not from a statement: the article that says the place was finished then (#3477).
+ */
+export type PeriodDateArticle = {
+  url: string;
+  /**
+     * The revision of the article that was read.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  revision: number;
+};
+
 export interface PeriodDate {
   /**
      * A year before the common era is negative.
@@ -2427,6 +2442,8 @@ export interface PeriodDate {
      * @nullable
      */
   statement: string | null;
+  /** On a start read from a Wikipedia article and not from a statement: the article that says the place was finished then (#3477). */
+  article?: PeriodDateArticle;
   /** On the start of a period: whether it is stated as an opening (#3355), so a founding of 1902 reads "Opened 1902". False on a start before 1700 or known to a decade or coarser. Not given on an end. */
   opening?: boolean;
 }

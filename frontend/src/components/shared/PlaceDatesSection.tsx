@@ -32,7 +32,7 @@ import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { HelpHint } from '../curation/HelpHint';
 import { ReasonedButton } from './ReasonPick';
-import { placeDateRows, standingRows, type PeriodDate } from './periodWords';
+import { periodDateWords, placeDateRows, standingRows, type PeriodDate } from './periodWords';
 import { FoundingEdit } from './FoundingEdit';
 import { PastPositionsRows } from './PastPositionsRows';
 import { DatedFactRows } from './DatedFactRows';
@@ -125,14 +125,34 @@ function KindStandings({ kinds, startKinds, edit }: {
   ));
 }
 
-/** Whose word the place's dates are: the source they were read from, with its item of the place, or a curator's. */
-function DatesCredit({ standing: { readFrom, byCurator }, name }: { standing: HeldDatedFact; name: string }) {
+/** A source named as the thing that was read, opened in a new tab where it has an address. */
+function ReadFromLink({ href, words, name }: { href: string | null; words: string; name: string }) {
+  return href ? <Link href={href} target="_blank" rel="noopener noreferrer">{words}: {name}</Link> : <>{words}</>;
+}
+
+/**
+ * Whose word the place's dates are: the source they were read from, with its
+ * item of the place, or a curator's. A start read from the place's Wikipedia
+ * article (#3477) names the article: in the source's stead where the place has
+ * no other date, else on a line of its own under it.
+ */
+function DatesCredit({ standing: { readFrom, byCurator, periods }, founded, name }: {
+  standing: HeldDatedFact; founded: PeriodDate | null; name: string;
+}) {
   if (!readFrom && !byCurator) return null;
-  const href = safeHref(readFrom?.item ? wikidataItemUrl(readFrom.item) : null);
-  const from = readFrom && (href ? <Link href={href} target="_blank" rel="noopener noreferrer">From {readFrom.source}: {name}</Link> : `From ${readFrom.source}`);
+  const start = periods.at(-1)?.from;
+  const article = safeHref(start?.article?.url ?? null);
+  const startAlone = periods.length === 1 && !founded;
+  const from = readFrom && (article && startAlone
+    ? <ReadFromLink href={article} words="From Wikipedia" name={name} />
+    : <ReadFromLink href={safeHref(readFrom.item ? wikidataItemUrl(readFrom.item) : null)} words={`From ${readFrom.source}`} name={name} />);
   return (
-    <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
+    <Typography variant="caption" color="text.secondary" component="div" sx={{ mt: 0.5 }}>
       {from ?? 'Set by a curator'}{from && byCurator && ', confirmed by a curator'}
+      {start && article && !startAlone && (
+        // Two links one under the other stand 24 px apart, so each can be pressed alone (WCAG 2.2, 2.5.8).
+        <Box sx={{ mt: 0.75 }}><ReadFromLink href={article} words={`${periodDateWords(start)} from Wikipedia`} name={name} /></Box>
+      )}
     </Typography>
   );
 }
@@ -156,7 +176,7 @@ export function PlaceDatesSection({ kindNames, ...props }: Props) {
       {place && !place.source && !founded
         ? <Typography variant="body2" color="text.secondary">No dates recorded.</Typography>
         : <DateRows periods={place?.periods ?? []} founded={founded} edit={place && !edit.busy ? (start) => edit.open(place, start, true) : undefined} />}
-      {place && <DatesCredit standing={place} name={props.name} />}
+      {place && <DatesCredit standing={place} founded={founded} name={props.name} />}
       {unread && (
         <Alert severity="error" sx={{ mt: 1 }} action={<Button size="small" onClick={() => facts.refetch()}>Try again</Button>}>
           Could not read all of its dates.
