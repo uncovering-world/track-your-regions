@@ -63,13 +63,15 @@ already holds rows before it starts; `npm run db:create` makes an empty one. It 
 reads the counts `db:status` prints and exits non-zero, saying what went wrong:
 - no table, or no divisions: the schema was never applied, or the loader read nothing;
 - divisions without a geometry: the parent merge, `db/precalculate-geometries.py`, did not
-  finish, and the first few are named;
+  finish, and the first few are named. A leaf the load report names as having no ground left is
+  counted apart and is no failure;
 - implausibly few for a full load. GADM 4.1 gives 400 170 divisions under 263 country units,
   so fewer than 300 000 or fewer than 250 roots is not the whole file.
 
-**How much memory the load takes** is set by how many units are merged at once: `GEOMETRY_WORKERS`, 2
-where it is not set (`GEOMETRY_WORKERS=4 npm run db:load-gadm`). A country's merge holds all its units
-at once. Over GADM 4.1 two at once held 2.6 GB in the database, and eight passed 4 GB.
+**How much memory the load takes.** Over GADM 4.1 the cleaning of the leaves holds 3.1 GB in the
+database, and no setting lowers it. The merge after it holds all the units of a country at once, so it
+grows with the number merged at once: `GEOMETRY_WORKERS`, 2 where it is not set
+(`GEOMETRY_WORKERS=4 npm run db:load-gadm`). Two held 2.6 GB, and eight passed 4 GB.
 
 **A sample loads one continent:** `npm run db:load-gadm -- --continent Antarctica`. The
 continent is one GADM's own `CONTINENT` column names, in any case

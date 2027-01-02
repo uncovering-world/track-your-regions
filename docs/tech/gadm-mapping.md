@@ -101,6 +101,31 @@ run by `npm run test:py` and by CI's Python job). The contract:
 GADM 4.1 gives 400,170 units of its 356,508 rows: 263 country units, 3,661 at level 1, 47,216 at
 level 2, 144,193 at level 3, 153,410 at level 4 and 51,427 at level 5.
 
+### Neighbours share one border
+
+GADM draws some borders twice, so a strip of ground lies in two units: Benin's and Togo's leaves both
+hold the ground at Koalou. `clean_units()` (`db/init/31-clean-units.sql`) cleans an edition's leaves as
+one coverage while it is loaded, before anything is drawn from them:
+
+- ground two leaves both draw goes to the one it shares the longest border with;
+- vertices within 1e-7 of a degree (about a centimetre) meet;
+- a gap is never filled, so the sea and a lake GADM leaves out stay out.
+
+A leaf whose ground its neighbours draw whole keeps its row and has no shape, and the load report
+names it (`no ground left`). The edition's row keeps the snapping distance, the seam reach and the GEOS
+version, and a cleaned edition is refused a second cleaning.
+
+The world does not fit one statement, so the leaves are cleaned in windows cut by longitude, each of
+`window_vertices()` vertices and up to one leaf's more, since a leaf is never split. The leaves along a cut are then cleaned with their neighbours, one
+seam window after another, each from what the windows before it left. Were two seam windows cleaned
+apart, both leaves of a pair could keep the ground they share, or neither.
+
+Over the whole of GADM 4.1 (2027-01-02) it changes 792 of 356,489 leaves and leaves none without ground.
+The strips are long and under a millimetre wide: around Togo and Benin 178 pairs of leaves share 20 m² in
+all, and none after it. It takes 26 minutes and 3.1 GB at the peak. Compare the shapes before and after on the plane: a
+vertex the cleaning sets into a long straight border changes the leaf's area on the sphere, by up to a
+hectare, and moves no ground.
+
 ### The edition and its report
 
 Each load writes one row of `division_providers` (`db/init/30-base-layer.sql`): the provider, the
@@ -110,7 +135,7 @@ the same edition, and the loader then writes nothing.
 
 `workbench.division_load_report` holds every decision of the load, one row each, by key and by
 GADM's row ids: two names, another parent, another continent (19 countries, Turkey and Russia among them),
-no parent on the row, several rows, named by its key,
+no parent on the row, several rows, no ground left, named by its key,
 unusual key, no ISO code, country without divisions, keyed by its row. The loader prints their count.
 
 ```sql

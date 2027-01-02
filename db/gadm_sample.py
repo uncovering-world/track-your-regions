@@ -1,6 +1,6 @@
 """A sample load: one continent of GADM instead of the whole world (#610).
 
-A full load reads all 356 508 rows of GADM 4.1 and takes about half an hour;
+A full load reads all 356 508 rows of GADM 4.1 and takes about an hour;
 a contributor prototyping on the map, or a lane that only needs a real-shaped
 database, can take one continent instead, from Antarctica's 8 rows to Asia's
 160 688. The continent is the one GADM writes in its own `CONTINENT` column,

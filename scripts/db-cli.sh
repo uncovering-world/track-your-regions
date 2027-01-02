@@ -117,18 +117,25 @@ gadm_sample_label() {
 
 # What a finished load is checked for (#610), with the counts db:status
 # prints: divisions at all, and every one of them with a geometry, which
-# precalculate-geometries.py gives the levels above the leaves. A full load
+# precalculate-geometries.py gives the levels above the leaves, save a leaf the
+# load report names as having no ground left. A full load
 # holds GADM's country units and its hundreds of thousands of divisions -
 # 400 170 under 263 roots on GADM 4.1 - so fewer under a full load is not
 # the whole file.
 GADM_FULL_MIN_DIVISIONS=300000
 GADM_FULL_MIN_ROOTS=250
 
+GADM_NO_GROUND="geom IS NULL AND NOT has_children AND EXISTS (
+    SELECT 1 FROM workbench.division_load_report r
+     WHERE r.provider_id = administrative_divisions.provider_id AND r.key = provider_key AND r.kind = 'no ground left')"
+
 verify_gadm_load() {
     local db_name="$1" continent="$2"
-    local divisions with_geom roots without_geom
+    local divisions with_geom no_ground roots without_geom
     divisions=$(table_count "$db_name" "administrative_divisions")
     with_geom=$(table_count_where "$db_name" "administrative_divisions" "geom IS NOT NULL")
+    # A leaf whose ground its neighbours draw whole has no shape, and the load report names it (clean_units()).
+    no_ground=$(table_count_where "$db_name" "administrative_divisions" "$GADM_NO_GROUND")
     roots=$(table_count_where "$db_name" "administrative_divisions" "parent_id IS NULL")
 
     echo ""
@@ -145,13 +152,13 @@ verify_gadm_load() {
         echo "The loader (db/init-db.py) read nothing into the database; its output above says why."
         return 1
     fi
-    without_geom=$((divisions - with_geom))
+    without_geom=$((divisions - with_geom - no_ground))
     if [[ "$without_geom" -gt 0 ]]; then
         echo -e "${RED}Check failed: $without_geom of $divisions divisions have no geometry.${NC}"
         echo "The divisions are there but their shapes are not: the parent merge"
         echo "(db/precalculate-geometries.py) did not finish. The first of them:"
         db_psql -d "$db_name" -tAc \
-            "SELECT '  ' || name || ' (' || id || ')' FROM administrative_divisions WHERE geom IS NULL ORDER BY id LIMIT 5"
+            "SELECT '  ' || name || ' (' || id || ')' FROM administrative_divisions WHERE geom IS NULL AND NOT ($GADM_NO_GROUND) ORDER BY id LIMIT 5"
         return 1
     fi
     if [[ -z "$continent" && ( "$divisions" -lt "$GADM_FULL_MIN_DIVISIONS" || "$roots" -lt "$GADM_FULL_MIN_ROOTS" ) ]]; then
@@ -160,7 +167,10 @@ verify_gadm_load() {
         echo "$GADM_FULL_MIN_ROOTS is a load that stopped part-way."
         return 1
     fi
-    echo -e "${GREEN}Every division has a geometry.${NC}"
+    if [[ "$no_ground" -gt 0 ]]; then
+        echo "  $no_ground leaves have no ground of their own: workbench.division_load_report names them"
+    fi
+    echo -e "${GREEN}Every division with ground has a geometry.${NC}"
 }
 
 # =============================================================================
@@ -517,7 +527,7 @@ cmd_load_gadm() {
 
     # The same file is the same edition to the loader, whatever part of it was
     # read, so a full load over a sample would write nothing; and every reader
-    # of the divisions reads one tree. Refused before the half hour, rather
+    # of the divisions reads one tree. Refused before the hour, rather
     # than discovered after it.
     local existing
     existing=$(table_count "$active" "administrative_divisions")
@@ -537,7 +547,7 @@ cmd_load_gadm() {
         echo -e "${YELLOW}Sample load: $continent only - not a full load, and db:status will say so.${NC}"
         loader_args+=(--continent "$continent")
     else
-        echo -e "${YELLOW}This will take approximately 30 minutes...${NC}"
+        echo -e "${YELLOW}This will take approximately an hour...${NC}"
     fi
     echo ""
 
