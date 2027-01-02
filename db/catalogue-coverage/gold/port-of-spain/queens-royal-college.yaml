@@ -6,7 +6,7 @@ statements:
   name: Queen's Royal College
   alias: [QRC]
   shape: point
-  location: {lat: 10.6687, lon: -61.5193}
+  location: {value: {lat: 10.66879, lon: -61.51926}, source: "https://www.openstreetmap.org/way/117671749"}
   address: "Corner of Maraval Road and St Clair Avenue, Port of Spain"
   placed_in: Trinidad and Tobago > Trinidad > Port of Spain
   part_of: {value: magnificent-seven, role: component, source: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
@@ -34,6 +34,7 @@ sources:
   - "https://visittrinbago.tt/attractions/queens-royal-college/"
   - "https://visittrinbago.tt/blog/magnificent-seven-in-port-of-spain-trinidad/"
   - "https://www.wikidata.org/wiki/Q7270097"
+  - "https://www.openstreetmap.org/way/117671749"
 unmodelled:
   - fact: "V. S. Naipaul, Eric Williams and C. L. R. James were pupils of the college"
     class: person-tie

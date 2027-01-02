@@ -5,7 +5,7 @@ statements:
   name: Dattatreya Temple
   alias: [Dattatreya Mandir, Sri Dattatreya Yoga Centre, Dattatreya Yoga Center]
   shape: point
-  location: {value: {lat: 10.476, lon: -61.43174}, source: "https://commons.wikimedia.org/wiki/File:TnT_Dattatreya_Mandir_1.jpg", note: "where a picture of the temple was taken"}
+  location: {value: {lat: 10.47596, lon: -61.43173}, source: "https://www.openstreetmap.org/node/4331011292"}
   address: "Datta Drive, Orange Field Road, Carapichaima"
   placed_in: {value: Trinidad and Tobago > Trinidad > Couva–Tabaquite–Talparo, source: "https://en.wikipedia.org/wiki/Temple_in_the_Sea", note: "the region of Carapichaima"}
   construction: {until: "2003-06-09", source: "https://citizensforconservationtt.org/home/sites/dattatreya-mandir/", note: "the day it was opened; about two years in the building, by masons from India (https://guardian.co.tt/article/the-temple-that-brings-south-indian-architecture-to-trinidad-6.2.2596104.eac8585c2d)"}
@@ -27,6 +27,7 @@ sources:
   - "https://www.hinduismtoday.com/hpi/?p=1326"
   - "https://www.hinduismtoday.com/hpi/?p=3165"
   - "https://visittrinbago.tt/attractions/dattatreya-yoga-center-mandir-hanuman-statue"
+  - "https://www.openstreetmap.org/node/4331011292"
 unmodelled: []
 notes: |
   A pink temple in the Dravidian style of South India, covered with carved and painted figures. Two grey elephants stand at the north door and give water for washing the feet. Above the entrance hall the tower rises in seven steps, with figures of musicians.

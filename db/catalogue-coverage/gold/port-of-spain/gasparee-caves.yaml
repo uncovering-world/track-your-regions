@@ -5,6 +5,7 @@ statements:
   name: Gasparee Caves
   alias: [Gasparee Cave]
   shape: point
+  location: {value: {lat: 10.66488, lon: -61.66254}, source: "https://www.openstreetmap.org/node/4750983521", note: "the entrance"}
   placed_in: {value: Trinidad and Tobago > Trinidad > Diego Martin, source: "https://de.wikipedia.org/wiki/Gaspar_Grande"}
   within: {value: chaguaramas, source: "https://en.wikipedia.org/wiki/Chaguaramas,_Trinidad_and_Tobago", note: "on the island of Gaspar Grande, which the Chaguaramas Development Authority counts within its bounds"}
   part_of: {value: down-the-islands, role: member, source: "https://visittrinbago.tt/things-to-do/tours/boat-cruise-down-d-islands-in-trinidad/", note: "the first stop of a cruise"}
@@ -35,6 +36,7 @@ sources:
   - "https://www.guardian.co.tt/article-6.2.447945.6acb6c8e1f"
   - "https://www.guardian.co.tt/article-6.2.353122.7dc1e5a98e"
   - "https://commons.wikimedia.org/wiki/File:FMIB_48944_Second_Picture_of_the_Cave.jpeg"
+  - "https://www.openstreetmap.org/node/4750983521"
 unmodelled: []
 notes: |
   A limestone cave on the island of Gaspar Grande, also called Gasparee, in the Gulf of Paria off Chaguaramas. Stairs go down among stalactites and stalagmites to a clear pool, the Blue Grotto, whose deep blue water glistens in the sunlight from a hole in the roof. The sea feeds the pool, and it rises and falls with the tide; the German article calls its water fresh. Bats live in the cave.

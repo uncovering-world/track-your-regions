@@ -6,6 +6,7 @@ statements:
   name: Frederick Street
   alias: [Calle de San Carlos]
   shape: line
+  line: [{osm: way/100866003}, {osm: way/560713379}, {osm: way/560713380}]
   length_km: {value: 1.6, source: "https://de.wikipedia.org/wiki/Frederick_Street", note: "from Independence Square to the Savannah"}
   placed_in: Trinidad and Tobago > Trinidad > Port of Spain
   stood: {from: "178X", source: "https://de.wikipedia.org/wiki/Frederick_Street", note: "one of the first streets added under the governor José María Chacón, who came in 1784"}

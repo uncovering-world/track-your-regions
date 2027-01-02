@@ -6,6 +6,7 @@ statements:
   name: Nelson Island
   alias: [Neilson's Island, Nelson's Island]
   shape: area
+  outline: {osm: way/12188821}
   location: {lat: 10.65837, lon: -61.59903}
   placed_in: {value: Trinidad and Tobago > Trinidad > Diego Martin, source: "https://www.wikidata.org/wiki/Q49295709", note: "the region of the Five Islands"}
   part_of: {value: five-islands, role: component, source: "https://en.wikipedia.org/wiki/Nelson_Island_(Trinidad_and_Tobago)"}

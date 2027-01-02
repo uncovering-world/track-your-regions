@@ -6,7 +6,7 @@ statements:
   name: The President's House
   alias: [President's House, Government House, Governor's House]
   shape: point
-  location: {lat: 10.67765, lon: -61.51198}
+  location: {value: {lat: 10.67434, lon: -61.51284}, source: "https://www.openstreetmap.org/way/573123383"}
   address: "Circular Road, St Ann's, Port of Spain"
   placed_in: Trinidad and Tobago > Trinidad > Port of Spain
   construction:
@@ -36,6 +36,7 @@ sources:
   - "https://www.guardian.co.tt/news/presidents-house-new-crown-jewel-of-tt-6.2.1010381.e7daa09e21"
   - "https://en.wikipedia.org/wiki/President's_House,_Trinidad_and_Tobago"
   - "https://www.wikidata.org/wiki/Q7241159"
+  - "https://www.openstreetmap.org/way/573123383"
 unmodelled: []
 notes: |
   The home of the head of state, a Victorian house of blue limestone with Victorian columns and railings, next to the Botanic Gardens. Ceremonies and receptions are held in it; the president's office is in another building in the grounds.

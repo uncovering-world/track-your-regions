@@ -6,6 +6,7 @@ statements:
   name: Las Cuevas Bay
   alias: [Las Cuevas Beach]
   shape: area
+  outline: {osm: relation/20018769}
   location: {lat: 10.78056, lon: -61.39861}
   placed_in: {value: Trinidad and Tobago > Trinidad > San Juan–Laventille, source: "https://es.wikipedia.org/wiki/Las_Cuevas_(Trinidad_y_Tobago)"}
   part_of: {value: north-coast-road, role: member, ordinal: 3, source: "https://visittrinbago.tt/things-to-do/tours/las-cuevas-beach-tour-in-trinidad/"}

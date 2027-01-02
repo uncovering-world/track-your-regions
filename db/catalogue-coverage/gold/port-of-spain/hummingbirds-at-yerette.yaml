@@ -4,6 +4,7 @@ expectation: hummingbirds-at-yerette
 statements:
   name: Watching hummingbirds at Yerettê
   shape: none
+  location: {value: {lat: 10.6875, lon: -61.41447}, source: "https://www.openstreetmap.org/way/1443089292"}
   address: "88 Valley View, Maracas, St. Joseph"
   placed_in: {value: Trinidad and Tobago > Trinidad > Tunapuna–Piarco, source: "https://en.wikipedia.org/wiki/Tunapuna–Piarco", note: "the region of the Maracas valley"}
   season_rule: {value: "all year, on most days but not every day", source: "https://www.yerettett.com/"}
@@ -17,6 +18,7 @@ sources:
   - "https://visittrinbago.tt/attractions/yerette/"
   - "https://visittrinbago.tt/things-to-do/sites-attractions/birdwatching/"
   - "https://en.wikipedia.org/wiki/Tunapuna–Piarco"
+  - "https://www.openstreetmap.org/way/1443089292"
 unmodelled:
   - fact: "The hummingbirds are watched in the garden of Yerettê, at 88 Valley View in the Maracas valley, which has no file of its own"
     class: one-of-many-places

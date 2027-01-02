@@ -5,6 +5,7 @@ statements:
   name: Whitehall
   alias: [White Hall, Rosenweg]
   shape: point
+  location: {value: {lat: 10.67188, lon: -61.51901}, source: "https://www.openstreetmap.org/way/117872636"}
   address: "29 Maraval Road, Port of Spain"
   placed_in: Trinidad and Tobago > Trinidad > Port of Spain
   part_of: {value: magnificent-seven, role: component, source: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
@@ -35,6 +36,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
   - "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
   - "https://caribbeanhistoryarchives.blogspot.com/2011/10/white-hall.html"
+  - "https://www.openstreetmap.org/way/117872636"
 unmodelled:
   - fact: "Eric Williams, the first prime minister of Trinidad and Tobago, had his office in Whitehall from 1963"
     class: person-tie

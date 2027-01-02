@@ -5,6 +5,7 @@ statements:
   name: Ariapita Avenue
   alias: [The Avenue, D' Avenue]
   shape: line
+  line: [{osm: way/37290026}, {osm: way/37889945}, {osm: way/228702383}, {osm: way/355827190}, {osm: way/544643527}, {osm: way/546360867}, {osm: way/546360870}, {osm: way/567949889}, {osm: way/570467565}, {osm: way/572151877}, {osm: way/702138064}, {osm: way/702138065}, {osm: way/702138067}, {osm: way/702138069}, {osm: way/702138070}, {osm: way/702138072}, {osm: way/702138074}, {osm: way/702138075}, {osm: way/702138077}, {osm: way/702138079}, {osm: way/702138081}, {osm: way/702138083}, {osm: way/702138084}, {osm: way/702138086}, {osm: way/702138087}, {osm: way/702138089}, {osm: way/702138090}, {osm: way/702138091}, {osm: way/702138093}, {osm: way/702138095}, {osm: way/702138097}, {osm: way/702138099}, {osm: way/702138101}, {osm: way/702138102}, {osm: way/702138111}, {osm: way/702138113}, {osm: way/702138114}, {osm: way/702138117}, {osm: way/702138122}, {osm: way/702138124}, {osm: way/703201327}, {osm: way/1370931301}, {osm: way/1370931303}, {osm: way/1370931304}, {osm: way/1370931305}]
   placed_in: Trinidad and Tobago > Trinidad > Port of Spain
   stood: {source: "https://en.wikipedia.org/wiki/Woodbrook,_Port_of_Spain", note: "no page read dates the street; Woodbrook was a sugar estate until the town bought it in 1911 and had it built over"}
   access: {value: open, source: "https://visittrinbago.tt/attractions/ariapita-avenue-d-avenue/", note: "a public street; restaurants from about 11:00 to 22:00, street food into the early morning (page of September 2026)"}

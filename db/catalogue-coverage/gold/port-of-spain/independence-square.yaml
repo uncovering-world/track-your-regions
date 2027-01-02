@@ -6,6 +6,8 @@ statements:
   name: Independence Square
   alias: [Marine Square]
   shape: area
+  location: {value: {lat: 10.64977, lon: -61.51002}, source: "https://www.openstreetmap.org/way/544781799"}
+  outline: {osm: way/544781799}
   placed_in: Trinidad and Tobago > Trinidad > Port of Spain
   stood: {source: "https://en.wikipedia.org/wiki/Independence_Square_(Port_of_Spain)", note: "no page read says when it was laid out: it was the Plaza de la Marina before the British came in 1797; the shore ran through it until land was won from the sea in the early 19th century, by https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"}
   access: {value: open, source: "https://visittrinbago.tt/attractions/brian-lara-promenade/", note: "at all hours (page of September 2026)"}
@@ -26,6 +28,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Port_of_Spain"
   - "https://www.gov.uk/foreign-travel-advice/trinidad-and-tobago/safety-and-security"
   - "https://www.wikidata.org/wiki/Q16999332"
+  - "https://www.openstreetmap.org/way/544781799"
 unmodelled: []
 notes: |
   A long, narrow square across the breadth of downtown, from Wrightson Road in the west to the Catholic cathedral in the east. In the evening it is full of people sitting, talking and eating from the stalls.
