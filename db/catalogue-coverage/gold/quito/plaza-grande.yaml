@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-grande
+ids: {wikidata: Q7203699}
+statements:
+  name: Plaza Grande
+  alias: [Independence Square, Plaza de la Independencia]
+  shape: area
+  outline: {osm: way/24734054}
+  location: {value: {lat: -0.220085, lon: -78.51209}, source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia_(Quito)", note: "the monument's, in the middle of the square; the item's point is 61 m north-west of it, by the palace"}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://visitquito.ec/travel/culture/plaza-grande-2/", note: "\"the main square of the Historic Center\""}
+  stood: {from: "15XX", source: "https://es.wikipedia.org/wiki/Plaza_de_la_Independencia_(Quito)", note: "an open ground of beaten earth at first, where a fountain was set up in 1564; the town's powers moved round it in 1612. Centro Virtual Cervantes has a Plaza Mayor among the town's three squares of 1537, which may be this one or the provisional square before it"}
+  construction:
+    - {from: "1564", source: "https://es.wikipedia.org/wiki/Plaza_de_la_Independencia_(Quito)", note: "the first fountain, set up by the governor Hernando Salazar"}
+    - {from: "1890~", source: "https://es.wikipedia.org/wiki/Plaza_de_la_Independencia_(Quito)", note: "a monument to Isabella the Catholic in place of the fountain, which went to Sangolquí"}
+    - {from: "1910", source: "https://es.wikipedia.org/wiki/Plaza_de_la_Independencia_(Quito)", note: "a fence with gates round the square, which had been made a garden in the French manner late in the 19th century"}
+    - {from: "1945~", source: "https://es.wikipedia.org/wiki/Plaza_de_la_Independencia_(Quito)", note: "the fence and its gates taken away and the four metal fountains replaced by the ones of carved stone that stand now"}
+  maker: {value: Francisco Durini, role: designer, source: "https://es.wikipedia.org/wiki/Plaza_de_la_Independencia_(Quito)", note: "the fence and gates of 1910"}
+  use: {value: market, until: "", source: "https://es.wikipedia.org/wiki/Plaza_de_la_Independencia_(Quito)", note: "until the government of Gabriel García Moreno"}
+  access: {value: open, source: "https://visitquito.ec/travel/culture/plaza-grande-2/", note: "open access"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Plaza_de_la_Independencia"
+  picture: "Plaza Grande, Quito, Ecuador, 2015-07-22, DD 81-85 PAN.JPG"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://en.wikipedia.org/wiki/Plaza_de_la_Independencia"
+  - "https://es.wikipedia.org/wiki/Plaza_de_la_Independencia_(Quito)"
+  - "https://fr.wikipedia.org/wiki/Place_de_l'Indépendance_(Quito)"
+  - "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia_(Quito)"
+  - "https://visitquito.ec/travel/culture/plaza-grande-2/"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/plazas.htm"
+  - "https://www.expreso.ec/quito/carondelet-cambia-cerco-seguridad-quito-vidrio-geranios-reemplazan-parte-vallas-297226.html"
+unmodelled: []
+notes: |
+  The main square of Quito, about 90 m a side and 8,100 m², at 2,818 m, the height given for the city. The Palacio de Carondelet
+  stands on its west side, the Cathedral on the south, the Archbishop's Palace on the north and the city hall, a building of the
+  1970s, on the east; the Spanish article adds the Palacio de Pizarro, now the Hotel Plaza Grande, and the Casa de los Alcaldes.
+  The town's first square lay elsewhere, on today's Plazoleta Benalcázar. This one took the name Plaza de la Independencia in
+  1906. Bullfights were held on it in the Spanish time.
+  The Monument to Independence in its middle, unveiled on 10 August 1906, has a file of its own.
+  Fences stand along the palace: in September 2026 a part of them was changed for glass and pots of geraniums (a newspaper of 27
+  September 2026).

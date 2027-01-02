@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-santo-domingo
+ids: {wikidata: Q130192164}
+statements:
+  name: Plaza de Santo Domingo
+  alias: [Plaza Santo Domingo, Plaza de Sucre]
+  shape: area
+  outline: {osm: way/31154215}
+  location: {lat: -0.22366, lon: -78.51274}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://visitquito.ec/es/travel/cultura/plaza-de-santo-domingo/"}
+  stood: {from: "153X", source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/plazas.htm", note: "one of the three squares the town had already in 1537"}
+  construction:
+    - {from: "1892", source: "http://www.dezenovevinte.net/uah2/cfs_en.htm", note: "the bronze monument to Antonio José de Sucre, unveiled on 10 August; the city gives 1891 for the making of it"}
+  maker:
+    - {value: Alexandre Falguière, role: artist, source: "http://www.dezenovevinte.net/uah2/cfs_en.htm", note: "the monument to Sucre"}
+    - {value: Gualberto Pérez, role: designer, source: "http://www.dezenovevinte.net/uah2/cfs_en.htm", note: "the design the monument follows"}
+  use:
+    - {value: bus station, until: "", source: "https://es.wikipedia.org/wiki/Iglesia_de_Santo_Domingo_(Quito)"}
+  access: {value: open, source: "https://visitquito.ec/es/travel/cultura/plaza-de-santo-domingo/", note: "free, and dogs are welcome"}
+  commemorates: {value: Q189779, source: "http://www.dezenovevinte.net/uah2/cfs_en.htm", note: "Antonio José de Sucre, by the monument; the square itself bears the name of the church"}
+  visible: something
+  picture: "(Panoramic) in front of the Iglesia de Santo Domingo (Centro Histórico, Quito).JPG"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://es.wikipedia.org/wiki/Iglesia_de_Santo_Domingo_(Quito)"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/plazas.htm"
+  - "https://visitquito.ec/es/travel/cultura/plaza-de-santo-domingo/"
+  - "http://www.dezenovevinte.net/uah2/cfs_en.htm"
+  - "https://www.quitoinforma.gob.ec/2018/05/23/mantenimiento-a-400-esculturas-civicas/"
+unmodelled: []
+notes: |
+  The stone-paved square before the church and convent of Santo Domingo, about 7,200 m² with sides of about 85 m. It was bare ground
+  first, then a garden and a bus station. Round it stand also the colonial university of Santo Tomás de Aquino and the mansion of
+  President Gabriel García Moreno.
+  Falguière's Sucre stands on a pedestal with reliefs of his battles; the square was given his name when it was unveiled.

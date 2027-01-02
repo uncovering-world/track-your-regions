@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: monument-to-independence
+ids: {wikidata: Q6023134}
+statements:
+  name: Monument to the Heroes of Independence
+  alias: [Independence Monument, Monumento a la Independencia, Monumento a los Héroes del 10 de agosto de 1809]
+  shape: point
+  location: {lat: -0.22009, lon: -78.51209}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: plaza-grande, source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia_(Quito)", note: "in the middle of the square"}
+  stood: {from: "1906-08-10", source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia_(Quito)", note: "the day it was inaugurated"}
+  construction: {from: "1898-08-10", until: "1906", source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia_(Quito)", note: "from the first stone of the base; the contract for the sculpture was signed in 1904, and the infobox counts from 1903"}
+  maker:
+    - {value: Juan Bautista Minghetti, role: designer, source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia_(Quito)", note: "the first design, asked of him in April 1894, which the later one followed"}
+    - {value: Francisco Durini, role: designer, source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia_(Quito)", note: "for the firm L. Durini & Hijo, with Italian artists who modelled the pieces"}
+    - {value: Lorenzo Durini, role: designer, source: "https://es.wikipedia.org/wiki/Plaza_de_la_Independencia_(Quito)", note: "sketches his son Francisco built on"}
+  commemorates: {value: Q111801201, source: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia_(Quito)", note: "the rising of 10 August 1809 and the patriots who began it"}
+  access: {value: open, source: "https://visitquito.ec/travel/culture/plaza-grande-2/", note: "in an open square"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia_(Quito)"
+  picture: "Monumento a los Héroes del 10 de Agosto de 1809 (Quito DM).jpg"
+kinds:
+  monuments-and-memorials: {type: column}
+sources:
+  - "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia_(Quito)"
+  - "https://es.wikipedia.org/wiki/Plaza_de_la_Independencia_(Quito)"
+  - "https://en.wikipedia.org/wiki/Plaza_de_la_Independencia"
+  - "https://es.wikipedia.org/wiki/Palacio_de_Carondelet"
+  - "https://visitquito.ec/travel/culture/plaza-grande-2/"
+unmodelled: []
+notes: |
+  A column 17.40 m high on two eight-sided platforms of stone, with a figure of Liberty on a globe at its top, a torch in her hand
+  and a laurel wreath on her head. Below, a wounded lion stands for the beaten Spanish crown, and a condor breaks a chain with its
+  beak.
+  Four plaques are on the pedestal: one reads "A los héroes del diez de agosto de 1809", one has the text of the act of
+  independence, one shows its signing in the chapter house of San Agustín, and one the killing of the patriots on 2 August 1810.
+  Eloy Alfaro inaugurated it. The pieces came by sea from Genoa to Guayaquil and by train and pack animal to Quito. Before it the
+  place held a figure of Isabella the Catholic.

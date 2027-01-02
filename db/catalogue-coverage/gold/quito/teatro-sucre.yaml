@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: teatro-sucre
+ids: {wikidata: Q2398793}
+statements:
+  name: Teatro Nacional Sucre
+  alias: [Sucre National Theatre, Teatro Sucre, Teatro Nacional Sucre de Quito]
+  shape: point
+  location: {lat: -0.21889, lon: -78.50889}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://www.primicias.ec/entretenimiento/cultura/teatro-nacional-sucre-quito-140anos-aniversario-historia-agenda-obras-137472/"}
+  stood: {from: "1886", source: "https://teatrosucre.com/teatro-nacional-sucre/", note: "finished in the middle of the year; by the Spanish article wholly finished only in 1887"}
+  construction:
+    - {from: "1879", until: "1886", source: "https://teatrosucre.com/teatro-nacional-sucre/"}
+    - {from: "1948", until: "1952", source: "https://teatrosucre.com/teatro-nacional-sucre/", note: "the stalls widened, a gallery built above the boxes, the mouth of the stage changed and dressing rooms added behind it"}
+  maker:
+    - {value: Francisco Schmidt, role: architect, source: "https://teatrosucre.com/teatro-nacional-sucre/", note: "a German; also written Schmit"}
+    - {value: Leopoldo Fernández Salvador, role: builder, source: "https://teatrosucre.com/teatro-nacional-sucre/", note: "the German article calls him Ludgardo"}
+    - {value: José González Jiménez, role: artist, source: "https://www.primicias.ec/entretenimiento/cultura/teatro-nacional-sucre-quito-140anos-aniversario-historia-agenda-obras-137472/", note: "the Sucre of the front, of about 1880"}
+    - {value: Alberto Coloma Silva, role: artist, source: "https://www.primicias.ec/entretenimiento/cultura/teatro-nacional-sucre-quito-140anos-aniversario-historia-agenda-obras-137472/", note: "remade the foyer from 1946 to 1952 and painted its Don Juan Tenorio and Midsummer Night's Dream"}
+    - {value: Jaime Zapata, role: artist, source: "https://www.primicias.ec/entretenimiento/cultura/teatro-nacional-sucre-quito-140anos-aniversario-historia-agenda-obras-137472/", note: "the mural El Quito Etéreo; of 2004 by the Spanish article"}
+  use: {value: theatre, from: "1886-11-25", source: "https://teatrosucre.com/teatro-nacional-sucre/", note: "films were shown in it from 1901"}
+  closure: {from: "1994", until: "2003-11-24", source: "https://es.wikipedia.org/wiki/Teatro_Nacional_Sucre", note: "for the restoration; an earlier closing ended in 1952"}
+  access: {value: open, source: "https://www.primicias.ec/entretenimiento/cultura/teatro-nacional-sucre-quito-140anos-aniversario-historia-agenda-obras-137472/", note: "for its shows, some of them free, and in November 2026 for tours of the house at its 140th birthday, which are to become lasting (a newspaper of 20 November 2026)"}
+  address: {value: "Manabí N8-131, between Guayaquil and Flores, Quito", source: "https://es.wikipedia.org/wiki/Teatro_Nacional_Sucre"}
+  commemorates: {value: Q189779, source: "https://teatrosucre.com/teatro-nacional-sucre/", note: "Antonio José de Sucre, by its name"}
+  visible: something
+  website: "https://teatrosucre.com/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Teatro_Nacional_Sucre"
+  picture: "Teatro Nacional Sucre (Quito D.M.).jpg"
+kinds:
+  entertainment-venues: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Teatro_Nacional_Sucre"
+  - "https://de.wikipedia.org/wiki/Teatro_Nacional_Sucre"
+  - "https://teatrosucre.com/teatro-nacional-sucre/"
+  - "https://www.primicias.ec/entretenimiento/cultura/teatro-nacional-sucre-quito-140anos-aniversario-historia-agenda-obras-137472/"
+unmodelled: []
+notes: |
+  A neoclassical opera house on the Plaza del Teatro, with six Ionic columns, a relief of Apollo and the muses in its gable, and a
+  hall in the shape of a horseshoe. It has 737 seats, of which 665 are sold.
+  Old walls of the slaughterhouse that stood here are built into it; bullfights were held before that house on Saturdays from
+  1670 to 1672, and in 1786 the ground became a bullring.
+  In 1922 it was given new bases of iron and concrete. Sucre's statue, with a freed young woman beside him, was made as a
+  monument for a square; the lion at their feet was left out after objections that it insulted Spain.
+  Presidents and mayors have been sworn in on its stage.

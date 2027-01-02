@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: calle-garcia-moreno
+ids: {wikidata: Q21117296}
+statements:
+  name: García Moreno Street
+  alias: [Calle García Moreno, Calle de las Siete Cruces, Street of the Seven Crosses, De las Siete Cruces]
+  shape: line
+  location: {value: {lat: -0.22195, lon: -78.51433}, source: "https://www.openstreetmap.org/way/541724222", note: "the corner by La Compañía"}
+  line: [{osm: way/409656666}, {osm: way/425197262}, {osm: way/425197258}, {osm: way/425379591}, {osm: way/541724222}, {osm: way/399725775}, {osm: way/409656668}, {osm: way/425379593}, {osm: way/61900728}]
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://es.wikipedia.org/wiki/Calle_García_Moreno_(Quito)", note: "it runs the whole length of it"}
+  stood: {from: "15XX", source: "https://es.wikipedia.org/wiki/Calle_García_Moreno_(Quito)", note: "laid out as the Spaniards filled the ravines across an older path of the Incas; it had its first name in that century"}
+  length_km: {value: 1.5, source: "https://es.wikipedia.org/wiki/Calle_García_Moreno_(Quito)", note: "one way, from Julio Matovelle street to Ambato street"}
+  access: {value: open, source: "https://visitquito.ec/walk-the-street-of-the-seven-crosses-in-quito/", note: "a public street"}
+  commemorates: {value: Q434730, source: "https://es.wikipedia.org/wiki/Calle_García_Moreno_(Quito)", note: "President Gabriel García Moreno, whose name it took at the end of the 19th century"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Calle_García_Moreno_(Quito)"
+  picture: "Quito calle García Moreno.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://es.wikipedia.org/wiki/Calle_García_Moreno_(Quito)"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/calles.htm"
+  - "https://visitquito.ec/walk-the-street-of-the-seven-crosses-in-quito/"
+  - "https://www.openstreetmap.org/way/541724222"
+unmodelled:
+  - fact: "President Gabriel García Moreno was murdered in this street in 1875, before the Palacio de Carondelet"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The old town's street of churches, 1.5 km from Julio Matovelle street in the north to Ambato street in the south, where steps go on
+  up El Panecillo. Parts of it are cobbled.
+  Its older name comes from seven stone crosses before its churches and convents: Santa Bárbara, the Concepción, the cathedral, El
+  Sagrario, La Compañía, the Carmen Alto by the Arco de la Reina, and the old hospital of San Lázaro. They served as altars at Corpus
+  Christi. A walk along all seven takes about two hours by the tourist office.
+  On it stand also the Basílica del Voto Nacional, Plaza Grande, the Centro Cultural Metropolitano and the City Museum.
+  Eugenio Espejo hung the crosses with cloths that said in Latin: "Under the cross we shall be free."

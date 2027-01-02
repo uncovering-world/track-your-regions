@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: san-agustin
+ids: {wikidata: Q5117072}
+statements:
+  name: Church and Convent of San Agustín
+  alias: [Iglesia y Convento de San Agustín, Iglesia de San Agustín, Museo de San Agustín]
+  shape: point
+  location: {lat: -0.22038, lon: -78.51036}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Agustín_(Quito)"}
+  construction:
+    - {from: "1573", source: "https://en.wikipedia.org/wiki/Church_and_convent_of_San_Agustín,_Quito", note: "the convent, begun when the order came to this ground"}
+    - {from: "1606", until: "1617", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Agustín_(Quito)", note: "the church, after plans of 1581; the vaults of the nave were done in 1609"}
+    - {from: "1659", until: "1669", source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_agustin.htm", note: "the façade, by the inscription on it"}
+    - {from: "16XX", source: "https://en.wikipedia.org/wiki/Church_and_convent_of_San_Agustín,_Quito", note: "the cloister, finished in the middle of the century"}
+    - {from: "1741", until: "1761", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Agustín_(Quito)", note: "the chapter house"}
+    - {from: "1868~", until: "1916", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Agustín_(Quito)", note: "rebuilt after the earthquake of 1868, which brought down the vault of the nave, and made longer"}
+  stood: {from: "1617", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Agustín_(Quito)", note: "the infobox; church and façade together were finished in 1669"}
+  maker:
+    - {value: Francisco Becerra, role: architect, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Agustín_(Quito)", note: "the plans, drawn in 1581"}
+    - {value: Juan del Corral, role: architect, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Agustín_(Quito)", note: "from 1606"}
+    - {value: Martín González, role: builder, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Agustín_(Quito)", note: "a master mason who with Juan Martínez finished the first vaults"}
+    - {value: Juan Martínez, role: builder, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Agustín_(Quito)"}
+    - {value: Diego de Escorza, role: architect, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Agustín_(Quito)", note: "the façade; its text spells him Escarza, its infobox Escorza, and the articles on El Sagrario give Gabriel de Escorza"}
+  use:
+    - {value: church, from: "1617", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Agustín_(Quito)"}
+    - {value: monastery, from: "1573", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Agustín_(Quito)", note: "of the Augustinians"}
+    - {value: museum, source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_agustin.htm", note: "in a part of the convent; no page read gives its first year"}
+  access: {value: open, source: "https://visitquito.ec/", note: "the convent's museum, Miguel de Santiago, with the chapter house: Monday to Friday 9:00 to 12:30 and 14:00 to 17:00, Saturday 9:00 to 12:30; adults 2 dollars (USD), university students and the old 1, children and school pupils 0.50 (the tourist office's list of places on its home page, changed on 24 December 2026). No page read gives the hours of the church or tells how to dress"}
+  address: {value: "Chile y Guayaquil, Quito", source: "https://visitquito.ec/es/travel/cultura/iglesia-de-san-agustin/"}
+  dedicated_to: {value: Q8018, source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_agustin.htm", note: "Augustine of Hippo"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_and_convent_of_San_Agustín,_Quito"
+  picture: "Iglesia de San Agustín - Quito.JPG"
+kinds:
+  places-of-worship: {type: church}
+  historical-sites: {}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Church_and_convent_of_San_Agustín,_Quito"
+  - "https://es.wikipedia.org/wiki/Iglesia_de_San_Agustín_(Quito)"
+  - "https://es.wikipedia.org/wiki/Monumento_a_la_Independencia_(Quito)"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_agustin.htm"
+  - "https://visitquito.ec/es/travel/cultura/iglesia-de-san-agustin/"
+  - "https://es.wikipedia.org/wiki/Iglesia_de_El_Sagrario"
+  - "https://visitquito.ec/"
+unmodelled:
+  - fact: "Juan de Dios Morales, Manuel Quiroga, Captain Juan Salinas and others killed on 2 August 1810 are buried in the crypt below its chapter house"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The Augustinians' church and convent. In its chapter house, a room with a gilded tribune, carved seats and a ceiling set with
+  paintings, the junta of Quito was ratified and its act signed in 1809: on 16 August by the Spanish article and the plaque in
+  the room, on 10 August, the day of the rising itself, by Centro Virtual Cervantes. The junta had been proclaimed on 10 August in the
+  house of Manuela Cañizares. The men killed a year later fell in the barracks that are the Museo Alberto Mena Caamaño today.
+  The tower is 37 m high and keeps bells of the 17th century. The vaults of the nave seen today are of wood, reed and stucco. The
+  earthquake of 1859 did damage too.
+  The cloister shows Miguel de Santiago's paintings of the saint's life, among them the Rule of St Augustine, eight metres high
+  and six wide.
+  The tourist office's card of the church, of August 2025, calls its hours and price unconfirmed.

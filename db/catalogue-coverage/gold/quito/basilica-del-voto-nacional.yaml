@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: basilica-del-voto-nacional
+ids: {wikidata: Q4868435}
+statements:
+  name: Basílica del Voto Nacional
+  alias: [Basilica of the National Vow, La Basílica, Basílica de la Consagración de Jesús, Basílica de San Juan]
+  shape: point
+  location: {lat: -0.215, lon: -78.50739}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://es.wikipedia.org/wiki/Basílica_del_Voto_Nacional", note: "\"del centro histórico de Quito\""}
+  construction:
+    - {from: "1892-07-10", until: "1924", source: "https://es.wikipedia.org/wiki/Basílica_del_Voto_Nacional", note: "from the first stone to the year the church, decoration aside, was finished; the article's infobox counts from 1887, the tourist office from 1884"}
+    - {from: "1892", until: "1909", source: "https://es.wikipedia.org/wiki/Basílica_del_Voto_Nacional", note: "the Chapel of the Heart of Mary behind the main nave"}
+  stood: {from: "1924", source: "https://es.wikipedia.org/wiki/Basílica_del_Voto_Nacional", note: "the year masses began in the central nave and the bells began to ring; consecrated and officially inaugurated on 12 July 1988"}
+  maker: {value: Emilio Tarlier, role: architect, source: "https://es.wikipedia.org/wiki/Basílica_del_Voto_Nacional", note: "Joseph Émile Tarlier by the French article; he drew the plans between 1890 and 1896"}
+  use: {value: church, from: "1924", source: "https://es.wikipedia.org/wiki/Basílica_del_Voto_Nacional"}
+  access: {value: open, source: "https://visitquito.ec/es/travel/cultura/basilica-del-voto-nacional/", note: "the church daily 7:00 to 19:00, 1 dollar (USD) for nationals and foreigners, children under 5 free, by the tourist office's page of August 2025; a newspaper of 21 March 2026 gives 9:00 to 18:30. The towers have a ticket of their own. No page read tells how to dress"}
+  address: {value: "Carchi y Venezuela, Quito", source: "https://visitquito.ec/es/travel/cultura/basilica-del-voto-nacional/"}
+  dedicated_to: {value: Q408284, source: "https://es.wikipedia.org/wiki/Basílica_del_Voto_Nacional", note: "the Sacred Heart of Jesus"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Basílica_del_Voto_Nacional"
+  picture: "Basilica del voto nacional.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Basílica_del_Voto_Nacional"
+  - "https://es.wikipedia.org/wiki/Basílica_del_Voto_Nacional"
+  - "https://de.wikipedia.org/wiki/Basílica_del_Voto_Nacional"
+  - "https://fr.wikipedia.org/wiki/Basilique_du_Vœu_national_de_Quito"
+  - "https://pt.wikipedia.org/wiki/Basílica_del_Voto_Nacional"
+  - "https://es.wikipedia.org/wiki/Centro_histórico_de_Quito"
+  - "https://visitquito.ec/es/travel/cultura/basilica-del-voto-nacional/"
+  - "https://visitquito.ec/churches-of-quito-jewels-of-faith-history-and-art/"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/basilica_voto.htm"
+  - "https://www.expreso.ec/quito/semana-santa-2026-cinco-iglesias-de-quito-que-debes-visitar-y-sus-horarios-278891.html"
+  - "https://en.wikivoyage.org/wiki/Quito"
+unmodelled:
+  - fact: "four men of the republic are buried in it: Antonio Flores Jijón, Andrés F. Córdova, Mariano Suárez Veintimilla and Camilo Ponce Enríquez"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "the chapel of the Oblates' convent beside the Basílica del Voto Nacional in Quito, which keeps the hearts of President García Moreno and of Archbishop Checa y Barba, is private and shown only to some special tours"
+    class: part-state
+    missing: "the access of one part of a place"
+notes: |
+  The neo-Gothic church on the slope of San Juan, raised to keep the memory of Ecuador's consecration to the Sacred Heart. Father
+  Julio Matovelle proposed it in 1883; decrees followed on 23 July 1883 and 5 March 1884, and his Oblates took the work over in
+  1901. Givers of stone or money had their names carved in it.
+  It is used and consecrated, and not complete: the Spanish article says that decorative details are still missing and that the 24
+  votive chapels, one for a province each, are still to get their altar, flag and shield. A popular belief has the world, or
+  Ecuador's freedom, end on the day it is finished. In place of gargoyles it has animals of Ecuador, caimans, Galápagos tortoises
+  and pumas among them (the tourist office).
+  The height of the two towers is disputed: 83 m by the Spanish article, which names analyses for it and calls a hoax that this was
+  the tallest church of Spanish America until 2017; 83 m by the English one too, 115 m by the tourist office and the German and the
+  French article. The central nave is 140 m long, 35 m wide and 30 m high. The model was Notre-Dame of Paris by the Spanish and
+  the French article, Bourges by the English and the German one. The crypt is the National Pantheon of heads of state.
+  John Paul II blessed it on 30 January 1985 (the article on the old town writes 18 January). The German article dates its rank of
+  a minor basilica to 1991. Inside is the first picture of the Sacred Heart painted for the consecration, by Rafael Salas (Centro
+  Virtual Cervantes). The chapel of the convent beside it, closed but for some special tours, keeps the hearts of President García
+  Moreno and of Archbishop Checa y Barba in two glass urns (the Spanish article). The tourist office asks visitors not to tour a
+  church during Mass. Climbing the towers has a file of its own.

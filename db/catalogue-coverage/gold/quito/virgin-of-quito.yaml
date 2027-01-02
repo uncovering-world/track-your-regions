@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: null
+ids: {wikidata: Q6163426}
+statements:
+  name: Virgin of Quito
+  alias: [Virgen de Quito, Virgen de Legarda, Legarda's Virgin, Virgen del Apocalipsis, Winged Virgin of Quito, Dancing Madonna]
+  made: {from: "1732", until: "1734-12-07", source: "https://es.wikipedia.org/wiki/Virgen_de_Quito", note: "ordered in 1732; the day it was finished is written on a stub of its hands"}
+  maker: {value: Bernardo de Legarda, role: artist, source: "https://en.wikipedia.org/wiki/Virgin_of_Quito", note: "signed"}
+  held_at: {value: san-francisco, source: "https://en.wikipedia.org/wiki/Virgin_of_Quito", note: "in the middle niche of the high altar"}
+  depicts:
+    - {value: Q185606, source: "https://en.wikipedia.org/wiki/Virgin_of_Quito", note: "the Immaculate Conception, as it was ordered"}
+    - {value: Q1153101, source: "https://en.wikipedia.org/wiki/Virgin_of_Quito", note: "the Woman of the Apocalypse"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Virgin_of_Quito"
+  picture: "Virgin of Quito.jpg"
+  work_type: sculpture
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Virgin_of_Quito"
+  - "https://es.wikipedia.org/wiki/Virgen_de_Quito"
+  - "https://fr.wikipedia.org/wiki/Vierge_de_Quito"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_francisco.htm"
+unmodelled: []
+notes: |
+  The painted wooden Virgin of the Franciscans, winged and seeming to dance, who holds a serpent on a silver chain under her feet. It
+  is the best known carving of the School of Quito and has been copied countless times; the giant copy on El Panecillo has a file
+  of its own. Legarda made a larger one himself for Popayán in Colombia.
+  It was meant for a side chapel, and the friars moved it to the high altar at once. It is 120 cm high by the English article and
+  30 cm by the Spanish and the French.
+  Wikidata gives 1233 for its making, which is an error.

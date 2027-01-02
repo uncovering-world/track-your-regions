@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-gangotena
+ids: {wikidata: Q111415024}
+statements:
+  name: Casa Gangotena
+  alias: [Palacio Gangotena, Hotel Casa Gangotena, Hotel Boutique Casa Gangotena]
+  shape: point
+  location: {lat: -0.22112, lon: -78.51538}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://es.wikipedia.org/wiki/Palacio_Gangotena"}
+  stood:
+    - {until: "1914", reason: destroyed, source: "https://es.wikipedia.org/wiki/Palacio_Gangotena", note: "the old mansion, whose story is said to begin in the 17th century and which was the Gangotenas' from about the 18th; no page read says when it was built. A fire razed much of it, the hotel says"}
+    - {from: "1924", source: "https://www.casagangotena.com/our-hotel/"}
+  construction:
+    - {from: "1880", source: "https://es.wikipedia.org/wiki/Palacio_Gangotena", note: "the old mansion rebuilt to be more comfortable"}
+    - {from: "1918", until: "1924", source: "https://es.wikipedia.org/wiki/Palacio_Gangotena", note: "the new house, ordered in 1918; the hotel gives 1924 for the rebuilding"}
+  maker:
+    - {value: Antonino Russo, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_Gangotena"}
+    - {value: Paolo Russo, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_Gangotena"}
+  use:
+    - {value: residence, until: "1997", source: "https://es.wikipedia.org/wiki/Palacio_Gangotena", note: "of the Gangotena family; the hotel has them sell it in the middle of the 2000s"}
+    - {value: hotel, from: "2011", source: "https://es.wikipedia.org/wiki/Palacio_Gangotena"}
+  access: {value: open, source: "https://visitquito.ec/casa-gangotena-in-the-eyes-of-francisco-baca-from-historic-palace-to-icon-of-hospitality/", note: "a working hotel of 31 rooms; its restaurant daily 7:00 to 22:00 (the tourist office's page, changed in August 2026)"}
+  address: {value: "Bolívar Oe6-41 y Cuenca, Quito", source: "https://visitquito.ec/travel/hotels/casa-gangotena/"}
+  visible: something
+  website: "https://www.casagangotena.com/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Palacio_Gangotena"
+  picture: "Palacio Gangotena, Quito, Ecuador, 2015-07-22, DD 156.JPG"
+kinds:
+  historic-hotels: {}
+  palaces-and-residences: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Palacio_Gangotena"
+  - "https://www.casagangotena.com/our-hotel/"
+  - "https://www.casagangotena.com/why-casa-gangotena/"
+  - "https://visitquito.ec/travel/hotels/casa-gangotena/"
+  - "https://visitquito.ec/casa-gangotena-in-the-eyes-of-francisco-baca-from-historic-palace-to-icon-of-hospitality/"
+unmodelled:
+  - fact: "several presidents of Ecuador lived in the house, among them Camilo Ponce Enríquez, husband of its heiress Dolores Gangotena"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A mansion of three floors round three sides of a court, on a corner of Plaza de San Francisco; its manner mixes neoclassical,
+  neo-Renaissance and Art Deco. It has a terrace on the third floor that looks over the square.
+  The hotel belongs to the travel firm Metropolitan Touring and holds one Michelin Key of 2025. The architect Pedro Jaramillo led
+  the works that made a hotel of it and kept its inlaid floors and plasterwork.

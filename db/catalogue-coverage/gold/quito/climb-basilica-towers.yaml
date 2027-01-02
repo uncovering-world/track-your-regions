@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: climb-basilica-towers
+ids: {}
+statements:
+  name: Climbing the towers of the Basílica del Voto Nacional
+  shape: none
+  placed_in: {value: Ecuador > Pichincha > Quito, source: judgement, note: "the basilica's"}
+  held_at: basilica-del-voto-nacional
+  access: {value: open, source: "https://visitquito.ec/es/travel/cultura/basilica-del-voto-nacional/", note: "daily 9:00 to 16:30; 2 dollars (USD) for foreigners and 1 for nationals, grown-ups and children alike, under 5 free, apart from the church's ticket; the tourist office's page of August 2025, which its article of 1 December 2025 repeats for the hours"}
+  picture: "Basílica del Voto Nacional - catwalk.jpeg"
+kinds:
+  on-site-activities: {}
+sources:
+  - "https://visitquito.ec/es/travel/cultura/basilica-del-voto-nacional/"
+  - "https://visitquito.ec/churches-of-quito-jewels-of-faith-history-and-art/"
+  - "https://es.wikipedia.org/wiki/Basílica_del_Voto_Nacional"
+  - "https://en.wikivoyage.org/wiki/Quito"
+unmodelled: []
+notes: |
+  The way up inside the basilica, without a guide: a lift as far as the third level and a narrow stair from there (the Spanish
+  article), to the roofs and the view over the old town. Shops and a café stand on the levels between. The tourist office advises
+  it only to those at ease with heights.
+  Wikivoyage's entry, edited on 20 October 2026, has 4 dollars for the towers and 2 for the church, and the hours 9:00 to 17:00.

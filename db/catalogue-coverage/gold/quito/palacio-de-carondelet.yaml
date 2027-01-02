@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palacio-de-carondelet
+ids: {wikidata: Q3288157}
+statements:
+  name: Palacio de Carondelet
+  alias: [Carondelet Palace, Presidential Palace, Palacio de Gobierno, Palacio Real de Quito]
+  shape: point
+  location: {lat: -0.21972, lon: -78.5125}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://es.wikipedia.org/wiki/Palacio_de_Carondelet", note: "on the west side of Plaza Grande"}
+  stood: {from: "161X", source: "https://es.wikipedia.org/wiki/Palacio_de_Carondelet", note: "about 1611 the crown bought the house of Diego Suárez de Figueroa here; a plaque in its porch has the royal court installed in 1612. The infobox writes 1563"}
+  construction:
+    - {from: "1627~", source: "https://es.wikipedia.org/wiki/Palacio_de_Carondelet", note: "the neighbouring houses bought after the earthquake of 1627 and built anew in stone, brick and lime"}
+    - {from: "1801", source: "https://es.wikipedia.org/wiki/Palacio_de_Carondelet", note: "the works Baron de Carondelet ordered, with the colonnade of the façade"}
+    - {from: "1841", source: "https://es.wikipedia.org/wiki/Palacio_de_Carondelet", note: "remodelled in the neoclassical manner for President Juan José Flores"}
+    - {from: "1866~", source: "https://es.wikipedia.org/wiki/Palacio_de_Carondelet", note: "a wing at the back for the chambers of parliament"}
+    - {from: "1956", until: "1960", source: "https://es.wikipedia.org/wiki/Palacio_de_Carondelet", note: "all but the façade pulled down and a building of reinforced concrete put up behind it, with a third floor for the president's home; the columns of brick changed for stone"}
+  maker:
+    - {value: Antonio García, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_de_Carondelet", note: "the Spaniard engaged in 1801"}
+    - {value: Teodoro Lavezzari, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_de_Carondelet", note: "the remodelling of 1841"}
+  use:
+    - {value: seat of government, from: "1612~", source: "https://es.wikipedia.org/wiki/Palacio_de_Carondelet", note: "of the Spanish royal court, of the South Department of Gran Colombia from 1822 and of the presidents of Ecuador from 1830"}
+    - {value: parliament, from: "1866", until: "1956", source: "https://es.wikipedia.org/wiki/Palacio_de_Carondelet"}
+    - {value: museum, source: "https://www.gob.ec/pr/tramites/ingreso-museos-presidencia-republica-0", note: "opened under Rafael Correa, president from 2007 to 2017, closed under Lenín Moreno by the English article, and shown again by the presidency's page of January 2026; the tourist office counts the guided tours from 2017"}
+  access: {value: none, source: "https://visitquito.ec/historical-sites-of-quito/", note: "the guided visits are \"currently suspended for safety reasons\" (the tourist office's page, changed on 28 December 2026). The presidency's page of 7 January 2026 had them free, Monday to Friday 9:00 to 16:00, with a turn asked for beforehand and an identity card or passport left at the door. The palace is seen from the square"}
+  closure: {source: "https://visitquito.ec/historical-sites-of-quito/", note: "the visits; no page read gives the day they stopped or the day they are to begin again"}
+  address: {value: "García Moreno N10-43 entre Chile y Espejo, Quito", source: "https://www.gob.ec/pr/tramites/ingreso-museos-presidencia-republica-0"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Palacio_de_Carondelet"
+  picture: "Carondelet - Quito.JPG"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Palacio_de_Carondelet"
+  - "https://es.wikipedia.org/wiki/Palacio_de_Carondelet"
+  - "https://fr.wikipedia.org/wiki/Palais_Carondelet"
+  - "https://it.wikipedia.org/wiki/Palazzo_di_Carondelet"
+  - "https://pt.wikipedia.org/wiki/Palácio_de_Carondelet"
+  - "https://es.wikipedia.org/wiki/Plaza_de_la_Independencia_(Quito)"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/palacio_presidencial.htm"
+  - "https://www.gob.ec/pr/tramites/ingreso-museos-presidencia-republica-0"
+  - "https://primicias.ec/politica/respira-aire-libertad-dice-reelecto-presidente-daniel-noboa-simpatizantes-94083"
+  - "https://www.expreso.ec/quito/relevo-publico-reactivacion-134087.html"
+  - "https://www.expreso.ec/actualidad/vuelven-lunes-granaderos-tarqui-112551.html"
+  - "https://www.expreso.ec/quito/carondelet-cambia-cerco-seguridad-quito-vidrio-geranios-reemplazan-parte-vallas-297226.html"
+  - "https://visitquito.ec/historical-sites-of-quito/"
+unmodelled:
+  - fact: "President Gabriel García Moreno was struck down in its porch on 6 August 1875, and Antonio Flores Jijón was born in it"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The seat of Ecuador's government and the president's official residence, with a colonnade of twenty Doric columns over the west
+  side of Plaza Grande. Tradition has Bolívar name it after the baron whose façade he admired. In the stair hall is a mural of 1957
+  by Oswaldo Guayasamín on the finding of the Amazon. The act of independence of 10 August 1809 was signed in its rooms, and the
+  surrender of the Spanish army on 25 May 1822.
+  The changing of the guard by the Granaderos de Tarqui was made public under Rafael Correa, stopped after the protests of 2019 and
+  in the pandemic, and was taken up again on 23 August 2022. A newspaper of 15 April 2025 speaks of it as held on Mondays. Whether
+  it is still held with the public in January 2027 is not known.
+  The palace is fenced. By a newspaper of 27 September 2026 a part of the metal fence had been changed for glass and geraniums,
+  and eight shops under its arches had stopped working.
+  The Portuguese article writes of it as the former seat, since the government was moved to Guayaquil in October 2019; the
+  presidency's page of January 2026 has the seat of the national government here.
+  The point is right for the palace, 61 m north-west of the monument in the middle of the square; Wikidata gives the same one for
+  the square and for the Archbishop's Palace.

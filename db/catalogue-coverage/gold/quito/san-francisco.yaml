@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: san-francisco
+ids: {wikidata: [Q5116751, Q23816850]}
+statements:
+  name: Church and Convent of San Francisco
+  alias: [Basilica and Convent of San Francisco, Iglesia y Convento de San Francisco, Basílica de San Francisco, Museo Fray Pedro Gocial]
+  shape: point
+  location: {lat: -0.22028, lon: -78.51556}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://de.wikipedia.org/wiki/Basilika_San_Francisco_(Quito)", note: "part of the old town listed as World Heritage"}
+  founded: {from: "1535-01-25", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_(Quito)", note: "church and convent, under the title of San Pablo Apóstol"}
+  construction:
+    - {from: "1550", until: "1680~", source: "https://en.wikipedia.org/wiki/Basilica_and_Convent_of_San_Francisco,_Quito", note: "the present building; officially inaugurated in 1705 by the Spanish article. Centro Virtual Cervantes lets the work begin in 1573"}
+    - {from: "1551", until: "1575", source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_francisco.htm", note: "the church, its façade and the atrium"}
+    - {from: "1573", until: "1581", source: "https://en.wikipedia.org/wiki/Basilica_and_Convent_of_San_Francisco,_Quito", note: "the main cloister; Centro Virtual Cervantes gives it to Father Francisco Benítez and the first years of the 17th century"}
+    - {from: "1581", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_(Quito)", note: "the Cantuña chapel, begun by the brotherhood of the Veracruz de Naturales, Indian sculptors and painters"}
+    - {from: "1659~", source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_francisco.htm", note: "the Villacís chapel; the friars ceded its ground to Francisco de Villacís in November 1659"}
+    - {from: "1770", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_(Quito)", note: "the baroque coffered ceiling of the central nave, in place of the Mudéjar one"}
+  stood: {from: "1537~", source: "https://en.wikipedia.org/wiki/Basilica_and_Convent_of_San_Francisco,_Quito", note: "from the first, temporary church, which stayed until the present one was begun in 1550"}
+  maker:
+    - {value: Jodoco Ricke, role: architect, source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_francisco.htm", note: "the Flemish friar who directed the work and raised the atrium; whether the plans were his is not settled"}
+    - {value: Pedro Gosseal, role: architect, attributed: true, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_(Quito)", note: "some hold that he and Ricke did the whole work; the more accepted view has the plans sent from Spain"}
+    - {value: Jorge de la Cruz Mitima, role: builder, source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_francisco.htm"}
+    - {value: Francisco Morocho, role: builder, source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_francisco.htm", note: "the son of Jorge de la Cruz; Francisco de la Cruz in the infobox of the Spanish article"}
+    - {value: Germán de Alemán, role: builder, source: "https://en.wikipedia.org/wiki/Basilica_and_Convent_of_San_Francisco,_Quito", note: "named with the two before him in a paper of 1632, on the work under Ricke"}
+    - {value: Francisco Benítez, role: architect, source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_francisco.htm", note: "the friar who went on with the convent after Ricke"}
+    - {value: Antonio Rodríguez, role: architect, source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_(Quito)", note: "a friar of Quito of the middle of the 17th century; a large part of the convent and the Villacís chapel"}
+  use:
+    - {value: church, from: "1537~", source: "https://en.wikipedia.org/wiki/Basilica_and_Convent_of_San_Francisco,_Quito"}
+    - {value: monastery, from: "1535", source: "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_(Quito)", note: "of the Franciscans"}
+    - {value: museum, source: "https://visitquito.ec/es/travel/cultura/convento-de-san-francisco/", note: "the Museo Fray Pedro Gocial, in the convent; set up between 1895 and 1960 by the Spanish article, and no page read gives the year"}
+  access: {value: open, source: "https://museosquito.gob.ec/espacios/museo-franciscano-fray-pedro-gocial/", note: "the convent's museum daily 9:00 to 17:00; Ecuadorians 4 dollars (USD), students and the old 2, children 1, foreigners 6 (the museums' network, page changed in December 2026); its visit takes in the choir of the church, the bell towers and the convent's old brewery. The church 7:00 to 18:00 by a newspaper of 21 March 2026. The tourist office's page of August 2025 had 3 dollars, and the towers only when booked ahead. No page read tells how to dress"}
+  address: {value: "Calle Cuenca 477 y Sucre, Quito", source: "https://visitquito.ec/es/travel/cultura/convento-de-san-francisco/", note: "the museum's"}
+  dedicated_to: {value: Q676555, source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_francisco.htm", note: "Francis of Assisi"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Basilica_and_Convent_of_San_Francisco,_Quito"
+  picture: "Iglesia de San Francisco, Quito, Ecuador, 2015-07-22, DD 154.JPG"
+kinds:
+  places-of-worship: {type: church}
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Basilica_and_Convent_of_San_Francisco,_Quito"
+  - "https://es.wikipedia.org/wiki/Iglesia_de_San_Francisco_(Quito)"
+  - "https://de.wikipedia.org/wiki/Basilika_San_Francisco_(Quito)"
+  - "https://it.wikipedia.org/wiki/Chiesa_di_San_Francesco_(Quito)"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_francisco.htm"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/museo_francisco.htm"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/capilla_cantuna.htm"
+  - "https://visitquito.ec/es/travel/cultura/convento-de-san-francisco/"
+  - "https://www.expreso.ec/quito/cinco-paradas-imperdibles-centro-historico-quito-enamorarte-dia-245161.html"
+  - "https://www.expreso.ec/quito/semana-santa-2026-cinco-iglesias-de-quito-que-debes-visitar-y-sus-horarios-278891.html"
+  - "https://museosquito.gob.ec/espacios/museo-franciscano-fray-pedro-gocial/"
+unmodelled:
+  - fact: "Francisco Cantuña, after whom the Cantuña chapel beside the church of San Francisco in Quito is called, and his heirs are buried in the convent, under a stone of 1669"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The Franciscans' church, convent and museum on the west side of the square of the name. The Spanish article counts thirteen
+  cloisters and three churches on three and a half hectares; a newspaper of June 2025 more than 3,500 works of religious art.
+  Q23816850 is the convent's museum, in the same house.
+  The earthquake of 1755 brought down part of the Mudéjar ceiling of the nave; that of the crossing and the choir is of the 16th
+  century. Both towers lost a storey in the earthquake of 1868. The church was restored from 1983 to 1990 and from 2000 to 2010.
+  On the high altar stands the winged Virgin of Quito by Bernardo de Legarda, of 1734, the model of the statue on El Panecillo;
+  above it a Baptism of Christ by Diego de Robles. Centro Virtual Cervantes names the choir's carved saints as Benítez's work,
+  and in the Cantuña chapel statues by Padre Carlos and Caspicara.
+  The legend has the Indian Cantuña sell his soul to the devil to have the work done in time, and save it by one stone left out.
+  Paul VI made it a minor basilica in 1965 (the German article); John Paul II came in 1985 and Francis in 2015.
+  The museum's own site, museofraypedrogocial.com, which the tourist office names, did not answer in January 2027.

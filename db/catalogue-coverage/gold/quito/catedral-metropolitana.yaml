@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: catedral-metropolitana
+ids: {wikidata: Q5758380}
+statements:
+  name: Metropolitan Cathedral of Quito
+  alias: [Quito Metropolitan Cathedral, Catedral Metropolitana de Quito, Catedral Primada de Ecuador]
+  shape: point
+  location: {value: {lat: -0.22051, lon: -78.51249}, source: "https://www.openstreetmap.org/way/253234080"}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Quito", note: "the whole south side of Plaza Grande"}
+  stood: {from: "1534", source: "https://en.wikipedia.org/wiki/Quito_Metropolitan_Cathedral", note: "the first, temporary church of adobe, wood and thatch, raised in the year the town was founded; the stone church was consecrated in 1572. The Spanish article dates the first church too between 1562 and 1565"}
+  construction:
+    - {from: "1562", until: "1572", source: "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Quito", note: "the stone church, from its foundations; most of it built by 1565. The English article has the work begin in 1535"}
+    - {from: "1660~", source: "https://en.wikipedia.org/wiki/Quito_Metropolitan_Cathedral", note: "rebuilt after the eruption of Pichincha in 1660: lengthened to the west, with a side door to the square and a larger sacristy"}
+    - {from: "1797~", until: "1807", source: "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Quito", note: "after the earthquake of 1797: the present high altar, the atrium, its parapet and round stair, and the Arch of Carondelet, dated 1807"}
+    - {from: "1930", source: "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Quito", note: "the bell tower finished anew, with its helmet-shaped top"}
+  maker:
+    - {value: Antonio García, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Quito", note: "the Spanish engineer of the Arch of Carondelet and the atrium; both articles give the same name for the architect of the first church"}
+    - {value: Pedro Brüning, role: architect, source: "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Quito", note: "the tower; a German priest, whom the page writes Pedro Bruning"}
+    - {value: Manuel de Samaniego, role: artist, source: "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Quito", note: "the Assumption of the high altar, and with Bernardo Rodríguez the paintings over the arches of the nave"}
+    - {value: Bernardo Rodríguez, role: artist, source: "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Quito"}
+    - {value: Caspicara, role: artist, source: "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Quito", note: "Manuel Chili; sculptures of the high altar"}
+  use: {value: cathedral, from: "1545", source: "https://en.wikipedia.org/wiki/Quito_Metropolitan_Cathedral", note: "of the diocese of Quito, an archdiocese since 1848; since 1995 the primatial cathedral of Ecuador"}
+  access: {value: open, source: "https://visitquito.ec/es/travel/cultura/catedral-metropolitana-de-quito/", note: "10:00 to 16:00; nationals 2 dollars (USD), foreigners 4, children, students and the old 1 (the tourist office's page of August 2025); a newspaper of 21 March 2026 gives 9:00 to 17:00. By a newspaper of 27 June 2025 the domes are 2 dollars, the museum 3 and the full round 4, daily 9:00 to 17:00. No page read tells how to dress"}
+  address: {value: "García Moreno y Espejo, Quito", source: "https://visitquito.ec/es/travel/cultura/catedral-metropolitana-de-quito/"}
+  dedicated_to: {value: Q162691, source: "https://it.wikipedia.org/wiki/Cattedrale_dell'Assunzione_di_Maria_Vergine_(Quito)", note: "the Assumption of Mary"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Quito_Metropolitan_Cathedral"
+  picture: "Metropolitan Cathedral of Quito.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://en.wikipedia.org/wiki/Quito_Metropolitan_Cathedral"
+  - "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Quito"
+  - "https://it.wikipedia.org/wiki/Cattedrale_dell'Assunzione_di_Maria_Vergine_(Quito)"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/catedral.htm"
+  - "https://visitquito.ec/es/travel/cultura/catedral-metropolitana-de-quito/"
+  - "https://www.expreso.ec/quito/quito-alturas-guia-visitar-cupulas-centro-historico-247845.html"
+  - "https://www.expreso.ec/quito/semana-santa-2026-cinco-iglesias-de-quito-que-debes-visitar-y-sus-horarios-278891.html"
+  - "https://www.openstreetmap.org/way/253234080"
+unmodelled:
+  - fact: "President Gabriel García Moreno died at one of its altars on 6 August 1875, and Archbishop José Ignacio Checa y Barba was poisoned at mass in it on 30 March 1877"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Antonio José de Sucre is buried in a chapel of its own in it, and with him Baron de Carondelet, Carlos de Montúfar, Archbishop Federico González Suárez and the presidents Juan José Flores, Ignacio de Veintimilla and, since 6 August 1975, Gabriel García Moreno, brought from the convent of Santa Catalina"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The cathedral stands with its side to the square: a ravine kept the builders from turning its front that way, and the front with the
+  bell tower looks on García Moreno street. The nave has a coffered ceiling of cedar in the Mudéjar manner,
+  today a copy of the middle of the 20th century.
+  The earthquake of 1755 did little harm; that of 1868 threw down the bell tower; the English article
+  has it harmed in 1858 and 1859. Smaller repairs followed in 1992, 1997 and 1999.
+  On the Wednesday of Holy Week the archbishop holds the Arrastre de Caudas, a rite of black trains and a banner, which the English
+  article says lives on only here.
+  Inside are the Denial of St Peter by Padre Carlos and the Shroud by Caspicara. An iron cock on one of the domes has its own
+  legends.
+  The point of the item and of every article lies 233 m west of the monument in the middle of the square, off the church, whose
+  long side borders the square; no page gives a better one, so the point is the map's.
+  The address the tourist office gives for its site, catedraldequito.org, has lapsed.

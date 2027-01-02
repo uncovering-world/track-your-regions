@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-de-sucre
+ids: {wikidata: Q18416972}
+statements:
+  name: Sucre House Museum
+  alias: [Museo Casa de Sucre, Casa de Sucre, Casa Azul, Mansión Carcelén, Museo de la Defensa Casa de Sucre]
+  shape: point
+  location: {lat: -0.22167, lon: -78.5131}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://es.wikipedia.org/wiki/Museo_Casa_de_Sucre"}
+  stood: true
+  founded: {from: "1977-05-24", source: "https://es.wikipedia.org/wiki/Museo_Casa_de_Sucre", note: "the museum"}
+  use:
+    - {value: dwelling, until: "1970", source: "https://es.wikipedia.org/wiki/Museo_Casa_de_Sucre", note: "of the Carcelén family and later owners, until the state bought it"}
+    - {value: museum, from: "1977-05-24", source: "https://es.wikipedia.org/wiki/Museo_Casa_de_Sucre", note: "of the Ministry of Defence; opened anew on 24 May 2008 after further works"}
+  access: {value: open, source: "https://museosquito.gob.ec/espacios/museo-casa-de-sucre/", note: "Tuesday to Sunday and holidays 9:00 to 16:00, with a tour every hour; free (the museums' network, page changed in December 2026)"}
+  season_rule: {value: "Closed on Mondays", source: "https://museosquito.gob.ec/espacios/museo-casa-de-sucre/"}
+  address: {value: "Venezuela N2-67 y Sucre, Quito", source: "https://museosquito.gob.ec/espacios/museo-casa-de-sucre/"}
+  commemorates: {value: Q189779, source: "https://en.wikipedia.org/wiki/Museum_House_of_Sucre", note: "Antonio José de Sucre, and his wife Mariana Carcelén"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Museum_House_of_Sucre"
+  picture: "Museo Casa de Sucre, Quito 01.jpg"
+kinds:
+  historic-houses: {}
+  history-museums: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://en.wikipedia.org/wiki/Museum_House_of_Sucre"
+  - "https://es.wikipedia.org/wiki/Museo_Casa_de_Sucre"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/museo_sucre.htm"
+  - "https://visitquito.ec/es/travel/cultura/museo-de-la-defensa-casa-de-sucre/"
+  - "https://museosquito.gob.ec/espacios/museo-casa-de-sucre/"
+unmodelled:
+  - fact: "the home of Marshal Antonio José de Sucre, who bought this corner of his wife's family mansion in 1828 and was murdered on 4 June 1830 on his way back to Quito"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The house of the man who won the battle of Pichincha, shown as a family of his day lived in it: the shop on the corner, the harness
+  room, the salon, the oratory, the dining room and his study, round a court with a fountain of four stone toads. The furniture
+  is partly original.
+  It was a part of the mansion that a Sebastián Pérez de Ubillús owned in 1714; no page read says when that was built, hence
+  `stood: true`.
+  Sucre sent orders for its changes by letter. The blue he chose for the mouldings gave it the name Casa Azul. From 1972 the
+  architect Andrés Peñaherrera restored it after those letters.
+  Sucre's small daughter Teresa fell to her death from the upper floor in 1831.
+  The site the tourist office names, museosdefensa.gob.ec, was not to be found in January 2027.
