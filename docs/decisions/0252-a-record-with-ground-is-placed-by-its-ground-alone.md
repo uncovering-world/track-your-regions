@@ -1,7 +1,7 @@
 # ADR-0252: A record with ground is placed by its ground alone, and no source's country places, asks about or checks it
 
 **Date:** 2026-12-12
-**Status:** Accepted
+**Status:** Accepted — decision 3 narrowed by [ADR-0361](0361-countries-and-counted-regions-are-read-from-one-release-assembled-of-both-sets.md): a place's country is read from the political territories its ground lies in
 **Issue:** [#2973](https://github.com/uncovering-world/track-your-regions/issues/2973), queue #2458
 **Supersedes:** [ADR-0251](0251-a-point-only-place-is-in-every-country-its-sources-agree-on-and-a-minority-share-is-held-to-its-sources.md)
 **Narrows:** [ADR-0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md)
