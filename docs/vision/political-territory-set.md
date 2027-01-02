@@ -45,8 +45,14 @@ its land a state of its own counts as a state here.
 - "Colonial" and "disputed" do not say whose the land is. "Occupied" says only that the other side has no right to it. It counts for a
   state whose own law, official map or statement shows the land as its own, or as what should by right become its own.
 - A law or a map counts for the year in which it was issued. A later statement that upholds it counts for its own year.
-- An act in force that gives the land up ends the claim made before it, not one made later. Only the years after the act count then. Spain
-  gave Gibraltar up by a treaty of 1713 and today demands it back as of right, so it claims it.
+- Two things end a claim at once. One is an act in force that gives the land up. The other is an official word, without a condition, that the land
+  is not the state's own, is the other side's, or that the claim is given up. It has to come from the head of state, the head of government
+  or the foreign minister in office, or stand in a text their government or foreign ministry issued. Armenia's prime minister said in 2026
+  that it had recognised Karabakh as part of Azerbaijan, so Armenia does not claim it.
+- Either ends the claim made before it, not one made later. Only the years after it count then. Spain gave Gibraltar up by a treaty of 1713
+  and today demands it back as of right, so it claims it.
+- Silence, a map or a school book without the land, and a treaty not yet in force do not end a claim. One that is not repeated lapses by
+  itself when fewer than two of the last ten years have it.
 
 **An expected place** is one the survey lists name and the catalogue does not hold yet
 ([`catalogue-coverage.md`](../tech/catalogue-coverage.md)). The lists cover few localities, so a land without one may simply not have been
