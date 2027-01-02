@@ -7426,7 +7426,9 @@ house's own name would be cheaper to ask about and loses 4 of the 28 homes, Will
 **Which places enter** (`chooseHomes` in `choice.ts`). A listed person, by their statement or by the
 article, is enough. Anybody else is only at a house three or more Wikipedias write about and that
 draws a traveller for one of them (below), as Bulgakov's flat in Moscow. Where a listed person is among them, the house is named for the listed alone: Sabarmati
-Ashram is Gandhi's, though his family lived there too. A tomb is no such place. The membership keeps the
+Ashram is Gandhi's, though his family lived there too. That holds where the article or a statement names the listed person. One whom
+only their biography brings there joins the others and takes nobody off who draws a traveller: Ivana Trump worked at Trump Tower, and it
+stays Donald Trump's. A tomb is no such place. The membership keeps the
 code `famous-life` with the people and their list, `none` where nobody is on one, and only `world` gives the
 badge. A held house whose article went unread is left as it is, and a new one waits for the next run, as a
 marker does; the closing line counts both and says why.
@@ -7499,7 +7501,9 @@ traveller would come, for them or for something else. The house stays, for every
 both at a probability of 0.5 or more (`DRAWS_AT`, laid over the kept answers). Kelmscott Manor stays for William Morris; Woburn
 Abbey does not for the present Duke of Bedford. Where an answer that could keep the house did not come, a new one waits and a
 held one stands. A person a list named when their answer was kept, and none names now, is asked again. The closing line says
-how many houses were left out so.
+how many houses were left out so. Beside a listed person whom only their biography brings, each of the others has to draw a
+traveller by themselves, so Donald Trump stays at Trump Tower beside Ivana, and an owner nobody would come for does not. Where one of
+these answers did not come, a held house stands, and a new one enters for the listed person alone.
 
 **What they did there** (`readHomeActs`, `services/jev/homeActsQuestion.ts`) is the markers' question asked
 in the same call: the five acts, and the first and last year among those the text
