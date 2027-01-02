@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q2022067}
+statements:
+  name: Kotelnicheskaya Embankment Building
+  alias: [Жилой дом на Котельнической набережной, Высотка на Котельнической]
+  shape: point
+  location: {lat: 55.7471, lon: 37.64288}
+  placed_in: Russia > Moscow
+  part_of: {value: seven-sisters, role: member, source: "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)"}
+  stood: {from: "1940", source: "https://en.wikipedia.org/wiki/Kotelnicheskaya_Embankment_Building", note: "the wing along the Moskva, the first part of the house, by the same architects; the tower and the second wing were added to it by 1952"}
+  construction:
+    - {from: "1938", until: "1940", source: "https://ru.wikipedia.org/wiki/Жилой_дом_на_Котельнической_набережной", note: "the wing along Kotelnicheskaya embankment, the first part of a plan for a tower that the war put off"}
+    - {from: "1948", until: "1952", source: "https://ru.wikipedia.org/wiki/Жилой_дом_на_Котельнической_набережной", note: "the tower and the wing along the Yauza; the stone was laid on 7 September 1947. The wing of 1940 was faced anew to match and got its turrets, by the English article"}
+  maker:
+    - {value: Dmitry Chechulin, role: architect, source: "https://ru.wikipedia.org/wiki/Жилой_дом_на_Котельнической_набережной", note: "both the wing of 1940 and the tower"}
+    - {value: Andrei Rostkovsky, role: architect, source: "https://ru.wikipedia.org/wiki/Жилой_дом_на_Котельнической_набережной", note: "both the wing of 1940 and the tower"}
+    - {value: Lev Gokhman, role: designer, source: "https://ru.wikipedia.org/wiki/Гохман,_Лев_Михайлович", note: "the chief engineer, who got a Stalin Prize in 1951 for the frame"}
+  use:
+    - {value: dwelling, from: "1940", source: "https://en.wikipedia.org/wiki/Kotelnicheskaya_Embankment_Building", note: "the older wing, made into shared flats by the end of the war; people moved into the new parts from 1953, by the Russian article"}
+    - {value: museum, from: "2004-12-17", source: "https://ru.wikipedia.org/wiki/Уланова,_Галина_Сергеевна", note: "the flat of the ballerina Galina Ulanova, a branch of the Bakhrushin Theatre Museum; shut for works since 2021"}
+    - {value: cinema, from: "195X", source: "https://ru.wikipedia.org/wiki/Жилой_дом_на_Котельнической_набережной", note: "the Znamya from the middle of the 1950s; since 18 March 1966 the Illusion, which shows the films of the state archive Gosfilmofond (https://illusion-cinema.ru/about/). Shut for a repair some months after a fire of 2011, until 2014 (https://msk1.ru/text/gorod/2025/10/12/76071246/)"}
+  access: {value: restricted, source: "https://illusion-cinema.ru/", note: "people live in it: a traveller sees the outside, and the cinema with a ticket for a film. Its page, read on 2 January 2027, has films in all its four halls that day. In October 2025 a ticket was 400 roubles (RUB) and more, up to 2500 in the two small halls with sofas (https://msk1.ru/text/gorod/2025/10/12/76071246/); children, pupils and students pay less in the big hall from Monday to Thursday before 18:00 (https://illusion-cinema.ru/about/)"}
+  visible: something
+  address: "Kotelnicheskaya naberezhnaya 1/15"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kotelnicheskaya_Embankment_Building"
+  picture: "Skyscraper on Kotelnicheskaya Embankment - 2024-8.jpg"
+kinds:
+  architecture: {}
+  skyscrapers: {type: skyscraper}
+sources:
+  - "https://en.wikipedia.org/wiki/Kotelnicheskaya_Embankment_Building"
+  - "https://ru.wikipedia.org/wiki/Жилой_дом_на_Котельнической_набережной"
+  - "https://fr.wikipedia.org/wiki/Immeuble_d'habitation_de_la_berge_Kotelnitcheskaïa"
+  - "https://ru.wikipedia.org/wiki/Гохман,_Лев_Михайлович"
+  - "https://ru.wikipedia.org/wiki/Ростковский,_Андрей_Константинович"
+  - "https://ru.wikipedia.org/wiki/Уланова,_Галина_Сергеевна"
+  - "https://ru.wikipedia.org/wiki/Музей-квартира_Г._С._Улановой"
+  - "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)"
+  - "https://illusion-cinema.ru/"
+  - "https://illusion-cinema.ru/about/"
+  - "https://www.bakhrushinmuseum.ru/branch/mku/"
+  - "https://www.bakhrushinmuseum.ru/en/branch/mku-en/"
+  - "https://msk1.ru/text/realty/2024/10/24/74251301/"
+  - "https://msk1.ru/text/gorod/2025/10/12/76071246/"
+  - "https://msk1.ru/text/gorod/2026/09/16/76646631/"
+  - "https://www.mos.ru/news/item/23354073/"
+  - "https://www.mos.ru/upload/documents/files/7789/Kotelnicheskayanabd1_15korpBkv79%2814122018%29.pdf"
+unmodelled:
+  - fact: "The ballerina Galina Ulanova lived in the Kotelnicheskaya Embankment Building from October 1952, and from 1986 until her death in 1998 in its flat 185, now her museum"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Three of those who made the Kotelnicheskaya Embankment Building lived in it: its architects Andrei Rostkovsky, from the early 1950s, and Dmitry Chechulin, and its engineer Lev Gokhman, from the 1950s"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Faina Ranevskaya, Nonna Mordyukova, Alexander Tvardovsky, Konstantin Paustovsky, Vasily Aksyonov, Yevgeny Yevtushenko, Andrei Voznesensky, Lyudmila Zykina, Nikita Bogoslovsky, Roman Karmen, Alexander Shirvindt, Yuri Lyubimov and Willi Tokarev lived in the Kotelnicheskaya Embankment Building at different times"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The museum flat of Galina Ulanova in the Kotelnicheskaya Embankment Building has been shut for works since 2021"
+    class: part-state
+    missing: "a closure of one part of a place while the rest is open; closure and access speak of the whole"
+notes: |
+  The Stalin tower where the Yauza runs into the Moskva, 176 m high with 32 floors, closing the view along the river from the Kremlin. It was the
+  tallest building in Europe when it was built, by the English article. The lower five floors are faced with pink granite and the rest with ceramic blocks.
+  The city tells of two stages: a house of nine storeys in 1938-1940, to which the tower and a wing like the first were added in 1948-1952. Most pages date the whole by the tower.
+  The Ministry of Internal Affairs built it with prisoners, by the Russian article: a camp for men and women was set up on the site itself by an order
+  of 22 June 1948 and stayed until 1953, and prisoners of war worked there until the summer of 1951.
+  Many of the flats went to people of that ministry and to nuclear physicists, others to actors, poets and musicians. The flat of Chechulin himself was on the ground floor.
+  The French article has Ulanova there from October 1952, though the Russian one has the first people move into the new parts in 1953.
+  The Russian page of the Bakhrushin Theatre Museum says in January 2027 that the museum flat of Galina Ulanova is shut for works, while its English page still gives hours.
+  The cinema's big hall has 217 seats; its hallway keeps marble columns and chandeliers of Stalin's years. In October 2025 the city's press told of a tender for the design of its restoration.
+  A capital repair of the house began in 2015 and ended in April 2024.
+  It is a listed monument of regional rank, under the years 1948-1952, protected since 23 March 1987.
+  In the film Moscow Does Not Believe in Tears the rooms of the professor's flat are here, while the door is that of the tower on Kudrinskaya square.

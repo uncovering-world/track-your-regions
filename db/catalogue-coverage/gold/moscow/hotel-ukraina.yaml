@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q2570624}
+statements:
+  name: Hotel Ukraina
+  alias: ["Radisson Collection Hotel, Moscow", "Radisson Royal Hotel, Moscow", Гостиница «Украина», "Рэдиссон Коллекшен, Москва", "Рэдиссон Ройал, Москва"]
+  shape: point
+  location: {value: {lat: 55.7514, lon: 37.5654}, source: "https://ru.wikipedia.org/wiki/Украина_(гостиница,_Москва)", note: "the English and the French article have it within some 50 m of this; the point of Wikidata is some 75 m further west"}
+  placed_in: Russia > Moscow
+  part_of: {value: seven-sisters, role: member, source: "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)"}
+  stood: {from: "1957-05-25", source: "https://ru.wikipedia.org/wiki/Украина_(гостиница,_Москва)", note: "the day it opened, the last of the seven"}
+  construction:
+    - {from: "1953", until: "1957", source: "https://ru.wikipedia.org/wiki/Украина_(гостиница,_Москва)", note: "the stone was laid on 7 September 1947, but the works began only in 1953"}
+    - {from: "2007", until: "2010-04", source: "https://ru.wikipedia.org/wiki/Украина_(гостиница,_Москва)", note: "the rooms laid out anew, 505 and 38 flats with a kitchen where there had been 1026 rooms; a three-storey turret of a side wing, which fell on 19 November 2007, was built again"}
+  maker:
+    - {value: Arkady Mordvinov, role: architect, source: "https://ru.wikipedia.org/wiki/Украина_(гостиница,_Москва)"}
+    - {value: Vyacheslav Oltarzhevsky, role: architect, source: "https://ru.wikipedia.org/wiki/Украина_(гостиница,_Москва)", note: "the base on which the towers stand, by the hotel's own page"}
+    - {value: V. G. Kalish, role: architect, source: "https://www.ukraina-hotel.ru/about", note: "the wings with the flats, with Mordvinov"}
+    - {value: Pavel Krasilnikov, role: designer, source: "https://ru.wikipedia.org/wiki/Украина_(гостиница,_Москва)", note: "the chief engineer"}
+    - {value: Nina Dykhovichnaya, role: designer, source: "https://ru.wikipedia.org/wiki/Дыховичная,_Нина_Абрамовна", note: "the structure, as the deputy of Krasilnikov"}
+    - {value: A. Gavrikov, role: artist, source: "https://www.ukraina-hotel.ru/services/culture-and-art", note: "the painted ceiling of the hall, 1957"}
+    - {value: I. Vainman, role: artist, source: "https://www.ukraina-hotel.ru/services/culture-and-art", note: "the same ceiling"}
+    - {value: Ch. Akhmarov, role: artist, source: "https://www.ukraina-hotel.ru/services/culture-and-art", note: "the same ceiling"}
+  use:
+    - {value: hotel, from: "1957-05-25", source: "https://ru.wikipedia.org/wiki/Украина_(гостиница,_Москва)", note: "under the name of Ukraina; Radisson Royal from 28 April 2010, and of the brand Radisson Collection since January 2019 (https://www.ukraina-hotel.ru/about)"}
+    - {value: dwelling, source: "https://ru.wikipedia.org/wiki/Украина_(гостиница,_Москва)", note: "about 250 flats in the two side wings"}
+  closure: {from: "2007", until: "2010-04-28", source: "https://www.ukraina-hotel.ru/about", note: "while the hotel was rebuilt; the page has three years of works and the day of the opening, the English article the year 2007"}
+  access: {value: open, source: "https://www.ukraina-hotel.ru/services/culture-and-art", note: "a working hotel; its page, read on 2 January 2027, says the diorama of Moscow may be seen at any time, and the lobby bar is open round the clock. The flats in the wings are people's homes"}
+  visible: something
+  address: "Kutuzovsky prospekt 2/1"
+  website: "https://www.ukraina-hotel.ru/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Hotel_Ukraina,_Moscow"
+  picture: "Moscow, Hotel Ukraina (30585861673).jpg"
+kinds:
+  architecture: {}
+  skyscrapers: {type: skyscraper}
+  historic-hotels: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Hotel_Ukraina,_Moscow"
+  - "https://ru.wikipedia.org/wiki/Украина_(гостиница,_Москва)"
+  - "https://de.wikipedia.org/wiki/Sieben_Schwestern_(Moskau)"
+  - "https://fr.wikipedia.org/wiki/Hôtel_Ukraine"
+  - "https://ru.wikipedia.org/wiki/Дыховичная,_Нина_Абрамовна"
+  - "https://ru.wikipedia.org/wiki/Сталинские_высотки"
+  - "https://ru.wikipedia.org/wiki/Памятник_Тарасу_Шевченко_(Москва)"
+  - "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)"
+  - "https://www.ukraina-hotel.ru/"
+  - "https://www.ukraina-hotel.ru/about"
+  - "https://www.ukraina-hotel.ru/services/culture-and-art"
+  - "https://www.ukraina-hotel.ru/services/observation-deck"
+  - "https://www.ukraina-hotel.ru/rest/lobby-bar"
+  - "https://www.ukraina-hotel.ru/rest/31-etazh"
+  - "https://www.mos.ru/news/item/147840073/"
+unmodelled:
+  - fact: "The viewing deck on the 33rd floor of the Hotel Ukraina is shut to visitors in January 2027, for technical reasons"
+    class: part-state
+    missing: "a closure of one part of a place while the rest is open; closure and access speak of the whole"
+notes: |
+  The last of the Seven Sisters, 206 m high with its spire of 73 m, in a bend of the Moskva at the start of Kutuzovsky prospekt. The middle part, of 34 floors, is the hotel.
+  It was the tallest hotel in the world from its completion until 1976, by the English article, and the largest in Europe when it opened, by a paper of that year. The French article
+  has it built in 1955 and 198 m high.
+  It was to be called Dorogomilovskaya. Khrushchev had it named after Ukraine, for the 300 years in 1954 of what was called the reunion with Russia.
+  In the hall is a diorama of the middle of Moscow as it was in 1977, at 1:75, in which day turns to night. Yefim Deshalyt's team made it for a show in America, and the hotel bought it in 2007.
+  A feast of work and harvest in Ukraine is painted on the ceiling of the hall, and the hotel counts 1256 paintings and 57 Soviet statues.
+  The view from the 33rd floor was for guests of the hotel and its restaurants in 2019. While it is shut, a restaurant on the 31st floor, open from five in the afternoon, looks over the city.
+  The bronze Taras Shevchenko in the square by the hotel, opened on 10 June 1964, is by Mikhail Gritsyuk, Yuly Sinkevich and Anatoly Fuzhenko.
+  Xi Jinping stayed at the hotel in 2017.
+  It is a listed monument of regional rank since 2005, by its own page; in December 2024 a restoration of the wings with the flats was being designed.
