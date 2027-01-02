@@ -13,7 +13,7 @@ statements:
     - {from: "1924", until: "1925-01-06", source: "https://en.wikipedia.org/wiki/Hotel_Ambos_Mundos_(Havana)", note: "planned with three storeys, raised to five the same year; the last day is that it was declared habitable"}
     - {until: "1930~", source: "https://es.wikipedia.org/wiki/Hotel_Ambos_Mundos_(La_Habana)", note: "a hall on the roof, five years after it was declared habitable"}
   maker: {value: Luis Wise Hernández, role: architect, source: "https://en.wikipedia.org/wiki/Hotel_Ambos_Mundos_(Havana)", note: "Luis Hernández Savio in the Spanish article"}
-  stood: {from: "1924", source: "https://en.wikipedia.org/wiki/Hotel_Ambos_Mundos_(Havana)"}
+  stood: {from: "1925-01-06", source: "https://en.wikipedia.org/wiki/Hotel_Ambos_Mundos_(Havana)", note: "the day it was declared habitable"}
   use: {value: hotel, from: "1925", source: "https://en.wikipedia.org/wiki/Hotel_Ambos_Mundos_(Havana)", note: "the Spanish article's table gives 1923"}
   closure: {until: "2023-08-01", source: "https://oncubanews.com/cuba/reabre-el-hotel-ambos-mundos-uno-de-los-sitios-mas-vinculados-a-hemingway-en-cuba", note: "found shut by https://www.14ymedio.com/cuba/melancolico-recorrido-clausurados-habana-turistas_1_1003416.html in August 2022; no page read says since when"}
   visible: something
