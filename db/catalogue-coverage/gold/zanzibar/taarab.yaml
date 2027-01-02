@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taarab
+ids: {wikidata: Q1564596}
+statements:
+  name: Taarab
+  alias: [Tarabu, Twarab]
+  shape: none
+  placed_in:
+    - {value: Tanzania > Zanzibar, source: "https://de.wikipedia.org/wiki/Taarab", note: "where it took shape"}
+    - {value: Tanzania, source: "https://de.wikipedia.org/wiki/Taarab", note: "on the coast of the mainland, in Tanga and Dar es Salaam above all"}
+    - {value: Kenya, source: "https://de.wikipedia.org/wiki/Taarab", note: "on the coast, in Mombasa above all"}
+    - {value: Comoros, source: "https://fr.wikipedia.org/wiki/Twarab", note: "as twarab, mostly at weddings"}
+  held_at: {value: emerson-on-hurumzi, source: "https://matadornetwork.com/read/zanzibar-food/", note: "at the dinner on the roof, by musicians of the music academy (page of January 2025)"}
+  access: {value: open, source: "https://altezzatravel.com/articles/restaurants-in-zanzibar", note: "with a dinner or a ticket; Taarab Restaurant on the waterfront of Shangani, daily 7:00-22:30, has it live (page revised on 26 May 2026)"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taarab"
+  picture: {value: "Taarab From Zanzibar.jpg", note: "an orchestra on the stage of the film festival, in July 2016"}
+kinds:
+  intangible-heritage: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1564596"
+  - "https://en.wikipedia.org/wiki/Taarab"
+  - "https://de.wikipedia.org/wiki/Taarab"
+  - "https://fr.wikipedia.org/wiki/Twarab"
+  - "https://sw.wikipedia.org/wiki/Taarab"
+  - "https://en.wikipedia.org/wiki/Siti_binti_Saad"
+  - "https://en.wikipedia.org/wiki/Culture_Musical_Club"
+  - "https://en.wikipedia.org/wiki/Bi_Kidude"
+  - "https://fumba.town/2020/10/08/the-sound-of-zanzibar/"
+  - "https://matadornetwork.com/read/zanzibar-food/"
+  - "https://altezzatravel.com/articles/restaurants-in-zanzibar"
+  - "https://allafrica.com/stories/202610260042.html"
+  - "https://www.dumaexplorer.com/blog/the-old-fort-of-zanzibar-history-culture-and-its-next-chapter"
+  - "https://it.wikipedia.org/wiki/Taarab"
+unmodelled:
+  - fact: "Taarab was first played at the court of the sultans of Zanzibar about 1870"
+    class: first-date
+    missing: "the time a music or a custom began; a thing without a shape has no field for when it was first made"
+  - fact: "Taarab is also played at weddings, in the clubhouse of the Culture Musical Club in Vuga and in other restaurants of Stone Town"
+    class: one-of-many-places
+    missing: "a music played in an open set of places, of which held_at names only those with a file"
+notes: |
+  Swahili poems sung by one voice, often with a chorus, to an orchestra of violins, accordion, double bass, the zither qanun, the lute oud and drums. It mixes Arab, Indian and African music. The verses speak of love and of much that is only hinted at. The name is from the Arabic tarab, delight in music.
+  By the story told on the islands Sultan Barghash had musicians come from Egypt and sent Mohamed Ibrahim there to learn. The club Ikhwani Safaa dates from 1905 and still plays. Siti binti Saad, born to an enslaved family at Fumba about 1880, sang it in Swahili, made the first records in Bombay in 1928 and brought it from the palace to the people. Bi Kidude, who died on 17 April 2013, has been called its queen.
+  Kidumbak is a form of it for a small group with two drums, and for dancers. Taarab bands also play at the festival Sauti za Busara: the Rahat Zamaan Taarab Orchestra is in its programme of March 2027. The shows at the Old Fort stopped when the fort was shut in January 2026.

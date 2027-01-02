@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: eid-al-fitr
+ids: {}
+statements:
+  name: Eid al-Fitr in Zanzibar
+  alias: [Idd el Fitr, Sikukuu ya Idi]
+  shape: none
+  placed_in: {value: Tanzania > Zanzibar, source: "https://gulfnews.com/world/africa/zanzibars-cultural-uniqueness-shines-through-during-eid-1.2240138"}
+  held_at: {value: forodhani-gardens, source: "https://gulfnews.com/world/africa/zanzibars-cultural-uniqueness-shines-through-during-eid-1.2240138", note: "the evenings of the feast, with food and toys for the children, by a page of June 2018"}
+  season_rule: {value: "The first day of Shawwal, the month after Ramadan, some eleven days earlier each year; the day hangs on the sighting of the moon", source: "https://en.wikipedia.org/wiki/Eid_al-Fitr"}
+  occurrence: {from: "2026-03-21", until: "2026-03-21", source: "https://www.businessdailyafrica.com/mw/zanzibar/rais-mwinyi-awataka-wananchi-kuendeleza-maadili-ya-swaumu-7592594", note: "a Saturday, the day of the prayer; the feast goes on for some days"}
+  access: {value: open, source: judgement, note: "a feast of the mosque and the home; the streets and the gardens are for anyone"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Eid_al-Fitr"
+  picture: {rule: "Children in new clothes, or the crowd at the Forodhani Gardens, at Eid in Zanzibar", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://gulfnews.com/world/africa/zanzibars-cultural-uniqueness-shines-through-during-eid-1.2240138"
+  - "https://www.businessdailyafrica.com/mw/zanzibar/rais-mwinyi-awataka-wananchi-kuendeleza-maadili-ya-swaumu-7592594"
+  - "https://en.wikipedia.org/wiki/Eid_al-Fitr"
+  - "https://fumba.town/2025/03/20/enjoying-zanzibar-during-ramadan/"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-swahili-culture-guide"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-markets-guide"
+unmodelled:
+  - fact: "Eid al-Fitr moves through the solar year by the moon: it was kept in Zanzibar on 21 March in 2026"
+    class: moving-season
+    missing: "the season of a feast of the lunar calendar, which wanders through all the months; season holds days of the solar year, and only season_rule can say it"
+  - fact: "The national Eid prayer of 2026 was held at the Zinjibar mosque in Mazizini, and the president's Eid council at Ziwani"
+    class: one-of-many-places
+    missing: "a feast kept in many places, of which held_at names only those with a file"
+notes: |
+  The end of Ramadan. Before it people paint walls, doors and chairs, women have their arms and legs painted with henna, and everybody buys new clothes, at Darajani still on the last nights. A cannon tells that the moon has been seen, and next morning hundreds of people gather in a large field in the middle of the town for the prayer at dawn.
+  Then the children run from door to door for coins, the little boys in white robes and new caps, and toys are sold in the streets. Families visit each other and eat biryani and pilau, and after dark they stroll in the Forodhani Gardens. This is by a report of 2018.
+  Business hours are shorter, and markets can be shut for one to three days. In the month before, one does not eat, drink or smoke in public by day.
+  The Wikidata item is of the feast of the whole world, so the file carries none.

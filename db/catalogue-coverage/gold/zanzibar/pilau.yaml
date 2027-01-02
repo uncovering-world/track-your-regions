@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pilau
+ids: {}
+statements:
+  name: Pilau
+  shape: none
+  placed_in:
+    - {value: Tanzania > Zanzibar, source: "https://en.wikipedia.org/wiki/Zanzibari_cuisine", note: "one of its most common dishes"}
+    - {value: Tanzania, source: "https://en.wikipedia.org/wiki/Culture_of_Tanzania", note: "typical of the mainland too"}
+    - {value: Kenya, source: "https://en.wikipedia.org/wiki/Pilaf", note: "mostly on the coast, often with potatoes"}
+  held_at: {value: lukmaan, source: "https://www.zanzibar.com/places/lukmaan/", note: "with octopus curry, by the page of October 2023"}
+  picture: {value: "Traditional Tanzanian food - pilau kuku, mishkaki, ndizi, &c..JPG", note: "a Tanzanian plate with pilau and chicken, in October 2014; the page does not say where"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Zanzibari_cuisine"
+  - "https://en.wikipedia.org/wiki/Pilaf"
+  - "https://en.wikipedia.org/wiki/Culture_of_Tanzania"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-food-guide"
+  - "https://matadornetwork.com/read/zanzibar-food/"
+  - "https://www.zanzibar.com/places/lukmaan/"
+  - "https://gulfnews.com/world/africa/zanzibars-cultural-uniqueness-shines-through-during-eid-1.2240138"
+unmodelled:
+  - fact: "Pilau is cooked in most homes of Zanzibar on a Friday and served in local restaurants all over the islands"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places, of which held_at names only those with a file"
+notes: |
+  Rice cooked with whole spices, cloves, cardamom and cinnamon, and mostly served with meat. The English article has coconut and nuts in it too. At a local kitchen it is 3,000-6,000 shillings (TZS), by a page of 22 October 2026.
+  Families eat it on Fridays and at Eid. It came with the Arabs; by a page of January 2025 the traders of Oman brought its spices.
+  What is told here is the way of Zanzibar. Pilau belongs to the family of pilaf, whose Wikidata item is of the whole family, so the file carries none.

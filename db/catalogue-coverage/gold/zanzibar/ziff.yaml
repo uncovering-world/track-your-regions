@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ziff
+ids: {wikidata: Q4023821}
+statements:
+  name: Zanzibar International Film Festival
+  alias: [ZIFF, Festival of the Dhow Countries, Tamasha la Kimataifa la Filamu la Zanzibar]
+  shape: none
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://it.wikipedia.org/wiki/Zanzibar_International_Film_Festival", note: "with films shown in villages of Unguja and Pemba too"}
+  held_at:
+    - {value: jaws-corner, from: "2026-06-25", until: "2026-06-27", source: "https://www.ziff.or.tz/", note: "films in the open in the evening"}
+    - {value: emerson-on-hurumzi, from: "2026-06-25", until: "2026-06-27", source: "https://www.ziff.or.tz/", note: "the programme for children"}
+    - {value: old-fort, source: "https://de.wikipedia.org/wiki/Zanzibar_International_Film_Festival", note: "films in the open in earlier years; in 2026, when it was shut, only the parade set out from it"}
+    - {value: forodhani-gardens, source: "https://de.wikipedia.org/wiki/Zanzibar_International_Film_Festival", note: "in earlier years"}
+  season: {value: "held:06/07", source: "https://it.wikipedia.org/wiki/Zanzibar_International_Film_Festival", note: "the end of June and the beginning of July; in 2026 in June alone"}
+  occurrence: {from: "2026-06-24", until: "2026-06-28", source: "https://www.ziff.or.tz/", note: "that it was held: the winners are at https://www.ziff.or.tz/winners2026.html. No page read has the days of 2027"}
+  access: {value: open, source: "https://sw.wikipedia.org/wiki/Tamasha_la_Kimataifa_la_Filamu_la_Zanzibar", note: "many of its events are free; no page read gives a price for the rest"}
+  website: "https://www.ziff.or.tz/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zanzibar_International_Film_Festival"
+  picture: {value: "Zanzibar International Film Festival 2013.jpg", note: "its banner on the Old Fort, in 2013"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q4023821"
+  - "https://en.wikipedia.org/wiki/Zanzibar_International_Film_Festival"
+  - "https://de.wikipedia.org/wiki/Zanzibar_International_Film_Festival"
+  - "https://it.wikipedia.org/wiki/Zanzibar_International_Film_Festival"
+  - "https://sw.wikipedia.org/wiki/Tamasha_la_Kimataifa_la_Filamu_la_Zanzibar"
+  - "https://www.ziff.or.tz/"
+  - "https://www.ziff.or.tz/history.html"
+  - "https://www.ziff.or.tz/whyfestival.html"
+  - "https://www.ziff.or.tz/winners2026.html"
+unmodelled:
+  - fact: "The Zanzibar International Film Festival was first held in 1998"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The festival of 2026 also played at the Serena Hotel, the Maru Maru hotel, Makunduchi on Unguja and Kojani, Wete and Mkoani on Pemba"
+    class: one-of-many-places
+    missing: "the other places of a festival, which held_at would have to name whole"
+notes: |
+  Films from Africa and the lands round the Indian Ocean, the dhow countries, with talks, workshops and music, and a dhow race at the beach. The best film wins the Golden Dhow. Evenings are in the open air, and mobile screens go to the villages of both islands, since Zanzibar had no cinema of its own.
+  The organisation was founded in 1997, when film making and cinemas across Africa had collapsed, and held the first festival the year after.
+  The programme of 2026 gives most of its films to a "main venue" that it does not name.
+  The point of the Wikidata item is in the north of the island, not in the town, so it is not used.

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ugali
+ids: {wikidata: Q1435874}
+statements:
+  name: Ugali
+  alias: [Sima, Posho, Nsima]
+  shape: none
+  placed_in:
+    - {value: Tanzania, source: "https://en.wikipedia.org/wiki/Ugali", note: "on the mainland above all, by https://en.wikipedia.org/wiki/Culture_of_Tanzania"}
+    - {value: Kenya, source: "https://en.wikipedia.org/wiki/Ugali", note: "also called sembe"}
+    - {value: Uganda, source: "https://de.wikipedia.org/wiki/Ugali", note: "as posho"}
+    - {value: South Sudan, source: "https://en.wikipedia.org/wiki/Ugali"}
+    - {value: Rwanda, source: "https://en.wikipedia.org/wiki/Ugali"}
+    - {value: Democratic Republic of the Congo, source: "https://en.wikipedia.org/wiki/Ugali"}
+    - {value: Malawi, source: "https://de.wikipedia.org/wiki/Ugali", note: "as nsima"}
+    - {value: Zambia, source: "https://de.wikipedia.org/wiki/Ugali", note: "as nsima"}
+    - {value: Zimbabwe, source: "https://en.wikipedia.org/wiki/Ugali", note: "as sadza or isitshwala"}
+    - {value: Mozambique, source: "https://de.wikipedia.org/wiki/Ugali", note: "as xima"}
+    - {value: Angola, source: "https://en.wikipedia.org/wiki/Ugali"}
+    - {value: Namibia, source: "https://de.wikipedia.org/wiki/Ugali", note: "as pap"}
+    - {value: Botswana, source: "https://en.wikipedia.org/wiki/Ugali"}
+    - {value: Lesotho, source: "https://de.wikipedia.org/wiki/Ugali", note: "as papa"}
+    - {value: Eswatini, source: "https://en.wikipedia.org/wiki/Ugali"}
+    - {value: South Africa, source: "https://de.wikipedia.org/wiki/Ugali", note: "as pap"}
+  held_at: {value: nungwi, source: "https://www.nomadotravel.app/en/attractions/nungwi-beach", note: "in the small restaurants of the village lanes, with grilled fish, by the page of 22 October 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ugali"
+  picture: {value: "Tanzania food - Ugali na kuku wa kienyeji wa kuchoma.jpg", note: "with grilled chicken and greens, in October 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1435874"
+  - "https://en.wikipedia.org/wiki/Ugali"
+  - "https://de.wikipedia.org/wiki/Ugali"
+  - "https://it.wikipedia.org/wiki/Ugali"
+  - "https://sw.wikipedia.org/wiki/Ugali"
+  - "https://en.wikipedia.org/wiki/Culture_of_Tanzania"
+  - "https://altezzatravel.com/articles/zanzibar-food"
+  - "https://www.nomadotravel.app/en/attractions/nungwi-beach"
+unmodelled:
+  - fact: "Ugali is the daily food of much of eastern and southern Africa, and a traveller in Zanzibar meets it there too"
+    class: belongs-elsewhere
+    missing: "a dish of many countries that a city's travellers expect: placed in them it is not listed in Zanzibar"
+notes: |
+  A stiff porridge of maize flour and water, firm as dough. One rolls a lump of it into a ball with the right hand, presses a hollow into it with the thumb, and dips it into a sauce or a stew. The flour can also be of cassava or other grain.
+  In Zanzibar it comes with octopus curry or with grilled fish.
+  What went on UNESCO's list of living heritage in 2017 is nsima, the form of Malawi, by the German article; the English one says it of the dish as a whole. The same porridge is made in West Africa by the Ewe under other names; those countries are not placed.

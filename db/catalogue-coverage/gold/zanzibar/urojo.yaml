@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: urojo
+ids: {wikidata: Q2500956}
+statements:
+  name: Urojo
+  alias: [Zanzibar mix]
+  shape: none
+  placed_in:
+    - {value: Tanzania > Zanzibar, source: "https://fr.wikipedia.org/wiki/Urojo", note: "where it first appeared, by https://altezzatravel.com/articles/zanzibar-food"}
+    - {value: Tanzania, source: "https://fr.wikipedia.org/wiki/Urojo", note: "on the coast, in Dar es Salaam too by the German article"}
+    - {value: Kenya, source: "https://de.wikipedia.org/wiki/Urojo"}
+  held_at: {value: forodhani-gardens, source: "https://www.nomadotravel.app/en/attractions/forodhani-gardens", note: "from some of the sellers, by the page of 22 October 2026"}
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Urojo"
+  picture: {value: "Urojo Zanzibar 112018.jpg", note: "a plate in a street of Stone Town, in November 2018"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2500956"
+  - "https://fr.wikipedia.org/wiki/Urojo"
+  - "https://de.wikipedia.org/wiki/Urojo"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-food-guide"
+  - "https://www.nomadotravel.app/en/attractions/forodhani-gardens"
+  - "https://altezzatravel.com/articles/zanzibar-food"
+  - "https://matadornetwork.com/read/zanzibar-food/"
+unmodelled:
+  - fact: "Urojo is sold by small shops and street sellers all over Stone Town, and at the restaurant of the Manta Resort on Pemba"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places, of which held_at names only those with a file"
+notes: |
+  A thick, sour and hot soup, yellow with turmeric, with fritters (bhajia), boiled potato, boiled egg, cassava and chilli in it, and often small pieces of grilled meat. Pages differ on the broth: tamarind and coconut, or mango with tamarind and a coconut chutney on top.
+  It is eaten for breakfast or in the evening, and by the German article at lunch in and before small soup kitchens. At a local kitchen it is 3,000-6,000 shillings (TZS), by a page of 22 October 2026. It can be ordered without meat.
+  By the German article and some others it has Indian roots; another theory is that the Portuguese brought it. Urojo means "thick mixture" in Swahili.

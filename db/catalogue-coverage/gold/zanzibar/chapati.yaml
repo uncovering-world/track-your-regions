@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chapati
+ids: {wikidata: Q752006}
+statements:
+  name: Chapati
+  shape: none
+  placed_in:
+    - {value: Tanzania > Zanzibar, source: "https://en.wikipedia.org/wiki/Chapati", note: "of wheat or of millet"}
+    - {value: Kenya, source: "https://en.wikipedia.org/wiki/Chapati", note: "fried, common among all its peoples"}
+    - {value: Uganda, source: "https://en.wikipedia.org/wiki/Chapati", note: "also wrapped round an omelette, as the rolex"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Chapati", note: "where it comes from, baked and puffed up"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Chapati"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Chapati"}
+    - {value: Nepal, source: "https://en.wikipedia.org/wiki/Chapati"}
+    - {value: Sri Lanka, source: "https://en.wikipedia.org/wiki/Chapati", note: "with dal"}
+    - {value: Maldives, source: "https://en.wikipedia.org/wiki/Chapati", note: "as roshi"}
+    - {value: Afghanistan, source: "https://en.wikipedia.org/wiki/Chapati", note: "with kebabs"}
+    - {value: China > Tibet, source: "https://en.wikipedia.org/wiki/Chapati"}
+    - {value: Oman, source: "https://en.wikipedia.org/wiki/Chapati", note: "a usual breakfast"}
+    - {value: Yemen, source: "https://en.wikipedia.org/wiki/Chapati"}
+  held_at: {value: lukmaan, source: "https://altezzatravel.com/articles/zanzibar-food", note: "by the page revised on 26 May 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chapati"
+  picture: {rule: "Chapatis fried or sold in Zanzibar", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q752006"
+  - "https://en.wikipedia.org/wiki/Chapati"
+  - "https://sw.wikipedia.org/wiki/Chapati"
+  - "https://altezzatravel.com/articles/zanzibar-food"
+  - "https://www.zanzibar.com/places/lukmaan/"
+  - "https://matadornetwork.com/read/zanzibar-food/"
+unmodelled:
+  - fact: "Chapati is eaten in all parts of Tanzania, in Zanzibar as a popular breakfast"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places, of which held_at names only those with a file"
+notes: |
+  A flat bread without yeast. In East Africa it is fried in a little fat and not puffed up over a flame as in India, so it is soft inside and crisp and brown outside.
+  In Zanzibar the dough is of wheat or of millet. The millet one is thicker, harder to make, and slapped into shape by hand. It is a popular breakfast of young working people.
+  Indian settlers brought it. By the article it is also eaten by people of South Asian origin in Europe, Malaysia and the United States, and exists in Bahrain and the United Arab Emirates; those countries are not placed. Nor are Ghana and Turkmenistan, which the Swahili article only names.

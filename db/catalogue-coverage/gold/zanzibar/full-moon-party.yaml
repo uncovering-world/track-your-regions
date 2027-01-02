@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: full-moon-party
+statements:
+  name: Full Moon Party at Kendwa
+  alias: [Kendwa Rocks Full Moon Party]
+  shape: none
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Kendwa, source: "https://www.nomadotravel.app/en/attractions/kendwa-full-moon-party"}
+  held_at: {value: kendwa, source: "https://www.nomadotravel.app/en/attractions/kendwa-full-moon-party", note: "on the beach of the hotel Kendwa Rocks"}
+  season_rule: {value: "Every month, on the Saturday nearest the full moon, from about 19:00 until morning", source: "https://www.nomadotravel.app/en/attractions/kendwa-full-moon-party", note: "the hotel gives the date of the next one"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/kendwa-full-moon-party", note: "about 35,000 shillings (TZS) at the gate, free for guests of the hotel (page of 22 October 2026)"}
+  website: "https://kendwarocks.com/full-moon-party"
+  picture: {rule: "Dancers or a fire show on the beach of Kendwa at night", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.nomadotravel.app/en/attractions/kendwa-full-moon-party"
+  - "https://kendwarocks.com/full-moon-party"
+  - "https://en.wikivoyage.org/wiki/Unguja"
+unmodelled:
+  - fact: "The Full Moon Party at Kendwa began in 1996"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  The best-known beach event of the island, held every month: dancing barefoot on the sand to DJs, with fire shows, dancers and acrobats. By the hotel it began with a group of friends round a fire on the beach and now draws thousands.
+  Most guests come between 19:00 and 21:00, and it is fullest between midnight and 2:00. Most are visitors from abroad. It is loud, and the sand is hard for a wheelchair.
+  Kendwa is about an hour by taxi from Stone Town; the minibuses stop long before the end, so the ride back is arranged beforehand.
+  No page read says on which day the last one was held, so no occurrence is stated. No Wikidata item was found.

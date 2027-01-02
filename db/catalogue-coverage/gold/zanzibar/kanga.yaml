@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kanga
+ids: {wikidata: Q942219}
+statements:
+  name: Kanga
+  alias: [Khanga, Leso]
+  shape: none
+  is_class: true
+  placed_in:
+    - {value: Tanzania, source: "https://de.wikipedia.org/wiki/Kanga"}
+    - {value: Kenya, source: "https://de.wikipedia.org/wiki/Kanga", note: "as leso"}
+  held_at: {value: darajani-market, source: "https://www.nomadotravel.app/en/guides/zanzibar-markets-guide", note: "a good pair 8,000-20,000 shillings (TZS), by the page of 22 October 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kanga_(garment)"
+  picture: {value: "Kangas drying in Zanzibar.jpg", note: "on a line at Paje, in November 2005"}
+kinds:
+  regional-crafts: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q942219"
+  - "https://en.wikipedia.org/wiki/Kanga_(garment)"
+  - "https://de.wikipedia.org/wiki/Kanga"
+  - "https://it.wikipedia.org/wiki/Kanga_(indumento)"
+  - "https://sw.wikipedia.org/wiki/Khanga"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-markets-guide"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-swahili-culture-guide"
+  - "https://fumba.town/the-let-go-festival/"
+unmodelled:
+  - fact: "Kangas are worn and sold all over Tanzania and Kenya, and a traveller in Zanzibar expects to buy one there"
+    class: belongs-elsewhere
+    missing: "a craft of whole countries that a city's travellers expect: placed in them it is not listed in Zanzibar"
+  - fact: "Kangas are also sold in the souvenir shops of Stone Town, along Gizenga Street and between the Old Fort and the Forodhani Gardens"
+    class: one-of-many-places
+    missing: "goods sold at an open set of places, of which held_at names only those with a file"
+  - fact: "Kangas have been worn on the coast of East Africa since the middle of the 19th century"
+    class: first-date
+    missing: "the time a craft began; goods without a shape have no field for when they were first made"
+notes: |
+  A printed cotton cloth of about 1.5 by 1 metres with a border, pindo, a middle part, mji, and a line of Swahili, the jina or name, mostly a proverb or a riddle. It is sold as a pair, a doti: one piece goes round the waist, the other over the head and shoulders. It also carries babies and is given at birthdays and weddings and to a family in mourning.
+  Whoever wears or gives one is taken to mean what it says. The red and black kisutu is worn by brides in Zanzibar.
+  It began in Zanzibar or Mombasa; one story has it grow from American cotton, merikani, which women freed from slavery decorated, another from Portuguese kerchiefs sewn together. The name is that of the guineafowl, for the spots of the first ones. Kangas were printed in India, the Far East and Europe until the 1950s, then in Tanzania and Kenya too.
+  A visitor can cover shoulders and knees with one in the town and the villages.

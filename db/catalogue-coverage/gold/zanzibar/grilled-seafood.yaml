@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: grilled-seafood
+statements:
+  name: Grilled seafood
+  shape: none
+  placed_in: {value: Tanzania > Zanzibar, source: "https://www.nomadotravel.app/en/guides/zanzibar-food-guide"}
+  held_at:
+    - {value: forodhani-gardens, source: "https://www.nomadotravel.app/en/guides/zanzibar-markets-guide", note: "half a lobster about 5-10 dollars (USD), by the page of 22 October 2026"}
+    - {value: nungwi, source: "https://www.nomadotravel.app/en/guides/zanzibar-food-guide", note: "on the beach in the evening (page of 22 October 2026)"}
+    - {value: kendwa, source: "https://www.nomadotravel.app/en/guides/zanzibar-food-guide", note: "on the beach in the evening (page of 22 October 2026)"}
+    - {value: jambiani, source: "https://www.nomadotravel.app/en/guides/zanzibar-food-guide", note: "at guesthouses and beach restaurants in the evening (page of 22 October 2026)"}
+  picture: {value: "Forodhani park food stand.jpg", note: "a seller at the Forodhani Gardens, in 2011"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.nomadotravel.app/en/guides/zanzibar-food-guide"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-markets-guide"
+  - "https://altezzatravel.com/articles/zanzibar-food"
+  - "https://matadornetwork.com/read/zanzibar-food/"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+unmodelled:
+  - fact: "Guesthouses and beach restaurants all along the coasts of Zanzibar grill the day's catch in the evening"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places, of which held_at names only those with a file"
+notes: |
+  Octopus, kingfish, red snapper, lobster and prawns, caught in the waters of the islands and cooked over the fire while one waits. Octopus, kingfish and red snapper are the reliable choices by a guide; lobster and prawns cost much more.
+  Prices are not posted at the night market, and the buyer should settle them first. What has lain on display in the heat is the main danger to the stomach, so it is best to eat what is cooked to order.
+  No Wikidata item: it is a way of cooking, not a dish with a name.

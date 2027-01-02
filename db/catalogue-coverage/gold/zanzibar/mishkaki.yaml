@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mishkaki
+ids: {wikidata: Q139889544}
+statements:
+  name: Mishkaki
+  shape: none
+  placed_in: {value: Tanzania, source: "https://en.wikipedia.org/wiki/Culture_of_Tanzania"}
+  held_at:
+    - {value: forodhani-gardens, source: "https://www.nomadotravel.app/en/guides/zanzibar-food-guide", note: "2,000-4,000 shillings (TZS) a skewer, by the page of 22 October 2026"}
+    - {value: lukmaan, source: "https://altezzatravel.com/articles/zanzibar-food", note: "one of the best, by the page revised on 26 May 2026"}
+  picture: {value: "Mishkaki at Coco Beach, Oysterbay..jpg", note: "with chips on a beach of Dar es Salaam, in October 2014"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q139889544"
+  - "https://en.wikipedia.org/wiki/Culture_of_Tanzania"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-food-guide"
+  - "https://altezzatravel.com/articles/zanzibar-food"
+  - "https://altezzatravel.com/articles/restaurants-in-zanzibar"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+unmodelled:
+  - fact: "Mishkaki is a dish of all Tanzania that a traveller in Zanzibar expects to find there too"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in it it is not listed in Zanzibar"
+  - fact: "Mishkaki is grilled at nearly every street kiosk and in many restaurants of Zanzibar"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places, of which held_at names only those with a file"
+notes: |
+  Small cubes of beef or chicken on a skewer, grilled over charcoal. The meat is first left in a marinade with garlic, and with cumin and chilli by one page, yogurt, ginger and lemon juice by another.
+  At the gardens the price is agreed before the skewer is handed over. The islands are mostly Muslim, and pork is not on the menu of most local restaurants.

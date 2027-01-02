@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: samosa
+ids: {wikidata: Q491517}
+statements:
+  name: Samosa
+  alias: [Sambusa, Samoosa]
+  shape: none
+  placed_in:
+    - {value: Tanzania > Zanzibar, source: "https://en.wikipedia.org/wiki/Zanzibari_cuisine"}
+    - {value: India, source: "https://en.wikipedia.org/wiki/Samosa", note: "potato, peas and onion in the north; the smaller singara in the east; chamuças in Goa"}
+    - {value: Pakistan, source: "https://en.wikipedia.org/wiki/Samosa", note: "among them the paper-thin kaghazi samosa of Karachi"}
+    - {value: Bangladesh, source: "https://en.wikipedia.org/wiki/Samosa", note: "both the flat samosa and the shingara"}
+    - {value: Nepal, source: "https://en.wikipedia.org/wiki/Samosa", note: "singada in its east"}
+    - {value: Maldives, source: "https://en.wikipedia.org/wiki/Samosa", note: "bajiyaa, with fish and onion"}
+    - {value: Myanmar, source: "https://en.wikipedia.org/wiki/Samosa", note: "samuza, also cut up in a salad"}
+    - {value: Uzbekistan, source: "https://en.wikipedia.org/wiki/Samosa", note: "samsa, with meat, baked in a tandoor"}
+    - {value: Tajikistan, source: "https://en.wikipedia.org/wiki/Samosa", note: "sambusa-i varaki, baked in a tandoor"}
+    - {value: Iran, source: "https://en.wikipedia.org/wiki/Samosa", note: "sambuseh, rare there now"}
+    - {value: Somalia, source: "https://en.wikipedia.org/wiki/Samosa", note: "sambuus"}
+    - {value: France > Réunion, source: "https://en.wikipedia.org/wiki/Samosa", note: "samoussa"}
+    - {value: South Africa, source: "https://en.wikipedia.org/wiki/Samosa", note: "samoosa, smaller than the Indian one"}
+    - {value: Ghana, source: "https://en.wikipedia.org/wiki/Samosa", note: "a street food"}
+    - {value: Nigeria, source: "https://en.wikipedia.org/wiki/Samosa", note: "among the small chops of parties"}
+    - {value: Angola, source: "https://en.wikipedia.org/wiki/Samosa", note: "chamuças"}
+    - {value: Portugal, source: "https://en.wikipedia.org/wiki/Samosa", note: "chamuças"}
+  held_at: {value: forodhani-gardens, source: "https://en.wikivoyage.org/wiki/Stone_Town", note: "every evening; also by a page of October 2023, https://www.zanzibar.com/places/forodhani-gardens-night-market/"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Samosa"
+  picture: {rule: "Samosas at a stall or on a plate in Zanzibar", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q491517"
+  - "https://en.wikipedia.org/wiki/Zanzibari_cuisine"
+  - "https://en.wikipedia.org/wiki/Samosa"
+  - "https://en.wikipedia.org/wiki/Culture_of_Tanzania"
+  - "https://matadornetwork.com/read/zanzibar-food/"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://www.zanzibar.com/places/forodhani-gardens-night-market/"
+unmodelled:
+  - fact: "Samosas are popular all over East Africa, and in Zanzibar not only at the Forodhani Gardens"
+    class: one-of-many-places
+    missing: "a dish served in an open set of places, of which held_at names only those with a file"
+notes: |
+  A small filled pastry. Sambusa is its name in Tanzania. Indian settlers brought it, by the English article in the time of the Omani rulers, after 1651.
+  The samosa is a dish of many countries, each with a name and a filling of its own.
+  No page read gives its filling in Zanzibar or its price.
