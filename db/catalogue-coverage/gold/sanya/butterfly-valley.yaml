@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: butterfly-valley
+statements:
+  name: Butterfly Valley
+  alias: [Yalong Bay Butterfly Valley, 亚龙湾蝴蝶谷]
+  shape: area
+  location: {value: {lat: 18.23919, lon: 109.64993}, source: "https://www.openstreetmap.org/node/2507166169", note: "the map names it as closed"}
+  placed_in: {value: China > Hainan > Sanya, source: "https://www.travelchinaguide.com/attraction/hainan/sanya/yalongwan.htm"}
+  within: {value: yalong-bay, source: "https://www.travelchinaguide.com/attraction/hainan/sanya/yalongwan.htm", note: "in the north of the Ailifang Seashore Park"}
+  stood: true
+  closure: {source: "https://www.travelchinaguide.com/attraction/hainan/sanya/yalongwan.htm", note: "closed on the page of 8 August 2025, which gives neither a start nor the day it opens again"}
+  access: {value: none, source: "https://www.travelchinaguide.com/attraction/hainan/sanya/yalongwan.htm", note: "page of 8 August 2025: closed, and the day it opens again unclear; the park around it is free"}
+  visible: unknown
+  picture: {rule: "the butterfly garden at Yalong Bay or its entrance", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/yalongwan.htm"
+  - "https://www.openstreetmap.org/node/2507166169"
+unmodelled: []
+notes: |
+  A garden of butterflies near the beach of Yalong Bay, with rare kinds from China and other countries by TravelChinaGuide, the only page read that describes it. The page does not say
+  since when it has been closed or why, and gives no year of its opening.
+  The seashore park around it has a totem pole of about 27 m and a hall of shells.

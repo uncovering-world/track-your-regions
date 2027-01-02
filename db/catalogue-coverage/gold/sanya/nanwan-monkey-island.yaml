@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nanwan-monkey-island
+ids: {wikidata: Q382279}
+statements:
+  name: Nanwan Monkey Island
+  alias: [南湾猴岛, 南湾猴岛生态旅游区, 南湾猴岛自然保护区, South Bay Monkey Island]
+  shape: area
+  location: {lat: 18.39, lon: 109.98}
+  placed_in: {value: China > Hainan > Lingshui, source: "https://en.wikipedia.org/wiki/Nanwan_Monkey_Island"}
+  founded: {from: "1965", source: "https://en.wikipedia.org/wiki/Nanwan_Monkey_Island", note: "the nature reserve"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/hainan/sanya/monkey_island.htm", note: "page of 8 August 2025: 8:00-17:00, tickets sold until 16:30; 160 yuan (CNY) with the cable car or the boat there and back, children between 1.2 and 1.4 m 80 yuan. Visitors were there on 25 June 2026 by China News Service"}
+  visible: something
+  address: {value: "Xincun, Lingshui County", source: "https://en.wikivoyage.org/wiki/Lingshui"}
+  website: {value: "http://www.monkeyisland.com.cn/", source: "https://www.wikidata.org/wiki/Q382279", note: "not opened"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nanwan_Monkey_Island"
+  picture: {value: "Nanwan Monkey Island 02.jpg", note: "the peninsula from the cable car, over the fishing rafts of Xincun"}
+kinds:
+  zoos-and-aquariums: {}
+  national-parks-and-reserves: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Nanwan_Monkey_Island"
+  - "https://de.wikipedia.org/wiki/Nanwan-Affeninsel"
+  - "https://es.wikipedia.org/wiki/Isla_de_los_Monos_Nanwan"
+  - "https://zh.wikipedia.org/wiki/南湾猴岛"
+  - "https://en.wikivoyage.org/wiki/Lingshui"
+  - "https://en.wikivoyage.org/wiki/Hainan"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/monkey_island.htm"
+  - "http://www.hi.chinanews.com.cn/hnnew/2026-06-26/742138.html"
+  - "https://www.wikidata.org/wiki/Q382279"
+unmodelled: []
+notes: |
+  A reserve of wild macaques on a peninsula, not an island, across the harbour of Xincun in Lingshui County. The way in is a cable car over the water, 2,138 m long, past the floating
+  fishing rafts of the harbour; the English article calls it the longest over water in China.
+  The number of monkeys differs by page: about 2,000 in June 2026 by China News Service and in the English article, over 2,500 in Wikivoyage's guide to Lingshui, over 1,500 by
+  TravelChinaGuide, close to 1,500 in the Chinese article, which has a little over a hundred of them in 1965. The area is 1,000 hectares in the English and German articles and 10.2 square kilometres in the Chinese.
+  Some monkeys are trained: TravelChinaGuide has them salute with flags and dive into a pool, and Wikivoyage tells of comedy shows with stunts. Wikivoyage warns that monkeys jump on
+  visitors, steal bags and may attack for food or sweet drinks.
+  The German article's point, 18.3966, 109.9793, lies on the same peninsula.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: first-market
+statements:
+  name: First Market
+  alias: [Sanya First Market, No. 1 Agricultural Products Market, 第一市场, 三亚市第一农贸市场]
+  shape: area
+  outline: {osm: way/480355448}
+  location: {value: {lat: 18.24022, lon: 109.50459}, source: "https://www.openstreetmap.org/way/480355448"}
+  placed_in: {value: China > Hainan > Sanya, source: "https://www.chinanews.com.cn/sh/2026/11-14/10732144.shtml"}
+  use: {value: market, source: "https://www.chinanews.com.cn/sh/2026/11-14/10732144.shtml", note: "no page read says since when"}
+  stood: true
+  closure: {until: "2025-01", source: "https://www.thepaper.cn/newsDetail_forward_30246909", note: "for five months of rebuilding; the page names no first day"}
+  access: {value: open, source: "https://www.chinanews.com.cn/sh/2026/11-14/10732144.shtml", note: "page of 14 November 2026: a market of farm produce by day and a night market after dark. Wikivoyage, edited in December 2026, has it close at midnight"}
+  visible: something
+  address: {value: "155 Xinjian Street, Tianya District", source: "https://en.wikivoyage.org/wiki/Sanya"}
+  picture: {rule: "the stalls of live seafood in Sanya's First Market, or its lanes at night", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.chinanews.com.cn/sh/2026/11-14/10732144.shtml"
+  - "https://www.thepaper.cn/newsDetail_forward_30246909"
+  - "https://www.travelchinaguide.com/cityguides/hainan/sanya/shopping.htm"
+  - "https://www.travelchinaguide.com/cityguides/hainan/top-10-things-to-do-in-sanya.htm"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.openstreetmap.org/way/480355448"
+unmodelled: []
+notes: |
+  The market of the old town for seafood and fruit, by TravelChinaGuide the biggest one for farm produce in Sanya. A visitor picks live lobster, oysters or Hele crab at a stall and has it
+  cooked for a fee at one of the small restaurants next door. In the evening the lanes around it are a night market, with snacks, fruit and qingbuliang, a dessert in coconut milk.
+  Wikivoyage advises to check the weight, to agree on the cooking fee beforehand and to avoid touts. Since the rebuilding the seafood stalls weigh on scales whose readings go to the
+  inspectors, and a code at each stall shows the seller's credit score.
+  TravelChinaGuide puts it on Hongqi Street, the other pages on Xinjian Street. The year the market began is on no page read.

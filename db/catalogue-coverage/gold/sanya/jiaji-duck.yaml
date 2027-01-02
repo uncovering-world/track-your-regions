@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jiaji-duck
+statements:
+  name: Jiaji duck
+  alias: [嘉积鸭, 加积鸭]
+  shape: none
+  placed_in: {value: China > Hainan > Qionghai, source: "https://en.wikipedia.org/wiki/Hainan_cuisine", note: "named after the town of Jiaji"}
+  picture: {rule: "a plate of Jiaji duck, boiled and cut in pieces", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  regional-food: {}
+sources:
+  - "http://www.hi.chinanews.com.cn/zt/14270/2020/1023/81783.html"
+  - "https://www.hainan.gov.cn/hainan/mstc/201406/47adf4e95b8549abb468d7d76178d76c.shtml"
+  - "https://www.chinanews.com.cn/hb/2011/10-09/3375191.shtml"
+  - "https://en.wikipedia.org/wiki/Hainan_cuisine"
+  - "https://www.travelchinaguide.com/cityguides/hainan/haikou/dining.htm"
+unmodelled:
+  - fact: "The duck was brought from Malaysia in the Guangxu reign by the county's chronicle; other pages have it 300 years ago, or kept for more than 150 years"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "Jiaji duck is a dish of Qionghai and of all Hainan that a traveller in Sanya expects"
+    class: belongs-elsewhere
+    missing: "a dish of a wider region at home in a city: placed in Qionghai it is not listed in Sanya, and placing it in Sanya would claim it as Sanya's"
+notes: |
+  A heavy duck with a red comb and black and white feathers, which the islanders call the foreign duck: a Chinese of Jiaji brought it home from Malaysia. In its last twenty days it is
+  kept in a small pen and fed by hand with balls of rice and bran, which gives it thick meat under a thin layer of fat.
+  The favourite way is white-cut: simmered whole until just done, cooled, cut, and dipped in broth with garlic, ginger, sour lime, sugar and chilli. It is also pressed or roasted.
+  It is one of Hainan's four famous dishes.

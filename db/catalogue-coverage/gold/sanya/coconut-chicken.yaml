@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coconut-chicken
+statements:
+  name: Coconut chicken
+  alias: [Hainanese coconut chicken soup, Coconut chicken hotpot, 椰子鸡, yēzǐjī]
+  shape: none
+  placed_in:
+    - {value: China > Hainan, source: "https://www.chinanews.com.cn/sh/2023/02-07/9948866.shtml", note: "as a dish of the island, after an older one steamed in the coconut"}
+    - {value: China > Guangdong > Shenzhen, source: "https://zh.wikipedia.org/wiki/椰子鸡", note: "where the hotpot was born, by the Chinese article"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/椰子鸡"
+  picture: {value: "Yeziji Hainanese coconut chicken soup.jpg", note: "a single bowl, in Singapore in August 2021"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.chinanews.com.cn/sh/2023/02-07/9948866.shtml"
+  - "https://zh.wikipedia.org/wiki/椰子鸡"
+  - "https://en.wikipedia.org/wiki/Hainan_cuisine"
+  - "https://www.chinahighlights.com/sanya/"
+  - "https://uk.trip.com/travel-guide/destination/sanya-61/"
+unmodelled:
+  - fact: "The hotpot began in Shenzhen in the 1990s with a Chinese come home from Southeast Asia, by one of the two stories of the Chinese article"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "Coconut chicken is a dish of Hainan that a traveller in Sanya expects"
+    class: belongs-elsewhere
+    missing: "a dish of a wider region at home in a city: Hainan is placed, and nothing says that Sanya's visitor looks for it"
+notes: |
+  A light hotpot: fresh coconut water, often with spring water and strips of coconut flesh, is brought to the boil at the table, and pieces of Wenchang chicken go in for a few minutes. One
+  drinks a bowl of the broth first, then eats the meat with a dip of soy sauce, sand ginger, small limes and chilli.
+  By the other story of the Chinese article a restaurant owner of Shenzhen thought of it after a ball game in Hainan. China Highlights names it among the food to try at Sanya's bays.

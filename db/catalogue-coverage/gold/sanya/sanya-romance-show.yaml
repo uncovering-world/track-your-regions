@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sanya-romance-show
+statements:
+  name: Sanya Romance Show
+  alias: [Sanya Songcheng Show, 三亚千古情]
+  shape: none
+  placed_in: {value: China > Hainan > Sanya, source: "https://www.songcn.com/history"}
+  held_at: [{value: sanya-romance-park, source: "https://www.songcn.com/show/5", note: "in the park's theatre"}]
+  access: {value: open, source: "http://www.hi.chinanews.com.cn/hnnew/2026-06-29/742239.html", note: "page of 29 June 2026: the show runs through the summer. The last times and price read are Wikivoyage's of August 2020: 17:30 and 20:00, 280 yuan (CNY) with the park"}
+  website: "https://www.songcn.com/show/5"
+  picture: {rule: "a scene of the show on the stage of Sanya Romance Park", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://www.songcn.com/show/5"
+  - "https://www.songcn.com/history"
+  - "https://www.chinanews.com.cn/df/2013/09-25/5323310.shtml"
+  - "http://www.hi.chinanews.com.cn/hnnew/2026-06-29/742239.html"
+  - "http://www.hi.chinanews.com.cn/hnnew/2025-01-26/717629.html"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+unmodelled:
+  - fact: "The show was first given on 23 September 2013 by its owner's page; China News Service has the first evening on 25 September 2013"
+    class: first-date
+    missing: "the year a show began; construction is a building's period"
+notes: |
+  A song and dance show of an hour on ten thousand years of Sanya, told in scenes: the cave people of Luobidong, Lady Xian, the sea silk road, the monk Jianzhen's crossing to Japan, and the
+  legend of the deer that turned its head. It works with light and stage effects.
+  Huang Qiaoling, the head of Songcheng, directed it; the firm put 400 million yuan and three years into it by China News Service.

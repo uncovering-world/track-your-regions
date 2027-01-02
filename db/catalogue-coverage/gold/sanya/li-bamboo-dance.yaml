@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: li-bamboo-dance
+ids: {wikidata: Q15951249}
+statements:
+  name: Li bamboo pole dance
+  alias: [Bamboo dance, Firewood-chopping dance, 打柴舞, 竹竿舞, 跳柴舞]
+  shape: none
+  placed_in: {value: China > Hainan > Sanya, source: "https://www.ihchina.cn/project_details/12976/", note: "it began among the Li of old Yazhou, today Sanya"}
+  held_at: [{value: binglanggu, source: "https://www.travelchinaguide.com/attraction/hainan/sanya/binglanggu.htm", note: "in the show Areca Ancient Rhyme"}]
+  website: "https://www.ihchina.cn/project_details/12976/"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/打柴舞"
+  picture: {rule: "Li dancers stepping between bamboo poles that others clap together", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  intangible-heritage: {}
+sources:
+  - "https://www.ihchina.cn/project_details/12976/"
+  - "https://www.hainan.gov.cn/hainan/lsyg/200809/a0e07b2db1e04b97a553af3a8fa684c2.shtml"
+  - "https://zh.wikipedia.org/wiki/打柴舞"
+  - "https://zh.wikipedia.org/wiki/竹竿舞"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/binglanggu.htm"
+  - "https://govt.chinadaily.com.cn/s/201812/19/WS64a2850d498ea274927c2860/binglanggu-li-and-miao-cultural-heritage-park.html"
+  - "http://www.hi.chinanews.com.cn/hnnew/2024-11-26/714982.html"
+  - "http://hain.chinadaily.com.cn/a/202604/11/WS69d9ee14a310942cc49a72aa.html"
+  - "https://www.wikidata.org/wiki/Q15951249"
+unmodelled:
+  - fact: "The dance grew out of the funeral custom of the Li of old Yazhou; no page gives a year, and the Chinese article sees it in a poem of Su Shi, of the Song"
+    class: first-date
+    missing: "when a dance began; construction is a building's period"
+notes: |
+  Two beams lie on the ground some two metres apart, with pairs of poles across them. People at both ends clap the poles together and against the beams, and the dancers leap in and out between them.
+  The old form has nine dances, which copy work and animals: sharpening a knife, sifting rice, frogs, a dog after a deer, a monkey that steals grain.
+  It was danced at funerals, and by the national list's page only the village of Langdian at Yacheng still keeps that custom. Since a performance in Beijing in 1957 it has been a stage
+  dance and a game for guests, with bamboo poles; it was danced in the village of Bohou by Yalong Bay in April 2026.
+  On China's national list of living heritage since 2006, in its first part, for Sanya. Dances with bamboo poles are known in other lands of Asia too.

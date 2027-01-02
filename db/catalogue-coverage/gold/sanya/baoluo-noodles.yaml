@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baoluo-noodles
+statements:
+  name: Baoluo noodles
+  alias: [Baoluo rice noodles, 抱罗粉]
+  shape: none
+  placed_in: {value: China > Hainan > Wenchang, source: "https://www.hainan.gov.cn/hainan/mstc/200606/31631347205644dca2021add6cde95ca.shtml", note: "named after the town of Baoluo"}
+  picture: {rule: "a bowl of Baoluo rice noodles in broth with dried beef, peanuts and sour bamboo shoots", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.hainan.gov.cn/hainan/mstc/200606/31631347205644dca2021add6cde95ca.shtml"
+  - "http://www.hi.chinanews.com.cn/hnnew/2025-12-11/733316.html"
+  - "https://zh.wikipedia.org/wiki/抱罗镇"
+  - "https://uk.trip.com/travel-guide/destination/sanya-61/"
+  - "https://www.chinahighlights.com/sanya/"
+unmodelled:
+  - fact: "Baoluo noodles are said to go back to the Ming period"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "Baoluo noodles are a dish of Wenchang that a traveller in Sanya expects"
+    class: belongs-elsewhere
+    missing: "a dish of a wider region at home in a city: placed in Wenchang it is not listed in Sanya, and placing it in Sanya would claim it as Sanya's"
+notes: |
+  Soft, half-clear rice noodles, a little thicker than Hainan's common ones, in a clear broth that is sweetish, with a sour and a hot note. Dried beef, strips of pork, peanuts, sour bamboo
+  shoots and pickled greens go on top. The broth was once of beef bones and is now boiled from several things.
+  It is a breakfast in its own town. China Highlights names it among the food to try at Sanya Bay. In December 2025 the makers were applying to have the name protected.

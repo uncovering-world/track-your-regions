@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sanya-romance-park
+statements:
+  name: Sanya Romance Park
+  alias: [Sanya Songcheng Show Park, 三亚千古情景区]
+  shape: area
+  outline: {osm: way/1353588490}
+  location: {value: {lat: 18.29272, lon: 109.5271}, source: "https://www.openstreetmap.org/way/1353588490"}
+  placed_in: {value: China > Hainan > Sanya, source: "https://www.songcn.com/history"}
+  use: {value: theme park, from: "2013-09", source: "https://www.songcn.com/history"}
+  stood: {from: "2013-09", source: "https://www.songcn.com/history", note: "the opening: on the 23rd by the owner's page; China News Service, writing on the evening of 25 September 2013, has the park open that day, with the show's first evening"}
+  access: {value: open, source: "http://www.hi.chinanews.com.cn/hnnew/2026-06-29/742239.html", note: "page of 29 June 2026: a summer festival from 10 July to 23 August 2026, with the show. The last prices read are Wikivoyage's of August 2020: 280 yuan (CNY) with the show, 340 yuan with the ice hall too, 15:00-21:30"}
+  visible: something
+  address: {value: "333 Yingbin Road, Jiyang District", source: "https://en.wikivoyage.org/wiki/Sanya", note: "the road and number on the owner's page too"}
+  website: "https://www.songcn.com/park/5"
+  picture: {rule: "the gate or a street of Sanya Romance Park", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  theme-parks: {}
+sources:
+  - "https://www.songcn.com/history"
+  - "https://www.songcn.com/park/5"
+  - "https://www.chinanews.com.cn/df/2013/09-25/5323310.shtml"
+  - "http://www.hi.chinanews.com.cn/hnnew/2026-06-29/742239.html"
+  - "http://www.hi.chinanews.com.cn/hnnew/2025-01-26/717629.html"
+  - "https://www.thepaper.cn/newsDetail_forward_32548119"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.openstreetmap.org/way/1353588490"
+unmodelled: []
+notes: |
+  A park of Songcheng, the firm of Hangzhou's Songcheng, around the theatre of its song and dance show. It is laid out as an old town of the Li and the Miao: a street of old Yazhou, a Li
+  village, a Miao village, game halls and small shows between them, one of them on an earthquake. Brocade weaving, pottery and tie-dye are shown.
+  Songcheng calls the park Sanya Songcheng Show Park in English; guides write Sanya Romance Park.

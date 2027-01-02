@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jingrun-pearl-museum
+statements:
+  name: Jingrun Pearl Museum
+  alias: [Hainan Jingrun Pearl Museum, 京润珍珠博物馆, 海南京润珍珠博物馆]
+  shape: point
+  location: {value: {lat: 18.30335, lon: 109.43576}, source: "https://en.wikivoyage.org/wiki/Sanya"}
+  placed_in: {value: China > Hainan > Sanya, source: "https://www.jingrun.com/museums/"}
+  founded: {from: "1999", source: "https://www.jingrun.com/museums/"}
+  use: {value: museum, from: "1999-12", source: "https://www.jingrun.com/museums/"}
+  stood: {from: "1999-12", source: "https://www.jingrun.com/museums/", note: "built and opened"}
+  access: {value: open, source: "https://www.jingrun.com/news/events/jingrun-pearl-museum-tahitian-pearl-sale-20261026/", note: "page of 26 October 2026: open to visitors who come by themselves. The owner's page of the museum has 08:30-17:30 and no price; it was free by Wikivoyage in August 2020"}
+  visible: something
+  address: {value: "West of the Phoenix Airport junction, Tianya District", source: "https://www.jingrun.com/museums/"}
+  website: "https://www.jingrun.com/museums/"
+  picture: {rule: "the building of the Jingrun Pearl Museum in Sanya, or its halls", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://www.jingrun.com/museums/"
+  - "https://www.jingrun.com/news/events/jingrun-pearl-museum-tahitian-pearl-sale-20261026/"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+unmodelled: []
+notes: |
+  A museum of a pearl firm, ten minutes by car from the airport: nine parts on how a pearl grows, how it is farmed and worked, how to tell a true one, and its use in jewellery and medicine.
+  It shows nearly 10,000 specimens in 4,472 square metres, with texts in Chinese, English, Russian and Korean. The firm calls it China's first museum of pearls; since 2007 it has also
+  been Hainan's science hall of pearls.
+  The firm sells pearls here. In October 2026 it wrote that the house no longer lives from shopping tours.

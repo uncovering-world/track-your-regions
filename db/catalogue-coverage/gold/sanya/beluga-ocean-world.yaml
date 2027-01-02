@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: beluga-ocean-world
+statements:
+  name: Beluga Sanya Discovery Ocean World
+  alias: [Sanya Beluga Discovery Ocean World, 大白鲸三亚海洋探索世界]
+  shape: area
+  location: {value: {lat: 18.33761, lon: 109.15299}, source: "https://en.wikivoyage.org/wiki/Sanya"}
+  placed_in: {value: China > Hainan > Sanya, source: "https://www.thepaper.cn/newsDetail_forward_5580281"}
+  use: {value: aquarium, from: "2020-01-01", source: "https://www.thepaper.cn/newsDetail_forward_5580281"}
+  stood: {from: "2020-01-01", source: "https://www.thepaper.cn/newsDetail_forward_5580281", note: "the opening"}
+  visible: something
+  address: {value: "Xindao Street, Yazhou District", source: "https://en.wikivoyage.org/wiki/Sanya"}
+  picture: {rule: "the entrance or a tank of the Beluga ocean park in Yazhou, Sanya", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.thepaper.cn/newsDetail_forward_5580281"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.chinahighlights.com/sanya/"
+unmodelled: []
+notes: |
+  A sea-life park for families in Yazhou, west of the city, opened on the first day of 2020. In the month it opened it had tanks, a penguin room, a garden of birds and a water playground,
+  and a show with dolphins and sea lions was to begin at the Spring Festival. Beluga is the firm's name; no page read says that a beluga whale is kept here.
+  Whether it is open in January 2027 is not known. China Highlights names it among the sights of Yazhou Bay, and the last hours and price read are Wikivoyage's of August 2020: 10:00-17:00,
+  until 18:00 at weekends, 124 yuan (CNY).

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hele-crab
+statements:
+  name: Hele crab
+  alias: [和乐蟹]
+  shape: none
+  placed_in: {value: China > Hainan > Wanning, source: "https://zh.wikipedia.org/wiki/和乐镇", note: "named after the town of Hele"}
+  held_at: [{value: first-market, source: "https://www.chinanews.com.cn/sh/2026/11-14/10732144.shtml", note: "picked live and cooked next door"}]
+  season_rule: {value: "Best from Qingming to the Dragon Boat Festival, and from Mid-Autumn to the winter solstice", source: "https://www.thepaper.cn/newsDetail_forward_22153444"}
+  picture: {rule: "Hele crabs steamed and cut open, with their orange roe", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.thepaper.cn/newsDetail_forward_22153444"
+  - "http://www.hi.chinanews.com.cn/hnnew/2026-02-11/736417.html"
+  - "https://www.hainan.gov.cn/hainan/sxian/201512/ce092243c55f4c3685ec3744457aa968.shtml"
+  - "https://www.chinanews.com.cn/sh/2026/11-14/10732144.shtml"
+  - "https://www.chinanews.com.cn/hb/2011/10-09/3375191.shtml"
+  - "https://zh.wikipedia.org/wiki/和乐镇"
+  - "https://en.wikipedia.org/wiki/Hainan_cuisine"
+  - "https://uk.trip.com/travel-guide/destination/sanya-61/"
+unmodelled:
+  - fact: "Hele crab is a dish of Wanning and of all Hainan that a traveller in Sanya expects"
+    class: belongs-elsewhere
+    missing: "a dish of a wider region at home in a city: placed in Wanning it is not listed in Sanya, and placing it in Sanya would claim it as Sanya's"
+  - fact: "Hele crab has been a protected geographical indication of China since 2006"
+    class: product-label
+    missing: "a protected name of a food and when it was granted"
+notes: |
+  A mud crab of Xiaohai, a lagoon by the town of Hele in Wanning where rivers meet the sea. It is known for firm roe as orange as the yolk of a salted egg. Steamed for a quarter of an hour,
+  it is eaten with a dip of ginger, garlic, lime and chilli; in Sanya it is fried with chilli too.
+  It is one of Hainan's four famous dishes, and the only one from the sea. In February 2026, before the Spring Festival, farmed crabs with roe cost 160 to 180 yuan (CNY) a jin in Wanning,
+  a little more than at other times.
