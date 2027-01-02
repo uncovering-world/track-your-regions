@@ -1,5 +1,5 @@
 {
-  "read": "2026-12-27",
+  "read": "2027-01-02",
   "cities": [
     "addis-ababa",
     "auckland",
@@ -25,9 +25,11 @@
     "mopti",
     "moscow",
     "pontianak",
+    "port-of-spain",
     "rome",
     "samarkand",
     "santa-cruz-de-la-sierra",
+    "sanya",
     "seoul",
     "sydney",
     "yerevan"
@@ -59,8 +61,8 @@
       }
     },
     "missing-works": {
-      "facts": 95,
-      "subjects": 95,
+      "facts": 96,
+      "subjects": 96,
       "cities": {
         "addis-ababa": 1,
         "auckland": 5,
@@ -82,13 +84,14 @@
         "moscow": 1,
         "rome": 7,
         "samarkand": 2,
+        "sanya": 1,
         "sydney": 3,
         "yerevan": 1
       }
     },
     "missing-art-museums": {
-      "facts": 173,
-      "subjects": 173,
+      "facts": 174,
+      "subjects": 174,
       "cities": {
         "addis-ababa": 2,
         "auckland": 4,
@@ -111,6 +114,7 @@
         "margarita-island": 1,
         "mexico-city": 18,
         "moscow": 10,
+        "port-of-spain": 1,
         "rome": 12,
         "samarkand": 1,
         "santa-cruz-de-la-sierra": 3,
@@ -120,8 +124,8 @@
       }
     },
     "missing-places-of-worship": {
-      "facts": 115,
-      "subjects": 115,
+      "facts": 117,
+      "subjects": 117,
       "cities": {
         "addis-ababa": 7,
         "bali": 16,
@@ -143,6 +147,7 @@
         "mexico-city": 10,
         "moscow": 2,
         "pontianak": 3,
+        "port-of-spain": 2,
         "rome": 1,
         "samarkand": 8,
         "santa-cruz-de-la-sierra": 1,
@@ -173,8 +178,8 @@
       }
     },
     "missing-squares-and-streets": {
-      "facts": 93,
-      "subjects": 93,
+      "facts": 98,
+      "subjects": 98,
       "cities": {
         "addis-ababa": 3,
         "auckland": 3,
@@ -197,17 +202,19 @@
         "mopti": 1,
         "moscow": 3,
         "pontianak": 1,
+        "port-of-spain": 4,
         "rome": 2,
         "samarkand": 1,
         "santa-cruz-de-la-sierra": 1,
+        "sanya": 1,
         "seoul": 3,
         "sydney": 9,
         "yerevan": 1
       }
     },
     "missing-monuments-and-public-art": {
-      "facts": 75,
-      "subjects": 75,
+      "facts": 77,
+      "subjects": 77,
       "cities": {
         "addis-ababa": 3,
         "auckland": 4,
@@ -228,7 +235,9 @@
         "mexico-city": 5,
         "moscow": 2,
         "pontianak": 1,
+        "port-of-spain": 1,
         "rome": 5,
+        "sanya": 1,
         "seoul": 3,
         "sydney": 4,
         "yerevan": 5
@@ -262,8 +271,8 @@
       }
     },
     "missing-kinds": {
-      "facts": 3678,
-      "subjects": 3678,
+      "facts": 3797,
+      "subjects": 3797,
       "cities": {
         "addis-ababa": 87,
         "auckland": 205,
@@ -289,9 +298,11 @@
         "mopti": 21,
         "moscow": 122,
         "pontianak": 34,
+        "port-of-spain": 68,
         "rome": 158,
         "samarkand": 58,
         "santa-cruz-de-la-sierra": 46,
+        "sanya": 51,
         "seoul": 134,
         "sydney": 433,
         "yerevan": 101
@@ -317,8 +328,8 @@
       }
     },
     "name-is-the-wikidata-label": {
-      "facts": 209,
-      "subjects": 209,
+      "facts": 210,
+      "subjects": 210,
       "cities": {
         "addis-ababa": 3,
         "auckland": 4,
@@ -341,6 +352,7 @@
         "mopti": 1,
         "moscow": 12,
         "pontianak": 1,
+        "port-of-spain": 1,
         "rome": 8,
         "samarkand": 3,
         "santa-cruz-de-la-sierra": 1,
@@ -363,15 +375,15 @@
       }
     },
     "facts-only-the-article-states": {
-      "facts": 2121,
-      "subjects": 894,
+      "facts": 2127,
+      "subjects": 897,
       "cities": {
         "addis-ababa": 20,
         "auckland": 14,
         "bali": 23,
-        "bangkok": 191,
+        "bangkok": 190,
         "beijing": 156,
-        "berlin": 185,
+        "berlin": 184,
         "bobo-dioulasso": 3,
         "cairo": 93,
         "cape-town": 17,
@@ -386,13 +398,15 @@
         "kyoto": 101,
         "lisbon": 117,
         "margarita-island": 5,
-        "mexico-city": 94,
+        "mexico-city": 93,
         "mopti": 2,
         "moscow": 167,
         "pontianak": 6,
+        "port-of-spain": 7,
         "rome": 237,
         "samarkand": 34,
         "santa-cruz-de-la-sierra": 7,
+        "sanya": 2,
         "seoul": 39,
         "sydney": 39,
         "yerevan": 89
@@ -404,9 +418,9 @@
       "cities": {
         "addis-ababa": 9,
         "auckland": 2,
-        "bali": 30,
+        "bali": 29,
         "bangkok": 102,
-        "beijing": 72,
+        "beijing": 71,
         "berlin": 90,
         "bobo-dioulasso": 2,
         "cairo": 77,
@@ -427,6 +441,7 @@
         "rome": 183,
         "samarkand": 10,
         "santa-cruz-de-la-sierra": 1,
+        "sanya": 2,
         "seoul": 20,
         "sydney": 22,
         "yerevan": 17
@@ -456,8 +471,8 @@
         "rome": 41,
         "samarkand": 3,
         "santa-cruz-de-la-sierra": 1,
+        "sanya": 1,
         "seoul": 3,
-        "sydney": 1,
         "yerevan": 9
       }
     },
@@ -465,7 +480,6 @@
       "facts": 19,
       "subjects": 19,
       "cities": {
-        "bali": 1,
         "bangkok": 1,
         "beijing": 3,
         "berlin": 2,
@@ -475,13 +489,14 @@
         "istanbul": 1,
         "krakow": 1,
         "mexico-city": 1,
+        "port-of-spain": 1,
         "seoul": 2,
         "yerevan": 1
       }
     },
     "no-picture": {
-      "facts": 15,
-      "subjects": 15,
+      "facts": 14,
+      "subjects": 14,
       "cities": {
         "bali": 3,
         "beijing": 1,
@@ -490,20 +505,19 @@
         "delhi": 3,
         "istanbul": 1,
         "mexico-city": 1,
-        "moscow": 1,
         "samarkand": 1,
         "seoul": 1
       }
     },
     "kinds-of-a-place": {
-      "facts": 143,
-      "subjects": 143,
+      "facts": 140,
+      "subjects": 140,
       "cities": {
         "addis-ababa": 2,
         "bali": 2,
-        "bangkok": 15,
+        "bangkok": 14,
         "beijing": 12,
-        "berlin": 10,
+        "berlin": 7,
         "cairo": 4,
         "cape-town": 1,
         "cusco-region": 1,
@@ -518,20 +532,21 @@
         "rome": 21,
         "samarkand": 3,
         "santa-cruz-de-la-sierra": 1,
+        "sanya": 1,
         "seoul": 6,
         "sydney": 6,
         "yerevan": 5
       }
     },
     "type-within-the-kind": {
-      "facts": 56,
-      "subjects": 56,
+      "facts": 57,
+      "subjects": 57,
       "cities": {
         "addis-ababa": 2,
         "auckland": 1,
         "bangkok": 2,
         "beijing": 4,
-        "berlin": 6,
+        "berlin": 7,
         "cairo": 1,
         "cape-town": 2,
         "cusco-region": 1,
@@ -552,24 +567,24 @@
       }
     },
     "iconic-works": {
-      "facts": 9,
-      "subjects": 9,
+      "facts": 6,
+      "subjects": 6,
       "cities": {
         "cairo": 1,
         "krakow": 1,
         "mexico-city": 1,
-        "rome": 6
+        "rome": 3
       }
     },
     "pin-of-a-ground": {
-      "facts": 219,
-      "subjects": 219,
+      "facts": 221,
+      "subjects": 221,
       "cities": {
         "addis-ababa": 1,
         "auckland": 2,
         "bali": 2,
         "bangkok": 15,
-        "beijing": 12,
+        "beijing": 13,
         "berlin": 17,
         "cairo": 11,
         "cape-town": 2,
@@ -587,6 +602,7 @@
         "rome": 38,
         "samarkand": 6,
         "santa-cruz-de-la-sierra": 2,
+        "sanya": 1,
         "seoul": 7,
         "sydney": 4,
         "yerevan": 7
@@ -601,15 +617,15 @@
       }
     },
     "another-acceptable-value": {
-      "facts": 556,
-      "subjects": 446,
+      "facts": 571,
+      "subjects": 454,
       "cities": {
         "addis-ababa": 6,
         "auckland": 1,
         "bali": 10,
-        "bangkok": 41,
+        "bangkok": 42,
         "beijing": 31,
-        "berlin": 51,
+        "berlin": 52,
         "bobo-dioulasso": 1,
         "cairo": 28,
         "cape-town": 4,
@@ -618,18 +634,20 @@
         "delhi": 26,
         "havana": 9,
         "ilha-de-mocambique": 1,
-        "istanbul": 41,
-        "krakow": 32,
+        "istanbul": 42,
+        "krakow": 34,
         "kyoto": 10,
         "lisbon": 20,
         "margarita-island": 1,
-        "mexico-city": 25,
-        "moscow": 40,
+        "mexico-city": 27,
+        "moscow": 41,
+        "port-of-spain": 1,
         "rome": 81,
         "samarkand": 7,
         "santa-cruz-de-la-sierra": 5,
+        "sanya": 5,
         "seoul": 18,
-        "sydney": 16,
+        "sydney": 17,
         "yerevan": 32
       }
     },
@@ -648,14 +666,14 @@
       }
     },
     "no-page-of-its-own": {
-      "facts": 146,
-      "subjects": 145,
+      "facts": 137,
+      "subjects": 137,
       "cities": {
         "addis-ababa": 1,
         "auckland": 1,
         "bali": 7,
-        "bangkok": 7,
-        "beijing": 8,
+        "bangkok": 6,
+        "beijing": 7,
         "berlin": 22,
         "cairo": 18,
         "cape-town": 3,
@@ -665,16 +683,17 @@
         "havana": 2,
         "higuey": 1,
         "istanbul": 4,
-        "krakow": 11,
-        "kyoto": 2,
+        "krakow": 9,
+        "kyoto": 1,
         "lisbon": 5,
         "mexico-city": 2,
-        "moscow": 6,
+        "moscow": 4,
         "pontianak": 1,
-        "rome": 7,
+        "port-of-spain": 1,
+        "rome": 6,
         "samarkand": 5,
         "seoul": 10,
-        "sydney": 5,
+        "sydney": 3,
         "yerevan": 2
       }
     },
@@ -706,8 +725,8 @@
       }
     },
     "monument-inside-a-listed-zone": {
-      "facts": 27,
-      "subjects": 27,
+      "facts": 28,
+      "subjects": 28,
       "cities": {
         "bangkok": 5,
         "cairo": 7,
@@ -717,9 +736,10 @@
         "lisbon": 1,
         "mexico-city": 2,
         "rome": 1,
-        "samarkand": 2
+        "samarkand": 2,
+        "sanya": 1
       }
     }
   },
-  "without_cause": 31
+  "without_cause": 32
 }

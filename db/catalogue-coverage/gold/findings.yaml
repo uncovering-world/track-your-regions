@@ -88,8 +88,10 @@
   finding: >-
     A place shows the English label of its Wikidata item, which is often not the name it goes by: Three-year Slope for
     Sannenzaka, Big Vishnu for Garuda Wisnu Kencana, Ginkaku-ji Temple
-  verdict: asked
-  issues: [3476]
+  verdict: accepted
+  reason: >-
+    The shown name stays the label, by the maintainer's decision of 2026-12-28 (#3476). On random places where the label and the
+    article's title differ, the label serves a traveller in 90 of 100. Search finds a place by the title too.
   match:
     - {field: name, outcome: [differ]}
 
@@ -133,7 +135,7 @@
 - cause: parts-not-tied-to-their-whole
   finding: A place is not tied to the whole it is a part of, such as the Altes Museum to Museum Island, the whole is a route or a day trip the catalogue does not hold, or a scattered whole such as the Catacombs of Rome stands at one pin
   verdict: asked
-  issues: [1944, 3082]
+  issues: [3082]
   match:
     - {field: part_of, outcome: [differ, only in the gold]}
     - {field: location, outcome: [only in the catalogue]}
