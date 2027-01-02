@@ -23,7 +23,7 @@ unmodelled:
     class: one-of-many-places
     missing: "a food sold at an open set of places"
   - fact: "The craft of Beijing's preserved fruit was put on China's national list of living heritage in 2021, in its fifth part"
-    class: product-label
+    class: designation
     missing: "a state's list of protected crafts, and when a food was put on it"
 notes: |
   Apples, apricots, pears, dates and haws, peeled, stoned, boiled in syrup and dried until they are clear as amber: chewy, sour and sweet, dry to the touch. Those of the south keep more of their juice or wear a coat of sugar.

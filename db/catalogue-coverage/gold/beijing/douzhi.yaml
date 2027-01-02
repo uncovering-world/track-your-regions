@@ -28,7 +28,7 @@ unmodelled:
     class: one-of-many-places
     missing: "a drink served at an open set of places, of which held_at names only those with a file"
   - fact: "The custom of drinking douzhi was put on Beijing's list of living heritage in 2007"
-    class: product-label
+    class: designation
     missing: "a city's list of protected crafts, and when a drink was put on it"
 notes: |
   A grey-green, sour, warm drink, and the test of a visitor: "Who has not drunk douzhi has not been to Beijing," the writer Wang Zengqi says. It is what is left when starch for noodles is taken from mung beans, fermented and then slowly boiled. It smells of something gone off.

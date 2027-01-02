@@ -30,7 +30,7 @@ unmodelled:
     class: one-of-many-places
     missing: "a drink sold at an open set of places"
   - fact: "The craft of Beijing's erguotou was put on China's national list of living heritage in 2008"
-    class: product-label
+    class: designation
     missing: "a state's list of protected crafts, and when a drink was put on it"
 notes: |
   A clear, strong spirit of sorghum, mostly 44 to 56 percent, and the everyday drink of the city: cheap, sharp and sold in every corner shop.

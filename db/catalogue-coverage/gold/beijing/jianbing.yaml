@@ -31,7 +31,7 @@ unmodelled:
     class: one-of-many-places
     missing: "a dish served at an open set of places"
   - fact: "The making of jianbing guozi was put on Tianjin's list of living heritage in June 2017"
-    class: product-label
+    class: designation
     missing: "a city's list of protected crafts, and when a dish was put on it"
 notes: |
   Breakfast from a cart. The cook spreads batter on a hot round plate, breaks an egg over it, adds spring onion, coriander, sauce and a crisp sheet of fried dough, and folds it to be eaten while walking. It is made to order, so there is often a queue.

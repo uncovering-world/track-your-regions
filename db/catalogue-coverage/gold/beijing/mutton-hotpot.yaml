@@ -34,7 +34,7 @@ unmodelled:
     class: one-of-many-places
     missing: "a dish served at an open set of places, of which held_at names only those with a file"
   - fact: "The mutton hotpot of Donglaishun was put on China's national list of living heritage in 2008"
-    class: product-label
+    class: designation
     missing: "a state's list of protected crafts, and when a dish was put on it"
 notes: |
   A copper pot with a chimney of burning charcoal stands on the table. One dips slices of mutton as thin as paper in the boiling water until the colour turns, 8 to 10 seconds by a guide, and then in a sauce of sesame paste, chive flowers and fermented bean curd.
