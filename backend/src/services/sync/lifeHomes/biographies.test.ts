@@ -18,15 +18,15 @@ describe('what the answers tell of each place', () => {
       [keyOfHome(pairs[0]), { life: true, acts: ['worked'] }], [keyOfHome(pairs[1]), { life: false, acts: ['studied'] }], [keyOfHome(pairs[3]), { life: false, acts: [] }],
     ]);
     expect(toldOf(pairs, readings)).toEqual(new Map([
-      [CHAPEL, { lives: [{ person: 'Q1', acts: ['worked'] }], unread: true }], [GARDENS, { lives: [], unread: false }],
+      [CHAPEL, { lives: [{ person: 'Q1', acts: ['worked'], passages: pairs[0].article }], unread: true }], [GARDENS, { lives: [], unread: false }],
     ]));
   });
 });
 
 describe('a person told of at a place and at a part of it', () => {
   const life = (person: string, more: Partial<HomeLife> = {}): HomeLife =>
-    ({ person, name: person, list: 'world', statements: [], article: null, biography: { person, acts: ['worked'] }, ...more });
-  const home = (item: string, ...lives: HomeLife[]): ChosenHome => ({ place: { item, titles: {}, tomb: false, museum: false, statements: [] }, lives });
+    ({ person, name: person, list: 'world', statements: [], article: null, biography: { person, acts: ['worked'], passages: { place: 'Chapel', text: 'They worked there.' } }, ...more });
+  const home = (item: string, ...lives: HomeLife[]): ChosenHome => ({ place: { item, titles: {}, tomb: false, museum: false, confines: false, statements: [] }, lives });
   const named = (homes: ChosenHome[]) => homes.map(({ place, lives }) => [place.item, lives.map(({ person }) => person)] as const);
   const left = (homes: ChosenHome[], givingWay: Record<string, string[]>, heldAt: Record<string, string[]> = {}) =>
     withoutParts(homes, new Map(Object.entries(givingWay)), new Map([...named(homes), ...Object.entries(heldAt)])).items.map(({ place, lives }) => [place.item, ...lives.map(({ person }) => person)]);

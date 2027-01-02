@@ -8,8 +8,10 @@ const LISTED = new Map<string, ListedPerson>([
   ['Q5', { wikidata: 'Q5', name: 'A Local Poet', list: 'local' }],
 ]);
 const TEXT = { place: 'A house', text: 'They lived here.' };
+/** What a biography says of a place; nothing here reads it. */
+const PASSAGES = { place: 'A house', text: 'They lived there.' };
 const place = (item: string, wikis: number, more: Partial<HomePlace> = {}): HomePlace => ({
-  item, titles: Object.fromEntries(Array.from({ length: wikis }, (_, i) => [`w${i}wiki`, `House ${item}`])), tomb: false, museum: false, statements: [], ...more,
+  item, titles: Object.fromEntries(Array.from({ length: wikis }, (_, i) => [`w${i}wiki`, `House ${item}`])), tomb: false, museum: false, confines: false, statements: [], ...more,
 });
 const says = (...people: string[]): ArticleLives => people.map(person => ({ person, name: person, article: TEXT }));
 const born = (person: string) => [{ person, act: 'born' as const, statement: `${person}$1` }];
@@ -56,7 +58,7 @@ describe('which houses become places (ADR-0293)', () => {
   });
 
   it('takes a person by their biography, beside whom the house\'s article names, and once where both do (ADR-0336)', () => {
-    const told = { lives: [{ person: 'Q7327', acts: ['worked' as const] }], unread: false };
+    const told = { lives: [{ person: 'Q7327', acts: ['worked' as const], passages: PASSAGES }], unread: false };
     const { chosen } = chooseHomes(
       [place('Q10', 0, { biographies: told }), place('Q11', 3, { biographies: told }), place('Q12', 3, { biographies: told }), place('Q13', 9, { tomb: true, biographies: told })],
       new Map([['Q11', says('Q1001', 'Q900')], ['Q12', says('Q7327')]]), LISTED, new Map(), new Set(),
@@ -73,7 +75,7 @@ describe('which houses become places (ADR-0293)', () => {
     const listed = new Map<string, ListedPerson>([
       [IVANA, { wikidata: IVANA, name: 'Ivana Trump', list: 'world' }], [DALI, { wikidata: DALI, name: 'Salvador Dalí', list: 'world' }],
     ]);
-    const told = (person: string) => ({ biographies: { lives: [{ person, acts: ['lived' as const] }], unread: false } });
+    const told = (person: string) => ({ biographies: { lives: [{ person, acts: ['lived' as const], passages: PASSAGES }], unread: false } });
     const places = [
       place('Trump Tower', 30, told(IVANA)), place('Castle of Púbol', 12, told(DALI)),
       // At a house few Wikipedias write about nobody else enters, and a statement leaves the listed alone.

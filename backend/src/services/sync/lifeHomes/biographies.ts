@@ -105,7 +105,7 @@ export function toldOf(pairs: readonly BiographyPair[], byPair: ReadonlyMap<stri
     const place = told.get(pair.item) ?? { lives: [], unread: false };
     told.set(pair.item, place);
     if (!reading) place.unread = true;
-    else if (reading.life) place.lives.push({ person: pair.person, acts: reading.acts });
+    else if (reading.life) place.lives.push({ person: pair.person, acts: reading.acts, passages: pair.article });
   }
   return told;
 }

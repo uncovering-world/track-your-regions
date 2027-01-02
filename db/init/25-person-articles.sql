@@ -87,4 +87,29 @@ CREATE TABLE IF NOT EXISTS workbench.life_biography_readings (
 );
 CREATE INDEX IF NOT EXISTS life_biography_readings_person ON workbench.life_biography_readings (person, asked_at DESC);
 
+-- What Jev read of somebody at a castle, a fortress, a prison or a camp: whether they were held there against
+-- their will, as Nelson Mandela at Pollsmoor Prison, and whether they were ever there free (#3910). Asked over the
+-- text that brings them there, the place's own article or the passages of their biographies. One row per call,
+-- found and asked again by the rule of life_home_act_readings. Writer and reader:
+-- services/sync/lifeHomes/readingStore.ts, for the run of source 15; services/jev/jevSpend.ts sums what the calls cost.
+CREATE TABLE IF NOT EXISTS workbench.life_captivity_readings (
+    id            integer GENERATED ALWAYS AS IDENTITY CONSTRAINT life_captivity_readings_pkey PRIMARY KEY,
+    person        varchar(16) NOT NULL CONSTRAINT life_captivity_readings_person_check CHECK (person ~ '^Q[1-9][0-9]*$'),
+    -- the article's title, or the place as Jev was told of it: 'Bastille (castle; prison; in Paris, France)'
+    place         text NOT NULL CONSTRAINT life_captivity_readings_place_check CHECK (place <> ''),
+    text_sha256   char(64) NOT NULL CONSTRAINT life_captivity_readings_text_sha256_check CHECK (text_sha256 ~ '^[0-9a-f]{64}$'),
+    -- the version of the questions asked (CAPTIVITY_QUESTION_VERSION in services/jev/captivityQuestion.ts)
+    question      smallint NOT NULL CONSTRAINT life_captivity_readings_question_check CHECK (question > 0),
+    model         varchar(40) NOT NULL,
+    -- as the answers were read when they came; both NULL for an ask with an answer the client refused. A run reads
+    -- them from the answers, and of these only whether captive is NULL
+    captive       boolean,
+    free          boolean,
+    answers       jsonb NOT NULL,
+    input_tokens  integer NOT NULL CONSTRAINT life_captivity_readings_input_tokens_check CHECK (input_tokens >= 0),
+    asked_at      timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT life_captivity_readings_read_whole CHECK ((captive IS NULL) = (free IS NULL))
+);
+CREATE INDEX IF NOT EXISTS life_captivity_readings_person ON workbench.life_captivity_readings (person, asked_at DESC);
+
 COMMENT ON TABLE workbench.person_articles IS 'The wikitext of the two longest articles about each famous person of the world list, over ten Wikipedias (#3384, ADR-0336). The text is Wikipedia''s, CC BY-SA 4.0, and is never shown.';

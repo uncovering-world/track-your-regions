@@ -79,7 +79,7 @@ async function clearPlaces(): Promise<void> {
   await clearArticles();
   await clearBiographies();
   await pool.query('DELETE FROM person_portraits');
-  await pool.query('TRUNCATE life_home_readings, life_home_act_readings');
+  await pool.query('TRUNCATE life_home_readings, life_home_act_readings, life_captivity_readings');
 }
 
 beforeAll(async () => { await commonsCopyOf({ 'place/0': [0, 0] }, []); });
@@ -142,6 +142,32 @@ describe('the places the biographies tell of (ADR-0336)', () => {
     );
     await runHomes();
     expect(await livesAt(RITZ)).toEqual([`${HEMINGWAY} article lived`]);
+  });
+
+  it('says of a prisoner that they were held, and not that they lived or worked there, once it is read and only at a prison (#3910)', async () => {
+    const typeOf = async () => (await pool.query<{ type: string }>(
+      'SELECT type FROM source_records WHERE source_id = $1 AND external_id = $2', [LIFE_HOMES_SOURCE_ID, BATEAU])).rows[0].type;
+    await biographiesAre([{ person: PICASSO, wikitext: 'He lived and worked, held by guards, at [[Le Bateau-Lavoir]].' }]);
+    await runHomes();
+    expect(await livesAt(BATEAU)).toEqual([`${PICASSO} biography lived,worked`]);
+
+    await pool.query(
+      `WITH prison AS (INSERT INTO wikidata_class_closure (class, ancestor) VALUES ('Q40357', 'Q40357'))
+       INSERT INTO wikidata_claims (subject, property, statement_id, rank, value_item) VALUES ($1, 'P31', $1 || '$3', 0, 'Q40357')`, [BATEAU]);
+    vi.mocked(askJevChoices).mockImplementation(async (state, questions) => {
+      if ('held' in questions) throw new Error('Jev is down');
+      return byWord(state, questions);
+    });
+    expect(await runHomes()).toMatch(/What the people did at the houses left unread, as [^:]+: 1, which the next run reads/);
+    expect(await livesAt(BATEAU)).toEqual([`${PICASSO} biography lived,worked`]);
+
+    vi.mocked(askJevChoices).mockImplementation(byWord);
+    await runHomes();
+    expect([await livesAt(BATEAU), await typeOf()]).toEqual([[`${PICASSO} biography held`], 'place-of-imprisonment']);
+    const asked = vi.mocked(askJevChoices).mock.calls.length;
+    expect(await runHomes()).toContain('Jev was asked nothing');
+    expect(vi.mocked(askJevChoices).mock.calls).toHaveLength(asked);
+    expect((await pool.query('SELECT person, captive, free FROM life_captivity_readings')).rows).toEqual([{ person: PICASSO, captive: true, free: false }]);
   });
 
   it('is one place with one record more where another kind holds it', async () => {

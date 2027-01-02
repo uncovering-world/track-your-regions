@@ -1343,6 +1343,21 @@ export interface LifeBiographyReadingsRow {
   asked_at: Date;
 }
 
+/** The table `life_captivity_readings`. */
+export interface LifeCaptivityReadingsRow {
+  id: number;
+  person: string;
+  place: string;
+  text_sha256: string;
+  question: number;
+  model: string;
+  captive: boolean | null;
+  free: boolean | null;
+  answers: unknown;
+  input_tokens: number;
+  asked_at: Date;
+}
+
 /** The table `life_home_act_readings`. */
 export interface LifeHomeActReadingsRow {
   id: number;
@@ -2578,6 +2593,7 @@ export const RELATION_SCHEMAS = {
   lead_dedication_readings: "workbench",
   life_act_readings: "workbench",
   life_biography_readings: "workbench",
+  life_captivity_readings: "workbench",
   life_home_act_readings: "workbench",
   life_home_readings: "workbench",
   life_marker_addresses: "workbench",
@@ -3013,6 +3029,11 @@ export const COLUMN_WIDTHS = {
     model: 40,
     acts: 8,
   },
+  life_captivity_readings: {
+    person: 16,
+    text_sha256: 64,
+    model: 40,
+  },
   life_home_act_readings: {
     person: 16,
     text_sha256: 64,
@@ -3343,7 +3364,7 @@ export const CHECK_VALUES = {
     via: ["commemorates", "memorials-category", "main-subject", "named-after", "statues-category", "depicts", "lead", "war-narrowed-by-event", "war-narrowed-by-lead", "war-narrowed-to-person", "map-subject", "life-house", "curator"],
   },
   experience_subjects: {
-    acts: ["born", "lived", "studied", "worked", "died"],
+    acts: ["born", "lived", "studied", "worked", "held", "died"],
     read_from: ["statement", "category", "lead-reading", "map-tag", "photo", "article", "biography", "curator"],
   },
   experience_sync_bars: {
