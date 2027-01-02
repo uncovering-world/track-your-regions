@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: null
+statements:
+  name: "The Thinker, Dresden"
+  alias: [Der Denker, Le Penseur]
+  held_at: {value: albertinum-dresden, from: "1904", source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures", note: "bought for the sculpture collection in October"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  work_type: sculpture
+  copy_of: {value: the-thinker, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  made: {from: "1904", source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  picture: "August Rodin Der Denker Albertinum.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+  - "https://commons.wikimedia.org/wiki/File:August_Rodin_Der_Denker_Albertinum.jpg"
+  - "https://de.wikipedia.org/wiki/Der_Denker"
+  - "https://albertinum.skd.museum/ausstellungen/das-grosse-drama-auguste-rodin-und-der-streit-um-die-moderne/"
+unmodelled: []
+notes: |
+  A large plaster, in the hall of sculptures of the Albertinum in 2024 by the picture's page. Georg Treu, head of the collection,
+  bought Rodins for Dresden from 1894, the first of any German museum. The Albertinum shows about 70 of its sculptures in an
+  exhibition, The Great Drama, from 31 October 2026 to 22 August 2027; the page does not name this one among them, and no other of
+  2025 or later was read that shows it.

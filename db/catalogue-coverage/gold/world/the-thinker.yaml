@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q18003128}
+statements:
+  name: The Thinker
+  alias: [Le Penseur, The Poet, Der Denker, 考える人]
+  shape: none
+  construction: {from: "1881~", until: "1904", source: "https://en.wikipedia.org/wiki/The_Thinker", note: "the small model was made around 1881 for The Gates of Hell; the large one, of about 1.8 m, was shown at the Salon of 1904. The casting of each bronze is in its own file"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/The_Thinker"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_Thinker"
+  picture: "Classic view of The Thinker (8437831806).jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Thinker"
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+  - "https://fr.wikipedia.org/wiki/Le_Penseur"
+  - "https://de.wikipedia.org/wiki/Der_Denker"
+  - "https://ja.wikipedia.org/wiki/考える人_(ロダン)"
+  - "https://it.wikipedia.org/wiki/Il_pensatore"
+  - "https://www.musee-rodin.fr/en/musee/collections/oeuvres/thinker"
+  - "https://www.musee-rodin.fr/en/museum/institution/original-bronze-casts"
+  - "https://clevelandhistorical.org/items/show/575"
+  - "https://collection.nmwa.go.jp/en/S.1959-0040.html"
+  - "https://artsandculture.google.com/asset/the-thinker-enlarged/QgFkoxeF9CjD1w"
+  - "https://cool.culturalheritage.org/jaic/articles/jaic37-02-002.html"
+  - "https://www.gipsformerei-katalog.de/en/The-Thinker/R-03134"
+  - "https://de.wikipedia.org/wiki/Kunsthaus_Zürich"
+  - "https://en.wikipedia.org/wiki/Bakırköy_Psychiatric_Hospital"
+  - "https://louisville.edu/visits/explore-campus/belknap-campus/thinker"
+unmodelled: []
+notes: |
+  A naked man sitting with his chin on his hand. Rodin made him about 70 cm high for the top of The Gates of Hell, where he was
+  called The Poet and stood for Dante looking down on the circles of Hell. He was shown alone in 1888. Henri Lebossé enlarged him
+  to about 1.8 m for Rodin in 1902 and 1903, by the Tokyo museum; the Musée Rodin dates the large one 1904. That large size is the
+  one of the squares and the museums' gardens. Each large cast stands on its own ground, so the whole has no point.
+  Pages count the large bronzes differently: 28 and then about 29 in the English article, about 29 in the Japanese one, which also
+  quotes the Shizuoka museum's 21, and 25 by a page on Cleveland's. The German article has over 20 of bronze and plaster together.
+  The Musée Rodin, Rodin's heir, lets no more than twelve be cast after his models; Bielefeld's is marked 13/13 all the same. The
+  casts of his lifetime came from two foundries, A. A. Hébrard and Alexis Rudier.
+  Twenty-two bronzes and six plasters of the large size have a file each, here or in the folders of Kyoto and Moscow. One more bronze
+  of the Museo Soumaya in Mexico City is told there, in the file of its Rodin collection.
+  The first large plaster, tinted like bronze, was set before the Panthéon in Paris in 1904, broken by a vandal and scrapped, by
+  the English list; the bronze followed it there in 1906.
+  Large casts without a file, and why:
+  Houston's Museum of Fine Arts, in a conservation journal's list of 1998 and on no later page read; Denver's, bought by a savings
+  bank in 1966, in the same list alone; the one of the B. Gerald Cantor Sculpture Center in New York, by Georges Rudier, in that list
+  too, which is perhaps the one Stanford has now.
+  Zürich, Cologne and Singapore, and Costa Rica's national dance company, which only the German article's list calls large, with no
+  foundry, year or number; the article on the Kunsthaus in Zürich tells of no Thinker but the one on The Gates of Hell.
+  Istanbul's, in the court of the Bakırköy hospital, is in that list as well, but its own article calls it a copy only.
+  The Walters gallery in Baltimore, in the list of 1998, had the cast that Louisville has now.
+  Berlin's, which the lists of 1998 and of the German article call large, is of the first size: the plaster workshop of the Berlin
+  museums gives 68 by 38 cm for what it casts after it. It is in the Alte Nationalgalerie.
+  Without a file are the small casts, and those whose size no page gives: Melbourne's of 1884, the first bronze of all, and those
+  of Geneva, Washington, Glasgow, the Vatican, Toronto, Montreal and Oslo; the one of Laren, badly damaged by thieves in 2007 and
+  shown again from 2010; and the one of Cantor Fitzgerald in New York, which outlived the fall of the towers on 11 September 2001
+  and has been missing since.
+  The lists name some twenty more, as far as Viña del Mar, with no size, foundry or year, and copies by other hands.

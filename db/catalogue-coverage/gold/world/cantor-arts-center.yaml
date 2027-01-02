@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q1672708}
+statements:
+  name: Cantor Arts Center
+  alias: [Iris & B. Gerald Cantor Center for Visual Arts]
+  shape: point
+  location: {lat: 37.43298, lon: -122.17084}
+  placed_in: United States > California > Stanford
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Cantor_Arts_Center"
+notes: |
+  In the gold for its cast of The Thinker.

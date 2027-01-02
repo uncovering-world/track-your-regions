@@ -203,6 +203,15 @@ describe('validateGold', () => {
     expect(problemsWith({ 'currywurst.yaml': wrongSort }).join('\n')).toMatch(/replica_of names bust-of-nefertiti, a work, where a place stands/);
   });
 
+  it('lets a museum\'s cast name the work it is cast from, which is a place, and holds every other work to its sort', () => {
+    const bust = BERLIN['bust-of-nefertiti.yaml'] ?? '';
+    const naming = (field: string) => problemsWith({ 'bust-of-nefertiti.yaml': bust.replace('statements:', `statements:\n  ${field}: museum-island`) }).join('\n');
+    expect(naming('copy_of')).not.toMatch(/copy_of names/);
+    expect(problemsWith({ 'bust-of-nefertiti.yaml': bust.replace('statements:', 'statements:\n  copy_of: nowhere') }).join('\n')).toMatch(/copy_of names nowhere, which no gold file is/);
+    const turned = BERLIN['neues-museum.yaml']?.replace('value: museum-island', 'value: bust-of-nefertiti') ?? '';
+    expect(problemsWith({ 'neues-museum.yaml': turned }).join('\n')).toMatch(/part_of names bust-of-nefertiti, a work, where a place stands/);
+  });
+
   it('refuses parts that go round', () => {
     const island = BERLIN['museum-island.yaml']?.replace('shape: area', 'shape: area\n  part_of: {value: neues-museum, role: feature}') ?? '';
     expect(problemsWith({ 'museum-island.yaml': island })).toContainEqual(expect.stringMatching(/^part_of goes round: /));

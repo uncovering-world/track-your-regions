@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: null
+statements:
+  name: "The Burghers of Calais, Paris"
+  alias: [Les Bourgeois de Calais]
+  held_at: {value: musee-rodin-paris, from: "1955", source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais", note: "in the garden; passers-by in the rue de Varenne can glimpse it, by the museum's page. Given to the museum in 1955"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  work_type: sculpture
+  copy_of: {value: the-burghers-of-calais, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  iconic: true
+  made: {from: "1926", source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais-0", note: "cast in sand"}
+  commemorates:
+    - {value: Q676340, source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais", note: "the siege of 1347: six citizens gave the keys of the town to the King of England to end it"}
+  picture: "Les Bourgeois de Calais, Musée Rodin garden, Paris August 2013.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"
+  - "https://www.musee-rodin.fr/en/museum/musee-rodin/sculpture-garden"
+  - "https://fr.wikipedia.org/wiki/Les_Bourgeois_de_Calais"
+  - "https://de.wikipedia.org/wiki/Die_Bürger_von_Calais"
+  - "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais"
+  - "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais-0"
+unmodelled: []
+notes: |
+  The Musée Rodin's own bronze of the group, number S.00450, 217 by 255 by 197 cm. The garden lies behind the museum's door and
+  ticket. The figures of the group cast one by one, in 1988, stand in the garden too, by the French article. The museum warns that
+  its works may be lent.

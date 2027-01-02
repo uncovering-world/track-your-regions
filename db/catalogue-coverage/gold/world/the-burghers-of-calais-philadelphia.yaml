@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: "The Burghers of Calais, Philadelphia"
+  alias: [Les Bourgeois de Calais]
+  shape: point
+  location: {value: {lat: 39.961936, lon: -75.173933}, source: "https://commons.wikimedia.org/wiki/File:The_burghers_of_Calais.jpg", note: "where a photograph of the group was taken; no page read gives its own point"}
+  placed_in: United States > Pennsylvania > Philadelphia
+  stood:
+    - {from: "1929", until: "195X", reason: removed, source: "https://whyy.org/articles/rodins-burghers-back-in-lustrous-misery/", note: "in the east garden, from the opening of the museum; taken indoors, marred by corrosion"}
+    - {from: "2013-03", source: "https://whyy.org/articles/rodins-burghers-back-in-lustrous-misery/", note: "back on its first place"}
+  construction: {from: "1919", until: "1921", source: "https://www.philamuseum.org/objects/103361", note: "the English, French and Japanese articles give 1925, the German one 1919 to 1922"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  part_of: {value: the-burghers-of-calais, role: copy, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  commemorates:
+    - {value: Q676340, source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais", note: "the siege of 1347: six citizens gave the keys of the town to the King of England to end it"}
+  visible: something
+  picture: "The Burghers of Calais - www.joyofmuseums.com - Rodin Museum, Philadelphia.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"
+  - "https://whyy.org/articles/rodins-burghers-back-in-lustrous-misery/"
+  - "https://www.philamuseum.org/objects/103361"
+  - "https://www.philamuseum.org/rodin-museum"
+  - "https://fr.wikipedia.org/wiki/Les_Bourgeois_de_Calais"
+  - "https://de.wikipedia.org/wiki/Die_Bürger_von_Calais"
+  - "https://ja.wikipedia.org/wiki/カレーの市民"
+  - "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais"
+unmodelled: []
+notes: |
+  In the east garden of the Rodin Museum on the Benjamin Franklin Parkway, which the Philadelphia Museum of Art runs for the city.
+  Conservators cleaned the bronze by laser and gave it a new patina of greens and browns before it went back, as the last step of
+  the museum's renovation.
+  The museum's page, read in January 2027, lists it among the artwork on view. It says nothing of a gate or a ticket for the
+  garden, so no access is stated.
+  The Japanese article tells of a cast of 1919-1921 that Kojiro Matsukata ordered and that went to an American collector in the
+  1920s. The years are this cast's, but the page does not say that it is this one.

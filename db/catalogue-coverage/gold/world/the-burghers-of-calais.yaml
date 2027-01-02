@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q978987}
+statements:
+  name: The Burghers of Calais
+  alias: [Les Bourgeois de Calais, Monument to The Burghers of Calais, Die Bürger von Calais, カレーの市民]
+  shape: none
+  construction: {from: "1884", until: "1889", source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais", note: "the model: the town of Calais gave the commission in 1884, and the group was finished in plaster in 1889; the casting of each bronze is in its own file"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  commemorates:
+    - {value: Q676340, source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais", note: "the siege of 1347: six citizens gave the keys of the town to the King of England to end it"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"
+  picture: "Rodin Burghers of Calais plaster.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"
+  - "https://fr.wikipedia.org/wiki/Les_Bourgeois_de_Calais"
+  - "https://de.wikipedia.org/wiki/Die_Bürger_von_Calais"
+  - "https://ja.wikipedia.org/wiki/カレーの市民"
+  - "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais"
+  - "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais-0"
+  - "https://www.musee-rodin.fr/en/museum/institution/original-bronze-casts"
+  - "https://kunstmuseumbasel.ch/en/74"
+unmodelled: []
+notes: |
+  Six men of Calais on their way to the king of England in 1347, barefoot and with ropes round their necks, to give up the keys of
+  the town and their lives. The group is cast as one, and every cast of it stands on its own ground, so the whole has no point.
+  Twelve bronzes exist, and no more may be made. Four were cast in Rodin's life (Calais, Copenhagen, Mariemont, London) and eight
+  after his death by the Musée Rodin, his heir: Philadelphia, Paris, Basel, Washington, Tokyo, Pasadena, New York and Seoul. The
+  last was cast in 1995 for the Samsung Foundation in Seoul.
+  Twelve is the limit the museum sets for an original bronze; the English article calls it French law, and the French one says
+  that an order of 1995 on the museum's trade confirmed it. Each of the twelve has a file here or in Seoul's folder, and so have
+  two plasters of the whole group, in Venice and Meudon.
+  The museum's page prints 1894 for the mayor's proposal and the next year for the commission. That is ten years late: the same
+  page has the group finished in 1889, and another page of the museum has the commission in 1884, as the English article has.
+  The Musée Rodin gives its bronze as 217 cm high, 255 wide and 197 deep; the German article has 2.19, 2.35 and 1.78 m.
+  How high the men were to stand is told in two ways. The English article and the Basel museum say that Rodin wanted them on the
+  ground. The Musée Rodin says either very high against the sky or right on the flagstones, and the German article, which
+  contradicts itself, a low plinth or one of 1.80 m. Calais set them on a plinth.
+  Not among the twelve, and without a file: the six figures cast one by one, which stand on the campus of Stanford, in the
+  Shizuoka museum and in the garden of the Musée Rodin; single ones in Los Angeles, Oslo, Jerusalem and elsewhere; the first
+  sketch; the reductions, as the small ones in Lille.

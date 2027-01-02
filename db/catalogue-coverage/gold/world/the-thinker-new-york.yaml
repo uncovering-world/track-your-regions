@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: "The Thinker, New York"
+  alias: [Le Penseur]
+  shape: point
+  location: {value: {lat: 40.80749, lon: -73.96118}, source: "https://commons.wikimedia.org/wiki/File:2014_Columbia_University_The_Thinker.jpg", note: "where a photograph of the statue was taken; no page read gives its own point"}
+  placed_in: United States > New York > New York City
+  stood: {from: "1931", source: "https://blogs.library.columbia.edu/outdoorsculpture/2017/09/06/project-from-spring-2017-auguste-rodin-the-thinker/", note: "early in the year, before Philosophy Hall"}
+  construction: {from: "1930", until: "1931", source: "https://blogs.library.columbia.edu/outdoorsculpture/2017/09/06/project-from-spring-2017-auguste-rodin-the-thinker/", note: "ordered in June from the Musée Rodin, which wished the university to have a new cast"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://blogs.library.columbia.edu/outdoorsculpture/2017/09/06/project-from-spring-2017-auguste-rodin-the-thinker/"}
+    - {value: Alexis Rudier, role: builder, source: "https://blogs.library.columbia.edu/outdoorsculpture/2014/06/18/auguste-rodin-and-the-thinker/", note: "the foundry, which cast it"}
+  part_of: {value: the-thinker, role: copy, source: "https://blogs.library.columbia.edu/outdoorsculpture/2017/09/06/project-from-spring-2017-auguste-rodin-the-thinker/"}
+  visible: something
+  picture: "\"The Thinker\" statue at Columbia University IMG 0936.JPG"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://blogs.library.columbia.edu/outdoorsculpture/2017/09/06/project-from-spring-2017-auguste-rodin-the-thinker/"
+  - "https://blogs.library.columbia.edu/outdoorsculpture/2014/06/18/auguste-rodin-and-the-thinker/"
+  - "https://en.wikipedia.org/wiki/Philosophy_Hall"
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+unmodelled: []
+notes: |
+  On the lawn before Philosophy Hall of Columbia University. The president, Nicholas Murray Butler, ordered it to balance
+  Meunier's Hammersmith across the court, and had an old Venetian well moved from the spot.
+  No page of 2025 or later was read on who may walk in to the campus, so no access is stated; nor was one that shows it there.

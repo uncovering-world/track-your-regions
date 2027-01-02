@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q845468}
+statements:
+  name: Strasbourg Museum of Modern and Contemporary Art
+  alias: [MAMCS, "Musée d'Art moderne et contemporain de Strasbourg"]
+  shape: point
+  location: {lat: 48.57944, lon: 7.73611}
+  placed_in: France > Grand Est > Strasbourg
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Strasbourg_Museum_of_Modern_and_Contemporary_Art"
+  - "https://www.musees.strasbourg.eu/musee-d-art-moderne-et-contemporain"
+notes: |
+  In the gold for its plaster of The Thinker.

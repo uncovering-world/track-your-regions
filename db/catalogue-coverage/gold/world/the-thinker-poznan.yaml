@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: null
+statements:
+  name: "The Thinker, Poznań"
+  alias: [Le Penseur, Myśliciel]
+  held_at: {value: national-museum-poznan, from: "1905", source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures", note: "bought in January; no page read says whether it is on view"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  work_type: sculpture
+  copy_of: {value: the-thinker, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  made: {from: "1904", source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  picture: {rule: "the large plaster of the National Museum in Poznań", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+  - "https://de.wikipedia.org/wiki/Der_Denker"
+unmodelled: []
+notes: |
+  A large plaster. Only the English list tells of it, and the German article names the city alone. No page of 2025 or later was
+  read that shows it.

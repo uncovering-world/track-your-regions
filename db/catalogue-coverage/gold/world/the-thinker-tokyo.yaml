@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: "The Thinker, Tokyo"
+  alias: [Le Penseur, 考える人]
+  shape: point
+  location: {value: {lat: 35.715161, lon: 139.77537}, source: "https://commons.wikimedia.org/wiki/File:Rodin's_The_Thinker_-_panoramio.jpg", note: "where a photograph of the statue was taken; no page read gives its own point"}
+  placed_in: Japan > Tokyo > Taito
+  stood: {from: "1959", source: "https://collection.nmwa.go.jp/en/S.1959-0040.html", note: "the year the Matsukata collection came from France to the new museum"}
+  construction: {from: "1926", source: "https://collection.nmwa.go.jp/en/S.1959-0040.html", note: "seven years after Matsukata had bought it, by the same page, which does not say how the two fit"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://collection.nmwa.go.jp/en/S.1959-0040.html"}
+    - {value: Alexis Rudier, role: builder, source: "https://collection.nmwa.go.jp/en/S.1959-0040.html", note: "the foundry, whose mark it bears"}
+  part_of: {value: the-thinker, role: copy, source: "https://collection.nmwa.go.jp/en/S.1959-0040.html"}
+  access: {value: open, source: "https://collection.nmwa.go.jp/en/S.1959-0040.html", note: "on display in the forecourt, before the museum's door"}
+  visible: something
+  picture: "Rodin's The Thinker - panoramio.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://collection.nmwa.go.jp/en/S.1959-0040.html"
+  - "https://artplatform.go.jp/collections/W42722"
+  - "https://ja.wikipedia.org/wiki/考える人_(ロダン)"
+unmodelled: []
+notes: |
+  In the forecourt of the National Museum of Western Art in Ueno, with The Burghers of Calais. 186 cm high; the museum's number
+  for it is S.1959-0040.
+  The shipbuilder Kojiro Matsukata bought it from the Musée Rodin about August 1919. The French state seized it in 1944 as
+  Japanese property and handed it over with the rest of his collection in 1959.
+  The museum has a second Thinker, of the first, small size. Its page, renewed in December 2026, has the large one on display.

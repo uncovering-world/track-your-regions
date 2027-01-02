@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: null
+statements:
+  name: "The Thinker, Shizuoka"
+  alias: [Le Penseur, 考える人]
+  held_at: {value: shizuoka-prefectural-museum-of-art, from: "1991", source: "https://artplatform.go.jp/collections/W534811", note: "in the Rodin Wing; given by Ryōei Saitō in 1991"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://artplatform.go.jp/collections/W534811"}
+    - {value: Georges Rudier, role: builder, source: "https://artplatform.go.jp/collections/W534811", note: "the foundry, whose mark it bears"}
+  work_type: sculpture
+  copy_of: {value: the-thinker, source: "https://artplatform.go.jp/collections/W534811"}
+  made: {from: "1965", source: "https://artplatform.go.jp/collections/W534811", note: "the eighth of twelve"}
+  picture: "静岡県立美術館-29.JPG"
+kinds:
+  notable-works: {}
+sources:
+  - "https://artplatform.go.jp/collections/W534811"
+  - "https://artplatform.go.jp/collections/W533273"
+  - "https://ja.wikipedia.org/wiki/考える人_(ロダン)"
+  - "https://en.wikipedia.org/wiki/Shizuoka_Prefectural_Museum_of_Art"
+unmodelled: []
+notes: |
+  183 cm high, in the wing the museum built for its Rodins. The national list of collections in Japan has two records of it, alike
+  in the gift, the foundry and the height, and only one of them gives the year and the number of the cast.
+  No page of 2025 or later was read that shows it there.

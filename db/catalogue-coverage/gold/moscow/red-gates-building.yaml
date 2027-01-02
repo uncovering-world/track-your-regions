@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q1992056}
+statements:
+  name: Red Gate Building
+  alias: [Высотное здание у Красных Ворот, Высотное здание на площади Красных Ворот, Высотка на Красных Воротах, Lermontov Tower]
+  shape: point
+  location: {lat: 55.76939, lon: 37.64953}
+  placed_in: Russia > Moscow
+  part_of: {value: seven-sisters, role: member, source: "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)"}
+  stood: {from: "1952", source: "https://www.mos.ru/news/item/164527073/", note: "the year it was put into use, by the city in 2022 and 2026, and that in which people moved in. The articles on the house have it finished in 1953, when a state commission took over the part with the offices, and so has a page of the city of December 2024"}
+  construction: {from: "1947", until: "1953", source: "https://ru.wikipedia.org/wiki/Высотное_здание_у_Красных_Ворот", note: "the stone was laid on 7 September 1947"}
+  maker:
+    - {value: Alexey Dushkin, role: architect, source: "https://ru.wikipedia.org/wiki/Высотное_здание_у_Красных_Ворот", note: "also the hall of the metro station in it"}
+    - {value: Boris Mezentsev, role: architect, source: "https://ru.wikipedia.org/wiki/Высотное_здание_у_Красных_Ворот"}
+    - {value: Viktor Abramov, role: designer, source: "https://ru.wikipedia.org/wiki/Высотное_здание_у_Красных_Ворот", note: "the engineer, who had the frame set up leaning"}
+    - {value: Yakov Dorman, role: designer, source: "https://ru.wikipedia.org/wiki/Высотное_здание_у_Красных_Ворот", note: "the freezing of the ground, with a group of engineers of the metro builders"}
+  use:
+    - {value: dwelling, from: "1952", source: "https://ru.wikipedia.org/wiki/Высотное_здание_у_Красных_Ворот", note: "276 flats in the two side wings; the year is that in which its architect moved in"}
+    - {value: offices, from: "1953", source: "https://ru.wikipedia.org/wiki/Высотное_здание_у_Красных_Ворот", note: "the middle part: meant for the Ministry of Railways, it went to the Ministry of Transport Construction; in the 2010s most of it was the firm Transstroy's"}
+    - {value: metro station, from: "1954-07-31", source: "https://ru.wikipedia.org/wiki/Красные_Ворота_(станция_метро)", note: "the northern hall of Krasnye Vorota, on the ground floor; shut for works from 2 January 2016 to 1 June 2017"}
+    - {value: kindergarten, source: "https://ru.wikipedia.org/wiki/Сталинские_высотки", note: "in one of the wings; no page gives the year"}
+    - {value: restaurant, source: "https://ru.wikipedia.org/wiki/Высотное_здание_у_Красных_Ворот", note: "the Lermontov, where the meeting hall and the exhibition hall towards the yard had been; still there in June 2024 (https://msk1.ru/text/gorod/2024/06/08/73673672/), and no page says whether it is open in January 2027"}
+  access: {value: restricted, source: "https://ru.wikipedia.org/wiki/Высотное_здание_у_Красных_Ворот", note: "people live and work in it: a traveller sees the outside and the hall of the metro. The article, with the year 2026, tells of tours of the house held at times by the granddaughter of its architect Dushkin, who lives there"}
+  visible: something
+  address: "Sadovaya-Spasskaya ulitsa 21/1"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Red_Gate_Building"
+  picture: "Moscow Red Gate Building asv2019-06.jpg"
+kinds:
+  architecture: {}
+  skyscrapers: {type: skyscraper}
+sources:
+  - "https://en.wikipedia.org/wiki/Red_Gate_Building"
+  - "https://ru.wikipedia.org/wiki/Высотное_здание_у_Красных_Ворот"
+  - "https://ru.wikipedia.org/wiki/Красные_Ворота_(станция_метро)"
+  - "https://ru.wikipedia.org/wiki/Сталинские_высотки"
+  - "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)"
+  - "https://moskvichmag.ru/gorod/dom-nedeli-vysotka-ministerstva-putej-soobshheniya-u-krasnyh-vorot/"
+  - "https://msk1.ru/text/gorod/2024/06/08/73673672/"
+  - "https://www.mos.ru/news/item/115474073/"
+  - "https://www.mos.ru/news/item/164527073/"
+  - "https://www.mos.ru/news/item/147840073/"
+unmodelled:
+  - fact: "Alexey Dushkin, the architect of the Red Gate Building in Moscow, lived in it from 1952 to 1977"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The actor Boris Chirkov lived in the Red Gate Building in Moscow from 1952 to 1982"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The academician Mstislav Keldysh, the actress Natalia Gundareva, the surgeon Sergei Yudin, the architect Mikhail Minkus, the pianist Viktor Merzhanov, the cameraman Anatoly Golovnya and the writer Yegor Radov lived in the Red Gate Building in Moscow"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Two ministers of transport construction of the Soviet Union, Yevgeny Kozhevnikov from 1954 to 1975 and Ivan Sosnov from 1954 to 1985, worked in the offices of the Red Gate Building in Moscow"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Mikhail Lermontov was born in 1814 in a house that stood where the Red Gate Building in Moscow is, and that was pulled down at the end of the 1930s"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  Plainer inside than the others of the Seven Sisters, with stainless steel in its front hall: 138 m high with the spire, a middle part of 24 floors for offices and wings of 11 to 15 with flats.
+  It was built leaning. The pit for the metro hall beside it had to be dug in wet running ground, which was frozen in the spring of 1950 and swelled; the frame was set up off the vertical,
+  and the tower came upright by itself when the ground thawed. The English article on the seven towers tells it otherwise: the builders had to warm the ground with hot water, and the tower went a little
+  too far, to the other side.
+  The Red Gates themselves, a triumphal arch for the victory at Poltava, were pulled down in the 1920s. So was the church of the Three Hierarchs beside them, where Lermontov was christened.
+  A plaque of 1964 on the tower tells of the house where he was born, and the square bore his name for years.
+  It is a listed monument of regional rank; the front and the roof were restored in 2024 and the stairs after them, in 2025.
+  The point of the English article is some 230 m west of the tower; the one here is that of Wikidata and the Russian article.

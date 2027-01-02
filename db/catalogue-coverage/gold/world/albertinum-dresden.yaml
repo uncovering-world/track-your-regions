@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q699780}
+statements:
+  name: Albertinum
+  shape: point
+  location: {lat: 51.0519, lon: 13.7444}
+  placed_in: Germany > Saxony > Dresden
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Albertinum"
+  - "https://de.wikipedia.org/wiki/Albertinum_(Dresden)"
+  - "https://albertinum.skd.museum/ausstellungen/das-grosse-drama-auguste-rodin-und-der-streit-um-die-moderne/"
+notes: |
+  In the gold for its plaster of The Thinker. The house is to be shut from 18 January to 5 February 2027, and its permanent show
+  until 19 February, by its page as read in January 2027.

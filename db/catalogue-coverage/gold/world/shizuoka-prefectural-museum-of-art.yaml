@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q11663204}
+statements:
+  name: Shizuoka Prefectural Museum of Art
+  alias: [静岡県立美術館]
+  shape: point
+  location: {lat: 34.9918, lon: 138.446}
+  placed_in: Japan > Shizuoka Prefecture > Shizuoka
+kinds:
+  art-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Shizuoka_Prefectural_Museum_of_Art"
+notes: |
+  In the gold for its cast of The Thinker, in the Rodin Wing.

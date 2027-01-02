@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: "The Burghers of Calais, Washington"
+  alias: [Les Bourgeois de Calais]
+  shape: point
+  location: {value: {lat: 38.888717, lon: -77.023015}, source: "https://commons.wikimedia.org/wiki/File:The_Burghers_of_Calais_-_Hirshhorn_Sculpture_Garden.JPG", note: "where a photograph of the group was taken, before the garden was rebuilt; no page read gives its place since"}
+  placed_in: United States > District of Columbia > Washington
+  stood: {from: "1974", source: "https://en.wikipedia.org/wiki/Hirshhorn_Museum_and_Sculpture_Garden", note: "the year the garden opened, for which the sculptures were set in place; no page read names this one among them. The articles on the group give 1966, the year Hirshhorn gave his collection, before there was a garden, and the German one 1953"}
+  construction: {from: "1953", until: "1959", source: "https://www.theartnewspaper.com/2026/10/30/after-seven-years-hirshhorn-museum-opens-hiroshi-sugimoto-designed-sculpture-garden", note: "under a picture from the museum; the English, French, German, Dutch and Japanese articles give 1943"}
+  closure: {until: "2026-10-31", source: "https://galeriemagazine.com/smithsonians-reimagined-hirshhorn-sculpture-garden-set-for-halloween-reopening/", note: "the garden, for more than three and a half years, while Hiroshi Sugimoto's design was built; the day was announced, and the city's page of November 2026 tells of the garden as open again"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  part_of: {value: the-burghers-of-calais, role: copy, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  commemorates:
+    - {value: Q676340, source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais", note: "the siege of 1347: six citizens gave the keys of the town to the King of England to end it"}
+  access: {value: open, source: "https://washington.org/node/337371", note: "in the east part of the sculpture garden, which is free; every day 10:00-17:30"}
+  visible: something
+  picture: "The Burghers of Calais - Hirshhorn Sculpture Garden.JPG"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"
+  - "https://www.theartnewspaper.com/2026/10/30/after-seven-years-hirshhorn-museum-opens-hiroshi-sugimoto-designed-sculpture-garden"
+  - "https://washington.org/node/337371"
+  - "https://en.wikipedia.org/wiki/Hirshhorn_Museum_and_Sculpture_Garden"
+  - "https://washington.org/visit-dc/smithsonian-hirshhorn-museum-and-sculpture-garden"
+  - "https://galeriemagazine.com/smithsonians-reimagined-hirshhorn-sculpture-garden-set-for-halloween-reopening/"
+  - "https://fr.wikipedia.org/wiki/Les_Bourgeois_de_Calais"
+  - "https://de.wikipedia.org/wiki/Die_Bürger_von_Calais"
+  - "https://nl.wikipedia.org/wiki/De_Burgers_van_Calais"
+  - "https://ja.wikipedia.org/wiki/カレーの市民"
+  - "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais"
+unmodelled: []
+notes: |
+  In the Sculpture Garden of the Hirshhorn Museum, in the east part, with Matisse's Backs near it.
+  The garden is the Hirshhorn's own. It lies on the National Mall, and an underground passage leads to it from the museum.

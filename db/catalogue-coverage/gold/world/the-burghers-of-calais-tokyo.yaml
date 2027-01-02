@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: "The Burghers of Calais, Tokyo"
+  alias: [Les Bourgeois de Calais]
+  shape: point
+  location: {value: {lat: 35.715092, lon: 139.775464}, source: "https://commons.wikimedia.org/wiki/File:Burghers_of_Calais_-_panoramio.jpg", note: "where a photograph of the group was taken; no page read gives its own point"}
+  placed_in: Japan > Tokyo > Taito
+  stood: {from: "1959", source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  construction: {from: "1953", source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+    - {value: Georges Rudier, role: builder, source: "https://collection.nmwa.go.jp/en/S.1959-0008.html", note: "the foundry, whose mark is on the base: George Rudier, Fondeur Paris"}
+  part_of: {value: the-burghers-of-calais, role: copy, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  commemorates:
+    - {value: Q676340, source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais", note: "the siege of 1347: six citizens gave the keys of the town to the King of England to end it"}
+  access: {value: open, source: "https://collection.nmwa.go.jp/en/S.1959-0008.html", note: "on display in the forecourt, before the museum's door"}
+  visible: something
+  picture: "Les Bourgeois de Calais, Tokyo, March 2023.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"
+  - "https://collection.nmwa.go.jp/en/S.1959-0008.html"
+  - "https://fr.wikipedia.org/wiki/Les_Bourgeois_de_Calais"
+  - "https://ja.wikipedia.org/wiki/カレーの市民"
+  - "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais"
+unmodelled: []
+notes: |
+  In the forecourt of the National Museum of Western Art in Ueno, with The Thinker. The museum's number for it is S.1959-0008. Its
+  record, renewed in December 2026, has it on display there.
+  By the Japanese article the Musée Rodin had it cast in place of an earlier one ordered by Kojiro Matsukata, which it kept after
+  the Second World War. Japan's government bought this one in 1959, by the museum's record.

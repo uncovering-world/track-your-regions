@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: null
+statements:
+  name: "The Burghers of Calais, Copenhagen"
+  alias: [Les Bourgeois de Calais]
+  held_at: {value: ny-carlsberg-glyptotek, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais", note: "no page of 2025 or later was read that shows it there"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  work_type: sculpture
+  copy_of: {value: the-burghers-of-calais, source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"}
+  made: {from: "1903", source: "https://en.wikipedia.org/wiki/The_Burghers_of_Calais", note: "the second cast"}
+  commemorates:
+    - {value: Q676340, source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais", note: "the siege of 1347: six citizens gave the keys of the town to the King of England to end it"}
+  picture: "Ny Carlsberg Glyptothek - Rodin Bürger von Calais 1.jpg"
+kinds:
+  notable-works: {}
+sources:
+  - "https://en.wikipedia.org/wiki/The_Burghers_of_Calais"
+  - "https://artsandculture.google.com/event/g11qpt5qh3d"
+  - "https://fr.wikipedia.org/wiki/Les_Bourgeois_de_Calais"
+  - "https://de.wikipedia.org/wiki/Die_Bürger_von_Calais"
+  - "https://www.musee-rodin.fr/en/musee/collections/oeuvres/monument-burghers-calais"
+unmodelled: []
+notes: |
+  The museum was founded by the brewer Carl Jacobsen, who wrote to Rodin for almost fifteen years about the works he wished to
+  have.
+  Google's page of the museum's Rodin exhibition, from 25 March to 15 August 2021, has it and The Thinker shown there. That is the
+  last dated word: no page of 2025 or later was read that shows it, and none says in which room it stands.

@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q3940563}
+statements:
+  name: "International Gallery of Modern Art, Ca' Pesaro"
+  alias: ["Ca' Pesaro", "Galleria internazionale d'arte moderna"]
+  shape: point
+  location: {lat: 45.44111, lon: 12.33167}
+  placed_in: Italy > Veneto > Venice
+kinds:
+  art-museums: {}
+sources:
+  - "https://it.wikipedia.org/wiki/Galleria_internazionale_d'arte_moderna_(Venezia)"
+  - "https://en.wikipedia.org/wiki/Ca'_Pesaro"
+notes: |
+  In the gold for its plasters of The Burghers of Calais and The Thinker.

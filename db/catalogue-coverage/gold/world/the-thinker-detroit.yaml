@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+statements:
+  name: "The Thinker, Detroit"
+  alias: [Le Penseur]
+  shape: point
+  location: {value: {lat: 42.359075, lon: -83.065317}, source: "https://commons.wikimedia.org/wiki/File:Detroit_Institute_of_Arts_January_2015_05.jpg", note: "where a photograph of the statue was taken; no page read gives its own point"}
+  placed_in: United States > Michigan > Detroit
+  stood: {source: "https://en.wikipedia.org/wiki/Detroit_Institute_of_Arts", note: "no page read says when it was set outside; it was first shown while the museum's house was built, and then in its Great Hall"}
+  construction: {from: "1903", source: "https://dia.org/collection/thinker-58666"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://dia.org/collection/thinker-58666"}
+    - {value: Alexis Rudier, role: builder, source: "https://dia.org/collection/thinker-58666", note: "the foundry, which cast it"}
+  part_of: {value: the-thinker, role: copy, source: "https://dia.org/collection/thinker-58666"}
+  access: {value: open, source: "https://dia.org/collection/thinker-58666", note: "at the entrance on Woodward Avenue, outside the door"}
+  visible: something
+  picture: "DIA The Thinker.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://dia.org/collection/thinker-58666"
+  - "https://en.wikipedia.org/wiki/Detroit_Institute_of_Arts"
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+  - "https://en.wikipedia.org/wiki/Max_Linde"
+unmodelled: []
+notes: |
+  Cast no. 3, bought by the collector Max Linde for the garden of his villa in Lübeck, where Edvard Munch painted it. Horace
+  Rackham bought it from him in 1922 and gave it to the museum.

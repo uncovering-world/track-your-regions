@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q2388422}
+statements:
+  name: Kudrinskaya Square Building
+  alias: [Жилой дом на Кудринской площади, Высотка на Кудринской площади, Высотка на площади Восстания, Дом авиаторов, House of the Aviators]
+  shape: point
+  location: {lat: 55.75889, lon: 37.58056}
+  placed_in: Russia > Moscow
+  part_of: {value: seven-sisters, role: member, source: "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)"}
+  stood: {from: "1954", source: "https://ru.wikipedia.org/wiki/Жилой_дом_на_Кудринской_площади", note: "the first people moved in in April 1955"}
+  construction: {from: "1948", until: "1954", source: "https://ru.wikipedia.org/wiki/Жилой_дом_на_Кудринской_площади", note: "the stone was laid on 7 September 1947. The words over its own portal are 1949-1954, and the English article and the register of monuments have 1950-1954 (https://www.mos.ru/upload/documents/files/424/AktGIKEKydrinskayad1_korrektpdfsECP1_korrektpdfsECP.pdf)"}
+  maker:
+    - {value: Mikhail Posokhin, role: architect, source: "https://ru.wikipedia.org/wiki/Жилой_дом_на_Кудринской_площади"}
+    - {value: Ashot Mndoyants, role: architect, source: "https://ru.wikipedia.org/wiki/Жилой_дом_на_Кудринской_площади"}
+    - {value: Mikhail Vokhomsky, role: designer, source: "https://ru.wikipedia.org/wiki/Вохомский,_Михаил_Николаевич", note: "the chief engineer"}
+    - {value: Nikolai Nikoghosyan, role: artist, source: "https://ru.wikipedia.org/wiki/Жилой_дом_на_Кудринской_площади", note: "the stone figures of workers and soldiers, with Baburin"}
+    - {value: Mikhail Baburin, role: artist, source: "https://ru.wikipedia.org/wiki/Жилой_дом_на_Кудринской_площади", note: "the stone figures of workers and soldiers, with Nikoghosyan"}
+    - {value: Pavel Korin, role: artist, attributed: true, source: "https://www.mos.ru/upload/documents/files/424/AktGIKEKydrinskayad1_korrektpdfsECP1_korrektpdfsECP.pdf", note: "the stained glass of the grocery, presumably his by the experts of the city. Of the glass over the lifts a magazine says without a doubt that it is to his sketches (https://moskvichmag.ru/gorod/moskovskaya-legenda-vysotka-na-kudrinskoj-ploshhadi/); the articles name nobody"}
+  use:
+    - {value: dwelling, from: "1955-04", source: "https://ru.wikipedia.org/wiki/Жилой_дом_на_Кудринской_площади"}
+    - {value: shop, from: "1955-02-27", until: "", source: "https://en.wikipedia.org/wiki/2026_Moscow_restaurant_bombing", note: "the grocery Gastronom No. 15, the largest in the Soviet Union at that time, or in the city by the Russian article; closed in the years of perestroika, by the Russian article"}
+    - {value: cinema, until: "", source: "https://ru.wikipedia.org/wiki/Жилой_дом_на_Кудринской_площади", note: "the Plamya, two halls with 540 seats"}
+    - {value: shop, source: "https://ru.wikipedia.org/wiki/Жилой_дом_на_Кудринской_площади", note: "the supermarket Magnit, in the rooms of the old cinema"}
+    - {value: bar, from: "2001", until: "2013", source: "https://moskvichmag.ru/gorod/moskovskaya-legenda-vysotka-na-kudrinskoj-ploshhadi/", note: "The Real McCoy, in the terrace to the left of the steps, where an ice-cream cafe had been"}
+    - {value: restaurant, from: "2015-06", source: "https://en.wikipedia.org/wiki/2026_Moscow_restaurant_bombing", note: "the Balzi Rossi, in the halls of the old grocery; a restaurant named Tsentralny was there before, shut by 2013, and the A-One Cafe after it"}
+  access: {value: restricted, source: "https://msk1.ru/text/incidents/2026/09/17/76646842/", note: "people live in it: a traveller sees the outside, in scaffolding, and the old grocery's halls as a guest of the restaurant, which was open again a week after the bomb of 1 August 2026, by this page of 17 September 2026, and gave its hours as every day from 12:00 to 24:00 (https://msk1.ru/text/incidents/2026/08/10/76580103/)"}
+  visible: something
+  address: "Kudrinskaya ploshchad 1"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kudrinskaya_Square_Building"
+  picture: "Kudrinskaya Square Building in Moscow.jpg"
+kinds:
+  architecture: {}
+  skyscrapers: {type: skyscraper}
+sources:
+  - "https://en.wikipedia.org/wiki/Kudrinskaya_Square_Building"
+  - "https://ru.wikipedia.org/wiki/Жилой_дом_на_Кудринской_площади"
+  - "https://en.wikipedia.org/wiki/2026_Moscow_restaurant_bombing"
+  - "https://ru.wikipedia.org/wiki/Сталинские_высотки"
+  - "https://ru.wikipedia.org/wiki/Вохомский,_Михаил_Николаевич"
+  - "https://ru.wikipedia.org/wiki/Никогосян,_Николай_Багратович"
+  - "https://en.wikipedia.org/wiki/Seven_Sisters_(Moscow)"
+  - "https://www.mos.ru/upload/documents/files/424/AktGIKEKydrinskayad1_korrektpdfsECP1_korrektpdfsECP.pdf"
+  - "https://moskvichmag.ru/gorod/moskovskaya-legenda-vysotka-na-kudrinskoj-ploshhadi/"
+  - "https://moskvichmag.ru/?p=515280"
+  - "https://msk1.ru/text/gorod/2026/03/16/76299816/"
+  - "https://msk1.ru/text/gorod/2026/05/13/76418747/"
+  - "https://msk1.ru/text/incidents/2026/08/10/76580103/"
+  - "https://msk1.ru/text/gorod/2026/09/16/76646631/"
+  - "https://msk1.ru/text/incidents/2026/09/17/76646842/"
+  - "https://aif.ru/moscow/6247229"
+unmodelled:
+  - fact: "The pilots Mikhail Gromov, Konstantin Kokkinaki and Sergei Anokhin, the rocket engineer Vasily Mishin, the surgeon Alexander Bakulev, the chess player Vasily Smyslov, the band leader Oleg Lundstrem, the actress Elina Bystritskaya, the test pilot Mark Gallai, the builder of rocket engines Valentin Glushko, the film actor Pyotr Aleinikov and the physician Miron Vovsi lived in the Kudrinskaya Square Building at different times"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The sculptor Nikolai Nikoghosyan, who made figures for the Kudrinskaya Square Building, lived in it"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The front steps and the terrace of the Kudrinskaya Square Building were taken apart and shut in September 2026, for a repair of the house that is to end by 2028"
+    class: part-state
+    missing: "a closure of one part of a place while the rest is open; closure and access speak of the whole"
+notes: |
+  A block of flats that rises in steps to a tower with turrets, on the Garden Ring near the zoo. The Ministry of the Aircraft Industry built it, and many flats went to heads of
+  aircraft works and to test pilots: hence the House of the Aviators. The square bore the name of the Uprising then, and so did the tower.
+  Its height is 152 m by the Russian article, 156 m by the one on all seven towers and 160 m by the English one; the middle part has 22 floors of flats, and 33 with the cellars and the technical ones. It had 452 flats.
+  Stone workers, soldiers and mothers with children sit at the corners of the terrace. The glass over the lifts and in the grocery has motifs of Russian folk art and tales.
+  Over the old cinema a large hall was built in 1997, a casino at first; a club with bowling was still at work in it in April 2024.
+  The church of the Intercession in Kudrino, of the 17th century, was pulled down here in 1937.
+  On 1 August 2026 a bomb went off at the door of the restaurant during a private feast. A woman had brought it as a gift, and a guard stopped her to look into it. Five people died, by the English article
+  and a magazine of the city of 3 August, she and the guard among them, and 21 were hurt; a news site of the city still wrote of three dead in September.
+  A capital repair of the house, which those who live there had long asked for, began in May 2026.
+  It is a listed monument of regional rank.
+  The girls of the film Moscow Does Not Believe in Tears walk up to this door; the rooms of the flat were filmed in the tower on Kotelnicheskaya embankment.

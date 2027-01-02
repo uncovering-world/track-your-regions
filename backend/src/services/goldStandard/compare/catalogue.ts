@@ -80,6 +80,23 @@ function inKind(place: CatalogueSubject, kind: string): Record<string, Catalogue
 
 type At = (id: number) => CatalogueSubject;
 
+/** No curator has said of this item that it only refers to the place, or that the place does not carry it. */
+export const notDeniedSql = (place: string, item: string): string => `NOT EXISTS (SELECT 1 FROM place_identifier_verdicts v
+  WHERE v.experience_id = ${place} AND v.scheme = 'wikidata' AND v.value = ${item} AND v.verdict IN ('refers', 'removed'))`;
+
+/**
+ * Whether an identifier says which place this is. A whole with no ground of its own, as Moscow's Seven Sisters, claims
+ * none: what a run looks up by an item must not reach it. It is still the place its own record in a kind is of, and the
+ * comparison only reads, so that record's item names it here, unless a curator has said that it does not.
+ */
+function namesPlaceSql(identifier: string): string {
+  const place = `${identifier}.experience_id`;
+  const item = `${identifier}.value`;
+  return `(${identifier}.identifies OR ${identifier}.claims_identity OR (${identifier}.scheme = 'wikidata'
+  AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} own WHERE own.experience_id = ${place} AND own.kind_id IS NOT NULL AND own.external_id = ${item})
+  AND ${notDeniedSql(place, item)}))`;
+}
+
 interface PlaceRow {
   id: number; name: string; shape: string | null; lat: number | null; lon: number | null; image_url: string | null;
   wikipedia_url: string | null; website: string | null; description: string | null; subtitle: string | null; waiting: boolean;
@@ -120,7 +137,7 @@ async function readPlaces(client: PoolClient, scope: CatalogueScope, kindSlugs: 
      WHERE e.merged_into_id IS NULL AND (${placeOrPartOfferedSql('e')} OR ${placeAdmittedSql('e')})
        AND (e.location && ST_MakeEnvelope($1, $2, $3, $4, 4326)
             OR EXISTS (SELECT 1 FROM place_identifiers pi
-                        WHERE pi.experience_id = e.id AND (pi.identifies OR pi.claims_identity)
+                        WHERE pi.experience_id = e.id AND ${namesPlaceSql('pi')}
                           AND ((pi.scheme = 'wikidata' AND pi.value = ANY($5::text[]))
                             OR (pi.scheme = 'whc' AND pi.value = ANY($6::text[]))
                             OR (pi.scheme = 'osm' AND pi.value = ANY($7::text[])))))
@@ -139,8 +156,8 @@ async function readPlaces(client: PoolClient, scope: CatalogueScope, kindSlugs: 
 
 async function readIdentifiers(client: PoolClient, ids: number[], at: At): Promise<void> {
   for (const row of await rows<{ experience_id: number; scheme: 'wikidata' | 'whc' | 'osm'; value: string }>(client,
-    `SELECT experience_id, scheme, value FROM place_identifiers
-      WHERE experience_id = ANY($1::int[]) AND (identifies OR claims_identity) AND scheme IN ('wikidata', 'whc', 'osm') ORDER BY experience_id, scheme, value`, [ids])) {
+    `SELECT experience_id, scheme, value FROM place_identifiers pi
+      WHERE experience_id = ANY($1::int[]) AND ${namesPlaceSql('pi')} AND scheme IN ('wikidata', 'whc', 'osm') ORDER BY experience_id, scheme, value`, [ids])) {
     at(row.experience_id).ids[row.scheme].push(row.value);
   }
 }

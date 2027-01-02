@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: work
+expectation: null
+ids: {wikidata: Q154571}
+statements:
+  name: "The Thinker, Paris"
+  alias: [Le Penseur]
+  held_at: {value: musee-rodin-paris, from: "1922", source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/thinker", note: "in the garden, on a high base among box trees. The city of Paris was given it by public subscription, and it stood before the Panthéon from 1906"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/thinker"}
+    - {value: Alexis Rudier, role: builder, source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/thinker", note: "the foundry, which cast it"}
+  work_type: sculpture
+  copy_of: {value: the-thinker, source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/thinker"}
+  iconic: true
+  made: {from: "1904", source: "https://www.musee-rodin.fr/en/musee/collections/oeuvres/thinker"}
+  picture: "L'allée du Penseur de Rodin.JPG"
+kinds:
+  notable-works: {}
+sources:
+  - "https://www.musee-rodin.fr/en/musee/collections/oeuvres/thinker"
+  - "https://www.musee-rodin.fr/en/museum/musee-rodin/sculpture-garden"
+  - "https://www.associationforpublicart.org/artwork/the-thinker/"
+  - "https://en.wikipedia.org/wiki/The_Thinker"
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+  - "https://fr.wikipedia.org/wiki/Le_Penseur"
+  - "https://cool.culturalheritage.org/jaic/articles/jaic37-02-002.html"
+unmodelled: []
+notes: |
+  Before the Panthéon, in years of unrest, Rodin called it a social symbol that magnified the fertile thought of the humble people
+  of the soil.
+  A conservation journal of 1998 has the cast made by Hébrard in 1906; the museum's own page is followed here.
+  The garden lies behind the museum's door and ticket.

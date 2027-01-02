@@ -98,7 +98,8 @@ fields:
 - A field the city has not declared is not scored for it, and the comparison lists it as not annotated. A new
   field in the model therefore makes no right value an error.
 - Rome declares every strict field, and the acceptable fields written for every subject.
-- `world/` declares nothing: its subjects are compared only as the wholes and venues a city's subjects name.
+- `world/` declares nothing: its subjects are compared only as the wholes and venues a city's subjects name, and as the
+  places of a sight that stands in several (§ A sight that stands in several places).
 
 ### A subject's file
 
@@ -284,7 +285,9 @@ steps:
    line of another dataset always goes to review: two lines have no ground to share.
 2. **Alignment** (`align.ts`). A gold subject is found by an identifier its place holds or claims (a
    Wikidata item, a World Heritage reference, an OpenStreetMap object), then by a name or alias beside its
-   point, within 250 m, in a kind both hold. A café named for the church beside it is not the church. A
+   point, within 250 m, in a kind both hold. A café named for the church beside it is not the church. A group
+   with no ground of its own, as Moscow's Seven Sisters, claims no item, so it is known by the item of its own record
+   in a kind (`namesPlaceSql`). A
    subject not found is held in another shape when the catalogue holds it as the other sort, only its whole
    (the Vatican Pinacoteca as the Vatican Museums) or only its parts (the Colosseum Archaeological Park as
    its monuments), or when its item leads to a catalogue place another gold subject was found as already.
@@ -354,6 +357,28 @@ transaction, and sorts the differences by the causes written in `gold/findings.y
 `gold:check` refuses a complete city the last reading does not name, so no city closes without its differences being
 read. It cannot see a count grown old, since it reads no database: the counts are those of the day `read` names. The
 review is done with `/gold-review`, which also looks up the issues and proposes priorities.
+
+## A sight that stands in several places
+
+```bash
+npm run gold:whole -- --whole moscow/seven-sisters > sisters.md   # one sight, place by place, in Markdown
+```
+
+Some sights are several places at once: Moscow's seven Stalinist towers, or a bronze cast for Calais, London and
+Pasadena. `gold:compare` reads a box around one city, so it cannot say which of a bronze's casts the site lacks.
+`gold:whole` (`compare/whole.ts`) takes one whole of the gold and answers that of it. The whole's places are the
+subjects that are `part_of` it and the works that are `copy_of` it, in whatever folder they stand; a work stands where
+its museum does. The site's are the parts a visitor is offered, and a museum's own work that is one of the casts
+(ADR-0355). Two places are one by an item only these two carry, then by standing within 250 m of each other. It tells:
+
+- the places shown where they stand, those shown more than 250 m off, and those whose spot is not checked because one side
+  has no point;
+- the places the site lacks, and apart from them those no longer there to see, shown or not;
+- the places the site shows and no gold file is, each with the nearest place it lacks;
+- for each place shown, what its card says to a signed-out visitor: its name, and the sight it belongs to; and how the map
+  names its dot (`dotWords.ts`). The cards are read as `gold:view` reads them, and `GOLD_VIEW_API` names the backend.
+
+A sight that still waits for a curator is told to be one, with the places it would show once passed.
 
 ## The traveller's view
 
@@ -562,6 +587,14 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
   one by one: the Catacombs of Rome along the old roads, Moscow's Seven Sisters. Its shape is `none`, and
   its parts are `member`s. A whole with ground, an entrance or an inscribed area of its own is no group,
   however many parts it has. This covers the Vatican Museums' building and Museum Island.
+- **A sculpture cast several times for several places is a whole too** (ADR-0145, ADR-0355): The Burghers of Calais.
+  The work has a file of the shape `none`, in `world/` where its casts stand in several cities, which says how many casts
+  there are. Each monumental cast has a file, in its city's folder where the gold has that city:
+  - a cast in a square, a park, a campus or a cemetery is a place, `part_of` the work with the role `copy`;
+  - a cast inside a museum, or in the garden behind its door, is a `work`, `held_at` the museum and `copy_of` the work.
+    `copy_of` may name a place for this. A museum with no file gets a short one in `world/`.
+  - a study, a single figure of a group, a reduction and a later imitation have no file; the work's notes name the
+    important ones.
 - **A work is a work while it is a thing a venue holds and could lend or move.** A painting, a statue in a
   hall, the Pergamon Altar: each is a `work`, `held_at` its venue. A thing that is the room itself is a
   place: the Sistine Chapel, a `feature` of the Vatican Museums. Its ceiling, painted on the vault, is a

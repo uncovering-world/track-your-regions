@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q140374033}
+statements:
+  name: "The Thinker, Pasadena"
+  alias: [Le Penseur]
+  shape: point
+  location: {lat: 34.14604, lon: -118.15853}
+  placed_in: United States > California > Pasadena
+  stood: true
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+    - {value: Georges Rudier, role: builder, source: "https://cool.culturalheritage.org/jaic/articles/jaic37-02-002.html", note: "the foundry"}
+  part_of: {value: the-thinker, role: copy, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  visible: something
+  picture: "Bronze cast of The Thinker by Rodin at Norton Simon Museum.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+  - "https://en.wikipedia.org/wiki/Norton_Simon_Museum"
+  - "https://commons.wikimedia.org/wiki/File:The_Thinker_(Norton_Simon_Museum).jpg"
+  - "https://cool.culturalheritage.org/jaic/articles/jaic37-02-002.html"
+unmodelled: []
+notes: |
+  In the open at the Norton Simon Museum, as the museum's Burghers of Calais is. It is the eleventh of the casts made after Rodin's
+  death, by a conservation journal of 1998. No page read says when it was cast or set up, or
+  whether it is reached without a ticket: the museum's own site may not be read by programs. No page of 2025 or later was read
+  that shows it there.

@@ -206,6 +206,16 @@
     - {field: founded, outcome: [review]}
     - {field: commemorates, outcome: [review]}
 
+- cause: last-year-of-a-place
+  finding: The catalogue gives a place a last year of use where the gold tells of its end in another way, such as Tusculum, destroyed in 1191
+  verdict: accepted
+  reason: >-
+    The year is right for a town or a fortress left long ago. Moscow's Seven Sisters and Yerevan's Charles Aznavour
+    Square stand today, and carry the year their building works ended: Wikidata states it as their end (P582). They are
+    two records alone, and are on the list of what Wikidata has wrong.
+  match:
+    - {field: use, outcome: [only in the catalogue]}
+
 - cause: another-date-of-a-work
   finding: The catalogue dates a work to one year of the range its museum gives, or to a year beside it, such as 1508 for the Sistine Chapel ceiling of 1508 to 1512
   verdict: accepted

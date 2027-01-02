@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q650519}
+statements:
+  name: Musée Rodin
+  alias: ["Rodin Museum, Paris"]
+  shape: point
+  location: {lat: 48.855356, lon: 2.315819}
+  placed_in: France > Île-de-France > Paris
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.musee-rodin.fr/en/museum/musee-rodin/sculpture-garden"
+  - "https://fr.wikipedia.org/wiki/Musée_Rodin"
+notes: |
+  In the gold for the casts of The Thinker and The Burghers of Calais in its garden.

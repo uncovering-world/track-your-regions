@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q77440071}
+statements:
+  name: "The Thinker, Copenhagen"
+  alias: [Le Penseur, Grubleren]
+  shape: point
+  location: {lat: 55.67208, lon: 12.57125}
+  placed_in: Denmark > Copenhagen
+  stood: {source: "https://sv.wikipedia.org/wiki/Tänkaren", note: "outside the museum; no page read says since when"}
+  construction: {from: "1904", source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures", note: "the third cast by Hébrard"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+    - {value: A. A. Hébrard, role: builder, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures", note: "the foundry"}
+  part_of: {value: the-thinker, role: copy, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  visible: something
+  picture: "Ny Carlsberg Glyptotek - The Thinker.jpg"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+  - "https://sv.wikipedia.org/wiki/Tänkaren"
+  - "https://en.wikipedia.org/wiki/Ny_Carlsberg_Glyptotek"
+  - "https://cool.culturalheritage.org/jaic/articles/jaic37-02-002.html"
+  - "https://artsandculture.google.com/event/g11qpt5qh3d"
+unmodelled: []
+notes: |
+  Carl Jacobsen, the brewer who founded the museum, bought it in 1906. It was in the museum's Rodin exhibition from 25 March to 15
+  August 2021, by Google's page of it.
+  In the garden of the Ny Carlsberg Glyptotek, by the picture's page. No page read says whether the garden is reached without a
+  ticket, and none of 2025 or later shows the statue there, so no access is stated.

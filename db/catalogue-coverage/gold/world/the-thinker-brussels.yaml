@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q139160775}
+statements:
+  name: "The Thinker, Brussels"
+  alias: [Le Penseur, De Denker]
+  shape: point
+  location: {lat: 50.88009, lon: 4.3546}
+  placed_in: Belgium > Brussels
+  stood: {from: "1927", source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures", note: "on the grave of the collector Jef Dillen"}
+  construction: {from: "1906", source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  maker:
+    - {value: Auguste Rodin, role: artist, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+    - {value: Alexis Rudier, role: builder, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures", note: "the foundry, which cast it"}
+  part_of: {value: the-thinker, role: copy, source: "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"}
+  visible: something
+  picture: "Le Penseur Laeken.JPG"
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://en.wikipedia.org/wiki/List_of_The_Thinker_sculptures"
+  - "https://en.wikipedia.org/wiki/Laeken_Cemetery"
+  - "https://nl.wikipedia.org/wiki/Begraafplaats_van_Laken"
+  - "https://fr.wikipedia.org/wiki/Cimetière_de_Laeken"
+  - "https://nl.wikipedia.org/wiki/De_Denker"
+unmodelled: []
+notes: |
+  In Laeken Cemetery, on the grave of Jef (Josef) Dillen, an antiquarian and collector, who bought it in 1927 to be his own
+  monument.
+  No page read gives the hours of the cemetery, so no access is stated, and none of 2025 or later shows the statue there.

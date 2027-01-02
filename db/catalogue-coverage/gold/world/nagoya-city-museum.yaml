@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: null
+ids: {wikidata: Q10990728}
+statements:
+  name: Nagoya City Museum
+  alias: [名古屋市博物館]
+  shape: point
+  location: {lat: 35.136386, lon: 136.934892}
+  placed_in: Japan > Aichi Prefecture > Nagoya
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Nagoya_City_Museum"
+  - "https://ja.wikipedia.org/wiki/名古屋市博物館"
+  - "https://www.museum.city.nagoya.jp/"
+notes: |
+  In the gold as the owner of a cast of The Thinker, which is on loan to Rikuzentakata. Shut for its rebuilding from 1 October
+  2023, but for the shows of 5 September to 1 November 2026; by its own site it is to open again on 15 April 2028.
