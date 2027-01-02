@@ -38,11 +38,26 @@ Without a subcommand, run `status`.
 - **The maintainer sets the goal and the priorities; the agent decides the slicing.** Ask the
   maintainer before you:
   - set or change a goal or its *Done when*;
-  - move an item ahead of another for any reason but a dependency;
+  - move an item ahead of another, unless a dependency or the milestone's written priority rules
+    call for it. Those rules are the maintainer's own answer; what they do not settle is asked;
   - drop an item.
 
-  Splitting an item into slices, ordering slices by dependency, and adding a detour that
-  unblocks the current item are the agent's to do, each recorded in the journal.
+  Splitting an item into slices, ordering slices by dependency, bringing the order in line with
+  the milestone's priority rules, and adding a detour that unblocks the current item are the
+  agent's to do, each recorded in the journal.
+- **The next item is held against the milestone before it starts.** Read the milestone's
+  description as it stands now (`gh api repos/uncovering-world/track-your-regions/milestones/<number>
+  --jq .description`): its conditions (*Exit criterion* or *Done when*), its priority rules (*How
+  priority is set*) and its *Order*, where it has one.
+  - The queue has no milestone, or its milestone has no priority rules: the queue keeps its order.
+  - Otherwise, the priority rules and the milestone's *Order* disagree, or neither the conditions
+    nor the priority rules give the item a place: ask the maintainer.
+  - Otherwise, items that have not started stand against the priority rules: mend the order first,
+    without asking, and write the reason in an `order` entry. An item stays behind what blocks it,
+    and work in progress keeps its place.
+
+  Only the maintainer changes the conditions and the rules. A session writes them into the
+  description once the maintainer has approved the wording.
 - **Only the owner edits the body.** Every other session comments. An issue body has no
   partial edit, so it is read whole, edited and written back whole:
 
@@ -64,7 +79,8 @@ Without a subcommand, run `status`.
     word, as `docs/tech/work-tracking.md` § What the maintainer looks at says;
   - keeps at most two of the queue's pull requests open (ADR-0223 decision 1): while two are
     open, it builds the next item up to its pull request and opens it once one of the two merges;
-  - marks the item done with that merge as its evidence, and starts the next item.
+  - marks the item done with that merge as its evidence, holds the next item against the milestone
+    (the rule above), and starts it.
 
   It asks the maintainer only what is the maintainer's: product questions, and the calls the
   rule above reserves.
@@ -169,7 +185,10 @@ gh issue comment <n> --body-file <scratch>/journal.md
 
 1. **Get the goal from the maintainer.** Ask for the goal, its milestone, *Done when*, what is
    out of scope, and the Priority, unless the request already gave them. Propose wording; the
-   maintainer decides.
+   maintainer decides. Where the milestone's description has no priority rules, propose those
+   too: what makes an item Urgent, High, Medium or Low there, and what goes first between two of
+   the same priority. Milestone 10 is an example. Once the maintainer has approved the wording,
+   write it into the milestone's description.
 2. **Draft the items.** For each item: the issue, why it serves the goal, and its state. Read
    every issue you list (`gh issue view <N> --json state,title,body,comments`). A closed issue
    is not an item, and an issue blocked by an open issue goes after its blocker.
@@ -253,7 +272,8 @@ gh api --paginate "repos/uncovering-world/track-your-regions/issues/<n>/comments
    - what ends it;
    - the next item after it.
 
-   Then start the current item: `/feature` or `/fix` on its issue, or the named step. When the
+   Hold an item that has not started against the milestone, as the rules above say. Then start the
+   current item: `/feature` or `/fix` on its issue, or the named step. When the
    current item's pull request is open with green gates, babysit it and start the first item that
    has no pull request open; while two are open, build it up to its pull request (ADR-0223
    decision 1).
@@ -304,8 +324,9 @@ hides the merges before it.
 2. **Apply the rules.**
    - An addition must serve the goal; otherwise send it to the backlog (`scripts/board.sh
      status <N> Backlog`) or to the queue whose goal it serves, and say so.
-   - A reorder that is not a dependency, a drop, and any change to *Goal* or *Done when* are
-     the maintainer's: ask first, and record the answer as the maintainer gave it.
+   - A reorder that neither a dependency nor the milestone's written priority rules call for, a
+     drop, and any change to *Goal* or *Done when* are the maintainer's: ask first, and record the
+     answer as the maintainer gave it. A reorder by those rules names the rule.
    - A detour needs an end condition before it is written.
    - `done` needs its evidence.
    - A change of an item's state sets its issue's board Status in the same step, as *The board
