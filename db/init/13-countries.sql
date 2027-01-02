@@ -162,8 +162,8 @@ SELECT 'gadm', 'provider', 'provider loader' WHERE NOT EXISTS (SELECT 1 FROM poi
 -- model keys a row by its release and a political territory; this schema has neither, so a row is keyed by
 -- its point of view and a leaf of the base-layer world view, and a later release of that set keys its own
 -- rows by itself. Written by GADM's loader (db/init-db.py, its --attributions pass: npm run
--- db:gadm-attributions) for each leaf of every base-layer view, from the GID_0 of the GADM rows under
--- the leaf's divisions; read by place_countries().
+-- db:gadm-attributions) for each leaf of every base-layer view, from the keys of the country units the
+-- leaf's divisions lie in; read by place_countries().
 CREATE TABLE IF NOT EXISTS attributions (
     pov_id           smallint NOT NULL CONSTRAINT attributions_pov_id_fkey REFERENCES points_of_view,
     region_id        integer NOT NULL CONSTRAINT attributions_region_id_fkey REFERENCES regions(id) ON DELETE CASCADE,
@@ -183,7 +183,7 @@ COMMENT ON TABLE attributions IS 'A base-layer leaf region''s country under a po
 -- decision 5). Read from the attributions of the leaves a place is placed in, never from a region above
 -- them and never from a source's list: the chapel on the Iranian bank of the Aras reads Iran, the
 -- Struve Geodetic Arc its ten countries through its stations, the Sydney Tower Australia, Victoria
--- Falls, placed by its point, Zambia, and a country GADM files under two continents (Turkey) once.
+-- Falls, placed by its point, Zambia, and a country with rows on two continents (Turkey) once.
 -- Old Baku's Maiden Tower, in GADM's Caspian Sea, reads no country, for several holders (#2938). A
 -- point of view that states no row for a leaf reads nothing there, and a region that is no longer a
 -- leaf (a region was moved under it), or one closed (#2891), reads nothing of its own. The caller

@@ -3,10 +3,10 @@
 Compute merged geometries for all GADM administrative division levels.
 
 After loading GADM data, only leaf divisions have geometry. This script
-computes geometry for parent divisions (countries, continents, etc.) by
+computes geometry for parent divisions (districts, states, countries) by
 merging their children's geometries.
 
-Works bottom-up: districts → states → countries → continents
+Works bottom-up: districts → states → countries
 
 Usage:
     python precalculate-geometries.py
@@ -291,7 +291,9 @@ def precalculate_all_geometries(conn, cursor, workers=8):
     total, levels = get_non_leaf_divisions_by_depth(cursor)
 
     if total == 0:
-        print("\nAll non-leaf divisions already have geometries. Nothing to do.")
+        # The shapes are there, and the run that merged them may have stopped before it simplified them.
+        print("\nAll non-leaf divisions already have geometries.")
+        run_coverage_simplification(conn, cursor, workers=workers)
         return
 
     print(f"\nComputing merged geometries for {total:,} non-leaf divisions with {workers} workers...")
@@ -391,6 +393,10 @@ def run_coverage_simplification(conn, cursor, workers=8):
     conn.commit()  # Release read lock before spawning parallel workers
 
     total = len(parent_ids)
+    if total == 0:
+        print("  No division has a parent.")
+        simplify_countries(conn, cursor)
+        return
     db_params = _get_db_params()
     print(f"  Processing {total:,} parent groups with {workers} workers...")
     start = time.perf_counter()
@@ -416,6 +422,22 @@ def run_coverage_simplification(conn, cursor, workers=8):
 
     elapsed = time.perf_counter() - start
     print(f"  Coverage simplification complete for {total:,} groups ({elapsed:.1f}s)")
+    simplify_countries(conn, cursor)
+
+
+def simplify_countries(conn, cursor):
+    """Simplify each continent's country units together: they have no parent to be siblings under."""
+    cursor.execute("""
+        SELECT DISTINCT provider_continent
+        FROM administrative_divisions
+        WHERE parent_id IS NULL AND provider_continent IS NOT NULL
+        ORDER BY provider_continent
+    """)
+    for (continent,) in cursor.fetchall():
+        start = time.perf_counter()
+        cursor.execute("SELECT simplify_coverage_countries(%s)", (continent,))
+        conn.commit()
+        print(f"  Countries of {continent} simplified together ({time.perf_counter() - start:.1f}s)")
 
 
 def print_stats(cursor):

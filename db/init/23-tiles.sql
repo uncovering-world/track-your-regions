@@ -382,7 +382,7 @@ BEGIN
             WHEN tolerance >= 5000 AND r.geom_simplified_low IS NOT NULL THEN r.geom_simplified_low
             WHEN tolerance >= 1000 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
             -- Display budget. What a tile costs is dominated by what it
-            -- has to read: the eight root divisions weigh 386 MB and take
+            -- has to read: the eight roots of a base layer loaded by name weigh 386 MB and take
             -- 1.9 s to detoast, which is the floor under every tile that
             -- touches them, at any zoom, even one answering 62 bytes.
             -- pg_column_size() reads the TOAST header rather than the
@@ -462,7 +462,7 @@ BEGIN
             WHEN tolerance >= 5000 AND r.geom_simplified_low IS NOT NULL THEN r.geom_simplified_low
             WHEN tolerance >= 1000 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
             -- Display budget. What a tile costs is dominated by what it
-            -- has to read: the eight root divisions weigh 386 MB and take
+            -- has to read: the eight roots of a base layer loaded by name weigh 386 MB and take
             -- 1.9 s to detoast, which is the floor under every tile that
             -- touches them, at any zoom, even one answering 62 bytes.
             -- pg_column_size() reads the TOAST header rather than the
@@ -487,7 +487,7 @@ COMMENT ON FUNCTION tile_region_subregions IS 'MVT tiles for subregions of a par
 
 -- -----------------------------------------------------------------------------
 -- Function: tile_root_divisions
--- Class (d): a tile source Martin publishes. Returns the base layer's root divisions (continents) as MVT. The name says
+-- Class (d): a tile source Martin publishes. Returns the base layer's root divisions (country units) as MVT. The name says
 -- no provider: the base layer is whichever dataset administrative_divisions
 -- holds (ADR-0018), and this name is the public tile URL
 -- -----------------------------------------------------------------------------
@@ -539,7 +539,7 @@ AS $$
     ), ''::bytea)
 $$;
 
-COMMENT ON FUNCTION tile_root_divisions IS 'MVT tiles for the root divisions of the administrative base layer (continents)';
+COMMENT ON FUNCTION tile_root_divisions IS 'MVT tiles for the root divisions of the administrative base layer (country units)';
 
 -- -----------------------------------------------------------------------------
 -- Function: tile_division_subdivisions
@@ -759,7 +759,7 @@ BEGIN
             WHEN tolerance >= 5000 AND r.geom_simplified_low IS NOT NULL THEN r.geom_simplified_low
             WHEN tolerance >= 1000 AND r.geom_simplified_medium IS NOT NULL THEN r.geom_simplified_medium
             -- Display budget. What a tile costs is dominated by what it
-            -- has to read: the eight root divisions weigh 386 MB and take
+            -- has to read: the eight roots of a base layer loaded by name weigh 386 MB and take
             -- 1.9 s to detoast, which is the floor under every tile that
             -- touches them, at any zoom, even one answering 62 bytes.
             -- pg_column_size() reads the TOAST header rather than the

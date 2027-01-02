@@ -117,12 +117,12 @@ gadm_sample_label() {
 
 # What a finished load is checked for (#610), with the counts db:status
 # prints: divisions at all, and every one of them with a geometry, which
-# precalculate-geometries.py gives the levels above the leaves. A sample
-# holds one continent as its one root; a full load holds GADM's continents
-# and its hundreds of thousands of divisions - 392 198 under 8 roots on
-# GADM 4.1 - so a few thousand under a full load is a run that stopped.
+# precalculate-geometries.py gives the levels above the leaves. A full load
+# holds GADM's country units and its hundreds of thousands of divisions -
+# 400 170 under 263 roots on GADM 4.1 - so fewer under a full load is not
+# the whole file.
 GADM_FULL_MIN_DIVISIONS=300000
-GADM_FULL_MIN_ROOTS=7
+GADM_FULL_MIN_ROOTS=250
 
 verify_gadm_load() {
     local db_name="$1" continent="$2"
@@ -154,23 +154,9 @@ verify_gadm_load() {
             "SELECT '  ' || name || ' (' || id || ')' FROM administrative_divisions WHERE geom IS NULL ORDER BY id LIMIT 5"
         return 1
     fi
-    local repeated
-    repeated=$(table_count_where "$db_name" "administrative_divisions" \
-        "parent_id IS NULL AND name IN (SELECT name FROM administrative_divisions WHERE parent_id IS NULL GROUP BY name HAVING COUNT(*) > 1)")
-    if [[ "$repeated" -gt 0 ]]; then
-        echo -e "${RED}Check failed: $repeated root divisions share a continent's name.${NC}"
-        echo "Two loads went into one database; a load goes into an empty one (npm run db:create)."
-        return 1
-    fi
-    if [[ -n "$continent" ]]; then
-        if [[ "$roots" -ne 1 ]]; then
-            echo -e "${RED}Check failed: a sample of one continent holds $roots root divisions, not 1.${NC}"
-            echo "The loader read rows of more than one continent; its output above names what it loaded."
-            return 1
-        fi
-    elif [[ "$divisions" -lt "$GADM_FULL_MIN_DIVISIONS" || "$roots" -lt "$GADM_FULL_MIN_ROOTS" ]]; then
+    if [[ -z "$continent" && ( "$divisions" -lt "$GADM_FULL_MIN_DIVISIONS" || "$roots" -lt "$GADM_FULL_MIN_ROOTS" ) ]]; then
         echo -e "${RED}Check failed: a full load holds $divisions divisions under $roots roots.${NC}"
-        echo "GADM 4.1 gives about 392 000 under 8 continents; fewer than $GADM_FULL_MIN_DIVISIONS or"
+        echo "GADM 4.1 gives about 400 000 under 263 country units; fewer than $GADM_FULL_MIN_DIVISIONS or"
         echo "$GADM_FULL_MIN_ROOTS is a load that stopped part-way."
         return 1
     fi
@@ -529,11 +515,10 @@ cmd_load_gadm() {
         exit 1
     fi
 
-    # The loader appends, and nothing in the table refuses a second copy of a
-    # division, so a load over an earlier one - a full load over a sample, or
-    # a second full load - leaves a duplicated continent that every check
-    # after it would read as a larger world. Refused before the half hour,
-    # rather than discovered after it.
+    # The same file is the same edition to the loader, whatever part of it was
+    # read, so a full load over a sample would write nothing; and every reader
+    # of the divisions reads one tree. Refused before the half hour, rather
+    # than discovered after it.
     local existing
     existing=$(table_count "$active" "administrative_divisions")
     if [[ "$existing" =~ ^[0-9]+$ && "$existing" -gt 0 ]]; then
@@ -547,7 +532,7 @@ cmd_load_gadm() {
     extract_gadm_gpkg "$active"
     local gpkg="$GADM_LOADER_GPKG" data_mount="$GADM_DATA_MOUNT"
 
-    local loader_args=(-s "$gpkg" -g --skip-schema)
+    local loader_args=(-s "$gpkg")
     if [[ -n "$continent" ]]; then
         echo -e "${YELLOW}Sample load: $continent only - not a full load, and db:status will say so.${NC}"
         loader_args+=(--continent "$continent")
@@ -564,14 +549,14 @@ cmd_load_gadm() {
     # Step 1: Load leaf division geometries from GADM
     echo -e "${BLUE}Step 1/2: Loading leaf division geometries from GADM...${NC}"
     docker compose run --rm -T \
-        -e DB_NAME="$active" -e DB_HOST=db -e DB_PORT=5432 \
+        -e DB_NAME="$active" -e DB_HOST=db -e DB_PORT=5432 -e GADM_SAMPLE_PREFIX="$GADM_SAMPLE_PREFIX" \
         -v "$data_mount" --user "$GADM_LOADER_USER" \
         db-loader python3 /app/db/init-db.py "${loader_args[@]}"
 
-    # Step 2: Compute parent geometries (countries, continents, etc.)
+    # Step 2: Compute parent geometries (countries, states, etc.)
     echo ""
     echo -e "${BLUE}Step 2/2: Computing geometries for all GADM levels...${NC}"
-    echo -e "${YELLOW}Merging child geometries into parents (continents, countries, states...)${NC}"
+    echo -e "${YELLOW}Merging child geometries into parents (countries, states...)${NC}"
     docker compose run --rm -T \
         -e DB_NAME="$active" -e DB_HOST=db -e DB_PORT=5432 \
         db-loader python3 /app/db/precalculate-geometries.py
@@ -579,18 +564,6 @@ cmd_load_gadm() {
     if ! verify_gadm_load "$active" "$continent"; then
         exit 1
     fi
-
-    # Said on the database, so db:status never mistakes a sample for a full
-    # load; a full load clears what an earlier sample said. The continent is
-    # named as GADM spells it - the sample's one root, which the check above
-    # found - rather than as it was typed. The database name is the
-    # operator's argument, quoted the way cmd_create quotes it.
-    local ident="${active//\"/\"\"}" label="NULL"
-    if [[ -n "$continent" ]]; then
-        continent=$(db_psql -d "$active" -tAc "SELECT name FROM administrative_divisions WHERE parent_id IS NULL")
-        label="'${GADM_SAMPLE_PREFIX} ${continent//\'/\'\'}'"
-    fi
-    db_psql -d "$active" -qc "COMMENT ON DATABASE \"${ident}\" IS ${label}"
 
     echo ""
     if [[ -n "$continent" ]]; then
@@ -601,12 +574,10 @@ cmd_load_gadm() {
 }
 
 # Each base-layer leaf's country under GADM's point of view (attributions,
-# #2135): GADM's reading of its own codes, from the GID_0 of the GeoPackage's
-# rows under each leaf's division, written for every leaf of every base-layer
-# world view. The database holds GADM's row ids but not its codes, so no
-# migration can derive them; it runs after the base-layer view is built, and
-# again after it is rebuilt. Re-runnable: it replaces what GADM's point of view
-# held on those views.
+# #2135): GADM's reading of its own codes, from the country units each leaf's
+# divisions lie in, written for every leaf of every base-layer world view. It
+# runs after the base-layer view is built, and again after it is rebuilt.
+# Re-runnable: it replaces what GADM's point of view held on those views.
 cmd_gadm_attributions() {
     local active
     active=$(get_active_db)
@@ -615,11 +586,9 @@ cmd_gadm_attributions() {
         exit 1
     fi
     echo -e "${BLUE}Writing the base-layer leaves' countries under GADM's point of view into: $active${NC}"
-    extract_gadm_gpkg "$active"
     docker compose run --rm -T \
         -e DB_NAME="$active" -e DB_HOST=db -e DB_PORT=5432 \
-        -v "$GADM_DATA_MOUNT" --user "$GADM_LOADER_USER" \
-        db-loader python3 /app/db/init-db.py -s "$GADM_LOADER_GPKG" --attributions
+        db-loader python3 /app/db/init-db.py --attributions
     echo -e "${GREEN}Countries written.${NC}"
 }
 

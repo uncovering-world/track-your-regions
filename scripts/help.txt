@@ -94,7 +94,7 @@ Database:
   db:status                Show current DB info
   db:shell                 Open psql shell
   db:load-gadm             Load GADM data (~30 min); reads deployment/gadm_410.gpkg or GADM_GPKG=<file> before downloading
-  db:gadm-attributions     Write each base-layer leaf's country under GADM's point of view, after the view is built (same file)
+  db:gadm-attributions     Write each base-layer leaf's country under GADM's point of view, after the view is built
   build:project            Build the project from an empty database, stage by stage, in a Compose project of its own (docs/tech/first-run-setup.md)
   db:migrate               Apply pending db/migrations/ files and record each one, then re-apply the domain files of db/init/
   db:migrate:status        What this database has been through, and what is pending

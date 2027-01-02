@@ -242,11 +242,12 @@ CREATE TABLE IF NOT EXISTS administrative_divisions (
 );
 
 -- gadm_uid keeps its provider's name on purpose (#625): it is GADM's own key
--- for the one polygon a leaf was loaded from, written only by GADM's loader
--- (db/init-db.py) and read only by the division-tree check. A base layer from
+-- for the one polygon a leaf was loaded from, in a database loaded by name. The
+-- loader of GADM's contract writes the unit's own key instead (provider_key,
+-- 30-base-layer.sql), and only the division-tree check reads this one. A base layer from
 -- another provider would carry its own key in a column of its own, rather than
 -- reuse this one under a neutral name that hides whose key it is.
-COMMENT ON COLUMN administrative_divisions.gadm_uid IS 'GADM UID of the single GeoPackage polygon a leaf division was loaded from (db/init-db.py); NULL on a division assembled from its children. Named for GADM on purpose: it is that dataset''s key, not a provider-neutral one.';
+COMMENT ON COLUMN administrative_divisions.gadm_uid IS 'GADM UID of the single GeoPackage polygon a leaf division was loaded from, in a database loaded by name; NULL on a division assembled from its children and on every unit loaded by its provider''s key (provider_key). Named for GADM on purpose: it is that dataset''s key, not a provider-neutral one.';
 
 -- Indexes for administrative_divisions
 CREATE INDEX IF NOT EXISTS idx_admin_divisions_parent ON administrative_divisions(parent_id);
@@ -1454,8 +1455,8 @@ ALTER TABLE regions ADD COLUMN IF NOT EXISTS geom_simplified_medium_real geometr
 ALTER TABLE administrative_divisions ADD COLUMN IF NOT EXISTS geom_3857 geometry(MultiPolygon, 3857);
 ALTER TABLE administrative_divisions ADD COLUMN IF NOT EXISTS geom_simplified_low_3857 geometry(MultiPolygon, 3857);
 -- Overview rung, same reasoning as regions.geom_overview above: the low rung
--- holds 619,254 vertices for the eight root divisions, which a zoom-0 tile
--- cannot represent and pays for anyway.
+-- holds 619,254 vertices for the eight roots of a base layer loaded by name,
+-- which a zoom-0 tile cannot represent and pays for anyway.
 --
 -- Unlike regions, every 3857 rung on this table is simplified per row — the
 -- coverage pass this table has (simplify_coverage_siblings) works on the 4326
@@ -3883,27 +3884,6 @@ RETURNS TEXT AS $$
               ELSE COALESCE(wikipedia_article_title(article_url), site_name || ' (' || point_ref || ')',
                             point_ref, site_name) END
 $$ LANGUAGE sql IMMUTABLE;
-
--- The GADM divisions that hold the point `at`, from its leaf (depth 0) up to
--- the root: the leaf the point lies in, picked in id order so a point on the
--- shared edge of two leaves reads one chain every time, then each division
--- above it, named without GADM's qualifier ("Ilha De Mocambique (Cidade)" is
--- Ilha De Mocambique). Nothing for a point no division holds (one offshore).
-CREATE OR REPLACE FUNCTION divisions_holding(at GEOMETRY)
-RETURNS TABLE (division_id INTEGER, division_name TEXT, depth INTEGER)
-LANGUAGE sql STABLE AS $$
-  WITH RECURSIVE up AS (
-    SELECT leaf.id, leaf.parent_id, leaf.name, 0 AS level
-      FROM (SELECT d.id, d.parent_id, d.name FROM administrative_divisions d
-             WHERE NOT d.has_children AND ST_Intersects(d.geom, at)
-             ORDER BY d.id LIMIT 1) leaf
-    UNION ALL
-    SELECT a.id, a.parent_id, a.name, up.level + 1
-      FROM administrative_divisions a JOIN up ON a.id = up.parent_id
-     WHERE up.level < 12
-  )
-  SELECT up.id, btrim(regexp_replace(up.name, '\s*\([^)]*\)\s*$', '')), up.level FROM up
-$$;
 
 -- What the component part `part` reads as in its site `site`, from `base`,
 -- what its line names it (component_part_name). A part

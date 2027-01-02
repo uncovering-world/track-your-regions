@@ -251,10 +251,10 @@ describe('what a change asks for', () => {
   });
 
   it('asks the database lanes and the Python gates for a loader in db/', () => {
-    // `db/gadm_levels.py` is loaded by the schema's own tests, and the Python
+    // `db/gadm_units.py` is loaded by the schema's own tests, and the Python
     // gates read the loaders with db/'s own configuration (#1736), the audit
     // included, which reads the versions the loader image carries (#1782).
-    const gates = applying(['db/gadm_levels.py']);
+    const gates = applying(['db/gadm_units.py']);
     expect(gates).toContain('test:py');
     expect(gates).toContain('test:backend');
     expect(gates).toContain('check:py');
@@ -505,7 +505,7 @@ describe('the map itself', () => {
     // A source file is prose too: its comments are what the pointer pass reads.
     expect(inputsOf('packages/shared/src/labels.ts')).toEqual(['prose', 'shared']);
     expect(inputsOf('packages/shared/package-lock.json')).toEqual(['node-deps', 'shared']);
-    expect(inputsOf('db/gadm_levels.py')).toEqual(['database', 'db-python', 'prose']);
+    expect(inputsOf('db/gadm_units.py')).toEqual(['database', 'db-python', 'prose']);
     expect(inputsOf('db/catalogue-coverage/kinds.jsonl')).toEqual(['coverage']);
     expect(inputsOf('backend/Dockerfile')).toEqual(['backend', 'docker']);
     expect(inputsOf('docker-compose.yml')).toEqual(['compose', 'migrations', 'prose', 'schema']);
@@ -604,7 +604,7 @@ describe('the CI outputs', () => {
       scripts: 'scripts/perf-api.mjs',
       compose: '.env.example',
       python: 'cv-python/app/a.py',
-      'db-python': 'db/gadm_levels.py',
+      'db-python': 'db/gadm_units.py',
       'martin-python': 'martin/ground/draw.py',
       'db-image': 'db/Dockerfile',
       coverage: 'db/catalogue-coverage/expectations/rome.jsonl',

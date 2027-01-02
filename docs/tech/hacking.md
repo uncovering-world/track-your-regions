@@ -56,18 +56,16 @@ without a terminal (`docs/tech/dumps.md` § GADM and UNESCO's list), then runs
 the importer in the `db-loader` container (built from `db/Dockerfile`, `tools` profile),
 so the host needs Docker and no Python or GDAL.
 
-**A load goes into an empty database and checks itself.** The loader appends, so
+**A load goes into an empty database and checks itself.** One file is one edition to the
+loader, whatever part of it was read, and every reader of the divisions reads one tree, so
 `cmd_load_gadm` (`scripts/db-cli.sh`) refuses a database whose `administrative_divisions`
-already holds rows before it starts, rather than leaving a duplicated continent half an
-hour later; `npm run db:create` makes an empty one. It ends with `verify_gadm_load`, which
+already holds rows before it starts; `npm run db:create` makes an empty one. It ends with `verify_gadm_load`, which
 reads the counts `db:status` prints and exits non-zero, saying what went wrong:
 - no table, or no divisions: the schema was never applied, or the loader read nothing;
 - divisions without a geometry: the parent merge, `db/precalculate-geometries.py`, did not
   finish, and the first few are named;
-- two roots with one continent's name: two loads went into one database;
-- implausibly few for what was asked. A full load of GADM 4.1 holds 392 198 divisions under
-  8 continents, so fewer than 300 000 or fewer than 7 roots is a load that stopped. A sample
-  holds its one continent as its one root.
+- implausibly few for a full load. GADM 4.1 gives 400 170 divisions under 263 country units,
+  so fewer than 300 000 or fewer than 250 roots is not the whole file.
 
 **A sample loads one continent:** `npm run db:load-gadm -- --continent Antarctica`. The
 continent is one GADM's own `CONTINENT` column names, in any case
