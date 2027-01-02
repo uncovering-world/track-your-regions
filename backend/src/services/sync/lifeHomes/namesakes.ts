@@ -17,7 +17,8 @@
  *   their name.
  * - **A house nobody of a list is at has to draw a traveller by one of its people (ADR-0328):** somebody
  *   known for what they did, for whom one would come. Kelmscott Manor is William Morris's; Woburn Abbey is not
- *   visited for the present duke. One such person keeps the house for everybody it was read for.
+ *   visited for the present duke. One such person keeps the house for everybody it was read for. Beside a listed
+ *   person whom their biography alone brings there, each of the others has to draw one by themselves.
  * - **Somebody whose own statement names the house is no namesake,** whatever
  *   the article is read as. One whose biography tells of it stays by the biography
  *   alone (ADR-0336): the house's article may mean another, and their own does not.
@@ -142,16 +143,20 @@ function dropStrangers(chosen: readonly ChosenHome[], { acts, who }: Asking, rea
 }
 
 /**
- * The choice without the houses no traveller would come to for anybody of them (ADR-0328). A listed person's
- * house is asked nothing, and somebody there by their own statement alone has no article to be asked by. Where
- * an answer that could keep the house did not come, a held one stands and a new one waits.
+ * The choice without the houses no traveller would come to for anybody of them (ADR-0328). A listed person is
+ * asked nothing of this, and somebody there by their own statement alone has no article to be asked by. Where
+ * an answer that could keep the house did not come, a held one stands and a new one waits. Beside a listed person
+ * only those who draw one stay (`chooseHomes` leaves others there only where a biography brought the listed one).
  */
 function withoutUndrawn({ chosen, ...choice }: HomeChoice, held: HeldHomes, acts: ReadonlyMap<string, HomeActsReading>): HomeChoice & { undrawn: number } {
   const left: HomeChoice = { ...choice, chosen: [], standing: [...choice.standing] };
   let undrawn = 0;
   for (const home of chosen) {
     const draws = home.lives.map(life => life.list !== null || life.article === null || (readingOf(life, acts)?.draws ?? undefined));
-    if (draws.includes(true)) left.chosen.push(home);
+    const isListed = home.lives.some(({ list }) => list !== null);
+    if (isListed && draws.includes(undefined) && held.has(home.place.item)) left.standing.push(home.place);
+    else if (isListed) left.chosen.push({ ...home, lives: home.lives.filter((_, n) => draws[n] === true) });
+    else if (draws.includes(true)) left.chosen.push(home);
     else if (!draws.includes(undefined)) undrawn += 1;
     else if (held.has(home.place.item)) left.standing.push(home.place);
     else left.waiting += 1;
