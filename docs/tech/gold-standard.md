@@ -147,6 +147,8 @@ notes: |
   somebody else, as the old one of Mexico City's Museo del Tequila y el Mezcal does to a casino, and is then
   left out. A site that refuses programs or does not answer is not opened: its address then names as its `source`
   the page that gives it, and its `note` says so.
+  A site whose terms forbid links to it is named by no address at all, neither as `website` nor among the sources:
+  Angostura's in Port of Spain. What it tells is taken from another page, such as the tourism board's.
 - **`unmodelled`** lists the facts about this subject that the model could not hold, each with the `class` of
   the gap (`gap-classes.yaml`) and what is `missing`. The files hold the only copy: together they are the gap
   register, and `npm run gold:gaps` reads it from them.
@@ -850,6 +852,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     whether they are at work.
   - A tour firm's price is given with what it buys and its year. It is read together with its heading, since the figure
     can be of an extra night or of another hotel.
+  - A house that lets people in only by appointment or on a tour is `restricted`: Stollmeyer's Castle in Port of Spain. An
+    activity that is booked is `open`, since booking is how everybody does it: the hummingbirds of Yerettê.
   - A use is one a page tells of, not one the name suggests. An Inca royal estate is a use, as historians give
     it to Machu Picchu; the purpose in a modern name is not: the Temple of the Condor states no use.
   - A church shown by ticket is a church. It has the use `museum` only where a page says it is one.
@@ -926,6 +930,9 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     2020, and guides of 2026 still send readers there.
     A festival names the venues of its latest edition with that edition's days, and those its pages name for some years
     with no days and a note that says so.
+    An event on a fixed day of a festival that has a file of its own is `part_of` the festival, with the role `component`:
+    the Panorama final and the Parade of the Bands in Port of Spain's Carnival. What goes on all season long, as its
+    calypso tents and its fêtes do, is no part: it states its own `season`, and the notes name the festival.
   - A festival has the shape `none` and a `season` of `held:` wide enough for every year: the Infiorata
     of Genzano, at Corpus Domini, is `held:05/06~`. When its date moves, `occurrence` holds the latest
     edition a primary page gives, one edition and no more.
@@ -933,6 +940,8 @@ imported from a Wikipedia, is a lead to check against an independent source, nev
     Auckland's Lantern Festival of 18 to 21 February 2027, and before it the one of 26 February to 1 March 2026.
     The press tells of a feast days ahead as if it were held, so only a page written after it shows that it was: Santa
     Cruz's food fair of 6 September 2026 stood on pages of the 3rd and the 4th.
+    The page an `occurrence` names is one that gives its days. A page with the winners alone gives none: each
+    end then takes its day from the page that prints it, named in the note.
     A feast by a calendar of sun and moon keeps to a month or two, so it has its season: Diwali is `held:10/11`. One by
     a calendar of the moon alone goes round the whole year, and is a gap of the class `moving-season`: the Eid at
     Delhi's Jama Masjid.
