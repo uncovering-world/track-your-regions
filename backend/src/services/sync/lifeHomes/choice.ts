@@ -25,6 +25,8 @@ import type { LifeStatement } from './statements.js';
 export interface BiographyLife {
   person: string;
   acts: readonly LifeAct[];
+  /** The passages that say so, with the place as it was described beside them. */
+  passages: ReadArticle;
 }
 
 /** What the biographies that name a place tell of it. */
@@ -42,6 +44,8 @@ export interface HomePlace {
   tomb: boolean;
   /** A museum, of any class of one. */
   museum: boolean;
+  /** A castle, a fortress, a prison or a camp, where somebody may have been held against their will. */
+  confines: boolean;
   statements: readonly LifeStatement[];
   /** Absent where no biography names it. */
   biographies?: ToldOfPlace;

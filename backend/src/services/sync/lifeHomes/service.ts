@@ -71,6 +71,7 @@ import { articleOf, databaseArticles, type ArticleStore } from './articleStore.j
 import { toldByBiographies, withoutParts } from './biographies.js';
 import { givingWayAmong } from './biographyPlaces.js';
 import { isTheirMuseum, type ChosenHome, type HeldHomes, type HomeLife, type HomePlace } from './choice.js';
+import { actsInCaptivity, captivityAt, captivityUnread, type Captivity } from './captivity.js';
 import { addressesOfHouses, NO_ADDRESSES, renewOtherAddresses, writeHouseAddresses, type HouseAddresses } from './houseAddresses.js';
 import { homeKey } from './homeText.js';
 import { chooseCheckedHomes, type CheckedHomes } from './namesakes.js';
@@ -113,7 +114,7 @@ export interface HomeRun {
 /** What the houses' articles and the people's biographies say, and which places the run chooses by them and by the people's statements. */
 export async function readAndChoose(
   places: readonly HomePlace[], listed: ReadonlyMap<string, ListedPerson>, held: HeldHomes, run: HomeRun,
-): Promise<CheckedHomes & Omit<WhoseHomes, 'read' | 'why'> & { biographies: LifeBiographiesTally | null }> {
+): Promise<CheckedHomes & Omit<WhoseHomes, 'read' | 'why'> & { biographies: LifeBiographiesTally | null; captivity: Captivity }> {
   const { isCancelled, onPhase, spend } = run;
   const jev = { store: run.readings, isCancelled, spend };
   const { read, why: articlesUnread, ...rest } = await whoseHomes(places, {
@@ -124,7 +125,10 @@ export async function readAndChoose(
     ...jev, whoTheyWere,
     onAsked: (asked, of) => onPhase(`Reading what each person did there: ${asked} of ${of}`),
   });
-  return { ...checked, ...rest, biographies: told.tally };
+  onPhase('Reading who was held at a prison, a camp or a castle...');
+  const { captivity, why: heldUnread } = await captivityAt(checked.chosen, jev);
+  const actsUnread = checked.actsUnread + captivityUnread(checked.chosen, captivity, checked.acts);
+  return { ...checked, ...rest, biographies: told.tally, captivity, actsUnread, why: heldUnread ?? checked.why };
 }
 
 /** What a run holds between its fetch and its writes. */
@@ -134,6 +138,8 @@ interface RunState {
   credits: Map<string, ImageCredit>;
   stored: Map<string, StoredCredit>;
   acts: ReadonlyMap<string, ActsReading>;
+  /** Who of them was held there. */
+  captivity: Captivity;
   /** Who each person was and their article, by item. */
   who: ReadonlyMap<string, WhoTheyWere>;
   /** The markers of the kind no house has taken yet, and what joins them with the houses near them. */
@@ -171,7 +177,7 @@ export async function withFacts(chosen: readonly ChosenHome[]): Promise<WrittenH
  * weighs them. `named` is whom each house left will name, and `curated` the houses
  * where that is a curator's own list.
  */
-export async function withoutStudies(homes: readonly WrittenHome[], acts: RunState['acts']): Promise<{
+export async function withoutStudies(homes: readonly WrittenHome[], read: Pick<RunState, 'acts' | 'captivity'>): Promise<{
   items: WrittenHome[]; studied: Studied; named: Map<string, string[]>; curated: string[];
 }> {
   const items: WrittenHome[] = [];
@@ -180,7 +186,7 @@ export async function withoutStudies(homes: readonly WrittenHome[], acts: RunSta
   const studied = new Map<string, readonly string[]>();
   for (const home of homes) {
     const held = await heldLifePlace(pool, { sourceId: LIFE_HOMES_SOURCE_ID, ref: home.place.item });
-    const lives = livesAfter(held, { via: LIFE_HOUSE, subjects: subjectsOfHome(home, { acts, who: new Map() }) });
+    const lives = livesAfter(held, { via: LIFE_HOUSE, subjects: subjectsOfHome(home, { ...read, who: new Map() }) });
     if (studiedOnly(lives) && !isTheirMuseum(home)) {
       studied.set(home.place.item, lives.map(({ label }) => label));
       continue;
@@ -226,12 +232,13 @@ async function fetchHomes(state: RunState, progress: SyncProgress): Promise<Fetc
   // What the subset does not hold it says nothing about: such a house stands.
   for (const { externalId } of gone) held.delete(externalId);
   const places = await candidateHomes(listed, held, run);
-  const { chosen, standing, waiting, articles, noArticle, unknown, namesakes, posts, undrawn, acts, who, actsUnread, biographies, why: unreadWhy } = await readAndChoose(places, listed, held, run);
+  const { chosen, standing, waiting, articles, noArticle, unknown, namesakes, posts, undrawn, acts, captivity, who, actsUnread, biographies, why: unreadWhy } = await readAndChoose(places, listed, held, run);
   if (progress.cancel) throw new Error('Sync cancelled');
   state.acts = acts;
+  state.captivity = captivity;
   state.who = who;
   const homes = await withFacts(chosen);
-  const { items: lived, studied, named, curated } = await withoutStudies(homes, acts);
+  const { items: lived, studied, named, curated } = await withoutStudies(homes, { acts, captivity });
   for (const { item } of standing) named.set(item, held.get(item) ?? []);
   const givingWay = await givingWayAmong([...named.keys()]);
   // Who was at a house whose list a curator wrote is the curator's word.
@@ -295,10 +302,14 @@ export function homeAdmittedFor({ lives }: Pick<ChosenHome, 'lives'>): Admission
 }
 
 /** What one person did at the house: what the article says, and what their own statements and biography do; nothing where none was read. */
-function lifeHere({ person, statements, article, biography }: HomeLife, acts: ReadonlyMap<string, ActsReading>): Partial<CommemoratedSubject> {
+function lifeHere(place: HomePlace, life: HomeLife, { acts, captivity }: Pick<RunState, 'acts' | 'captivity'>): Partial<CommemoratedSubject> {
+  const { person, statements, article, biography } = life;
   const read = article ? acts.get(homeKey(person, article)) : undefined;
   if (article && !read && statements.length === 0 && !biography) return {};
-  const did = new Set([...(read?.acts ?? []), ...statements.map(({ act }) => act), ...(biography?.acts ?? [])]);
+  const did = actsInCaptivity({
+    place, life, acts: new Set([...(read?.acts ?? []), ...statements.map(({ act }) => act), ...(biography?.acts ?? [])]),
+  }, captivity);
+  if (!did) return {};
   return lifeOf({ acts: LIFE_ACTS.filter(act => did.has(act)), fromYear: read?.fromYear, untilYear: read?.untilYear });
 }
 
@@ -314,7 +325,7 @@ function readFromOf({ article, statements }: HomeLife): Pick<CommemoratedSubject
  * read of a person is not said, so the line keeps what it holds.
  */
 export function subjectsOfHome(
-  { lives }: Pick<ChosenHome, 'lives'>, { acts, who }: Pick<RunState, 'acts' | 'who'>,
+  { place, lives }: ChosenHome, { who, ...read }: Pick<RunState, 'acts' | 'captivity' | 'who'>,
 ): CommemoratedSubject[] {
   return lives.map((life) => {
     const { articleUrl = null, description } = who.get(life.person) ?? {};
@@ -324,7 +335,7 @@ export function subjectsOfHome(
       articleUrl,
       ...(description ? { description } : {}),
       ...readFromOf(life),
-      ...lifeHere(life, acts),
+      ...lifeHere(place, life, read),
     };
   });
 }
@@ -396,7 +407,7 @@ async function writeHome(state: RunState, home: WrittenHome, context: SyncRunCon
 
 /** The source's run, as the orchestrator takes it. */
 export function lifeHomesSource(joinMarkers: JoinMarkers): SyncServiceConfig<WrittenHome> {
-  const state: RunState = { photos: NO_PLACE_PHOTOS, credits: new Map(), stored: new Map(), acts: new Map(), who: new Map(), markers: [], joinMarkers, addresses: NO_ADDRESSES };
+  const state: RunState = { photos: NO_PLACE_PHOTOS, credits: new Map(), stored: new Map(), acts: new Map(), captivity: new Map(), who: new Map(), markers: [], joinMarkers, addresses: NO_ADDRESSES };
   return {
     sourceId: LIFE_HOMES_SOURCE_ID,
     logPrefix: LOG_PREFIX,

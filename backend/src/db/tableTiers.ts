@@ -146,6 +146,7 @@ export const TABLE_TIERS: Record<RelationName, Tier> = {
   lead_dedication_readings: 'workbench',
   life_act_readings: 'workbench',
   life_biography_readings: 'workbench',
+  life_captivity_readings: 'workbench',
   life_home_act_readings: 'workbench',
   life_home_readings: 'workbench',
   life_marker_addresses: 'workbench',

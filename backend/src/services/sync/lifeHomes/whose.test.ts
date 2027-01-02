@@ -27,7 +27,7 @@ const PEOPLE: Record<string, { wikidata: string; name: string }> = {
 };
 const LISTED = new Map<string, ListedPerson>([['Q7327', { wikidata: 'Q7327', name: 'Yuri Gagarin', list: 'world' }]]);
 const place = (item: string, wikis: number, title: string): HomePlace => ({
-  item, titles: Object.fromEntries(['enwiki', 'itwiki', 'dewiki'].slice(0, wikis).map(wiki => [wiki, title])), tomb: false, museum: false, statements: [],
+  item, titles: Object.fromEntries(['enwiki', 'itwiki', 'dewiki'].slice(0, wikis).map(wiki => [wiki, title])), tomb: false, museum: false, confines: false, statements: [],
 });
 const PLACES = [place('Q1', 3, 'Frida Kahlo Museum'), place('Q2', 3, 'Palazzo Viti'), place('Q3', 2, 'House-museum')];
 
@@ -58,7 +58,7 @@ const store: ArticleStore = {
 const namesIn = vi.fn();
 const run = (places = PLACES, listed = LISTED, spend?: RunSpend) => whoseHomes(places, {
   store, listed, namesIn, onPhase: message => { phases.push(message); },
-  jev: { spend, store: { kept: async () => [], keep: async (row) => { kept.push(row); }, keptActs: async () => [], keepActs: async () => undefined, keptBiographies: async () => [], keepBiography: async () => undefined } },
+  jev: { spend, store: { kept: async () => [], keep: async (row) => { kept.push(row); }, keptActs: async () => [], keepActs: async () => undefined, keptBiographies: async () => [], keepBiography: async () => undefined, keptCaptivity: async () => [], keepCaptivity: async () => undefined } },
 });
 const people = (read: Awaited<ReturnType<typeof run>>['read']) =>
   Object.fromEntries([...read].map(([item, lives]) => [item, typeof lives === 'string' ? lives : lives.map(({ person }) => person)]));

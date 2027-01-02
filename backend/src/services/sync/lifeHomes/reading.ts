@@ -3,7 +3,7 @@
  * call an article, a closed question a person (ADR-0299), and, for those it
  * admits, in a call each, whether it means them or a namesake (ADR-0317) and what
  * they did there (ADR-0293 decision 3), and what a person's biography says of a
- * place it names (ADR-0336), all asked and kept as `jev/askPairs.ts` says.
+ * place it names (ADR-0336), and whether they were held at a prison or a castle (#3910), all asked and kept as `jev/askPairs.ts` says.
  *
  * The article is text anybody can edit. It goes in as data beside the person's
  * name, and the answer is held to the options, so the most a hostile edit can
@@ -19,6 +19,7 @@ import {
 } from '../../jev/homeQuestion.js';
 import { homeActsOf, homeActsQuestion, HOME_ACTS_QUESTION_VERSION, type HomeActsReading } from '../../jev/homeActsQuestion.js';
 import { biographyQuestion, biographyReadingOf, BIOGRAPHY_QUESTION_VERSION, type BiographyReading } from '../../jev/biographyQuestion.js';
+import { captivityQuestion, captivityReadingOf, CAPTIVITY_QUESTION_VERSION, type CaptivityReading, type CaptivityText } from '../../jev/captivityQuestion.js';
 import { keyOfHome, type HomePair } from './homeText.js';
 import type { HomeReadingStore } from './readingStore.js';
 
@@ -146,5 +147,33 @@ export function readBiographies(pairs: readonly BiographyPair[], { store, ...opt
     kept: async people => new Map((await store.keptBiographies(people, BIOGRAPHY_QUESTION_VERSION, JEV_MODEL))
       .map(({ person, key, reading }) => [`${person}\n${key}`, reading])),
     ask: ([pair]) => askBiography(pair, store),
+  }, options);
+}
+
+/** A person at a place somebody may have been held at, and the text that brings them there. */
+export interface CaptivityPair extends HomePair {
+  whose: CaptivityText;
+}
+
+async function askCaptivity({ person, name, article, whose }: CaptivityPair, store: HomeReadingStore): Promise<Answered<CaptivityReading>> {
+  const { state, questions } = captivityQuestion(name, article, whose);
+  const { answers, model, inputTokens } = await askJevChoices(state, questions);
+  const reading = captivityReadingOf(answers);
+  return {
+    readings: [reading],
+    inputTokens,
+    keep: () => store.keepCaptivity({
+      person, place: article.place, key: articleKey(article), question: CAPTIVITY_QUESTION_VERSION, model, reading, answers, inputTokens,
+    }),
+  };
+}
+
+/** Whether each person was held at the place against their will, one call a text. */
+export function readCaptivity(pairs: readonly CaptivityPair[], { store, ...options }: HomeReadOptions): Promise<Readings<CaptivityReading>> {
+  return askPairs(pairs, {
+    keyOf: keyOfHome,
+    kept: async people => new Map((await store.keptCaptivity(people, CAPTIVITY_QUESTION_VERSION, JEV_MODEL))
+      .map(({ person, key, reading }) => [`${person}\n${key}`, reading])),
+    ask: ([pair]) => askCaptivity(pair, store),
   }, options);
 }
