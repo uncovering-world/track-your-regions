@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: matemwe
+ids: {wikidata: Q6786441}
+statements:
+  name: Matemwe Beach
+  alias: [Matemwe]
+  shape: area
+  location: {lat: -5.86667, lon: 39.35}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Matemwe, source: "https://en.wikipedia.org/wiki/Matemwe"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/matemwe-beach", note: "free as far as is known (page of 22 October 2026)"}
+  season_rule: {value: "One can swim for two to three hours about high tide; at low tide the reef lies bare", source: "https://www.nomadotravel.app/en/attractions/matemwe-beach"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Matemwe"
+  picture: {value: "Beach at Matemwe.jpg", note: "in August 2008"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6786441"
+  - "https://en.wikipedia.org/wiki/Matemwe"
+  - "https://en.wikivoyage.org/wiki/Matemwe"
+  - "https://www.nomadotravel.app/en/attractions/matemwe-beach"
+  - "https://www.nomadotravel.app/en/places/matemwe"
+  - "https://www.nomadotravel.app/en/guides/best-beaches-in-zanzibar"
+unmodelled: []
+notes: |
+  A long, quiet beach of white sand on the north-east coast, with palms and casuarinas behind it; the English article calls it the longest of Zanzibar. It belongs to a village that lives on fishing and seaweed. There is no row of beach bars, and the
+  hotels are few and rather dear.
+  The atoll of Mnemba lies off it, about three kilometres out by the guide of October 2026, and boats take divers and snorkellers there. Near the shore one can snorkel at high tide.
+  The Dada cooperative of women in the village makes jam, sweets and cosmetics, which are sold in Stone Town. The long rains fall from March to May.

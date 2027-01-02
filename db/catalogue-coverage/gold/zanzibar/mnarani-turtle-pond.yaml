@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mnarani-turtle-pond
+statements:
+  name: Mnarani Marine Turtles Conservation Pond
+  alias: [Mnarani Aquarium, Mnarani Turtle Sanctuary, Nungwi Mnarani Aquarium]
+  shape: point
+  location: {value: {lat: -5.72249, lon: 39.30271}, source: "https://www.openstreetmap.org/node/8420172817"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Nungwi, source: "https://www.nomadotravel.app/en/attractions/mnarani-turtle-sanctuary"}
+  within: {value: nungwi, source: "https://www.nomadotravel.app/en/attractions/mnarani-turtle-sanctuary"}
+  founded: {from: "1993", source: "https://www.nomadotravel.app/en/attractions/mnarani-turtle-sanctuary"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/mnarani-turtle-sanctuary", note: "every day 9:00-18:00, 10 dollars (USD) for visitors from abroad (page of 22 October 2026, which asks to have both confirmed); Wikivoyage has an older price, 7,000 shillings (TZS) or 5 dollars (USD). Visitors may neither swim in the pond nor touch the turtles, by the same page; a tour firm's page of 9 April 2026 still has people swimming there"}
+  visible: something
+  picture: {rule: "Turtles in the tidal pond beside the lighthouse of Nungwi, with its wooden pier", note: "the one picture of turtles at Nungwi on Commons does not say which of the two ponds it shows (January 2027)"}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Nungwi"
+  - "https://www.nomadotravel.app/en/attractions/mnarani-turtle-sanctuary"
+  - "https://www.nomadotravel.app/en/attractions/nungwi-beach"
+  - "https://www.nomadotravel.app/en/places/nungwi"
+  - "https://www.zanzibar.com/adventures/mnarani-aquarium/"
+  - "https://tanzania-specialist.com/blog/swimming-with-turtles-zanzibar/"
+  - "https://www.openstreetmap.org/node/8420172817"
+unmodelled: []
+notes: |
+  A natural tidal pool in the coral rock behind the beach, beside the lighthouse that gives it its name: Mnarani means the place of the lighthouse. Green and hawksbill turtles live in it. It was set up to nurse turtles caught in
+  nets and to raise young ones until they can be set free; small basins hold the hatchlings. A wooden pier leads over half of the pool. The entry pays for the work.
+  Each February turtles that have recovered are let go into the sea. Other animals are kept too; Wikivoyage tells of a python, a monitor lizard and tortoises that can be handled.
+  The water is clearest in the morning. It is about ten minutes on foot from the hotels.

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bwejuu
+ids: {wikidata: Q580024}
+statements:
+  name: Bwejuu Beach
+  alias: [Bwejuu]
+  shape: area
+  location: {lat: -6.23333, lon: 39.53333}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Bwejuu, source: "https://en.wikipedia.org/wiki/Bwejuu"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/bwejuu-beach", note: "free, without gate or lifeguard (page of 22 October 2026). Modest dress away from the water"}
+  season_rule: {value: "One can swim at high tide; at low tide the reef lies bare", source: "https://www.nomadotravel.app/en/attractions/bwejuu-beach"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bwejuu"
+  picture: {value: "Bwejuu, Zanzibar.JPG", note: "north of the village at low tide, in September 2005"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q580024"
+  - "https://en.wikipedia.org/wiki/Bwejuu"
+  - "https://it.wikipedia.org/wiki/Bwejuu"
+  - "https://www.nomadotravel.app/en/attractions/bwejuu-beach"
+  - "https://www.nomadotravel.app/en/guides/best-beaches-in-zanzibar"
+  - "https://www.arrivalguides.com/en/Travelguide/Zanzibar/beaches/pongwe-beach-132938"
+unmodelled: []
+notes: |
+  A long quiet beach of pale sand before a fishing village on the south-east coast, 50 to 53 kilometres from Stone Town, between Dongwe in the north and Paje in the south. There are a few small guesthouses and cafés and no clubs. Canoes with
+  outriggers come in late in the afternoon, and women tend seaweed on the flats at low tide; ask before photographing them.
+  Sea urchins and corals cut bare feet on the reef, so reef shoes are advised. One guide notes that seaweed covers the sand about Christmas. Bring cash.

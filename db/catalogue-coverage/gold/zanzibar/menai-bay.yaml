@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: menai-bay
+ids: {wikidata: Q6816424}
+statements:
+  name: Menai Bay Conservation Area
+  alias: [Menai Bay, MBCA, Eneo la Hifadhi ya Ghuba ya Menai]
+  shape: area
+  outline: {osm: way/321460627}
+  location: {value: {lat: -6.38333, lon: 39.36667}, source: "https://en.wikipedia.org/wiki/Menai_Bay_Conservation_Area"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja, source: "https://en.wikipedia.org/wiki/Menai_Bay_Conservation_Area"}
+  founded: {from: "1997-08", source: "https://en.wikipedia.org/wiki/Menai_Bay_Conservation_Area"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/menai-bay-conservation-area", note: "by boat, mostly on a day's tour from Fumba, or from Kizimkazi to the dolphins (page of 22 October 2026). The fee of the conservation area is often within the tour's price; ask first"}
+  season_rule: {value: "The sea is calmest and clearest from June to October; the long rains of March to May can stop the boats. The sandbanks lie bare at low tide only", source: "https://www.nomadotravel.app/en/attractions/menai-bay-conservation-area"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Menai_Bay_Conservation_Area"
+  picture: {rule: "The bay with its islets and sandbanks, or dolphins in it", note: "the English article's picture of a dolphin is of another kind than the two that live in the bay, and no picture of the bay itself was found on Commons in January 2027"}
+kinds:
+  national-parks-and-reserves: {}
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6816424"
+  - "https://www.wikidata.org/wiki/Q2879668"
+  - "https://en.wikipedia.org/wiki/Menai_Bay_Conservation_Area"
+  - "https://en.wikipedia.org/wiki/Menai_Bay"
+  - "https://es.wikipedia.org/wiki/Bahía_de_Menai"
+  - "https://sw.wikipedia.org/wiki/Eneo_la_Hifadhi_ya_Ghuba_ya_Menai"
+  - "https://www.nomadotravel.app/en/attractions/menai-bay-conservation-area"
+  - "https://www.nomadotravel.app/en/places/fumba-menai-bay"
+unmodelled: []
+notes: |
+  The largest protected piece of sea of Zanzibar, 470 square kilometres south-west of Unguja, with coral, seagrass, mangroves and a handful of small islands, Kwale among them. The villages round it keep it together with the
+  fisheries department, and the WWF began the project.
+  Two kinds of dolphin live in it all year, the Indo-Pacific bottlenose and the humpback dolphin: some 136 and 35 animals by one count, 160 and 69 by one of 1998. The guide of October 2026 names spinner dolphins as the ones seen most. Boats that chase them and nets do them harm, so choose a boatman who keeps his distance and
+  do not swim after them. Turtles feed here; the dugong is hardly ever seen.
+  The usual day out has snorkelling, a meal and a sandbank that the tide uncovers.

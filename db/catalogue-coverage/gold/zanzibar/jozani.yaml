@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jozani
+ids: {wikidata: Q2549607}
+statements:
+  name: Jozani Chwaka Bay National Park
+  alias: [Jozani Forest, Hifadhi ya Taifa ya Jozani na Ghuba la Chwaka, Hifadhi ya Taifa ya Ghuba ya Jozani Chwaka]
+  shape: area
+  outline: {osm: way/355180255}
+  location: {lat: -6.233, lon: 39.404}
+  placed_in: {value: Tanzania > Zanzibar > Unguja, source: "https://en.wikipedia.org/wiki/Jozani_Chwaka_Bay_National_Park"}
+  founded: {from: "2003-01-27", source: "https://it.wikipedia.org/wiki/Parco_nazionale_di_Jozani_Chwaka_Bay", note: "the day its founding act was signed; the English and Spanish articles and a guide of October 2026 have 2004, the French article 2005. The forest was a forest reserve from 1960, and the protection was carried to Chwaka Bay from 1995"}
+  access: {value: open, source: "https://altezzatravel.com/articles/jozani-forest-zanzibar", note: "every day 7:30-17:00, last entry 16:30, with a guide (page revised on 26 May 2026); a guide of October 2026 has 7:00-18:00. Stay three metres from the monkeys and do not feed them. About 10 dollars (USD) with the guide, and the page asks to have it confirmed; Wikivoyage has 8 dollars (USD). Open on every day of the year, and children usually pay less, by the guide"}
+  season_rule: {value: "At low tide the mud beside the mangrove boardwalk lies bare and shows its crabs and mudskippers; the forest path is muddy in the rains", source: "https://www.nomadotravel.app/en/attractions/jozani-chwaka-bay-national-park"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Jozani_Chwaka_Bay_National_Park"
+  picture: {value: "Parque nacional de la Bahía Jozani Chwaka, Zanzíbar, Tanzania, 2024-06-02, DD 28.jpg", note: "the boardwalk through the mangroves"}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2549607"
+  - "https://en.wikipedia.org/wiki/Jozani_Chwaka_Bay_National_Park"
+  - "https://it.wikipedia.org/wiki/Parco_nazionale_di_Jozani_Chwaka_Bay"
+  - "https://fr.wikipedia.org/wiki/Parc_national_Jozani_Chwaka_Bay"
+  - "https://es.wikipedia.org/wiki/Parque_nacional_de_la_Bahía_Jozani_Chwaka"
+  - "https://sw.wikipedia.org/wiki/Hifadhi_ya_Taifa_ya_Ghuba_ya_Jozani_Chwaka"
+  - "https://en.wikivoyage.org/wiki/Unguja"
+  - "https://www.nomadotravel.app/en/attractions/jozani-chwaka-bay-national-park"
+  - "https://www.nomadotravel.app/en/places/jozani"
+  - "https://altezzatravel.com/articles/jozani-forest-zanzibar"
+unmodelled: []
+notes: |
+  The only national park of Zanzibar, about 50 square kilometres of forest, thicket, salt marsh and mangroves round Chwaka Bay, some 35 kilometres south-east of Stone Town on the road to Paje. People come for the red colobus of Zanzibar, a
+  monkey that lives on this island alone; near the path the troops are used to people. The park's share of them is given as about 500, about 1,000 and a large part of some 5,000 to 6,000, by three different pages.
+  Sykes' monkeys, bush babies and the small Aders' duiker live there too. A trap camera of a television programme caught what seems to be a Zanzibar leopard in 2017 or 2018, after it had been thought extinct.
+  Visitors walk a flat loop of about one kilometre in the forest and a wooden walk of about 400 metres through the mangroves. In the morning there are fewer people. UNESCO made the park a biosphere reserve in 2016, and it is on
+  Tanzania's tentative list for World Heritage. It takes in two Important Bird Areas.

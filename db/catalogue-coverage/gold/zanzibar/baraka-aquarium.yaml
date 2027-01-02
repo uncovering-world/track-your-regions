@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: baraka-aquarium
+statements:
+  name: Baraka Natural Aquarium
+  alias: [Baraka Aquarium]
+  shape: point
+  location: {value: {lat: -5.72422, lon: 39.30344}, source: "https://www.openstreetmap.org/node/7976012905"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Nungwi, source: "https://en.wikivoyage.org/wiki/Nungwi"}
+  within: {value: nungwi, source: "https://en.wikivoyage.org/wiki/Nungwi"}
+  access: {value: open, source: "https://tanzania-specialist.com/blog/swimming-with-turtles-zanzibar/", note: "a tour firm's page revised on 9 April 2026 sends swimmers there. Its last known prices are of 2016: 7 dollars (USD) to look and feed, 10 dollars (USD) to swim and feed"}
+  visible: something
+  picture: {rule: "Turtles in the lagoon of the Baraka aquarium at Nungwi", note: "the one picture of turtles at Nungwi on Commons does not say which of the two ponds it shows (January 2027)"}
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Nungwi"
+  - "https://tanzania-specialist.com/blog/swimming-with-turtles-zanzibar/"
+  - "https://www.openstreetmap.org/node/7976012905"
+unmodelled: []
+notes: |
+  Not a built aquarium but a lagoon worn into the coral rock at Nungwi, where visitors feed turtles and swim among them. The tour firm calls it a sanctuary for turtles bought from fishermen or hurt in nets, and says that those
+  that recover are let go again into the lagoon. No page of a wildlife body was found that confirms it or judges it. The firm advises to keep away from the turtles and to let them come; the other pond, Mnarani, lets nobody into the water.
+  It is not the Baraka restaurant on the beach of the same village.

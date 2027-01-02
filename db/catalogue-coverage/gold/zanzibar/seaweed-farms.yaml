@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: seaweed-farms
+statements:
+  name: Seaweed farms of Paje and Bwejuu
+  shape: area
+  placed_in:
+    - {value: Tanzania > Zanzibar > Unguja > Paje, source: "https://fumba.town/2026/09/23/the-magic-of-seaweed/"}
+    - {value: Tanzania > Zanzibar > Unguja > Bwejuu, source: "https://www.nomadotravel.app/en/attractions/bwejuu-beach"}
+  within:
+    - {value: paje, source: "https://fumba.town/2026/09/23/the-magic-of-seaweed/"}
+    - {value: bwejuu, source: "https://www.nomadotravel.app/en/attractions/bwejuu-beach"}
+  use: {value: seaweed farms, from: "1989", source: "https://www.nomadotravel.app/en/attractions/jambiani-seaweed-farm", note: "the year farming for sale began at Jambiani and Paje; the Swahili article on Jambiani has only the 1980s for Zanzibar; The Fumba Times too has 1989"}
+  access: {value: open, source: "https://fumba.town/2026/09/23/the-magic-of-seaweed/", note: "with the tour of Mwani Zanzibar at Paje, 90 minutes for 15 dollars (USD) with a drink (page of 23 September 2026). Nobody walks among the lines without the farmers' leave"}
+  season_rule: {value: "At low tide only, so the hour of the tour moves from day to day", source: "https://www.zanzibar.com/places/mwani-centre/"}
+  visible: something
+  website: {value: "https://mwanizanzibar.com/products/tour", note: "of the maker at Paje that runs the tours, not of all the farms"}
+  picture: {value: "WomenWorking Seaweed Zanzibar 1.jpg", note: "a woman among the stakes at low tide, in March 2016"}
+kinds:
+  farms-and-workshops: {}
+sources:
+  - "https://fumba.town/2026/09/23/the-magic-of-seaweed/"
+  - "https://www.zanzibar.com/places/mwani-centre/"
+  - "https://mwanizanzibar.com/products/tour"
+  - "https://www.nomadotravel.app/en/attractions/jambiani-seaweed-farm"
+  - "https://www.nomadotravel.app/en/attractions/jambiani-beach"
+  - "https://www.nomadotravel.app/en/attractions/bwejuu-beach"
+  - "https://en.wikivoyage.org/wiki/Paje"
+  - "https://sw.wikipedia.org/wiki/Jambiani"
+unmodelled:
+  - fact: "Seaweed is farmed in the same way at Jambiani, Uroa, Matemwe, Fumba and other villages"
+    class: one-of-many-places
+    missing: "a thing at an open set of places, of which the file names two"
+notes: |
+  Rows of stakes and lines on the sand flats of the south-east coast, where women tie cuttings of red seaweed and harvest them after about two months. It is hard work done by some 23,000 women in Zanzibar, The Fumba Times reckons, for 500 to 1,000 shillings (TZS) a
+  kilogram of dried seaweed. The dried seaweed goes abroad for food, cosmetics and medicine.
+  At Paje the firm Mwani Zanzibar makes soaps and skin care from it and shows the farm, the workshop and the shop. A guide of October 2026 gives the same tour and the same firm under the name of a seaweed farm at Jambiani.
+  Yields are said to have fallen as the sea grows warmer. Ask before photographing the women.

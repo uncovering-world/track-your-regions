@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kidichi-persian-baths
+statements:
+  name: Kidichi Persian Baths
+  alias: [Kidichi Baths]
+  shape: point
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Kidichi, source: "https://www.nomadotravel.app/en/attractions/kidichi-spice-farm"}
+  stood: {from: "1832?", source: "https://www.nomadotravel.app/en/attractions/kidichi-spice-farm", note: "the year 1247 of the Islamic calendar, 1832, stands in the plaster; the same guide elsewhere and the English timeline of the city have 1850"}
+  use: {value: private bath of a wife of Sultan Said bin Sultan, until: "", source: "https://www.nomadotravel.app/en/attractions/kidichi-spice-farm", note: "no page says when it was last used"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/kidichi-spice-farm", note: "page of 24 October 2026, which could confirm neither hours nor a charge; most people see it on a spice tour. Since February 2026 the baths are among the sites to be restored by an agreement of the ministry with a firm (https://allafrica.com/stories/202602200055.html); no page tells of a closing for it"}
+  visible: something
+  picture: {rule: "The domed bathhouse at Kidichi, or its carved plaster inside", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://www.nomadotravel.app/en/attractions/kidichi-spice-farm"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-hidden-gems"
+  - "https://en.wikipedia.org/wiki/Timeline_of_Zanzibar_City"
+  - "https://allafrica.com/stories/202602200055.html"
+  - "https://blog.tanzaniaodyssey.com/cadogan-guide-to-tanzania-zanzibar/"
+unmodelled: []
+notes: |
+  A small bathhouse with domed rooms inland from Bububu, built for Shihrazad, a Persian wife of Sultan Said bin Sultan. Two steps lead down into it. The walls inside carry friezes of plaster with flowers and
+  geometric figures, and light falls through small openings in the domes, best in the morning. It was private, unlike the Hamamni baths in the town.
+  An older guidebook tells of a furnace under the floor that heated it, and of a wooden palace beside it of which nothing is left; it has plainer baths of the same kind at Kizimbani, some three kilometres further.
+  From the town one drives towards Bububu, turns right at the police station and goes on for about four kilometres on a road that is muddy after rain. A spice garden lies round it, and guides show both.

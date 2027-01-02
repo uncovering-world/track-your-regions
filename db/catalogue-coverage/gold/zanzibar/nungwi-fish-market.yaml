@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nungwi-fish-market
+statements:
+  name: Nungwi Fish Market
+  shape: point
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Nungwi, source: "https://en.wikivoyage.org/wiki/Nungwi"}
+  within: {value: nungwi, source: "https://en.wikivoyage.org/wiki/Nungwi"}
+  season_rule: {value: "Early in the morning, about 7:00", source: "https://en.wikivoyage.org/wiki/Nungwi"}
+  visible: something
+  picture: {rule: "Fish sold from the boats on the beach of Nungwi", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  harbours-and-marinas: {}
+  markets: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Nungwi"
+  - "https://www.nomadotravel.app/en/attractions/nungwi-dhow-building-yards"
+  - "https://www.nomadotravel.app/en/places/nungwi"
+unmodelled: []
+notes: |
+  The fish market stands right beside the boatbuilders on the shore of Nungwi. About fifty boats sail out from the village at sunset to fish by night, Wikivoyage says, and it advises to come to the market at seven.
+  The boatyards beside it lie on the eastern shore, away from the hotels on the western one; a guide of October 2026 has boats coming in there and the catch being sorted.
+  No page of 2025 or 2026 speaks of the market itself. It is a working place: ask before photographing people.

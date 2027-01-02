@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paje
+ids: {wikidata: Q3427396}
+statements:
+  name: Paje Beach
+  alias: [Paje]
+  shape: area
+  location: {lat: -6.26652, lon: 39.53381}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Paje, source: "https://en.wikipedia.org/wiki/Paje,_Zanzibar"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/paje-beach", note: "free (page of 22 October 2026)"}
+  season_rule: {value: "One can swim at high tide only; at low tide the sea may lie almost a kilometre away. The steady wind for kites blows from June to October, and a weaker one from December to March", source: "https://www.nomadotravel.app/en/attractions/paje-beach", note: "the distance is Wikivoyage's"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Paje,_Zanzibar"
+  picture: "Paje beach at low tide.jpg"
+kinds:
+  beaches-and-swimming: {}
+  outdoor-activities: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3427396"
+  - "https://en.wikipedia.org/wiki/Paje,_Zanzibar"
+  - "https://it.wikipedia.org/wiki/Paje_(Zanzibar)"
+  - "https://en.wikivoyage.org/wiki/Paje"
+  - "https://www.nomadotravel.app/en/attractions/paje-beach"
+  - "https://www.nomadotravel.app/en/places/paje"
+  - "https://www.arrivalguides.com/en/Travelguide/Zanzibar/beaches/pongwe-beach-132938"
+unmodelled: []
+notes: |
+  About five kilometres of white sand on the south-east coast, between Bwejuu and Jambiani, and the island's chief place for kite surfing. A reef keeps the waves off a shallow lagoon with a floor of sand, so beginners learn here; the first
+  school was built in 2012, and there are several now. Behind the beach lies a fishing village of some 5,000 people by Wikivoyage, which has grown fast as a resort since 2019.
+  At the highest tides the sand vanishes in places. Women farm seaweed on the flats: see the file of the seaweed farms. The flat reef is sharp underfoot, and shoes help.

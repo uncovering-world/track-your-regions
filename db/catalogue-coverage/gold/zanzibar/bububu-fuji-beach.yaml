@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bububu-fuji-beach
+ids: {wikidata: Q985415}
+statements:
+  name: Bububu and Fuji Beach
+  alias: [Bububu, Fuji Beach, Bububu Beach]
+  shape: area
+  location: {lat: -6.099, lon: 39.22}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Bububu, source: "https://en.wikipedia.org/wiki/Bububu"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bububu"
+  picture: {rule: "The beach of Bububu", note: "only the market and a mosque of the town were found on Commons in January 2027"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q985415"
+  - "https://en.wikipedia.org/wiki/Bububu"
+  - "https://de.wikipedia.org/wiki/Bububu"
+  - "https://fr.wikipedia.org/wiki/Bububu"
+  - "https://it.wikipedia.org/wiki/Bububu"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://blog.tanzaniaodyssey.com/cadogan-guide-to-tanzania-zanzibar/"
+unmodelled: []
+notes: |
+  The beach nearest to the city that is praised, eight to ten kilometres north of it, in a crowded town with workshops. People of the capital like it because it is easy to reach; dala-dala 502 runs to the town.
+  The town's name is said to be the sound of a steam engine: a railway from Stone Town came here in 1905 and stopped about 1930. The town had 13,127 people in 2002 and 15,666 in 2012, while the German article has 48,000 for 2011.
+  Fuji Beach lies at the end of a small track that leads west from the town. An older guidebook, which a tour firm has put online, calls it pretty, popular and unspoilt, with a small restaurant and bar.

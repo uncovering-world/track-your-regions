@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kiwengwa-pongwe-forest
+ids: {wikidata: Q6418865}
+statements:
+  name: Kiwengwa-Pongwe Forest Reserve
+  alias: [Hifadhi ya Msitu wa Kiwengwa/Pongwe]
+  shape: area
+  location: {lat: -6.003, lon: 39.369}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Kiwengwa, source: "https://showcaves.com/english/tz/caves/Kiwengwa.html"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kiwengwa/Pongwe_Forest_Reserve"
+  picture: {rule: "The forest on coral rock, or the dripstones inside one of its caves", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6418865"
+  - "https://en.wikipedia.org/wiki/Kiwengwa/Pongwe_Forest_Reserve"
+  - "https://sw.wikipedia.org/wiki/Hifadhi_ya_Msitu_wa_Kiwengwa/Pongwe"
+  - "https://showcaves.com/english/tz/caves/Kiwengwa.html"
+  - "https://mustaphasplace.com/node/9"
+  - "https://www.protectedplanet.net/31760"
+  - "https://www.arrivalguides.com/en/Travelguide/Zanzibar/beaches/pongwe-beach-132938"
+unmodelled:
+  - fact: "Of the caves in the reserve the north and the south one are open to visitors, and the east one is kept for the animals"
+    class: part-state
+    missing: "a rule of access that holds for one part of a place while the rest is open"
+notes: |
+  A reserve of forest on old coral rock behind the beaches of Kiwengwa and Pongwe, 31.21 square kilometres by the World Database on Protected Areas. Red colobus, blue monkeys, Aders' duiker, 47 kinds of birds and 100 kinds of plants are
+  reported from it. The Mchekeni Coral Caves, with dripstones and bats, are its best-known sight; a concrete path leads through them, without light.
+  A project begun in 2005 was to give the villages round it an income beside cutting wood, which has thinned the forest since the 1970s. The villagers brought offerings to the caves to ask for harvests and children, and young men hid there so as not to be drafted in the two World Wars.
+  No page read gives the year the reserve was made.
+  Whether it is open in January 2027 is not known. The cave guide had it open without charge in 2011; the article of 2009 named 10 dollars (USD) for a tour with a guide. An undated guide still names hikes in it.
+  Wear strong shoes and carry a torch.

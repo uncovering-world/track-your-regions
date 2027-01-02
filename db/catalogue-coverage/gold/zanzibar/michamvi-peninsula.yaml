@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: michamvi-peninsula
+ids: {wikidata: Q20620637}
+statements:
+  name: Michamvi Peninsula
+  alias: [Michamvi, Pingwe]
+  shape: area
+  location: {lat: -6.14158, lon: 39.49877}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Michamvi, source: "https://sw.wikipedia.org/wiki/Michamvi"}
+  access: {value: open, source: "https://fumba.town/2026/07/13/fumba-times-mambo-whats-on/", note: "a page of 13 July 2026 sends visitors to the beach bars on the bay side"}
+  season_rule: {value: "Low tide draws the sea far back and stops swimming on the ocean side", source: "https://www.expertafrica.com/zanzibar/michamvi-peninsula"}
+  visible: something
+  wikipedia_url: "https://sw.wikipedia.org/wiki/Michamvi"
+  picture: {rule: "The beach of Pingwe or of Michamvi with palms", note: "no picture of a beach of the peninsula was found on Commons in January 2027"}
+kinds:
+  beaches-and-swimming: {}
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q20620637"
+  - "https://it.wikipedia.org/wiki/Michamvi"
+  - "https://sw.wikipedia.org/wiki/Michamvi"
+  - "https://www.expertafrica.com/zanzibar/michamvi-peninsula"
+  - "https://fumba.town/2026/07/13/fumba-times-mambo-whats-on/"
+  - "https://www.arrivalguides.com/en/Travelguide/Zanzibar/beaches/pongwe-beach-132938"
+unmodelled: []
+notes: |
+  A tongue of land on the east coast between the ocean and Chwaka Bay, with white beaches on both sides and a band of palms along the ocean. From its tip one sees the sun rise over the ocean and set over the bay, which no other stretch of the east coast offers, The Fumba Times says.
+  The beach of Pingwe has the restaurant on its rock: see the file of The Rock. The Blue Lagoon off the shore is a place to snorkel, and the wind suits kites.
+  The ward of Michamvi had 1,572 people in 2012 and 3,465 in 2022. At Christmas seaweed can cover the sand at Pingwe.

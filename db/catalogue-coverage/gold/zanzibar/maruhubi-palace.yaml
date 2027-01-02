@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maruhubi-palace
+ids: {wikidata: Q1643194}
+statements:
+  name: Maruhubi Palace
+  alias: [Marhubi Palace]
+  shape: area
+  location: {lat: -6.14472, lon: 39.20917}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://de.wikipedia.org/wiki/Maruhubi-Palast"}
+  stood: {from: "1882", source: "https://de.wikipedia.org/wiki/Maruhubi-Palast", note: "built from 1880 to 1882; the ministry has 1881, the English timeline of the city 1880"}
+  ruined: {from: "1899", source: "https://de.wikipedia.org/wiki/Maruhubi-Palast", note: "burnt out almost whole in that year"}
+  construction: {from: "1880", until: "1882", source: "https://de.wikipedia.org/wiki/Maruhubi-Palast"}
+  use: {value: palace for the wife and the harem of Sultan Barghash bin Said, from: "1882", until: "1899", source: "https://de.wikipedia.org/wiki/Maruhubi-Palast", note: "the sultan himself lived chiefly in the town. His wife and up to 100 women of the harem lived here until the fire, by the German article"}
+  access: {value: open, source: "https://utaliismz.go.tz/tourism-sites/maruhubi-palace", note: "the ministry's page of charges, read in January 2027: 5 dollars (USD) for a grown-up from abroad and 2 dollars (USD) for a child, 2,000 and 1,000 shillings (TZS) for residents. A guide's page of October 2026 had heard of free entry as well as of a small fee"}
+  visible: something
+  website: "https://utaliismz.go.tz/tourism-sites/maruhubi-palace"
+  wikipedia_url: "https://de.wikipedia.org/wiki/Maruhubi-Palast"
+  picture: {value: "Maruhubi Palace Ruins (53923798597).jpg", note: "the row of columns in September 2023, in black and white"}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://www.wikidata.org/wiki/Q1643194"
+  - "https://de.wikipedia.org/wiki/Maruhubi-Palast"
+  - "https://utaliismz.go.tz/tourism-sites/maruhubi-palace"
+  - "https://www.nomadotravel.app/en/attractions/maruhubi-palace-ruins"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-hidden-gems"
+  - "https://en.wikipedia.org/wiki/Timeline_of_Zanzibar_City"
+unmodelled: []
+notes: |
+  The ruin of a seaside palace four kilometres north of Stone Town, on the road to Bububu. Rows of stone columns that carried a wooden balcony round the upper floor are left of it, with a bathhouse in the
+  Persian manner, which has the sultan's large bath and separate baths for the women, and a water tank now grown over with water lilies. The grounds were walled and planted with mango trees brought from India. People picnic
+  there.
+  The palace was not rebuilt after the fire. The German article derives the name from its builder, a man of the Al-Marhuby tribe. It says that a tour by a guide is part of the entry fee.
+  The ground is uneven, and slippery in the rains; there is no water, food or toilet on the spot.

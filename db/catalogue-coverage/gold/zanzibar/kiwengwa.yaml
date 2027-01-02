@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kiwengwa
+ids: {wikidata: Q3815735}
+statements:
+  name: Kiwengwa Beach
+  alias: [Kiwengwa]
+  shape: area
+  location: {lat: -5.98547, lon: 39.37559}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Kiwengwa, source: "https://en.wikipedia.org/wiki/Kiwengwa"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/kiwengwa-beach", note: "public and free; sunbeds and parasols belong to the hotels (page of 22 October 2026)"}
+  season_rule: {value: "One can swim at high tide; low tide bares wide flats with pools. From June to October the wind is strong and the surf can be rough", source: "https://www.nomadotravel.app/en/attractions/kiwengwa-beach"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Kiwengwa"
+  picture: {value: "Zanzibar kiwengwa.jpg", note: "in July 2019"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3815735"
+  - "https://en.wikipedia.org/wiki/Kiwengwa"
+  - "https://it.wikipedia.org/wiki/Kiwengwa"
+  - "https://sw.wikipedia.org/wiki/Kiwengwa"
+  - "https://www.nomadotravel.app/en/attractions/kiwengwa-beach"
+  - "https://www.arrivalguides.com/en/Travelguide/Zanzibar/beaches/pongwe-beach-132938"
+unmodelled: []
+notes: |
+  A wide beach of white coral sand on the north-east coast, some 40 to 45 kilometres from Stone Town, between Pongwe and Pwani Mchangani. Large hotels with all meals in the price stand behind it, and their guests fill it from the middle of the morning; early and late it is
+  quiet, and fishermen bring in their boats at dawn.
+  The ward had 5,533 people in 2022. A day visitor should bring water and something to eat. The forest and the caves behind the beach have a file of their own.
