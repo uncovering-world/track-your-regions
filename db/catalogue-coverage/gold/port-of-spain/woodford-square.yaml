@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: woodford-square
+statements:
+  name: Woodford Square
+  alias: [Brunswick Square]
+  shape: area
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  construction:
+    - {from: "1787", until: "1787", source: "https://de.wikipedia.org/wiki/Frederick_Street", note: "laid out by the Spaniards"}
+  stood: {from: "1787", source: "https://de.wikipedia.org/wiki/Frederick_Street"}
+  use:
+    - {value: drill ground, from: "1787", until: "", source: "https://de.wikipedia.org/wiki/Frederick_Street", note: "under the Spaniards; the British made it a park"}
+    - {value: public park and place of meetings, source: "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/woodford-square/", note: "a public park, free (page of September 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  picture: "TnT PoS Woodford Square Fountain.jpg"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://de.wikipedia.org/wiki/Frederick_Street"
+  - "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  - "https://visittrinbago.tt/attractions/woodford-square/"
+  - "https://de.wikipedia.org/wiki/Holy_Trinity_Cathedral_(Port_of_Spain)"
+  - "https://www.ttparliament.org/about/the-red-house/"
+  - "https://www.caribbean-beat.com/issue-76/twin-island-pleasures-trinidad-tobago"
+unmodelled:
+  - fact: "Eric Williams, later the first prime minister, gave his public lectures in the square and called it the University of Woodford Square"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The green square in the middle of the old town, with lawns, trees, a bandstand and a fountain of the late Victorian years. Around it stand the Red House, the Anglican cathedral, City Hall and the Hall of Justice.
+  This is where the country talks politics. Eric Williams, later the first prime minister, gave his public lectures here and called it the University of Woodford Square. A spot by the eastern gate is a speakers' corner.
+  It was Brunswick Square until 1917, when it took the name of Governor Ralph Woodford, by the German article; the Parliament's page says during the First World War, and the English article puts the change in the 19th century.
+  After the fire of 1808 the new Anglican church was begun on the square itself. Its walls were up when the townspeople who owned the ground went to court and won, and Woodford had it pulled down.
+  The crowd that burnt the Red House on 23 March 1903 had met here.

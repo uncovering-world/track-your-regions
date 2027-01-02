@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: queens-park-savannah
+ids: {wikidata: Q7270070}
+statements:
+  name: Queen's Park Savannah
+  alias: [The Savannah, QPS, Grand Savannah]
+  shape: area
+  location: {lat: 10.6693, lon: -61.51408}
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  construction:
+    - {until: "1854", source: "https://citizensforconservationtt.org/home/sites/queens-park-savannah/", note: "the Grand Stand; renovated several times since, by the German article"}
+    - {from: "1819", until: "1819", source: "https://de.wikipedia.org/wiki/Queen’s_Park_Savannah", note: "enlarged to the north by a piece of the Hollandais estate"}
+  stood: {from: "1817-08-18", source: "https://citizensforconservationtt.org/home/sites/queens-park-savannah/", note: "the day of the town's purchase; at first a pasture and open playground, a park by the middle of the 19th century, by the English article"}
+  use:
+    - {value: public park, from: "1817-08-18", source: "https://citizensforconservationtt.org/home/sites/queens-park-savannah/"}
+    - {value: pasture for the town's cattle, from: "1817", until: "", source: "https://de.wikipedia.org/wiki/Queen’s_Park_Savannah", note: "still so in the second half of the 19th century, among the golfers"}
+    - {value: golf course, from: "18XX", until: "", source: "https://de.wikipedia.org/wiki/Queen’s_Park_Savannah", note: "the first of the island, in the second half of the 19th century"}
+    - {value: race course, from: "1828", until: "1993", source: "https://de.wikipedia.org/wiki/Queen’s_Park_Savannah", note: "the races then moved to Arima"}
+    - {value: ground of the Queen's Park Cricket Club, from: "1891", until: "1896", source: "https://qpcc.com/about-us/"}
+    - {value: airfield, from: "1913", until: "", source: "https://de.wikipedia.org/wiki/Queen’s_Park_Savannah"}
+    - {value: vegetable plots, from: "194X", until: "", source: "https://de.wikipedia.org/wiki/Queen’s_Park_Savannah", note: "given out free during the Second World War"}
+    - {value: ground of the Carnival parades, from: "1948", source: "https://de.wikipedia.org/wiki/Queen’s_Park_Savannah"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/queens-park-savannah/", note: "an open park; the food stalls are open daily 16:00-01:00 (page of October 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Queen's_Park_Savannah"
+  picture: "TnT PoS Queen's Park Savannah.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://en.wikipedia.org/wiki/Queen's_Park_Savannah"
+  - "https://de.wikipedia.org/wiki/Queen’s_Park_Savannah"
+  - "https://es.wikipedia.org/wiki/Queen's_Park_Savannah"
+  - "https://citizensforconservationtt.org/home/sites/queens-park-savannah/"
+  - "https://caribbeanhistoryarchives.blogspot.com/2011/08/queens-park-savannah.html"
+  - "https://qpcc.com/about-us/"
+  - "https://visittrinbago.tt/attractions/queens-park-savannah/"
+  - "https://www.gov.uk/foreign-travel-advice/trinidad-and-tobago/safety-and-security"
+  - "https://www.wikidata.org/wiki/Q7270070"
+unmodelled:
+  - fact: "The American aviator Frank Boland died here on 23 January 1913 when his aeroplane crashed"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+  - fact: "The walled cemetery of the Peschier family in the southern half of the park, 600 square metres, is private, while the park round it is open"
+    class: part-state
+    missing: "a part that is shut while the whole is open: access is stated of the whole place only"
+notes: |
+  The city's largest open space: some 110 hectares of level grass, ringed by trees, with a road around it that people here call the largest roundabout in the world. The way round is about 3.5 kilometres by the English article, 3.7 by the German one.
+  It was the Paradise estate, where the Peschier family had sugar grown by enslaved people. Governor Ralph Woodford had the town buy it in 1817. The family kept its burial ground, which is still in the middle of the grass.
+  Queen's Park is its name since 1837, but people kept on saying Savannah. In the north-west corner the Hollows, a drained reservoir, is a garden with ponds.
+  On 23 January 1913 Frank Boland crashed here and was killed, in what the Caribbean History Archives calls the first aeroplane flight on Trinidad's soil.
+  In the weeks of Carnival a stage and a second stand go up opposite the Grand Stand on the south side.
+  The stalls sell doubles, corn soup, jerk chicken and shaved ice. The English article has them from 18:00 to about 22:00.
+  Britain's travel advice of 2 December 2026 asks for particular care in the interior of the park.

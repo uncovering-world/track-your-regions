@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hayes-court
+statements:
+  name: Hayes Court
+  shape: point
+  address: "21 Maraval Road, Port of Spain"
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  part_of: {value: magnificent-seven, role: component, source: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
+  construction:
+    - {from: "1908~", until: "1910", source: "https://citizensforconservationtt.org/home/sites/hayes-court/", note: "a gift of 1908 enabled the work to begin; offices of the diocese were added on the west side later"}
+  stood: {from: "1910", source: "https://citizensforconservationtt.org/home/sites/hayes-court/"}
+  maker:
+    - {value: Taylor and Gillies, role: builder, source: "https://citizensforconservationtt.org/home/sites/hayes-court/", note: "the English article has the firm design it too"}
+  use:
+    - {value: residence of the Anglican Bishop of Trinidad, from: "1910", until: "1918", source: "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
+    - {value: house of the French consul, from: "1918", until: "1945", source: "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)", note: "let to him during the whole term of Bishop Anstey, by this article"}
+    - {value: residence of the Anglican Bishop of Trinidad, from: "1945", source: "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
+  access: {value: none, source: "https://visittrinbago.tt/attractions/hayes-court/", note: "no access to the public; the page still prints hours, Monday to Friday 08:00-16:30 (page of September 2026). It is seen from the street"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)#Hayes_Court"
+  picture: "TnT PoS M7-2 Hayes Court.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://citizensforconservationtt.org/home/sites/hayes-court/"
+  - "https://visittrinbago.tt/attractions/hayes-court/"
+  - "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
+  - "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
+unmodelled:
+  - fact: "The English article has Taylor and Gillies design Hayes Court, the German one George Brown"
+    class: attributed-maker
+    missing: "two claims about who made a thing, held side by side"
+notes: |
+  The house of the Anglican bishop, the last of the seven to be finished, and by the German article the least striking of them. The tourism board calls the style French Colonial; a verandah with Scottish cast iron runs round three sides, and on the west are Demerara windows.
+  It bears the name of Bishop Thomas Hayes, who died in 1904, before it was begun. John Francis Welsh was the first bishop to live in it. Two men who did not give their names paid for the site in 1908.
+  Bishop Anstey, who came in 1918, let the house to the French consul, and the rent went to the church's schools.

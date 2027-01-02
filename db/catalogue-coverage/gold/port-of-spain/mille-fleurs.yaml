@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mille-fleurs
+statements:
+  name: Mille Fleurs
+  shape: point
+  address: "23 Maraval Road, Port of Spain"
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  part_of: {value: magnificent-seven, role: component, source: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
+  construction:
+    - {until: "2020", source: "https://udecott.com/projects/restoration-of-mille-fleurs-estate/", note: "The Mews, a new building on the site of the stables, with a library, a small cafeteria and a shop; the page has no date, and the whole was handed over in August 2020, by the English article"}
+    - {until: "1904", source: "https://citizensforconservationtt.org/home/sites/mille-fleurs/"}
+  stood: {from: "1904", source: "https://citizensforconservationtt.org/home/sites/mille-fleurs/"}
+  maker:
+    - {value: George Brown, role: architect, source: "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)", note: "of the Trinidad Trading Company, who also built it, under the eye of Dr Prada"}
+  use:
+    - {value: home of the Prada family, from: "1904", until: "1923", source: "https://citizensforconservationtt.org/home/sites/mille-fleurs/", note: "1933 by the German article"}
+    - {value: home of the Salvatori family, from: "1923", until: "1971", source: "https://citizensforconservationtt.org/home/sites/mille-fleurs/"}
+    - {value: museum and seat of the National Trust, from: "2020-08", source: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)", note: "a public museum by UDeCOTT's page"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/mille-fleurs/", note: "09:00-15:00, free; the page does not say on which days (page of September 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)#Mille_Fleurs"
+  picture: "National Trust of Trinidad and Tobago.jpg"
+kinds:
+  architecture: {}
+  historic-houses: {}
+sources:
+  - "https://citizensforconservationtt.org/home/sites/mille-fleurs/"
+  - "https://udecott.com/projects/restoration-of-mille-fleurs-estate/"
+  - "https://visittrinbago.tt/attractions/mille-fleurs/"
+  - "https://www.guardian.co.tt/news/national-trust-seeks-access-to-whitehall-amid-heritage-concerns-6.2.2700160.a1bf78cc75"
+  - "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
+  - "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
+unmodelled: []
+notes: |
+  The one of the seven that anybody may walk into: restored, and the seat of the National Trust. The style is called French Provincial. The balusters are carved, the stairs are of marble and the verandah stands on cast-iron columns.
+  Mrs Prada had it built as a gift for her husband, Dr Enrique Prada, and named it. He was born in Venezuela and was mayor of Port of Spain from 1914, until 1917 by the tourism board and 1918 by the German article.
+  Joseph Salvatori bought it. His heirs sold it in 1973 to George Matouk, who never lived in it, and the state bought it in June 1979 for the National Security Council, which never moved in. It stood empty and fell into decay until the restoration.

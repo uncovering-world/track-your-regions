@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: frederick-street
+ids: {wikidata: Q78299907}
+statements:
+  name: Frederick Street
+  alias: [Calle de San Carlos]
+  shape: line
+  length_km: {value: 1.6, source: "https://de.wikipedia.org/wiki/Frederick_Street", note: "from Independence Square to the Savannah"}
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  stood: {from: "178X", source: "https://de.wikipedia.org/wiki/Frederick_Street", note: "one of the first streets added under the governor José María Chacón, who came in 1784"}
+  access: {value: open, source: "https://de.wikipedia.org/wiki/Frederick_Street", note: "a public street"}
+  visible: something
+  wikipedia_url: "https://de.wikipedia.org/wiki/Frederick_Street"
+  picture: "Frederick Street C IMG 2725.JPG"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://de.wikipedia.org/wiki/Frederick_Street"
+  - "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  - "https://en.wikivoyage.org/wiki/Port_of_Spain"
+  - "https://www.wikidata.org/wiki/Q78299907"
+unmodelled: []
+notes: |
+  The old main shopping street, straight from Independence Square in the south past Woodford Square to the Savannah. Below Woodford Square it is full of people in shop hours; north of Park Street it turns to offices and houses.
+  At the north end are Memorial Park, the National Museum and the National Academy for the Performing Arts.
+  It was the Calle de San Carlos of the Spaniards and was renamed after the British came in 1797. Its northern part was called Clarence Street in 1890, when it was the first street of the island to be asphalted. The fire of 1808, which burnt most of the town, started at number 12.
+  Another fire took the southernmost block on 4 March 1895. George Brown rebuilt it with stone walls, high floors and wide balconies, which gave the street its look into the 1980s.
+  The island's first tram ran along it, drawn by mules, from 27 December 1883. The Greyfriars Church of 1837, opposite Woodford Square, was pulled down in 2014 and 2015 in spite of protests.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: queens-park-oval
+ids: {wikidata: Q2223408}
+statements:
+  name: Queen's Park Oval
+  alias: [The Oval]
+  shape: area
+  location: {lat: 10.66739, lon: -61.5237}
+  address: "94 Tragarete Road, Port of Spain"
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  construction:
+    - {until: "2007", source: "https://de.wikipedia.org/wiki/Queen’s_Park_Oval", note: "floodlights, a new media centre and more seats, for the World Cup of that year"}
+    - {from: "1952", until: "1952", source: "https://en.wikipedia.org/wiki/Queen's_Park_Oval", note: "a new pavilion in place of the first one"}
+    - {until: "1896", source: "https://en.wikipedia.org/wiki/Queen's_Park_Oval"}
+  stood: {from: "1896", source: "https://en.wikipedia.org/wiki/Queen's_Park_Oval"}
+  use:
+    - {value: cricket ground, from: "1896", source: "https://en.wikipedia.org/wiki/Queen's_Park_Oval", note: "football, cycling and concerts as well"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/queens-park-oval-museum/", note: "on match days by ticket; the club's cricket museum in the Brian Lara Pavilion is free, without hours on the page (April 2026)"}
+  visible: something
+  website: "https://qpcc.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Queen's_Park_Oval"
+  picture: "Queens Park Oval Trinidad.jpg"
+kinds:
+  sports-venues: {}
+sources:
+  - "https://qpcc.com/about-us/"
+  - "https://visittrinbago.tt/attractions/queens-park-oval-museum/"
+  - "https://en.wikipedia.org/wiki/Queen's_Park_Oval"
+  - "https://de.wikipedia.org/wiki/Queen’s_Park_Oval"
+  - "https://es.wikipedia.org/wiki/Queen's_Park_Oval"
+  - "https://www.windiescricket.com/grounds/queens-park-oval-port-of-spain/"
+  - "https://www.windiescricket.com/series/republic-bank-caribbean-premier-league-2026-22129/"
+  - "https://www.wikidata.org/wiki/Q2223408"
+unmodelled: []
+notes: |
+  The old cricket ground of the city, and by the English article one of the most picturesque in the game. It belongs to the Queen's Park Cricket Club, which was founded on the Savannah in 1891 and moved here in 1896.
+  The first match on record was on 29 January 1897 and the first Test on 1 February 1930, West Indies against England. No ground in the Caribbean has had more Tests, by the club's own page: 64 by 2026, as Cricket West Indies counts them.
+  Seats are counted at about 20,000 by the English and German articles and at 25,000 by the Spanish one and by Cricket West Indies. The tourism board puts the ground in Woodbrook, the German article and the Guardian in St Clair.
+  Large prints of paintings have hung on the outside of the walls since about 1985.
+  Trinidad and Tobago and the Trinbago Knight Riders play at home here.

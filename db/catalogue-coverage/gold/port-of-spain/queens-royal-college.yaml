@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: queens-royal-college
+ids: {wikidata: Q7270097}
+statements:
+  name: Queen's Royal College
+  alias: [QRC]
+  shape: point
+  location: {lat: 10.6687, lon: -61.5193}
+  address: "Corner of Maraval Road and St Clair Avenue, Port of Spain"
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  part_of: {value: magnificent-seven, role: component, source: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
+  construction:
+    - {from: "193X", until: "193X", source: "https://en.wikipedia.org/wiki/Queen's_Royal_College", note: "the North Block and the Science Block, in the late 1930s"}
+    - {from: "1913", until: "1913", source: "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)", note: "the clock in the tower, a memorial to King Edward VII"}
+    - {from: "1902-11-11", until: "1904-03", source: "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)", note: "the main block; the day of the foundation stone is given by https://citizensforconservationtt.org/home/sites/queens-royal-college/"}
+  stood: {from: "1904-03", source: "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)", note: "opened by the governor, Sir Alfred Maloney"}
+  founded: {from: "1859", source: "https://en.wikipedia.org/wiki/Queen's_Royal_College", note: "the school, as the Queen's Collegiate School; it has its present name since 1870"}
+  maker:
+    - {value: Daniel Meinerts Hahn, role: architect, source: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)", note: "chief draughtsman of the Public Works Department and a former pupil"}
+  use:
+    - {value: secondary school for boys, from: "1904-03", source: "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
+  access: {value: restricted, source: "https://visittrinbago.tt/attractions/queens-royal-college/", note: "a working school, marked restricted access; its hours are Monday to Friday 07:40-15:00 (page of April 2026). It is well seen from the street"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Queen's_Royal_College"
+  picture: "TnT PoS M7-1 Queen's Royal College.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Queen's_Royal_College"
+  - "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
+  - "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
+  - "https://citizensforconservationtt.org/home/sites/queens-royal-college/"
+  - "https://visittrinbago.tt/attractions/queens-royal-college/"
+  - "https://visittrinbago.tt/blog/magnificent-seven-in-port-of-spain-trinidad/"
+  - "https://www.wikidata.org/wiki/Q7270097"
+unmodelled:
+  - fact: "V. S. Naipaul, Eric Williams and C. L. R. James were pupils of the college"
+    class: person-tie
+    missing: "who did what in a place and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  The southernmost of the seven and the only one built as a school: brilliant red, in the German Renaissance style, with a clock tower 28 metres high that is lighted and has a chiming clock.
+  The school is older than the building. It began in 1859 opposite what is now Lord Harris Square and sat in the Prince's Building from 1870.
+  The novelist V. S. Naipaul, the first prime minister Eric Williams and the writer C. L. R. James went to school here. The college comes into Naipaul's A House for Mr Biswas and James's Beyond a Boundary.
+  The building cost 15,000 pounds and had six classrooms for thirty boys each. Citizens for Conservation reports its restoration complete, with the original colours found under the paint; the English article on the Magnificent Seven had it still under way in 2016.

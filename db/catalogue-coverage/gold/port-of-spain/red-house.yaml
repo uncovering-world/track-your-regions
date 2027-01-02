@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: red-house
+ids: {wikidata: Q7759880}
+statements:
+  name: Red House
+  alias: [The Red House]
+  shape: point
+  location: {lat: 10.65306, lon: -61.51167}
+  address: "Abercromby Street, Port of Spain"
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  construction:
+    - {from: "1904", until: "1906", source: "https://www.ttparliament.org/about/the-red-house/", note: "the present building, on the shell the fire had left"}
+    - {from: "1892", until: "", source: "https://citizensforconservationtt.org/home/sites/the-red-house/", note: "of the first building: a house of two floors on each side of the northern block, for the registrar and the records"}
+    - {from: "1844-02-15", until: "1848", source: "https://www.ttparliament.org/about/the-red-house/", note: "the first building, opened unfinished; the German article has the foundation stone a day later"}
+  stood:
+    - {from: "1848", until: "1903-03-23", reason: destroyed, source: "https://www.ttparliament.org/about/the-red-house/", note: "burnt out in the Water Riots; only the shell was left"}
+    - {from: "1906", source: "https://www.ttparliament.org/about/the-red-house/", note: "opened to the public on 4 February 1907"}
+  maker:
+    - {value: Daniel Meinerts Hahn, role: architect, source: "https://www.ttparliament.org/about/the-red-house/", note: "the present building, with the fountain in the rotunda; he was chief draughtsman of the Public Works"}
+    - {value: Richard Bridgens, role: architect, source: "https://www.ttparliament.org/about/the-red-house/", note: "the building of 1844-1848"}
+    - {value: G. de la Sauvagere, role: builder, source: "https://en.wikipedia.org/wiki/Red_House_(Trinidad_and_Tobago)", note: "the building of 1844-1848"}
+    - {value: A. A. Pierre, role: builder, source: "https://en.wikipedia.org/wiki/Red_House_(Trinidad_and_Tobago)", note: "the building of 1844-1848"}
+    - {value: J. E. Tanner, role: designer, source: "https://www.ttparliament.org/about/the-red-house/", note: "the additions of the 1890s; he was Director of Public Works"}
+    - {value: Jackson and Sons, role: artist, source: "https://www.ttparliament.org/about/the-red-house/", note: "an English firm; the blue and white plaster ceiling of the chamber"}
+  use:
+    - {value: law courts and seat of the colony's government, from: "1848", until: "1903-03-23", source: "https://www.ttparliament.org/about/the-red-house/"}
+    - {value: seat of the Legislative Council with law courts and offices, from: "1907-02-04", until: "1962", source: "https://de.wikipedia.org/wiki/Red_House_(Port_of_Spain)"}
+    - {value: seat of Parliament, from: "1962", until: "2011", source: "https://de.wikipedia.org/wiki/Red_House_(Port_of_Spain)", note: "the year of the move out is given by the Parliament's page"}
+    - {value: seat of Parliament, from: "2020-01-24", source: "https://www.ttparliament.org/about/the-red-house/"}
+  closure: {from: "2011", until: "2020-01-24", source: "https://www.ttparliament.org/about/the-red-house/", note: "for the restoration; Parliament sat in the Waterfront Centre meanwhile"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/the-red-house/", note: "free tours by appointment, Monday and Thursday at 10:00, 11:00 and 13:00 (page of June 2026); the Rotunda Gallery in the basement is open Monday to Friday 09:00-16:00, free, by https://visittrinbago.tt/attractions/the-rotunda-gallery-of-the-red-house/. At both, sleeveless T-shirts, slippers, short trousers, party emblems, obscene prints, signs and banners are not allowed"}
+  visible: something
+  website: "https://www.ttparliament.org/about/the-red-house/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Red_House_(Trinidad_and_Tobago)"
+  picture: "POS Redhouse.JPG"
+kinds:
+  architecture: {}
+sources:
+  - "https://www.ttparliament.org/about/the-red-house/"
+  - "https://www.ttparliament.org/weddings-at-the-red-house/"
+  - "https://visittrinbago.tt/attractions/the-red-house/"
+  - "https://visittrinbago.tt/attractions/the-rotunda-gallery-of-the-red-house/"
+  - "https://citizensforconservationtt.org/home/sites/the-red-house/"
+  - "https://www.guardian.co.tt/news/red-house-ready-6.2.1037117.1efe063684"
+  - "https://www.guardian.co.tt/news/red-house-an-important-part-of-tts-heritage-6.2.1038551.9c6e6ce5d6"
+  - "https://www.stabroeknews.com/2020/01/17/news/regional/trinidad/trinidads-parliament-returns-to-red-house"
+  - "https://en.wikipedia.org/wiki/Red_House_(Trinidad_and_Tobago)"
+  - "https://de.wikipedia.org/wiki/Red_House_(Port_of_Spain)"
+  - "https://es.wikipedia.org/wiki/Casa_Roja_(Trinidad_y_Tobago)"
+  - "https://ru.wikipedia.org/wiki/Красный_дом_(Тринидад_и_Тобаго)"
+  - "https://www.wikidata.org/wiki/Q7759880"
+unmodelled: []
+notes: |
+  The seat of Parliament, on the west side of Woodford Square. It is called red since the government offices were painted so in 1897 for Queen Victoria's Diamond Jubilee.
+  On 23 March 1903 a crowd protesting against dearer water threw stones at the chamber and the building caught fire. The police shot into the crowd; sixteen people were killed and forty-two injured.
+  On 27 July 1990 armed men of the Jamaat al Muslimeen stormed the chamber and held the prime minister and other members for six days. The Parliament's page counts seven killed in the building; the English article gives 24 dead in the whole attempt. An eternal flame and a cenotaph with the names now stand in Knox Street beside the building.
+  During the restoration in 2013 the remains of some 60 of the island's first inhabitants were found under the building. They were buried again in 2019 in Knox Street, under a monument to the First Peoples.
+  The flag ceremony of independence was held here on 30 August 1962, by the German article. Couples marry here on Thursdays, by the Parliament's page.
+  A copper dove with an olive branch, by the artist Ken Morris, has been on the roof since 11 January 1992, in place of a sea serpent.

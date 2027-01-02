@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: presidents-house
+ids: {wikidata: Q7241159}
+statements:
+  name: The President's House
+  alias: [President's House, Government House, Governor's House]
+  shape: point
+  location: {lat: 10.67765, lon: -61.51198}
+  address: "Circular Road, St Ann's, Port of Spain"
+  placed_in: Trinidad and Tobago > Trinidad > Port of Spain
+  construction:
+    - {until: "2019-12-17", source: "https://www.guardian.co.tt/news/presidents-house-new-crown-jewel-of-tt-6.2.1010381.e7daa09e21", note: "rebuilt with a new frame, roof, walls and floors, in nearly 20 months of work; the day is that of the first function in it"}
+    - {from: "1873", until: "1876", source: "https://otp.tt/the-president/the-presidents-house/"}
+  stood: {from: "1876", source: "https://otp.tt/the-president/the-presidents-house/", note: "part of the top floor fell in 2010 and most of the inside is of 2019"}
+  maker:
+    - {value: James Ferguson, role: architect, source: "https://otp.tt/the-president/the-presidents-house/", note: "a Scottish writer on architecture"}
+  use:
+    - {value: residence of the governor, from: "1876", until: "1958-04-30", source: "https://en.wikipedia.org/wiki/President's_House,_Trinidad_and_Tobago"}
+    - {value: residence of the governor-general of the West Indies Federation, from: "1958", until: "1962", source: "https://otp.tt/the-president/the-presidents-house/"}
+    - {value: museum and art gallery, from: "1962", until: "", source: "https://otp.tt/the-president/the-presidents-house/", note: "for a short time"}
+    - {value: residence of the governor-general, from: "1962~", until: "1976", source: "https://otp.tt/the-president/the-presidents-house/"}
+    - {value: residence of the president, from: "1976", source: "https://otp.tt/the-president/the-presidents-house/", note: "during the repairs the presidents lived in the Cottage in the grounds"}
+  access: {value: restricted, source: "https://otp.tt/the-presidents-house-heritage-tour-and-exhibition/", note: "guided tours on Tuesdays and Thursdays all year, on application beforehand and after a security check; at 10:00 and 13:30, free, smart casual dress, by https://visittrinbago.tt/attractions/presidents-house/ (page of May 2026)"}
+  visible: something
+  website: "https://otp.tt/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/President's_House,_Trinidad_and_Tobago"
+  picture: "The President's House Trinidad 2.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://otp.tt/the-president/the-presidents-house/"
+  - "https://otp.tt/the-presidents-house-heritage-tour-and-exhibition/"
+  - "https://otp.tt/christmas-message-2019/"
+  - "https://visittrinbago.tt/attractions/presidents-house/"
+  - "https://www.guardian.co.tt/news/presidents-house-new-crown-jewel-of-tt-6.2.1010381.e7daa09e21"
+  - "https://en.wikipedia.org/wiki/President's_House,_Trinidad_and_Tobago"
+  - "https://www.wikidata.org/wiki/Q7241159"
+unmodelled: []
+notes: |
+  The home of the head of state, a Victorian house of blue limestone with Victorian columns and railings, next to the Botanic Gardens. Ceremonies and receptions are held in it; the president's office is in another building in the grounds.
+  An earthquake damaged it in 2007, and in 2010 a large part of the top floor fell in. For years it stood under a steel shelter, and the quake of August 2018 broke more of it. The rebuilding cost 89 million Trinidad and Tobago dollars.
+  The house before it, the great house of the Paradise Estate, was bought by Governor Woodford and badly damaged by fire in 1867. The governors then lived in a smaller building called the Cottage; its stables are left, with a clock dated 1821.
+  For the 150 years of the house special tours were announced for 17 to 21 and 24 to 28 August 2026, and all places were taken beforehand.
