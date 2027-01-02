@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sky-lantern-release
+statements:
+  name: Releasing a sky lantern at Shifen
+  alias: [Pingxi sky lanterns, Sky lantern release, 放天燈, 平溪天燈]
+  shape: none
+  is_class: true
+  placed_in: {value: Taiwan > New Taipei > Pingxi, source: "https://www.taipeitimes.com/News/taiwan/archives/2025/08/19/2003842300"}
+  held_at:
+    - {value: shifen-old-street, source: "https://newtaipei.travel/zh-tw/attractions/detail/110037", note: "the shops sell the lantern, show how it is held and take the photographs"}
+  access: {value: open, source: "https://www.taipeitimes.com/News/taiwan/archives/2025/08/19/2003842300", note: "on any day between 6:00 and 22:00, but only on ground the city names, among it the stretch from the Shifen Visitor Center to the Shigong Bridge within 200 metres of the Keelung River; at night it is forbidden, with fines of up to 3,000 dollars (TWD) (August 2025). On the railway track it is against the Railway Act. The railway let it be done there by way of trial on the weekends from 29 November 2025 to 4 January 2026 and on 1 and 2 January, 8:00-20:00, while no train ran (https://news.pts.org.tw/article/783559); since then only an organisation may apply (https://www.cna.com.tw/news/ahel/202601300294.aspx)"}
+  picture: "New Taipei - Shifen Old Street 十分老街 (2025) - IMG 11.jpg"
+kinds:
+  intangible-heritage: {}
+sources:
+  - "https://www.taipeitimes.com/News/taiwan/archives/2025/08/19/2003842300"
+  - "https://news.pts.org.tw/article/783559"
+  - "https://news.pts.org.tw/article/796796"
+  - "https://www.cna.com.tw/news/ahel/202601300294.aspx"
+  - "https://news.ltn.com.tw/news/life/breakingnews/1214798"
+  - "https://news.ltn.com.tw/news/life/paper/1630856"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/110037"
+  - "https://zh.wikipedia.org/wiki/天燈"
+  - "https://zh.wikipedia.org/wiki/平溪天燈節"
+  - "https://en.wikipedia.org/wiki/Sky_lantern"
+unmodelled:
+  - fact: "Settlers from Fujian brought sky lanterns to the valley of Shifen in the reign of Daoguang; the custom was taken up again in the 1990s"
+    class: first-date
+    missing: "since when a custom is kept; construction is a building's period, and a custom has no field for its beginning"
+  - fact: "Sky lanterns are let go at Pingxi and Jingtong too, and on other ground of Pingxi District named by the city"
+    class: one-of-many-places
+    missing: "the grounds of a custom that have no file of their own"
+notes: |
+  One paints a wish on the four sides of a paper lantern with a brush, the oiled paper hung below it is lit, and one lets go. It rises on its own hot air and comes down when the flame is out. By the rules it may be 130 centimetres high and must not burn for more than ten minutes.
+  By the old people of Shifen it was a signal: in the days of bandits the villagers hid in the hills after the harvest, and lanterns sent up on the fifteenth night of the first month told them that they could come home. So it is also called the lantern of peace.
+  The Pingxi Sky Lantern Festival keeps that night, and one evening before it, with lanterns let go in waves, more than 1,000 in a night. In 2026 it was held at Pingxi on 27 February and announced for Shifen Square on 3 March, the night of the Lantern Festival.
+  The lanterns do harm. In 2015 the fire brigade of Pingxi counted one or two fires a month from them, and ten hill fires in the August before; a shopkeeper of the place told of two motorcycles, a public toilet and an air conditioner burnt within three months, and nobody could be held to account. What is left of them fouls the land and hurts wild animals, at times to death. In August 2025 an ordinance that would have the sellers buy stamps and pay a fee was waiting for the government's approval. Lanterns wholly of paper, which burn up in the air, were shown in 2018.

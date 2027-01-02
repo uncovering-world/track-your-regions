@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: oyster-omelette
+ids: {wikidata: Q710618}
+statements:
+  name: Oyster omelette
+  alias: [Oyster omelet, O-a-tsian, Ô-á-chian, 蚵仔煎]
+  shape: none
+  placed_in:
+    - {value: Taiwan, source: "https://zh.wikipedia.org/wiki/蚵仔煎", note: "with more starch, with greens, and with the sauce poured over it"}
+    - {value: China > Fujian, source: "https://zh.wikipedia.org/wiki/蚵仔煎", note: "where it is believed to come from"}
+    - {value: China > Guangdong, source: "https://zh.wikipedia.org/wiki/蚵仔煎", note: "in Chaoshan, the sauce in a dish beside it"}
+    - {value: China > Hong Kong, source: "https://zh.wikipedia.org/wiki/蚵仔煎", note: "deep-fried, with duck eggs"}
+    - {value: Thailand, source: "https://zh.wikipedia.org/wiki/蚵仔煎", note: "as hoi thot, often of mussels"}
+    - {value: Singapore, source: "https://zh.wikipedia.org/wiki/蚵仔煎", note: "with more egg"}
+    - {value: Malaysia, source: "https://zh.wikipedia.org/wiki/蚵仔煎", note: "with more egg and with chilli"}
+    - {value: Indonesia, source: "https://en.wikipedia.org/wiki/Oyster_omelette"}
+    - {value: Philippines, source: "https://en.wikipedia.org/wiki/Oyster_omelette"}
+  held_at:
+    - {value: shilin-night-market, source: "https://en.wikipedia.org/wiki/Shilin_Night_Market"}
+    - {value: ningxia-night-market, source: "https://en.wikivoyage.org/wiki/Taipei/Datong"}
+    - {value: miaokou-night-market, source: "https://en.wikivoyage.org/wiki/Keelung"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Oyster_omelette"
+  picture: "Oyster omelette.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Oyster_omelette"
+  - "https://zh.wikipedia.org/wiki/蚵仔煎"
+  - "https://en.wikipedia.org/wiki/Shilin_Night_Market"
+  - "https://en.wikivoyage.org/wiki/Taipei/Datong"
+  - "https://en.wikivoyage.org/wiki/Keelung"
+  - "https://en.wikivoyage.org/wiki/Taipei"
+unmodelled:
+  - fact: "Almost every night market of Taiwan has a stall that makes oyster omelettes"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+  - fact: "The oyster omelette is eaten in the whole of Taiwan, and a traveller in Taipei expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Taiwan it is not listed in Taipei, and placing it in Taipei too would claim it as Taipei's"
+notes: |
+  Small oysters fried in a flat pan with egg and greens. A batter of sweet potato starch is poured over them and sets to something soft and chewy; a sweet and savoury red sauce goes on top.
+  Each stall has its own sauce, mixed from soy paste, ketchup, sweet chilli and the like. Many make it with shrimp, squid or clams as well, or with egg alone.
+  A story has it that the people of Fujian first made it in the drought of 1594, of the sweet potato newly brought from Manila and of oysters. By the middle of the 17th century it was eaten along the south coast of China.

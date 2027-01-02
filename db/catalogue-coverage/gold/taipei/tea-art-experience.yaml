@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tea-art-experience
+statements:
+  name: Taiwanese tea art
+  alias: [Tea ceremony in Taiwan, Gongfu tea, 臺灣茶藝, 茶藝, 工夫茶]
+  shape: none
+  is_class: true
+  placed_in: {value: Taiwan, source: "https://en.wikipedia.org/wiki/Taiwanese_tea_culture"}
+  held_at:
+    - {value: maokong, source: "https://news.ltn.com.tw/news/Taipei/breakingnews/5586610", note: "in its tea houses on the hill, most of them open from about noon until late at night (https://english.gov.taipei/News_Content.aspx?n=90BDA5607E0723C3&s=D98067369EC9E7A4)"}
+    - {value: jiufen, source: "https://newtaipei.travel/zh-tw/shop/detail/207436", note: "at the Jiufen Teahouse, the first there, opened in 1991 in an old house; 10:30-21:00 (page of December 2024)"}
+    - {value: a-mei-tea-house, source: "https://newtaipei.travel/zh-tw/shop/detail/207203"}
+    - {value: yongkang-street, source: "https://en.wikivoyage.org/wiki/Taipei", note: "tea houses near it"}
+    - {value: dihua-street, source: "https://en.wikivoyage.org/wiki/Taipei", note: "tea houses near it"}
+    - {value: pinglin-tea-museum, source: "https://www.tea.ntpc.gov.tw/xmdoc/cont?xsmsid=0G266540904359062141", note: "lessons and gatherings in the tea room of its garden"}
+  access: {value: open, source: "https://news.ltn.com.tw/news/Taipei/breakingnews/5586610", note: "the houses of Maokong were open to all in September 2026; one goes up by the gondola. Each house charges for the tea and the food (https://english.gov.taipei/News_Content.aspx?n=90BDA5607E0723C3&s=D98067369EC9E7A4)"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/臺灣茶藝"
+  picture: {value: "2016-10-04 Taiwan Maokog Teezeremonie01.jpg", note: "at Maokong in October 2016"}
+kinds:
+  food-experiences: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/臺灣茶藝"
+  - "https://en.wikipedia.org/wiki/Taiwanese_tea_culture"
+  - "https://zh.wikipedia.org/wiki/貓空"
+  - "https://en.wikivoyage.org/wiki/Taipei"
+  - "https://news.ltn.com.tw/news/Taipei/breakingnews/5586610"
+  - "https://english.gov.taipei/News_Content.aspx?n=90BDA5607E0723C3&s=D98067369EC9E7A4"
+  - "https://eng.taiwan.net.tw/m1.aspx?sNo=0002090&id=22"
+  - "https://recreational-agriculture.gov.taipei/cp.aspx?n=A94C081005225EB4&s=01EF975A156B29A5"
+  - "https://newtaipei.travel/zh-tw/shop/detail/207436"
+  - "https://newtaipei.travel/zh-tw/shop/detail/207203"
+  - "https://www.tea.ntpc.gov.tw/xmdoc/cont?xsmsid=0G266540904359062141"
+unmodelled:
+  - fact: "Tea houses and tea shops all over Taipei pour tea in the manner of the tea art"
+    class: one-of-many-places
+    missing: "a custom kept at an open set of places, of which held_at names only those with a file"
+  - fact: "The name tea art was settled by lovers of tea in the later 1970s, and the first tea art houses opened then"
+    class: first-date
+    missing: "a custom's first recorded date; construction is a building's period, and a custom has no field for when it began or was named"
+notes: |
+  One sits down with a teapot and makes the tea oneself, slowly and in order. Oolong is the tea most drunk on the island.
+  Its root is the gongfu tea of southern Fujian. The taste of the rooms owes something to the Japanese way of tea; the name tea art was chosen to keep the two apart.
+  At Maokong the houses stand among the tea rows, with the lights of Taipei below in the evening, and many serve a meal too, often of chicken from the hills.
+  In the city the shops that sell tea let one taste at length without paying, and hope that one buys. A tea house has a menu and is paid like a café.
+  The Tea Promotion Center at Maokong gives some twenty lessons a year in picking, brewing and the sweets that go with tea; volunteers show it on Saturday and Sunday.

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taiwanese-breakfast
+statements:
+  name: Taiwanese breakfast
+  alias: [Soy milk and youtiao, Shaobing youtiao, Taiwanese-style breakfast, 台式早餐, 燒餅油條, 豆漿店]
+  shape: none
+  is_class: true
+  placed_in: {value: Taiwan, source: "https://en.wikivoyage.org/wiki/Taiwan", note: "breakfast bars and soy milk shops are almost everywhere"}
+  picture: "Taipei breakfast with fresh soymilk 20071023.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Taiwan"
+  - "https://en.wikivoyage.org/wiki/New_Taipei"
+  - "https://zh.wikipedia.org/wiki/豆漿"
+  - "https://zh.wikipedia.org/wiki/鹹豆漿"
+  - "https://zh.wikipedia.org/wiki/永和豆漿"
+  - "https://en.wikipedia.org/wiki/Soy_milk"
+  - "https://www.nownews.com/news/3664772"
+  - "https://www.nownews.com/news/6104232"
+  - "https://www.nownews.com/news/6854265"
+unmodelled:
+  - fact: "Breakfast shops stand in every quarter of Taipei and New Taipei, Fu Hang Soy Milk and the soy milk shops of Yonghe among them"
+    class: one-of-many-places
+    missing: "a meal served at an open set of places, none of which has a file"
+  - fact: "Soy milk with youtiao is the breakfast of the whole of Taiwan, and a traveller in Taipei expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Taiwan it is not listed in Taipei, and placing it in Taipei too would claim it as Taipei's"
+  - fact: "The soy milk shops of Yonghe began in 1955"
+    class: first-date
+    missing: "a dish's first recorded date; construction is a building's period, and a dish has no field for when it was first made or named"
+notes: |
+  Most people have their breakfast at a breakfast bar. 100 dollars (TWD) generally buys a meal there.
+  The old kind is soy milk, hot or cold, sweet or salty, with youtiao, a stick of fried dough, in a shaobing, a flat bread with sesame. Salty soy milk is poured on vinegar and sets to soft curds, with dried shrimp and pickled radish in it; it takes some getting used to.
+  Other dishes are danbing, a thin pancake rolled with egg, and rice balls. The newer kind of shop sells burgers and cola.
+  People who came with the government around 1949 set up stalls for soy milk. In 1955 two discharged soldiers from Hebei opened the shop by the bridge in Yonghe, across the river from Taipei, whose name has spread over Taiwan and China since. Shops for soy milk are often open from the night to the morning.
+  At Fu Hang Soy Milk in Taipei people queue for the thick shaobing with egg. Its queue was twenty to thirty minutes long in the spring of 2023.

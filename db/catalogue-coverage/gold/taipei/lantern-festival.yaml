@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: lantern-festival
+ids: {wikidata: Q7676551}
+statements:
+  name: Taiwan Lantern Festival
+  alias: [臺灣燈會, 台灣燈會, 臺北燈會]
+  shape: none
+  placed_in: {value: Taiwan, source: "https://en.wikipedia.org/wiki/Taiwan_Lantern_Festival", note: "in another county each year; Taipei had it until 2000 and in 2023"}
+  season: {value: "held:02/03", source: "https://zh.wikipedia.org/wiki/臺灣燈會", note: "round the 15th day of the first month of the Chinese calendar, 3 March in 2026"}
+  occurrence: {from: "2026-03-03", until: "2026-03-15", source: "https://www.taipeitimes.com/News/lang/archives/2026/02/24/2003852761", note: "in Chiayi County. That it was held, for 13 days to the evening of 15 March: https://news.ltn.com.tw/news/life/breakingnews/5371499. The next is announced for 20 February to 7 March 2027 at 後龍 in Miaoli County, beside the station of the fast railway: https://www.taiwan.net.tw/m1.aspx?sNo=0044672"}
+  access: {value: open, source: "https://news.ltn.com.tw/news/life/breakingnews/5371499", note: "its shows were free, in March 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taiwan_Lantern_Festival"
+  picture: {value: "Taiwan Lantern Festival in 2008.jpg", note: "in Tainan, where it was held that year"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q7676551"
+  - "https://en.wikipedia.org/wiki/Taiwan_Lantern_Festival"
+  - "https://zh.wikipedia.org/wiki/臺灣燈會"
+  - "https://zh.wikipedia.org/wiki/臺北燈節"
+  - "https://www.taiwan.net.tw/m1.aspx?sNo=0044672"
+  - "https://www.cna.com.tw/news/aloc/202612230240.aspx"
+  - "https://news.ltn.com.tw/news/life/breakingnews/5371499"
+  - "https://www.taipeitimes.com/News/lang/archives/2026/02/24/2003852761"
+  - "https://www.nownews.com/news/6788456"
+  - "https://www.taiwanplus.com/news/taiwan-news/taiwan-culture/260227013/taipei-lantern-festival-kicks-off-in-ximen-and-expo-park"
+unmodelled:
+  - fact: "The festival was first held in 1990, before the Chiang Kai-shek Memorial Hall in Taipei"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "The festival goes to another county each year, and a traveller in Taipei expects it since it was born there"
+    class: belongs-elsewhere
+    missing: "a custom of a whole country that a city's travellers expect: placed in Taiwan it is not listed in Taipei, and placing it in Taipei too would claim it as Taipei's"
+notes: |
+  The state's great show of lanterns at the first full moon of the year. A main lantern, more than twenty metres high of late, turns and lights up to music every half hour. Round it stand smaller lanterns in quarters of their own. The one announced for 2027 is of wild goats, 23 metres high.
+  The one of 2026 in Chiayi counted 13.6 million visits in 13 days.
+  This is not the festival of the city. Since it began to travel in 2001 Taipei has held its own, the Taipei Lantern Festival, which the city began in 1997. In 2026 that one was from 25 February to 15 March in Ximending and in Taipei Expo Park, with figures of toys and of robots as the main lanterns.
+  On the same days sky lanterns are let fly at Pingxi and Shifen, and thousands of firecrackers are shot off at Yanshui in Tainan, which is dangerous to stand near.
+  Families eat tangyuan, round balls of sticky rice, on that day, and play at guessing riddles.

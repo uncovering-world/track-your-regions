@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wulai-atayal-museum
+ids: {wikidata: Q14579154}
+statements:
+  name: Wulai Atayal Museum
+  alias: [烏來泰雅民族博物館, 烏來泰雅博物館, Atayal Museum]
+  stood: {from: "2003-02", source: "https://en.wikipedia.org/wiki/Wulai_Atayal_Museum", note: "the house was up; the work inside went on until July 2005"}
+  founded: {from: "2005-10-01", source: "https://en.wikipedia.org/wiki/Wulai_Atayal_Museum", note: "the opening. The Chinese article has September 2005"}
+  construction: {from: "2001-07-18", until: "2005-07", source: "https://en.wikipedia.org/wiki/Wulai_Atayal_Museum"}
+  shape: point
+  location: {lat: 24.86389, lon: 121.55139}
+  address: "No. 12, Wulai Street, Wulai District, New Taipei City"
+  placed_in: Taiwan > New Taipei > Wulai
+  within:
+    - {value: wulai-old-street, source: "https://en.wikipedia.org/wiki/Wulai_Atayal_Museum"}
+  use: {value: museum, from: "2005-10-01", source: "https://en.wikipedia.org/wiki/Wulai_Atayal_Museum"}
+  access: {value: open, source: "https://newtaipei.travel/zh-tw/attractions/detail/109669", note: "9:30-17:00, Saturday and Sunday 9:30-18:00 (page of August 2026, which names no price). No sandals or clogs, no filming, no flash"}
+  season_rule: {value: "closed on the first Monday of each month, on the eve and the first day of the Lunar New Year and on election days; also when a typhoon or another disaster stops work", source: "https://newtaipei.travel/zh-tw/attractions/detail/109669"}
+  visible: something
+  website: {value: "https://www.atayal.ntpc.gov.tw/", source: "https://zh.wikipedia.org/wiki/烏來泰雅民族博物館", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wulai_Atayal_Museum"
+  picture: "Wulai Atayal Museum, Wulai, Taiwan.JPG"
+kinds:
+  history-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q14579154"
+  - "https://en.wikipedia.org/wiki/Wulai_Atayal_Museum"
+  - "https://zh.wikipedia.org/wiki/烏來泰雅民族博物館"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109669"
+  - "https://www.taiwan.net.tw/m1.aspx?id=10893&sNo=0001091"
+notes: |
+  Three floors about the people whose valley this is. On the ground floor: where the Atayal came from, their hunting, the nature of Wulai. On the middle one: the tattoos of the face, a right that a man earned by hunting and a woman by weaving, and without which neither could marry. On the top floor: tools, weaving and daily life.
+  At weekends Atayal people sing and dance, and one can string beads or try the loom.
+  A large figure of an indigenous person stands at the top of the house, which is at the entrance to the old street.
+  The county planned it in the late 1990s and paid for the house; since 1 July 2007 it is kept by the office for indigenous peoples.

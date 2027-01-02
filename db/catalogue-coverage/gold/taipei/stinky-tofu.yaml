@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stinky-tofu
+ids: {wikidata: Q701628}
+statements:
+  name: Stinky tofu
+  alias: [臭豆腐, Chòu dòufu, Chou doufu]
+  shape: none
+  placed_in:
+    - {value: Taiwan, source: "https://zh.wikipedia.org/wiki/臭豆腐", note: "a snack of its night markets, grilled, fried or in a hot pot"}
+    - {value: China, source: "https://zh.wikipedia.org/wiki/臭豆腐", note: "Changsha, Nanjing and Shaoxing each have their own way of making it"}
+    - {value: China > Hong Kong, source: "https://zh.wikipedia.org/wiki/臭豆腐", note: "an old street snack there"}
+  held_at:
+    - {value: shilin-night-market, source: "https://en.wikipedia.org/wiki/Shilin_Night_Market", note: "also braised, by the travel guide (https://en.wikivoyage.org/wiki/Taipei/Shilin)"}
+    - {value: ningxia-night-market, source: "https://en.wikivoyage.org/wiki/Taipei/Datong"}
+    - {value: miaokou-night-market, source: "https://en.wikivoyage.org/wiki/Keelung"}
+    - {value: tonghua-night-market, source: "https://en.wikipedia.org/wiki/Linjiang_Night_Market", note: "Tien Hsiang Stinky Tofu, named by the Michelin guide"}
+    - {value: shenkeng-old-street, source: "https://en.wikipedia.org/wiki/Stinky_tofu", note: "a whole street of houses that serve it"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Stinky_tofu"
+  picture: "Stinky Tofu Fried.jpg"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Stinky_tofu"
+  - "https://zh.wikipedia.org/wiki/臭豆腐"
+  - "https://en.wikipedia.org/wiki/Shilin_Night_Market"
+  - "https://en.wikipedia.org/wiki/Linjiang_Night_Market"
+  - "https://en.wikivoyage.org/wiki/Taipei/Shilin"
+  - "https://en.wikivoyage.org/wiki/Taipei/Datong"
+  - "https://en.wikivoyage.org/wiki/Keelung"
+  - "https://en.wikivoyage.org/wiki/Taipei"
+unmodelled:
+  - fact: "Stinky tofu is sold at night markets, stalls and plain eating houses all over Taipei"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+  - fact: "Stinky tofu is eaten in the whole of Taiwan and in many cities of China, and a traveller in Taipei expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Taiwan it is not listed in Taipei, and placing it in Taipei too would claim it as Taipei's"
+notes: |
+  Tofu soaked in a brine of fermented vegetables, by old custom with meat in it, until it stinks. The taste is much milder than the smell.
+  In Taiwan the old brine is of amaranth stems left for six months in the water rice was washed in; factories soak the tofu for a day or two.
+  Most often it is deep-fried, cut in pieces and served with pickled cabbage and garlic sauce. At the night markets it is also grilled on bamboo skewers over charcoal, with barbecue sauce; this kind is believed to come from Shenkeng. Steamed, it smells the strongest. A hot pot with raw stinky tofu in it, 臭臭鍋, is popular in Taiwan only.
+  A legend gives it to Wang Zhihe, a scholar who failed his examination in Beijing under the Qing and sold tofu. What his firm sells is a fermented bean curd to spread, another food than the one fried here.

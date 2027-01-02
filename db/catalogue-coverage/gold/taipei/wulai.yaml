@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wulai
+ids: {wikidata: Q32728}
+statements:
+  name: Wulai
+  alias: [Wulai District, Ulay, Urai, 烏來, 烏來區]
+  shape: area
+  location: {lat: 24.86667, lon: 121.55}
+  placed_in: Taiwan > New Taipei > Wulai
+  access: {value: open, source: "https://en.wikivoyage.org/wiki/Wulai", note: "a town and its valley. Bus 849 from Taipei Main Station and Xindian ends here"}
+  visible: something
+  website: "https://www.wulai.ntpc.gov.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wulai_District"
+  picture: "Wulai Vigor Village.jpg"
+kinds:
+  towns-and-villages: {}
+  baths-and-spas: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q32728"
+  - "https://en.wikipedia.org/wiki/Wulai_District"
+  - "https://zh.wikipedia.org/wiki/烏來區"
+  - "https://de.wikipedia.org/wiki/Wulai"
+  - "https://fr.wikipedia.org/wiki/Wulai"
+  - "https://ja.wikipedia.org/wiki/烏来区"
+  - "https://zh.wikipedia.org/wiki/烏來台車"
+  - "https://zh.wikipedia.org/wiki/烏來空中纜車"
+  - "https://en.wikivoyage.org/wiki/Wulai"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109666"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/110660"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109893"
+  - "https://www.cna.com.tw/news/aloc/202602190012.aspx"
+notes: |
+  A hot-spring town in a gorge, an hour or so south of Taipei, and the land of the Atayal. The name is their word for hot water: by the story a hunter saw steam over the stream and called out a warning.
+  The springs are clear and hold sodium bicarbonate; they are called the water of beauties because they leave the skin soft. Hotels and bath houses along Wulai Street, Wenquan Street and the ring road let one bathe in common or in a room of one's own. In the common baths one washes first and wears nothing; whoever has high blood pressure, heart disease or an open wound should stay out. A Japanese official, the head of Shenkeng, came on them in the gorge in 1903, and a bath was set up at the guard post.
+  The old street, the Atayal museum and the waterfall each have a file of their own. Beside them there is a narrow railway with small trains for eleven people, laid in 1928 by the Mitsui company to bring out timber and given to visitors in 1963: it runs 1.5 km from the town to the waterfall. Typhoon Soudelor stopped it from August 2015 to 26 August 2017. From there a cable car of 1967, the first in Taiwan for sightseers, swings over the river to the Yun Hsien Resort, which has no other way in. Both were running in February 2026.
+  From February to April cherry trees of several kinds flower.
+  From 1921 Atayal were grouped together and moved, in part to free land for the felling of timber, in which the Mitsui company was at work (the French article, from a study of 2018).
+  The typhoon of August 2015 swept away hotels and springs and moved the river; the damage was laid to too much building on the slopes.
+  Wulai is the largest district of New Taipei, 321 square kilometres, with some 6,200 people at the end of 2025. Two fifths of them are Atayal, and the district has a self-government of its own since 25 December 2014.
+  The Wikidata item is that of the whole district.

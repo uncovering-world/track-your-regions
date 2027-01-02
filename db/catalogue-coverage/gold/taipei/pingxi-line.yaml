@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pingxi-line
+ids: {wikidata: Q7195849}
+statements:
+  name: Pingxi Line
+  alias: [Pingxi Branch Line, Pinghsi Line, 平溪線, 石底線]
+  stood: {from: "1921-07", source: "https://zh.wikipedia.org/wiki/平溪線", note: "finished as the colliery's Shidi Line. The Japanese article has it reach Jingtong only on 15 January 1923, because of bad ground in a tunnel"}
+  shape: line
+  line: {osm: relation/5149859}
+  location: {lat: 25.0485, lon: 121.7872}
+  length_km: {value: 12.9, source: "https://zh.wikipedia.org/wiki/平溪線", note: "from Sandiaoling to Jingtong"}
+  placed_in:
+    - {value: Taiwan > New Taipei > Pingxi, source: "https://en.wikipedia.org/wiki/Pingxi_line"}
+    - {value: Taiwan > New Taipei > Ruifang, source: "https://en.wikipedia.org/wiki/Pingxi_line"}
+  use:
+    - {value: colliery railway, from: "1921-07", until: "", source: "https://zh.wikipedia.org/wiki/平溪線", note: "for the coal of the Taiyang Mining Company; the coal trade died out, and since 1992 the line has lived mostly by passengers (https://zh.wikipedia.org/wiki/十分車站)"}
+    - {value: passenger railway, from: "1929-10-01", source: "https://zh.wikipedia.org/wiki/平溪線", note: "bought by the railway office of the government that day and named the Pingxi Line"}
+  construction: {from: "1919-01", until: "1921-07", source: "https://zh.wikipedia.org/wiki/平溪線", note: "the Japanese article has the work begin in June 1919"}
+  closure:
+    - {from: "2025-10", until: "2026-01-31", source: "https://www.cna.com.tw/news/ahel/202601300294.aspx", note: "days of rain and the flooding Keelung River washed out the bed in late October; buses ran instead. Trains ran again on 31 January"}
+    - {from: "2020-12-04", until: "2020-12-14", source: "https://zh.wikipedia.org/wiki/平溪線", note: "a landslide between Ruifang and Houtong"}
+  access: {value: open, source: "https://www.cna.com.tw/news/ahel/202601300294.aspx", note: "running on the whole line again since 31 January 2026; heavy rain can stop it for some hours, as on 4 September 2026."}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pingxi_line"
+  picture: "TRA DRC1025 Shifen-Dahua 20160623.jpg"
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q7195849"
+  - "https://en.wikipedia.org/wiki/Pingxi_line"
+  - "https://zh.wikipedia.org/wiki/平溪線"
+  - "https://ja.wikipedia.org/wiki/平渓線"
+  - "https://zh.wikipedia.org/wiki/十分車站"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/110699"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/110042"
+  - "https://www.cna.com.tw/news/ahel/202601300294.aspx"
+  - "https://www.cna.com.tw/news/ahel/202609040099.aspx"
+notes: |
+  A single track of a coal mine that became an outing: small diesel cars go up the valley of the Keelung River from Sandiaoling to Jingtong, seven stations in some 40 minutes. At Shifen the train goes through the middle of the street, past the doors of the shops.
+  Shifen is the largest of its stations and the only one where two trains can pass; the driver there hands over the old brass tablet that gives him the right to the track ahead. Jingtong, the last stop, has a wooden station of 1929 in the Japanese manner, a listed monument since 2003.
+  The company of Yen Yun-nian (顏雲年) built the line for the coal of Pingxi. When the mines closed the railway meant to give it up in 1989; people of the place fought for it, and in 1992 it was planned as a line for visitors. In 2016 it carried 1,147,852 passengers.
+  Trains come in from Ruifang and Houtong on the main line, and many run on to 八斗子 by the Shen'ao Line. A day ticket for both lines cost 80 dollars (TWD) from 15 July 2015; no newer price was found.
+  Since 30 April 2014 its sister is a line in Japan, 鳥海山線 of the railway 由利高原鐵道. With the Enoden, another Japanese railway, used day tickets could be exchanged from 1 May 2013 to March 2016.

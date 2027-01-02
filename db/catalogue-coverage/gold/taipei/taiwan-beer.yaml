@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taiwan-beer
+ids: {wikidata: Q698485}
+statements:
+  name: Taiwan Beer
+  alias: [Taipi, 台灣啤酒, 臺灣啤酒, 台啤]
+  shape: none
+  placed_in: {value: Taiwan, source: "https://en.wikipedia.org/wiki/Taiwan_Beer", note: "brewed in Taipei, Zhunan, Taichung and Tainan"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taiwan_Beer"
+  picture: "Taiwan Beer aluminium cans 20071112.jpg"
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q698485"
+  - "https://en.wikipedia.org/wiki/Taiwan_Beer"
+  - "https://zh.wikipedia.org/wiki/台灣啤酒"
+  - "https://en.wikivoyage.org/wiki/Taiwan"
+  - "https://en.wikivoyage.org/wiki/Taipei/Zhongzheng"
+  - "https://news.ltn.com.tw/news/politics/breakingnews/4572236"
+unmodelled:
+  - fact: "The beer was first brewed in June 1920 as Takasago Beer, by a company founded in 1919, and has the name Taiwan Beer since 1946 by the article in English, since 1945 by the one in Chinese"
+    class: first-date
+    missing: "a drink's first recorded date; construction is a building's period, and a drink has no field for when it was first made or named"
+  - fact: "Taiwan Beer is sold in shops and eating houses all over Taipei, and fresh beside the brewery on Bade Road, which has no file"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places, none of which has a file"
+  - fact: "Taiwan Beer is drunk in the whole of Taiwan, and a traveller in Taipei expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Taiwan it is not listed in Taipei, and placing it in Taipei too would claim it as Taipei's"
+notes: |
+  A light lager with some of the island's rice in it, drunk ice cold with the small dishes of Taiwan and with seafood. It is made by a company of the state.
+  Classic, with the green and white label, goes back to a recipe of the 1960s. Gold Medal, since 2003, is the one most drunk. The 18 Day draft is not pasteurised and keeps for only eighteen days, so one finds it in few shops.
+  The first brewery stands in Taipei at Jianguo North Road and Bade Road, built with the same kind of brick as the Governor-General's office. Seven of its works are monuments of the city, and beer was still made there in February 2024. At that time a part of its ground was to go to the technical university beside it.
+  The travel guide praises the bar at the brewery for cheap fresh beer; its page is of 2018, and no page read shows that the bar is still open.
+  For decades the state held the monopoly of beer on the island. The market was fully opened in 2002.

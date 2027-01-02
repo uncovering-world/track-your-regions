@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sanxia-old-street
+ids: {wikidata: Q10865951}
+statements:
+  name: Sanxia Old Street
+  alias: [Minquan Old Street, 三峽老街, 三角湧老街, 三角涌老街]
+  stood:
+    - {from: "1895", source: "https://zh.wikipedia.org/wiki/三峽老街", note: "rebuilt by its people after the fire"}
+    - {from: "17XX", until: "1895", reason: destroyed, source: "https://zh.wikipedia.org/wiki/三峽老街", note: "begun in the middle of the century; burnt by the Japanese army in revenge for an attack"}
+  construction: {from: "1916", until: "1920", source: "https://zh.wikipedia.org/wiki/三峽老街", note: "the street was straightened and the houses got the brick arcades and fronts of today, by order of the government and at the owners' cost"}
+  shape: line
+  line: {osm: way/256286141}
+  location: {lat: 24.93303, lon: 121.36942}
+  length_km: {value: 0.26, source: "https://zh.wikipedia.org/wiki/三峽老街", note: "260 metres; the English article has 200"}
+  address: "Nos. 37-147, Minquan Street, Sanxia District, New Taipei City"
+  placed_in: Taiwan > New Taipei > Sanxia
+  access: {value: open, source: "https://newtaipei.travel/zh-tw/attractions/detail/109664", note: "a street, free. The shops keep 10:00-19:30 on weekdays and 9:00-20:00 at weekends (page of June 2025)"}
+  visible: something
+  website: "https://newtaipei.travel/zh-tw/attractions/detail/109664"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sanxia_Old_Street"
+  picture: "Minquan Old Street, Sanxia, Taiwan.jpg"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://www.wikidata.org/wiki/Q10865951"
+  - "https://en.wikipedia.org/wiki/Sanxia_Old_Street"
+  - "https://zh.wikipedia.org/wiki/三峽老街"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109664"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/110546"
+notes: |
+  A bending street of red-brick arcades with gables in the baroque taste over them: Greek columns and Roman arches beside Chinese signs and Japanese crests. By the Chinese article it is the longest old street preserved in the country.
+  Each shop front names its trade: dyers, tea merchants, druggists, sellers of camphor. Sanxia lived by dyeing cloth blue with indigo, and sent camphor, tea and cloth down the river. A light railway once ran along the middle of the street.
+  To eat there are the pastry called golden ox horn, and tofu pudding. Near the street one can dye a cloth with indigo, by booking; the indigo festival is in July and August.
+  Zushi Temple is at one end, the Xinglong Temple of Mazu half way, a church at the other end.
+  The street was once a listed monument and lost that standing in 1993 for want of upkeep. From 2004 to February 2007 the county had it restored by the office of the architect 徐裕健. In April 2016 the district tore up some 30 metres of the paving before the street and thirty cast plates, five of them with pictures by Li Mei-shu, and laid asphalt; the mayor called it an unfortunate mistake.

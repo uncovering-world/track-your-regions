@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dragon-boat-festival
+ids: {wikidata: Q1254268}
+statements:
+  name: Dragon Boat Festival
+  alias: [Duanwu Festival, Tuen Ng Festival, Double Fifth, 端午節]
+  shape: none
+  placed_in:
+    - {value: Taiwan, source: "https://en.wikipedia.org/wiki/Dragon_Boat_Festival", note: "a public holiday"}
+    - {value: China, source: "https://en.wikipedia.org/wiki/Dragon_Boat_Festival", note: "a public holiday"}
+    - {value: China > Hong Kong, source: "https://en.wikipedia.org/wiki/Dragon_Boat_Festival", note: "a public holiday"}
+    - {value: China > Macau, source: "https://en.wikipedia.org/wiki/Dragon_Boat_Festival", note: "a public holiday"}
+    - {value: Singapore, source: "https://en.wikipedia.org/wiki/Dragon_Boat_Festival", note: "kept by its Chinese, no public holiday"}
+    - {value: Malaysia, source: "https://en.wikipedia.org/wiki/Dragon_Boat_Festival", note: "kept by its Chinese, no public holiday"}
+  held_at:
+    - {value: dajia-riverside-park, source: "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&s=10E2EA8495007CC4", note: "the races of the city of Taipei, 19 to 21 June 2026"}
+  season: {value: "held:05/06", source: "https://en.wikipedia.org/wiki/Dragon_Boat_Festival", note: "the fifth day of the fifth month of the Chinese calendar; 19 June in 2026"}
+  occurrence: {from: "2026-06-19", until: "2026-06-21", source: "https://www.nownews.com/news/6848031", note: "the days of the holiday and of the races in Taipei. That they were held: https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&s=10E2EA8495007CC4"}
+  access: {value: open, source: "https://www.nownews.com/news/6848031", note: "one watches from the bank of the Keelung River in an open park, in June 2026"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dragon_Boat_Festival"
+  picture: {value: "Visitors Tent at South Shore of Dajia Riverside Park in 2017 Taipei International Dragon Boat Race 20170530Na.jpg", note: "the bank at the races of 2017"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1254268"
+  - "https://en.wikipedia.org/wiki/Dragon_Boat_Festival"
+  - "https://zh.wikipedia.org/wiki/端午節"
+  - "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&s=10E2EA8495007CC4"
+  - "https://www.nownews.com/news/6848031"
+  - "https://news.ltn.com.tw/news/life/breakingnews/5477827"
+  - "https://www.cna.com.tw/news/aloc/202606200168.aspx"
+  - "https://zh.wikipedia.org/wiki/碧潭"
+unmodelled:
+  - fact: "New Taipei races its boats too, on 19 and 20 June 2026 on the canal 微風運河 in Wugu, which has no file"
+    class: one-of-many-places
+    missing: "a feast kept at an open set of places, of which held_at names only those with a file"
+  - fact: "Dragon boats have raced in Taiwan since the 29th year of Qianlong, in the south of the island"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+notes: |
+  Long boats with a dragon's head race on the rivers to the beat of a drum. At home people eat zongzi, sticky rice in bamboo leaves, and hang calamus at the door.
+  At noon that day Taiwan tries to stand an egg on its end. Who can do it will have luck for a year.
+  The races of Taipei at Dajia, 臺北國際龍舟錦標賽, are the largest in the country: 223 crews with more than 5,000 people in 2026, from Taiwan and abroad, for 3.61 million dollars (TWD) in all. On the bank there were food stalls and games.
+  Bitan had races once; by the article on it they are a thing of the past, though the travel guide still sends people there.
+  The feast is for Qu Yuan, a poet and minister who drowned himself in the Miluo River. By the story people rowed out to look for him and threw rice to the fish.
+  In 2009 UNESCO put the feast, as China keeps it, on its list of living heritage.

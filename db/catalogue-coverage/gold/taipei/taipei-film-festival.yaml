@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: taipei-film-festival
+ids: {wikidata: Q698098}
+statements:
+  name: Taipei Film Festival
+  alias: [TFF, 台北電影節, 臺北電影節]
+  shape: none
+  placed_in: {value: Taiwan > Taipei, source: "https://en.wikipedia.org/wiki/Taipei_Film_Festival"}
+  held_at:
+    - {value: huashan-1914-creative-park, source: "https://www.taipeitimes.com/News/taiwan/archives/2026/06/25/2003859729", note: "in the cinema SPOT-Huashan"}
+  season: {value: "held:06/07", source: "https://zh.wikipedia.org/wiki/台北電影節", note: "from the end of June since 2005"}
+  occurrence: {from: "2026-06-26", until: "2026-07-11", source: "https://www.taipeitimes.com/News/taiwan/archives/2026/06/25/2003859729", note: "the festival's own page has the same days (https://www.taipeiff.taipei/en/news/0646A291f671). That it was held: https://www.taipeiff.taipei/en/, which puts the giving of the prizes on the evening of 12 July"}
+  access: {value: open, source: "https://www.taipeitimes.com/News/taiwan/archives/2026/06/25/2003859729", note: "by ticket, in June and July 2026"}
+  website: "https://www.taipeiff.taipei/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Taipei_Film_Festival"
+  picture: {value: "2013 Taipei Film Festival.JPG", note: "the poster of 2013"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q698098"
+  - "https://en.wikipedia.org/wiki/Taipei_Film_Festival"
+  - "https://zh.wikipedia.org/wiki/台北電影節"
+  - "https://www.taipeiff.taipei/en/"
+  - "https://www.taipeiff.taipei/en/news/0646A291f671"
+  - "https://www.taipeitimes.com/News/taiwan/archives/2026/06/25/2003859729"
+unmodelled:
+  - fact: "The festival was first held from 28 September to 5 October 1998"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "Most of it is at Zhongshan Hall and in a cinema of Eslite, which have no files"
+    class: one-of-many-places
+    missing: "a festival held at several places, of which held_at names only those with a file"
+notes: |
+  The city's own film festival, in early summer, for young makers and for films from Taiwan. It showed 203 films in 2018 and 124 in 2023, and meant to show about a third fewer from 2024.
+  It has two contests: one for a first or second film by a maker from anywhere, and the Taipei Film Awards for films from Taiwan. In 2026 the documentary The Dance of A Soloist won the great prize of the second.
+  Since 2024 it looks each year at the films of one city, as it did from 2002 to 2015. In 2026 that was Tehran, with works by Abbas Kiarostami.
+  The opening and the closing films of 2026 were shown in Zhongshan Hall.
+  The Golden Horse Film Festival in November is another one, older and larger.

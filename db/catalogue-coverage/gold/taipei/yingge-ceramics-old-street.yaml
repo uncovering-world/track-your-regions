@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yingge-ceramics-old-street
+ids: {wikidata: Q11174008}
+statements:
+  name: Yingge Ceramics Old Street
+  alias: [Yingge Old Street, 鶯歌陶瓷老街, 鶯歌老街]
+  stood: {source: "https://newtaipei.travel/zh-tw/attractions/detail/110661", note: "the potters of the road 尖山埔路 began some 200 years ago by this page; it has the name since 2000, and no page read dates the houses"}
+  shape: area
+  outline: {osm: way/245590145}
+  location: {value: {lat: 24.951995, lon: 121.350848}, source: "https://en.wikivoyage.org/wiki/Yingge", note: "the travel guide's point; Wikidata has none"}
+  address: "陶瓷街 and 尖山埔路, Yingge District, New Taipei City"
+  placed_in: Taiwan > New Taipei > Yingge
+  access: {value: open, source: "https://newtaipei.travel/zh-tw/attractions/detail/110661", note: "streets one walks into; the shops keep 10:00-20:00 daily (page of August 2025)"}
+  visible: something
+  website: "https://newtaipei.travel/zh-tw/attractions/detail/110661"
+  wikipedia_url: "https://zh.wikipedia.org/wiki/鶯歌陶瓷老街"
+  picture: "Yingge Old Street DSC02114.JPG"
+kinds:
+  squares-and-streets: {type: street}
+  markets: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q11174008"
+  - "https://zh.wikipedia.org/wiki/鶯歌陶瓷老街"
+  - "https://zh.wikipedia.org/wiki/鶯歌區"
+  - "https://en.wikivoyage.org/wiki/Yingge"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/110661"
+notes: |
+  Nearly a hundred pottery and craft shops in a few streets, where the kilns of Yingge stood: 陶瓷街, 尖山埔路, 重慶街 and 育英街.
+  One finds everything from a table set for 100 dollars (TWD) to a teapot for thousands. Much of it is made here, much is brought in; look a cheap piece over for faults in the glaze.
+  Several shops let a visitor throw or paint a pot; it has to be dried and fired, and is sent on.
+  Yingge had clay, firewood, coal and a river to ship by. At first this was a quarter of kilns and works. In the 1990s studio pottery came in, and the county turned the old works into shops and walks.
+  A footbridge over the railway at the entrance looks down on the street and on the trains. The Yingge Ceramics Museum is in the same town.

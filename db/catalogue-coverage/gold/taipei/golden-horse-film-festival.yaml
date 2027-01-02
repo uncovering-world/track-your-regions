@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: golden-horse-film-festival
+ids: {wikidata: Q703565}
+statements:
+  name: Taipei Golden Horse Film Festival
+  alias: [Golden Horse Film Festival and Awards, Golden Horse Awards, 台北金馬影展, 金馬影展, 金馬獎]
+  shape: none
+  placed_in: {value: Taiwan > Taipei, source: "https://en.wikipedia.org/wiki/Golden_Horse_Film_Festival_and_Awards"}
+  season: {value: "held:11/11", source: "https://www.goldenhorse.org.tw/film/about/overview/", note: "the chief festival. The Fantastic Film Festival is in April and the Classic Film Festival in July and August"}
+  occurrence: {from: "2026-11-06", until: "2026-11-22", source: "https://www.goldenhorse.org.tw/film/about/overview/", note: "the awards were given on the last evening, 22 November, at the Taipei Music Center: https://www.cna.com.tw/news/amov/202611225003.aspx"}
+  access: {value: open, source: "https://www.goldenhorse.org.tw/film/tickets_venues/ticketing/", note: "by ticket, in 2026 280 dollars (TWD), 210 before the festival, 140 for those of 65 and over"}
+  website: "https://www.goldenhorse.org.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Golden_Horse_Film_Festival_and_Awards"
+  picture: {value: "Golden Horse Awards trophy sample in Taipei Cinema Park 20181117a.jpg", note: "a model of the prize, in November 2018"}
+kinds:
+  festivals-and-events: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q703565"
+  - "https://en.wikipedia.org/wiki/Golden_Horse_Film_Festival_and_Awards"
+  - "https://zh.wikipedia.org/wiki/金馬獎"
+  - "https://www.goldenhorse.org.tw/film/about/overview/"
+  - "https://www.goldenhorse.org.tw/film/tickets_venues/venues/"
+  - "https://www.goldenhorse.org.tw/film/tickets_venues/ticketing/"
+  - "https://www.goldenhorse.org.tw/awards/about/milestones/"
+  - "https://www.cna.com.tw/news/amov/202611225003.aspx"
+  - "https://www.nownews.com/news/6894431"
+unmodelled:
+  - fact: "The Golden Horse Awards were first given in 1962, and the film festival was first held in 1980"
+    class: first-date
+    missing: "the year a recurring festival was first held; occurrence holds the days of one edition"
+  - fact: "In 2026 the films ran at Vie Show Cinemas and Muvie Cinemas in Xinyi, and the awards were at the Taipei Music Center; none has a file"
+    class: one-of-many-places
+    missing: "a festival held at places none of which has a file"
+notes: |
+  The largest and oldest festival of foreign and Chinese-language films in Taiwan, and the prizes that end it, the best known in the Chinese-speaking world.
+  In 2026 it showed 177 films from 56 countries in 17 days, with talks by the makers after many of them. More than 72,000 tickets were sold beforehand. Tickets for it were on sale from 25 October.
+  The best film of 2026 was 善男信女.
+  Gold and horse are the first signs of Kinmen and Matsu, the islands the Republic of China held off the coast of the mainland.
+  Since 2019 the mainland forbids its films and film people to take part, after a prize-winner wished for an independent Taiwan in a speech the year before. Some came all the same, and films from there won the chief prize in 2023 and 2024.

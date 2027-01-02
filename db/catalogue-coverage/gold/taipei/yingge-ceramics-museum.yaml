@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yingge-ceramics-museum
+ids: {wikidata: Q7012025}
+statements:
+  name: Yingge Ceramics Museum
+  alias: [New Taipei City Yingge Ceramics Museum, 新北市立鶯歌陶瓷博物館, 鶯歌陶瓷博物館, 臺北縣立鶯歌陶瓷博物館]
+  stood: {from: "1997-11-12", source: "https://zh.wikipedia.org/wiki/新北市立鶯歌陶瓷博物館", note: "the body of the house was finished; a second phase, for the grounds and the rooms, followed"}
+  founded: {from: "2000-11-26", source: "https://zh.wikipedia.org/wiki/新北市立鶯歌陶瓷博物館", note: "the opening, after five days of shows in November 1997"}
+  construction:
+    - {from: "1997-11-12", source: "https://zh.wikipedia.org/wiki/新北市立鶯歌陶瓷博物館", note: "the first phase, the body of the house, was finished that day; no page read gives its start"}
+    - {from: "1999-07-26", until: "2000-11-26", source: "https://zh.wikipedia.org/wiki/新北市立鶯歌陶瓷博物館", note: "the second phase: the grounds and the rooms"}
+    - {from: "2008-01", source: "https://zh.wikipedia.org/wiki/新北市立鶯歌陶瓷博物館", note: "the Ceramics Park behind the house, 4.5 hectares, opened at the end of the month"}
+  maker: {value: "竹間聯合建築師事務所", role: architect, source: "https://zh.wikipedia.org/wiki/新北市立鶯歌陶瓷博物館", note: "an architects' office; no page read gives its name in Latin letters"}
+  shape: point
+  location: {lat: 24.94959, lon: 121.35241}
+  address: "No. 200, Wenhua Road, Yingge District, New Taipei City"
+  placed_in: Taiwan > New Taipei > Yingge
+  use: {value: museum, from: "2000-11-26", source: "https://zh.wikipedia.org/wiki/新北市立鶯歌陶瓷博物館"}
+  access: {value: open, source: "https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196422589861814951", note: "9:30-17:00, at weekends 9:30-18:00, tickets until half an hour before closing (page of December 2026). 80 dollars (TWD); the Ceramics Park is free. Free for residents of New Taipei, citizens of 65 and over and under 12, indigenous citizens of 55 and over, students of schools in the country, disabled people with one companion and holders of a low-income card (https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196423054308732923, November 2026); for all on 18 May, 10 and 17 October. A foreign visitor pays the full price. No pets, and no umbrella in the rooms"}
+  season_rule: {value: "closed on the first Monday of each month (the next day when that is a holiday), and on the eve and the first day of the Lunar New Year", source: "https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196422589861814951"}
+  visible: something
+  website: "https://www.ceramics.ntpc.gov.tw/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/New_Taipei_City_Yingge_Ceramics_Museum"
+  picture: "新北市立鶯歌陶瓷博物館 20220826.jpg"
+kinds:
+  specialty-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q7012025"
+  - "https://en.wikipedia.org/wiki/New_Taipei_City_Yingge_Ceramics_Museum"
+  - "https://zh.wikipedia.org/wiki/新北市立鶯歌陶瓷博物館"
+  - "https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196422589861814951"
+  - "https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196423054308732923"
+  - "https://www.ceramics.ntpc.gov.tw/xmdoc/cont?xsmsid=0L196418676818644838&sid=0L196423543395429535"
+  - "https://newtaipei.travel/zh-tw/attractions/detail/109616"
+  - "https://en.wikivoyage.org/wiki/Yingge"
+notes: |
+  Taiwan's first museum of ceramics, in the town that makes them. Bare concrete, steel and glass stand behind a wall, and one comes in over a bridge across water.
+  Five standing halls tell how pots were thrown and fired, how the trade grew in Taiwan and in Yingge, what the first peoples made, and what industry makes of clay today. Above and below them are changing shows of potters from Taiwan and abroad.
+  Children of four to ten have a room with clay. Behind the house is a park with model kilns and large works by foreign artists.
+  The collection holds some 3,700 pieces. Every other year, since 2004, the museum has held an international biennale of ceramics.
+  The county first set money aside for it in 1988. Until 2010 it bore the name of Taipei County.
+  By the guide to the town it is ten minutes on foot from Yingge station, and the signs are in English too.

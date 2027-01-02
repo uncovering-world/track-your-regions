@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mango-shaved-ice
+ids: {wikidata: Q13386962}
+statements:
+  name: Mango shaved ice
+  alias: [Mango ice, Mangguo bing, 芒果冰, 芒果刨冰]
+  shape: none
+  placed_in: {value: Taiwan, source: "https://en.wikipedia.org/wiki/Mango_shaved_ice"}
+  held_at: {value: ximending, source: "https://www.cna.com.tw/postwrite/chi/391471", note: "at the ice shop 西門芒果冰店 in Hanzhong Street"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mango_shaved_ice"
+  picture: "Taipei mangguobing.JPG"
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Mango_shaved_ice"
+  - "https://zh.wikipedia.org/wiki/芒果冰"
+  - "https://www.cna.com.tw/postwrite/chi/391471"
+unmodelled:
+  - fact: "Mango shaved ice is sold in ice shops all over Taipei"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+  - fact: "Mango shaved ice is eaten in the whole of Taiwan, and a traveller in Taipei expects it"
+    class: belongs-elsewhere
+    missing: "a dish of a whole country that a city's travellers expect: placed in Taiwan it is not listed in Taipei, and placing it in Taipei too would claim it as Taipei's"
+notes: |
+  Ripe mango in cubes over shaved ice, with condensed milk and a ball of mango ice cream on top. It is a sweet for the hot months.
+  A bowl costs 150 to 250 dollars (TWD).
+  In 2025, after a cold January and February, mangoes were so dear that a well-known ice shop in Wanhua left it off its list that year.
+  Ice came to Taiwan with the Japanese. No page read says who first put mango on it; the Chinese article gives the 1970s as the years in which new ices came up.
