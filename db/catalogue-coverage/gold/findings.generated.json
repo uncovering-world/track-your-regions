@@ -32,12 +32,13 @@
     "sanya",
     "seoul",
     "sydney",
-    "yerevan"
+    "yerevan",
+    "zanzibar"
   ],
   "causes": {
     "missing-famous-peoples-places": {
-      "facts": 32,
-      "subjects": 32,
+      "facts": 35,
+      "subjects": 35,
       "cities": {
         "addis-ababa": 1,
         "auckland": 2,
@@ -57,7 +58,8 @@
         "moscow": 2,
         "samarkand": 1,
         "sydney": 1,
-        "yerevan": 4
+        "yerevan": 4,
+        "zanzibar": 3
       }
     },
     "missing-works": {
@@ -124,8 +126,8 @@
       }
     },
     "missing-places-of-worship": {
-      "facts": 117,
-      "subjects": 117,
+      "facts": 121,
+      "subjects": 121,
       "cities": {
         "addis-ababa": 7,
         "bali": 16,
@@ -152,12 +154,13 @@
         "samarkand": 8,
         "santa-cruz-de-la-sierra": 1,
         "seoul": 1,
-        "yerevan": 8
+        "yerevan": 8,
+        "zanzibar": 4
       }
     },
     "missing-archaeology": {
-      "facts": 57,
-      "subjects": 57,
+      "facts": 61,
+      "subjects": 61,
       "cities": {
         "auckland": 5,
         "bangkok": 1,
@@ -174,12 +177,13 @@
         "rome": 4,
         "samarkand": 3,
         "sydney": 5,
-        "yerevan": 2
+        "yerevan": 2,
+        "zanzibar": 4
       }
     },
     "missing-squares-and-streets": {
-      "facts": 98,
-      "subjects": 98,
+      "facts": 100,
+      "subjects": 100,
       "cities": {
         "addis-ababa": 3,
         "auckland": 3,
@@ -209,7 +213,8 @@
         "sanya": 1,
         "seoul": 3,
         "sydney": 9,
-        "yerevan": 1
+        "yerevan": 1,
+        "zanzibar": 2
       }
     },
     "missing-monuments-and-public-art": {
@@ -271,8 +276,8 @@
       }
     },
     "missing-kinds": {
-      "facts": 3797,
-      "subjects": 3797,
+      "facts": 3899,
+      "subjects": 3899,
       "cities": {
         "addis-ababa": 87,
         "auckland": 205,
@@ -305,7 +310,8 @@
         "sanya": 51,
         "seoul": 134,
         "sydney": 433,
-        "yerevan": 101
+        "yerevan": 101,
+        "zanzibar": 102
       }
     },
     "held-through-the-whole": {
@@ -328,8 +334,8 @@
       }
     },
     "name-is-the-wikidata-label": {
-      "facts": 210,
-      "subjects": 210,
+      "facts": 212,
+      "subjects": 212,
       "cities": {
         "addis-ababa": 3,
         "auckland": 4,
@@ -358,7 +364,8 @@
         "santa-cruz-de-la-sierra": 1,
         "seoul": 4,
         "sydney": 1,
-        "yerevan": 9
+        "yerevan": 9,
+        "zanzibar": 2
       }
     },
     "maker-by-tradition": {
@@ -375,8 +382,8 @@
       }
     },
     "facts-only-the-article-states": {
-      "facts": 2127,
-      "subjects": 897,
+      "facts": 2132,
+      "subjects": 900,
       "cities": {
         "addis-ababa": 20,
         "auckland": 14,
@@ -409,7 +416,8 @@
         "sanya": 2,
         "seoul": 39,
         "sydney": 39,
-        "yerevan": 89
+        "yerevan": 89,
+        "zanzibar": 5
       }
     },
     "ground-held-as-a-point": {
@@ -577,8 +585,8 @@
       }
     },
     "pin-of-a-ground": {
-      "facts": 221,
-      "subjects": 221,
+      "facts": 222,
+      "subjects": 222,
       "cities": {
         "addis-ababa": 1,
         "auckland": 2,
@@ -605,7 +613,8 @@
         "sanya": 1,
         "seoul": 7,
         "sydney": 4,
-        "yerevan": 7
+        "yerevan": 7,
+        "zanzibar": 1
       }
     },
     "website-taken-over": {
@@ -617,8 +626,8 @@
       }
     },
     "another-acceptable-value": {
-      "facts": 571,
-      "subjects": 454,
+      "facts": 572,
+      "subjects": 455,
       "cities": {
         "addis-ababa": 6,
         "auckland": 1,
@@ -648,7 +657,8 @@
         "sanya": 5,
         "seoul": 18,
         "sydney": 17,
-        "yerevan": 32
+        "yerevan": 32,
+        "zanzibar": 1
       }
     },
     "another-date-of-a-work": {
