@@ -15,6 +15,7 @@ statements:
     - {value: Peru, source: "https://es.wikipedia.org/wiki/Agua_de_coco", note: "as agua de pipa"}
     - {value: Ecuador, source: "https://es.wikipedia.org/wiki/Agua_de_coco", note: "as agua de pipa"}
     - {value: Trinidad and Tobago, source: "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine", note: "sold all over the country"}
+    - {value: Tanzania > Zanzibar, source: "https://altezzatravel.com/articles/zanzibar-food"}
   wikipedia_url: "https://en.wikipedia.org/wiki/Coconut_water"
   picture: {value: "Coconut Drink, Pangandaran.JPG", note: "a green coconut cut open for drinking, on Java"}
 kinds:
@@ -31,6 +32,7 @@ sources:
   - "https://en.wikivoyage.org/wiki/Lingshui"
   - "https://en.wikivoyage.org/wiki/Sanya"
   - "https://www.wikidata.org/wiki/Q633401"
+  - "https://altezzatravel.com/articles/zanzibar-food"
 unmodelled:
   - fact: "Coconut water is drunk in all tropical lands, and a traveller in Sanya expects it"
     class: belongs-elsewhere

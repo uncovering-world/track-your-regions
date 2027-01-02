@@ -15,6 +15,7 @@ statements:
     - {value: Indonesia, source: "https://en.wikipedia.org/wiki/Biryani", note: "nasi kebuli, in goat broth and milk"}
     - {value: Malaysia, source: "https://en.wikipedia.org/wiki/Biryani", note: "nasi briyani, at times with pandan leaf"}
     - {value: Singapore, source: "https://en.wikipedia.org/wiki/Biryani", note: "nasi briyani, at times with pandan leaf"}
+    - {value: Tanzania > Zanzibar, source: "https://altezzatravel.com/articles/zanzibar-food"}
   held_at:
     - {value: karims, source: "https://so.city/delhi/article/12-legendary-popular-biryani-places-in-delhi-you-must-eat-at-before-you-die"}
     - {value: al-jawahar, source: "https://so.city/delhi/article/12-legendary-popular-biryani-places-in-delhi-you-must-eat-at-before-you-die"}
@@ -30,6 +31,7 @@ sources:
   - "https://so.city/delhi/article/12-legendary-popular-biryani-places-in-delhi-you-must-eat-at-before-you-die"
   - "https://lbb.in/delhi/food-nizamuddin-basti/"
   - "https://blog.delhifoodwalks.com/nizamuddin-food-walk/"
+  - "https://altezzatravel.com/articles/zanzibar-food"
 unmodelled:
   - fact: "Biryani is a dish of several countries, and a traveller in Delhi expects it round Jama Masjid and in Nizamuddin"
     class: belongs-elsewhere

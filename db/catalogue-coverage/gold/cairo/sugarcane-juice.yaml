@@ -18,7 +18,7 @@ statements:
     - {value: Saudi Arabia, source: "https://ar.wikipedia.org/wiki/عصير_قصب", note: "brought by Egyptians, Indians and Pakistanis"}
     - {value: Bangladesh, source: "https://ar.wikipedia.org/wiki/عصير_قصب"}
     - {value: China > Hong Kong, source: "https://ar.wikipedia.org/wiki/عصير_قصب", note: "sold since 1970"}
-    - {value: Tanzania, source: "https://ar.wikipedia.org/wiki/عصير_قصب", note: "in Zanzibar, with ginger"}
+    - {value: Tanzania > Zanzibar, source: "https://ar.wikipedia.org/wiki/عصير_قصب", note: "with ginger"}
   wikipedia_url: "https://en.wikipedia.org/wiki/Sugarcane_juice"
   picture: "Sugar cane juice1.jpg"
 kinds:

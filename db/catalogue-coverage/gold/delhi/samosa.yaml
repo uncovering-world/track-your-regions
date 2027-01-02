@@ -23,6 +23,7 @@ statements:
     - {value: Nigeria, source: "https://en.wikipedia.org/wiki/Samosa", note: "among the small chops of parties"}
     - {value: Angola, source: "https://en.wikipedia.org/wiki/Samosa", note: "chamuças"}
     - {value: Portugal, source: "https://en.wikipedia.org/wiki/Samosa", note: "chamuças"}
+    - {value: Tanzania > Zanzibar, source: "https://en.wikipedia.org/wiki/Zanzibari_cuisine"}
   held_at:
     - {value: hanuman-temple-connaught-place, source: "https://delhitourism.gov.in/dt/food_tour/shri_hanuman_kachori_wala.html", note: "Shri Hanuman Kachori Wala by the temple, open 8:00 to 22:00"}
     - {value: old-famous-jalebi-wala, source: "https://oteats.outlooktraveller.com/features/guides/5-legendary-restaurants-in-delhi-that-are-over-100-years-old", note: "beside the jalebi (page of June 2025)"}
@@ -34,6 +35,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Samosa"
   - "https://delhitourism.gov.in/dt/food_tour/shri_hanuman_kachori_wala.html"
   - "https://oteats.outlooktraveller.com/features/guides/5-legendary-restaurants-in-delhi-that-are-over-100-years-old"
+  - "https://en.wikipedia.org/wiki/Zanzibari_cuisine"
 unmodelled:
   - fact: "Samosa is eaten in many countries, and a traveller in Delhi expects it at every tea stall"
     class: belongs-elsewhere
