@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-floresta
+ids: {wikidata: Q15241110}
+statements:
+  name: La Floresta
+  shape: area
+  outline: {osm: relation/10323098}
+  location: {lat: -0.2086, lon: -78.4862}
+  placed_in: Ecuador > Pichincha > Quito
+  founded: {from: "1917-05", source: "https://www.eltelegrafo.com.ec/noticias/quito/220/la-floresta-conmemora-100-anos-de-su-creacion", note: "the city signed the act that made the quarter; an article of 2014 in the same newspaper has its planning begin in the 1920s"}
+  maker: {value: Rubén Vinci, role: architect, source: "https://www.eltelegrafo.com.ec/noticias/quito/220/la-floresta-conmemora-100-anos-de-su-creacion", note: "laid it out round a square with six streets"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/La_Floresta,_Quito"
+  picture: "Motorcycle in La Floresta, Quito.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q15241110"
+  - "https://en.wikipedia.org/wiki/La_Floresta,_Quito"
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://visitquito.ec/urban-culture/"
+  - "https://visitquito.ec/quito-at-night-another-city-other-lights/"
+  - "https://www.elcomercio.com/actualidad/quito/floresta-patrimonio-libro-historia-comite/"
+  - "https://www.elcomercio.com/actualidad/quito/floresta-quito-casas-bienes-patrimoniales/"
+  - "https://www.eltelegrafo.com.ec/noticias/quito/1/la-floresta-un-barrio-que-guarda-su-aire-residencial"
+  - "https://www.eltelegrafo.com.ec/noticias/quito/220/la-floresta-conmemora-100-anos-de-su-creacion"
+unmodelled: []
+notes: |
+  A quarter of low houses with gardens up the hill from La Mariscal, where artists, students and film people meet: the cinema Ocho y Medio,
+  cafés, workshops, good restaurants, and large wall paintings on streets such as Lugo, Madrid, Guipúzcoa and Mallorca. It is calmer at
+  night than La Mariscal. The tourist office advises to come for the paintings by day, and to take a taxi at night.
+  After 17:00 the roundabout turns into an evening market, by English Wikivoyage, where tripa mishqui, grilled beef or pork gut, sells best.
+  The stalls of Parque Navarro, "the park of the tripes", are in the next quarter, La Vicentina.
+  It was laid out on a country estate of the Urrutia family, as a garden city, for people of the middle class. In the 1930s it was called
+  little London for the fog that came down in the afternoon.
+  On 17 March 2021 the ministry of culture put 141 of its houses under protection, beside 15 the city had listed in 1998.
+  The English article and the Wikidata item are of the quarter and of the electoral parish of the same name, made in October 2006.

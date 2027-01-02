@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: achiote
+statements:
+  name: Achiote Ecuador Cuisine
+  alias: [Achiote]
+  shape: point
+  location: {value: {lat: -0.20213, lon: -78.48952}, source: "https://en.wikivoyage.org/wiki/Quito"}
+  address: "Juan Rodríguez 282 y Reina Victoria, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: la-mariscal, source: "https://en.wikivoyage.org/wiki/Quito"}
+  stood: true
+  use: {value: restaurant, source: "https://visitquito.ec/urban-culture/"}
+  access: {value: open, source: "https://visitquito.ec/urban-culture/", note: "Friday to Tuesday 17:30 to 21:00, 11 to 30 dollars (USD), by the tourist office's page, read in January 2027"}
+  season_rule: {value: "Closed on Wednesdays and Thursdays", source: "https://visitquito.ec/urban-culture/"}
+  visible: something
+  picture: {rule: "a dish of the house or its dining room", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://visitquito.ec/urban-culture/"
+unmodelled: []
+notes: |
+  A restaurant in La Mariscal that cooks the dishes of Ecuador: "traditional Ecuadorian cuisine with a gourmet twist", by English
+  Wikivoyage, and cooking inspired by the warmth of home, by the tourist office.

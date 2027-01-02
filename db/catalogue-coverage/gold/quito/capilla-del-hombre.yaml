@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: capilla-del-hombre
+ids: {wikidata: Q5640065}
+statements:
+  name: Capilla del Hombre
+  alias: [La Capilla del Hombre, Chapel of Man]
+  shape: point
+  location: {lat: -0.1908, lon: -78.4695}
+  address: "Mariano Calvache E18-94 y Lorenzo Chávez, Bellavista, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  founded: {from: "2002-11-29", source: "https://es.wikipedia.org/wiki/La_Capilla_del_Hombre", note: "the day it was opened"}
+  stood: {from: "2002", source: "https://es.wikipedia.org/wiki/La_Capilla_del_Hombre"}
+  construction: {from: "1996", until: "2002", source: "https://es.wikipedia.org/wiki/La_Capilla_del_Hombre", note: "the English, Italian and French articles, and the Spanish infobox, have work begin in 1995"}
+  maker:
+    - {value: Handel Guayasamín, role: architect, source: "https://es.wikipedia.org/wiki/La_Capilla_del_Hombre", note: "the project that was built, from 1995"}
+    - {value: Oswaldo Guayasamín, role: designer, source: "https://en.wikipedia.org/wiki/La_Capilla_del_Hombre", note: "designed it with Handel Guayasamín, and painted what it shows"}
+    - {value: Diego Robalino, role: builder, source: "https://es.wikipedia.org/wiki/La_Capilla_del_Hombre", note: "the engineer who had the contract for the work"}
+  use: {value: museum, from: "2002-11-29", source: "https://es.wikipedia.org/wiki/La_Capilla_del_Hombre"}
+  access: {value: open, source: "https://visitquito.ec/travel/culture/capilla-del-hombre-y-casa-museo-guayasamin/", note: "daily 10:00 to 17:00, by the tourist office's page of September 2025 and its home page of 24 December 2026; adults 8 dollars (USD), children of 4 to 10 1.50, students, seniors and people with disabilities 4, and on Sundays half of each for Ecuadorians. The ticket is for the chapel and the house museum together. English Wikivoyage of August 2026 has 10 dollars, and Monday to Friday 9:30 to 13:00"}
+  visible: something
+  website: {value: "https://guayasamin.org.ec/capilla-del-hombre/", source: "https://es.wikipedia.org/wiki/La_Capilla_del_Hombre", note: "not opened: its certificate failed in January 2027"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/La_Capilla_del_Hombre"
+  picture: "La Capilla del Hombre, Quito.jpg"
+kinds:
+  art-museums: {}
+  architecture: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q5640065"
+  - "https://en.wikipedia.org/wiki/La_Capilla_del_Hombre"
+  - "https://es.wikipedia.org/wiki/La_Capilla_del_Hombre"
+  - "https://it.wikipedia.org/wiki/La_Capilla_del_Hombre"
+  - "https://fr.wikipedia.org/wiki/La_Chapelle_de_l'Homme"
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://visitquito.ec/travel/culture/capilla-del-hombre-y-casa-museo-guayasamin/"
+  - "https://visitquito.ec/"
+  - "https://www.elcomercio.com/tendencias/legado-guayasamin-espacios-intimos-intercultural"
+  - "https://www.expreso.ec/actualidad/guayasamin-obra-termina-19889.html"
+unmodelled:
+  - {fact: "Luis Felipe Suárez Williamson drew an earlier design of the Capilla del Hombre in the 1980s at the painter's wish", class: attributed-maker, missing: "a rival maker: the design that was built is Handel Guayasamín's, and the French article names Suárez alone"}
+notes: |
+  A hall of stone with a dome, on a hill above the city, which the painter Oswaldo Guayasamín planned as a homage to
+  mankind and to the peoples of Latin America. It is a museum of his large pictures, no church. An eternal flame for peace and human
+  rights burns inside.
+  He died on 10 March 1999, before it was done. "Potosí", on the mines of Bolivia, hangs unfinished in the dome; he made it and four other
+  works for this house, and "The Bull and the Condor" is among what is shown. His daughter told a newspaper in May 2019 that the entrance
+  tunnel he had wanted was still not built, for want of money.
+  Beside it are the house where he lived, which has a file of its own, and 13 tombs from before the Spaniards. His ashes lie under a tree
+  between the two houses.
+  The city gave it its prize for architecture in 2003. The bus Bellavista – Jesús del Gran Poder ends opposite.

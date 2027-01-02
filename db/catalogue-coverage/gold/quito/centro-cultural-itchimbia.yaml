@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centro-cultural-itchimbia
+ids: {wikidata: Q5761156}
+statements:
+  name: Centro Cultural Itchimbía
+  alias: [Palacio de Cristal, Palacio de Itchimbía, Itchimbía Cultural Center, Crystal Palace]
+  shape: point
+  location: {lat: -0.22179, lon: -78.50062}
+  address: "José María Aguirre, Parque Itchimbía, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: parque-itchimbia, source: "https://es.wikipedia.org/wiki/Centro_cultural_Itchimbía"}
+  construction: {until: "2004", source: "https://visitquito.ec/travel/culture/centro-cultural-itchimbia/", note: "set up again here; the iron frame was brought from Hamburg in 1899 for a market in the old town"}
+  stood: {from: "2004-07-31", source: "https://es.wikipedia.org/wiki/Centro_cultural_Itchimbía", note: "opened on this hill"}
+  use: {value: cultural centre, from: "2004-07-31", source: "https://es.wikipedia.org/wiki/Centro_cultural_Itchimbía"}
+  access: {value: open, source: "https://visitquito.ec/travel/culture/centro-cultural-itchimbia/", note: "Tuesday to Sunday 9:00 to 16:00, free, by the tourist office's page of July 2025 and its home page of 24 December 2026"}
+  season_rule: {value: "Closed on Mondays", source: "https://visitquito.ec/travel/culture/centro-cultural-itchimbia/"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Centro_cultural_Itchimbía"
+  picture: "Parque Itchimbia, Quito - Equador - panoramio (5).jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q5761156"
+  - "https://es.wikipedia.org/wiki/Centro_cultural_Itchimbía"
+  - "https://en.wikipedia.org/wiki/Itchimbía"
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://visitquito.ec/travel/culture/centro-cultural-itchimbia/"
+  - "https://visitquito.ec/"
+  - "https://www.elcomercio.com/actualidad/quito/itchimbia-se-recupero-palacio-de/"
+unmodelled: []
+notes: |
+  A hall of iron in the shape of a cross, with a dome over the middle and walls of glass, on the top of Itchimbía hill; people call it the
+  Crystal Palace. It serves for exhibitions, fairs and concerts, so what there is to see inside depends on the day.
+  The frame was made in Hamburg and came to Quito in 1899, under President Eloy Alfaro; a newspaper of 2011 has 1889. From 1920, by the
+  Spanish article, it was the Santa Clara market before the convent of that name in the old town, until the 1980s. The city's rescue fund for monuments mended it and carried it up
+  here piece by piece, and it opened with an exhibition of the finds of the Lord of Sipán. The Santa Clara market of today is another house, in the north of
+  the city.
+  Beneath the hall, 1,300 square metres by the Spanish article and the newspaper, are rooms for conferences, and it has restaurants with a
+  view over the old town.

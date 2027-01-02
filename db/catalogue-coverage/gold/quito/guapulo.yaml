@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: guapulo
+ids: {wikidata: Q1557674}
+statements:
+  name: Guápulo
+  shape: area
+  location: {lat: -0.20272, lon: -78.47822}
+  placed_in: Ecuador > Pichincha > Quito
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Guápulo"
+  picture: "Guápulo.jpg"
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1557674"
+  - "https://en.wikipedia.org/wiki/Guápulo"
+  - "https://es.wikipedia.org/wiki/Guápulo"
+  - "https://de.wikipedia.org/wiki/Guápulo"
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://visitquito.ec/travel/culture/iglesia-de-guapulo/"
+  - "https://visitquito.ec/urban-culture/"
+  - "https://visitquito.ec/tourist-areas-of-quito-a-heritage-city-that-always-surprises/"
+  - "https://www.expreso.ec/quito/graderio-conecta-guapulo-gonzalez-suarez-reta-corredores-290306.html"
+  - "https://www.eltelegrafo.com.ec/noticias/nacionales/44/guapulo-un-santuario-lleno-de-historia-y-un-mirador-perfecto-para-enamorarse"
+  - "https://www.eluniverso.com/noticias/ecuador/que-hay-en-guapulo-el-barrio-de-quito-que-alberga-la-residencia-privada-del-presidente-daniel-noboa-nota/"
+unmodelled: []
+notes: |
+  An old village on a terrace below the eastern edge of the city, with steep cobbled lanes, painters' workshops, cafés and bars, and a wide
+  view over the valley of Cumbayá. Most visitors look down on it from the lookout by the Hotel Quito on Avenida González Suárez, and go down
+  by a stairway of 819 steps in three flights, or by the winding Camino de Orellana. That road has its name from Francisco de Orellana, who
+  came this way in 1542 on the journey that took him down the Amazon.
+  The Spaniards founded it as a town of its own; the city took it in at the end of the 20th century. At its middle stands the sanctuary of
+  Our Lady of Guápulo, founded in 1620, with a pulpit by Juan B. Menacho and pictures by Miguel de Santiago; a fire in 1929 cost it much of its gold and silver. The small museum Fray Antonio
+  Rodríguez is beside it. The tourist office gives the church's hours as "to be confirmed". A public park of some 19 hectares is further
+  down.
+  Its feast, with flowers, fireworks, music and costumes, is in late August and September, around the 7th by the English article.
+  The Spanish article and a newspaper of July 2026 count it to the area protected with the old town as World Heritage in 1978.
+  Wikivoyage advises care here after dark. The bus Hospital del Sur – Guápulo ends in the village.

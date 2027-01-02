@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pichincha
+ids: {wikidata: Q742216}
+statements:
+  name: Pichincha
+  alias: [Pichincha Volcano, Volcán Pichincha, Macizo de los Pichinchas]
+  shape: area
+  location: {lat: -0.17722, lon: -78.59889}
+  placed_in: Ecuador > Pichincha > Quito
+  access: {value: open, source: "https://visitquito.ec/travel/experience/volcan-rucu-pichincha/", note: "on the slopes and to the tops. Going down into the crater of Guagua Pichincha is forbidden to tourists, by a newspaper of 31 May 2025"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pichincha_(volcano)"
+  picture: {value: "Rucu Pichincha and Trail.jpg", note: "Rucu Pichincha with the path to it"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q742216"
+  - "https://en.wikipedia.org/wiki/Pichincha_(volcano)"
+  - "https://es.wikipedia.org/wiki/Volcán_Pichincha"
+  - "https://de.wikipedia.org/wiki/Pichincha"
+  - "https://fr.wikipedia.org/wiki/Guagua_Pichincha"
+  - "https://it.wikipedia.org/wiki/Pichincha_(vulcano)"
+  - "https://pt.wikipedia.org/wiki/Pichincha"
+  - "https://www.igepn.edu.ec/guagua-pichincha"
+  - "https://www.elcomercio.com/actualidad/instituto-geofisico-actualiza-situacion-volcan-guagua-pichincha/"
+  - "https://visitquito.ec/rucu-pichincha-the-guardian-mountain-of-quito/"
+  - "https://visitquito.ec/travel/experience/volcan-rucu-pichincha/"
+unmodelled:
+  - {fact: "The slopes of Pichincha can be walked, but the floor of the crater of Guagua Pichincha is closed to visitors, by a newspaper of 31 May 2025", class: part-state, missing: "a state of a part of the place, the crater, with no file of its own"}
+notes: |
+  The mountain above the west of Quito, with two main tops: Rucu Pichincha, "the old one", near the city and no longer active, and Guagua
+  Pichincha, "the child", further west, whose crater opens to the west and still gives off gas. Rucu is 4,696 m high by the tourist office
+  and the Spanish and German articles, 4,698 by the English and Italian ones; Guagua 4,776 by the Spanish, French and German articles,
+  4,784 by the English and Italian.
+  Walkers go up Rucu from Cruz Loma, where the cable car ends, and Guagua from the village of Lloa.
+  The Geophysical Institute (page of February 2026) counts great eruptions about 3,700 and 1,000 years ago and in 1660, when ash fell on
+  Quito, and the last active time in 1999 and 2000, which stopped the life of the city for several days. On 12 March 2000 an explosion
+  killed two volcanologists at work in the crater. In May 2025 the Institute saw more gas and more small quakes than before, but no sign of
+  an eruption soon; its flows would run west, away from Quito.
+  People led by José Ortiguera are the first known to have climbed Guagua, in 1582. La Condamine, Bouguer and Ulloa spent 23 days on Rucu
+  in 1737 to measure the Earth, and Alexander von Humboldt came in 1802. On 24 May 1822 Sucre beat the Spanish army on the south-east
+  slopes, and with that the country became free of Spain.
+  The point is that of the Guagua crater, by Wikidata and the Spanish and German articles; the English one lies some 700 m north of it.

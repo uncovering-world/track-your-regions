@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-mariscal
+ids: {wikidata: Q9029188}
+statements:
+  name: La Mariscal
+  alias: [Mariscal Sucre, La Mariscal Sucre, La Zona]
+  shape: area
+  outline: {osm: relation/89816}
+  location: {lat: -0.20461, lon: -78.49394}
+  placed_in: Ecuador > Pichincha > Quito
+  access: open
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Mariscal_Sucre_(parroquia)"
+  picture: {value: "Avenida Amazonas, La Mariscal (Quito).jpg", note: "the quarter's main street"}
+kinds:
+  neighbourhoods: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q9029188"
+  - "https://es.wikipedia.org/wiki/Mariscal_Sucre_(parroquia)"
+  - "https://de.wikipedia.org/wiki/Mariscal_Sucre_(Quito)"
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://visitquito.ec/barrio-la-mariscal-sucre-art-history-and-culture-in-quito/"
+  - "https://visitquito.ec/quito-at-night-another-city-other-lights/"
+  - "https://visitquito.ec/tourist-areas-of-quito-a-heritage-city-that-always-surprises/"
+  - "https://www.expreso.ec/actualidad/mariscal-abandonada-no-zona-diversion-quitena-244423.html"
+  - "https://www.primicias.ec/quito/municipio-plan-recuperacion-lamariscal-discotecas-bares-seguridad-abandono-plaza-foch-116846/"
+  - "https://www.expreso.ec/quito/quito-libadores-flayeros-complican-reactivacion-mariscal-283224.html"
+  - "https://www.primicias.ec/opinion/esteban-najas/quito-mariscal-plan-municipio-131127/"
+unmodelled: []
+notes: |
+  The quarter of hotels, hostels, restaurants and bars north of the old town, between the avenues Patria, 10 de Agosto, Orellana and 12 de
+  Octubre, some 2.8 square kilometres. Plaza Foch is its heart; the craft market, the Mindalae museum and the neo-Gothic church of Santa
+  Teresita are in it too.
+  It was farmland until the Jijón family opened their palace La Circasiana here in 1893; by the 1910s the rich of the old town had followed
+  with mansions and villas. The tram came in 1912, the country's first self-service shop in 1957, and from the 1970s on most families moved
+  further north and offices and bars took their place. Some of the old houses are hotels and restaurants today.
+  It is no longer the busy quarter older guides describe. Newspapers of 2025 and 2026 tell of an emptying that the pandemic made worse: some
+  130 abandoned houses in February 2026, few people in the streets after 20:00, telephones snatched on Avenida Amazonas. By a newspaper of
+  25 May 2026 restaurants were coming back, and the town hall counted 3,110 new businesses in and around it.
+  A city order of 10 February 2026 is to bring residents back within twelve years. The old permits of 32 bars, discotheques, bottle shops
+  and motels were to end on 31 December 2026; what has become of them since, no page read says.
+  In the night of 14 August 2026 two people were hurt in an armed attack outside a discotheque at Reina Victoria and Joaquín Pinto, after the
+  managers of several had been told by leaflets to shut.
+  The tourist office tells people to keep to the main streets at night and to go home by taxi.
+  The item and the article are of the city parish Mariscal Sucre, which has the same bounds as the quarter.

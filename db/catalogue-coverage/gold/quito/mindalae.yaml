@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mindalae
+statements:
+  name: Museo Mindalae
+  alias: [Mindalae, Museo Etnohistórico de Artesanías del Ecuador Mindalae, Mindalae Ethnohistorical Museum]
+  shape: point
+  location: {value: {lat: -0.19897, lon: -78.48766}, source: "https://en.wikivoyage.org/wiki/Quito"}
+  address: "Reina Victoria N26-166 y La Niña, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: la-mariscal, source: "https://visitquito.ec/barrio-la-mariscal-sucre-art-history-and-culture-in-quito/"}
+  founded: {from: "2007", source: "https://mindalae.com.ec/historia/", note: "opened by the foundation Sinchi Sacha"}
+  stood: {from: "2007", source: "https://mindalae.com.ec/historia/", note: "the year it was opened in the house built for it"}
+  construction:
+    - {until: "2007", source: "https://mindalae.com.ec/historia/", note: "the house"}
+    - {until: "2012", source: "https://mindalae.com.ec/mindalae_ecuador/", note: "the enlargement, with help from the European Union"}
+  maker: {value: Fernando Hinojosa, role: architect, source: "https://mindalae.com.ec/historia/"}
+  use: {value: museum, from: "2007", source: "https://mindalae.com.ec/historia/"}
+  access: {value: open, source: "https://mindalae.com.ec/museo-en-quito/", note: "Monday to Saturday 9:00 to 17:30; 5 dollars (USD) for nationals, 7 for foreigners; students, seniors and people with disabilities 3.50 and 5, by the owner's page of May 2026. The tourist office, in a page of August 2026, has it from 9:30 and at 3 dollars, children and seniors 2"}
+  season_rule: {value: "Closed on Sundays", source: "https://mindalae.com.ec/museo-en-quito/"}
+  visible: something
+  website: {value: "https://mindalae.com.ec/", source: "https://mindalae.com.ec/"}
+  picture: {rule: "the museum's tall house, or crafts in its rooms", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  history-museums: {}
+  specialty-museums: {}
+sources:
+  - "https://mindalae.com.ec/"
+  - "https://mindalae.com.ec/historia/"
+  - "https://mindalae.com.ec/mindalae_ecuador/"
+  - "https://mindalae.com.ec/museo-en-quito/"
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://visitquito.ec/barrio-la-mariscal-sucre-art-history-and-culture-in-quito/"
+unmodelled: []
+notes: |
+  A museum of the crafts of Ecuador's peoples, from the coast over the Andes to the Amazon: pottery, cloth, feather work, carved tagua nut,
+  instruments and the dress of the feasts, each shown with the beliefs and the daily life it comes from. It has a large shop that pays the
+  makers fairly, and a restaurant.
+  The house was made for it and takes the sun as its theme. A shaft lets the light down through all five floors, and about the equinoxes,
+  21 March and 21 September by the museum, the sun stands right above it; old rites are held then. It was enlarged in 2012.
+  The mindalaes were traders who carried salt, spices, cloth and gold work from region to region before the Spaniards came.
+  Horacio Araya and Santiago de la Torre arranged the rooms.

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mitad-del-mundo-ethnographic-museum
+statements:
+  name: Ethnographic Museum of the Mitad del Mundo
+  alias: [Museo Etnográfico Mitad del Mundo, Museo Etnográfico de la Mitad del Mundo]
+  shape: point
+  location: {value: {lat: -0.00218, lon: -78.45578}, source: "https://www.wikidata.org/wiki/Q111087641", note: "the monument, which holds the museum"}
+  placed_in: Ecuador > Pichincha > San Antonio
+  part_of: {value: mitad-del-mundo, role: feature, source: "https://en.wikipedia.org/wiki/Ciudad_Mitad_del_Mundo", note: "inside the monument, reached only through the park and with its ticket"}
+  stood: {from: "1982", source: "https://en.wikipedia.org/wiki/Ciudad_Mitad_del_Mundo", note: "the monument; no page read gives the year the museum opened"}
+  construction: {from: "1979", until: "1982", source: "https://en.wikipedia.org/wiki/Ciudad_Mitad_del_Mundo", note: "the monument"}
+  maker: {value: Alfredo Fabián Páez, role: architect, source: "https://en.wikipedia.org/wiki/Ciudad_Mitad_del_Mundo", note: "the monument"}
+  use: {value: museum, source: "https://es.wikipedia.org/wiki/Ciudad_Mitad_del_Mundo", note: "of the peoples of Ecuador; no page read says since when"}
+  access: {value: open, source: "https://mitaddelmundo.gob.ec/", note: "with the ticket of the park, 5 dollars (USD), children and seniors 2.50, and in its hours, Monday to Friday 9:00 to 17:00, Saturday and Sunday 9:00 to 18:00, by the owner's page of September 2026"}
+  visible: something
+  website: {value: "https://mitaddelmundo.gob.ec/experiencias-turisticas/", source: "https://mitaddelmundo.gob.ec/experiencias-turisticas/"}
+  picture: {value: "Ethnographic Museum, Quito, Ecuador.JPG", note: "a room with a fishing net, in 2009"}
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ciudad_Mitad_del_Mundo"
+  - "https://es.wikipedia.org/wiki/Ciudad_Mitad_del_Mundo"
+  - "https://pt.wikipedia.org/wiki/Mitad_del_Mundo"
+  - "https://es.wikipedia.org/wiki/Museo_Nacional_del_Ecuador"
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://mitaddelmundo.gob.ec/"
+  - "https://mitaddelmundo.gob.ec/experiencias-turisticas/"
+  - "https://www.wikidata.org/wiki/Q111087641"
+unmodelled: []
+notes: |
+  The museum inside the equator monument: clothes, everyday things and scenes of the life of Ecuador's peoples. By the owner's page the
+  round goes through the nine floors of the monument and the regions of the country, with the Galápagos, the feast of the Mama Negra, and
+  the Manta, Shuar and Huaorani cultures.
+  The collection and its display were handed to the provincial council on loan by the Central Bank, which began to gather such things in
+  1976. English Wikivoyage says the entrance to the park, 5 dollars in December 2019, covered the small museums.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mercado-santa-clara
+statements:
+  name: Mercado Santa Clara
+  alias: [Mercado de Santa Clara, Mercado Santa Clara de San Millán]
+  shape: point
+  location: {value: {lat: -0.2, lon: -78.49936}, source: "https://www.openstreetmap.org/node/6512691585"}
+  address: "Versalles y Ramírez Dávalos, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  stood: {from: "1951", source: "https://www.primicias.ec/entretenimiento/mercados-quito-ruta-turismo-comida-tipica-limpia-frutas-horarios-124080/"}
+  use: {value: market hall, from: "1951", source: "https://www.primicias.ec/entretenimiento/mercados-quito-ruta-turismo-comida-tipica-limpia-frutas-horarios-124080/"}
+  access: {value: open, source: "https://www.primicias.ec/entretenimiento/mercados-quito-ruta-turismo-comida-tipica-limpia-frutas-horarios-124080/", note: "Monday to Saturday 7:00 to 17:30, Sunday to 15:00, by a newspaper of 30 May 2026"}
+  visible: something
+  picture: {rule: "the hall with its stalls of fruit, baskets or food", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  markets: {}
+sources:
+  - "https://www.primicias.ec/entretenimiento/mercados-quito-ruta-turismo-comida-tipica-limpia-frutas-horarios-124080/"
+  - "https://www.elcomercio.com/actualidad/quito/nuevo-patio-comidas-inauguro-mercado/"
+  - "https://www.elcomercio.com/tendencias/turismo/recorriendo-mercados-quito/"
+  - "https://www.openstreetmap.org/node/6512691585"
+unmodelled: []
+notes: |
+  A food market near the Universidad Central in the north of the city, one of the four on a route of markets
+  that the tourist office opened in May 2026; some of the women who sell here explain their wares in English and French. Its main door is on Calle Antonio de Ulloa.
+  Beside fruit and vegetables it is known for things of straw, wicker, pottery and wood. The food hall on the upper floor, with 53 stalls,
+  serves juices, roast pork, fritada, tripe and wind empanadas. It opened on 29 April 2023, late, because a fire on 14 May 2022 had burnt
+  much of the part meant for it.
+  An older Santa Clara market stood by the convent of that name in the old town; its iron hall is now the Centro Cultural Itchimbía.
+  No page read gives its coordinates.

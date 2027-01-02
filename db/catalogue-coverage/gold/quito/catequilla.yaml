@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: catequilla
+ids: {wikidata: Q5051882}
+statements:
+  name: Catequilla
+  alias: [Monte Catequilla, Cerro Catequilla, Kati-Killa]
+  shape: area
+  outline: {osm: way/31454172}
+  location: {lat: 0.0, lon: -78.42869}
+  placed_in: Ecuador > Pichincha > San Antonio
+  stood: {from: "0800~", source: "https://en.wikipedia.org/wiki/Catequilla"}
+  construction:
+    - {until: "0800~", source: "https://en.wikipedia.org/wiki/Catequilla", note: "the half-round wall, ascribed to the Quitu-Cara culture"}
+    - {from: "1996", until: "2022", source: "https://www.elcomercio.com/actualidad/quito/sitios-turisticos-san-antonio-olvido/", note: "a metal monument, the Pilar del Sol, with twelve heads for the months and a star of eight points; bounds only: its maker bought a hectare here in 1996, and the page that describes it is of 2022"}
+  maker: {value: Gustavo Guayasamín, role: creator, source: "https://www.elcomercio.com/actualidad/quito/sitios-turisticos-san-antonio-olvido/", note: "the Pilar del Sol"}
+  ruined: {source: "https://en.wikipedia.org/wiki/Catequilla", note: "the wall stands 25 cm to 1.2 m high, and may once have passed 2 m; since when it is in ruins no page read says"}
+  access: {value: open, source: "https://visitquito.ec/", note: "Tuesday to Sunday 10:00 to 16:00, free, by the tourist office's list on its home page, changed on 24 December 2026; by taxi from San Antonio, with a car park at the entrance"}
+  season_rule: {value: "Closed on Mondays", source: "https://visitquito.ec/"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Catequilla"
+  picture: {value: "Catequilla.jpg", note: "the hill from the air, in 2004"}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://www.wikidata.org/wiki/Q5051882"
+  - "https://en.wikipedia.org/wiki/Catequilla"
+  - "https://es.wikipedia.org/wiki/Catequilla"
+  - "https://fr.wikipedia.org/wiki/Catequilla"
+  - "https://de.wikipedia.org/wiki/Mitad_del_Mundo"
+  - "https://visitquito.ec/"
+  - "https://www.elcomercio.com/actualidad/quito/sitios-turisticos-san-antonio-olvido/"
+  - "https://www.elcomercio.com/tendencias/turismo/ecuador-inauguro-museo-luna-mitad-mundo/"
+  - "https://www.expreso.ec/provincias/museo-luna-viaje-cosmovision-andina-ecuador-236762.html"
+unmodelled: []
+notes: |
+  A half-round wall of stone, 107 m long and 68 m across, on a hilltop 2,638 m above the sea and about 300 m above the valleys on either
+  side. A round platform of stone, 8 m across, lies in its north-west.
+  What is known: the equator as satellites measure it crosses the site, by the French article at the east end of the wall, while the
+  monument of the Ciudad Mitad del Mundo lies some 240 m south of it. Oswaldo Tovar dug up pottery of Inca and colonial times.
+  What is claimed: that the Quitu-Cara built it about 800 and watched the sky from it. Villagers hold the stone rings of the neighbourhood
+  for threshing floors; others answer with the lines they see between them and the sun at the June solstice.
+  The hilltop is private land. A newspaper of 25 July 2022 found it empty, with no sign to explain it, with litter, graffiti and the tracks
+  of motorcycles, and quarries at work around. On 22 March 2025 a group of entrepreneurs presented a "Museum of the Moon" here with a
+  ceremony: a camp site, tours at night and, later, a museum house, to be finished in about two years.

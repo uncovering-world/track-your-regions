@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cafe-mosaico
+statements:
+  name: Café Mosaico
+  shape: point
+  location: {value: {lat: -0.22065, lon: -78.50338}, source: "https://en.wikivoyage.org/wiki/Quito"}
+  address: "Manuel Samaniego N8-95, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  stood: true
+  use: {value: restaurant, source: "https://en.wikivoyage.org/wiki/Quito"}
+  visible: something
+  picture: {rule: "the terrace with its view over the old town", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  restaurants-and-hotels: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://es.wikivoyage.org/wiki/Quito"
+unmodelled: []
+notes: |
+  A café, cocktail bar and restaurant on the slope of Itchimbía hill, where people go to see the sun set over the old town and the lights
+  come on in its churches; the kitchen makes hamburgers, salads and snacks.
+  English Wikivoyage has it open from 11:00 to 22:00, in a listing that bears no date. Its page on Itchimbía, of October 2026, still sends
+  people here for the evening. No page of its own or of the tourist office was found, so whether it is open in January 2027 is not known.

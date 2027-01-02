@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mitad-del-mundo-planetarium
+statements:
+  name: Planetarium of the Mitad del Mundo
+  alias: [Planetario Mitad del Mundo]
+  shape: point
+  location: {value: {lat: -0.00291, lon: -78.45502}, source: "https://www.openstreetmap.org/way/62352883"}
+  placed_in: Ecuador > Pichincha > San Antonio
+  part_of: {value: mitad-del-mundo, role: feature, source: "https://es.wikipedia.org/wiki/Ciudad_Mitad_del_Mundo", note: "one of the park's standing attractions, reached only through the park"}
+  stood: {note: "no page read gives its year; a picture shows it in October 2006"}
+  access: {value: open, source: "https://visitquito.ec/travel/culture/ciudad-mitad-del-mundo/", note: "named among the 19 attractions of the park by the tourist office's page of September 2025; the park is open Monday to Friday 9:00 to 17:00, Saturday and Sunday 9:00 to 18:00. No page read gives the hours of its shows"}
+  visible: something
+  website: {value: "https://mitaddelmundo.gob.ec/experiencias-turisticas/", source: "https://mitaddelmundo.gob.ec/experiencias-turisticas/"}
+  picture: {value: "20061001 - Mitad del Mundo (Planetario).jpg", note: "the blue house with its white dome, in 2006"}
+kinds:
+  observatories-and-planetariums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Ciudad_Mitad_del_Mundo"
+  - "https://en.wikipedia.org/wiki/Ciudad_Mitad_del_Mundo"
+  - "https://de.wikipedia.org/wiki/Mitad_del_Mundo"
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://mitaddelmundo.gob.ec/"
+  - "https://mitaddelmundo.gob.ec/experiencias-turisticas/"
+  - "https://visitquito.ec/travel/culture/ciudad-mitad-del-mundo/"
+  - "https://www.openstreetmap.org/way/62352883"
+unmodelled: []
+notes: |
+  A small planetarium in the park of the equator monument, whose show flies past the Moon, Mars and the rings of Jupiter to the Sun.
+  Whether it costs more than the park's ticket is not settled: the owner's page of September 2026 gives one price for the park, 5 dollars
+  (USD), children and seniors 2.50, and English Wikivoyage 7.50 dollars for some of the attractions, such as the planetarium.
+  No page read gives its point, which is the map's, nor its year or its maker.

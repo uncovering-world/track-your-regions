@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jardin-botanico
+ids: {wikidata: Q5926850}
+statements:
+  name: Jardín Botánico de Quito
+  alias: [Quito Botanical Garden, Quito Botanical Gardens]
+  shape: area
+  outline: {osm: way/297356705}
+  location: {lat: -0.18618, lon: -78.48511}
+  address: "Pasaje N34, Rumipamba E6-264 y Avenida de los Shyris, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: parque-la-carolina, source: "https://jardinbotanicoquito.com/"}
+  founded: {from: "1989-10-04", source: "https://es.wikipedia.org/wiki/Parque_La_Carolina", note: "the day the garden club was lent the city's old plant nursery; the foundation that runs the garden is of June 1991"}
+  stood: {from: "1992", source: "https://es.wikipedia.org/wiki/Jardín_botánico_de_Quito", note: "opened, by the infobox; the tourist office writes that it opened on 25 February 2005"}
+  use: {value: botanic garden, from: "1992", source: "https://es.wikipedia.org/wiki/Jardín_botánico_de_Quito"}
+  access: {value: open, source: "https://jardinbotanicoquito.com/", note: "daily 10:00 to 16:00, by the owner's page of December 2026: 5 dollars (USD) for nationals, children and students 3, seniors 2.50; 6 for foreigners; people with disabilities free; a guide 15. The tourist office's page of September 2025 has it from 8:00, at weekends from 9:00, to 16:45, as does its home page of 24 December 2026, at 3.50, 2 and 1.50"}
+  visible: something
+  website: {value: "https://jardinbotanicoquito.com/", source: "https://jardinbotanicoquito.com/"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Quito_Botanical_Garden"
+  picture: "Quitos botaniska trädgård-IMG 9226.JPG"
+kinds:
+  parks-and-gardens: {type: botanical-garden}
+sources:
+  - "https://www.wikidata.org/wiki/Q5926850"
+  - "https://en.wikipedia.org/wiki/Quito_Botanical_Garden"
+  - "https://es.wikipedia.org/wiki/Jardín_botánico_de_Quito"
+  - "https://es.wikipedia.org/wiki/Parque_La_Carolina"
+  - "https://jardinbotanicoquito.com/"
+  - "https://jardinbotanicoquito.com/es/jbq/"
+  - "https://visitquito.ec/travel/culture/jardin-botanico-de-quito/"
+  - "https://visitquito.ec/"
+  - "https://www.expreso.ec/quito/caminata-dinosaurios-jardin-jurasico-suma-recorridos-nocturnos-quito-288513.html"
+unmodelled: []
+notes: |
+  A garden of 1.86 hectares inside Parque La Carolina, given to the plants of Ecuador: cloud forest, high grassland with its cushion plants,
+  wetland, medicinal plants. Two glass houses, one cool and one warm, hold its orchids, almost 2,000 by the garden itself.
+  It was the city's plant nursery until a garden club, the natural history museum and the city made a botanic garden of it from 1989 on.
+  In 2026 it also held a show of life-size dinosaurs among the plants, by day and lit at night, at 8 dollars, children 6, seniors and
+  people with disabilities 4 (a newspaper of 8 July 2026).

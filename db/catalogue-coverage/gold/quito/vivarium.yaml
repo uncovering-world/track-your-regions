@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vivarium
+statements:
+  name: Vivarium de Quito
+  alias: [Quito Vivarium, Vivarium]
+  shape: point
+  location: {value: {lat: -0.18494, lon: -78.48682}, source: "https://visitquito.ec/travel/culture/vivarium-de-quito/"}
+  address: "Avenida Amazonas N34-12 y Rumipamba, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: parque-la-carolina, source: "https://vivarium.org.ec/historia/"}
+  founded: {from: "1989-12-01", source: "https://vivarium.org.ec/historia/", note: "opened in another house, at Avenida de los Shyris and Portugal"}
+  stood: {from: "1947", source: "https://vivarium.org.ec/historia/", note: "the house, which had been a water station"}
+  construction: {until: "1947", source: "https://vivarium.org.ec/historia/"}
+  use:
+    - {value: waterworks, until: '', source: "https://vivarium.org.ec/historia/", note: "the point from which the quarter's drinking water was given out; the page dates neither its start nor its end"}
+    - {value: reptile and amphibian zoo, from: "2002", source: "https://vivarium.org.ec/historia/"}
+  access: {value: open, source: "https://vivarium.org.ec/visitas-normales/", note: "Tuesday to Sunday 9:30 to 13:00 and 13:30 to 17:30 (last entry 12:15 and 16:45), by the owner's page and the tourist office's, both without a day and read in January 2027; adults 4 dollars (USD), children of 3 to 12 2.50, seniors and people with disabilities 1.75"}
+  season_rule: {value: "Closed on Mondays", source: "https://vivarium.org.ec/visitas-normales/"}
+  visible: something
+  website: {value: "https://vivarium.org.ec/", source: "https://vivarium.org.ec/"}
+  picture: "Vivarium (Parque La Carolina).jpg"
+kinds:
+  zoos-and-aquariums: {}
+sources:
+  - "https://vivarium.org.ec/"
+  - "https://vivarium.org.ec/historia/"
+  - "https://vivarium.org.ec/vivariumquito/"
+  - "https://vivarium.org.ec/visitas-normales/"
+  - "https://visitquito.ec/travel/culture/vivarium-de-quito/"
+  - "https://es.wikipedia.org/wiki/Parque_La_Carolina"
+unmodelled: []
+notes: |
+  A small house in Parque La Carolina where some 100 living snakes, lizards, turtles, frogs and toads of about 40 species of Ecuador can be
+  seen behind glass; codes beside them play a commentary in Spanish or English. It belongs to the Gustavo Orcés foundation, which also takes
+  in animals seized from smugglers.
+  Jean-Marc Touzet began it in his own home. It was in rented houses until 1996 and from 1997 to 2000, the second among the bars of La
+  Mariscal, and has been in this one, lent by the city, since 2002. The house is called "the House of Water", since the quarter's drinking
+  water was given out from it.

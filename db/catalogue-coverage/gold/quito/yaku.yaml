@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yaku
+statements:
+  name: Yaku Parque Museo del Agua
+  alias: [Yaku Water Museum, Yaku Water Museum Park, Museo del Agua, Yaku]
+  shape: point
+  location: {value: {lat: -0.21752, lon: -78.51894}, source: "https://visitquito.ec/travel/culture/yaku-parque-mueso-del-agua/"}
+  address: "El Placer Oe11-271, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  founded: {from: "2005-12-06", source: "https://www.eluniverso.com/2005/12/07/0001/12/8639C732A02C4B24982F8A4F7EED440B.html", note: "opened in the evening, by a newspaper of the next day"}
+  construction:
+    - {until: "1913", source: "https://www.eluniverso.com/2005/12/07/0001/12/8639C732A02C4B24982F8A4F7EED440B.html", note: "the city's water tanks"}
+    - {until: "2005", source: "https://www.eluniverso.com/2005/12/07/0001/12/8639C732A02C4B24982F8A4F7EED440B.html", note: "the museum's hall of metal and glass over the tanks, planned and built by the city's rescue fund for monuments, the Fonsal"}
+  stood: {from: "1913", source: "https://www.eluniverso.com/2005/12/07/0001/12/8639C732A02C4B24982F8A4F7EED440B.html", note: "the water works"}
+  use:
+    - {value: waterworks, from: "1913", source: "https://www.quitoinforma.gob.ec/2022/06/28/yaku-un-espacio-para-conocer-mas-sobre-el-agua/", until: '', note: "no page read tells when the tanks fell out of use"}
+    - {value: museum, from: "2005-12-06", source: "https://www.eluniverso.com/2005/12/07/0001/12/8639C732A02C4B24982F8A4F7EED440B.html"}
+  access: {value: open, source: "https://fundacionmuseosquito.gob.ec/yaku-parque-museo-del-agua/", note: "Tuesday to Friday 8:00 to 16:30 (last entry 15:30), weekends and holidays 9:00 to 17:30 (last entry 16:30), by the owner's page of December 2026; in July and August also in the week 9:00 to 17:30, by the tourist office's page, read in January 2027, which has the prices: 4 dollars (USD) for nationals, 5 for other Latin Americans, 8 for the rest, students and children of 3 to 11 half; under 3, seniors and people with disabilities free. The tourist office's list on its home page, changed on 24 December 2026, still has 3, 2 and 1 dollars, and Tuesday to Sunday 9:00 to 17:30"}
+  season_rule: {value: "Closed on Mondays", source: "https://fundacionmuseosquito.gob.ec/yaku-parque-museo-del-agua/"}
+  visible: something
+  website: {value: "https://fundacionmuseosquito.gob.ec/yaku-parque-museo-del-agua/", source: "https://fundacionmuseosquito.gob.ec/yaku-parque-museo-del-agua/"}
+  picture: "Yaku - Museo del Agua.jpg"
+kinds:
+  science-and-nature-museums: {}
+sources:
+  - "https://fundacionmuseosquito.gob.ec/yaku-parque-museo-del-agua/"
+  - "https://visitquito.ec/travel/culture/yaku-parque-mueso-del-agua/"
+  - "https://visitquito.ec/"
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://www.eluniverso.com/2005/12/07/0001/12/8639C732A02C4B24982F8A4F7EED440B.html"
+  - "https://www.quitoinforma.gob.ec/2022/06/28/yaku-un-espacio-para-conocer-mas-sobre-el-agua/"
+  - "https://www.primicias.ec/quito/fiestas-fundacion-museos-actividades-gratis-feriado-138502/"
+unmodelled: []
+notes: |
+  A museum of water to touch and play with, above the old town between El Tejar and Toctiuco: soap bubbles, the water cycle, sea life, a house
+  built to spare nature, and the story of how Quito got its drinking water. From outside one looks over the centre and the south of the city,
+  with El Panecillo. Yaku is Kichwa for water.
+  It stands on the tanks of El Placer, which gave the city its water from 1913. By tradition the Inca Atahualpa bathed here. The sculpture at
+  the door, "Do not forget to turn off the tap", is by Larissa Marangoni.
+  On foot one comes up by a lift from the end of Calle Bolívar; cars go in at Bolívar and Rocafuerte.
+  For its 21st birthday it announced music and plays from 4 to 7 December 2026.

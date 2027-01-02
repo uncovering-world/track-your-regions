@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-la-carolina
+ids: {wikidata: Q9055813}
+statements:
+  name: Parque La Carolina
+  alias: [La Carolina Park, La Carolina]
+  shape: area
+  outline: {osm: way/31133611}
+  location: {lat: -0.18106, lon: -78.48422}
+  address: "Avenida de los Shyris y Avenida Naciones Unidas, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  stood: {note: "the city has owned the ground since 1939 and began to lay out the park in 1976; no page read dates an opening"}
+  construction:
+    - {from: "1976", source: "https://es.wikipedia.org/wiki/Parque_La_Carolina", note: "laid out as a park, with the ground of the race course that had run until 1974; no page read gives an end"}
+    - {until: "2011", source: "https://es.wikipedia.org/wiki/Parque_La_Carolina", note: "the promenade along Avenida Naciones Unidas"}
+    - {until: "2015-07-11", source: "https://es.wikipedia.org/wiki/Parque_La_Carolina", note: "the promenade Bulevar Rumipamba"}
+  access: {value: open, source: "https://www.primicias.ec/quito/feriado-parques-presupuesto-gratis-turismo-1mayo-121376/", note: "free; the car park 0.50 dollars (USD) an hour, by a newspaper of 27 April 2026. Daily 5:00 to 19:00, by a newspaper of August 2026; day and night, by the tourist office's page of the same month"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/La_Carolina_Park"
+  picture: "Parque La Carolina 01 - Quito.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.wikidata.org/wiki/Q9055813"
+  - "https://en.wikipedia.org/wiki/La_Carolina_Park"
+  - "https://es.wikipedia.org/wiki/Parque_La_Carolina"
+  - "https://visitquito.ec/route-of-the-best-parks-in-quito/"
+  - "https://www.primicias.ec/quito/feriado-parques-presupuesto-gratis-turismo-1mayo-121376/"
+  - "https://www.expreso.ec/quito/feriado-quito-parques-metropolitanos-opcion-salir-caminar-disfrutar-aire-libre-291897.html"
+unmodelled: []
+notes: |
+  The park of the business quarter in the north of the city, 64 hectares by the Spanish article, 67 by the English. People come at weekends
+  for football, volleyball and basketball on its 42 courts, for running and cycling, and to row or pedal a boat on the pond in the south,
+  which was made larger in 1999 and renewed in 2016. The Jardín Botánico and the Vivarium are in it and have files of their own; so are a
+  natural history museum and an old DC-6 aeroplane fitted out for children.
+  The Inca Huayna Cápac is said to have had two lakes made here for hunting birds; they had dried up by the 19th century. It was then the
+  farm La Carolina. By the Spanish article its heiress María Augusta Urrutia gave most of it to the city in 1939; the English one writes that
+  it was expropriated.
+  A great concrete cross by the architects Santiago Cornejo and Arturo Guerrero marks the place where Pope John Paul II said Mass in 1985;
+  no page read says when it was built. By the pond hangs a Peace Bell, given by the Rotary club on 17 December 1999 and cast from coins
+  and medals of 103 countries.
