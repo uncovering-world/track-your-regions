@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: intinan
+ids: {wikidata: Q21869596}
+statements:
+  name: Intiñán Museum
+  alias: [Museo de Sitio Intiñán, Museo Solar Intiñán, Museo Solar Inti Ñan, Intiñan Solar Museum]
+  shape: area
+  outline: {osm: way/62352893}
+  location: {lat: -0.00071, lon: -78.45441}
+  address: "200 m from the Mitad del Mundo roundabout, on the road to Calacalí, San Antonio de Pichincha"
+  placed_in: Ecuador > Pichincha > San Antonio
+  founded: {from: "1989", source: "https://es.wikipedia.org/wiki/Museo_de_sitio_Intiñán"}
+  stood: {from: "1989", source: "https://es.wikipedia.org/wiki/Museo_de_sitio_Intiñán", note: "laid out round a pair of old huts, whose own years no page read gives"}
+  construction: {until: "1989", source: "https://es.wikipedia.org/wiki/Museo_de_sitio_Intiñán"}
+  use: {value: museum, from: "1989", source: "https://es.wikipedia.org/wiki/Museo_de_sitio_Intiñán"}
+  access: {value: open, source: "https://visitquito.ec/travel/culture/museo-de-sitio-intinan/", note: "daily 9:30 to 17:00; adults 5 dollars (USD), children, students and seniors 2.50, by the tourist office's page read in January 2027, while the list on its home page, changed on 24 December 2026, has 4 and 2; people with disabilities 2.50 too, by a newspaper of 17 October 2025. A bilingual guide is in the price and the round takes 30 to 60 minutes, by the same newspaper"}
+  visible: something
+  website: {value: "https://www.museointinan.com.ec/", source: "https://visitquito.ec/travel/culture/museo-de-sitio-intinan/", note: "not opened: the address did not answer in January 2027"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Museo_de_sitio_Intiñán"
+  picture: {value: "Mitad del Mundo GPS equator.JPG", note: "the basin for the trick with the water, by the museum's line, in 2010"}
+kinds:
+  science-and-nature-museums: {}
+  history-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q21869596"
+  - "https://es.wikipedia.org/wiki/Museo_de_sitio_Intiñán"
+  - "https://en.wikipedia.org/wiki/Ciudad_Mitad_del_Mundo"
+  - "https://es.wikipedia.org/wiki/Ciudad_Mitad_del_Mundo"
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://visitquito.ec/travel/culture/museo-de-sitio-intinan/"
+  - "https://visitquito.ec/"
+  - "https://www.expreso.ec/quito/museo-intinan-en-quito-el-lugar-donde-puedes-equilibrar-un-huevo-en-la-mitad-del-mundo-261120.html"
+unmodelled: []
+notes: |
+  A private open-air museum beside the Ciudad Mitad del Mundo, whose name is Kichwa for "path of the sun". A guide leads round huts of the
+  peoples of Ecuador, totem poles and a hut about cacao; two weavers of the Salasaca show cloth made on a pedal loom, and Waorani women
+  what they make of plant fibre.
+  Among its best known parts is a show on a painted line: water that turns one way or the other down a drain, an egg balanced on a nail, for which
+  there is a certificate, and arms that go weak. These are tricks, not proofs. The English article explains that the turning of the Earth
+  does not act on so little water, and that an egg stands as well anywhere else; the Spanish one heads them "non-scientific demonstrations".
+  The museum says that its line is latitude 0° 0' 0", and the Spanish article on the Ciudad Mitad del Mundo follows it. The English one
+  says that modern measurements suggest it is not. The point on its own article lies south of the equator too, some 80 m by its latitude,
+  against some 240 m for the monument; no page read has measured the painted line itself.
+  Two pages of these two years differ about animals: the tourist office says pets are not allowed, the museum's guide in the newspaper of
+  October 2025 that they are. All of the round can be done in a wheelchair, by the same guide.

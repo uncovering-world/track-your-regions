@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-itchimbia
+ids: {wikidata: Q6094307}
+statements:
+  name: Parque Itchimbía
+  alias: [Itchimbía Park, Parque del Itchimbía]
+  shape: area
+  outline: {osm: way/327057802}
+  location: {lat: -0.22296, lon: -78.50002}
+  address: "José María Aguirre, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  stood: {note: "laid out from 1997 on; its glass hall opened on 31 July 2004, and no page read dates the park's own opening"}
+  access: {value: open, source: "https://www.expreso.ec/quito/feriado-quito-parques-metropolitanos-opcion-salir-caminar-disfrutar-aire-libre-291897.html", note: "daily 5:00 to 19:00, by a newspaper of August 2026; 5:30 to 18:00 by the tourist office's page of the same month"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Itchimbía"
+  picture: {value: "Parque Itchimbia, Quito - Equador - panoramio (7).jpg", note: "the lawns on the hill and the view, in 2015"}
+kinds:
+  parks-and-gardens: {type: park}
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6094307"
+  - "https://en.wikipedia.org/wiki/Itchimbía"
+  - "https://de.wikipedia.org/wiki/Itchimbía"
+  - "https://es.wikipedia.org/wiki/Centro_cultural_Itchimbía"
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://visitquito.ec/route-of-the-best-parks-in-quito/"
+  - "https://visitquito.ec/travel/culture/centro-cultural-itchimbia/"
+  - "https://www.expreso.ec/quito/feriado-quito-parques-metropolitanos-opcion-salir-caminar-disfrutar-aire-libre-291897.html"
+unmodelled: []
+notes: |
+  The park on the top of a hill of 2,910 m east of the old town, 54 hectares of lawn, native plants and paths. From it one looks down on the
+  old town, out over the north of the city and, on a clear day, to Cayambe. The Centro Cultural Itchimbía, a hall of iron and glass, stands
+  in it and has a file of its own.
+  The hill was a place of worship before the Spaniards. In the 1920s Jacinto Jijón y Caamaño found a grave here with a mask of gold, and
+  offerings came to light in 1997 when the ground was made ready for the park. To clear it the city bought out some owners and removed a
+  small squatter settlement.
+  Open-air concerts are held before the hall, the yearly Quito Fest since 2005.
+  The Wikidata item is that of the hill, which gives a whole city parish its name; the park has none of its own.

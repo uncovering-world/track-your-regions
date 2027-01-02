@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-museo-guayasamin
+statements:
+  name: Casa Museo Guayasamín
+  alias: [Museo Fundación Guayasamín, Museo Casa-Taller Guayasamín, Museo Guayasamín]
+  shape: point
+  location: {value: {lat: -0.19059, lon: -78.46908}, source: "https://es.wikivoyage.org/wiki/Quito", note: "one point for the house and the chapel beside it"}
+  address: "Mariano Calvache E18-94 y Lorenzo Chávez, Bellavista, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  founded: {from: "2012-11-29", source: "https://www.eltelegrafo.com.ec/noticias/cultura/1/la-casa-del-pintor-oswaldo-guayasamin-se-convierte-en-museo-y-desde-hoy-se-abre-al-publico", note: "the day it was to open to the public, by a newspaper of that day"}
+  stood: {from: "1979", source: "https://www.expreso.ec/actualidad/guayasamin-obra-termina-19889.html"}
+  construction: {from: "1976", until: "1979", source: "https://www.expreso.ec/actualidad/guayasamin-obra-termina-19889.html"}
+  use:
+    - {value: residence, from: "1979", until: "1999", source: "https://www.expreso.ec/actualidad/guayasamin-obra-termina-19889.html", note: "the painter's home and studio until his death"}
+    - {value: museum, from: "2012-11-29", source: "https://www.eltelegrafo.com.ec/noticias/cultura/1/la-casa-del-pintor-oswaldo-guayasamin-se-convierte-en-museo-y-desde-hoy-se-abre-al-publico"}
+  access: {value: open, source: "https://visitquito.ec/travel/culture/capilla-del-hombre-y-casa-museo-guayasamin/", note: "with the ticket of the Capilla del Hombre: daily 10:00 to 17:00, adults 8 dollars (USD), children of 4 to 10 1.50, students, seniors and people with disabilities 4, and on Sundays half of each for Ecuadorians, by the tourist office's page of September 2025 and its home page of 24 December 2026. English Wikivoyage of August 2026 has 10 dollars, and Monday to Friday 9:30 to 13:00"}
+  visible: something
+  website: {value: "https://guayasamin.org.ec/", source: "https://es.wikipedia.org/wiki/La_Capilla_del_Hombre", note: "the foundation's site; the article names its page on the chapel. Not opened: its certificate failed in January 2027"}
+  commemorates: {value: Q555200, source: "https://www.expreso.ec/actualidad/guayasamin-obra-termina-19889.html"}
+  picture: {rule: "the house or a room of it, with the painter's studio or collections", note: "no picture of it was found on Commons in January 2027, save a portrait of a visitor before some pictures"}
+kinds:
+  art-museums: {}
+  historic-houses: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://es.wikipedia.org/wiki/La_Capilla_del_Hombre"
+  - "https://en.wikipedia.org/wiki/La_Capilla_del_Hombre"
+  - "https://it.wikipedia.org/wiki/La_Capilla_del_Hombre"
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://es.wikivoyage.org/wiki/Quito"
+  - "https://visitquito.ec/travel/culture/capilla-del-hombre-y-casa-museo-guayasamin/"
+  - "https://visitquito.ec/"
+  - "https://www.expreso.ec/actualidad/guayasamin-obra-termina-19889.html"
+  - "https://www.elcomercio.com/tendencias/legado-guayasamin-espacios-intimos-intercultural"
+  - "https://www.eltelegrafo.com.ec/noticias/cultura/1/la-casa-del-pintor-oswaldo-guayasamin-se-convierte-en-museo-y-desde-hoy-se-abre-al-publico"
+  - "https://www.quitoinforma.gob.ec/2024/07/10/municipio-de-quito-y-fundacion-guayasamin-suscriben-acuerdo-de-cooperacion-para-fomentar-la-cultura/"
+unmodelled:
+  - {fact: "Oswaldo Guayasamín lived and painted in the Casa Museo Guayasamín from 1979 until he died on 10 March 1999, and his ashes are buried beside it", class: person-tie, missing: "a tie of a person to a place with its sort, the dwelling and the burial, and its years"}
+notes: |
+  The house of the painter Oswaldo Guayasamín on the hill of Guangüiltagua, kept much as he left it: the studio with his brushes, the
+  bedroom with his clothes, a hall with a black piano, and what he collected, from figures of before the Spaniards to colonial saints and the
+  painters of his own day. The Capilla del Hombre stands before it, and one ticket opens both.
+  It opened as a museum only after 13 years of lawsuits among his heirs, since he had left no will. He died in Baltimore, in the United
+  States. His ashes were buried in a clay pot under a tree he called the Tree of Life, between the house and the chapel.
+  The pages differ about its size, 2,000 square metres or 2,500, and about how long he lived here: his last twenty years by the Italian
+  article, thirty by a newspaper of May 2019, which yet has the house built from 1976 to 1979.

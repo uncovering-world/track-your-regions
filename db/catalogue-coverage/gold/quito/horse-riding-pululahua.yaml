@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: horse-riding-pululahua
+statements:
+  name: Horse riding in the Pululahua crater
+  alias: [Cabalgata en el Pululahua]
+  shape: none
+  is_class: true
+  placed_in: Ecuador > Pichincha > Quito
+  held_at: {value: pululahua, source: "https://en.wikivoyage.org/wiki/Pululahua_Geobotanical_Reserve", note: "on the trails of the crater"}
+  picture: {value: "P Pululahua 1101 (22) (17198684549).jpg", note: "a rider and his horses in Pululahua, in January 2011"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://visitquito.ec/"
+  - "https://en.wikivoyage.org/wiki/Pululahua_Geobotanical_Reserve"
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://es.wikivoyage.org/wiki/Quito"
+  - "https://www.expreso.ec/quito/vida-secreta-crater-pululahua-200421.html"
+unmodelled: []
+notes: |
+  Rides through the farmed floor of the crater and up into the cloud forest, for beginners and for practised riders. Wikivoyage counts
+  riding, with walking and mountain biking, among the most popular things to do here, and a newspaper of 19 May 2024 does the same.
+  English Wikivoyage names the Green Horse Ranch, whose owner fetches riders from Quito, a drive of about 45 minutes. The address it gives
+  for the ranch had passed to a seller of domain names by January 2027.
+  The tourist office's list of 24 December 2026 names riding among the things to do in the reserve, with no stable, hours or price.

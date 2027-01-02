@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-foch
+statements:
+  name: Plaza Foch
+  alias: [Plaza El Quinde, Plaza del Quinde]
+  shape: area
+  location: {value: {lat: -0.2029, lon: -78.49105}, source: "https://www.openstreetmap.org/way/30446542"}
+  outline: {osm: way/30446542}
+  address: "Mariscal Foch y Reina Victoria, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: la-mariscal, source: "https://visitquito.ec/barrio-la-mariscal-sucre-art-history-and-culture-in-quito/"}
+  access: open
+  visible: something
+  picture: {value: "Plaza-foch.jpg", note: "the square at dawn in November 2014"}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://es.wikipedia.org/wiki/Mariscal_Sucre_(parroquia)"
+  - "https://es.wikivoyage.org/wiki/Quito"
+  - "https://commons.wikimedia.org/wiki/File:Plaza-foch.jpg"
+  - "https://visitquito.ec/barrio-la-mariscal-sucre-art-history-and-culture-in-quito/"
+  - "https://visitquito.ec/quito-at-night-another-city-other-lights/"
+  - "https://www.quitoinforma.gob.ec/2025/10/28/tres-planes-para-recorrer-la-mariscal-ritmo-leyendas-y-animas/"
+  - "https://www.expreso.ec/actualidad/mariscal-abandonada-no-zona-diversion-quitena-244423.html"
+  - "https://www.expreso.ec/quito/quito-libadores-flayeros-complican-reactivacion-mariscal-283224.html"
+  - "https://www.primicias.ec/quito/municipio-plan-recuperacion-lamariscal-discotecas-bares-seguridad-abandono-plaza-foch-116846/"
+  - "https://www.openstreetmap.org/way/30446542"
+unmodelled: []
+notes: |
+  The small square at the crossing of Mariscal Foch and Reina Victoria, long the centre of Quito's night life, with a fountain and the big
+  letters "Foch, yeah!". The city calls it Plaza El Quinde, "better known as Plaza Foch" by a newspaper of 27 February 2026.
+  The tourist office still sends people here for bars, cafés and restaurants. A newspaper of 31 May 2025 found it half dead: a hotel
+  boarded up, bars for sale, one café left of the old ones; before the pandemic it had drawn some 30,000 people on a Friday, by those who
+  did business there. In May 2026 another report had restaurants open again, one of them in a house left empty for ten years.
+  For its safety at night and the city's plan for the quarter see the file of La Mariscal.
+  No page read gives its coordinates.

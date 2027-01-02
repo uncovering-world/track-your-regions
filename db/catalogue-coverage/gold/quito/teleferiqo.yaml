@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: teleferiqo
+ids: {wikidata: Q2401537}
+statements:
+  name: TelefériQo
+  alias: [Quito Cable Car, TelefériQo Cruz Loma, Teleférico de Quito]
+  shape: line
+  line: {osm: way/63058456}
+  location: {value: {lat: -0.19226, lon: -78.51953}, source: "https://de.wikipedia.org/wiki/TelefériQo", note: "the lower station"}
+  address: "Fulgencio Araujo y Avenida Occidental, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: pichincha, source: "https://en.wikipedia.org/wiki/TelefériQo", note: "up the east side of the volcano"}
+  length_km: {value: 2.5, source: "https://teleferico.com.ec/nosotros/", note: "the distance of the ride, by the owner; the German and English articles have 2.237 km, the first as the length along the slope"}
+  construction: {until: "2005-05-24", source: "https://de.wikipedia.org/wiki/TelefériQo"}
+  maker: {value: Poma, role: builder, source: "https://de.wikipedia.org/wiki/TelefériQo"}
+  stood: {from: "2005-05-24", source: "https://teleferico.com.ec/nosotros/", note: "the day it was opened; the English article has July 2005"}
+  use: {value: cable car, from: "2005-05-24", source: "https://teleferico.com.ec/nosotros/"}
+  access: {value: open, source: "https://teleferico.com.ec/horarios-y-tarifas/", note: "every day of the year: Monday to Thursday 10:00 to 18:00, Friday 8:00 to 18:00, Saturday and Sunday 8:00 to 19:00; last ticket 17:00, at weekends 17:30. With an Ecuadorian identity card 5.25 dollars (USD), under 18 3.25, seniors and people with disabilities 2.50; without one 9, 7 and 6.50; children from 18 months on. A bicycle 5.25 for one ride, 9 for the day; animals taller than 30 cm 5; parking 2.50 (the owner's pages, that of prices of October 2026, read in January 2027, and the tourist office's for the days). The list on the tourist office's home page, changed on 24 December 2026, has other prices, 4.99 and 8.50 for adults, and Friday to Monday 8:00 to 20:00. In rain and thunder it stops"}
+  visible: something
+  website: {value: "https://teleferico.com.ec/", source: "https://teleferico.com.ec/"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/TelefériQo"
+  picture: "Gondolas of the TeleferiQo in Quito, Ecuador.jpg"
+kinds:
+  iconic-transport: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2401537"
+  - "https://en.wikipedia.org/wiki/TelefériQo"
+  - "https://es.wikipedia.org/wiki/TelefériQo"
+  - "https://de.wikipedia.org/wiki/TelefériQo"
+  - "https://teleferico.com.ec/"
+  - "https://teleferico.com.ec/nosotros/"
+  - "https://teleferico.com.ec/horarios-y-tarifas/"
+  - "https://teleferico.com.ec/como-llegar/"
+  - "https://visitquito.ec/travel/culture/teleferico-quito/"
+  - "https://visitquito.ec/"
+  - "https://www.expreso.ec/quito/teleferico-de-quito-suspendio-temporalmente-operaciones-por-tormenta-electrica-280789.html"
+  - "https://www.eluniverso.com/comunidad/quito/quito-ecuador-teleferico-de-quito-que-paso-con-el-teleferico-de-quito-como-esta-el-teleferico-de-quito-a-sus-21-anos-cuantos-anos-tiene-el-teleferico-de-quito-predios-de-quito-quito-en-sus-aires-como-se-vive-el-teleferico-de-quito-cuanto-cuesta-subir-al-telferico-de-quito-donde-queda-el-teleferico-de-quito-nota/"
+unmodelled: []
+notes: |
+  Cabins for six that climb in some 18 minutes from the western edge of the city, 3,117 m above the sea, to Cruz Loma on the side of
+  Pichincha, 3,947 m by the owner, 3,945 by the English and German articles. What is at the top, and the walk on to Rucu Pichincha, is
+  told in the file of Cruz Loma.
+  The company stops the cabins and clears them when rain is heavy or there is thunder, and those who are up must wait: on 6 April 2026, in
+  the Easter holidays, it stood still from 14:00 and visitors spoke of more than four hours in the cold above.
+  In July 2023 an electrical fault left 75 people stranded, 27 of them in hanging cabins, and firemen brought them down; the company then
+  spent more than 250,000 dollars on brakes, wiring, cameras and the 18 cabins (a newspaper of 16 November 2026).
+  A free shuttle runs every 15 minutes from Avenida Occidental to the lower station, where the amusement park VulQano Park is.
+  A foundation paid by firms and citizens had it built on the city's land; the city is to own it after 25 years (German article). The
+  owner counts 360,000 visitors a year.

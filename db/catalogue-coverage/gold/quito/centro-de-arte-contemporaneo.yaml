@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centro-de-arte-contemporaneo
+statements:
+  name: Centro de Arte Contemporáneo de Quito
+  alias: [Centro de Arte Contemporáneo, CAC, Antiguo Hospital Militar, Contemporary Art Center]
+  shape: point
+  location: {value: {lat: -0.21136, lon: -78.50693}, source: "https://visitquito.ec/travel/culture/centro-de-arte-contemporaneo-de-quito/"}
+  address: "Montevideo y Luis Dávila, San Juan, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  founded: {from: "2011", source: "https://fundacionmuseosquito.gob.ec/centro-de-arte-contemporaneo/"}
+  construction: {from: "1900", until: "1913", source: "https://www.quitoinforma.gob.ec/2025/05/18/se-encuentra-por-concluir-la-intervencion-en-el-ala-norte-del-centro-de-arte-contemporaneo/"}
+  stood: {from: "1903", source: "https://www.quitoinforma.gob.ec/2020/08/06/recorrido-historico-virtual-por-el-edificio-del-centro-de-arte-contemporaneo/", note: "the year the first patients came; it was built on until 1913"}
+  use:
+    - {value: sanatorium, from: "1903", until: "1922", source: "https://www.quitoinforma.gob.ec/2020/08/06/recorrido-historico-virtual-por-el-edificio-del-centro-de-arte-contemporaneo/", note: "the end is the year it became a barracks"}
+    - {value: barracks, from: "1922", source: "https://www.quitoinforma.gob.ec/2020/08/06/recorrido-historico-virtual-por-el-edificio-del-centro-de-arte-contemporaneo/", until: '', note: "the page writes that this use did not last, and gives no end"}
+    - {value: military hospital, from: "1937", until: "1979", source: "https://www.quitoinforma.gob.ec/2020/08/06/recorrido-historico-virtual-por-el-edificio-del-centro-de-arte-contemporaneo/", note: "the city's page of May 2025 has it from 1917"}
+    - {value: dwellings, until: '', source: "https://www.elcomercio.com/actualidad/quito/recorrido-historia-centro-arte-contemporaneo/", note: "of several families, after the hospital; no page read gives the years"}
+    - {value: museum, from: "2011", source: "https://fundacionmuseosquito.gob.ec/centro-de-arte-contemporaneo/"}
+  access: {value: open, source: "https://fundacionmuseosquito.gob.ec/centro-de-arte-contemporaneo/", note: "Wednesday to Sunday 10:00 to 17:30 (last entry 16:45), by the owner's page of December 2026; free, by the tourist office. The tourist office's list on its home page, changed on 24 December 2026, has Tuesday to Friday 10:30 to 17:30, Saturday and Sunday 9:00 to 17:30"}
+  season_rule: {value: "Closed on Mondays and Tuesdays", source: "https://fundacionmuseosquito.gob.ec/centro-de-arte-contemporaneo/"}
+  visible: something
+  website: {value: "https://fundacionmuseosquito.gob.ec/centro-de-arte-contemporaneo/", source: "https://fundacionmuseosquito.gob.ec/centro-de-arte-contemporaneo/"}
+  picture: {value: "Edificio del Centro de Arte Contemporáneo de Quito.jpg", note: "in 2011"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://fundacionmuseosquito.gob.ec/centro-de-arte-contemporaneo/"
+  - "https://visitquito.ec/travel/culture/centro-de-arte-contemporaneo-de-quito/"
+  - "https://visitquito.ec/"
+  - "https://www.quitoinforma.gob.ec/2020/08/06/recorrido-historico-virtual-por-el-edificio-del-centro-de-arte-contemporaneo/"
+  - "https://www.quitoinforma.gob.ec/2025/05/18/se-encuentra-por-concluir-la-intervencion-en-el-ala-norte-del-centro-de-arte-contemporaneo/"
+  - "https://www.expreso.ec/quito/vacaciones-quito-centro-arte-contemporaneo-ofrece-recorridos-exposiciones-vacacionales-287781.html"
+  - "https://www.elcomercio.com/actualidad/quito/recorrido-historia-centro-arte-contemporaneo/"
+unmodelled: []
+notes: |
+  The city's house for the art of today, in the old military hospital in the quarter of San Juan, above the old town: ten wards, five on each
+  side, round courtyards. It shows changing exhibitions, and guides tell the story of the building on free walks through it. In July 2026 its
+  halls and walks were free and open to families on holiday.
+  It was put up as the sanatorium Vicente Rocafuerte for people with tuberculosis. In 1932 it was the base of the followers of
+  President Neptalí Bonifaz in the War of the Four Days. When the hospital had left, poor families lived in it for years.
+  The city's rescue fund for monuments restored it from 2007 on, with its stone, brick and wall paintings. The five wards of the north side,
+  long shut and with fallen roofs, were under repair from the end of 2023 and nearly done in May 2025; no page read tells of their opening.

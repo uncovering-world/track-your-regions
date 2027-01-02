@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-metropolitano
+statements:
+  name: Parque Metropolitano Guangüiltagua
+  alias: [Parque Metropolitano de Quito, Guangüiltagua Metropolitan Park, Parque Metropolitano]
+  shape: area
+  outline: {osm: relation/7423719}
+  location: {value: {lat: -0.17655, lon: -78.45912}, source: "https://commons.wikimedia.org/wiki/File:Asaderos_en_el_Parque_Metropolitano_de_Quito_-_panoramio.jpg", note: "where the picture of the barbecue places was taken"}
+  placed_in: Ecuador > Pichincha > Quito
+  stood: {from: "1990", source: "https://www.quitoinforma.gob.ec/2022/09/05/el-parque-metropolitano-guanguiltagua-es-clave-en-la-reduccion-de-emisiones-contra-el-cambio-climatico/", note: "the year the park was settled, by the city: an order set its bounds and the land was bought or taken; no page read dates an opening"}
+  access: {value: open, source: "https://www.primicias.ec/quito/feriado-parques-presupuesto-gratis-turismo-1mayo-121376/", note: "daily 5:00 to 19:00, the car park free, by a newspaper of 27 April 2026; free, and 6:00 to 17:30, by the tourist office's page of August 2026 and its home page of 24 December 2026"}
+  visible: something
+  picture: "Asaderos en el Parque Metropolitano de Quito - panoramio.jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://commons.wikimedia.org/wiki/File:Asaderos_en_el_Parque_Metropolitano_de_Quito_-_panoramio.jpg"
+  - "https://visitquito.ec/route-of-the-best-parks-in-quito/"
+  - "https://visitquito.ec/"
+  - "https://www.primicias.ec/quito/feriado-parques-presupuesto-gratis-turismo-1mayo-121376/"
+  - "https://www.primicias.ec/quito/parque-metropolitano-guangueiltagua-quito-caminatas-108280/"
+  - "https://www.quitoinforma.gob.ec/2022/09/05/el-parque-metropolitano-guanguiltagua-es-clave-en-la-reduccion-de-emisiones-contra-el-cambio-climatico/"
+  - "https://www.elcomercio.com/actualidad/quito/vecinos-comuneros-disputan-parque-metropolitano-guanguiltagua/"
+  - "https://www.eltelegrafo.com.ec/noticias/quito/1/parques-metropolitano-quito-son-espacios-familia-paseo-ciudad"
+  - "https://www.expreso.ec/quito/feriado-quito-parques-metropolitanos-opcion-salir-caminar-disfrutar-aire-libre-291897.html"
+unmodelled: []
+notes: |
+  A wood on the eastern slopes of the city, in its north, 557 hectares by newspapers of 2025 and 2026, 570 by the city in
+  2022, more than 750 by a newspaper of 2019. It has been a protected wood since 1989. People come
+  to walk, run, ride mountain bikes, camp and grill; sculptures stand among the trees. Marked rounds are the Gorrión, 8.4 km, and the
+  Carpintero, 6.8 km. Four lookouts face east over Cumbayá and Tumbaco, and on a clear morning one sees Cayambe, Antisana and Cotopaxi.
+  Groups go for guided walks in the dark on Wednesdays, at 3 dollars by a newspaper of October 2025; there are fireflies from June to August.
+  An Inca road crosses the park. Camping is still allowed, but since 2020 no ranger keeps watch over the tents.
+  The city bought or expropriated the land. A group that speaks for the old commune Tanda Pelileo claims 100 hectares of it and dug ditches
+  there in August 2022; the city holds that the commune was dissolved in 1979. How the quarrel ended no page read says.
+  It is not the Parque Metropolitano Sur, which lies on Avenida Simón Bolívar in the south of the city.

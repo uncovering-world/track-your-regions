@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: casa-de-la-cultura
+ids: {wikidata: Q386927}
+statements:
+  name: Casa de la Cultura Ecuatoriana
+  alias: [Casa de la Cultura Ecuatoriana Benjamín Carrión, Casa de las Culturas, House of Ecuadorian Culture]
+  shape: point
+  location: {lat: -0.21028, lon: -78.49528}
+  address: "Avenida 6 de Diciembre y Avenida Patria, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  founded: {from: "1944-08-09", source: "https://es.wikipedia.org/wiki/Casa_de_la_Cultura_Ecuatoriana", note: "by decree, out of an institute of 11 November 1943"}
+  stood: {from: "1948", source: "https://en.wikipedia.org/wiki/Itchimbía", note: "the older of its two houses, the Palacio Benjamín Carrión"}
+  construction:
+    - {from: "1946", until: "1948", source: "https://es.wikipedia.org/wiki/Casa_de_la_Cultura_Ecuatoriana", note: "the Palacio Benjamín Carrión; its completion by the English article on Itchimbía"}
+    - {until: "1992", source: "https://es.wikipedia.org/wiki/Museo_Nacional_del_Ecuador", note: "the round house of mirrors, the Edificio de los Espejos, designed in 1953: the money for its museum halls was found in 1975, the theatre was done in 1984 and the arena in 1992"}
+  maker:
+    - {value: Alfonso Calderón Moreno, role: architect, source: "https://es.wikipedia.org/wiki/Casa_de_la_Cultura_Ecuatoriana", note: "the Palacio Benjamín Carrión"}
+    - {value: René Denis Zaldumbide, role: architect, source: "https://es.wikipedia.org/wiki/Casa_de_la_Cultura_Ecuatoriana", note: "the Edificio de los Espejos"}
+  use: {value: cultural centre, from: "1948", source: "https://es.wikipedia.org/wiki/Casa_de_la_Cultura_Ecuatoriana"}
+  access: {value: open, source: "https://www.gob.ec/cce/tramites/acceso-colecciones-museos-cce", note: "its museums Tuesday to Saturday 9:00 to 16:30, by the state's page of public services, read in January 2027; visitors show an identity document and leave their bags. Free, by English Wikivoyage of October 2026"}
+  season_rule: {value: "Closed on Sundays and Mondays", source: "https://www.gob.ec/cce/tramites/acceso-colecciones-museos-cce"}
+  visible: something
+  website: {value: "https://casadelacultura.gob.ec/", source: "https://casadelacultura.gob.ec/postnoticias/la-cce-y-dmq-firman-convenio-para-reconstruir-el-edificio-de-los-espejos-y-el-palacio-benjamin-carrion/", note: "a page of that site; its front page was not read"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Casa_de_la_Cultura_Ecuatoriana"
+  picture: {value: "Casa de la Cultura Ecuatoriana 01.JPG", note: "the Edificio de los Espejos"}
+kinds:
+  art-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q386927"
+  - "https://en.wikipedia.org/wiki/Casa_de_la_Cultura_Ecuatoriana"
+  - "https://es.wikipedia.org/wiki/Casa_de_la_Cultura_Ecuatoriana"
+  - "https://es.wikipedia.org/wiki/Museo_Nacional_del_Ecuador"
+  - "https://en.wikipedia.org/wiki/Itchimbía"
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://casadelacultura.gob.ec/postnoticias/la-cce-y-dmq-firman-convenio-para-reconstruir-el-edificio-de-los-espejos-y-el-palacio-benjamin-carrion/"
+  - "https://www.gob.ec/cce/tramites/acceso-colecciones-museos-cce"
+  - "https://www.quitoinforma.gob.ec/2024/11/06/las-edificaciones-patrimoniales-de-la-cce-seran-recuperadas-por-el-instituto-metropolitano-de-patrimonio/"
+unmodelled: []
+notes: |
+  The seat of the national body for the arts, opposite Parque El Ejido: an older palace in the classical manner, and beside it a great round
+  house with a skin of mirror glass. Here are its museums of modern art and of musical instruments, a theatre for 2,000 people, an
+  arena for concerts, smaller stages, a film library and the national library. The national museum, run by the ministry of culture, is in the
+  same round house and has a file of its own.
+  The writer and politician Benjamín Carrión had the idea after the war lost to Peru in 1941: a small country should be great in culture.
+  The round house was meant for a conference of the American states in 1959, which was never held here, and politics left it unfinished for
+  decades.
+  In November 2024 the city and the house agreed to restore both buildings; no page read tells of work done since.
+  Its museum of colonial art is in another house, at Cuenca and Mejía in the old town.

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pululahua
+ids: {wikidata: [Q4746787, Q23886754]}
+statements:
+  name: Pululahua Geobotanical Reserve
+  alias: [Reserva Geobotánica Pululahua, Pululahua, Pululahua Crater]
+  shape: area
+  outline: {osm: way/977648509}
+  location: {lat: 0.03806, lon: -78.46306}
+  placed_in: Ecuador > Pichincha > Quito
+  founded: {from: "1966-01-28", source: "https://de.wikipedia.org/wiki/Reserva_Geobotánica_Pululahua", note: "as a national park; a geobotanical reserve since 17 February 1978. The text of the Spanish article has 8 January 1966, its infobox the 28th"}
+  closure: {until: "2026-08-20", source: "https://www.primicias.ec/sociedad/reserva-pululahua-quito-horarios-visitas-incendio-forestal-130746/", note: "for a forest fire that began on 12 August 2026; no page read gives the day the gates were shut"}
+  access: {value: open, source: "https://www.primicias.ec/sociedad/reserva-pululahua-quito-horarios-visitas-incendio-forestal-130746/", note: "since the reopening of 20 August 2026: the lookout Ventanillas 8:00 to 16:40, visits to the crater 8:00 to 15:30, the entrance at Moraspungo 8:30 to 16:15; open day and night, by the list on the tourist office's home page, changed on 24 December 2026. No page of 2025 or 2026 says what it costs; English Wikivoyage, undated, has 5 dollars (USD) for foreigners"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pululahua_Geobotanical_Reserve"
+  picture: "Camino a la Caldera del Pululahua.jpg"
+kinds:
+  national-parks-and-reserves: {}
+  natural-landmarks: {}
+sources:
+  - "https://visitquito.ec/"
+  - "https://www.wikidata.org/wiki/Q4746787"
+  - "https://www.wikidata.org/wiki/Q23886754"
+  - "https://en.wikipedia.org/wiki/Pululahua_Geobotanical_Reserve"
+  - "https://es.wikipedia.org/wiki/Reserva_geobotánica_Pululahua"
+  - "https://de.wikipedia.org/wiki/Reserva_Geobotánica_Pululahua"
+  - "https://en.wikivoyage.org/wiki/Pululahua_Geobotanical_Reserve"
+  - "https://www.primicias.ec/sociedad/reserva-pululahua-quito-horarios-visitas-incendio-forestal-130746/"
+  - "https://www.elcomercio.com/actualidad/ecuador/reserva-geobotanica-pululahua-reabre-sus-puertas-tras-control-de-incendio-forestal/"
+  - "https://www.expreso.ec/quito/vida-secreta-crater-pululahua-200421.html"
+unmodelled: []
+notes: |
+  The caldera of a volcano with fields, farms and some forty families on its floor, and cloud forest on the slopes to the north-west; it was the first national park of the country,
+  by English Wikivoyage. Most
+  visitors look down from the lookout on the rim; a path of 1.4 km goes 300 m down from there to the floor.
+  Three domes of lava stand in it: Pondoña, El Chivo and Pan de Azúcar. The last eruptions were 2,500 and 2,200 years ago by the Spanish
+  article, about 2,300 years ago by the German one. Cloud fills the crater in the afternoon.
+  The reserve covers 3,383 hectares, the figure of the press and of both articles' texts; the Spanish infobox has 3,441.7. Its bounds were
+  settled on 17 April 1985, and the land the farmers had been given was left to them. The estate belonged to the Dominicans from 1825 and
+  was taken from them in 1905; from the end of the 19th century lime was burnt here for the houses of Quito, and a dozen kilns remain.
+  The fire of August 2026 burnt some 450 hectares here and at Tanlahua. About 100,000 people a year came by a newspaper of 19 May 2024,
+  most at weekends, when some ten inns and restaurants are open.
+  The item and the English article are of the reserve; the second item is of the volcano it protects.

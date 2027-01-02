@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-la-alameda
+ids: {wikidata: Q6062294}
+statements:
+  name: Parque La Alameda
+  alias: [La Alameda, La Alameda Park, Chuquihuada]
+  shape: area
+  outline: {osm: way/24680928}
+  location: {lat: -0.2145, lon: -78.50254}
+  address: "Avenida Gran Colombia y Avenida 10 de Agosto, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  stood: {from: "1596", source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "set apart as a place of recreation by a decree of 8 March 1596, and begun at once"}
+  construction:
+    - {from: "1596-03-08", source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "begun after the decree of that day; no page read gives an end"}
+    - {from: "1785", until: "1790", source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "the walks round the pond, the first monuments and a low wall"}
+    - {from: "1877", source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "laid out anew as a garden at the wish of Marieta de Veintimilla; no page read gives an end"}
+    - {until: "19XX", source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "the spiral mound El Churo, at the beginning of the century; the English article has it from colonial times"}
+    - {from: "1911", until: "1913", source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "the monument to the French geodesic missions"}
+    - {until: "1922-11-04", source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "the monument to Dante Alighieri"}
+    - {until: "1923-05-17", source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "the monument to the lieutenant Francisco Suárez Veintimilla"}
+    - {from: "1929", until: "1935-07-24", source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "the monument to Simón Bolívar"}
+  maker:
+    - {value: Enrique Fusseau, role: builder, source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "the spiral mound El Churo, at the beginning of the 20th century"}
+    - {value: Paul Loiseau-Rousseau, role: artist, source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "the monument to the French geodesic missions"}
+    - {value: Luigi Casadio, role: artist, source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "the bust of Dante"}
+    - {value: Antonino Russo, role: architect, source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "the base of the bust of Dante"}
+    - {value: Nicolás Delgado, role: artist, source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "the monument to Suárez Veintimilla"}
+    - {value: Jacques Zwobada, role: artist, source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "the monument to Simón Bolívar, with René Letourneur"}
+    - {value: René Letourneur, role: artist, source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "the monument to Simón Bolívar, with Jacques Zwobada"}
+    - {value: Félix Bruneau, role: architect, source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "the monument to Simón Bolívar, with René Marouzeau and Luis Emilio Galey"}
+    - {value: René Marouzeau, role: architect, source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "the monument to Simón Bolívar"}
+    - {value: Luis Emilio Galey, role: architect, source: "https://es.wikipedia.org/wiki/Parque_La_Alameda", note: "the monument to Simón Bolívar"}
+  access: {value: open, source: "https://www.expreso.ec/quito/feriado-quito-parques-metropolitanos-opcion-salir-caminar-disfrutar-aire-libre-291897.html", note: "daily 5:00 to 19:00, by a newspaper of August 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/La_Alameda_Park,_Quito"
+  picture: "Parque La Alameda (panorámica).jpg"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.wikidata.org/wiki/Q6062294"
+  - "https://en.wikipedia.org/wiki/La_Alameda_Park,_Quito"
+  - "https://es.wikipedia.org/wiki/Parque_La_Alameda"
+  - "https://www.expreso.ec/quito/feriado-quito-parques-metropolitanos-opcion-salir-caminar-disfrutar-aire-libre-291897.html"
+  - "https://www.expreso.ec/quito/laguna-de-la-alameda-en-quito-estara-inhabilitada-cinco-semanas-274368.html"
+  - "https://www.eluniverso.com/noticias/ecuador/quito-ecuador-municipio-de-quito-alameda-abandono-de-la-alameda-en-quito-la-alameda-se-recupera-tras-20-anos-de-abandono-parque-la-alameda-renace-tras-20-anos-de-abandono-nota/"
+unmodelled: []
+notes: |
+  The oldest park of Quito, a triangle of some 6 hectares at the north end of the old town, with boats on a pond, old trees and many
+  monuments. The Observatorio Astronómico stands in its middle and has a file of its own. El Churo, "the snail", is a mound one climbs by a
+  spiral path; the houses round the park have since shut in its view.
+  Before the Spaniards the place was called Chuquihuada, point of a lance, perhaps for its shape. In 1546 Gonzalo Pizarro beat the viceroy
+  Blasco Núñez de Vela near by, and the horsemen of Sucre's army rested here after the battle of Pichincha in May 1822. Until the
+  observatory was begun in 1873 sheep were grazed in the park. The Jesuit Luis Sodiro had a botanic garden here from 1887, and some of its
+  trees are left. Of three twisted columns set up in 1790 one is left, the only ornament of colonial times in
+  the park. An old gate of three arches was pulled down for the monument to Bolívar.
+  The city finished a thorough repair of the park on 3 July 2026, with new lamps, plants and a new landing stage at the pond. The pond is
+  emptied for cleaning once a year, in 2026 from February to the middle of March.

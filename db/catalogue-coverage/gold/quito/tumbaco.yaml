@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tumbaco
+ids: {wikidata: Q20621686}
+statements:
+  name: Tumbaco
+  alias: [San Pedro del Valle de Tumbaco]
+  shape: area
+  outline: {osm: relation/2673304}
+  location: {lat: -0.21342, lon: -78.40078}
+  placed_in: Ecuador > Pichincha > Tumbaco
+  founded: {from: "1670", source: "https://www.expreso.ec/quito/origen-tumbaco-parroquia-quiere-independizarse-203652.html", note: "the year from which the town counts its age; on 8 December, by the Spanish article, which names it as the year of the church parish. The civil parish is of 1861"}
+  access: open
+  visible: something
+  website: {value: "https://tumbaco.gob.ec/", source: "https://de.wikipedia.org/wiki/Tumbaco", note: "not opened; the Italian article names the same address"}
+  wikipedia_url: "https://es.wikipedia.org/wiki/Tumbaco"
+  picture: {value: "View over the Pivo and Tumbaco Valley.jpg", note: "the valley from above in 2019; no good picture of the town was found"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q20621686"
+  - "https://es.wikipedia.org/wiki/Tumbaco"
+  - "https://de.wikipedia.org/wiki/Tumbaco"
+  - "https://it.wikipedia.org/wiki/Tumbaco"
+  - "https://www.expreso.ec/quito/origen-tumbaco-parroquia-quiere-independizarse-203652.html"
+  - "https://www.expreso.ec/quito/tumbaco-apuesta-por-turismo-con-identidad-275829.html"
+  - "https://www.expreso.ec/quito/feriado-quito-parques-metropolitanos-opcion-salir-caminar-disfrutar-aire-libre-291897.html"
+  - "https://www.primicias.ec/quito/feriado-parques-presupuesto-gratis-turismo-1mayo-121376/"
+  - "https://visitquito.ec/quito-at-night-another-city-other-lights/"
+  - "https://visitquito.ec/"
+unmodelled: []
+notes: |
+  A town in the valley east of Quito, at the foot of the old volcano Ilaló, 12 to 14 km from the city. It lies lower, at 2,355 m, and is
+  warmer and drier. Some 70,000 people live in the parish, by a newspaper of June 2024; 49,944 did in 2010.
+  Three churches stand on its central square: a Franciscan chapel of 1557, the old parish church of 1670 and the new one of 1979. One of them
+  is no longer consecrated; the page does not say which.
+  El Chaquiñán, a path for walkers and cyclists on the bed of the old railway, leads from Cumbayá through Tumbaco towards Puembo; it is open
+  from 5:00 to 19:00 and free, by a newspaper of 27 April 2026, and from 6:00 to 18:00 by the tourist office's list of 24 December 2026. Past the town the river Chiche has cut a deep gorge.
+  The place was a halt between the mountains and the Amazon lands long before the Spaniards. The oldest finds in
+  the area are 9,000 to 10,000 years old, by the Spanish article.
+  A citizens' group has asked since 2018 for a canton of its own, apart from Quito. The Wikidata item and the figures are those of the whole
+  parish.

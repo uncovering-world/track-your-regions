@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: observatorio-astronomico
+ids: {wikidata: Q2581892}
+statements:
+  name: Observatorio Astronómico de Quito
+  alias: [Quito Astronomical Observatory, Quito Observatory, Museo del Observatorio Astronómico de Quito]
+  shape: point
+  location: {lat: -0.21494, lon: -78.50258}
+  address: "Avenida Gran Colombia y Avenida 10 de Agosto, Parque La Alameda, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: parque-la-alameda, source: "https://es.wikipedia.org/wiki/Observatorio_Astronómico_de_Quito"}
+  founded: {from: "1873", source: "https://es.wikipedia.org/wiki/Observatorio_Astronómico_de_Quito", note: "by President Gabriel García Moreno; the English article on the park has 1864"}
+  construction: {from: "1873", until: "1878", source: "https://en.wikipedia.org/wiki/Quito_Astronomical_Observatory", note: "the Spanish article on the park has it built from 1873 to 1875"}
+  stood: {from: "1878", source: "https://en.wikipedia.org/wiki/Quito_Astronomical_Observatory"}
+  maker: {value: Juan Bautista Menten, role: designer, source: "https://en.wikipedia.org/wiki/Quito_Astronomical_Observatory", note: "its first director, who planned it after the observatory of Bonn"}
+  use:
+    - {value: observatory, from: "1878", source: "https://en.wikipedia.org/wiki/Quito_Astronomical_Observatory", note: "the year the house was finished; the institution is of 1873"}
+    - {value: museum, from: "2011-06-24", source: "https://oaq.epn.edu.ec/index.php/noticias-2021/394-10-aniversario-del-museo-astronomico", note: "beside its work as an observatory"}
+  access: {value: open, source: "https://oaq.epn.edu.ec/museo/index.php/horario-y-tarifas", note: "the museum Monday to Friday 9:00 to 13:00 and 14:00 to 17:00; 2 dollars (USD), students, children of 8 to 12, seniors and people with disabilities 1, children under 8 free, by the owner's page, which bears no day and was read in January 2027. Evenings at the telescope Tuesday to Thursday 19:00 to 21:00 from June to August, 3 dollars, reduced 1.50, with booking. The tourist office's list on its home page, changed on 24 December 2026, has the museum open on Saturday too, 9:00 to 14:00"}
+  season_rule: {value: "Closed on Saturdays and Sundays", source: "https://oaq.epn.edu.ec/museo/index.php/horario-y-tarifas"}
+  visible: something
+  website: {value: "https://oaq.epn.edu.ec/museo/index.php", source: "https://oaq.epn.edu.ec/museo/index.php"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Quito_Astronomical_Observatory"
+  picture: "Quito Observatory.JPG"
+kinds:
+  observatories-and-planetariums: {}
+  science-and-nature-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2581892"
+  - "https://en.wikipedia.org/wiki/Quito_Astronomical_Observatory"
+  - "https://es.wikipedia.org/wiki/Observatorio_Astronómico_de_Quito"
+  - "https://de.wikipedia.org/wiki/Observatorio_Astronómico_de_Quito"
+  - "https://fr.wikipedia.org/wiki/Observatoire_astronomique_de_Quito"
+  - "https://es.wikipedia.org/wiki/Parque_La_Alameda"
+  - "https://en.wikipedia.org/wiki/La_Alameda_Park,_Quito"
+  - "https://oaq.epn.edu.ec/museo/index.php"
+  - "https://oaq.epn.edu.ec/museo/index.php/horario-y-tarifas"
+  - "https://oaq.epn.edu.ec/museo/index.php/servicios/observaciones-nocturnas"
+  - "https://oaq.epn.edu.ec/index.php/noticias-2021/394-10-aniversario-del-museo-astronomico"
+  - "https://visitquito.ec/travel/culture/museo-del-observatorio-astronomico-de-quito/"
+  - "https://visitquito.ec/"
+  - "https://www.expreso.ec/quito/descubre-el-observatorio-astronomico-de-quito-un-viaje-al-universo-desde-la-alameda-253496.html"
+unmodelled: []
+notes: |
+  A small observatory with round towers among the trees of Parque La Alameda, one of the oldest of South America and the only one in
+  Ecuador. In the main tower stands the great telescope by Merz of Munich, of 1875, made for a place on the equator and set on a solid
+  pillar 15 m high; it still works, and the dome over it is turned by hand. Eight rooms show instruments of the 19th and 20th centuries, among
+  them a circle made by Repsold of Hamburg in 1879 and, in the cellar, the first seismographs of the country.
+  García Moreno wanted it among the best of the continent, and sheep still grazed round it then. The second French mission to measure the
+  Earth worked here at the beginning of the 20th century. It has belonged to the national polytechnic school since 1963, and the building was
+  restored in 2009. Late in the 19th century its clock gave the hour for the gun that was fired at noon from El Panecillo.
+  The station La Alameda of the metro is a few steps away.

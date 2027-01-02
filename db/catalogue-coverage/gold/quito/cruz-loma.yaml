@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cruz-loma
+statements:
+  name: Cruz Loma
+  shape: area
+  location: {value: {lat: -0.18605, lon: -78.53744}, source: "https://commons.wikimedia.org/wiki/File:Top_station_of_the_TeleferiQo_in_Quito,_Ecuador.jpg", note: "where the picture of the upper station was taken"}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: pichincha, source: "https://es.wikipedia.org/wiki/Volcán_Pichincha", note: "one of the summits of the massif"}
+  access: {value: open, source: "https://teleferico.com.ec/horarios-y-tarifas/", note: "by the cable car, in its hours and with its ticket, 9 dollars (USD), or 5.25 with an Ecuadorian identity card, by the owner's page of October 2026; the last cabin down leaves at 18:00 Monday to Friday and at 19:00 at weekends"}
+  visible: something
+  picture: {value: "Top station of the TeleferiQo in Quito, Ecuador.jpg", note: "the upper station, with Rucu Pichincha behind, in June 2017"}
+kinds:
+  viewpoints: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Volcán_Pichincha"
+  - "https://es.wikipedia.org/wiki/TelefériQo"
+  - "https://en.wikipedia.org/wiki/TelefériQo"
+  - "https://de.wikipedia.org/wiki/TelefériQo"
+  - "https://es.wikipedia.org/wiki/Ciudad_Mitad_del_Mundo"
+  - "https://teleferico.com.ec/"
+  - "https://teleferico.com.ec/nosotros/"
+  - "https://teleferico.com.ec/horarios-y-tarifas/"
+  - "https://visitquito.ec/rucu-pichincha-the-guardian-mountain-of-quito/"
+  - "https://visitquito.ec/travel/experience/volcan-rucu-pichincha/"
+  - "https://commons.wikimedia.org/wiki/File:Top_station_of_the_TeleferiQo_in_Quito,_Ecuador.jpg"
+unmodelled: []
+notes: |
+  The hill where the cable car ends, in the high grassland on the side of Pichincha, with lookouts over the whole length of Quito. On a
+  clear day Cayambe, Antisana, Cotopaxi and other volcanoes are in sight; it is often in cloud, above all in the afternoon, and 4 to 12 °C.
+  The owner gives 3,947 m; the Spanish article and the tourist office have 4,100.
+  There are a café, shops, a small church, the Ermita de La Dolorosa, a swing and a foot bridge for photographs, horses to ride and a
+  downhill track for bicycles.
+  A path of 4 km, by the cable car's own page, leads from here to the foot of Rucu Pichincha. To the top, about 4,696 m, and back it is 8
+  to 10 km, 3 to 4 hours up and about as long down; the last stretch is sand and a climb over rocks. The tourist office (page of 17 August
+  2026) says to start between 7:00 and 9:00, although the cabins do not run before 8:00 and from Monday to Thursday not before 10:00. It
+  warns of altitude sickness, of fog that comes down fast and of thunder, tells those who do not know the mountain to hire a guide, and
+  says to keep valuables out of sight: thefts on the path were common once, and it has become much safer since the middle of the 2010s.
+  The geodesic mission of the 18th century set up one of its marks on this hill, and villagers, uneasy about the strangers' work,
+  destroyed the piece of metal in it (Spanish article on the Ciudad Mitad del Mundo).

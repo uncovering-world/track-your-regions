@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: parque-el-ejido
+ids: {wikidata: Q16915453}
+statements:
+  name: Parque El Ejido
+  alias: [El Ejido, El Ejido Park, Parque de Mayo]
+  shape: area
+  outline: {osm: way/24679567}
+  location: {lat: -0.20916, lon: -78.49861}
+  address: "Avenida Patria y Avenida 6 de Diciembre, Quito"
+  placed_in: Ecuador > Pichincha > Quito
+  stood: {from: "1922", source: "https://es.wikipedia.org/wiki/Parque_El_Ejido", note: "opened as a park; the ground had been the town's common pasture since 25 January 1535"}
+  construction:
+    - {until: "1943", source: "https://es.wikipedia.org/wiki/Parque_El_Ejido", note: "the bust of Juan Montalvo"}
+    - {until: "1961", source: "https://es.wikipedia.org/wiki/Parque_El_Ejido", note: "the hyperbolic paraboloid by Avenida Tarqui"}
+    - {until: "1980", source: "https://es.wikipedia.org/wiki/Parque_El_Ejido", note: "the gate of La Circasiana, of 1925, set up here"}
+    - {until: "2002-05-31", source: "https://es.wikipedia.org/wiki/Parque_El_Ejido", note: "the monument to César Vallejo"}
+    - {until: "2002-09", source: "https://es.wikipedia.org/wiki/Parque_El_Ejido", note: "the bust of Jorge Carrera Andrade"}
+    - {until: "2014", source: "https://es.wikipedia.org/wiki/Parque_El_Ejido", note: "the group La Lucha Eterna, of 1922, set up here"}
+  maker:
+    - {value: Agustín Patiño, role: artist, source: "https://es.wikipedia.org/wiki/Parque_El_Ejido", note: "the hyperbolic paraboloid"}
+    - {value: Luis Mideros, role: artist, source: "https://es.wikipedia.org/wiki/Parque_El_Ejido", note: "the gate of La Circasiana and the bust of Juan Montalvo"}
+    - {value: Miguel Baca Rossi, role: artist, source: "https://es.wikipedia.org/wiki/Parque_El_Ejido", note: "the monument to César Vallejo"}
+    - {value: Jesús Cobo, role: artist, source: "https://es.wikipedia.org/wiki/Parque_El_Ejido", note: "the bust of Jorge Carrera Andrade"}
+    - {value: Émile Peynot, role: artist, source: "https://es.wikipedia.org/wiki/Parque_El_Ejido", note: "La Lucha Eterna"}
+  access: {value: open, source: "https://www.expreso.ec/quito/feriado-quito-parques-metropolitanos-opcion-salir-caminar-disfrutar-aire-libre-291897.html", note: "daily 5:00 to 19:00, by a newspaper of August 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Parque_El_Ejido"
+  picture: "Parque El Ejido Quito Ecuador.JPG"
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.wikidata.org/wiki/Q16915453"
+  - "https://en.wikipedia.org/wiki/Parque_El_Ejido"
+  - "https://es.wikipedia.org/wiki/Parque_El_Ejido"
+  - "https://visitquito.ec/route-of-the-best-parks-in-quito/"
+  - "https://www.expreso.ec/quito/feriado-quito-parques-metropolitanos-opcion-salir-caminar-disfrutar-aire-libre-291897.html"
+  - "https://www.quitoinforma.gob.ec/2026/04/23/aqui-jugaron-nuestros-padres-canchas-de-ecuavoley-del-parque-el-ejido-ya-estan-rehabilitadas/"
+unmodelled: []
+notes: |
+  A park of 13.3 hectares between the old town and La Mariscal, with curved walks, old trees and many statues. At the weekend painters and
+  craft sellers fill the walk along Avenida Patria, by the gate that came from the palace La Circasiana. In the north-west corner people play
+  ecuavoley, Ecuador's own kind of volleyball, and cocos, a game with heavy metal balls, for money; the three courts were rebuilt in April
+  2026. Food stalls have cooked traditional dishes here since the 1960s.
+  It was the common where the town's cattle grazed for four centuries, and where criminals were put to death. On 28 January 1912 a mob
+  dragged the bodies of the former president Eloy Alfaro and three of his followers here through the streets and burned them.
+  It opened for the hundredth anniversary of the battle of Pichincha, with the name Parque de Mayo; the old name outlived it.
+  In the national strikes of October 2019 and June 2022 it was the camp of the protesters.
