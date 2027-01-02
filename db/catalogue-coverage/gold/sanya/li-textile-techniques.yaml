@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: li-textile-techniques
+ids: {wikidata: Q3519373}
+statements:
+  name: Traditional Li textile techniques
+  alias: [Li brocade, "Traditional Li textile techniques: spinning, dyeing, weaving and embroidering", 黎族传统纺染织绣技艺, 黎锦]
+  shape: none
+  placed_in: {value: China > Hainan, source: "https://www.ihchina.cn/project_details/14285"}
+  held_at: [{value: binglanggu, source: "https://www.travelchinaguide.com/attraction/hainan/sanya/binglanggu.htm", note: "women weave before the visitors, and museums show the cloth"}, {value: sanya-romance-park, source: "http://www.hi.chinanews.com.cn/hnnew/2025-01-26/717629.html", note: "weaving is shown, and visitors may try it"}]
+  website: "https://www.ihchina.cn/project_details/14285"
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Textile_traditionnel_des_Li"
+  picture: {value: "Traditional weaveing of the Li Ethnic Group.jpg", note: "a woman at the loom that is stretched with the feet, in January 2016"}
+kinds:
+  intangible-heritage:
+    listed: {from: "2009", source: "https://www.hainan.gov.cn/hainan/5309/202412/349d2be1c30c465ebefa7d2b95edff80.shtml", note: "UNESCO's list of living heritage in need of urgent safeguarding; moved to the Representative List on 5 December 2024, the first time for an element of China"}
+sources:
+  - "https://www.ihchina.cn/project_details/14285"
+  - "https://www.hainan.gov.cn/hainan/5309/202412/349d2be1c30c465ebefa7d2b95edff80.shtml"
+  - "https://www.hainan.gov.cn/hainan/lsyg/200809/a0e07b2db1e04b97a553af3a8fa684c2.shtml"
+  - "https://fr.wikipedia.org/wiki/Textile_traditionnel_des_Li"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/binglanggu.htm"
+  - "http://www.hi.chinanews.com.cn/hnnew/2024-11-26/714982.html"
+  - "http://www.hi.chinanews.com.cn/hnnew/2025-01-26/717629.html"
+  - "https://www.wikidata.org/wiki/Q3519373"
+unmodelled:
+  - fact: "The Li have spun, dyed and woven for more than 3,000 years by Hainan's government"
+    class: first-date
+    missing: "when a craft began; construction is a building's period"
+  - fact: "The techniques are of the Li of all Hainan, and a traveller in Sanya hopes to see them there"
+    class: belongs-elsewhere
+    missing: "a craft of a wider region at home in a city: Hainan is placed, and nothing says that Sanya's visitor looks for it"
+  - fact: "The techniques were put on China's national list of living heritage in 2006, in its first part, for Baisha County"
+    class: product-label
+    missing: "a state's list of protected crafts, and when a craft was put on it"
+notes: |
+  The Li of Hainan, chiefly their women, spin cotton, hemp and other fibres, dye them with leaves, flowers, bark and roots, and weave and embroider them. A very old kind of loom is held at the
+  waist and stretched with the feet. Brocades have more than 160 patterns of people, animals, plants and shapes, which once told one Li group from another.
+  Two things stand out by the national list's page: the embroidery of Baisha, the same on both sides of the cloth, and the dragon quilt, dyed, woven and embroidered, which the island sent
+  to the court as tribute.
+  In 2009 fewer than 1,000 people knew the craft, most of them over seventy; in December 2024 more than 20,000 did.

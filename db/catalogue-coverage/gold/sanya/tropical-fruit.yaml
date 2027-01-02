@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tropical-fruit
+statements:
+  name: Tropical fruit of Hainan
+  alias: [Hainan tropical fruit, 热带水果]
+  shape: none
+  is_class: true
+  placed_in: {value: China > Hainan, source: "https://www.explorehainan.com/sitefiles/hnly_en/html/zxzx/recommend/17629.shtml"}
+  held_at: [{value: first-market, source: "https://www.travelchinaguide.com/cityguides/hainan/sanya/shopping.htm"}]
+  season_rule: {value: "All year, each fruit in its months: mango January to May, longan and banana March to July, jackfruit April to September, litchi and wax apple May to June, rambutan and pineapple June to August, star fruit May to December", source: "https://www.explorehainan.com/sitefiles/hnly_en/html/zxzx/recommend/17629.shtml"}
+  picture: {rule: "a stall of tropical fruit in Sanya or elsewhere in Hainan", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.explorehainan.com/sitefiles/hnly_en/html/zxzx/recommend/17629.shtml"
+  - "http://www.news.cn/english/2020-02/14/c_138783498.htm"
+  - "https://www.travelchinaguide.com/cityguides/hainan/sanya/shopping.htm"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+unmodelled:
+  - fact: "Fruit stalls all over Sanya sell it"
+    class: one-of-many-places
+    missing: "a food sold at an open set of places"
+  - fact: "The fruit grows all over Hainan, and a traveller in Sanya expects it"
+    class: belongs-elsewhere
+    missing: "a product of a wider region at home in a city: Hainan is placed, and nothing says that Sanya's visitor looks for it"
+notes: |
+  Mangoes, jackfruit, rambutans, wax apples, litchis, longans, star fruit, guavas, papayas and more, from markets and stalls in the street; pineapple and guava are cut up and come with
+  chilli salt.
+  Mango is Sanya's own crop: over 20,000 hectares, and by its mayor in February 2020 it is on sale from February to June, four months earlier than mangoes of other provinces.
+  Wikivoyage's guide warns of false weights.

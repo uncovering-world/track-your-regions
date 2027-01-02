@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: cdf-mall
+ids: {wikidata: Q67933085}
+statements:
+  name: CDF Mall
+  alias: [cdf Sanya International Duty Free City, Sanya International Duty Free Shopping Complex, China Duty Free Sanya Mall, 三亚国际免税城]
+  shape: area
+  outline: {osm: way/1086121743}
+  location: {lat: 18.37372, lon: 109.74649}
+  placed_in: {value: China > Hainan > Sanya, source: "https://zh.wikipedia.org/wiki/三亚国际免税城"}
+  within: {value: haitang-bay, source: "https://zh.wikipedia.org/wiki/三亚国际免税城"}
+  founded: {from: "2009-09-01", source: "https://zh.wikipedia.org/wiki/三亚国际免税城", note: "the shop, then at Dadonghai"}
+  use: {value: duty-free mall, from: "2014-09-01", source: "https://zh.wikipedia.org/wiki/三亚国际免税城"}
+  stood: {from: "2014-09-01", source: "https://zh.wikipedia.org/wiki/三亚国际免税城", note: "the opening in Haitang Bay"}
+  construction:
+    - {until: "2014", source: "https://cn.chinadaily.com.cn/a/202609/01/WS6a96783ae4b09a165c787463.html", note: "the first phase"}
+    - {until: "2020", source: "https://cn.chinadaily.com.cn/a/202609/01/WS6a96783ae4b09a165c787463.html", note: "the second phase, on the river island, came into use"}
+    - {until: "2023", source: "https://cn.chinadaily.com.cn/a/202609/01/WS6a96783ae4b09a165c787463.html", note: "the separate beauty hall"}
+  access: {value: open, source: "http://hain.chinadaily.com.cn/a/202602/24/WS699da667a310942cc49a05e9.html", note: "page of 24 February 2026: 9:30-22:30 over the Spring Festival. Wikivoyage, edited in December 2026, has 09:00-22:00. By Wikivoyage a buyer shows a plane ticket out of Hainan and a passport"}
+  visible: something
+  address: {value: "118 Haitang North Road, Haitang District", source: "https://en.wikivoyage.org/wiki/Sanya"}
+  website: {value: "https://www.cdfgsanya.com/", source: "https://www.wikidata.org/wiki/Q67933085", note: "not opened"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/三亚国际免税城"
+  picture: {value: "CDF Mall Phase I (20230328135840).jpg", note: "the first phase, on 28 March 2023"}
+kinds:
+  shopping-centres: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/三亚国际免税城"
+  - "https://cn.chinadaily.com.cn/a/202609/01/WS6a96783ae4b09a165c787463.html"
+  - "http://hain.chinadaily.com.cn/a/202602/24/WS699da667a310942cc49a05e9.html"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.wikidata.org/wiki/Q67933085"
+unmodelled: []
+notes: |
+  A duty-free mall of China Duty Free on Haitang Bay. When it opened it was the largest single duty-free shop in the world by the
+  firm's own piece in China Daily, which gives 120,000 square metres of building; the Chinese article gives more than 70,000 of shop floor. The firm's first shop in Sanya had opened at
+  Dadonghai on 1 September 2009 and moved here.
+  Travellers who leave the island may buy for up to 100,000 yuan free of duty, in 47 classes of goods. They take some goods along at once; others are handed over on leaving or sent home.
+  In 2025 it became a tourist sight of the grade 4A. A third phase, a shopping quarter by the beach called Taikoo Li, was
+  being built in September 2026: its first part was finished, and two hotels on the ground of the first phase had been topped out.

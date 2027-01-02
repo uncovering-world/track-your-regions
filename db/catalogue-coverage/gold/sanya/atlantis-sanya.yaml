@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: atlantis-sanya
+ids: {wikidata: Q97351905}
+statements:
+  name: Atlantis Sanya
+  alias: [三亚·亚特兰蒂斯, 三亚亚特兰蒂斯酒店]
+  shape: area
+  outline: {osm: way/524244689}
+  location: {lat: 18.35769, lon: 109.73876}
+  placed_in: {value: China > Hainan > Sanya, source: "https://en.wikipedia.org/wiki/Atlantis_Sanya"}
+  within: {value: haitang-bay, source: "https://en.wikipedia.org/wiki/Atlantis_Sanya"}
+  stood: {from: "2018-04-28", source: "https://en.wikipedia.org/wiki/Atlantis_Sanya", note: "the opening"}
+  construction: {from: "2014", until: "2018", source: "https://en.wikipedia.org/wiki/Atlantis_Sanya", note: "nearly four years of building"}
+  use: {value: "hotel with a water park and an aquarium", from: "2018-04-28", source: "https://en.wikipedia.org/wiki/Atlantis_Sanya"}
+  maker: {value: HOK, role: architect, source: "https://www.hok.com/news/2018-05/atlantis-sanya-resort-hotel-opens-on-hainan-island-china/", note: "the tower and its podium"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/hainan/atlantis-sanya.htm", note: "page of 8 August 2025: the water park 10:00-18:00 from Sunday to Thursday and until 20:00 on Friday and Saturday, 338 yuan (CNY), a child 258 yuan; the aquarium 10:00-18:00, 188 yuan, a child 148 yuan; both together 473 yuan, a child 365 yuan. The C Show is at 16:30 and 20:00, 516 yuan for two adults. A child is between 0.9 and 1.22 m, and under 0.9 m nothing is paid. Free for guests of the hotel. The aquarium had visitors in November 2026 by China News Service"}
+  visible: something
+  address: {value: "36 Haitang North Road, Haitang District", source: "https://zh.wikipedia.org/wiki/三亚亚特兰蒂斯酒店", note: "Wikivoyage has No. 8"}
+  website: {value: "https://www.atlantissanya.com/", source: "https://en.wikivoyage.org/wiki/Sanya", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Atlantis_Sanya"
+  picture: {value: "Entrance of Atlantis Aquaventure, Sanya (20230328135457).jpg", note: "the entrance of the water park, with the hotel's tower behind"}
+kinds:
+  zoos-and-aquariums: {}
+  theme-parks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Atlantis_Sanya"
+  - "https://zh.wikipedia.org/wiki/三亚亚特兰蒂斯酒店"
+  - "https://www.hok.com/news/2018-05/atlantis-sanya-resort-hotel-opens-on-hainan-island-china/"
+  - "https://www.travelchinaguide.com/attraction/hainan/atlantis-sanya.htm"
+  - "https://www.travelchinaguide.com/attraction/hainan/atlantis-sanya-water-park.htm"
+  - "https://www.news.cn/photo/20260522/0559143e2565460a86e61d0faf638521/c.html?page=2"
+  - "https://www.chinanews.com.cn/cj/2026/12-01/10740612.shtml"
+  - "https://www.thepaper.cn/newsDetail_forward_2962859"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.wikidata.org/wiki/Q97351905"
+unmodelled: []
+notes: |
+  A sea-themed resort on Haitang Bay, the third Atlantis in the world and the first in China: a hotel of 48 floors and 1,314 rooms, a water park and an aquarium, both open to visitors who do
+  not stay there. Fosun paid 11 billion yuan for it, and Kerzner International opened it.
+  The aquarium, the Lost Chambers, shows about 280 species and 86,000 animals by Xinhua in May 2026, in an open-air lagoon and thirty tanks. It keeps belugas and has them perform for the
+  visitors, and dolphins and sea lions at Dolphin Cay. The C Show, acrobatics over a water stage, was first given on the first day of the lunar year 2019.
+  The ground covers 540,000 square metres in the English article and 300,000 in the Chinese.

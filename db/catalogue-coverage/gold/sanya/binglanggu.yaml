@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: binglanggu
+statements:
+  name: Binglanggu Li and Miao Cultural Heritage Park
+  alias: [Binglanggu, Betelnut Valley, Betel Nut Valley, 槟榔谷, 槟榔谷黎苗文化旅游区]
+  shape: area
+  outline: {osm: way/523869920}
+  location: {value: {lat: 18.40169, lon: 109.66081}, source: "https://commons.wikimedia.org/wiki/File:Binglanggu_08.jpg", note: "the main gate, by the camera; Wikivoyage's point, 18.39883, 109.66525, lies 570 m to the southeast, off the other photographs too"}
+  placed_in: {value: China > Hainan > Baoting, source: "https://govt.chinadaily.com.cn/s/201812/19/WS64a2850d498ea274927c2860/binglanggu-li-and-miao-cultural-heritage-park.html", note: "Sandao town, at the border with Sanya"}
+  use: {value: folk culture park, from: "1998", source: "http://www.binglanggu.com/jqjj.php"}
+  stood: {from: "1998", source: "http://www.binglanggu.com/jqjj.php", note: "the year the park was created"}
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/hainan/sanya/binglanggu.htm", note: "page of 8 August 2025: 08:00-17:30; 96 yuan (CNY) from October to April and 80 yuan from May to September, as on the park's own page, which has no date; the zip line and the shuttle bus 35 yuan each"}
+  visible: something
+  address: {value: "Ganshiling Nature Reserve, Sandao, Baoting County", source: "http://www.binglanggu.com/jqjj.php", note: "the town by China Daily"}
+  website: "http://www.binglanggu.com/"
+  picture: {value: "Binglanggu 08.jpg", note: "the main gate, on 20 February 2022"}
+kinds:
+  theme-parks: {}
+sources:
+  - "http://www.binglanggu.com/jqjj.php"
+  - "http://www.binglanggu.com/jjblg.php"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/binglanggu.htm"
+  - "https://govt.chinadaily.com.cn/s/201812/19/WS64a2850d498ea274927c2860/binglanggu-li-and-miao-cultural-heritage-park.html"
+  - "https://www.hainan.gov.cn/hainan/zxxx/202607/dd9eee30115b4c54a7cc3c5a11f4d6a1.shtml"
+  - "https://en.wikivoyage.org/wiki/Baoting"
+  - "https://commons.wikimedia.org/wiki/File:Binglanggu_08.jpg"
+unmodelled: []
+notes: |
+  A park on the life of the Li and the Miao, in a valley of betel palms between wooded slopes, 28 km from the centre of Sanya and 26 km from Yalong Bay by its own page. It has seven
+  parts, among them Ganza, a Li village with boat-shaped houses and old granaries, a Miao village, and a village of living heritage with museums of the dragon quilt and of weaving.
+  Women weave brocade, make pottery and dye cloth before the visitors.
+  The show Areca Ancient Rhyme, 30 minutes long, has the firewood-chopping dance with bamboo poles, rice pounding and fire drilled from wood. The Li feast of the third day of the third
+  lunar month is held here.
+  In July 2015 it was given China's highest tourist grade, 5A, the first park of an ethnic culture to have it. China Daily gives about 333 hectares; the park's page has more than 5,000
+  mu planned. For the water festival of August 2026 a ticket of 50 yuan was announced.

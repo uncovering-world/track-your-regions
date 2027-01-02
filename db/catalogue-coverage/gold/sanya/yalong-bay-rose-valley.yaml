@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yalong-bay-rose-valley
+statements:
+  name: Yalong Bay International Rose Valley
+  alias: [Yalong Bay Rose Valley, 亚龙湾国际玫瑰谷]
+  shape: area
+  outline: {osm: way/531264078}
+  location: {value: {lat: 18.23914, lon: 109.60222}, source: "https://www.openstreetmap.org/way/531264078"}
+  placed_in: {value: China > Hainan > Sanya, source: "https://www.chinanews.com.cn/sh/2026/12-29/10756444.shtml"}
+  within: {value: yalong-bay, source: "https://www.chinanews.com.cn/sh/2026/12-29/10756444.shtml", note: "behind the bay, at the village of Bohou"}
+  stood: {from: "2009", source: "http://www.hi.chinanews.com.cn/hnnew/2024-11-26/714982.html", note: "the year the fields were laid out; no page read gives the year they opened to visitors"}
+  access: {value: open, source: "https://www.chinanews.com.cn/sh/2026/12-29/10756444.shtml", note: "page of 29 December 2026: over 1.5 million visitors a year. For 12 April to 2 May 2026 a ticket of 38 yuan (CNY) with the electric cart was announced. Wikivoyage of August 2020 has 60 yuan, 90 yuan with the cart, 08:30-18:00"}
+  visible: something
+  address: {value: "9 Bohou North Road, Jiyang District", source: "https://en.wikivoyage.org/wiki/Sanya"}
+  picture: {rule: "the rose fields of the Yalong Bay Rose Valley", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  parks-and-gardens: {}
+sources:
+  - "https://www.chinanews.com.cn/sh/2026/12-29/10756444.shtml"
+  - "http://www.hi.chinanews.com.cn/hnnew/2024-11-26/714982.html"
+  - "http://hain.chinadaily.com.cn/a/202604/11/WS69d9ee14a310942cc49a72aa.html"
+  - "http://hain.chinadaily.com.cn/a/202605/07/WS69fc7dada310942cc49ab234.html"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.openstreetmap.org/way/531264078"
+unmodelled: []
+notes: |
+  Fields of roses among coconut palms at Bohou, a Li village by Yalong Bay. Yang Ying and her firm had roses from cooler lands grow on trial in Sanya from 2006, and in 2009 rented more than
+  2,700 mu of salty ground here. Cut flowers came first, then the sight, then rose cakes, rose tea and creams, sold on the spot.
+  In 2026 a rose festival ran for 27 days, from 9 April to 5 May, with the first three days free; Li games and the bamboo dance are part of it.
+  Bohou itself has 76 guesthouses and a night market, and in December 2026 UN Tourism named it one of the year's best tourism villages.

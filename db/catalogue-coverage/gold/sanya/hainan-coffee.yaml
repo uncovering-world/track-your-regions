@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hainan-coffee
+statements:
+  name: Hainan coffee
+  alias: [海南咖啡, 歌碧欧]
+  shape: none
+  placed_in: {value: China > Hainan, source: "http://www.hi.chinanews.com.cn/hnnew/2025-08-27/727646.html", note: "grown at Wenchang, Fushan and Xinglong"}
+  picture: {value: "Xinglong Coffee Valley 25.jpg", note: "the entrance of a coffee garden at Xinglong, in August 2020"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "http://www.hi.chinanews.com.cn/hnnew/2025-08-27/727646.html"
+  - "https://www.hainan.gov.cn/hainan/mstc/202106/bd58513547fa4e3a93ccd6cb34df23d5.shtml"
+  - "https://www.chinanews.com.cn/hr/hr-zgqj/news/2009/06-09/1725596.shtml"
+  - "https://zh.wikipedia.org/wiki/兴隆咖啡"
+  - "https://zh.wikipedia.org/wiki/福山咖啡"
+  - "https://en.wikivoyage.org/wiki/Hainan"
+  - "https://en.wikivoyage.org/wiki/Wanning"
+unmodelled:
+  - fact: "The first coffee tree of Hainan was planted at Wenchang in 1898 by Kuang Shilian, who had come home from Southeast Asia; Qionghai's chronicle has the first large planting there in 1908"
+    class: first-date
+    missing: "when a drink was first made in a place; construction is a building's period"
+  - fact: "Xinglong coffee has been a protected geographical indication of China since 26 December 2007 and in the European Union since 1 March 2021; Fushan coffee has been one in China since 16 November 2009"
+    class: product-label
+    missing: "a protected name of a drink and when it was granted"
+  - fact: "Coffee houses all over Hainan serve it, more than 200 of them at Xinglong"
+    class: one-of-many-places
+    missing: "a drink served at an open set of places"
+  - fact: "Coffee is grown and drunk all over Hainan, and a traveller in Sanya expects it"
+    class: belongs-elsewhere
+    missing: "a drink of a wider region at home in a city: Hainan is placed, and nothing says that Sanya's visitor looks for it"
+notes: |
+  Coffee that Chinese from Southeast Asia brought home. Black with a little sugar it is called gebi'ou in Hainanese, and with milk or condensed milk gebinai; it belongs to the tables of the
+  laoba tea houses.
+  Three growing places have names of their own. Wenchang has liberica, a rare kind. Fushan in Chengmai got robusta from Sumatra in 1935 through Chen Xianzhang; Hainan's government site has 1933 and Java. Xinglong in Wanning, a farm for returned Chinese,
+  took its seedlings from Fushan from 1951, and its factory was the first for coffee in the People's Republic. In 1986 China's first line of instant coffee ran in Hainan.
+  A cup at the coffee garden of Xinglong costs from 25 yuan (CNY) by Wikivoyage.

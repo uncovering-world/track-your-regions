@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: laoba-tea
+statements:
+  name: Laoba tea
+  alias: [老爸茶, lǎobàchá]
+  shape: none
+  placed_in: {value: China > Hainan, source: "https://www.chinanews.com.cn/sh/2025/06-12/10430750.shtml"}
+  picture: {rule: "people at the tables of a laoba tea house in Hainan, with tea and small cakes", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  local-customs: {}
+sources:
+  - "https://www.chinanews.com.cn/sh/2025/06-12/10430750.shtml"
+  - "https://www.chinanews.com.cn/cj/2025/12-25/10540120.shtml"
+  - "https://www.hainan.gov.cn/hainan/mstc/202608/eea1144ec45f480ba44265da7193f0b8.shtml"
+  - "https://www.hainan.gov.cn/hainan/mstc/202106/bd58513547fa4e3a93ccd6cb34df23d5.shtml"
+  - "https://en.wikivoyage.org/wiki/Hainan"
+unmodelled:
+  - fact: "The custom in its present form began in the early 20th century, with the Western tea shops of Chinese who came home from overseas"
+    class: first-date
+    missing: "when a custom began; construction is a building's period"
+  - fact: "Tea houses in almost every street of Hainan serve it"
+    class: one-of-many-places
+    missing: "a custom kept at an open set of places, none of which has a file"
+  - fact: "Laoba tea is a custom of all Hainan, and of Haikou above all, which a traveller in Sanya looks for"
+    class: belongs-elsewhere
+    missing: "a custom of a wider region at home in a city: Hainan is placed, and nothing says that Sanya's visitor looks for it"
+notes: |
+  A long sitting over a cheap pot of tea or a coffee with small things to eat, in a plain tea house, mornings and afternoons. Laoba is Hainan's word for an elderly man, and it was they who sat there.
+  Those who came home from Southeast Asia opened tea shops in the arcaded streets of Haikou and other towns; the cakes and black tea of the West were joined by green tea and the island's
+  zhegu tea, by yibua, dumplings of sticky rice with coconut, and fried sesame balls.
+  On Hainan's provincial list of living heritage since 2024, in its sixth part.
+  The pages read tell of Haikou, not of a tea house in Sanya.

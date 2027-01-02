@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yalong-bay-tropical-paradise-forest-park
+statements:
+  name: Yalong Bay Tropical Paradise Forest Park
+  alias: [亚龙湾热带天堂森林公园, 亚龙湾热带天堂森林旅游区]
+  shape: area
+  outline: {osm: way/1469685542}
+  location: {value: {lat: 18.25738, lon: 109.64045}, source: "https://www.openstreetmap.org/way/1469685542"}
+  placed_in: {value: China > Hainan > Sanya, source: "https://govt.chinadaily.com.cn/s/201905/31/WS5cf47445498e079e68022286/yalong-bay-tropical-paradise-forest-park.html"}
+  within: {value: yalong-bay, source: "https://www.chinanews.com.cn/sh/2025/11-15/10515897.shtml", note: "the hills behind the bay"}
+  founded: {from: "2009", source: "https://www.chinanews.com.cn/sh/2025/11-15/10515897.shtml", note: "in operation since then, by its manager"}
+  access: {value: open, source: "http://www.hi.chinanews.com.cn/hnnew/2026-02-20/736794.html", note: "page of 20 February 2026: more than 12,000 visitors on the day before. By ticket; the last whole price read is China Daily's of 31 May 2019, 140 yuan (CNY) in the low season and 158 yuan in the high, 7:30-18:30. For 29 January to 4 February 2025 a family ticket for two adults and a child cost 698 yuan, 954 yuan as a rule, with the bus, the rope bridge and the glass walk"}
+  visible: something
+  address: {value: "Yalong Bay National Tourist Resort, Sanya", source: "https://govt.chinadaily.com.cn/s/201905/31/WS5cf47445498e079e68022286/yalong-bay-tropical-paradise-forest-park.html"}
+  website: {value: "http://park.ylwpark.com/en/", source: "https://govt.chinadaily.com.cn/s/201905/31/WS5cf47445498e079e68022286/yalong-bay-tropical-paradise-forest-park.html", note: "not opened"}
+  picture: {value: "Yalong Bay Park 05.jpg", note: "on 27 July 2020"}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.chinanews.com.cn/sh/2025/11-15/10515897.shtml"
+  - "http://www.hi.chinanews.com.cn/hnnew/2026-02-20/736794.html"
+  - "http://www.hi.chinanews.com.cn/hnnew/2025-01-26/717629.html"
+  - "https://govt.chinadaily.com.cn/s/201905/31/WS5cf47445498e079e68022286/yalong-bay-tropical-paradise-forest-park.html"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.openstreetmap.org/way/1469685542"
+unmodelled: []
+notes: |
+  Rainforest on the hills above Yalong Bay, seen from a sightseeing bus, paths and viewpoints over the sea. China Daily gives 1,506 hectares, more than 1,500 kinds of tropical plants and
+  over 190 of wild animals, and calls it Sanya's first forest park to the national standard. Orchids and a rare tree, the Hainan false rambutan, are being planted back into it.
+  A rope bridge, the Crossing Dragon Chain Bridge, became known through Feng Xiaogang's film If You Are the One II of 2010, which was shot here. A glass walk of over 400 m looks over the bay; a second one,
+  all of glass, was newly open in January 2025. Hotel rooms are spread over the slopes.

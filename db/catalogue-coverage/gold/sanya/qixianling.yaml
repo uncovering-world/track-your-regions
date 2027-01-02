@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: qixianling
+ids: {wikidata: Q97487117}
+statements:
+  name: Qixianling Hot Springs National Forest Park
+  alias: [Mount Qixian, Qixianling, Mount Qixian Hot Springs National Forest Park, 七仙岭, 七指岭, 七仙岭温泉国家森林公园]
+  shape: area
+  outline: {osm: way/1594820969}
+  location: {lat: 18.70167, lon: 109.69194}
+  placed_in: {value: China > Hainan > Baoting, source: "https://zh.wikipedia.org/wiki/七仙岭温泉国家森林公园"}
+  founded: {from: "1988-03", source: "https://zh.wikipedia.org/wiki/七仙岭温泉国家森林公园", note: "the national forest park"}
+  access: {value: open, source: "https://www.hainan.gov.cn/hainan/zxxx/202607/dd9eee30115b4c54a7cc3c5a11f4d6a1.shtml", note: "page of July 2026: adults at half price during the water festival of August 2026; on 6 September 2026 Xinhua announced day tours with a walk in its forest and a bathe in its springs. This year's price and hours are on no page read: Wikivoyage, as of January 2018, has 60 yuan (CNY) and 7:30-16:00"}
+  visible: something
+  address: {value: "1 Qixianling Hot Spring Tourist Zone, Baoting County", source: "https://zh.wikipedia.org/wiki/七仙岭温泉国家森林公园"}
+  wikipedia_url: "https://zh.wikipedia.org/wiki/七仙岭温泉国家森林公园"
+  picture: {value: "Baoting Li and Miao Autonomous County 1.jpg", note: "the row of peaks, on 5 September 2009"}
+kinds:
+  national-parks-and-reserves: {}
+  baths-and-spas: {}
+  natural-landmarks: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/七仙岭温泉国家森林公园"
+  - "https://www.hainan.gov.cn/hainan/zxxx/202607/dd9eee30115b4c54a7cc3c5a11f4d6a1.shtml"
+  - "https://www.hainan.gov.cn/hainan/5309/201701/d8351797f8f8408591a91679016f076a.shtml"
+  - "https://www.explorehainan.com/sitefiles/hnly_zh/html/meijing/changgui/24.shtml"
+  - "https://www.explorehainan.com/zh/changyou/holiday.shtml"
+  - "http://hq.news.cn/20260906/f60c808a79af470db78b7ed421a5a90d/c.html"
+  - "https://en.wikivoyage.org/wiki/Baoting"
+  - "https://www.wikidata.org/wiki/Q97487117"
+unmodelled: []
+notes: |
+  Seven granite peaks in a row above the rainforest of Baoting, 1,126 m at the highest, and hot springs at their foot. Stone steps climb through the forest, and iron chains help up the
+  cliff of the last stretch; the tourism site advises November to April, outside the rains. The park is 8 km from the county town and covers 2,200 hectares.
+  The Chinese article counts 47 springs, as hot as 93 °C; Hainan's tourism site has 95 °C. Hotels around the park use the water, and visitors bathe in the
+  natural springs by the stream too.
+  On the seventh day of the seventh lunar month people splash each other with its water for luck. The county has held this as a festival since 2000; in 2026 it fell on 19 August.
+  By the legend the peaks are seven fairies who came down to guard the land against the god of the wind.

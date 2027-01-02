@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: haichang-fantasy-town
+statements:
+  name: Sanya Haichang Fantasy Town
+  alias: [Haichang Fantasy Town, 三亚海昌梦幻海洋不夜城, 海昌不夜城]
+  shape: area
+  outline: {osm: way/1336786447}
+  location: {value: {lat: 18.31444, lon: 109.72223}, source: "https://www.openstreetmap.org/way/1336786447"}
+  placed_in: {value: China > Hainan > Sanya, source: "https://cn.chinadaily.com.cn/a/201901/23/WS5c47c6f6a31010568bdc6009.html"}
+  within: {value: haitang-bay, source: "https://www.thepaper.cn/newsDetail_forward_32548119"}
+  use: {value: entertainment quarter with rides, from: "2019-01-20", source: "https://cn.chinadaily.com.cn/a/201901/23/WS5c47c6f6a31010568bdc6009.html"}
+  stood: {from: "2019-01-20", source: "https://cn.chinadaily.com.cn/a/201901/23/WS5c47c6f6a31010568bdc6009.html", note: "the opening"}
+  closure: {until: "2022-04-29", source: "https://cn.chinadaily.com.cn/a/202204/29/WS626bb88aa3101c3ee7ad349d.html", note: "in the epidemic; the page gives only the day it opened again"}
+  access: {value: open, source: "https://www.thepaper.cn/newsDetail_forward_32548119", note: "page of 6 February 2026: a new night show for the Spring Festival. Entry is free and each ride is paid for; the last prices read are Wikivoyage's of August 2020, 98 yuan (CNY) for the big wheel and nothing for a child under 1.2 m, and China Daily's of August 2023, 40 yuan for the carousel or the pirate ship, 19.90 yuan that summer"}
+  visible: something
+  address: {value: "168 Hai'an Avenue, Haitang District", source: "https://en.wikivoyage.org/wiki/Sanya"}
+  picture: {value: "“三亚之眼”88米海上摩天轮 1 三亚海昌梦幻海洋不夜城.jpg", note: "the wheel over the water, on 27 April 2019"}
+kinds:
+  theme-parks: {}
+sources:
+  - "https://cn.chinadaily.com.cn/a/201901/23/WS5c47c6f6a31010568bdc6009.html"
+  - "https://cn.chinadaily.com.cn/a/202204/29/WS626bb88aa3101c3ee7ad349d.html"
+  - "https://cn.chinadaily.com.cn/a/202308/08/WS64d1c631a3109d7585e485a1.html"
+  - "https://www.thepaper.cn/newsDetail_forward_32548119"
+  - "https://www.thepaper.cn/newsDetail_forward_30017537"
+  - "https://www.thepaper.cn/newsDetail_forward_26358363"
+  - "http://www.hi.chinanews.com.cn/travel/content/2021-01-27/25914.html"
+  - "http://www.hi.chinanews.com.cn/hnnew/2025-01-26/717629.html"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.openstreetmap.org/way/1336786447"
+unmodelled: []
+notes: |
+  An open quarter of restaurants, shops and more than ten rides and shows by the sea, lively after dark: a wheel of 88 m called the Eye of Sanya, a roller coaster, a pirate ship, a theatre. In the evening
+  a parade of lit floats goes through the streets, and at the Spring Festival there have been fireworks and showers of molten iron.
+  Haichang, a firm that runs ocean parks, says that it is no theme park and has no aquarium of the usual kind. Dolphins and sea turtles are kept here by China Daily in 2022, and in 2019
+  sharks and turtles swam in a pool beside the diners.

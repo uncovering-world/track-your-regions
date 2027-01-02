@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dongshan-mutton
+statements:
+  name: Dongshan mutton
+  alias: [Dongshan goat, Dongshan lamb, 东山羊]
+  shape: none
+  placed_in: {value: China > Hainan > Wanning, source: "https://zh.wikipedia.org/wiki/东山岭", note: "named after the hill of Dongshan Ling"}
+  picture: {rule: "a dish of Dongshan goat, in white broth or braised with its skin", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.hainan.gov.cn/hainan/mstc/202001/529ba44255104c0a9237170cc49fd3c9.shtml"
+  - "https://www.thepaper.cn/newsDetail_forward_22153444"
+  - "https://www.chinanews.com.cn/hb/2011/10-09/3375191.shtml"
+  - "https://zh.wikipedia.org/wiki/东山岭"
+  - "https://en.wikipedia.org/wiki/Hainan_cuisine"
+  - "https://www.travelchinaguide.com/cityguides/hainan/haikou/dining.htm"
+unmodelled:
+  - fact: "The goats of Dongshan were sent to the court as tribute since the Song period"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "Dongshan goat is a dish of Wanning and of all Hainan that a traveller in Sanya expects"
+    class: belongs-elsewhere
+    missing: "a dish of a wider region at home in a city: placed in Wanning it is not listed in Sanya, and placing it in Sanya would claim it as Sanya's"
+  - fact: "Dongshan goat was entered as a geographical indication of farm products in 2018"
+    class: product-label
+    missing: "a protected name of a food and when it was granted"
+notes: |
+  Goat, though English menus call it mutton or lamb: the black goat of Hainan, grazed on the hill of Dongshan Ling, 184 m high, near the town of Wanning. It feeds on herbs, creepers and the
+  leaves that are drunk as zhegu tea, and pages agree that the meat has little of a goat's smell.
+  It is stewed in a white broth, braised with its skin on, cooked in coconut milk, or dipped in a hotpot. It is one of Hainan's four famous dishes and is served at weddings and feasts.

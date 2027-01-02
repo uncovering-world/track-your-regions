@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wenchang-chicken
+ids: {wikidata: Q11079928}
+statements:
+  name: Wenchang chicken
+  alias: [文昌鸡, 文昌雞, Wénchāng jī]
+  shape: none
+  placed_in: {value: China > Hainan > Wenchang, source: "https://en.wikipedia.org/wiki/Wenchang_chicken"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wenchang_chicken"
+  picture: {value: "Wenchang Chicken 1.JPG", note: "boiled whole, in Haikou in April 2010"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Wenchang_chicken"
+  - "https://zh.wikipedia.org/wiki/文昌雞"
+  - "https://en.wikipedia.org/wiki/Hainan_cuisine"
+  - "https://www.hainan.gov.cn/hainan/mstc/201406/b2a6b995f7da41908d0b8e81f351b0b7.shtml"
+  - "https://uk.trip.com/travel-guide/destination/sanya-61/"
+  - "https://www.travelchinaguide.com/cityguides/hainan/haikou/dining.htm"
+  - "https://www.wikidata.org/wiki/Q11079928"
+unmodelled:
+  - fact: "Wenchang chicken is first seen in the Qing period by the Chinese article; a story on Hainan's government site has an emperor of the Ming name it"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "Wenchang chicken is a dish of Wenchang and of all Hainan that a traveller in Sanya expects"
+    class: belongs-elsewhere
+    missing: "a dish of a wider region at home in a city: placed in Wenchang it is not listed in Sanya, and placing it in Sanya would claim it as Sanya's"
+  - fact: "Wenchang chicken has been a protected geographical indication of China since 2004"
+    class: product-label
+    missing: "a protected name of a food and when it was granted"
+notes: |
+  A small free-range hen of Wenchang, fattened in a cage at the end on peanut cake, coconut and rice, dipped whole in water just off the boil, cut up and eaten cool with ginger, garlic, salt
+  and lime. The Chinese article has it steamed instead. Rice cooked in its fat and broth goes with it. It is one of Hainan's four famous dishes; the others are Jiaji duck, Dongshan goat and Hele crab.
+  By the tale the breed comes from the village of Tianci at Tanniu, where the hens ate the fruit of the banyans. Emigrants from Hainan made Hainanese chicken rice of it in Southeast Asia.

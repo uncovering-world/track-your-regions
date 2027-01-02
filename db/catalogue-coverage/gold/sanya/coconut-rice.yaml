@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coconut-rice
+statements:
+  name: Coconut rice
+  alias: [Coconut boat, 椰子饭, 椰子船, 珍珠椰子船]
+  shape: none
+  placed_in: {value: China > Hainan, source: "https://www.hainan.gov.cn/hainan/mstc/201305/67b66aaa012e4c97a64989d53c530e9f.shtml", note: "Wenchang and other places"}
+  held_at: [{value: first-market, source: "https://www.travelchinaguide.com/cityguides/hainan/top-10-things-to-do-in-sanya.htm"}]
+  picture: {value: "Riz-coco des Li.jpg", note: "coconuts filled with sticky rice of three colours, a dish of the Li, in January 2018"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://www.hainan.gov.cn/hainan/mstc/201305/67b66aaa012e4c97a64989d53c530e9f.shtml"
+  - "http://www.hi.chinanews.com.cn/hnnew/2025-07-07/725136.html"
+  - "https://www.travelchinaguide.com/cityguides/hainan/top-10-things-to-do-in-sanya.htm"
+  - "https://uk.trip.com/travel-guide/destination/sanya-61/"
+unmodelled:
+  - fact: "Coconut rice is a dish of Hainan that a traveller in Sanya expects"
+    class: belongs-elsewhere
+    missing: "a dish of a wider region at home in a city: Hainan is placed, and nothing says that Sanya's visitor looks for it"
+notes: |
+  Sticky rice steamed inside a coconut. The husk and the shell are taken off, the white flesh is left whole with a lid cut in it, and rice, sugar and coconut milk go in. After three to four
+  hours over the fire it cools and is cut lengthwise into boats of rice on coconut flesh, which gives it its other name.
+  In Wenchang it is served to guests and stands for a wish for happiness.
+  Other lands cook rice in coconut milk; that is a different dish.

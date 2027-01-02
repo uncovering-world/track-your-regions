@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: yanoda
+ids: {wikidata: Q8048924}
+statements:
+  name: Yanoda Rainforest Cultural Tourism Zone
+  alias: [Yanoda, Yanoda Rainforest, 呀诺达, 呀诺达雨林文化旅游区]
+  shape: area
+  outline: {osm: way/693674788}
+  location: {lat: 18.45909, lon: 109.64447}
+  placed_in: {value: China > Hainan > Baoting, source: "https://en.wikipedia.org/wiki/Yanoda"}
+  founded: {from: "2008-02-02", source: "https://www.hainan.gov.cn/hainan/tshn/201305/b59baf4c64f240d89d69e68c2acdb20e.shtml", note: "the opening to visitors"}
+  access: {value: open, source: "http://www.yanoda.com/", note: "the park's own page on 2 January 2027: open that day 08:30-18:00. Tickets by TravelChinaGuide's page of 8 August 2025: 168 yuan (CNY) from October to April and 150 yuan from May to September, 60 yuan of it for the shuttle bus; free for children under 1.2 m"}
+  visible: something
+  address: {value: "Sandao, Baoting Li and Miao Autonomous County", source: "http://www.yanoda.com/"}
+  website: "http://www.yanoda.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Yanoda"
+  picture: "Yanoda.jpg"
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "http://www.yanoda.com/"
+  - "https://www.hainan.gov.cn/hainan/tshn/201305/b59baf4c64f240d89d69e68c2acdb20e.shtml"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/yanoda-rainforest.htm"
+  - "https://en.wikipedia.org/wiki/Yanoda"
+  - "https://es.wikipedia.org/wiki/Yanoda"
+  - "https://en.wikivoyage.org/wiki/Baoting"
+  - "https://www.wikidata.org/wiki/Q8048924"
+unmodelled: []
+notes: |
+  Rainforest 35 km from downtown Sanya, laid out for visitors with wooden paths. The zone covers 45 square kilometres of a protected forest of 123 by the English article. A shuttle bus goes
+  to its two valleys: Rainforest Valley, with banyans, orchids and a platform that looks to the sea, and Dream Valley, with waterfalls and a climb through the stream in straw sandals and
+  a helmet. A zip-line of 680 m costs 100 yuan more.
+  The name is one, two, three in the local speech, said there as a greeting. China gave it the grade 5A in 2012.
+  Wikivoyage's point, 18.463979, 109.645185, lies some 550 m north of Wikidata's.

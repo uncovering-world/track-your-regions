@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nantian-hot-spring
+statements:
+  name: Nantian Hot Spring
+  alias: [Pearl River Nantian Hot Spring, 南田温泉, 三亚南田温泉度假区, 珠江南田温泉度假区]
+  shape: area
+  placed_in: {value: China > Hainan > Sanya, source: "https://www.travelchinaguide.com/attraction/hainan/sanya/haitang-bay.htm"}
+  within: {value: haitang-bay, source: "https://www.travelchinaguide.com/attraction/hainan/sanya/haitang-bay.htm", note: "named among the highlights of the bay, in Haitang District"}
+  use: {value: thermal baths, source: "https://www.travelchinaguide.com/attraction/hainan/sanya/haitang-bay.htm", note: "no page read says since when"}
+  stood: true
+  access: {value: open, source: "https://www.travelchinaguide.com/attraction/hainan/sanya/haitang-bay.htm", note: "page of 8 August 2025: 08:30-22:00, 90 yuan (CNY), children between 1.1 and 1.4 m 45 yuan"}
+  visible: something
+  picture: {rule: "the pools of the Nantian hot springs in Haitang, Sanya", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  baths-and-spas: {}
+sources:
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/haitang-bay.htm"
+  - "https://www.explorehainan.com/zh/changyou/holiday.shtml"
+  - "https://www.chinahighlights.com/sanya/"
+unmodelled: []
+notes: |
+  Pools of hot mineral water among coconut palms in Haitang District, 20 km from Houhai. Hainan's tourism site has 34 pools in one place and 60 in
+  another, among them pools with herbs and under falling water; China Highlights
+  tells of pools with coconut milk, coffee, Chinese herbs and alcohol. There are massages too, and a pool for children.
+  The springs give 10,000 cubic metres a day at 57 °C on average. The state registered First Spring of China as their name in 1997.
+  The year the baths opened is on no page read.

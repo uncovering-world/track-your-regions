@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: qingbuliang
+ids: {wikidata: Q5101003}
+statements:
+  name: Qingbuliang
+  alias: [Ching bo leung, Qing bu liang, 清补凉, 清補涼]
+  shape: none
+  placed_in:
+    - {value: China > Hainan, source: "https://zh.wikipedia.org/wiki/清補涼", note: "cold, with coconut milk"}
+    - {value: China > Guangdong, source: "https://zh.wikipedia.org/wiki/清補涼", note: "more often a warm soup of herbs"}
+    - {value: China > Guangxi, source: "https://zh.wikipedia.org/wiki/清補涼"}
+    - {value: China > Hong Kong, source: "https://zh.wikipedia.org/wiki/清補涼"}
+    - {value: China > Macau, source: "https://zh.wikipedia.org/wiki/清補涼"}
+    - {value: Vietnam, source: "https://en.wikipedia.org/wiki/Ching_bo_leung", note: "as sâm bổ lượng, chiefly in Cholon"}
+    - {value: Malaysia, source: "https://en.wikipedia.org/wiki/Ching_bo_leung", note: "as cheng tng"}
+    - {value: Singapore, source: "https://en.wikipedia.org/wiki/Ching_bo_leung", note: "as cheng tng"}
+  held_at: [{value: first-market, source: "https://www.chinanews.com.cn/sh/2026/11-14/10732144.shtml", note: "at the night market"}]
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ching_bo_leung"
+  picture: {value: "Qingbuliang at a restaurant in Sanya (20230324201224).jpg", note: "in coconut milk, in Sanya in March 2023"}
+kinds:
+  regional-food: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Ching_bo_leung"
+  - "https://zh.wikipedia.org/wiki/清補涼"
+  - "https://fr.wikipedia.org/wiki/Ching_bo_leung"
+  - "https://es.wikipedia.org/wiki/Sâm_bổ_lượng"
+  - "https://en.wikipedia.org/wiki/Hainan_cuisine"
+  - "https://www.chinanews.com.cn/sh/2026/11-14/10732144.shtml"
+  - "https://commons.wikimedia.org/wiki/File:Qingbuliang_at_a_restaurant_in_Sanya_(20230324201224).jpg"
+  - "https://www.wikidata.org/wiki/Q5101003"
+unmodelled:
+  - fact: "The dessert in its present form took shape in the 20th century; the tale has the army doctors of the First Emperor boil the first one"
+    class: first-date
+    missing: "a dish's first recorded date; a dish has no field for when it was first made or named"
+  - fact: "Qingbuliang is a dessert of Hainan and its neighbours that a traveller in Sanya expects"
+    class: belongs-elsewhere
+    missing: "a dish of a wider region at home in a city: Hainan is placed, and nothing says that Sanya's visitor looks for it"
+  - fact: "Shops and stands all over Hainan serve it"
+    class: one-of-many-places
+    missing: "a dish served at an open set of places, of which held_at names only those with a file"
+notes: |
+  A cold sweet soup to be eaten with a spoon. Hainan's own way is in coconut milk or coconut water with ice: mung and red beans, taro, jelly, red dates, watermelon, mango, coconut flesh,
+  sometimes quail's eggs, macaroni or a scoop of ice cream. It is thought to come from the island's stalls of herb jelly.
+  Elsewhere it is made with pearl barley, dried longan, lotus seeds and seaweed in sugar water, or in Guangdong as a soup with lean pork. The name means clearing, nourishing and cooling.
+  A bowl in Sanya cost 15 yuan (CNY) in March 2023, by the picture's page.

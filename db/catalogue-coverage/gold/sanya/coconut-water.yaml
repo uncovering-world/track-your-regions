@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: coconut-water
+ids: {wikidata: Q633401}
+statements:
+  name: Coconut water
+  alias: [Coconut juice, 椰子水, 椰青水]
+  shape: none
+  placed_in:
+    - {value: China > Hainan, source: "https://en.wikivoyage.org/wiki/Lingshui", note: "from stalls with heaps of fresh coconuts"}
+    - {value: Philippines, source: "https://en.wikipedia.org/wiki/Coconut_water", note: "as buko juice"}
+    - {value: Sri Lanka, source: "https://de.wikipedia.org/wiki/Kokoswasser", note: "from the king coconut, thambili"}
+    - {value: Costa Rica, source: "https://es.wikipedia.org/wiki/Agua_de_coco", note: "as agua de pipa"}
+    - {value: Panama, source: "https://es.wikipedia.org/wiki/Agua_de_coco", note: "as agua de pipa"}
+    - {value: Peru, source: "https://es.wikipedia.org/wiki/Agua_de_coco", note: "as agua de pipa"}
+    - {value: Ecuador, source: "https://es.wikipedia.org/wiki/Agua_de_coco", note: "as agua de pipa"}
+    - {value: Trinidad and Tobago, source: "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine", note: "sold all over the country"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Coconut_water"
+  picture: {value: "Coconut Drink, Pangandaran.JPG", note: "a green coconut cut open for drinking, on Java"}
+kinds:
+  regional-drinks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Coconut_water"
+  - "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine"
+  - "https://de.wikipedia.org/wiki/Kokoswasser"
+  - "https://es.wikipedia.org/wiki/Agua_de_coco"
+  - "https://fr.wikipedia.org/wiki/Eau_de_coco"
+  - "https://ru.wikipedia.org/wiki/Кокосовая_вода"
+  - "https://zh.wikipedia.org/wiki/椰子水"
+  - "https://en.wikivoyage.org/wiki/Hainan"
+  - "https://en.wikivoyage.org/wiki/Lingshui"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.wikidata.org/wiki/Q633401"
+unmodelled:
+  - fact: "Coconut water is drunk in all tropical lands, and a traveller in Sanya expects it"
+    class: belongs-elsewhere
+    missing: "a drink of many lands at home in a city: Hainan is placed, and nothing says that Sanya's visitor looks for it"
+  - fact: "Stalls in every street of the island sell fresh coconuts to drink"
+    class: one-of-many-places
+    missing: "a drink sold at an open set of places"
+notes: |
+  The clear liquid of a young coconut, drunk from the fruit, which the seller cuts open. It is not coconut milk, which is pressed from the flesh of a ripe one. Hainan is
+  known throughout China for its coconuts; Wikivoyage's guide to Sanya tells its reader to try the red ones.
+  The same guide, undated, has 8 to 10 yuan (CNY) for a coconut in town and some 15 yuan on the beach.
