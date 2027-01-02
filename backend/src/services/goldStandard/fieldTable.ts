@@ -56,6 +56,8 @@ export interface Domain {
   readonly unnamedEnd?: true;
   /** a statement may say that its value is only probable: `attributed: true` (ADR-0320) */
   readonly attributable?: true;
+  /** a work may name a place here: a museum's cast, the work it is one of several casts of (ADR-0145) */
+  readonly placeToo?: true;
 }
 
 export interface FieldLine {
@@ -356,7 +358,7 @@ export const GOLD_FIELDS: Readonly<Record<string, FieldLine>> = {
     live: 'treasures.treasure_type: a Wikidata class\'s label',
   },
   copy_of: {
-    datatype: 'work', scope: 'any', many: false, timed: false, domain: { roles: [null,'version'] },
+    datatype: 'work', scope: 'any', many: false, timed: false, domain: { roles: [null,'version'], placeToo: true },
     goldClass: 'strict', model: 'stores', gold: 'shape', version: 1,
     live: null,
   },

@@ -162,14 +162,14 @@ function relationsOf(subject: GoldSubject, registry: GoldRegistry): [string, str
   });
 }
 
-/** Every relation's target exists, and is a place where the field takes a place and a work where it takes a work. */
+/** Every relation's target exists, and is a place where the field takes a place and a work where it takes a work, or a place too. */
 function checkReferences(subjects: Map<string, GoldSubject>, registry: GoldRegistry, problems: string[]): void {
   for (const subject of subjects.values()) {
     for (const [name, reference] of relationsOf(subject, registry)) {
       const sort = registry.fields[name]?.datatype;
       const target = subjects.get(resolve(reference, subject.city));
       if (!target) problems.push(`${subject.file}: ${name} names ${reference}, which no gold file is`);
-      else if (target.data.subject !== sort) problems.push(`${subject.file}: ${name} names ${reference}, a ${target.data.subject}, where a ${sort} stands`);
+      else if (target.data.subject !== sort && !(target.data.subject === 'place' && registry.fields[name]?.domain?.placeToo)) problems.push(`${subject.file}: ${name} names ${reference}, a ${target.data.subject}, where a ${sort} stands`);
       else if (target.key === subject.key) problems.push(`${subject.file}: ${name} names the subject itself`);
     }
   }

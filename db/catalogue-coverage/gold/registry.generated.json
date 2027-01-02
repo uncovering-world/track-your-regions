@@ -850,7 +850,8 @@
         "roles": [
           null,
           "version"
-        ]
+        ],
+        "placeToo": true
       },
       "goldClass": "strict",
       "model": "stores",
