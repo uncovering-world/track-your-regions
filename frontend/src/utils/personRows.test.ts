@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import type { Experience } from '../api/experiences';
-import { groupByPerson, peopleOfKind, type PlacesByPerson } from './personRows';
+import { groupByPerson, peopleOfKind, peopleOfSeveralPlaces, type PlacesByPerson } from './personRows';
 
 type Life = NonNullable<Experience['marked_lives']>[number];
 const FAMOUS = 11;
@@ -109,5 +109,20 @@ describe('Famous people\'s places by the person', () => {
     expect(peopleOfKind([SAEULENGASSE])?.people).toHaveLength(1);
     expect(peopleOfKind([{ ...SAEULENGASSE, kind_id: 6 }])).toBeNull();
     expect(peopleOfKind([])).toBeNull();
+  });
+});
+
+describe('whose places the map can show together', () => {
+  const [mary, james] = [life('Q131412', 'Mary, Queen of Scots', ['lived']), life('Q79972', 'James VI and I', ['born'])];
+
+  it('is everybody with more than one, a shared place being each of theirs', () => {
+    const people = peopleOfSeveralPlaces([
+      place(1, 'Edinburgh Castle', [james, mary]), place(2, 'Stirling Castle', [mary]), place(3, 'A museum', undefined),
+    ]);
+    expect([...people]).toEqual([['Q131412', { name: 'Mary, Queen of Scots', placeIds: new Set([1, 2]) }]]);
+  });
+
+  it('counts a place once, though two of its records are of the same person', () => {
+    expect(peopleOfSeveralPlaces([place(1, 'Edinburgh Castle', [mary, mary])]).size).toBe(0);
   });
 });

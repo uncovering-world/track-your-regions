@@ -82,7 +82,7 @@ describe('the order the map mounts its sources in', () => {
   it('puts the extent first, so every pin and badge paints over it', () => {
     const { sources } = draw();
     expect(sources[0]).toBe('exp-extent');
-    expect(sources).toEqual(['exp-extent', 'exp-ground', 'exp-heat', 'exp-markers', 'exp-turning', 'exp-highlight', 'exp-hover']);
+    expect(sources).toEqual(['exp-extent', 'exp-ground', 'exp-heat', 'exp-markers', 'exp-turning', 'exp-chosen', 'exp-highlight', 'exp-hover']);
   });
 
   it('puts an area\'s outline and a line under every pin, so a place on a square\'s edge keeps its pin (#2652)', () => {
@@ -115,9 +115,9 @@ describe('the scene layers the map mounts', () => {
     expect(draw().before('exp-turning-small')).toBe('exp-markers-points');
   });
 
-  it('are the pins, then the selection, then the hover, which answers a pointer over a selected place too', () => {
+  it('are the pins, then those of the person whose places are shown together, then the selection, then the hover, which answers a pointer over a selected place too', () => {
     const { layers } = draw();
-    const scene = ['exp-markers-points', 'exp-turning-full', 'exp-highlight-ring', 'exp-highlight-point', 'exp-hover-glow', 'exp-hover-ring'];
+    const scene = ['exp-markers-points', 'exp-turning-full', 'exp-chosen-points', 'exp-highlight-ring', 'exp-highlight-point', 'exp-hover-glow', 'exp-hover-ring'];
     expect(layers.filter(id => id != null && scene.includes(id))).toEqual(scene);
   });
 });

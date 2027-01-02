@@ -15,6 +15,8 @@ import { isFingerTouch } from '../../utils/finger';
 import { useLettersIn, canWrite } from '../regionMap/nameFont';
 import { setCircledTowns, TOWNS_FROM, TOWNS_TO } from './circledTowns';
 import { heatmapLayer } from './layers';
+import { paler } from './onePerson';
+import { LAYER_CHOSEN } from './scene';
 import { LAYER_TOWNS, townUnderPointer } from './markerUnderPointer';
 import { CIRCLES, type TownMark, townMarks, wideOf } from './townMarks';
 
@@ -118,7 +120,8 @@ export function townNames(mode: keyof typeof MAP): SymbolLayerSpecification[] {
 /** What a crowd's map asks for (`useTownRule`), as code of its own. */
 export { townMarks };
 
-export function TownCircles({ marks }: { marks: readonly TownMark[] }) {
+/** `isPale`: the map shows one person's places, and the circles stand back (`onePerson.ts`). They lie under the pins of that person always. */
+export function TownCircles({ marks, isPale = false }: { marks: readonly TownMark[]; isPale?: boolean }) {
   const { mode } = useTheme().palette;
   const map = useMap().current?.getMap();
   const letters = useLettersIn(LETTERS, '400 48px "Atlas Serif"');
@@ -144,8 +147,8 @@ export function TownCircles({ marks }: { marks: readonly TownMark[] }) {
   return (
     <>
       <Source id={SOURCE} type="geojson" data={data}>
-        {townLayers(mode).map(layer => <Layer key={layer.id} {...layer} />)}
-        {hasRoom && canWrite(letters, LETTERS) && townNames(mode).map(layer => <Layer key={layer.id} {...layer} />)}
+        {townLayers(mode).map(layer => <Layer key={layer.id} {...(isPale ? paler(layer) : layer)} beforeId={LAYER_CHOSEN} />)}
+        {hasRoom && canWrite(letters, LETTERS) && townNames(mode).map(layer => <Layer key={layer.id} {...layer} beforeId={LAYER_CHOSEN} />)}
       </Source>
       <PointedTown />
     </>

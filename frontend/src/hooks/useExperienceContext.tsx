@@ -48,7 +48,9 @@ interface ExperienceContextType {
   /** How many works the region's places show; unknown until its list has come. */
   worksTotal: number | undefined;
   /** Where the list the reader asked for ends before the region does and the map shows more than it holds: how much of it is here. */
-  listCut: { shown: number; total: number; zoomReads: boolean; kindChosen: boolean; retry: (() => void) | null } | null;
+  listCut: { shown: number; total: number; zoomReads: boolean; kindChosen: boolean; retry: (() => Promise<unknown>) | null } | null;
+  /** The chosen kind's own rows are being read, since the region's list ends before the last of them. */
+  kindAwaited: boolean;
   /** The list the reader asked for holds fewer places than there are. */
   regionCut: boolean;
   /** The region's own list, of every kind, ends before its last place, whatever kind is chosen. */
@@ -212,7 +214,7 @@ export function ExperienceProvider({ regionId, isExploring, listsWorks = false, 
     [regionId],
   );
 
-  const { data, isLoading, retry: retryExperiences, listed, portraits, regionCut, allKindsCut, listCut } = useRegionList(regionId, viewBounds, kindId);
+  const { data, isLoading, retry: retryExperiences, listed, portraits, regionCut, allKindsCut, listCut, kindAwaited } = useRegionList(regionId, viewBounds, kindId);
   const sections = useMemo(() => (data ? sectionRows(data) : undefined), [data]);
 
   // A card this list does not hold — hidden, rejected, in another region, or
@@ -399,6 +401,7 @@ export function ExperienceProvider({ regionId, isExploring, listsWorks = false, 
     totalExperiences: data?.total || 0,
     worksTotal: data?.worksTotal,
     listCut,
+    kindAwaited,
     regionCut,
     allKindsCut,
     noLonger,
@@ -433,7 +436,7 @@ export function ExperienceProvider({ regionId, isExploring, listsWorks = false, 
     tailGrounds,
     isCardSettled,
     portraits,
-  }), [data, isLoading, retryExperiences, experiences, noLonger, regionId, isLeavingRegion, isExploring, listsWorks, viewBounds, setViewBounds, viewToShow, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flight, triggerFlyTo, clearFlyTo, getExperienceById, placeFilter, setPlaceFilter, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, isCardSettled, portraits, listCut, regionCut, allKindsCut]);
+  }), [data, isLoading, retryExperiences, experiences, noLonger, regionId, isLeavingRegion, isExploring, listsWorks, viewBounds, setViewBounds, viewToShow, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, flight, triggerFlyTo, clearFlyTo, getExperienceById, placeFilter, setPlaceFilter, kindNarrowings, typeIndex, narrowKind, tail, tailPoints, tailGrounds, isCardSettled, portraits, listCut, kindAwaited, regionCut, allKindsCut]);
 
   return (
     <ExperienceContext.Provider value={value}>

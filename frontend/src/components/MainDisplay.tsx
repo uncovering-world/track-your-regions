@@ -11,6 +11,8 @@ import { useAuth } from '../hooks/useAuth';
 import { useAppAddress } from '../hooks/useAppAddress';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { ExperienceProvider, useExperienceContext } from '../hooks/useExperienceContext';
+import { ShownPersonProvider, useShownPerson } from '../hooks/useShownPerson';
+import { ShownPersonNote } from './ShownPersonNote';
 import { RegionsFailedNote } from './shared/RegionsFailedNote';
 import { ChunkBoundary } from './shared/ChunkBoundary';
 import { lazyChunk } from '../utils/lazyChunk';
@@ -40,6 +42,7 @@ function MapFrame({ panel, map }: { panel: ReactNode; map: (covered: number) => 
   const isPhone = useMediaQuery(useTheme().breakpoints.down('sm'), { noSsr: true });
   const { selectedRegion, selectedDivision } = useNavigation();
   const { selectedExperienceId } = useExperienceContext();
+  const { shown: person } = useShownPerson();
   const [stop, setStop] = useState<SheetStop>('half');
   const frame = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
@@ -55,6 +58,14 @@ function MapFrame({ panel, map }: { panel: ReactNode; map: (covered: number) => 
 
   // A place chosen on the map is read in the sheet, and a region found by typing is looked at on the map.
   useEffect(() => { if (selectedExperienceId !== null) setStop(held => (held === 'low' ? 'half' : held)); }, [selectedExperienceId]);
+  // A person's places are looked at on the map, each time they are asked for. Lowered with the press
+  // itself: the map's flight waits for a move under way, and a later one would cut it short.
+  const press = person?.press ?? null;
+  const [lowered, setLowered] = useState<object | null>(null);
+  if (press !== lowered) {
+    setLowered(press);
+    if (press) setStop('low');
+  }
   useEffect(() => { setStop(held => (held === 'full' ? 'half' : held)); }, [selectedRegion?.id, selectedDivision?.id]);
 
   const covered = isPhone ? mapCovered(stop, height) : 0;
@@ -73,6 +84,8 @@ function MapFrame({ panel, map }: { panel: ReactNode; map: (covered: number) => 
           '& .maplibregl-ctrl-bottom-right, & .maplibregl-ctrl-bottom-left': { bottom: 'var(--map-covered)' } }}
       >
         {(!isPhone || height > 0) && map(covered)}
+        {/* The list says it, with the way out of it, wherever it is in sight. */}
+        {person && ((isPhone && stop === 'low') || selectedExperienceId !== null) && <ShownPersonNote />}
       </Box>
     </Box>
   );
@@ -152,10 +165,12 @@ export function MainDisplay() {
   return (
     <ExperienceProvider regionId={selectedRegion?.id ?? null} isExploring={tab !== 'regions'} listsWorks={tab === 'works'}>
       <MapPageTitle />
-      <MapFrame
-        panel={<MapPanel tab={tab} onTab={setTab} />}
-        map={covered => !isLoading && <ChunkBoundary isPage><RegionMapVT covered={covered} /></ChunkBoundary>}
-      />
+      <ShownPersonProvider>
+        <MapFrame
+          panel={<MapPanel tab={tab} onTab={setTab} />}
+          map={covered => !isLoading && <ChunkBoundary isPage><RegionMapVT covered={covered} /></ChunkBoundary>}
+        />
+      </ShownPersonProvider>
     </ExperienceProvider>
   );
 }

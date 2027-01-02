@@ -34,7 +34,8 @@ export function regionListQuery(regionId: number | null, year: number | null, ki
  * the map and the list hold whatever stands there; `listCut` says how much is here while they do not.
  * `allKindsCut` is of the region's own list, whatever kind is chosen. While the kind is read nothing
  * is said of the cut; where that read failed, `listCut.retry` asks for it again,
- * with every place in view read too: the reader may list the whole region.
+ * with every place in view read too: the reader may list the whole region. `kindAwaited` says the
+ * kind's own rows are on their way, so the list may yet grow without the map moving.
  */
 export function useRegionList(regionId: number | null, view: MapView | null, kindId: number | null) {
   const year = usePastYear();
@@ -64,9 +65,9 @@ export function useRegionList(regionId: number | null, view: MapView | null, kin
   const listCut = useMemo(
     () => (read !== undefined && regionCut && (kindFailed || (!inView.whole && !kindAwaited)) ? {
       shown: read.experiences.length, total: read.total, zoomReads: year === null, kindChosen: kindId !== null,
-      retry: kindFailed ? () => { void refetchKind(); } : null,
+      retry: kindFailed ? () => refetchKind() : null,
     } : null),
     [read, regionCut, inView.whole, year, kindId, kindAwaited, kindFailed, refetchKind],
   );
-  return { data, isLoading, retry, listed, portraits, regionCut, allKindsCut, listCut };
+  return { data, isLoading, retry, listed, portraits, regionCut, allKindsCut, listCut, kindAwaited };
 }

@@ -73,6 +73,10 @@ export interface MarkerData {
   ground?: HeldGround;
 }
 
+/** Whether a pin is of any of these places, whichever of its objects it opens first. */
+export const isPinOfAny = ({ experienceIds }: Pick<MarkerData, 'experienceIds'>, placeIds: ReadonlySet<number>): boolean =>
+  experienceIds.some(id => placeIds.has(id));
+
 /**
  * Whether the map draws a place: while one of its kinds is on screen, the one the reader chose or
  * any, and is not narrowed to a type the place is not of there (#589, #3361). A row cached from

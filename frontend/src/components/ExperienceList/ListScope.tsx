@@ -31,7 +31,18 @@ export interface ListScopeProps {
     /** Takes the map back to the places listed. */
     onGoBack?: () => void;
   } | null;
+  /** Whose places the map shows together (`useShownPerson`): all of them are listed, wherever it stands. */
+  person?: { name: string; places: number; onEnd: () => void } | null;
 }
+
+const LINE = {
+  display: 'flex', alignItems: 'center', flexWrap: 'wrap', columnGap: 1, rowGap: 0.5, minHeight: 40, mt: 0.5, mb: -1, mx: -1, px: 1, py: 0.5, whiteSpace: 'nowrap',
+} as const;
+const ON_A_GROUND = { bgcolor: 'primary.light', borderRadius: 1 } as const;
+
+/** What the map shows while it shows one person's places, and the way back to every place: over the list, and on the map where the list is out of sight. */
+export const shownWords = ({ name, places }: { name: string; places: number }) => `Showing the ${counted(places)} of ${name}`;
+export const SHOW_ALL = 'Show all places';
 
 /** Said only where the points on the map are more than the places on the list. */
 const atPoints = (listed: number, points: number | null) => (points !== null && points > listed ? `, at ${points.toLocaleString()} points` : '');
@@ -67,9 +78,20 @@ function catchUpWords(count: number | null, of?: Listed, withFarIslands?: boolea
  * How much of the region the list holds, and the way to the other answer: the map's part of it, or all of
  * it. While the list waits for its reader it says so here, and offers what the map shows now. The line
  * stands whatever it says, as high with its ground as without, so nothing under it moves.
+ *
+ * While the map shows one person's places together it says that instead, with the way out of it: their
+ * own button may be scrolled out of sight.
  */
 export function ListScope(props: ListScopeProps) {
-  const { of, listed, total, isCut, followsMap, withFarIslands, hidesFolded, onToggle, waiting } = props;
+  const { of, listed, total, isCut, followsMap, withFarIslands, hidesFolded, onToggle, waiting, person } = props;
+  if (person) {
+    return (
+      <Box sx={{ ...LINE, ...ON_A_GROUND, whiteSpace: 'normal' }}>
+        <Typography variant="body2" role="status" sx={{ flex: '1 1 0', minWidth: 160 }}>{shownWords(person)}</Typography>
+        <Button size="small" variant="outlined" onClick={person.onEnd} sx={{ flexShrink: 0 }}>{SHOW_ALL}</Button>
+      </Box>
+    );
+  }
   const canSwitch = onToggle !== undefined && ((isCut && total > 0) || listed < total || hidesFolded || !followsMap);
   if (total === 0 && !canSwitch) return null;
   let all = listed < total ? `List all ${total.toLocaleString()}` : 'List the whole region';
@@ -77,11 +99,8 @@ export function ListScope(props: ListScopeProps) {
   const back = withFarIslands ? 'Follow the map' : 'Only those on the map';
   return (
     <Box
-      sx={{
-        display: 'flex', alignItems: 'center', flexWrap: 'wrap', columnGap: 1, rowGap: 0.5, minHeight: 40, mt: 0.5, mb: -1, mx: -1, px: 1, py: 0.5, whiteSpace: 'nowrap',
-        // A list that answers an earlier map says so on a ground of its own, or it reads as today's count (#3697).
-        ...(waiting && { bgcolor: 'primary.light', borderRadius: 1 }),
-      }}
+      // A list that answers an earlier map says so on a ground of its own, or it reads as today's count (#3697).
+      sx={{ ...LINE, ...(waiting && ON_A_GROUND) }}
     >
       {/* With nothing to list, the list says why; folded places may still lie off the map. */}
       {total > 0 && <Typography variant="body2" color={waiting ? 'text.primary' : 'text.secondary'} role="status">{scopeWords(props)}</Typography>}

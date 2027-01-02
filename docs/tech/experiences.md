@@ -7285,7 +7285,9 @@ nothing. The list of every kind is by the place.
 - **The head** (`PersonHeader`) shows the person's portrait (below). A line parts one person from the next and none parts them
   from their places, which begin where the name does. Of a person with several places it says how many the list shows and folds
   them. A fold is the reader's, held by the list (`foldedPeople` in `ExperienceList`), and
-  leaves the pins on the map. With one place the head is a heading and folds nothing.
+  leaves the pins on the map. With one place the head is a heading and folds nothing. A person with several places in
+  the region has a button beside the fold that shows them all on the map together and makes the rest paler
+  (`docs/tech/experience-map-ui.md` § One person's places together).
 - **A place of two people is a row under each** and one place: one tick, once in the kind's count, and either row
   opens the one card.
 - ***Person known worldwide*** stands on the person's head, and only while the list is not narrowed to such

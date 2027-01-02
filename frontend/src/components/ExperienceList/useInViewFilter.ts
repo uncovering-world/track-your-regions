@@ -11,6 +11,7 @@ import type { MapView } from '../../utils/viewBounds';
 import { GROUNDS_SETTLE_MS, useGroundShapes } from '../../hooks/useGroundsInView';
 import { type AskedGrounds, askForView } from '../experienceMarkers/groundsView';
 
+const NO_IDS: ReadonlySet<number> = new Set();
 const NO_GROUNDS: Readonly<Record<number, PlaceGround>> = {};
 
 /** The places the view shows, or null where there is no view to ask. */
@@ -60,6 +61,8 @@ export function useInViewFilter(
   groundsByExperience: Readonly<Record<number, PlaceGround>> = NO_GROUNDS,
   /** A name is being looked for, which is a question about the whole region. */
   isNamed = false,
+  /** The places of the person the map shows together, listed wherever the camera goes as the open place is. */
+  keptIds: ReadonlySet<number> = NO_IDS,
 ): InViewFilter {
   // Held as the region it was asked in: a question about this region, not a standing preference.
   const [wholeIn, setWholeIn] = useState<number | null>(null);
@@ -67,8 +70,8 @@ export function useInViewFilter(
 
   const inView = useIdsInView(activeExperiences, locationsByExperience, followsMap ? viewBounds : null, regionId, groundsByExperience);
   const listedExperiences = useMemo(
-    () => (inView === null ? activeExperiences : activeExperiences.filter(exp => inView.has(exp.id) || exp.id === selectedExperienceId)),
-    [inView, activeExperiences, selectedExperienceId],
+    () => (inView === null ? activeExperiences : activeExperiences.filter(exp => inView.has(exp.id) || exp.id === selectedExperienceId || keptIds.has(exp.id))),
+    [inView, activeExperiences, selectedExperienceId, keptIds],
   );
 
   return { listedExperiences, followsMap, toggleFollowsMap: () => setWholeIn(followsMap ? regionId : null) };
