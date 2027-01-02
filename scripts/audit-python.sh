@@ -21,10 +21,8 @@ for lockfile in requirements.txt requirements-dev.txt; do
   # 2.14.1+cpu: it would skip that line and pass. An advisory against the
   # release holds for the build alike.
   sed 's/+cpu / /' "$lockfile" > "$scratch/$lockfile"
-  # The ignored advisory is Pillow's (#3356; docs/security/SECURITY.md § Known Gaps).
-  "$pip_audit" --strict --disable-pip -r "$scratch/$lockfile" --ignore-vuln GHSA-rr9w-vmjp-9cg9 || failed=1
+  "$pip_audit" --strict --disable-pip -r "$scratch/$lockfile" || failed=1
 done
 "$pip_audit" --no-deps --disable-pip -r ../db/requirements.txt || failed=1
-# It draws pictures of its own with Pillow and opens none, so the ignore holds here too.
-"$pip_audit" --no-deps --disable-pip -r ../martin/ground/requirements.txt --ignore-vuln GHSA-rr9w-vmjp-9cg9 || failed=1
+"$pip_audit" --no-deps --disable-pip -r ../martin/ground/requirements.txt || failed=1
 exit "$failed"
