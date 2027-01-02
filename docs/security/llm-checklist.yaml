@@ -137,7 +137,7 @@ items:
       notes: "Each answer is kept per article revision and model in a workbench table no route reads, and reused only for the same revision; a changed lead is asked again. A2 keeps its answers so per set of subjects too, and one about an earlier revision stands only where the call for the new one fails."
     S4_jev:
       status: pass
-      notes: "A stored answer is reused only for the same inputs, as a cache; no answer reaches a later prompt. J8's kept answers are found by the person, the inscription, the question's version and the model (readingStore.ts, actsStore.ts), so an edited inscription is asked again; J11's by the person, the place, its description and the passages, the version and the model; J9's by the person, the article's title and text, the version and the model, so an edited article is too; an edited description of the person is not, save where there was none before (reading.ts); J10's by everything the call sent, the version and the model (partYearAskKey), so an edited passage is asked again."
+      notes: "A stored answer is reused only for the same inputs, as a cache; no answer reaches a later prompt. J8's kept answers are found by the person, the inscription, the question's version and the model (readingStore.ts, actsStore.ts), so an edited inscription is asked again; J11's by the person, the place, its description and the passages, the version and the model; J12's by the person and the same text, the version and the model; J9's by the person, the article's title and text, the version and the model, so an edited article is too; an edited description of the person is not, save where there was none before (reading.ts); J10's by everything the call sent, the version and the model (partYearAskKey), so an edited passage is asked again."
 
   LLM06_unbounded_consumption:
     desc: "No caller, loop or hostile input can run the model calls past a bound of time, tokens and money"
@@ -182,7 +182,7 @@ items:
       notes: "No route reads the prompts or the kept answers."
     S4_jev:
       status: pass
-      notes: "The questions hold catalogue data the curator's card shows, in J8 an inscription anyone reads on the map, in J9, J10 or J11 a public article's text; the answer is an option key."
+      notes: "The questions hold catalogue data the curator's card shows, in J8 an inscription anyone reads on the map, in J9 to J12 a public article's text; the answer is an option key."
 
   LLM09_vector_and_embedding_weaknesses:
     desc: "Retrieval over embeddings or a vector store cannot leak, poison or cross tenants"
