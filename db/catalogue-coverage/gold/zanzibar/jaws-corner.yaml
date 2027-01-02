@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: jaws-corner
+statements:
+  name: Jaws Corner
+  alias: [Soko ya Mhogo]
+  shape: point
+  location: {value: {lat: -6.16329, lon: 39.18981}, source: "https://www.openstreetmap.org/way/355519347"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://www.nomadotravel.app/en/attractions/jaws-corner"}
+  within: {value: stone-town-of-zanzibar, source: "https://www.nomadotravel.app/en/attractions/jaws-corner"}
+  address: "Sokomuhogo, Cathedral and Baghani Streets"
+  stood: true
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/jaws-corner", note: "an open street corner, free (page of 22 October 2026)"}
+  visible: something
+  picture: {value: "Jaws corner at the heart of Stonetown, Mjini, Zanzibar.jpg", note: "in July 2023"}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://www.nomadotravel.app/en/attractions/jaws-corner"
+  - "https://www.nomadotravel.app/en/guides/stone-town-walking-guide"
+  - "https://www.zanzibar.com/places/jaws-corner/"
+  - "https://africageographic.com/stories/walk-discovery-zanzibars-stone-town/"
+  - "https://roadsandkingdoms.com/2015/when-coffee-is-your-cocktail/"
+  - "https://uncorneredmarket.com/panorama-jaws-corner-stonetown-zanzibar/"
+  - "https://commons.wikimedia.org/wiki/File:Jaws_corner_at_the_heart_of_Stonetown,_Mjini,_Zanzibar.jpg"
+  - "https://www.openstreetmap.org/way/355519347"
+unmodelled: []
+notes: |
+  A small square where several lanes meet. Men sit on its benches over dominoes and bao, talk politics and watch television, and a coffee seller brews strong black coffee on charcoal, mornings and
+  afternoons. A cup was 100 shillings (TZS) in 2015; a page of 22 October 2026 speaks of a few hundred.
+  It was the cassava market, Soko ya Mhogo. A traveller of 2019 has it named for the film of 1975, whose poster is painted on a wall; the page of 2026 says that the name comes from the mouths of the men who argue here.
+  Visitors are welcome to sit, and women too; a greeting first is good manners. No page that was read says since when the square is there.

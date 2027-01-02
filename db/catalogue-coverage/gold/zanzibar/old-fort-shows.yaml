@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-fort-shows
+statements:
+  name: Evening music and dance at the Old Fort
+  shape: none
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://en.wikipedia.org/wiki/Old_Fort_of_Zanzibar"}
+  held_at: {value: old-fort, source: "https://en.wikipedia.org/wiki/Old_Fort_of_Zanzibar"}
+  season_rule: {value: "most evenings; dance on some afternoons", source: "https://en.wikipedia.org/wiki/Old_Fort_of_Zanzibar", note: "before the fort was shut; the afternoons by the page of 11 November 2026"}
+  closure: {from: "2026-01", source: "https://www.dumaexplorer.com/blog/the-old-fort-of-zanzibar-history-culture-and-its-next-chapter", note: "with the fort, shut for renovation; no date of reopening had been given by the middle of 2026 (page of 11 November 2026)"}
+  access: {value: none, source: "https://www.dumaexplorer.com/blog/the-old-fort-of-zanzibar-history-culture-and-its-next-chapter", note: "the fort is shut (page of 11 November 2026). A guide revised on 26 May 2026 still has live music in it in the evenings"}
+  picture: {rule: "Musicians or dancers on the open-air stage of the Old Fort", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  shows-and-performances: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Old_Fort_of_Zanzibar"
+  - "https://it.wikipedia.org/wiki/Forte_arabo_di_Stone_Town"
+  - "https://www.dumaexplorer.com/blog/the-old-fort-of-zanzibar-history-culture-and-its-next-chapter"
+  - "https://altezzatravel.com/articles/stone-town-zanzibar-guide"
+unmodelled: []
+notes: |
+  Taarab, the sung music of Zanzibar, and ngoma dances on the open-air stage that was set into the court of the fort in 1994. The English article
+  has them on most evenings, a page of 2026 taarab in the evening and dance on some afternoons. No page says that they moved elsewhere when the fort was shut.

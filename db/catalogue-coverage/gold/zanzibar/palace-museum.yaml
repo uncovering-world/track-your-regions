@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palace-museum
+ids: {wikidata: Q1960500}
+statements:
+  name: Palace Museum
+  alias: ["Sultan's Palace", Beit el-Sahel, "People's Palace", Jumba la Sultani]
+  shape: point
+  location: {lat: -6.1599, lon: 39.1905}
+  placed_in: Tanzania > Zanzibar > Unguja > Zanzibar City
+  within: {value: stone-town-of-zanzibar, source: "https://en.wikipedia.org/wiki/Sultan's_Palace,_Zanzibar"}
+  address: Mizingani Road
+  stood:
+    - {from: "1834", until: "1896-08-27", reason: destroyed, source: "https://de.wikipedia.org/wiki/Sultanspalast_(Sansibar)", note: "the palace of Said bin Sultan, for the most part destroyed by British warships"}
+    - {from: "1899", source: "https://dome.mit.edu/handle/1721.3/164542", note: "the palace of today, on the foundations of the first"}
+  construction:
+    - {from: "1827", until: "1834", source: "https://de.wikipedia.org/wiki/Sultanspalast_(Sansibar)", note: "the palace of Said bin Sultan"}
+    - {from: "1896", until: "1899", source: "https://dome.mit.edu/handle/1721.3/164542", note: "built again in part on the same ground, and enlarged by the German article"}
+    - {from: "1911", until: "1960", source: "https://de.wikipedia.org/wiki/Sultanspalast_(Sansibar)", note: "enlarged once more under Khalifa bin Harub; the page gives no year, and these are the bounds of his reign, by the Swahili article"}
+  use:
+    - {value: palace of the sultans, from: "1834", until: "1896-08-27", source: "https://de.wikipedia.org/wiki/Sultanspalast_(Sansibar)"}
+    - {value: palace of the sultans, from: "1899", until: "1964", source: "https://dome.mit.edu/handle/1721.3/164542", note: "the Swahili article has the sultan himself live in the new palace from 1911, and his family before"}
+    - {value: "seat and offices of the government, as the People's Palace", from: "1964", until: "1994", source: "https://en.wikipedia.org/wiki/Sultan's_Palace,_Zanzibar"}
+    - {value: museum of the sultans and their families, from: "1994", source: "https://en.wikipedia.org/wiki/Sultan's_Palace,_Zanzibar"}
+  closure: {source: "https://fumba.town/2025/09/29/zanzibars-7-best-museums/", note: "shut by September 2025; no page that was read says since when or until when. The same paper had four of the five state museums of Zanzibar shut in March 2023 and did not name them"}
+  access: {value: none, source: "https://fumba.town/2025/09/29/zanzibars-7-best-museums/", note: "shut (page of 29 September 2025); the small museum of the sultans' graveyard behind it is open every day 8:00-17:00. A page of 22 October 2026 still gives an entry of about 3 dollars (USD)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sultan's_Palace,_Zanzibar"
+  picture: {value: "Palace Museum, Forodhani.jpg", note: "in November 2010"}
+kinds:
+  palaces-and-residences: {}
+  history-museums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1960500"
+  - "https://en.wikipedia.org/wiki/Sultan's_Palace,_Zanzibar"
+  - "https://de.wikipedia.org/wiki/Sultanspalast_(Sansibar)"
+  - "https://es.wikipedia.org/wiki/Museo_del_Palacio_(Zanzíbar)"
+  - "https://fr.wikipedia.org/wiki/Musée_du_Palais_(Zanzibar)"
+  - "https://it.wikipedia.org/wiki/Museo_del_Palazzo_(Zanzibar)"
+  - "https://sw.wikipedia.org/wiki/Jumba_la_Sultani,_Zanzibar"
+  - "https://de.wikipedia.org/wiki/Stone_Town"
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War"
+  - "https://www.nomadotravel.app/en/guides/stone-town-walking-guide"
+  - "https://dome.mit.edu/handle/1721.3/164542"
+  - "https://fumba.town/2023/03/14/we-must-save-our-history-now/"
+  - "https://fumba.town/2025/03/24/the-big-make-over/"
+  - "https://fumba.town/2025/09/29/zanzibars-7-best-museums/"
+unmodelled: []
+notes: |
+  A white palace of three floors with battlements on the seafront, between the House of Wonders and the Old Dispensary.
+  The bombardment of 27 August 1896 killed or wounded about 500 people of Zanzibar; most of the dead died in the fire of the palace.
+  The museum had a floor for Sultan Khalifa bin Harub and another for Princess Salme, who left for Germany and became the writer Emily Ruete, with the furniture of the family.
+  While it is shut, treasures of the state museums are shown in Kibweni Palace, north of the town. Nine of the twelve sultans are buried in the graveyard behind the palace, which Oman paid to restore.

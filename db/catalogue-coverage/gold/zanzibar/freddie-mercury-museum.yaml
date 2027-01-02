@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: freddie-mercury-museum
+statements:
+  name: Freddie Mercury Museum
+  alias: [Freddie Mercury House, Mercury House]
+  shape: point
+  location: {value: {lat: -6.16225, lon: 39.18776}, source: "https://www.openstreetmap.org/node/4379274292"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://en.wikivoyage.org/wiki/Stone_Town"}
+  within: {value: stone-town-of-zanzibar, source: "https://fumba.town/2021/01/08/freddie-mercury-museum-zanzibar/"}
+  address: 57 Kenyatta Road
+  stood: true
+  use:
+    - {value: home of the Bulsara family, from: "1946?", until: "", source: "https://fumba.town/2021/01/08/freddie-mercury-museum-zanzibar/", note: "the page gives no years. Freddie Mercury was born in 1946 and went to school in India in 1954; the family left Zanzibar in 1964. Another of their homes is opposite the entrance of the Beach House"}
+    - {value: museum, from: "2019-11-24", source: "https://fumba.town/2021/01/08/freddie-mercury-museum-zanzibar/", note: "28 years after his death; closed for a while in the pandemic"}
+  access: {value: open, source: "https://altezzatravel.com/articles/stone-town-zanzibar-guide", note: "every day 10:00-18:00; adults 10 dollars (USD), under 12 years 6 dollars (page revised on 26 May 2026). A page of 22 October 2026 quotes the museum's own site with 9:00-20:00, 8 dollars and children 6; The Fumba Times of 29 September 2025 has 9:00-18:00"}
+  visible: something
+  website: "https://www.freddiemercurymuseum.com"
+  picture: {value: "Freddie Mercury Museum Stone Town Zanzibar.jpg", note: "in November 2026"}
+kinds:
+  famous-peoples-places: {type: residence}
+  history-museums: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://en.wikipedia.org/wiki/Freddie_Mercury"
+  - "https://altezzatravel.com/articles/stone-town-zanzibar-guide"
+  - "https://www.nomadotravel.app/en/attractions/freddie-mercury-museum"
+  - "https://www.nomadotravel.app/en/guides/freddie-mercury-zanzibar-guide"
+  - "https://www.zanzibar.com/places/freddie-mercury-museum/"
+  - "https://fumba.town/2021/01/08/freddie-mercury-museum-zanzibar/"
+  - "https://fumba.town/2025/09/29/zanzibars-7-best-museums/"
+  - "https://www.openstreetmap.org/node/4379274292"
+unmodelled:
+  - fact: "Freddie Mercury, then Farrokh Bulsara, lived as a boy in the house of the Freddie Mercury Museum with his family, in years no page gives"
+    class: person-tie
+    missing: "who lived in a house and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A small museum in a house in the style of the 1950s, at the corner of Kenyatta Road and Gizenga Street in the Shangani quarter; the floors above are let as holiday flats. No page that was read says in what year it was built.
+  It has photographs, a copy of his piano, costumes and his birth certificate, and was set up by Javed Jafferji and Andrea Boero with Queen Productions of London.
+  It is often called the house where he was born. He was born on 5 September 1946 in the hospital of the town, now Mnazi Mmoja, and the family came from India; his father was a cashier of the government.
+  It was still open in December 2026, by The Fumba Times. The museum's site is named by two pages and did not answer in January 2027.

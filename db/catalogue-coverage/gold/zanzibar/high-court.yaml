@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: high-court
+statements:
+  name: High Court
+  alias: [High Court of Zanzibar, High Court of Justice, High Court Museum]
+  shape: point
+  location: {value: {lat: -6.16582, lon: 39.18864}, source: "https://www.openstreetmap.org/way/354828516"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://it.wikipedia.org/wiki/Stone_Town"}
+  within: {value: stone-town-of-zanzibar, source: "https://it.wikipedia.org/wiki/Stone_Town"}
+  address: Kaunda Road
+  stood: {from: "1908", source: "https://dome.mit.edu/handle/1721.3/164716", note: "1910 by the English timeline of the city"}
+  construction: {from: "1904", until: "1908", source: "https://dome.mit.edu/handle/1721.3/164716", note: "1910 by the English timeline of the city"}
+  maker: {value: John Houston Sinclair, role: architect, source: "https://dome.mit.edu/handle/1721.3/164716"}
+  use: {value: high court, from: "1908~", until: "", source: "https://dome.mit.edu/handle/1721.3/164716", note: "The Fumba Times calls it the former High Court in March 2025; no page says when the court left"}
+  visible: something
+  picture: {value: "High Court of Zanzibar.jpg", note: "in March 2021, before its restoration"}
+kinds:
+  architecture: {}
+sources:
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+  - "https://en.wikipedia.org/wiki/Timeline_of_Zanzibar_City"
+  - "https://dome.mit.edu/handle/1721.3/164716"
+  - "https://fumba.town/2025/03/21/new-chance-for-stone-town/"
+  - "https://fumba.town/2025/03/24/the-big-make-over/"
+  - "https://allafrica.com/stories/202602200055.html"
+  - "https://www.openstreetmap.org/way/354828516"
+unmodelled: []
+notes: |
+  A white court house with a dome near Victoria Gardens, which mixes Arab, Portuguese and colonial forms. It is being made into a museum of the law of Zanzibar, from the laws against slavery to trials for treason, with the judges' benches and a cell for suspects kept.
+  The work was almost done in March 2025. In February 2026 the building, as the "High Court Museum", was again on the list of an agreement to restore sites of the town. Whether it is open in January 2027 is not known.

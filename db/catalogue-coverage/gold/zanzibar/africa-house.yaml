@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: africa-house
+statements:
+  name: Africa House
+  alias: [Africa House Hotel, English Club]
+  shape: point
+  location: {value: {lat: -6.16439, lon: 39.18719}, source: "https://www.openstreetmap.org/way/355717471"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://en.wikivoyage.org/wiki/Stone_Town"}
+  within: {value: stone-town-of-zanzibar, source: "https://fumba.town/2025/12/15/stone-towns-new-glitz-garden/"}
+  stood: {from: "18XX", source: "https://en.wikivoyage.org/wiki/Stone_Town", note: "one of the first Arab houses on the shore of Shangani; no page gives a year"}
+  use:
+    - {value: "English Club", from: "1888", until: "1964~", source: "https://fumba.town/2020/12/14/best-rooftop-bars-stone-town-zanzibar/", note: "the oldest club of its kind in East Africa; about 1900 by Wikivoyage. The state took it over in 1964"}
+    - {value: hotel with a bar on its terrace, from: "199X", until: "2025~", source: "https://en.wikivoyage.org/wiki/Stone_Town", note: "sold by the state in the 1990s; under Indian management from 2015"}
+  closure: {from: "2025~", source: "https://fumba.town/2025/12/15/stone-towns-new-glitz-garden/", note: "stripped empty in December 2025, waiting for a new owner and a large restoration; it was looking for an owner in March 2025"}
+  access: {value: none, source: "https://fumba.town/2025/12/15/stone-towns-new-glitz-garden/", note: "the house is empty (page of 15 December 2025); the garden beside it was opened again"}
+  visible: something
+  picture: {rule: "The terrace of the house above the sea at sunset, or the house from the shore", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  historic-hotels: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://fumba.town/2020/12/14/best-rooftop-bars-stone-town-zanzibar/"
+  - "https://fumba.town/2025/03/24/the-big-make-over/"
+  - "https://fumba.town/2025/12/15/stone-towns-new-glitz-garden/"
+  - "https://www.tribes.co.uk/accommodation/africa-house-hotel/"
+  - "https://www.openstreetmap.org/way/355717471"
+unmodelled: []
+notes: |
+  The house on the shore of Shangani where visitors went for a drink at sunset, on a terrace that the British had built over the garages of their cars and yachts. It has four floors, 15 rooms and two roof terraces. A British travel firm has it as a royal residence before it was the club.
+  The Fumba Times prints 1988 for the club in its article of December 2025, a slip for the 1888 of its article of 2020.
+  The garden below was laid out anew by December 2025, with food stands, steps to the beach and a padel court at 100,000 shillings (TZS) an hour.

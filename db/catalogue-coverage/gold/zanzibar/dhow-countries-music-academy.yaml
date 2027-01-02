@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dhow-countries-music-academy
+ids: {wikidata: Q56294077}
+statements:
+  name: Dhow Countries Music Academy
+  alias: [DCMA]
+  shape: point
+  location: {value: {lat: -6.16303, lon: 39.18962}, source: "https://www.openstreetmap.org/way/356023200"}
+  placed_in: Tanzania > Zanzibar > Unguja > Zanzibar City
+  within: {value: stone-town-of-zanzibar, source: "https://en.wikipedia.org/wiki/Dhow_Countries_Music_Academy"}
+  founded: {from: "2002-09", source: "https://de.wikipedia.org/wiki/Dhow_Countries_Music_Academy"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Dhow_Countries_Music_Academy"
+  website: "http://zanzibarmusic.org/"
+  picture: {value: "Zanzibar Taarab Kidumbak Ensemble.jpg", note: "musicians of taarab and kidumbak from the English article, in January 2015; no picture of its house was found on Commons"}
+kinds:
+  live-music-venues: {}
+  traditional-arts-schools: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q56294077"
+  - "https://en.wikipedia.org/wiki/Dhow_Countries_Music_Academy"
+  - "https://de.wikipedia.org/wiki/Dhow_Countries_Music_Academy"
+  - "https://sw.wikipedia.org/wiki/Dhow_Countries_Music_Academy"
+  - "https://fumba.town/2019/12/11/dhow-countries-music-academy-zanzibar/"
+  - "https://www.openstreetmap.org/way/356023200"
+unmodelled: []
+notes: |
+  A music school that teaches taarab, kidumbak, ngoma and the instruments oud and qanun, and gives concerts: about 170 paid concerts a year, and over 15,000 visitors came to hear music and join classes, by The Fumba Times of December 2019.
+  Its first director was Hildegard Kiel.
+  Where it is now is not sure. That article has it in the Old Customs House on the seafront, near the Palace Museum; the English and Swahili ones have it in the house of the Culture Music Club on Vuga Road.
+  In June 2026 it received the UNESCO-Sharjah Prize for Arab Culture. Whether it has concerts in January 2027, and at what price, is not known.

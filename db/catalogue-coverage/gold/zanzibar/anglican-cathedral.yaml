@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: anglican-cathedral
+ids: {wikidata: Q5108733}
+statements:
+  name: Christ Church Cathedral
+  alias: [Anglican Cathedral, Kanisa la Kristo]
+  shape: point
+  location: {lat: -6.16293, lon: 39.19252}
+  placed_in: Tanzania > Zanzibar > Unguja > Zanzibar City
+  within: {value: stone-town-of-zanzibar, source: "https://en.wikipedia.org/wiki/Christ_Church_Cathedral,_Zanzibar"}
+  address: Mkunazini Road
+  stood: {from: "1879", source: "https://en.wikipedia.org/wiki/Christ_Church_Cathedral,_Zanzibar", note: "opened at Christmas 1879; the diocese itself has it finished at Christmas 1880"}
+  construction:
+    - {from: "1873", until: "1879", source: "https://en.wikipedia.org/wiki/Christ_Church_Cathedral,_Zanzibar", note: "the foundation stone was laid on Christmas Day 1873; consecrated in 1903. Until December 1880 by the diocese and by a guide of 2026"}
+    - {until: "1883", source: "https://www.nomadotravel.app/en/attractions/slave-trade-museum", note: "the clock tower, finished after the church"}
+  maker: {value: Charles Forster Hayward, role: architect, source: "https://www.zanzibaranglican.or.tz/cathedral/", note: "the diocese writes C. F. Hayward, a friend of Bishop Edward Steere; the full first name is Wikidata's. The articles name no architect; they say that Steere took an active part in the design and that the vaulted roof of concrete was his idea"}
+  use: {value: Anglican cathedral, from: "1879", source: "https://en.wikipedia.org/wiki/Christ_Church_Cathedral,_Zanzibar", note: "for a time almost without a congregation; an active parish again from 1986, by the diocese"}
+  dedicated_to: {value: Q302, source: "https://www.zanzibaranglican.or.tz/cathedral/", note: "by its name, taken from the cathedral of Canterbury"}
+  access: {value: open, source: "https://altezzatravel.com/articles/stone-town-zanzibar-guide", note: "every day 8:00-18:00; 5 dollars (USD), with a guide, the slavery exhibition and the slave chambers (page revised on 26 May 2026). On Sunday mornings it may be shut to visitors during the services, by a page of 22 October 2026. The diocese's own page, of December 2019, has 9:00-18:00, the same price from the age of 10, services on Sundays 6:30-11:45, and no photographs at the altar"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Christ_Church_Cathedral,_Zanzibar"
+  picture: "Christ Church Stone Town Zanzibar.jpg"
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://www.wikidata.org/wiki/Q5108733"
+  - "https://en.wikipedia.org/wiki/Christ_Church_Cathedral,_Zanzibar"
+  - "https://fr.wikipedia.org/wiki/Cathédrale_Christ_Church_de_Stone_Town"
+  - "https://it.wikipedia.org/wiki/Cattedrale_di_Cristo_(Zanzibar)"
+  - "https://sw.wikipedia.org/wiki/Kanisa_la_Kristo,_Zanzibar"
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+  - "https://en.wikipedia.org/wiki/Edward_Steere"
+  - "https://altezzatravel.com/articles/stone-town-zanzibar-guide"
+  - "https://www.nomadotravel.app/en/attractions/slave-trade-museum"
+  - "https://www.nomadotravel.app/en/guides/zanzibar-slave-history-guide"
+  - "https://www.zanzibaranglican.or.tz/cathedral/"
+  - "https://www.zanzibaranglican.or.tz/worship/"
+  - "https://www.zanzibaranglican.or.tz/visiting/"
+  - "https://www.commonwealthheritage.org/christ-church-cathedral-stone-town-zanzibar/"
+  - "https://www.christiancentury.org/article/2016-08/zanzibar-historic-cathedral-restored-featuring-center-slave-trade-heritage"
+unmodelled:
+  - fact: "Edward Steere, the bishop who had the church built, is buried behind its altar"
+    class: person-tie
+    missing: "who is buried in a church: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A church of coral stone that mixes late Gothic with Islamic details. It was set on the ground of the largest slave market of Zanzibar, which the treaty of 1873 had closed, and a guide of 2026 has it
+  built by freed slaves. The altar is said to stand where the whipping post of the market was.
+  Inside is a cross of wood from the tree at Chitambo, in Zambia, under which David Livingstone's heart was buried.
+  After the revolution of 1964 the church moved its headquarters to the mainland and the building fell into disrepair; the diocese was set up again in 2001. It was in danger
+  of collapse and was restored in 2014 and the years after; in August 2016 the work was told as done. In February 2014 two bombs went off in Stone Town, one of them near the cathedral; nobody was killed.
+  The memorial to the slaves and the exhibition in its grounds are in the file of the old slave market. No page names a dress for this church; the town asks for covered shoulders and knees.

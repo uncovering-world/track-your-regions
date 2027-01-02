@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: livingstone-house
+statements:
+  name: Livingstone House
+  alias: ["Livingstone's House"]
+  shape: point
+  location: {value: {lat: -6.15837, lon: 39.20231}, source: "https://www.openstreetmap.org/way/378297379"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://en.wikivoyage.org/wiki/Stone_Town"}
+  stood: {from: "1860", source: "https://dome.mit.edu/handle/1721.3/164749", note: "1277 of the Muslim calendar"}
+  construction: {until: "1860", source: "https://dome.mit.edu/handle/1721.3/164749"}
+  use:
+    - {value: rest house of Sultan Majid bin Said, from: "1860", until: "", source: "https://portfoliocollection.com/attractions/tanzania/stone-town/livingstone-house/"}
+    - {value: lodging of European explorers and missionaries, until: "", source: "https://portfoliocollection.com/attractions/tanzania/stone-town/livingstone-house/", note: "Burton, Speke, Cameron and Livingstone are named; afterwards the Indian community had the house"}
+    - {value: research laboratory for cloves, from: "1947", until: "1964~", source: "https://dome.mit.edu/handle/1721.3/164749", note: "from the year the government bought the house"}
+    - {value: office of the state tourist bureau, from: "1964~", until: "", source: "https://dome.mit.edu/handle/1721.3/164749", note: "the Tanzania Friendship Tourist Bureau, later the Zanzibar Tourist Corporation"}
+    - {value: office of the Department of Antiquities, source: "https://portfoliocollection.com/attractions/tanzania/stone-town/livingstone-house/"}
+  visible: something
+  picture: {value: "David Livingstone's House.jpg", note: "in March 2021"}
+kinds:
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://en.wikipedia.org/wiki/List_of_landmarks_in_Stone_Town"
+  - "https://en.wikipedia.org/wiki/Stone_Town"
+  - "https://fr.wikipedia.org/wiki/Stone_Town"
+  - "https://portfoliocollection.com/attractions/tanzania/stone-town/livingstone-house/"
+  - "https://dome.mit.edu/handle/1721.3/164749"
+  - "https://fumba.town/2021/08/11/east-african-merchants-stone-town/"
+  - "https://commons.wikimedia.org/wiki/File:David_Livingstone's_House.jpg"
+  - "https://www.openstreetmap.org/way/378297379"
+unmodelled:
+  - fact: "David Livingstone stayed in Livingstone House in 1866, while he prepared his last journey into the interior"
+    class: person-tie
+    missing: "who stayed in a house and when: the gold has no field for it, and the model holds it only for a place of Famous people's places found by its marker"
+notes: |
+  A plain house of three floors on the edge of the town, built for Sultan Majid bin Said as a rest house.
+  Whether visitors may enter it in January 2027 is not known. The photograph of March 2021 shows the sign of the Zanzibar Tourist Corporation over the door, and its description tells of one room with boards on his life.
+  Another house is also shown with his name: the former British Consulate on the seafront, now a restaurant and a shop, where his body lay on its way to England.

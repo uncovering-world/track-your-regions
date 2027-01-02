@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kelele-square
+statements:
+  name: Kelele Square
+  alias: [Piazza di Kelele]
+  shape: point
+  location: {value: {lat: -6.16279, lon: 39.18628}, source: "https://www.openstreetmap.org/node/10847083886"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://it.wikipedia.org/wiki/Stone_Town"}
+  within: {value: stone-town-of-zanzibar, source: "https://it.wikipedia.org/wiki/Stone_Town"}
+  stood: true
+  access: {value: open, source: "https://it.wikipedia.org/wiki/Stone_Town", note: "an open square of the town"}
+  use: {value: slave market, until: "", source: "https://it.wikipedia.org/wiki/Stone_Town", note: "one of the main ones of Zanzibar; the page gives no years"}
+  visible: something
+  picture: {value: "Centre Kelele Square Stone Town Oct26 A7CR 14686.jpg", note: "in October 2026"}
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+  - "https://en.wikipedia.org/wiki/Timeline_of_Zanzibar_City"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://commons.wikimedia.org/wiki/File:Centre_Kelele_Square_Stone_Town_Oct26_A7CR_14686.jpg"
+  - "https://www.openstreetmap.org/node/10847083886"
+unmodelled: []
+notes: |
+  A small green square with trees in the Shangani quarter, among old houses of coral stone, some of them hotels. Kelele is "noise" in Swahili.
+  The English timeline of the city has it put in order in 1997, under the name Keele Square. No page that was read says when it was laid out.

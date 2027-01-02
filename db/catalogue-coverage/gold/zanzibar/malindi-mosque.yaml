@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: malindi-mosque
+ids: {wikidata: Q16964197}
+statements:
+  name: Malindi Mosque
+  alias: [Bamnara Mosque, Msikiti wa Malindi, Msikiti wa Mnara]
+  shape: point
+  location: {lat: -6.15938, lon: 39.19194}
+  placed_in: Tanzania > Zanzibar > Unguja > Zanzibar City
+  within: {value: stone-town-of-zanzibar, source: "https://en.wikipedia.org/wiki/Malindi_Mosque"}
+  stood: {from: "1834~", source: "https://en.wikipedia.org/wiki/Malindi_Mosque", note: "1250 of the Muslim calendar, 1834 or 1835. An older mosque may have stood here in the 17th century or before; some guidebooks say the 15th"}
+  construction:
+    - {until: "1834~", source: "https://en.wikipedia.org/wiki/Malindi_Mosque"}
+    - {from: "1841", until: "1841", source: "https://en.wikipedia.org/wiki/Malindi_Mosque", note: "enlarged"}
+    - {from: "1890", until: "1890", source: "https://en.wikipedia.org/wiki/Malindi_Mosque", note: "enlarged again"}
+  use: {value: mosque, from: "1834~", source: "https://en.wikipedia.org/wiki/Malindi_Mosque"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Malindi_Mosque"
+  picture: {value: "Zanzibar 2012 06 06 4186 (7592251870).jpg", note: "its minaret, in June 2012"}
+kinds:
+  places-of-worship: {type: mosque}
+sources:
+  - "https://www.wikidata.org/wiki/Q16964197"
+  - "https://en.wikipedia.org/wiki/Malindi_Mosque"
+  - "https://es.wikipedia.org/wiki/Mezquita_Malindi"
+  - "https://sw.wikipedia.org/wiki/Msikiti_wa_Malindi,_Zanzibar"
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+  - "https://en.wikipedia.org/wiki/List_of_landmarks_in_Stone_Town"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+unmodelled: []
+notes: |
+  A plain Sunni mosque near the harbour with a minaret in the shape of a cone on a square base, one of three of that shape in East Africa. The houses around hide it.
+  Muhammad ben Abdulkadir al-Mansaby, a rich merchant from the Benadir coast of Somalia, had it built; Sultan Ali bin Said had it enlarged in 1890.
+  No page says whether people who are not Muslims may enter, nor how to dress; whether it can be visited in January 2027 is not known.

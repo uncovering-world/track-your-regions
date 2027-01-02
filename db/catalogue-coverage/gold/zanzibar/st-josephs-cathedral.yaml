@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: st-josephs-cathedral
+ids: {wikidata: Q2942370}
+statements:
+  name: "St Joseph's Cathedral"
+  alias: ["St. Joseph's Cathedral", Kanisa kuu la Mtakatifu Yosefu]
+  shape: point
+  location: {lat: -6.16279, lon: 39.1888}
+  placed_in: Tanzania > Zanzibar > Unguja > Zanzibar City
+  within: {value: stone-town-of-zanzibar, source: "https://en.wikipedia.org/wiki/St._Joseph's_Cathedral,_Zanzibar"}
+  address: Cathedral Street
+  stood: {from: "1898", source: "https://en.wikipedia.org/wiki/St._Joseph's_Cathedral,_Zanzibar", note: "1897 by the English and Italian articles on the town"}
+  construction: {from: "1893", until: "1898", source: "https://en.wikipedia.org/wiki/St._Joseph's_Cathedral,_Zanzibar", note: "until 1897 by the English and Italian articles on the town"}
+  maker: {value: Béranger, role: architect, source: "https://fr.wikipedia.org/wiki/Cathédrale_Saint-Joseph_de_Zanzibar", note: "a French architect; the page gives no first name"}
+  use: {value: cathedral of the Catholic diocese of Zanzibar, from: "1898~", source: "https://fr.wikipedia.org/wiki/Cathédrale_Saint-Joseph_de_Zanzibar", note: "a church from then on; no page says since when it has been a cathedral"}
+  dedicated_to: {value: Q128267, source: "https://en.wikipedia.org/wiki/St._Joseph's_Cathedral,_Zanzibar", note: "by its name"}
+  access: {value: open, source: "https://altezzatravel.com/articles/stone-town-zanzibar-guide", note: "every day 8:00-18:00, free, with a gift of 2-3 dollars (USD) sometimes asked; Sunday services at 7:00, 9:00 and 18:00; an attendant may open a tower if asked (page revised on 26 May 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/St._Joseph's_Cathedral,_Zanzibar"
+  picture: {value: "Stone Town, St. Joseph Cathedral.jpg", note: "in February 2011"}
+kinds:
+  places-of-worship: {type: cathedral}
+sources:
+  - "https://www.wikidata.org/wiki/Q2942370"
+  - "https://en.wikipedia.org/wiki/St._Joseph's_Cathedral,_Zanzibar"
+  - "https://es.wikipedia.org/wiki/Catedral_de_San_José_(Zanzíbar)"
+  - "https://fr.wikipedia.org/wiki/Cathédrale_Saint-Joseph_de_Zanzibar"
+  - "https://sw.wikipedia.org/wiki/Kanisa_kuu_la_Mtakatifu_Yosefu,_Zanzibar"
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+  - "https://en.wikipedia.org/wiki/Stone_Town"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://altezzatravel.com/articles/stone-town-zanzibar-guide"
+unmodelled: []
+notes: |
+  The Catholic cathedral, which French missionaries built in the Romanesque manner after the cathedral of Marseille, much smaller. Its two towers, 25 metres high, are seen from the sea
+  and from the roofs, but the church is hard to find in the lanes of the Baghani quarter.
+  The glass and the tiles came from France. The paintings of the Old Testament inside were lost or spoilt in a restoration of 2014, by the English and Swahili articles.
+  No page names a dress for it; the town asks for covered shoulders and knees.

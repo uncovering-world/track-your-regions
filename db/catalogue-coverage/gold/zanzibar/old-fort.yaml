@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-fort
+ids: {wikidata: Q3748659}
+statements:
+  name: Old Fort
+  alias: [Ngome Kongwe, Arab Fort, Boma la Kale la Zanzibar]
+  shape: point
+  location: {lat: -6.16139, lon: 39.1892}
+  placed_in: Tanzania > Zanzibar > Unguja > Zanzibar City
+  within: {value: stone-town-of-zanzibar, source: "https://en.wikipedia.org/wiki/Old_Fort_of_Zanzibar"}
+  stood: {from: "1701", source: "https://de.wikipedia.org/wiki/Stone_Town", note: "the year it was finished; the English infobox has 1699"}
+  construction:
+    - {from: "1698", until: "1701", source: "https://de.wikipedia.org/wiki/Stone_Town", note: "the English text, quoting a source, has a Portuguese fort of the 17th century rebuilt by the Omanis; the Italian article on the town calls that a mistake"}
+    - {from: "1946", until: "1948", source: "https://www.dumaexplorer.com/blog/the-old-fort-of-zanzibar-history-culture-and-its-next-chapter", note: "the entrance on the sea side rebuilt, with a gatehouse for the Ladies Club; 1947 by the English article"}
+    - {from: "1994", until: "1994", source: "https://www.dumaexplorer.com/blog/the-old-fort-of-zanzibar-history-culture-and-its-next-chapter", note: "the open-air amphitheatre in the court"}
+  use:
+    - {value: fortress, from: "1701", until: "", source: "https://de.wikipedia.org/wiki/Stone_Town"}
+    - {value: prison, from: "18XX", until: "", source: "https://en.wikipedia.org/wiki/Old_Fort_of_Zanzibar", note: "people were also executed here, by the German article on the town; afterwards barracks"}
+    - {value: terminus and depot of the railway to Bububu, from: "1905", until: "1928", source: "https://en.wikipedia.org/wiki/Old_Fort_of_Zanzibar", note: "until about 1930 by others"}
+    - {value: "ladies' club with a tennis court", from: "1946", until: "1964~", source: "https://www.dumaexplorer.com/blog/the-old-fort-of-zanzibar-history-culture-and-its-next-chapter", note: "or from 1948; after the revolution of 1964 the fort fell into disuse"}
+    - {value: cultural centre with shops and a stage, from: "1994", source: "https://de.wikipedia.org/wiki/Stone_Town"}
+  closure: {from: "2026-01", source: "https://www.dumaexplorer.com/blog/the-old-fort-of-zanzibar-history-culture-and-its-next-chapter", note: "for renovation; no date of reopening had been given by the middle of 2026 (page of 11 November 2026). The Fumba Times of 4 May 2026 also has the music festival leave it for the works"}
+  access: {value: none, source: "https://www.dumaexplorer.com/blog/the-old-fort-of-zanzibar-history-culture-and-its-next-chapter", note: "only the walls are seen, from outside (page of 11 November 2026). Two guides of 2026 still describe it as open, one of them for about 3 dollars (USD); before the works the court was free"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Old_Fort_of_Zanzibar"
+  picture: "Old Fort Zanzibar, 2010.jpg"
+kinds:
+  castles-and-fortresses: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3748659"
+  - "https://en.wikipedia.org/wiki/Old_Fort_of_Zanzibar"
+  - "https://es.wikipedia.org/wiki/Fuerte_Viejo_de_Zanzíbar"
+  - "https://it.wikipedia.org/wiki/Forte_arabo_di_Stone_Town"
+  - "https://sw.wikipedia.org/wiki/Ngome_Kongwe,_Zanzibar"
+  - "https://de.wikipedia.org/wiki/Stone_Town"
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+  - "https://en.wikipedia.org/wiki/Timeline_of_Zanzibar_City"
+  - "https://www.dumaexplorer.com/blog/the-old-fort-of-zanzibar-history-culture-and-its-next-chapter"
+  - "https://allafrica.com/stories/202602200055.html"
+  - "https://altezzatravel.com/articles/stone-town-zanzibar-guide"
+  - "https://www.nomadotravel.app/en/guides/stone-town-walking-guide"
+  - "https://fumba.town/2025/03/24/the-big-make-over/"
+  - "https://fumba.town/2026/05/04/long-live-busara/"
+unmodelled: []
+notes: |
+  The oldest building of Stone Town, a square of high brown walls with battlements around a court, beside the House of Wonders and across the road from Forodhani Gardens. Arabs of Oman
+  built it after they had driven the Portuguese out, on the ground of a Portuguese church of 1598; pieces of the church are still seen in the court. In 1753 it held out against the Mazrui of Mombasa.
+  It was restored in 1997. Before it was shut the court had shops, a café and the headquarters of the Zanzibar International Film Festival.
+  The walls were cleaned by March 2025. In February 2026 the government of Zanzibar and Infinity Developments of Dubai signed an agreement of 12 million dollars (USD) to restore it
+  together with the High Court and the old baths. The shopkeepers are to be moved to a place nearby.
+  The music festival Sauti za Busara, held here for 22 years, moved in February 2026 to a ground by the Mnazi Mmoja hospital.

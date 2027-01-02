@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: old-dispensary
+ids: {wikidata: Q4009183}
+statements:
+  name: Old Dispensary
+  alias: [Ithnashiri Dispensary, Stone Town Cultural Centre]
+  shape: point
+  location: {lat: -6.15839, lon: 39.19262}
+  placed_in: Tanzania > Zanzibar > Unguja > Zanzibar City
+  within: {value: stone-town-of-zanzibar, source: "https://en.wikipedia.org/wiki/Old_Dispensary_(Zanzibar)"}
+  address: Mizingani Road
+  stood: {from: "1894", source: "https://en.wikipedia.org/wiki/Old_Dispensary_(Zanzibar)"}
+  construction: {from: "1887", until: "1894", source: "https://en.wikipedia.org/wiki/Old_Dispensary_(Zanzibar)", note: "stopped for a time in 1893, when the money ran out"}
+  use:
+    - {value: dispensary with flats above it, from: "1900", until: "1964", source: "https://en.wikipedia.org/wiki/Old_Dispensary_(Zanzibar)", note: "it had been meant as a hospital for the poor"}
+    - {value: cultural centre, from: "1997", until: "", source: "https://de.wikipedia.org/wiki/Stone_Town", note: "with a small museum of the town's history"}
+    - {value: health clinic, source: "https://www.nomadotravel.app/en/attractions/old-dispensary", note: "by this page alone, of 22 October 2026"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Old_Dispensary_(Zanzibar)"
+  picture: "Old dispensary front, Stone Town.jpg"
+kinds:
+  architecture: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q4009183"
+  - "https://en.wikipedia.org/wiki/Old_Dispensary_(Zanzibar)"
+  - "https://it.wikipedia.org/wiki/Vecchio_dispensario"
+  - "https://sw.wikipedia.org/wiki/Zahanati_ya_Ithnashiri"
+  - "https://de.wikipedia.org/wiki/Stone_Town"
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+  - "https://en.wikipedia.org/wiki/List_of_landmarks_in_Stone_Town"
+  - "https://en.wikipedia.org/wiki/Tharia_Topan"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://www.nomadotravel.app/en/attractions/old-dispensary"
+unmodelled: []
+notes: |
+  A house of four floors on the seafront near the ferry, with carved wooden balconies and coloured glass in the Indian manner over walls of coral stone with classical plaster. Inside is a covered court with carved bridges.
+  Tharia Topan, an Ismaili merchant, began it for the 50 years of Queen Victoria's reign and died in 1891; his widow went on, and a new owner finished it. Haji Nasser Nurmohamed
+  bought it in 1900 and put the dispensary on the ground floor; by the Swahili article it was his heirs who bought it, for the charity he had left.
+  The state took it after the revolution of 1964 and it fell into decay. The Aga Khan Trust for Culture restored it from 1990 to April 1994.
+  The front is seen from the street. Whether one can go inside in January 2027 is not known: a page of 22 October 2026 had heard of free entry, found no sure hours and has the ground floor perhaps shut to visitors.

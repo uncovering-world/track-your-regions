@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: emerson-on-hurumzi
+statements:
+  name: Emerson on Hurumzi
+  alias: [Emerson on Hurumzi Hotel, Hurumzi]
+  shape: point
+  location: {value: {lat: -6.16116, lon: 39.19074}, source: "https://www.openstreetmap.org/node/3611613497"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://en.wikivoyage.org/wiki/Stone_Town"}
+  within: {value: stone-town-of-zanzibar, source: "https://fumba.town/2020/01/03/emerson-skeens-zanzibar/"}
+  address: 236 Hurumzi Street
+  stood: {from: "18XX", source: "https://fumba.town/2020/12/14/best-rooftop-bars-stone-town-zanzibar/", note: "a house of the merchant Tharia Topan in the late 1800s; no page dates its building"}
+  use:
+    - {value: house of Tharia Topan, from: "18XX", until: "", source: "https://fumba.town/2020/12/14/best-rooftop-bars-stone-town-zanzibar/", note: "the page speaks of this house and its sister Emerson Spice together; by the sister hotel's own page Topan had that one from 1873"}
+    - {value: hotel with a restaurant on the roof, from: "199X", source: "https://fumba.town/2020/01/03/emerson-skeens-zanzibar/", note: "opened by Emerson Skeens in the early 1990s, the very first boutique hotel in the town"}
+  access: {value: open, source: "https://fumba.town/2020/01/03/emerson-skeens-zanzibar/", note: "still taking guests in November 2026, by the update on this page. Dinner on the roof is a set menu and is booked ahead; it was 40 dollars (USD) in December 2020"}
+  visible: something
+  picture: {rule: "The roof terrace with its cushions, or the house seen from Hurumzi Street", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  historic-hotels: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://en.wikipedia.org/wiki/Tharia_Topan"
+  - "https://fumba.town/2020/01/03/emerson-skeens-zanzibar/"
+  - "https://fumba.town/2020/12/14/best-rooftop-bars-stone-town-zanzibar/"
+  - "https://fumba.town/2024/08/07/emerson-remembered-cultural-pioneer-of-stone-town/"
+  - "https://fumba.town/2025/09/29/zanzibars-7-best-museums/"
+  - "https://emersonspice.com/about/"
+  - "https://www.zanzibar.com/places/emerson-on-hurumzi-rooftop-restaurant/"
+  - "https://www.nomadotravel.app/en/attractions/zanzibar-princess-salme-museum"
+  - "https://www.openstreetmap.org/node/3611613497"
+unmodelled: []
+notes: |
+  A hotel in a tall merchant's house, with old furniture and a tea house on the roof, where guests eat on cushions with a view over the whole town to the sea, and taarab is played. The way up is by many stairs.
+  Emerson Skeens, who came to Zanzibar in 1989 and died on 31 May 2014, also made the sister hotel Emerson Spice and helped to found the town's music academy.
+  The small museum of Princess Salme is in the hotel.

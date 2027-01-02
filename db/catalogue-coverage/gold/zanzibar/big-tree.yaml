@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: big-tree
+statements:
+  name: The Big Tree
+  alias: [Big Tree, Il grande albero]
+  shape: point
+  location: {value: {lat: -6.15878, lon: 39.1919}, source: "https://www.openstreetmap.org/node/2357522583"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://it.wikipedia.org/wiki/Stone_Town"}
+  within: {value: stone-town-of-zanzibar, source: "https://it.wikipedia.org/wiki/Stone_Town"}
+  address: Mizingani Road
+  stood: true
+  access: {value: open, source: "https://it.wikipedia.org/wiki/Stone_Town", note: "on the seafront, in the open street"}
+  visible: something
+  picture: {value: "Stone Town Big Tree.jpg", note: "in August 2018"}
+kinds: {}
+sources:
+  - "https://it.wikipedia.org/wiki/Stone_Town"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://commons.wikimedia.org/wiki/File:Stone_Town_Big_Tree.jpg"
+  - "https://www.openstreetmap.org/node/2357522583"
+unmodelled: []
+notes: |
+  A large old fig tree (ficus) on the seafront by the Old Dispensary, a landmark seen in many photographs. Carpenters who build and mend boats usually work in its shade.
+  Mercury's Restaurant is opposite. It stands by the road and needs no ticket.
+  No page that was read says how old it is.

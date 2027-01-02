@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: stone-town-walking-tour
+statements:
+  name: Guided walk through Stone Town
+  shape: none
+  is_class: true
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Zanzibar City, source: "https://altezzatravel.com/articles/stone-town-zanzibar-guide"}
+  held_at: {value: stone-town-of-zanzibar, source: "https://altezzatravel.com/articles/stone-town-zanzibar-guide"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/zanzibar-doors", note: "with a local guide, 2 to 3 hours; prices differ from guide to guide (page of 22 October 2026), and a guide revised on 26 May 2026 has about 2 hours. A licensed guide is best found through the hotel"}
+  picture: {rule: "A guide with visitors in a lane of Stone Town", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://altezzatravel.com/articles/stone-town-zanzibar-guide"
+  - "https://www.nomadotravel.app/en/attractions/zanzibar-doors"
+  - "https://www.nomadotravel.app/en/guides/stone-town-walking-guide"
+  - "https://africageographic.com/stories/walk-discovery-zanzibars-stone-town/"
+  - "https://fumba.town/2025/09/29/zanzibars-7-best-museums/"
+unmodelled: []
+notes: |
+  On foot through the lanes past the carved doors, the market, the cathedral with the old slave market and the seafront. Shops and sights are not included: each sight sells its own ticket.
+  Men who offer to guide stand near the Old Fort and the seafront; some know the town well, others lead to shops that pay them. A walk without a guide through the main sights takes 3 to 4 hours, by the page of October 2026. The morning before 9:00 is cooler and emptier.
+  The head of the Princess Salme Museum also leads a walk to the places of her life (September 2025).
