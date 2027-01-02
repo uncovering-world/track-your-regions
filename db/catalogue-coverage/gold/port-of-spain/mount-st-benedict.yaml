@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mount-st-benedict
+ids: {wikidata: Q6923390}
+statements:
+  name: Mount St. Benedict
+  alias: [Mount Saint Benedict, Mount Saint Benedict Abbey, Abbey of Our Lady of Exile]
+  shape: point
+  location: {lat: 10.6628, lon: -61.3964}
+  address: "St. John's Road, Tunapuna"
+  placed_in: {value: Trinidad and Tobago > Trinidad > Tunapuna–Piarco, source: "https://en.wikipedia.org/wiki/Mount_Saint_Benedict"}
+  founded: {from: "1912", source: "https://en.wikipedia.org/wiki/Mount_Saint_Benedict", note: "the land was the monks' by 27 June and the first three came on 6 October"}
+  construction:
+    - {from: "1964", until: "1976", source: "https://caribbeanhistoryarchives.blogspot.com/2011/11/st-benedict-of-nursia.html", note: "the tower"}
+    - {from: "1952", until: "", source: "https://caribbeanhistoryarchives.blogspot.com/2011/11/st-benedict-of-nursia.html", note: "the abbey church of today and most of the monks' living quarters; guest rooms and a rest house for pilgrims were finished in 1954"}
+    - {until: "1916", source: "https://en.wikipedia.org/wiki/Mount_Saint_Benedict", note: "the Pax Guest House"}
+    - {until: "1913", source: "https://en.wikipedia.org/wiki/Mount_Saint_Benedict", note: "the first chapel, 68 by 21 feet; the first Mass in it was on 10 August"}
+  maker: {value: Brother Gabriel, role: architect, source: "https://caribbeanhistoryarchives.blogspot.com/2011/11/st-benedict-of-nursia.html", note: "a monk of the abbey, architect and builder, who guided the building programme of 1952"}
+  stood: {from: "1913", source: "https://en.wikipedia.org/wiki/Mount_Saint_Benedict", note: "from the first chapel; the church of today is of the 1950s"}
+  use: {value: monastery, from: "1912", source: "https://en.wikipedia.org/wiki/Mount_Saint_Benedict", note: "an abbey since February 1947, by the Dutch article and the history of the abbey (https://caribbeanhistoryarchives.blogspot.com/2011/11/st-benedict-of-nursia.html)"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/mount-st-benedict/", note: "every day from 6 am to 6 pm, free, people of all faiths and of none; the dress asked for is smart casual (page of April 2026)"}
+  visible: something
+  website: "https://mountstbenedictabbey.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mount_Saint_Benedict"
+  picture: {value: "TnT St. Augustine Mount St. Benedict.jpg", note: "in January 2014"}
+kinds:
+  places-of-worship: {type: monastery}
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6923390"
+  - "https://en.wikipedia.org/wiki/Mount_Saint_Benedict"
+  - "https://nl.wikipedia.org/wiki/Mount_Saint_Benedict"
+  - "https://en.wikivoyage.org/wiki/Trinidad"
+  - "https://caribbeanhistoryarchives.blogspot.com/2011/11/st-benedict-of-nursia.html"
+  - "https://www.guardian.co.tt/article-6.2.432217.8aaa0cc0e6"
+  - "https://visittrinbago.tt/attractions/mount-st-benedict/"
+  - "https://mountstbenedictabbey.org/"
+unmodelled:
+  - fact: "William Wellesley Campbell, a doctor of British Guiana, lived at Mount St. Benedict as Brother Simeon from 1949 until his death in 1962"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A Benedictine abbey with a tower and red roofs, high on the green slope of the Northern Range above Tunapuna and St Augustine. From the benches by the church one looks over the towns along the foot of the hills and the plain of central Trinidad.
+  The monks came from Bahia in Brazil, where the government was taking church property, and Dom Mayeul de Caigny bought a cocoa plantation here. Their first home was a hut of wood and branches. The tourism board calls it the oldest monastery of the region.
+  People of several faiths come to pray, to ask the monks for advice, or to sit in peace. Ten monks lived here by the English article.
+  The Pax Guest House, built in 1916, serves tea in the afternoon in a tea room of the Second World War. The monks also make yoghurt, which is sold all over the country.
+  The abbey's own page, of 2023, gives its hours as Monday to Friday 9 am to 5 pm, Saturday by appointment, and closed on Sunday.

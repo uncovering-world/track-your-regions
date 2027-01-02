@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chaguaramas
+ids: {wikidata: Q2652350}
+statements:
+  name: Chaguaramas
+  alias: [Chaguaramas National Park]
+  shape: area
+  location: {lat: 10.68333, lon: -61.63333}
+  placed_in: {value: Trinidad and Tobago > Trinidad > Diego Martin, source: "https://de.wikipedia.org/wiki/Chaguaramas_(Trinidad_und_Tobago)"}
+  founded: {from: "1961", source: "https://de.wikipedia.org/wiki/Chaguaramas_(Trinidad_und_Tobago)", note: "the national park; the Spanish article gives the same year"}
+  construction:
+    - {from: "1941-03-01", until: "1941-06", source: "https://chaguaramas.com/history-american", note: "the United States' naval base and air station, in full operation in 1943. The page has it commissioned on Friday, 1 June 1941, but that day was a Sunday, so only the month is kept"}
+  use:
+    - {value: national park, from: "1961", source: "https://de.wikipedia.org/wiki/Chaguaramas_(Trinidad_und_Tobago)"}
+    - {value: naval base of the United States, from: "1941", until: "1963", source: "https://en.wikipedia.org/wiki/Chaguaramas,_Trinidad_and_Tobago", note: "leased in 1940, scaled back in 1956 and given back in 1963; Caribbean Beat has the last Americans leave in 1967. The opening in 1941 is by https://chaguaramas.com/history-american"}
+    - {value: base for whaling, from: "18XX", until: "", source: "https://de.wikipedia.org/wiki/Chaguaramas_(Trinidad_und_Tobago)", note: "in the late 19th century"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/chaguaramas-boardwalk/", note: "the boardwalk and the road of the Bamboo Cathedral at all hours and free (pages of September 2026); falls and trails on the authority's guided walks"}
+  visible: something
+  website: "https://chaguaramas.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chaguaramas,_Trinidad_and_Tobago"
+  picture: {value: "TnT Chaguaramas Five Islands 2.jpg", note: "the boardwalk with the Five Islands beyond, in January 2014"}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2652350"
+  - "https://en.wikipedia.org/wiki/Chaguaramas,_Trinidad_and_Tobago"
+  - "https://de.wikipedia.org/wiki/Chaguaramas_(Trinidad_und_Tobago)"
+  - "https://es.wikipedia.org/wiki/Chaguaramas_(Trinidad_y_Tobago)"
+  - "https://fr.wikipedia.org/wiki/Chaguaramas_(Trinité-et-Tobago)"
+  - "https://ru.wikipedia.org/wiki/Чагуарамас"
+  - "https://zh.wikipedia.org/wiki/查瓜拉马斯"
+  - "https://en.wikivoyage.org/wiki/Chaguaramas"
+  - "https://chaguaramas.com/history-american"
+  - "https://chaguaramas.com/history-british"
+  - "https://chaguaramas.com/tours-1"
+  - "https://www.caribbean-beat.com/issue-105/working-yankee-dollar"
+  - "https://visittrinbago.tt/attractions/chaguaramas-boardwalk/"
+  - "https://visittrinbago.tt/attractions/bamboo-cathedral-tracking-station/"
+  - "https://visittrinbago.tt/attractions/chagville/"
+  - "https://visittrinbago.tt/attractions/scotland-bay/"
+  - "https://visittrinbago.tt/attractions/edith-falls/"
+  - "https://visittrinbago.tt/things-to-do/hiking/mountain-biking-in-chaguaramas/"
+unmodelled: []
+notes: |
+  The north-western tip of Trinidad, about 14 km from Port of Spain: wooded hills, one of the few dry forests left in Trinidad, small bays and marinas, the centre of sailing on the island. The name is from the Arawak word for palms and has no fixed bounds. The German article puts the area at about 60 square kilometres and counts the small islands round it.
+  On the shore road are the boardwalk, about 1,300 feet long, and Chagville Beach, which has no lifeguard. Inland lies Tucker Valley, with the Bamboo Cathedral, the golf course of nine holes and the road to Macqueripe Bay. Howler and capuchin monkeys live in the forest.
+  The Chaguaramas Development Authority runs the park. Its guides lead groups of ten and more to Edith Falls, 180 metres by the authority, for 40 Trinidad and Tobago dollars (TTD), children 30 (page of September 2026). Scotland Bay, good for a swim, is reached by boat or on foot.
+  In 1797 the Spanish admiral Apodaca had his fleet sunk here before the stronger British one. In 1805 the slaves on the French sugar estates here rose. In 1940 Britain leased the whole peninsula to the United States, and by the beginning of 1942 the villagers had been moved out and their houses pulled down. In 1960 people marched in the rain to ask for it back.
+  It was meant to be the capital of the West Indies Federation, which broke up in 1962. The treaty that founded the Caribbean Community, CARICOM, was signed here in 1973.
+  The Spanish, French and Chinese articles and Wikidata's item are on the settlement, whose name people use for the whole peninsula.

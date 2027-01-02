@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: asa-wright-nature-centre
+ids: {wikidata: Q4803181}
+statements:
+  name: Asa Wright Nature Centre
+  alias: [Asa Wright Nature Centre and Lodge]
+  shape: area
+  location: {lat: 10.71788, lon: -61.29848}
+  address: "7 3/4 mile mark, Blanchisseuse Road, Arima"
+  placed_in: {value: Trinidad and Tobago > Trinidad > Tunapuna–Piarco, source: judgement, note: "in the Arima valley on the road from Arima to Blanchisseuse, which the German article on Blanchisseuse puts in this region; the borough of Arima is the town only"}
+  founded: {from: "1967-12-22", source: "https://en.wikipedia.org/wiki/Asa_Wright_Nature_Centre", note: "the trust; Wikidata and the infobox of the English article have 1949, the year the Wrights bought the estate"}
+  construction:
+    - {from: "1936~", until: "", source: "https://en.wikipedia.org/wiki/Asa_Wright_Nature_Centre", note: "two bathrooms, a guest house of two rooms and a bathing pool at the foot of the waterfall, for Joseph Holmes, who bought the estate in 1936"}
+    - {from: "1906", until: "1908", source: "https://en.wikipedia.org/wiki/Asa_Wright_Nature_Centre", note: "the house with the veranda, for Charles Meyer"}
+  use:
+    - {value: nature centre and lodge, from: "1967", source: "https://en.wikipedia.org/wiki/Asa_Wright_Nature_Centre"}
+    - {value: cocoa estate, until: "", source: "https://en.wikipedia.org/wiki/Asa_Wright_Nature_Centre", note: "called Clearwater, then Spring Hill"}
+  closure: {from: "2020-03", until: "2023", source: "https://de.wikipedia.org/wiki/Asa_Wright_Nature_Centre", note: "in the pandemic; the centre gave up running the lodge in February 2021, and it was opened again step by step in the first half of 2023 by the firm HADCO"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/hadco-experiences-at-asa-wright-nature-centre/", note: "9 am to 5 pm; a day pass 550 Trinidad and Tobago dollars (TTD), children from 6 to 12 275, under 6 free (page of April 2026)"}
+  visible: something
+  website: "https://asawright.org/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Asa_Wright_Nature_Centre"
+  picture: {value: "089 Northern Range, Asa Wright Nature Centre - 28.11.07.jpg", note: "the veranda of the house, in November 2007"}
+kinds:
+  national-parks-and-reserves: {}
+  wildlife-encounters: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q4803181"
+  - "https://en.wikipedia.org/wiki/Asa_Wright_Nature_Centre"
+  - "https://de.wikipedia.org/wiki/Asa_Wright_Nature_Centre"
+  - "https://es.wikipedia.org/wiki/Centro_natural_Asa_Wright"
+  - "https://de.wikipedia.org/wiki/Blanchisseuse"
+  - "https://en.wikivoyage.org/wiki/Port_of_Spain"
+  - "https://asawright.org/visitor-rules-and-guidelines/"
+  - "https://visittrinbago.tt/attractions/hadco-experiences-at-asa-wright-nature-centre/"
+  - "https://conferences.sta.uwi.edu/whereoceansjoin/tour/"
+unmodelled:
+  - fact: "Asa Wright lived on the estate that is now the Asa Wright Nature Centre from 1949 until her death in 1971"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "The explorer William Beebe stayed in the house of the Asa Wright Nature Centre in 1949, while his own station, Simla, was being made ready down the road"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "Dunston Cave and the Oilbird Trail of the Asa Wright Nature Centre have rules of their own and are entered only with a guide, while the other trails are walked freely"
+    class: part-state
+    missing: "a part with its own rule of access: access is stated of the whole place only"
+notes: |
+  A reserve in the rain forest of the Northern Range and one of the best known places in the Caribbean to watch birds. From the veranda of an old estate house one watches the birds that come to the feeding places within sight, where fruit and bread are put out and nectar draws the hummingbirds; 256 kinds of birds have been recorded, by the English article and the tourism board; the German article says 400.
+  Oilbirds, which fly by night and eat fruit, nest in Dunston Cave. They are easily disturbed, and one goes there only with a guide.
+  The trails are open from 6 am to 6 pm. Closed shoes are asked for, because of snakes, and drones and recorded bird calls are not allowed. People also bathe in a natural pool.
+  The land was a cocoa estate. Its last private owners, Newcombe and Asa Wright, had naturalists to stay in the 1950s, among them David and Barbara Snow. In 1967 the estate became a trust for the birds, and the trust still owns it. Simla, the research station of William Beebe four miles down the road, was given to it in 1974. All its lands are over 1,300 acres.
+  When HADCO opened the centre again, the price of a day pass went up by over 800 per cent, and the papers objected. Quarries of a state company are coming closer to the land, by the German article.
+  One comes by the narrow road from Arima, about an hour from Port of Spain. One can also stay the night.

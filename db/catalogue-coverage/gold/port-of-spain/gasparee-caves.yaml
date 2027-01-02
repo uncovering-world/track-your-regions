@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: gasparee-caves
+statements:
+  name: Gasparee Caves
+  alias: [Gasparee Cave]
+  shape: point
+  placed_in: {value: Trinidad and Tobago > Trinidad > Diego Martin, source: "https://de.wikipedia.org/wiki/Gaspar_Grande"}
+  within: {value: chaguaramas, source: "https://en.wikipedia.org/wiki/Chaguaramas,_Trinidad_and_Tobago", note: "on the island of Gaspar Grande, which the Chaguaramas Development Authority counts within its bounds"}
+  part_of: {value: down-the-islands, role: member, source: "https://visittrinbago.tt/things-to-do/tours/boat-cruise-down-d-islands-in-trinidad/", note: "the first stop of a cruise"}
+  use:
+    - {value: show cave, from: "1981", source: "https://de.wikipedia.org/wiki/Gaspar_Grande", note: "the year it was opened to the public"}
+  closure: {from: "2026-12-08", source: "https://chaguaramas.com/public-notice", note: "until further notice, for maintenance, upgrade and safety works; the day is the notice's"}
+  access: {value: none, source: "https://chaguaramas.com/public-notice", note: "closed to visitors in January 2027. Before, one came with a guide of the Chaguaramas Development Authority: a tour of three hours with the boat, for groups of ten and more, 120 Trinidad and Tobago dollars (TTD) and 90 for children (https://chaguaramas.com/tour-gasparee-caves, undated)"}
+  visible: something
+  website: "https://chaguaramas.com/tour-gasparee-caves"
+  picture: {value: "FMIB 48944 Second Picture of the Cave.jpeg", note: "a print of 1910 of the inside of the cave; no newer picture of it was found"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://chaguaramas.com/public-notice"
+  - "https://chaguaramas.com/tour-gasparee-caves"
+  - "https://chaguaramas.com/tours-1"
+  - "https://en.wikipedia.org/wiki/Gaspar_Grande"
+  - "https://de.wikipedia.org/wiki/Gaspar_Grande"
+  - "https://es.wikipedia.org/wiki/Isla_Gaspar_Grande"
+  - "https://fr.wikipedia.org/wiki/Gaspar_Grande"
+  - "https://en.wikipedia.org/wiki/Chaguaramas,_Trinidad_and_Tobago"
+  - "https://visittrinbago.tt/attractions/gasparee-caves/"
+  - "https://visittrinbago.tt/things-to-do/sites-attractions/gasparee-caves/"
+  - "https://visittrinbago.tt/things-to-do/tours/gasparee-caves/"
+  - "https://visittrinbago.tt/things-to-do/tours/gasparee-caves-adventure-with-cruise-in-trinidad/"
+  - "https://visittrinbago.tt/things-to-do/tours/boat-cruise-down-d-islands-in-trinidad/"
+  - "https://www.caribbean-beat.com/issue-133/among-the-dragons-mouths"
+  - "https://www.guardian.co.tt/article-6.2.447945.6acb6c8e1f"
+  - "https://www.guardian.co.tt/article-6.2.353122.7dc1e5a98e"
+  - "https://commons.wikimedia.org/wiki/File:FMIB_48944_Second_Picture_of_the_Cave.jpeg"
+unmodelled: []
+notes: |
+  A limestone cave on the island of Gaspar Grande, also called Gasparee, in the Gulf of Paria off Chaguaramas. Stairs go down among stalactites and stalagmites to a clear pool, the Blue Grotto, whose deep blue water glistens in the sunlight from a hole in the roof. The sea feeds the pool, and it rises and falls with the tide; the German article calls its water fresh. Bats live in the cave.
+  The pages give its depth as 100 feet, as 80 feet and as 35 metres.
+  Boats land at Pointe Baleine at the western end of the island, and a walk uphill through dry forest with giant cactus leads to the entrance, 20 minutes for one group. The name Pointe Baleine, whale point, is from the whaling station that a captain set up there after 1826.
+  A writer of 1910 found the caves unknown to most people of Trinidad. Later children used to play in it on their own and jump into the pool.
+  On the island are also other caves, the remains of Spanish and British forts, and holiday houses.

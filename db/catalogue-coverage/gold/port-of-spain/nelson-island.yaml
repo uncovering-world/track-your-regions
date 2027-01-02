@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nelson-island
+ids: {wikidata: Q6990581}
+statements:
+  name: Nelson Island
+  alias: [Neilson's Island, Nelson's Island]
+  shape: area
+  location: {lat: 10.65837, lon: -61.59903}
+  placed_in: {value: Trinidad and Tobago > Trinidad > Diego Martin, source: "https://www.wikidata.org/wiki/Q49295709", note: "the region of the Five Islands"}
+  part_of: {value: five-islands, role: component, source: "https://en.wikipedia.org/wiki/Nelson_Island_(Trinidad_and_Tobago)"}
+  construction:
+    - {from: "194X", until: "194X", source: "https://citizensforconservationtt.org/home/sites/nelsons-island/", note: "the American gun emplacement on the east side, of which a part remains, and the cable causeway to Rock Island, in the early 1940s"}
+    - {from: "185X~", until: "185X~", source: "https://citizensforconservationtt.org/home/sites/nelsons-island/", note: "outbuildings and a deep-water landing for the traffic in indentured labour, in the middle of the 19th century; in ruin"}
+    - {until: "1802", source: "https://citizensforconservationtt.org/home/sites/nelsons-island/", note: "the quarantine station, still in a fairly sound state; built by enslaved Africans, by https://guardian.co.tt/opinion/nelson-island-at-the-centre-of-tts-history-6.2.2585045.f65f7fd1d0. The Finnish article calls the building of 1802 a barracks for British soldiers"}
+  use:
+    - {value: place of detention, from: "1970", until: "1970", source: "https://www.caribbean-beat.com/issue-133/among-the-dragons-mouths", note: "of Black Power activists, for several months"}
+    - {value: military post of the United States, from: "194X", until: "194X", source: "https://citizensforconservationtt.org/home/sites/nelsons-island/"}
+    - {value: place of detention, from: "193X", until: "194X", source: "https://citizensforconservationtt.org/home/sites/nelsons-island/", note: "of the union leader Tubal Uriah Butler, and of Jewish men from Germany and Austria held as enemy aliens"}
+    - {value: depot for indentured immigrants from India, from: "1865", until: "1917", source: "https://guardian.co.tt/opinion/nelson-island-at-the-centre-of-tts-history-6.2.2585045.f65f7fd1d0", note: "Caribbean Beat and the Finnish article give 1866 to 1917; the tourism board and Citizens for Conservation have 1845 to 1921, though until 1865 the ships came to Port of Spain"}
+    - {value: quarantine station, from: "1802", until: "", source: "https://citizensforconservationtt.org/home/sites/nelsons-island/"}
+  access: {value: restricted, source: "https://visittrinbago.tt/attractions/nelson-island/", note: "by boat on a booked tour of half a day or a day, any day of the week, the price on request; not for wheelchairs (page of April 2026). One may land only with the permission of the National Trust (https://visittrinbago.tt/things-to-do/sites-attractions/nelson-island/, 2020)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Nelson_Island_(Trinidad_and_Tobago)"
+  picture: {value: "Nelson Island, Trinidad and Tobago.JPG", note: "in July 2008"}
+kinds:
+  historical-sites: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q6990581"
+  - "https://www.wikidata.org/wiki/Q49295709"
+  - "https://en.wikipedia.org/wiki/Nelson_Island_(Trinidad_and_Tobago)"
+  - "https://fi.wikipedia.org/wiki/Nelson_(Trinidad_ja_Tobago)"
+  - "https://citizensforconservationtt.org/home/sites/nelsons-island/"
+  - "https://guardian.co.tt/opinion/nelson-island-at-the-centre-of-tts-history-6.2.2585045.f65f7fd1d0"
+  - "https://caribbeanhistoryarchives.blogspot.com/2011/10/nelson-island.html"
+  - "https://www.caribbean-beat.com/issue-133/among-the-dragons-mouths"
+  - "https://visittrinbago.tt/attractions/nelson-island/"
+  - "https://visittrinbago.tt/things-to-do/sites-attractions/nelson-island/"
+unmodelled:
+  - fact: "The labour leader Tubal Uriah Butler was held on Nelson Island in the late 1930s and the early 1940s"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "George Weekes, the president of the Oilfields Workers' Trade Union, and Geddes Granger, the leader of the National Joint Action Committee, were held on Nelson Island in 1970"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The small island where from the 1860s the people who came from India under indenture first set foot in Trinidad, and so called the Ellis Island of Trinidad and Tobago. About 114,000 of them were processed here; the Finnish article has 116,483, and Chinese workers too. They had been more than three months at sea. Their blankets were fumigated, a doctor looked at them, and from here they went on by small boats to Port of Spain and the estates. Officers wrote down a caste, a village or a father's name, and many a family name of today began so.
+  Visitors see the old buildings, ruins, jail cells, gun bunkers and trails, and can look for forebears in the lists of immigrants. Butler's Cottage is also on the island.
+  Before the Europeans the Warao and Nepuyo peoples stopped here to fish and trade.
+  After the attempted coup of 1990 the buildings were made ready for the insurgents; Caribbean Beat says they were never brought here, while the Guardian writes of talk that they were.
+  In May 2026 the prime minister proposed a new name for the island. Whether it got one is not known.

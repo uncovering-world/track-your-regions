@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: paramin
+ids: {wikidata: Q7135247}
+statements:
+  name: Paramin
+  shape: area
+  location: {lat: 10.7385, lon: -61.5119}
+  placed_in: {value: Trinidad and Tobago > Trinidad > Diego Martin, source: "https://en.wikipedia.org/wiki/Paramin"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Paramin"
+  picture: {value: "TT Paramin Fond Pois Doux Road.jpg", note: "the road and houses of Fond Pois Doux, in April 2026"}
+kinds:
+  towns-and-villages: {}
+  viewpoints: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q7135247"
+  - "https://en.wikipedia.org/wiki/Paramin"
+  - "https://es.wikipedia.org/wiki/Paramin"
+  - "https://visittrinbago.tt/attractions/paramin-village/"
+  - "https://visittrinbago.tt/attractions/la-vigie-paramin-lookout/"
+  - "https://visittrinbago.tt/things-to-do/cuisine/breakfast-and-sunday-lunch-in-paramin-trinidad-with-mark-wiens/"
+  - "https://visittrinbago.tt/things-to-do/tours/misty-blue-mountain-the-paramin-experience/"
+  - "https://visittrinbago.tt/things-to-do/tours/paramin-the-mountain-spice/"
+  - "https://tradeind.gov.tt/tag/sites/"
+unmodelled: []
+notes: |
+  A steep, scattered farming village on one of the highest places of the western Northern Range, above Maraval. It grows chives, thyme, parsley and peppermint for the market and is called the herb basket of Trinidad.
+  Many of its people descend from French Creoles who came after the Cédula of Population of 1783, others from people of Venezuela who came in the nineteenth century to plant cocoa. Some of the first settlers had run away from slavery in the valleys of Maraval and Diego Martin.
+  From the La Vigie lookout on Fond Pois Doux Road one sees both the Caribbean Sea and Port of Spain. It is free, from 5 am to 8 pm, with gazebos for groups (page of May 2026).
+  Parang and crèche are sung here at Christmas. On Dimanche Gras, the Sunday before Carnival, the church of Our Lady of Guadalupe holds a mass mostly in French Creole, with the choir in plaid. At Carnival the Paramin Blue Devils come out, painted blue, blowing fire and dancing to biscuit tins.
+  Several guides bring people up by jeep for cocoa tea, coconut bake and a walk through the herb gardens. The English article also tells of walks to a cave with bats and to the hill and waterfall of Saut d'Eau.

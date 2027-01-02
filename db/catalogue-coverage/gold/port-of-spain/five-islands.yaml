@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: five-islands
+ids: {wikidata: Q49295709}
+statements:
+  name: Five Islands
+  alias: [The Parakeets, Las Cotorras]
+  shape: area
+  location: {lat: 10.65806, lon: -61.59917}
+  placed_in: {value: Trinidad and Tobago > Trinidad > Diego Martin, source: "https://www.wikidata.org/wiki/Q49295709"}
+  within: {value: chaguaramas, source: "https://www.caribbean-beat.com/issue-76/twin-island-pleasures-trinidad-tobago", note: "the area of the Chaguaramas National Park includes the islands"}
+  use:
+    - {value: quarantine station, from: "1802", until: "", source: "https://citizensforconservationtt.org/home/sites/nelsons-island/", note: "the islands stayed under the chief medical officer into the 1950s"}
+  visible: something
+  wikipedia_url: "https://fr.wikipedia.org/wiki/Cinq_Îles"
+  picture: {value: "Five Islands, Trinidad and Tobago.JPG", note: "from the north, in July 2008"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q49295709"
+  - "https://fr.wikipedia.org/wiki/Cinq_Îles"
+  - "https://en.wikipedia.org/wiki/Nelson_Island_(Trinidad_and_Tobago)"
+  - "https://en.wikivoyage.org/wiki/Chaguaramas"
+  - "https://www.caribbean-beat.com/issue-133/among-the-dragons-mouths"
+  - "https://www.caribbean-beat.com/issue-76/twin-island-pleasures-trinidad-tobago"
+  - "https://fi.wikipedia.org/wiki/Nelson_(Trinidad_ja_Tobago)"
+  - "https://citizensforconservationtt.org/home/sites/nelsons-island/"
+  - "https://visittrinbago.tt/attractions/five-islands-water-and-amusement-park/"
+  - "https://visittrinbago.tt/attractions/nelson-island/"
+unmodelled: []
+notes: |
+  A cluster of tiny islands in the Gulf of Paria west of Port of Spain, off Carenage and seen from the road to Chaguaramas. They are called five and are six: Nelson, Lenagan, Rock, Pelican, Caledonia and Craig. Citizens for Conservation and the tourism board call Nelson the largest, the French article Caledonia. A shallow reef joins Craig and Caledonia, by the Finnish article on Nelson.
+  The Spanish and the French named them after parakeets.
+  They were the quarantine islands. Nelson Island, which has a file of its own, was the immigrants' depot; Lenagan had the isolation hospital, of which a jetty with an old boiler for sterilising linen is left, and at its western end the dead were cremated. In the Second World War Jewish men from Germany and Austria were held on Nelson and the women and young children on Caledonia.
+  Visitors are taken to Nelson Island on a tour. Wikivoyage says of the whole group that a boat can reach it, and no page read names a tour or a landing place for the other five.
+  The Five Islands Water and Amusement Park on the mainland at Chaguaramas only borrows the name.

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tyrico-bay
+ids: {wikidata: Q49394319}
+statements:
+  name: Tyrico Bay
+  shape: area
+  location: {lat: 10.76139, lon: -61.42667}
+  placed_in: {value: Trinidad and Tobago > Trinidad > San Juan–Laventille, source: "https://de.wikipedia.org/wiki/San_Juan-Laventille", note: "the page names Maracas Beach, minutes away"}
+  part_of: {value: north-coast-road, role: member, ordinal: 2, source: "https://visittrinbago.tt/attractions/tyrico-bay/", note: "its address is the North Coast Road, minutes from Maracas Beach; by its coordinates it is the next bay to the east"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/tyrico-bay/", note: "the tourism board marks it ready for visitors and gives no hours and no fee (page of September 2026)"}
+  visible: something
+  picture: {rule: "the sand and the water of Tyrico Bay, not of Maracas Bay beside it", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q49394319"
+  - "https://de.wikipedia.org/wiki/San_Juan-Laventille"
+  - "https://visittrinbago.tt/attractions/tyrico-bay/"
+  - "https://visittrinbago.tt/things-to-do/our-beaches/tyrico-bay/"
+  - "https://visittrinbago.tt/things-to-do/7-beautiful-beaches-to-see-on-trinidads-north-coast/"
+  - "https://www.guardian.co.tt/news/drownings-at-maracas-and-tyrico-bay-6.2.1529988.6ad9b6bbf6"
+unmodelled: []
+notes: |
+  The beach next to Maracas, minutes along the road, and less crowded. Families come for picnics.
+  There are no toilets, and only a limited number of lifeguards (page of September 2026). In August 2022 a lifeguard warned that Tyrico had no lifeguard service, and four days later a man of 24 drowned here, on the same day as another at Maracas.

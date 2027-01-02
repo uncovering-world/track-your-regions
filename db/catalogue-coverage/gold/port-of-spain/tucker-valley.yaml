@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tucker-valley
+ids: {wikidata: Q35409255}
+statements:
+  name: Tucker Valley
+  shape: area
+  location: {lat: 10.72167, lon: -61.61528}
+  placed_in: {value: Trinidad and Tobago > Trinidad > Diego Martin, source: "https://de.wikipedia.org/wiki/Chaguaramas_(Trinidad_und_Tobago)"}
+  within: {value: chaguaramas, source: "https://en.wikipedia.org/wiki/Chaguaramas,_Trinidad_and_Tobago"}
+  use:
+    - {value: estate, until: "194X", source: "https://chaguaramas.com/history-british", note: "La Cuesa, 5,500 acres, which William Tucker, sent to Trinidad in 1854, acquired and renamed the Tucker Valley Estate. It ended with the American base: by the beginning of 1942 the houses of the peninsula had been pulled down (https://chaguaramas.com/history-american)"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/bamboo-cathedral-tracking-station/", note: "the road and the Bamboo Cathedral at all hours, free (page of September 2026)"}
+  visible: something
+  picture: {value: "TnT Chaguaramas Bamboo Cathedral.jpg", note: "the Bamboo Cathedral, in January 2014"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q35409255"
+  - "https://en.wikipedia.org/wiki/Chaguaramas,_Trinidad_and_Tobago"
+  - "https://de.wikipedia.org/wiki/Chaguaramas_(Trinidad_und_Tobago)"
+  - "https://chaguaramas.com/history-british"
+  - "https://chaguaramas.com/history-american"
+  - "https://chaguaramas.com/tours-1"
+  - "https://citizensforconservationtt.org/home/?p=267"
+  - "https://visittrinbago.tt/attractions/bamboo-cathedral-tracking-station/"
+  - "https://visittrinbago.tt/attractions/nutmeg-vale-trail-tour/"
+  - "https://visittrinbago.tt/attractions/u-pick-farm/"
+  - "https://visittrinbago.tt/attractions/chaguaramas-golf-course-trail/"
+unmodelled: []
+notes: |
+  A wooded valley of the Chaguaramas peninsula, with a road along it to Macqueripe Bay.
+  People come for the Bamboo Cathedral, 300 metres of an old road where bamboos lean together overhead like the vault of a church. The painter Michel-Jean Cazabon (1813-1888) made watercolours of it, and the lane is now called the Cazabon Trail. It climbs gently to an abandoned American tracking station above Macqueripe Bay, which was once part of the Omega radio navigation network.
+  Also in the valley are Samaan Park, with trees over 200 years old, and the nutmeg groves of the Covigne Valley, an easy walk of 20 minutes; the guided walk costs 30 Trinidad and Tobago dollars (TTD), for groups of fifteen and more (page of June 2026). The U-Pick farm sells fruit and vegetables and serves breakfast and lunch from 7 am to 2 pm, not on Mondays (page of September 2026).
+  The valley has the public golf course and many mountain bike trails. From the course a path of 2.5 km leads over the ridge to Macqueripe Bay, 40 dollars with a guide and 30 for children, for ten people at least (page of July 2026).

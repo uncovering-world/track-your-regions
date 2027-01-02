@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: caroni-swamp
+ids: {wikidata: Q3848108}
+statements:
+  name: Caroni Swamp
+  alias: [Caroni Bird Sanctuary, Caroni Swamp Bird Sanctuary]
+  shape: area
+  location: {lat: 10.59139, lon: -61.45528}
+  address: "Caroni Bird Sanctuary Road, Caroni"
+  placed_in:
+    - {value: Trinidad and Tobago > Trinidad > San Juan–Laventille, source: "https://de.wikipedia.org/wiki/Caroni_Swamp", note: "the greater part"}
+    - {value: Trinidad and Tobago > Trinidad > Chaguanas, source: "https://de.wikipedia.org/wiki/Caroni_Swamp", note: "the south, which cuts the town off from the sea"}
+    - {value: Trinidad and Tobago > Trinidad > Couva–Tabaquite–Talparo, source: "https://de.wikipedia.org/wiki/Caroni_Swamp", note: "a small piece"}
+  founded: {from: "1953", source: "https://de.wikipedia.org/wiki/Caroni_Swamp", note: "the sanctuary of 324 hectares in the middle of the swamp, set up for the scarlet ibis"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/caroni-swamp-bird-sanctuary/", note: "from 5 am to 7 pm, with a boat of Nanan's or Kalpoo's, who name the price on request (page of September 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Caroni_Swamp"
+  picture: {value: "Caroni Swamp Trinidad.jpg", note: "from the air, in 2009"}
+kinds:
+  national-parks-and-reserves: {}
+  wildlife-encounters: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3848108"
+  - "https://en.wikipedia.org/wiki/Caroni_Swamp"
+  - "https://de.wikipedia.org/wiki/Caroni_Swamp"
+  - "https://en.wikivoyage.org/wiki/Port_of_Spain"
+  - "https://visittrinbago.tt/attractions/caroni-swamp-bird-sanctuary/"
+unmodelled: []
+notes: |
+  A mangrove swamp on the Gulf of Paria just south of Port of Spain, the largest mangrove forest and the second largest wetland of the country. Four rivers and many channels run through it. The English article gives it 5,611 hectares, the German one 6,000. It is protected under the Ramsar Convention on wetlands, number 1497 on its list.
+  People come for the scarlet ibis, the national bird of Trinidad, which may no longer be hunted since it was chosen in 1962. About 15,000 of them roost here. They feed by day in Venezuela, some 11 miles over the sea, and come back to the mangroves at dusk. Flocks of other water birds, caimans, boas and silky anteaters live here too, about 185 kinds of birds by the German article.
+  The one road in leaves the Uriah Butler Highway. The boats start at the visitor centre, which tells about the plants and animals; the trip has a file of its own.
+  Attempts to grow rice in the 1920s and the 1940s failed, and sea water came in through the broken dams. Poaching, pollution and the cutting of mangrove bark still trouble the place.

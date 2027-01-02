@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dattatreya-temple
+statements:
+  name: Dattatreya Temple
+  alias: [Dattatreya Mandir, Sri Dattatreya Yoga Centre, Dattatreya Yoga Center]
+  shape: point
+  location: {value: {lat: 10.476, lon: -61.43174}, source: "https://commons.wikimedia.org/wiki/File:TnT_Dattatreya_Mandir_1.jpg", note: "where a picture of the temple was taken"}
+  address: "Datta Drive, Orange Field Road, Carapichaima"
+  placed_in: {value: Trinidad and Tobago > Trinidad > Couva–Tabaquite–Talparo, source: "https://en.wikipedia.org/wiki/Temple_in_the_Sea", note: "the region of Carapichaima"}
+  construction: {until: "2003-06-09", source: "https://citizensforconservationtt.org/home/sites/dattatreya-mandir/", note: "the day it was opened; about two years in the building, by masons from India (https://guardian.co.tt/article/the-temple-that-brings-south-indian-architecture-to-trinidad-6.2.2596104.eac8585c2d)"}
+  maker: {value: T Subramanian Sthapathi, role: architect, source: "https://guardian.co.tt/article/the-temple-that-brings-south-indian-architecture-to-trinidad-6.2.2596104.eac8585c2d", note: "of Chennai, chief architect, who led the work on the statue; Hinduism Today names him as supervising architect of both"}
+  stood: {from: "2003-06-09", source: "https://citizensforconservationtt.org/home/sites/dattatreya-mandir/", note: "a Dattatreya temple was in use here already in October 2001 (https://www.hinduismtoday.com/hpi/?p=1326)"}
+  use: {value: Hindu temple, source: "https://guardian.co.tt/article/the-temple-that-brings-south-indian-architecture-to-trinidad-6.2.2596104.eac8585c2d"}
+  dedicated_to: [Q850805]
+  access: {value: open, source: "https://visittrinbago.tt/attractions/dattatreya-yoga-center-mandir-hanuman-statue", note: "every day from 9 am to noon and from 5 to 7 pm, free, open to the public; the dress asked for is formal casual (page of May 2026)"}
+  visible: something
+  picture: {value: "TnT Dattatreya Mandir 1.jpg", note: "in December 2016"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://commons.wikimedia.org/wiki/File:TnT_Dattatreya_Mandir_1.jpg"
+  - "https://en.wikipedia.org/wiki/Temple_in_the_Sea"
+  - "https://en.wikipedia.org/wiki/Carapichaima"
+  - "https://citizensforconservationtt.org/home/sites/dattatreya-mandir/"
+  - "https://guardian.co.tt/article/the-temple-that-brings-south-indian-architecture-to-trinidad-6.2.2596104.eac8585c2d"
+  - "https://www.hinduismtoday.com/hpi/?p=1326"
+  - "https://www.hinduismtoday.com/hpi/?p=3165"
+  - "https://visittrinbago.tt/attractions/dattatreya-yoga-center-mandir-hanuman-statue"
+unmodelled: []
+notes: |
+  A pink temple in the Dravidian style of South India, covered with carved and painted figures. Two grey elephants stand at the north door and give water for washing the feet. Above the entrance hall the tower rises in seven steps, with figures of musicians.
+  It is dedicated to Dattatreya, in whom Brahma, Vishnu and Shiva are one and who is shown with three heads. Shiva and the Mother Goddess have shrines of their own inside.
+  Sri Ganapathy Sachchidananda Swamiji founded it. In 2003 a swami had been living at the ashram here for almost twenty years. Beside the temple stands the Hanuman Murti, a statue 85 feet tall with a file of its own.
+  The temple is 30 to 40 minutes by car from Port of Spain. It closes over midday.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pointe-a-pierre-wildfowl-trust
+ids: {wikidata: Q7208314}
+statements:
+  name: Pointe-à-Pierre Wild Fowl Trust
+  alias: [Pointe-a-Pierre Wildfowl Trust]
+  shape: area
+  address: "Bon Accord Road, Pointe-à-Pierre"
+  placed_in: {value: Trinidad and Tobago > Trinidad > Couva–Tabaquite–Talparo, source: "https://en.wikipedia.org/wiki/Couva–Tabaquite–Talparo", note: "the region of Pointe-à-Pierre"}
+  founded: {from: "1966", source: "https://en.wikipedia.org/wiki/Pointe-à-Pierre_Wild_Fowl_Trust", note: "by Richard S. W. Deane, who hunted round the refinery, and John Cambridge"}
+  access: {value: restricted, source: "https://visittrinbago.tt/attractions/pointe-a-pierre-wildfowl-trust/", note: "only by appointment; Monday to Friday 9.30 am to 4 pm, Saturday and Sunday 10.30 am to 4 pm; 20 Trinidad and Tobago dollars (TTD), 10 from 12 to 16 years, 5 under 12 (page of October 2026)"}
+  visible: something
+  website: {value: "https://papwildfowltrust.org/", source: "https://www.wikidata.org/wiki/Q7208314", note: "not opened: its site refuses programs"}
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pointe-à-Pierre_Wild_Fowl_Trust"
+  picture: {value: "Jetty at Pointe-à-Pierre Wild Fowl Trust.jpg", note: "in December 2016"}
+kinds:
+  national-parks-and-reserves: {}
+  wildlife-encounters: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q7208314"
+  - "https://en.wikipedia.org/wiki/Pointe-à-Pierre_Wild_Fowl_Trust"
+  - "https://en.wikipedia.org/wiki/Couva–Tabaquite–Talparo"
+  - "https://visittrinbago.tt/attractions/pointe-a-pierre-wildfowl-trust/"
+  - "https://visittrinbago.tt/things-to-do/tours/pointe-a-pierre-wildfowl-trust-nature-walks/"
+unmodelled: []
+notes: |
+  Two lakes and woodland on the grounds of an oil refinery in the south of Trinidad, 26 hectares where about 90 kinds of birds live. A boardwalk runs along much of the first lake. Wild birds had settled on the abandoned lakes, which gave the place its name.
+  The trust breeds wetland birds that have become rare in the country and sets them free again. It is a volunteer organisation with some paid staff, and teaches school classes about wetlands.
+  Visitors walk in the wood and by the lakes, picnic, and see a collection of shells and a small Amerindian museum; these two are by a page of 2021.
+  One pays in cash at the learning centre. Photographs are allowed with permission.

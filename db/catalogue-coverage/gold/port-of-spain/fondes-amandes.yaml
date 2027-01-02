@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: fondes-amandes
+ids: {wikidata: Q116395528}
+statements:
+  name: Fondes Amandes Community Reforestation Project
+  alias: [FACRP]
+  shape: area
+  placed_in: {value: Trinidad and Tobago > Trinidad > San Juan–Laventille, source: judgement, note: "on the hills of the St Ann's valley not far above Port of Spain; no page read names the region"}
+  founded: {from: "1982", source: "https://www.caribbean-beat.com/issue-120/fondes-amandes-trinidad-it-takes-village"}
+  visible: something
+  picture: {rule: "the planted hillside of Fondes Amandes or its people at work on it", note: "no picture of it was found on Commons in January 2027"}
+kinds: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q116395528"
+  - "https://www.caribbean-beat.com/issue-120/fondes-amandes-trinidad-it-takes-village"
+  - "https://www.boell.de/en/2025/12/09/how-women-fondes-amandes-have-become-protectors-forest"
+  - "https://wiki.ubc.ca/Course:FRST370/2022/The_Fondes_Amandes_Community_Reforestation_Project_in_Trinidad"
+  - "https://visittrinbago.tt/things-to-do/hiking/fondes-amandes-river/"
+unmodelled: []
+notes: |
+  A hillside of the St Ann's valley, just above Port of Spain, which burned every dry season and which the people of the village of Fondes Amandes have turned back into forest. Tacuma and Akilah Jaramogi began to plant here in 1982; after his death she led the work on. The pages put his death in 1989 and in 1994.
+  The project looks after 125 acres. Firebreaks are cut each year, and by 2013 no bush fire had crossed them since 1997. Owls, agoutis and even an ocelot have come back.
+  Every March there is a gayap, the first in 1995 by the page of 2025, the old custom of neighbours doing a big job together with food, drink and drums. Schools and students come to learn.
+  A students' page of 2022 names ecotourism among the project's work and visitors among those it serves. The tourism board described a walk here in 2020: up the river over rocks and through pools, past old cocoa and coffee estates gone back to forest. Whether the project takes visitors in January 2027, and at what price, no page read says.
+  It is a village's project and not a protected reserve, so it stands under no kind.
