@@ -48,7 +48,8 @@
   issues: [1677]
   definition: >-
     A protected name of a food, a drink or a craft, and when it was granted: a protected designation of origin,
-    a regional collective trademark, a state's list of traditional crafts.
+    a regional collective trademark, a state's list of traditional crafts. A dish, a drink or a craft on a list
+    of living heritage is a `designation`: that list protects no name.
 - class: moving-season
   verdict: asked
   issues: [2633]

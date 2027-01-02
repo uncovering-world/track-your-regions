@@ -25,7 +25,7 @@ unmodelled:
     class: one-of-many-places
     missing: "a cuisine served at an open set of places, of which held_at names only those with a file"
   - fact: "The craft of Fangshan, the table of the Qing court, was put on China's national list of living heritage in 2011"
-    class: product-label
+    class: designation
     missing: "a state's list of protected crafts, and when a dish was put on it"
 notes: |
   The table of the emperors, made from the best the whole country had to send, above all in the manner of Shandong and Jiangsu. It asks for rare things, long work and beauty on the plate.

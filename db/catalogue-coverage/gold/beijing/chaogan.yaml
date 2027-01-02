@@ -33,7 +33,7 @@ unmodelled:
     class: one-of-many-places
     missing: "a dish served at an open set of places, of which held_at names only those with a file"
   - fact: "The making of chaogan at Tianxingju was put on the list of living heritage of the Chongwen district in 2007"
-    class: product-label
+    class: designation
     missing: "a district's list of protected crafts, and when a dish was put on it"
 notes: |
   A thick dark-red soup of pig's gut and liver with a great deal of garlic, bound with starch. It is breakfast, with baozi. The name says "fried liver", and nothing in it is fried: the word is thought to come from the Manchu colambi, which stands for cooking of many kinds.

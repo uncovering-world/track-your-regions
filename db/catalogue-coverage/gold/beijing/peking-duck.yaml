@@ -37,7 +37,7 @@ unmodelled:
     class: one-of-many-places
     missing: "a dish served at an open set of places, of which held_at names only those with a file"
   - fact: "The duck of the open oven of Quanjude and that of the closed oven of Bianyifang were put on China's national list of living heritage in 2008"
-    class: product-label
+    class: designation
     missing: "a state's list of protected crafts, and when a dish was put on it"
 notes: |
   The dish of Beijing. A cook carves the whole bird in front of the guests: first the crisp skin, dipped in sugar or sweet bean sauce, then the meat, which one rolls in thin pancakes with cucumber and spring onion. A broth is made of the bones.

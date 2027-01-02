@@ -30,7 +30,7 @@ unmodelled:
     class: one-of-many-places
     missing: "a pastime kept at an open set of places, of which held_at names only those with a file"
   - fact: "The making of Beijing's kites is on China's national list of living heritage"
-    class: product-label
+    class: designation
     missing: "a state's list of protected crafts, and when a craft was put on it"
 notes: |
   An old pleasure of the city's spring that has grown hard to find room for. The strings cut hands, traffic and roofs, and one park after another has forbidden it; Yongdingmen, long the favourite, did so on 10 August 2021, and still old men were flying small ones there in April 2025. Chaoyang Park has set a lawn aside since early 2020, and on weekends seventy or eighty kites stand over it.
