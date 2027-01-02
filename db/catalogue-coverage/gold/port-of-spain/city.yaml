@@ -1,7 +1,16 @@
 # yaml-language-server: $schema=../schema.generated.json
 notes: |
-  Being written.
-complete: false
+  Every line of the survey has a file, and none is skipped.
+  The outlines are read from OpenStreetMap's planet data of December 2026. St James, Chaguaramas, Tucker Valley, Paramin, Blanchisseuse,
+  the Magnificent Seven, the Five Islands, the islands down the bay, Fondes Amandes and the Pointe-à-Pierre Wildfowl Trust have none
+  there. The last two and the Renegades' yard have no point either.
+  Whether a place is open rests on a page of 2025 or 2026, often the country's tourism board's. The seven houses by the Savannah are
+  mostly offices, and most let nobody in.
+  Carnival is one event with four parts, each with a file; the tents, the fetes and playing mas are held in its season.
+  The Islamic feast of Hosay wanders through the year, and its days are those of 2026.
+  Angostura's terms forbid links to its site, so no address of it stands here.
+  A law of 2026 renames Tunapuna-Piarco and makes a borough of Couva, whose bounds are not proclaimed yet; the old regions are written.
+complete: true
 # The fields Port of Spain's gold is annotated in, each at the field table's version (ADR-0270 decision 3): Rome's declaration,
 # every strict field and the acceptable ones written for every subject. Not scored here either: the acceptable
 # description, subtitle, stops, arrival points, buffer outline and classifications.
