@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: egret-park
+statements:
+  name: Egret Park
+  alias: [白鹭公园, Bailu Park, White Egret Park]
+  shape: area
+  outline: {osm: way/545456937}
+  location: {value: {lat: 18.25003, lon: 109.51525}, source: "https://www.openstreetmap.org/way/545456937"}
+  placed_in: China > Hainan > Sanya
+  stood: {from: "2002", source: "https://www.chinanews.com.cn/m/house/2016/07-25/7951194.shtml", note: "largely finished and opened in that year"}
+  access: open
+  visible: something
+  picture: {value: "白鹭公园 - panoramio.jpg", note: "a bridge with a pavilion, in 2011"}
+kinds:
+  parks-and-gardens: {type: park}
+sources:
+  - "https://www.chinanews.com.cn/m/house/2016/07-25/7951194.shtml"
+  - "https://www.thepaper.cn/newsDetail_forward_20618996"
+  - "https://commons.wikimedia.org/wiki/File:白鹭公园_-_panoramio.jpg"
+  - "https://www.openstreetmap.org/way/545456937"
+unmodelled: []
+notes: |
+  The park of the townspeople, on the Linchun River, with paths, a square and a bridge to look from: people run, dance and do their morning exercises here. In 2016 it was the largest park of the city.
+  A developer had wanted to build on it under the name of an underground car park. When Sanya was given the right to make laws of its own, in June 2015, the first one it worked on was to protect this park.
+  Its entrance, paths, square and planting were renewed from July to the end of October 2022.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sanya-bay
+ids: {wikidata: Q7420780}
+statements:
+  name: Sanya Bay
+  alias: [三亚湾, 三亞灣, Sanya Wan, "Lovers' Bay"]
+  shape: area
+  location: {lat: 18.25804, lon: 109.45009}
+  placed_in: China > Hainan > Sanya
+  access: {value: open, source: "https://www.chinanews.com.cn/tp/2026/11-01/10724488.shtml", note: "people on the sand and in the water on 1 November 2026; free, all day (https://zh.wikipedia.org/wiki/三亚湾)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Sanya_Bay"
+  picture: {value: "三亚湾海滩风光 - panoramio.jpg", note: "in 2012"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Sanya_Bay"
+  - "https://zh.wikipedia.org/wiki/三亚湾"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/bay.htm"
+  - "https://www.chinahighlights.com/sanya/"
+  - "https://www.chinanews.com.cn/tp/2026/11-01/10724488.shtml"
+  - "https://m.thepaper.cn/newsDetail_forward_32636209"
+  - "https://m.thepaper.cn/newsDetail_forward_31990516"
+  - "https://www.thepaper.cn/newsDetail_forward_24446899"
+unmodelled: []
+notes: |
+  The long beach beside the town, 22 km by both articles and about 20 by the guides, near the airport and the railway station. It faces the sunset, and in the evening people walk here; fishermen haul their net in from the sand, and who likes may pull with them.
+  The water is shallow and calmer than in the other bays, but the sand is coarser and the sea less clear (Travel China Guide, China Highlights). A water-sports park on the beach has more than twenty kinds of ride.
+  The road behind it under the palms, the Coconut Dream Corridor, has a file of its own, as have the two islands people visit: West Island and the built Phoenix Island. The filling of Phoenix Island wore the beach away, and sand has been brought in to mend it.
+  Dolphins, Chinese white dolphins among them, come along the coast now and then (the English article).

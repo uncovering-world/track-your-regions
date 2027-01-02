@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dongtian-park
+ids: {wikidata: Q10935027}
+statements:
+  name: Dongtian Park
+  alias: [大小洞天, 大小洞天旅游区, Daxiao Dongtian, Da Xiao Dongtian, Taoist Fairyland Park, Big and Small Dongtian]
+  shape: area
+  location: {lat: 18.305, lon: 109.15167}
+  placed_in: China > Hainan > Sanya
+  construction:
+    - {from: "1187~", source: "https://www.travelchinaguide.com/attraction/hainan/sanya/taoist-fairyland-park.htm", note: "the year that guide gives for the founding. By China News the prefect Zhou Kang came in the Chunxi years and left an inscription on the rocks (https://www.chinanews.com.cn/sh/2026/11-05/10726808.shtml)"}
+    - {from: "12XX", source: "https://www.chinanews.com.cn/sh/2026/11-05/10726808.shtml", note: "more than sixty years later, under the prefect Mao Kui: eight views laid out, and the words Xiao Dongtian and Haishan Qiguan cut"}
+  maker:
+    - {value: Zhou Kang, role: artist, source: "https://www.chinanews.com.cn/sh/2026/11-05/10726808.shtml", note: "of an inscription on the rocks"}
+    - {value: Mao Kui, role: artist, source: "https://www.chinanews.com.cn/sh/2026/11-05/10726808.shtml", note: "of the inscriptions Xiao Dongtian and Haishan Qiguan"}
+  access: {value: open, source: "https://www.chinanews.com.cn/sh/2026/11-05/10726808.shtml", note: "page of 5 November 2026: free to everybody since October 2022. Hours 07:30-18:30 by Travel China Guide, 8 August 2025, which still prints the old fee. In 2022 one booked a ticket of 0 yuan under one's own name, half an hour ahead, or showed one's papers at the window (https://www.hainan.gov.cn/hainan/sxian/202209/1e5fba90d8754b1085ed739b8235cbfa.shtml)"}
+  visible: something
+  wikipedia_url: "https://zh.wikipedia.org/wiki/大小洞天"
+  picture: {value: "20240504 Xiaodongtian, Hainan.jpg", note: "in May 2024"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://zh.wikipedia.org/wiki/大小洞天"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.chinanews.com.cn/sh/2026/11-05/10726808.shtml"
+  - "https://www.hainan.gov.cn/hainan/sxian/202209/1e5fba90d8754b1085ed739b8235cbfa.shtml"
+  - "https://hain.chinadaily.com.cn/a/202503/03/WS67c509a6a310510f19ee9574.html"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/taoist-fairyland-park.htm"
+unmodelled:
+  - fact: "Ding Wei, a chief minister of the Northern Song, was banished to Nanshan in 1022"
+    class: person-tie
+    missing: "a person's stay at a place, with its year"
+notes: |
+  A rocky shore at the foot of Nanshan, 40 km west of the city; the park takes in 22.5 square kilometres. The sea has hollowed a cave through the rock, the "Small Dongtian", with Mao Kui's three characters over its mouth: one crawls in and comes out facing the water. A dongtian is a grotto where Taoist immortals live. The "Big" one Mao Kui wrote of has never been found again.
+  The Chinese article has Mao Kui name the place in the Chunxi years, and Travel China Guide has it opened by him in 1187; China News puts him more than sixty years after Zhou Kang, and is followed here.
+  On the slope grow about 3,000 dragon trees, more than two hundred years old on average and the oldest more than five hundred, by China News of November 2026; Travel China Guide has 30,000, and ages no other page carries.
+  By tradition the monk Jianzhen came ashore here when a storm broke his fifth voyage to Japan; statues recall it. At the Dragon King's temple the villages around gather on the second day of the second lunar month.
+  The Sanya Natural History Museum, of fossils, stands inside, a little east of the entrance, and had the park's ticket when there was one. Swimming and climbing on the rocks were not allowed in August 2020 (Wikivoyage), when it was open 08:30-17:30.
+  The rock inscriptions are a monument of the province since 8 May 2009, and the park has the highest grade of the national scale, 5A, since 2007.

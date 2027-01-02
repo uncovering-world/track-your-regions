@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: surfing-at-houhai
+statements:
+  name: Surfing at Houhai
+  alias: [后海冲浪]
+  shape: none
+  placed_in: {value: China > Hainan > Sanya, source: "https://www.chinanews.com.cn/ty/2026/04-25/10610613.shtml"}
+  held_at: {value: houhai, source: "https://www.chinanews.com.cn/ty/2026/04-25/10610613.shtml", note: "above all at Queen's Bay, 皇后湾"}
+  season_rule: {value: "There are waves all the year; the best months are October to April", source: "https://m.thepaper.cn/newsDetail_forward_32636209"}
+  access: {value: open, source: "https://www.chinanews.com.cn/ty/2026/04-25/10610613.shtml", note: "page of 25 April 2026: schools with boards and coaches along the beach; no page read gives a price"}
+  picture: {rule: "surfers in the waves at Houhai", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.chinanews.com.cn/ty/2026/04-25/10610613.shtml"
+  - "https://m.thepaper.cn/newsDetail_forward_32636209"
+  - "https://www.thepaper.cn/newsDetail_forward_34589027"
+  - "https://www.chinahighlights.com/sanya/"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://m.thepaper.cn/newsDetail_forward_24768976"
+unmodelled:
+  - fact: "In 2008 a few surfers from Australia, France and the United States found the waves and settled here"
+    class: first-date
+    missing: "when a sport began at a place; construction is a building's period"
+notes: |
+  The top place in China to try the sport, by China News: gentle waves over sand, and clubs that hire out boards with a coach. Many of the first coaches were young fishermen from nearby, who learned from the foreigners they saw in the water.
+  Queen's Bay takes waves of several sizes all through the year. It is also among the beaches with a high risk of rip currents (September 2023).
+  In summer the south wind brings waves to the beaches that face south; in autumn and winter they come to the east coast (Wikivoyage).

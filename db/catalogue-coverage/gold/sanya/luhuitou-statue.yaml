@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: luhuitou-statue
+statements:
+  name: Luhuitou Statue
+  alias: [鹿回头雕塑, 鹿回头雕像, Deer Turning Head]
+  shape: point
+  location: {value: {lat: 18.22715, lon: 109.4984}, source: "https://www.openstreetmap.org/node/6988593385"}
+  placed_in: China > Hainan > Sanya
+  within: {value: luhuitou-park, source: "https://m.thepaper.cn/newsDetail_forward_32652390", note: "on the top of the hill"}
+  construction:
+    - {until: "1987", source: "https://m.thepaper.cn/newsDetail_forward_32652390"}
+  maker:
+    - {value: Lin Yuhao, role: artist, source: "https://m.thepaper.cn/newsDetail_forward_32652390", note: "林毓豪, a sculptor of Hainan; by the Chinese article he looked for the place himself"}
+  stood: {from: "1987", source: "https://m.thepaper.cn/newsDetail_forward_32652390"}
+  access: {value: open, source: "https://m.thepaper.cn/newsDetail_forward_32652390", note: "page of 25 February 2026: crowds round it at the Spring Festival. It is seen with the park, which is free (https://en.wikivoyage.org/wiki/Sanya)"}
+  visible: something
+  wikipedia_url: "https://zh.wikipedia.org/wiki/鹿回头"
+  picture: {value: "Luhuitou.JPG", note: "in 2008"}
+kinds:
+  public-art: {type: sculpture}
+sources:
+  - "https://zh.wikipedia.org/wiki/鹿回头"
+  - "https://m.thepaper.cn/newsDetail_forward_32652390"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/luhuitou.htm"
+  - "https://www.travelchinaguide.com/cityguides/hainan/top-10-things-to-do-in-sanya.htm"
+  - "https://www.chinahighlights.com/sanya/"
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://commons.wikimedia.org/wiki/Category:Luhuitou_sculpture"
+  - "https://www.openstreetmap.org/node/6988593385"
+unmodelled: []
+notes: |
+  A deer looking back, with a young Li hunter on one side and a girl on the other, in granite. Sanya is called the Deer City after it.
+  It tells a legend of the Li: a hunter chased a deer for nine days and nine nights to the cliff over the sea, and when he drew his bow she turned her head and was a girl. They married and settled here.
+  The height is not settled: 15 m by a page of the city's press of February 2026, 12 m by the Chinese article, and both by Travel China Guide, on two of its pages. Whether the larger figure counts the base is not said.
+  Just before the Spring Festival of 2026 the province put it among its first 16 "cultural micro-landmarks".

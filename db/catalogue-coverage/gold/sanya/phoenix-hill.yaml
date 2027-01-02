@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: phoenix-hill
+statements:
+  name: Phoenix Hill
+  alias: [凤凰岭, 凤凰岭海誓山盟景区, Fenghuangling, Fenghuangling Haishishanmeng Scenic Area]
+  shape: area
+  outline: {osm: relation/9382676}
+  location: {value: {lat: 18.25293, lon: 109.54523}, source: "https://www.openstreetmap.org/relation/9382676"}
+  placed_in: China > Hainan > Sanya
+  visible: something
+  address: {value: "300 Longling Road, Jiyang District, Sanya", source: "https://en.wikivoyage.org/wiki/Sanya"}
+  picture: {rule: "the city and the bays from the top of Phoenix Hill, or its cable car", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  viewpoints: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Sanya"
+  - "https://www.thepaper.cn/newsDetail_forward_28301133"
+  - "https://www.openstreetmap.org/relation/9382676"
+unmodelled: []
+notes: |
+  The highest hill in the middle of Sanya, with a cable car to the top and the whole city below.
+  Whether it is open in January 2027 is not known. In August 2020 it was, 08:00-21:00 with the last ticket at 19:30, for 106 yuan (CNY) from October to April and 88 from May to September, the cable car both ways in the price. In August 2024 a page on the city at night still named it among the places to go.

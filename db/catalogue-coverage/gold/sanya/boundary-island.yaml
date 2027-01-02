@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: boundary-island
+ids: {wikidata: Q10896874}
+statements:
+  name: Boundary Island
+  alias: [分界洲岛, 分界洲, Fenjiezhou Island, Fenjiezhou, Beauty Island]
+  shape: area
+  outline: {osm: relation/19260764}
+  location: {lat: 18.57864, lon: 110.19538}
+  placed_in: {value: China > Hainan > Lingshui, source: "https://zh.wikipedia.org/wiki/分界洲"}
+  access: {value: open, source: "https://www.chinanews.com.cn/tp/2026/06-22/10645073.shtml", note: "visitors there on 22 June 2026. By Travel China Guide, 8 August 2025: 132 yuan (CNY) from May to September and 127 from October to April with the ferry both ways, free below 1.2 m; 07:30-18:00, first boat 08:00, last boat over 17:30, last boat back 18:00"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Boundary_Island_(Hainan)"
+  picture: {value: "Fenjiezhou in Lingshui.jpg", note: "in 2013"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Boundary_Island_(Hainan)"
+  - "https://zh.wikipedia.org/wiki/分界洲"
+  - "https://en.wikivoyage.org/wiki/Lingshui"
+  - "https://www.travelchinaguide.com/attraction/hainan/sanya/boundary-island.htm"
+  - "https://www.chinanews.com.cn/tp/2026/06-22/10645073.shtml"
+  - "https://www.chinanews.com.cn/sh/2026/02-26/10576752.shtml"
+  - "https://www.thepaper.cn/newsDetail_forward_34624750"
+unmodelled: []
+notes: |
+  A small steep island off the south-east coast, 89 km from Sanya, without residents, where a visitor can stay the night: cliffs to the east, a soft beach and coral to the west, and a stair of marble to the top, at 99.5 m. The boat takes about ten minutes.
+  It is named as the line between the rainier north of Hainan and the drier south, and between the counties of Wanning and Lingshui. From the shore it looks like a woman asleep, hence Beauty Island.
+  Diving is what most come for, and there are parasails, banana boats and motorboats, each paid apart. The Ocean Culture Hall (130 yuan in August 2025) keeps dolphins, sea lions, whale sharks and turtles and has the first two perform; visitors are let feed them, and swim with them for more. In June 2026 people were photographed in the water with rays. Two galleries show porcelain from sunken ships and corals.
+  It became China's first island with the highest grade for a tourist sight, 5A, in 2013.
+  Its size is not settled: 3.8 hectares by the Chinese article, 234,983 square metres by Travel China Guide, six times as much. The distance to the shore is 1.6 and 1.2 nautical miles by the same two.
