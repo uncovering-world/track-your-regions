@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: blanchisseuse
+ids: {wikidata: Q4924931}
+statements:
+  name: Blanchisseuse
+  shape: area
+  location: {value: {lat: 10.79861, lon: -61.315}, source: "https://fr.wikipedia.org/wiki/Blanchisseuse_(Trinité-et-Tobago)", note: "Wikidata's rounded point, 10.78333, -61.3, is 2.4 km to the south-east"}
+  placed_in: {value: Trinidad and Tobago > Trinidad > Tunapuna–Piarco, source: "https://de.wikipedia.org/wiki/Blanchisseuse", note: "the Spanish article adds San Juan–Laventille"}
+  part_of: {value: north-coast-road, role: member, ordinal: 4, source: "https://en.wikipedia.org/wiki/Blanchisseuse", note: "much further along the road than Maracas and Las Cuevas"}
+  founded: {from: "1783~", source: "https://de.wikipedia.org/wiki/Blanchisseuse", note: "by French settlers under the Cédula de Población, in 1783 or shortly after; the village had no name yet"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Blanchisseuse"
+  picture: {value: "Blanchisseuse Beach Trinidad.jpg", note: "in June 2007"}
+kinds:
+  towns-and-villages: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q4924931"
+  - "https://en.wikipedia.org/wiki/Blanchisseuse"
+  - "https://de.wikipedia.org/wiki/Blanchisseuse"
+  - "https://es.wikipedia.org/wiki/Blanchisseuse"
+  - "https://fr.wikipedia.org/wiki/Blanchisseuse_(Trinité-et-Tobago)"
+  - "https://visittrinbago.tt/things-to-do/7-beautiful-beaches-to-see-on-trinidads-north-coast/"
+  - "https://visittrinbago.tt/attractions/marianne-river/"
+  - "https://visittrinbago.tt/attractions/three-pools/"
+  - "https://visittrinbago.tt/attractions/damiens-bay/"
+unmodelled:
+  - fact: "Solomon Hochoy, the last British governor of Trinidad and its first governor-general after independence, spent his childhood and youth and his last years in Blanchisseuse"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A village under the Northern Range where the Marianne River comes down to the sea. Lower Blanchisseuse in the west is the older part, Upper Blanchisseuse lies to the east. Some people still fish, and many well-to-do people of the city have holiday houses here.
+  The name is French for washerwoman. In 1797 the British captain Frederick Mallet, charting the coast, saw women washing clothes in the river and marked it on his map. The Spanish article has another tale: that the Spaniards had called the place Blanquizales, for its white cliffs.
+  For almost 150 years one could come only by sea; from 1849 the coastal steamer called once a week. A school was built in 1872. A narrow road over the mountains to Arima was finished in 1931 after three years of work, and the North Coast Road reached the village at the end of the 1970s.
+  There are two beaches with strong waves for surfers, and people swim and wade where the river runs into the sea. Leatherback turtles lay their eggs here, from March until August by the tourism board and between April and June by the German article; guided tours go to see them.
+  Up the Marianne River are the Three Pools, natural basins joined by small waterfalls, and the Avocat Waterfall has a file of its own. Damien's Bay, with a small river and shade, is on the Paria Main Road.
+  At the western end an old suspension bridge with wooden boards stands beside a modern one. A church bell of 1835 is kept in the open in front of the church. The government gave ten hectares here to the Caribs as land to settle on.

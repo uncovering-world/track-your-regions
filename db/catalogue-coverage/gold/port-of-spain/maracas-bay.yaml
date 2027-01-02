@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maracas-bay
+ids: {wikidata: Q49384384}
+statements:
+  name: Maracas Bay
+  alias: [Maracas Beach]
+  shape: area
+  location: {lat: 10.76361, lon: -61.43444}
+  placed_in: {value: Trinidad and Tobago > Trinidad > San Juan–Laventille, source: "https://de.wikipedia.org/wiki/San_Juan-Laventille"}
+  part_of: {value: north-coast-road, role: member, ordinal: 1, source: "https://visittrinbago.tt/things-to-do/tours/las-cuevas-beach-tour-in-trinidad/", note: "the first bay the road comes to, after the lookout above it"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/maracas-bay/", note: "from 6 am to 6 pm, free; the car park is paid (page of June 2026). In 2025 some washrooms cost 5 Trinidad and Tobago dollars (TTD) and a tent with chairs about 600, by https://en.wikivoyage.org/wiki/Maracas_Bay"}
+  visible: something
+  picture: {value: "Maracas - panoramio.jpg", note: "in October 2011"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q49384384"
+  - "https://www.wikidata.org/wiki/Q14214942"
+  - "https://de.wikipedia.org/wiki/San_Juan-Laventille"
+  - "https://en.wikivoyage.org/wiki/Maracas_Bay"
+  - "https://visittrinbago.tt/attractions/maracas-bay/"
+  - "https://visittrinbago.tt/attractions/maracas-lookout/"
+  - "https://visittrinbago.tt/attractions/angel-falls/"
+  - "https://visittrinbago.tt/things-to-do/our-beaches/maracas-bay/"
+  - "https://visittrinbago.tt/things-to-do/tours/las-cuevas-beach-tour-in-trinidad/"
+  - "https://tradeind.gov.tt/maracas-beach/"
+  - "https://tradeind.gov.tt/mtti-announces-vendor-regularisation-exercise-at-maracas-beach-facility/"
+  - "https://www.guardian.co.tt/article/from-wartime-road-to-weekend-ritual-6.2.2602740.011686620b"
+  - "https://www.guardian.co.tt/news/gosine-aims-to-regularise-beach-chair-vendors-by-first-quarter-of-2026-6.2.2378963.e787599067"
+  - "https://www.guardian.co.tt/news/drownings-at-maracas-and-tyrico-bay-6.2.1529988.6ad9b6bbf6"
+unmodelled: []
+notes: |
+  A bay with a palm-fringed beach under the Northern Range, which the country's tourism board calls possibly the most popular beach in Trinidad. The board puts it about 30 minutes from Port of Spain, the ministry that runs the beach 45, and Wikivoyage about an hour, by the traffic. The board speaks of energetic waves; Wikivoyage finds the water calm for Trinidad.
+  People come for bake and shark, fried bread filled with fried shark, sold from a row of stalls along the beach.
+  Fishing families lived on the bay before there was a road to it. The North Coast Road, built in 1943 and 1944, opened it to the city, and pirogues still go out from it at first light.
+  On the road above the bay is the Maracas Lookout, with stalls of preserved fruit, Indian sweets and nuts, most of them there between 9 am and 5 pm (page of October 2026). Angel Falls, a waterfall of 50 feet, is at Maracas Bay Village.
+  After complaints of harassment by people who let chairs and tents (August 2025), the ministry began in July 2026 to register those vendors. Food vendors had been registered before.
+  Lifeguards work here, and even so people drown: one of two deaths of 7 August 2022 was in this bay and the other at Tyrico Bay.
+  The bay is not Maracas in the St Joseph valley on the other side of the mountains, where the waterfall of the name is. Wikidata has a second item for the bay, Q14214942, about a kilometre from the first.

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: north-coast-road
+statements:
+  name: Drive along the North Coast Road
+  shape: line
+  placed_in:
+    - {value: Trinidad and Tobago > Trinidad > San Juan–Laventille, source: "https://visittrinbago.tt/attractions/maracas-bay/", note: "Maracas, Tyrico and Las Cuevas"}
+    - {value: Trinidad and Tobago > Trinidad > Tunapuna–Piarco, source: "https://de.wikipedia.org/wiki/Blanchisseuse", note: "the end at Blanchisseuse"}
+    - {value: Trinidad and Tobago > Trinidad > Diego Martin, source: "https://en.wikipedia.org/wiki/Paramin", note: "the way up through Maraval"}
+  construction:
+    - {until: "197X", source: "https://de.wikipedia.org/wiki/Blanchisseuse", note: "the road carried on to Blanchisseuse, at the end of the 1970s"}
+    - {from: "1943", until: "1944", source: "https://www.guardian.co.tt/article/from-wartime-road-to-weekend-ritual-6.2.2602740.011686620b", note: "from Maraval over the Northern Range to the sea at Maracas"}
+  maker: {value: "11th Construction Battalion, United States Navy", role: builder, source: "https://www.guardian.co.tt/article/from-wartime-road-to-weekend-ritual-6.2.2602740.011686620b", note: "the Seabees, with local workers of the US Army; the road of 1943-1944"}
+  access: {value: open, source: "https://www.guardian.co.tt/article/from-wartime-road-to-weekend-ritual-6.2.2602740.011686620b", note: "a public road (article of June 2026)"}
+  visible: something
+  picture: {value: "TnT Maracas Bay 3.jpg", note: "the view from the lookout on the road, in January 2014"}
+kinds:
+  day-trips-and-itineraries: {}
+sources:
+  - "https://www.guardian.co.tt/article/from-wartime-road-to-weekend-ritual-6.2.2602740.011686620b"
+  - "https://de.wikipedia.org/wiki/Blanchisseuse"
+  - "https://en.wikipedia.org/wiki/Blanchisseuse"
+  - "https://en.wikipedia.org/wiki/Paramin"
+  - "https://en.wikivoyage.org/wiki/Maracas_Bay"
+  - "https://fr.wikipedia.org/wiki/Blanchisseuse_(Trinité-et-Tobago)"
+  - "https://visittrinbago.tt/attractions/maracas-bay/"
+  - "https://visittrinbago.tt/attractions/maracas-lookout/"
+  - "https://visittrinbago.tt/things-to-do/7-beautiful-beaches-to-see-on-trinidads-north-coast/"
+  - "https://visittrinbago.tt/things-to-do/tours/las-cuevas-beach-tour-in-trinidad/"
+  - "https://mowt.gov.tt/Divisions/Highways-Division/Notices/Update-on-Landslip-at-North-Coast-Road-10km-mark"
+unmodelled: []
+notes: |
+  The road climbs from Maraval over the Northern Range and winds down to the sea at Maracas, then follows the coast to Tyrico Bay, Las Cuevas and Blanchisseuse. It runs under trees and opens now and then on a view of the sea.
+  At the Maracas Lookout stalls sell preserved fruit and Indian sweets and a musician often plays.
+  It came out of a deal of the Second World War. The US naval base at Chaguaramas had closed the western beaches to the people of Port of Spain, and this road gave them others. Before it the mountains cut the north coast off from the city.
+  The last stretch to Blanchisseuse came at the end of the 1970s by the German article. Between Las Cuevas and Blanchisseuse is the sheltered beach of L'Anse Martin; the tourism board names Yarra Beach, with its strong waves, on this coast too.
+  The road is narrow, down to one lane in places, and runs along cliffs. It suffers landslips: an undated notice of the ministry of works tells of one at the 11 km mark, between the lookout and Maracas Bay, which left a single lane open.
+  From Blanchisseuse another narrow road crosses the mountains to Arima.

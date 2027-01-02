@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: avocat-waterfall
+statements:
+  name: Avocat Waterfall
+  alias: [Avocat Fall, Avocat Waterfalls]
+  shape: point
+  location: {value: {lat: 10.77843, lon: -61.30044}, source: "https://commons.wikimedia.org/wiki/File:TnT_Blanchisseuse_Avocat_Fall.jpg", note: "where a picture of the fall was taken"}
+  placed_in: {value: Trinidad and Tobago > Trinidad > Tunapuna–Piarco, source: "https://de.wikipedia.org/wiki/Blanchisseuse", note: "the region of Blanchisseuse, which the tourism board gives as the fall's address"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/avocat-waterfall/", note: "at all hours, on foot through the forest; the tourism board advises going with a guide. Not for wheelchairs, no toilets (page of May 2026)"}
+  visible: something
+  picture: {value: "TnT Blanchisseuse Avocat Fall.jpg", note: "in January 2014"}
+kinds:
+  natural-landmarks: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://commons.wikimedia.org/wiki/File:TnT_Blanchisseuse_Avocat_Fall.jpg"
+  - "https://de.wikipedia.org/wiki/Blanchisseuse"
+  - "https://visittrinbago.tt/attractions/avocat-waterfall/"
+  - "https://visittrinbago.tt/things-to-do/hiking/petit-marianne-avocat-waterfall/"
+  - "https://visittrinbago.tt/things-to-do/tours/avocat-waterfalls/"
+  - "https://www.gov.uk/foreign-travel-advice/trinidad-and-tobago/safety-and-security"
+unmodelled: []
+notes: |
+  A waterfall of 72 feet in the forest south-east of Blanchisseuse, with a small pool at its foot to swim in. The way goes up a river and through rain forest, past anthuriums and heliconias.
+  The Blanchisseuse Community Council offered the walk in 2021: three hours there and back, moderate to difficult, for 200 Trinidad and Tobago dollars (TTD) and for people of twelve and over. Some groups climb to the top and come down the fall on a rope.
+  The photographer of the picture advises asking for a guide at the supermarket opposite the church in Blanchisseuse, since one would not find the fall alone.
+  The British foreign office advised in December 2026 against walking or hiking alone in Trinidad and Tobago.

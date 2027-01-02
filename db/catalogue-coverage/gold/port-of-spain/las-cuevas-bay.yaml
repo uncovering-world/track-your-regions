@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: las-cuevas-bay
+ids: {wikidata: Q49382667}
+statements:
+  name: Las Cuevas Bay
+  alias: [Las Cuevas Beach]
+  shape: area
+  location: {lat: 10.78056, lon: -61.39861}
+  placed_in: {value: Trinidad and Tobago > Trinidad > San Juan–Laventille, source: "https://es.wikipedia.org/wiki/Las_Cuevas_(Trinidad_y_Tobago)"}
+  part_of: {value: north-coast-road, role: member, ordinal: 3, source: "https://visittrinbago.tt/things-to-do/tours/las-cuevas-beach-tour-in-trinidad/"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/las-cuevas-beach/", note: "a beach run by the state, on the North Coast Road; the tourism board marks it ready for visitors, with parking and washrooms (page of April 2026)"}
+  visible: something
+  picture: {value: "TnT Las Cuevas 1.jpg", note: "in January 2014"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q49382667"
+  - "https://es.wikipedia.org/wiki/Las_Cuevas_(Trinidad_y_Tobago)"
+  - "https://visittrinbago.tt/attractions/las-cuevas-beach/"
+  - "https://visittrinbago.tt/things-to-do/our-beaches/las-cuevas-bay/"
+  - "https://visittrinbago.tt/things-to-do/tours/las-cuevas-beach-tour-in-trinidad/"
+  - "https://tradeind.gov.tt/tag/sites/"
+unmodelled: []
+notes: |
+  A beach of two kilometres on the north coast, named for the many caves along it. The ministry that runs it puts it twenty minutes' drive east of Maracas Beach, and a firm's tour calls it the more sheltered and calmer of the two.
+  Stairs lead down to the sand, and turtles nest here. The ministry's undated page promises visitors all amenities at its beach facility; no page read gives its hours or says whether lifeguards are on duty.

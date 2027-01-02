@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: down-the-islands
+statements:
+  name: Boat trip down the islands
+  alias: [Down de Islands, DDI]
+  shape: none
+  placed_in: {value: Trinidad and Tobago > Trinidad > Diego Martin, source: "https://de.wikipedia.org/wiki/Gaspar_Grande", note: "the region of the islands"}
+  held_at: {value: chaguaramas, source: "https://www.caribbean-beat.com/issue-133/among-the-dragons-mouths", note: "from its marinas, where the boats lie"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/scotland-bay/", note: "the tourism board sends visitors to Scotland Bay by boat with a booked guide (page of June 2026); to Chacachacare the Chaguaramas Development Authority takes groups of fifteen and more for 150 Trinidad and Tobago dollars (TTD) each (https://visittrinbago.tt/attractions/chacachacare-island-historic/, June 2026)"}
+  picture: {value: "TnT Chaguaramas Monos + Chacachacare 2.jpg", note: "Monos and Chacachacare from a boat, with Venezuela behind, in January 2014"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.caribbean-beat.com/issue-133/among-the-dragons-mouths"
+  - "https://visittrinbago.tt/attractions/scotland-bay/"
+  - "https://visittrinbago.tt/attractions/chacachacare-island-historic/"
+  - "https://visittrinbago.tt/attractions/nelson-island/"
+  - "https://visittrinbago.tt/things-to-do/tours/boat-cruise-down-d-islands-in-trinidad/"
+  - "https://visittrinbago.tt/things-to-do/tours/western-isles-boat-tours/"
+  - "https://chaguaramas.com/public-notice"
+  - "https://de.wikipedia.org/wiki/Gaspar_Grande"
+  - "https://en.wikipedia.org/wiki/Bocas_del_Dragón"
+  - "https://www.guardian.co.tt/article-6.2.447945.6acb6c8e1f"
+  - "https://www.guardian.co.tt/article-6.2.353122.7dc1e5a98e"
+  - "https://www.gov.uk/foreign-travel-advice/trinidad-and-tobago/safety-and-security"
+unmodelled:
+  - fact: "Boats down the islands from Chaguaramas also go to Monos, Scotland Bay, Huevos and Chacachacare, which have no file in this gold"
+    class: one-of-many-places
+    missing: "that a trip goes to many places, of which the named ones are only some"
+  - fact: "Well-to-do families of Port of Spain began to spend their holidays down the islands, off Chaguaramas, in the latter half of the 19th century"
+    class: first-date
+    missing: "when a custom or a trip began"
+notes: |
+  "Down the islands" is what people in Trinidad call the string of islands between Chaguaramas and Venezuela: Gaspar Grande, Monos, Huevos and Chacachacare. Going there means a day on the water and a swim in a sheltered bay. Many families have houses on Gaspar Grande and Monos, and on public holidays people come in droves.
+  The channels between the islands are the Bocas del Dragón, the Dragon's Mouths, which Columbus named. Electricity from the mainland goes only as far as Monos, and beyond it the islands are wild.
+  On Chacachacare stand the overgrown ruins of a leper colony that closed in 1984, and there is a salt pond. It also had a whaling station and an American base.
+  A firm's cruise of 2023 stopped first at the Gasparee Caves, which closed until further notice in December 2026. The National Trust's Western Isles tour, three hours with stories of the islands' past, passes along them (page of January 2021).
+  Dolphins are often seen in March and April, when sardines fill the gulf.
+  The British foreign office warned in December 2026 that boat trips in the country may not meet British safety standards.

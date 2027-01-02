@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: maracas-waterfall
+statements:
+  name: Maracas Waterfall
+  alias: [Maracas Falls, Maracas Waterfalls]
+  shape: point
+  location: {value: {lat: 10.7289, lon: -61.4045}, source: "https://en.wikivoyage.org/wiki/Maracas_Bay", note: "a picture of the fall on Commons was taken at 10.72884, -61.40450"}
+  placed_in: {value: Trinidad and Tobago > Trinidad > Tunapuna–Piarco, source: "https://en.wikipedia.org/wiki/Tunapuna–Piarco"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/maracas-waterfalls/", note: "daily 6 am to 6 pm, free, on foot from Waterfall Road; not for wheelchairs (page of May 2026)"}
+  visible: something
+  picture: {value: "TT Maracas Falls 4.jpg", note: "in December 2016"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://en.wikivoyage.org/wiki/Maracas_Bay"
+  - "https://en.wikipedia.org/wiki/Tunapuna–Piarco"
+  - "https://commons.wikimedia.org/wiki/File:TnT_Maracas_Falls_1.jpg"
+  - "https://visittrinbago.tt/attractions/maracas-waterfalls/"
+  - "https://www.gov.uk/foreign-travel-advice/trinidad-and-tobago/safety-and-security"
+unmodelled: []
+notes: |
+  A waterfall of 91.5 metres by the tourism board, which calls it Trinidad's highest, as the English article on the region does with 300 feet; Wikivoyage says the tallest with a single drop. The same board gives 180 metres to Edith Falls at Chaguaramas. It is in the Maracas valley above St Joseph, and one walks to it from Waterfall Road in 30 to 45 minutes. Wikivoyage advises against going when it is wet and slippery.
+  The valley is not Maracas Bay, which is on the north coast.
+  The British foreign office advised in December 2026 against walking or hiking alone in Trinidad and Tobago and named isolated areas among the places to avoid.

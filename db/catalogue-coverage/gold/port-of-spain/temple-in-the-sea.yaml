@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: temple-in-the-sea
+ids: {wikidata: Q27964107}
+statements:
+  name: Temple in the Sea
+  alias: [Sewdass Sadhu Shiva Mandir, Waterloo Temple]
+  shape: point
+  location: {lat: 10.48169, lon: -61.47553}
+  address: "Waterloo Road, Carapichaima"
+  placed_in: {value: Trinidad and Tobago > Trinidad > Couva–Tabaquite–Talparo, source: "https://en.wikipedia.org/wiki/Temple_in_the_Sea"}
+  construction:
+    - {from: "1994", until: "1995", source: "https://guardian.co.tt/article/waterloo-more-than-the-temple-in-the-sea-6.2.2617330.0dd63f7751", note: "the temple of today, eight-sided, 100 yards further out than the first"}
+    - {from: "1952~", until: "1969~", source: "https://www.hinduismtoday.com/hpi/?p=12535", note: "the first temple in the sea, begun after the trial of 1952, in 17 years of work; the Finnish article has it finished in 1969. The English article has it built from 1947 to 1952, the Guardian of 2020 counts the 17 years from 1947, and that of 2026 says 25"}
+  maker: {value: Sewdass Sadhu, role: builder, source: "https://en.wikipedia.org/wiki/Temple_in_the_Sea", note: "the first temple in the sea, alone; no page read names an architect of the temple of today"}
+  stood:
+    - {from: "1995", source: "https://en.wikipedia.org/wiki/Temple_in_the_Sea"}
+    - {from: "1969~", until: "", reason: collapsed, source: "https://guardian.co.tt/article/waterloo-more-than-the-temple-in-the-sea-6.2.2617330.0dd63f7751", note: "after the builder's death in 1970 the sea slowly took it; much was gone by the early 1990s. The year 1969 is the Finnish article's; the English has 1952"}
+  use: {value: Hindu temple, source: "https://en.wikipedia.org/wiki/Temple_in_the_Sea"}
+  dedicated_to: [Q11378]
+  access: {value: open, source: "https://visittrinbago.tt/attractions/temple-in-the-sea/", note: "from 7.30 am to 4.30 pm, free, gifts welcome, modest clothes; visitors of every faith (page of May 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Temple_in_the_Sea"
+  picture: {value: "Waterloo Temple, Trinidad.jpg", note: "in March 2010"}
+kinds:
+  places-of-worship: {type: temple}
+sources:
+  - "https://www.wikidata.org/wiki/Q27964107"
+  - "https://en.wikipedia.org/wiki/Temple_in_the_Sea"
+  - "https://fi.wikipedia.org/wiki/Sewdass_Sadhu_Shiv_Mandir"
+  - "https://guardian.co.tt/article/waterloo-more-than-the-temple-in-the-sea-6.2.2617330.0dd63f7751"
+  - "https://guardian.co.tt/article/sewdass-sadhu-the-man-who-built-the-temple-in-the-sea-6.2.1129526.60ba2c4ac5"
+  - "https://www.hinduismtoday.com/hpi/?p=12535"
+  - "https://hinduismtoday.com/magazine/june-1997/1997-06-against-all-odds/"
+  - "https://visittrinbago.tt/attractions/temple-in-the-sea/"
+unmodelled: []
+notes: |
+  An eight-sided Hindu temple, white with painted gods on its outer walls, at the end of a causeway in the Gulf of Paria. Coloured flags, jhandis, stand in the mud flats round it, and mangroves now grow along the causeway. Shiva, Ganesha, Hanuman, Durga and Krishna have their images inside.
+  It is the work of one man's stubbornness. Sewdass Sadhu, who had come from India as a child of indentured labourers, built a temple on the sugar company's land. The company had it pulled down and he was jailed for 14 days and fined. He said that nobody owns the sea, and carried stones, sand and cement on his bicycle to build a new one in the water. The pages date the first temple between the 1930s and 1947 and its end to 1947 or 1952.
+  He died in 1970; Hindu Press International and the Finnish article have 1971. The temple of today, rebuilt under Randolph Rampersad, was opened in 1995, 150 years after the first Indian labourers came. His statue, put up the same year, stands at the shore with its hands clasped in greeting.
+  A short way off is a cremation ground, where Sadhu himself is buried. The Indian Caribbean Museum is also in Waterloo.

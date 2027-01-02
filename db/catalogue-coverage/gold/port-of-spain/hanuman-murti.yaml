@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hanuman-murti
+statements:
+  name: Hanuman Murti
+  alias: [Karyasiddhi Hanuman, Sri Kaarya Siddhi Hanuman, Hanuman Statue]
+  shape: point
+  address: "Datta Drive, Orange Field Road, Carapichaima"
+  placed_in: {value: Trinidad and Tobago > Trinidad > Couva–Tabaquite–Talparo, source: "https://en.wikipedia.org/wiki/Temple_in_the_Sea", note: "the region of Carapichaima"}
+  within: {value: dattatreya-temple, source: "https://guardian.co.tt/article/the-temple-that-brings-south-indian-architecture-to-trinidad-6.2.2596104.eac8585c2d"}
+  construction: {from: "2001-10-25", until: "2003-06-09", source: "https://www.hinduismtoday.com/hpi/?p=1326", note: "from the ground-breaking; consecrated on the last day by https://citizensforconservationtt.org/home/sites/dattatreya-mandir/. The English article on Carapichaima has 2001 for the finished statue, the year it was begun"}
+  maker: {value: T Subramanian Sthapathi, role: architect, source: "https://guardian.co.tt/article/the-temple-that-brings-south-indian-architecture-to-trinidad-6.2.2596104.eac8585c2d", note: "of Chennai, with a team of sculptors from South India"}
+  stood: {from: "2003-06-09", source: "https://citizensforconservationtt.org/home/sites/dattatreya-mandir/"}
+  dedicated_to: [Q188618]
+  depicts: [Q188618]
+  access: {value: open, source: "https://visittrinbago.tt/attractions/dattatreya-yoga-center-mandir-hanuman-statue", note: "in the temple's grounds, every day from 9 am to noon and from 5 to 7 pm, free; the dress asked for is formal casual (page of May 2026)"}
+  visible: something
+  picture: {value: "Hanuman Carapichaima.JPG", note: "in 2007"}
+kinds:
+  monuments-and-memorials: {type: monument}
+  public-art: {type: religious-statue}
+sources:
+  - "https://en.wikipedia.org/wiki/Carapichaima"
+  - "https://en.wikipedia.org/wiki/Temple_in_the_Sea"
+  - "https://en.wikipedia.org/wiki/Statue_of_Union"
+  - "https://citizensforconservationtt.org/home/sites/dattatreya-mandir/"
+  - "https://guardian.co.tt/article/the-temple-that-brings-south-indian-architecture-to-trinidad-6.2.2596104.eac8585c2d"
+  - "https://www.hinduismtoday.com/hpi/?p=1326"
+  - "https://www.hinduismtoday.com/hpi/?p=3165"
+  - "https://visittrinbago.tt/attractions/dattatreya-yoga-center-mandir-hanuman-statue"
+unmodelled: []
+notes: |
+  A statue of the monkey god Hanuman, 85 feet tall, beside the Dattatreya Temple. A small shrine of Hanuman is under it.
+  It was planned at 78 feet, of 300,000 fire-clay blocks, steel and concrete. An architect from Chennai and his sculptors had first made a model.
+  The pages on Trinidad call it the tallest Hanuman outside India. Since August 2024 that is no longer so: the Statue of Union at a temple in Houston, Texas, is 90 feet tall.

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: hummingbirds-at-yerette
+statements:
+  name: Watching hummingbirds at Yerettê
+  shape: none
+  address: "88 Valley View, Maracas, St. Joseph"
+  placed_in: {value: Trinidad and Tobago > Trinidad > Tunapuna–Piarco, source: "https://en.wikipedia.org/wiki/Tunapuna–Piarco", note: "the region of the Maracas valley"}
+  season_rule: {value: "all year, on most days but not every day", source: "https://www.yerettett.com/"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/yerette/", note: "only by appointment, at 8 am, 11.30 am and 3 pm; 210 Trinidad and Tobago dollars (TTD) or 30 US dollars with a light meal, 285 or 55 with a full lunch (page of May 2026)"}
+  website: "https://www.yerettett.com/"
+  picture: {value: "Kurzschnabelamazilie (Amazilia brevirostris).jpg", note: "a white-chested emerald photographed at Yerettê, in 2012"}
+kinds:
+  wildlife-encounters: {}
+sources:
+  - "https://www.yerettett.com/"
+  - "https://visittrinbago.tt/attractions/yerette/"
+  - "https://visittrinbago.tt/things-to-do/sites-attractions/birdwatching/"
+  - "https://en.wikipedia.org/wiki/Tunapuna–Piarco"
+unmodelled:
+  - fact: "The hummingbirds are watched in the garden of Yerettê, at 88 Valley View in the Maracas valley, which has no file of its own"
+    class: one-of-many-places
+    missing: "a place where an activity is offered that has no file of its own"
+notes: |
+  Hundreds of hummingbirds, at times thousands, come to the garden of Yerettê in the Maracas valley, where one sees them close by. Its owners say that up to 15 of the 18 kinds of Trinidad and Tobago come here; the tourism board counts 14 of 17.
+  A tour begins with a talk. Then one stands in the garden among the birds, looks at the owner's photographs and sees a show of them over a meal and fresh juice. At most 25 people are taken at a time.
+  Yerettê is in the valley above St Joseph, where the Maracas Waterfall also is, and not at Maracas Bay.

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: macqueripe-bay
+statements:
+  name: Macqueripe Bay
+  alias: [Macqueripe Beach]
+  shape: area
+  location: {value: {lat: 10.73856, lon: -61.61882}, source: "https://commons.wikimedia.org/wiki/File:Macqueripe_Bay,_Chaguaramas,_Trinidad.jpg", note: "where a picture of the bay was taken, on the beach"}
+  placed_in: {value: Trinidad and Tobago > Trinidad > Diego Martin, source: "https://de.wikipedia.org/wiki/Chaguaramas_(Trinidad_und_Tobago)"}
+  within: {value: chaguaramas, source: "https://visittrinbago.tt/attractions/macqueripe-beach-facility/", note: "its address is the Tucker Valley Road"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/macqueripe-beach-facility/", note: "from 6 am to 6 pm; the page names no fee and sends visitors to the Chaguaramas Development Authority to ask. Not for wheelchairs (page of July 2026)"}
+  visible: something
+  picture: {value: "Macqueripe Bay, Chaguaramas, Trinidad.jpg", note: "in July 2008"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://commons.wikimedia.org/wiki/File:Macqueripe_Bay,_Chaguaramas,_Trinidad.jpg"
+  - "https://de.wikipedia.org/wiki/Chaguaramas_(Trinidad_und_Tobago)"
+  - "https://en.wikipedia.org/wiki/Chaguaramas,_Trinidad_and_Tobago"
+  - "https://en.wikivoyage.org/wiki/Chaguaramas"
+  - "https://visittrinbago.tt/attractions/macqueripe-beach-facility/"
+  - "https://visittrinbago.tt/things-to-do/our-beaches/macqueripe-bay/"
+  - "https://visittrinbago.tt/attractions/chaguaramas-golf-course-trail/"
+unmodelled: []
+notes: |
+  A secluded beach between forested hills on the north side of the Chaguaramas peninsula, reached by the road through Tucker Valley. Venezuela is seen across the water, as in the picture. There are washrooms and a car park.
+  One can swim in the sheltered water, but the bottom drops several feet close to the shore, because the sea bed was dredged long ago: the English article warns new swimmers and short people.
+  The tourism board told in 2020 of a zip line of seven courses through the forest beside the bay. Whether it runs in January 2027 is not known.
+  A path of 2.5 km comes over the ridge from the golf course.

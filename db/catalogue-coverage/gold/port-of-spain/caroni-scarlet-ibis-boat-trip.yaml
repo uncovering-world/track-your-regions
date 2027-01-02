@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: caroni-scarlet-ibis-boat-trip
+statements:
+  name: Boat trip to see the scarlet ibis come home
+  alias: [Caroni Bird Sanctuary tour]
+  shape: none
+  placed_in: {value: Trinidad and Tobago > Trinidad > San Juan–Laventille, source: "https://de.wikipedia.org/wiki/Caroni_Swamp"}
+  held_at: {value: caroni-swamp, source: "https://en.wikipedia.org/wiki/Caroni_Swamp"}
+  season_rule: {value: "every day, to be on the water at dusk", source: "https://en.wikipedia.org/wiki/Caroni_Swamp"}
+  access: {value: open, source: "https://visittrinbago.tt/attractions/caroni-swamp-bird-sanctuary/", note: "booked with Nanan's or Kalpoo's, who name the price on request (page of September 2026)"}
+  picture: {value: "TnT Caroni Swamp 3.jpg", note: "ibises over the water, in January 2014"}
+kinds:
+  tours-and-cruises: {}
+  wildlife-encounters: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Caroni_Swamp"
+  - "https://de.wikipedia.org/wiki/Caroni_Swamp"
+  - "https://en.wikivoyage.org/wiki/Port_of_Spain"
+  - "https://visittrinbago.tt/attractions/caroni-swamp-bird-sanctuary/"
+  - "https://visittrinbago.tt/things-to-do/tours/dining-at-the-caroni-bird-sanctuary/"
+  - "https://visittrinbago.tt/things-to-do/tours/kayak-adventure-tour-of-the-caroni-bird-sanctuary/"
+  - "https://visittrinbago.tt/things-to-do/tours/sunrise-tour-of-caroni-bird-sanctuary/"
+  - "https://visittrinbago.tt/things-to-do/tours/sunset-boat-tour-through-wetlands-with-street-food-stop/"
+unmodelled:
+  - fact: "Nanan's boat tours of the Caroni Swamp started in the 1930s"
+    class: first-date
+    missing: "when a tour was first run; construction is a building's period"
+notes: |
+  A motor boat goes through a maze of channels between the mangroves, where one may see mammals, reptiles and many birds. As the sun sets, hundreds of scarlet ibis fly in together from Venezuela and settle on their trees for the night, a red cloud against the evening sky.
+  The trip at sunset is the usual one; the dinner on board of 2023 ran from 4 to 6.30 pm. In January 2022 Nanan's also had a trip at sunrise, 5 to 7.30 am with breakfast, and a morning in kayaks for groups of ten, each for 200 Trinidad and Tobago dollars (TTD) a person. Wikivoyage has 75 dollars at Kalpoo's, in an entry last edited in 2018. No page read gives a price of 2026.
+  Mosquitoes bite through clothes here: Wikivoyage advises jeans and a jacket.
+  Nanan's is named after Winston Nanan, an acknowledged expert on the swamp's plants and animals, who with his father Simon Oudit Nanan gathered signatures to have it made a sanctuary.
