@@ -8,12 +8,13 @@ The import pipeline expects GADM GeoPackage input (for example `gadm_410.gpkg`),
 
 - `db/init-db.py`
 
-The script reads hierarchical columns (`GID_0..GID_n`, `NAME_0..NAME_n`) and materializes explicit parent-child rows.
+The script reads each row's chain of units (`GID_0` to `GID_5`, `NAME_0` to `NAME_5`) and its
+continent, and writes one division per unit, each under its parent.
 
 **Where the GADM commands find the file** (`extract_gadm_gpkg` in `scripts/db-cli.sh`, #2961).
-`npm run db:load-gadm` and `npm run db:gadm-attributions` look, in this order:
+`npm run db:load-gadm` looks, in this order:
 
-1. at the file `GADM_GPKG` names (`GADM_GPKG=/path/to/gadm_410.gpkg npm run db:gadm-attributions`);
+1. at the file `GADM_GPKG` names (`GADM_GPKG=/path/to/gadm_410.gpkg npm run db:load-gadm`);
 2. at `deployment/gadm_410.gpkg`;
 3. at `gadm_410.gpkg` in the dumps directory on this machine;
 4. where none is there, at the copy of GADM's zip in the dumps directory, downloaded first when it
@@ -35,7 +36,9 @@ Imported rows land in `administrative_divisions`:
 - `name`
 - `parent_id`
 - `has_children`
-- `gadm_uid`
+- `provider_id`, `provider_key`, `provider_level`: the edition the unit was read from, the
+  provider's own key for it and its own level, 0 for a country unit
+- `provider_continent`: on a country unit, the continent its provider files it under
 - `geom` (4326)
 - simplified/display/derived geometry columns maintained by DB functions/triggers
 
@@ -69,103 +72,59 @@ This enables fast recursive queries for:
 - subdivision listing
 - split tools in the World View editor
 
-### What one row names
+### What a unit is
 
-Which of a row's levels are divisions is decided in `db/gadm_levels.py`, by
-`row_levels()` — one row in, the divisions it names out, outermost first, the
-last of them being the leaf its polygon belongs to. It reads a row and nothing
-else, which is why it sits apart from the cursors and has tests of its own
-(`db/tests/`, run by `npm run test:py` and by CI's Python job).
+A provider's units are loaded as the provider publishes them: its own tree, its own levels and its
+own keys (#2982). `read_units()` in `db/gadm_units.py` turns GADM's rows into units and says every
+decision it had to take. It needs no database and no file, and has tests of its own (`db/tests/`,
+run by `npm run test:py` and by CI's Python job). The contract:
 
-Three things it settles, and the first two used to be settled wrongly (#665):
+- **A unit is a distinct `GID` at its level**, keyed by it as GADM writes it. Two units are never
+  merged for their names: Minsk Region (`BLR.5_1`) and Minsk City (`BLR.7_1`) are both called Minsk
+  and are two.
+- **A key is never parsed.** The level is the column the key stands in, and the parent is the key one
+  column up, so the 322 keys of an unusual shape (`CHN.HKG`, `GHA1_2`, `RWA.4.5.1.3.?_1`) need no rule.
+- **The rows vote.** A unit's parent and name are the ones most of its rows state, the first row's
+  on a tie. 95 units carry two names.
+- **A unit GADM names on no row is called by its key.** 2,833 units are, most of them in Russia, at a
+  level the country does not fill. No name is borrowed from the parent.
+- **A unit of several rows is the union of their shapes.** 17 units are, of 36 rows.
+- **A row with no key of its own below a unit that other rows divide** is a leaf under that unit,
+  keyed by GADM's row id (`UID`). GADM 4.1 has two.
+- **A continent is no unit.** GADM files each row under one, and 19 countries have rows under two or
+  three: Istanbul's districts stand in Europe and in Asia. So Turkey is one unit, and its
+  `provider_continent` is the one most of its rows state. A base-layer world view groups its
+  countries by it (`docs/tech/world-views.md` § Base Layer Import).
+- **A disputed territory GADM codes apart is a country unit of its own**, as GADM publishes it: Jammu
+  and Kashmir (`Z01`), Aksai Chin (`Z03`).
 
-- **An unnamed level is still a division.** GADM 4.1 leaves the deepest `NAME_n`
-  empty on 2831 of its 356 508 rows while giving them a valid `GID_n` and a
-  polygon — 2435 in Russia, 197 in Thailand, 183 in the United Arab Emirates, 16
-  in Uruguay. Reading the names alone ended such a row one level early and handed
-  its polygon to the division above it. What the row holds is the part of its
-  parent the source's *named* units leave over, and that is a different thing per
-  country — see **What an unnamed row is** below. An unnamed level takes its
-  parent's name, which is what the parent already surfaces as wherever that row
-  is its only row, and is what lets `merge_single_children` collapse the
-  redundant pair afterwards so those rows land exactly where they always did.
-- **A remainder that survives the merge is labelled as one.** Where the parent
-  has other children the pair is not collapsed, and the tree would otherwise
-  offer the same name twice, one inside the other — and in 23 Thai districts
-  three times, since a tambon GADM *does* name carries it too. So after the
-  merge, when it is known which survived, each one takes
-  `remainder_label(parent)`: the parent's name with `" (rest)"` on the end. A
-  suffix rather than a prefix, so a list sorted by name keeps it beside the
-  sibling it would be confused with. It applies to 89 divisions of 2833 across
-  the file, and takes the sibling groups that share one name from 23 to nought:
+GADM 4.1 gives 400,170 units of its 356,508 rows: 263 country units, 3,661 at level 1, 47,216 at
+level 2, 144,193 at level 3, 153,410 at level 4 and 51,427 at level 5.
 
-  ```text
-  Han Kaeo             10.6 km²      Artigas (rest)     9909 km²
-  Hang Dong             7.3 km²      Baltasar Brum       773 km²
-  Hang Dong (rest)     71.2 km²      Bella Unión         564 km²
-  Khun Khong            9.0 km²      Tomás Gomensoro     773 km²
-  ```
+### The edition and its report
 
-  The name is borrowed either way — GADM offers none — so this is a label, not a
-  claim about what anyone calls the place.
-- **What identifies a division is its name, except where it has none**, and then
-  it is the GID. 23 Thai districts hold both an unnamed tambon and a real one
-  named after the district — Hang Dong in Chiang Mai, Ban Phai in Khon Kaen — so
-  keying the unnamed one by the name it is displayed under would fold the two
-  into one division and drop a polygon.
-- **`COUNTRY` and `NAME_0` are one division** wherever they agree, which is all
-  but 63 rows (Aksai Chin, filed under China, is one of the 63). A row naming
-  nothing below the country therefore ends at `COUNTRY`, and that is the division
-  its outline hangs on.
+Each load writes one row of `division_providers` (`db/init/30-base-layer.sql`): the provider, the
+SHA-256 of the file (its pin), the day it was read, GADM's label for it (4.1), its licence and its
+address. The pin tells one edition from another and the label does not. The same file read again is
+the same edition, and the loader then writes nothing.
 
-Keying *every* level by its GID would retire the whole class rather than this
-case, and is deliberately not done: GADM also carries 95 name paths that resolve
-to more than one GID — 88 of them in the United Kingdom, both of Belarus's
-"Minsk" — and re-keying folds those differently. That is a second defect with its
-own repair.
+`workbench.division_load_report` holds every decision of the load, one row each, by key and by
+GADM's row ids: two names, another parent, another continent (19 countries, Turkey and Russia among them),
+no parent on the row, several rows, named by its key,
+unusual key, no ISO code, country without divisions, keyed by its row. The loader prints their count.
 
-#### What an unnamed row is
+```sql
+SELECT key, source_rows, note FROM workbench.division_load_report WHERE kind = 'two names';
+```
 
-Measured against `gadm_410.gpkg`, the 2831 rows are four unrelated things. The
-count is per **row**, taken at the deepest level its GID reaches — a row that
-leaves two levels unnamed (Sharjah does) is one row, not two — and the five lines
-below sum to 2831:
+The edition, its units, their derived columns and the report are written in one transaction, so a
+load that stops leaves nothing behind. The file is read polygon by polygon and never held in memory
+whole.
 
-| Where | Rows | What the row is |
-|---|---|---|
-| Russia | 2435 | A level the country does not populate. The row carries **no type either**, and its polygon is the whole of its parent — which is why merging it back under the parent's name loses nothing. |
-| United Arab Emirates | 183 | 181 of them the same, at level 3; the other two are typed `Municipality`. Four made holes: the Abu Dhabi and Al Gharbia municipalities inside Abu Dhabi, and the nameless districts of Ras Al-Khaimah and Sharjah, where *both* levels below the emirate are unnamed. |
-| Uruguay | 16 | The rest of a department. GADM's level 2 there is the *municipio*, and Uruguay's municipios cover the populated localities only, so the countryside belongs to none of them. Artigas is Baltasar Brum, Bella Unión, Tomás Gomensoro — and this. |
-| Thailand | 195 `Tambon` | The part of a district its named tambon do not cover. 126 of those districts carry no other row at all, Bangkok's 50 *khet* among them, since GADM holds no *khwaeng* names. |
-| Thailand | 2 `Lake` | The two halves of **Songkhla Lake**, on the Phatthalung and Songkhla sides, each filed as a `Water body` district holding one nameless `Lake`. |
-
-It is *not* a town centre, which is what the shape of the data says plainly: the
-unnamed row is the **largest** child of its parent in every one of the 86 cases
-that reached the database, averaging 180 km² in Thailand against named siblings
-of 7–17 km², and only one of the 195 Thai districts also holds a tambon called
-*Nai Mueang*. A remainder, not a core.
-
-That is also why the repair is worth the trouble in Uruguay: before it, a
-department drew only its non-municipal countryside, and the map carried a hole
-over every municipio — over the towns.
-
-Not every GADM polygon reaches the database even so. Where two rows resolve to
-the same name path, the second one's polygon is dropped: 21 of GADM 4.1's
-356 508, in Cambodia (8), Spain (6), South Korea (4), Mexico (2) and Côte
-d'Ivoire (1) — mostly names the source truncates to a common prefix, which is
-[#540](https://github.com/uncovering-world/track-your-regions/issues/540)'s
-subject seen from the other side. Before #665 it was 24: the three extra were
-districts whose unnamed remainder was folded in and whose single named child then
-triggered `merge_single_children`, which deleted the district and its polygon
-together. Those three come back on the next load; the 21 need the second repair, tracked as
-[#681](https://github.com/uncovering-world/track-your-regions/issues/681).
-
-`has_children` is reconciled against the tree in one statement at the end of the
-load, after `merge_single_children` has done its reparenting. The flag is
-otherwise set from the row that first created a division and no later row
-revisits it, so a division created by a row that named nothing below it would
-stay a leaf however many children arrived afterwards — the shape a catalogue
-check now asserts against (`docs/tech/data-assertions.md`, boundaries).
+**A database loaded by name** holds divisions with no provider's key: eight continents at the root,
+units merged and named by a rule of our own, and the GADM row id of each leaf in `gadm_uid`. The
+application reads it as before. A country there is a child of a continent, and elsewhere a unit at
+level 0 (`countryIdsOf`, `matcherUtils.ts`).
 
 ## The country code
 
@@ -183,14 +142,13 @@ attributions of the leaves it is placed in (`docs/tech/experiences.md`).
 
 GADM's loader writes one attribution for every leaf of every base-layer world view, its review open or
 closed (`source_type` `base_layer` or `base_layer_done`)
-(`write_attributions` in `db/init-db.py`, `codes_under` and `leaf_readings` in `db/gadm_countries.py`).
-A leaf reads the `GID_0` of every GADM row under the divisions it holds, so neither a name in the tree
-nor a division above the leaf is read; each code is then read as a registry key:
+(`write_attributions` in `db/init-db.py`, `leaf_readings` in `db/gadm_countries.py`).
+A leaf reads the keys of the country units its divisions lie in, so no name in the tree is read; each
+code is then read as a registry key:
 
 - **An ISO code reads as its alpha-2 entry.** `GID_0` is the ISO 3166-1 alpha-3 code of every
   country ISO lists, read through the ISO table: Jersey's `JEY` is `JE`, never the United Kingdom
-  GADM files it under; Greenland's `GRL` is `GL`; the Sydney Tower's New South Wales, under the root
-  where the load merged GADM's continent and country Australia, `AU`; a town of Victoria named
+  GADM files it under; Greenland's `GRL` is `GL`; the Sydney Tower's New South Wales `AU`; a town of Victoria named
   Denmark `AU` too.
 - **GADM's own codes read as GADM files each one.** GADM 4.1 gives sixteen units a code ISO does not
   list. Thirteen are read under the state GADM's own `COUNTRY` or `SOVEREIGN` column names: `Z01`
@@ -203,21 +161,19 @@ nor a division above the leaf is read; each code is then read as a registry key:
   (`no_country_basis` `several_holders`): `XCA` the Caspian Sea, whose shores are five states' and
   which #2938 owns, `XPI` the Paracel Islands and `XSP` the Spratly Islands.
 - **A leaf whose codes read two answers, or a code this table does not hold, reads none**, and the
-  pass prints it: Oceania's Polynesia's France, a leaf over French Polynesia and Wallis and Futuna,
+  pass prints it. A database loaded by name had two: Oceania's Polynesia's France, a leaf over French Polynesia and Wallis and Futuna,
   and Micronesia's United States, over the Northern Mariana Islands and the United States Minor
   Outlying Islands. A leaf whose codes read one answer reads it: India's Arunachal Pradesh holds rows
   of `IND` and of `Z07`.
 
 The pass prints every leaf that reads none, with its reason. Measured on 2026-12-10 on the development
-database's base layer (GADM 4.1, 3,594 leaves), 3,592 leaves read an answer and the two above read none.
+database's base layer (GADM 4.1 loaded by name, 3,594 leaves), 3,592 leaves read an answer and the two above
+read none. On GADM 4.1 loaded by its keys (2027-01-02), all 3,684 leaves read one.
 
 The pass runs after the base-layer world view is built (the admin panel's base-layer import), since it
 writes the view's leaves, and again after the view is rebuilt: an attribution goes with its region.
-`npm run db:gadm-attributions` runs it on the active database. It reads the GeoPackage the load
-reads (§ Source Format: a release already on the machine first, else the copy fetched into the dumps
-directory where it is missing, then held there), since the database
-holds each leaf's GADM row id (`gadm_uid`) but not its code, and no migration can derive it: a
-reading by name fails on Georgia, which GADM holds as a country and as a state of the United States.
+`npm run db:gadm-attributions` runs it on the active database, and reads no file. A database loaded by
+name holds no code of GADM's, so the pass stops there and leaves the attributions it has.
 The pass replaces every attribution GADM's point of view held on base-layer views in one transaction,
 so a re-run over a view already answered writes the same rows.
 
@@ -250,5 +206,5 @@ What follows is that the base layer is supplemented rather than replaced, at two
 ## Operational Notes
 
 - First-time setup uses `db/init/01-schema.sql` + `db/init-db.py`
-- Re-importing GADM should be done on a fresh/test DB, then promoted if needed
-- Upstream GADM updates require re-import; IDs and parent links are recreated by the import process
+- A load goes into a database with no divisions (`docs/tech/hacking.md`); a new edition is loaded into a
+  fresh one. Ids and parent links are made by the load, and `provider_key` is what two loads share

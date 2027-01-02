@@ -75,7 +75,7 @@ const leafDivisionWithChildren: CatalogueAssertion = {
   kind: 'invariant',
   meaning:
     'Everything that walks the tree by this flag misses the children, so no ancestor polygon '
-    + 'holds them. The province, the country and the continent above this row each have a hole '
+    + 'holds them. The province and the country above this row each have a hole '
     + 'where they are, and so does every region built on them. The GADM loader sets this flag '
     + 'from the tree once every row is in, so a row here is one it missed. Fix the loader and '
     + 'load the boundaries again.',
@@ -90,8 +90,9 @@ const leafDivisionWithChildren: CatalogueAssertion = {
 /**
  * A parent division whose geometry is one row of the source.
  *
- * `gadm_uid` names the single GADM polygon a division was loaded from, and the
- * loader writes it only where the division is the deepest level a row names. A
+ * `gadm_uid` names the single GADM polygon a division was loaded from, in a
+ * database loaded by name: a load by GADM's contract gives a polygon to a leaf
+ * and to nothing else, and writes the unit's own key instead (#2982). A
  * division with children is a union of what is under it and has no source row of
  * its own — so carrying both means one polygon is standing where the union
  * belongs, and it is smaller than what it should cover by every sibling it

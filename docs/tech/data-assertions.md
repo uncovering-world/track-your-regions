@@ -583,8 +583,7 @@ does not help (8.1 s against 8.4 s), because each call detoasts on its own. That
 rule adds to a report that answered in 2.5 s without it.
 `administrative_divisions` is not covered and comes off the same function:
 reading its full-resolution column would cost this report an order of magnitude
-more than it answers in today, its eight root divisions weighing 386 MB between
-them, so what holds the rule there is `renderedRungTopology.test.ts` over the
+more than it answers in today, so what holds the rule there is `renderedRungTopology.test.ts` over the
 schema text.
 
 **The two boundary rules** watch the set everything else is built on.
@@ -598,14 +597,15 @@ Thailand's country polygon carried 54 interior rings, 20 742 km² of them, and t
 map showed white patches inside the region fill around Nakhon Ratchasima and
 Surin. Every run had reported success; a person looking at the map found it.
 
-They ask that defect two ways on purpose, and today they answer with the same
-rows. The first reads the **flag** — a division marked as having no children that
+They ask that defect two ways on purpose, and in a database loaded by name they
+answer with the same rows. The first reads the **flag** — a division marked as having no children that
 has them — and the second reads the **geometry**: a division still carrying the
 `gadm_uid` of one source polygon while children hang beneath it, where a parent's
 geometry is a union and has no source row of its own. The two come apart the
 moment something repairs one half: a `has_children` corrected in place leaves the
 polygon where it was, so the map keeps its hole while the first rule reports
-clear.
+clear. A database loaded by GADM's contract holds no `gadm_uid`, since its loader
+gives a polygon to a leaf and to nothing else, so the second rule finds nothing there.
 
 Neither compares areas, which is how the same question is asked of regions.
 `administrative_divisions.geom_area_km2` is declared and never written — nothing
@@ -615,9 +615,9 @@ not fire: a country is
 short by its holes, and Thailand's 20 742 km² are 4 % of it, well inside the nine
 tenths the region rule allows. What separates these rows is exact and costs an
 index lookup, so that is what is asked — about a second for the pair, measured.
-The GADM loader (`db/init-db.py`) is what keeps both at zero: `row_divisions` gives a
-polygon whose name GADM leaves empty a division of its own, and `reconcile_has_children`
-sets the flag from the tree. A row either rule finds is one the loader missed, and both
+The GADM loader (`db/init-db.py`) is what keeps both at zero: `read_units` gives every
+polygon to a unit by its key, named or not, and the flag is written from the tree it
+read (`docs/tech/gadm-mapping.md` § What a unit is). A row either rule finds is one the loader missed, and both
 rules say to fix the loader and load the boundaries again.
 
 **The public-art rule** (`public-art-row-typed-a-building`) asks the stored rows —

@@ -56,6 +56,8 @@ export const TABLE_TIERS: Record<RelationName, Tier> = {
   curator_assignments: 'serving',
   curator_queue_set_aside: 'serving',
   data_assertion_acceptances: 'serving',
+  division_load_report: 'workbench',
+  division_providers: 'serving',
   dump_builds: 'workbench',
   dump_newest_on_host: 'workbench',
   dump_schedules: 'workbench',

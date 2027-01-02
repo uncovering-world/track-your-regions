@@ -271,8 +271,8 @@ Same contract as `regions`: a NULL rung means "not computed" and falls through t
 as it did before. `tile_root_divisions` and `tile_division_subdivisions` both
 follow this ladder.
 
-The display budget matters here and nowhere else. The eight root divisions weigh
-386 MB between them and the 237 countries another 437 MB; reading those columns
+The display budget matters here and nowhere else. In a base layer
+loaded by name, the eight roots weigh 386 MB between them and the 237 countries another 437 MB; reading those columns
 is 1.9 s for the roots alone, which was the floor under every tile that touched
 them at any zoom — a zoom-9 tile over Lisbon spent 2,746 ms to answer 62 bytes.
 `pg_column_size()` reads the TOAST header rather than the geometry (0.4 ms for
@@ -468,7 +468,7 @@ and overwrites what this wrote. This is what a row outside a sibling set falls
 back to — a world view's root regions, which have siblings but no parent to key
 the pass on, and every row of `administrative_divisions`.
 
-### `simplify_coverage_siblings(parent_division_id, tolerance_low, tolerance_medium)`
+### `simplify_coverage_siblings(parent_division_id, tolerance_low, tolerance_medium)` and `simplify_coverage_countries(continent, …)`
 
 Coverage-aware simplification using `ST_CoverageSimplify` (PostGIS 3.4+, GEOS 3.12+ — see PostGIS requirements below). Produces gap-free simplified versions of adjacent GADM divisions. Called from `precalculate-geometries.py` after computing parent geometries.
 
@@ -917,7 +917,7 @@ the rule keeps having exactly one implementation.
       (trigger_simplify_geom, trg_admin_div_geom_3857,
       trigger_division_focus_data) and re-enabled after step 1b, so none
       fires per row
-1b. init-db.py batch-computes the derived columns itself, in one pass:
+1b. init-db.py, in the same transaction, batch-computes the derived columns itself, in one pass:
    -> geom_simplified_low/medium (4326), then geom_3857
       (trg_admin_div_geom_fine is on, and fills geom_simplified_fine_3857 here),
       then geom_simplified_low_3857/medium_3857,
@@ -928,7 +928,7 @@ the rule keeps having exactly one implementation.
    -> ST_CoverageUnion for valid coverages, ST_Union fallback
    -> validate_multipolygon() wraps all writes
    -> No simplification applied to geom (Rule 1)
-3. simplify_coverage_siblings() runs per-level
+3. simplify_coverage_siblings() runs per-level, then simplify_coverage_countries() per continent
    -> ST_CoverageSimplify produces gap-free simplified versions
    -> Overwrites the per-row 4326 columns only. The rendered 3857 rungs are
       refilled by trg_admin_div_geom_3857, which that write fires — per row,

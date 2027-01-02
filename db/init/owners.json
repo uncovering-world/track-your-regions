@@ -1323,6 +1323,16 @@
    "when": "reference rows: GADM's provider reading, re-applied with the domain files; a party's come with the political territory set"
   },
   {
+   "table": "division_providers",
+   "writer": "db/init-db.py",
+   "when": "a provider's loader, a row per edition it reads (npm run db:load-gadm); the same file read again is the same row"
+  },
+  {
+   "table": "division_load_report",
+   "writer": "db/init-db.py",
+   "when": "a provider's loader, with the edition: every decision it took where the files depart from its contract"
+  },
+  {
    "table": "attributions",
    "writer": "db/init-db.py",
    "reader": "place_countries",

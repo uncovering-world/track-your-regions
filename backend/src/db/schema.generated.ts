@@ -48,6 +48,10 @@ export interface AdministrativeDivisionsRow {
   geom_simplified_coarse_3857: string | null;
   geom_simplified_medium_3857: string | null;
   geom_simplified_fine_3857: string | null;
+  provider_id: number | null;
+  provider_key: string | null;
+  provider_level: number | null;
+  provider_continent: string | null;
 }
 
 /** The table `ai_learned_rules`. */
@@ -314,6 +318,27 @@ export interface DataAssertionAcceptancesRow {
   accepted_count: number;
   accepted_by: number | null;
   accepted_at: Date;
+}
+
+/** The table `division_load_report`. */
+export interface DivisionLoadReportRow {
+  id: number;
+  provider_id: number;
+  kind: string;
+  key: string;
+  source_rows: number[];
+  note: string;
+}
+
+/** The table `division_providers`. */
+export interface DivisionProvidersRow {
+  id: number;
+  name: string;
+  pin: string;
+  read_on: Date;
+  label: string;
+  licence: string;
+  url: string | null;
 }
 
 /** The table `dump_builds`. */
@@ -2480,6 +2505,8 @@ export const RELATION_SCHEMAS = {
   curator_assignments: "public",
   curator_queue_set_aside: "public",
   data_assertion_acceptances: "public",
+  division_load_report: "workbench",
+  division_providers: "public",
   dump_builds: "workbench",
   dump_newest_on_host: "workbench",
   dump_schedules: "workbench",
@@ -2647,6 +2674,8 @@ export const RELATION_SCHEMAS = {
 export const COLUMN_WIDTHS = {
   administrative_divisions: {
     name: 255,
+    provider_key: 80,
+    provider_continent: 40,
   },
   ai_learned_rules: {
     feature: 100,
@@ -2717,6 +2746,17 @@ export const COLUMN_WIDTHS = {
   },
   data_assertion_acceptances: {
     assertion_id: 80,
+  },
+  division_load_report: {
+    kind: 40,
+    key: 80,
+  },
+  division_providers: {
+    name: 60,
+    pin: 64,
+    label: 40,
+    licence: 160,
+    url: 255,
   },
   dump_builds: {
     dump: 60,
