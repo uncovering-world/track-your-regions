@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pemba-flying-fox
+ids: {wikidata: Q1764849}
+statements:
+  name: Pemba flying fox
+  alias: [Pteropus voeltzkowi]
+  shape: none
+  is_class: true
+  placed_in: {value: Tanzania > Zanzibar > Pemba, source: "https://en.wikipedia.org/wiki/Pemba_flying_fox"}
+  held_at:
+    - {value: ngezi-forest, source: "https://www.nomadotravel.app/en/attractions/ngezi-forest-reserve", note: "roosts seen from below, and flights at dusk"}
+    - {value: misali-island, source: "https://news.mongabay.com/2025/10/zanzibar-must-act-to-conserve-its-natural-cultural-heritage-for-the-future-commentary/"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/ngezi-forest-reserve", note: "with a guide in Ngezi forest (page of 22 October 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pemba_flying_fox"
+  picture: {value: "Pteropus voeltzkowi 303637.jpg", note: "in February 2013"}
+kinds:
+  wildlife: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1764849"
+  - "https://en.wikipedia.org/wiki/Pemba_flying_fox"
+  - "https://de.wikipedia.org/wiki/Pemba-Flughund"
+  - "https://it.wikipedia.org/wiki/Pteropus_voeltzkowi"
+  - "https://es.wikipedia.org/wiki/Pteropus_voeltzkowi"
+  - "https://www.nomadotravel.app/en/attractions/ngezi-forest-reserve"
+  - "https://news.mongabay.com/2025/10/zanzibar-must-act-to-conserve-its-natural-cultural-heritage-for-the-future-commentary/"
+  - "https://zanzibarcoralsitestours.com/Pemba-Island-Tours-and-Excursions/Kidike-Flying-Fox-Forest.php"
+unmodelled:
+  - fact: "Pemba flying foxes roost in tall trees all over the island, such as the wood of Kidike, and in old graveyards"
+    class: one-of-many-places
+    missing: "the open set of roosts where a species is met, most of them without a file"
+notes: |
+  A big fruit bat with a fox's face and tawny fur that lives on Pemba and its islets and nowhere else. Its wings span 1.6 metres by the English article, and the Italian one has only 57 centimetres. It feeds on figs, mangoes and breadfruit, and carries the seeds to other places.
+  By day colonies hang in tall trees, and at dusk they fly out. A roost holds up to 850 by the English article, 5,000 by the German one. A tour firm takes visitors to the roost of Kidike; its page has no date. Graveyards are safe roosts, since people seldom go there.
+  In the early 1990s only a few hundred were left, for they were shot for food. Shotguns were forbidden on most of the island and the villages took to guarding the roosts: there were about 20,000 in 2007 and nearly 29,000 in 2011. The Red List has it as Vulnerable, by the articles; they do not give the
+  year. No page read counts them since.

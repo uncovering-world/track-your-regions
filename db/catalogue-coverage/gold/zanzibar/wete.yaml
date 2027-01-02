@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: wete
+ids: {wikidata: Q1023718}
+statements:
+  name: Wete
+  shape: area
+  location: {lat: -5.05667, lon: 39.72806}
+  placed_in: {value: Tanzania > Zanzibar > Pemba > Wete, source: "https://en.wikipedia.org/wiki/Wete"}
+  within: {value: pemba-island, source: "https://en.wikipedia.org/wiki/Wete"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Wete"
+  picture: {value: "Wete Harbor.jpg", note: "at low tide, in August 2010"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1023718"
+  - "https://en.wikipedia.org/wiki/Wete"
+  - "https://de.wikipedia.org/wiki/Wete"
+  - "https://fr.wikipedia.org/wiki/Wete"
+  - "https://it.wikipedia.org/wiki/Wete"
+unmodelled: []
+notes: |
+  The seat of Pemba's northern region, a town on the west coast some 20 kilometres north of Chake Chake. It had 35,951 people in 2022. Cloves still lead the trade of the land round it.
+  The small harbour has a jetty of 147 metres. Dhows and motor boats go from it to the island of Fundo and to the mainland, among others to Shimoni in Kenya; the big ferries land at Mkoani.
+  On an islet to the south-west lie the ruins of Mtambwe Kuu, a Swahili town of the Middle Ages.

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: safari-blue
+statements:
+  name: Safari Blue
+  shape: none
+  placed_in: {value: Tanzania > Zanzibar > Unguja, source: "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide", note: "the boats leave from the village of Fumba"}
+  held_at: {value: menai-bay, source: "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide"}
+  access: {value: open, source: "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide", note: "by booking, from about 9:00 to 16:30, for some 70 to 100 dollars (USD) a person with meals, drinks and gear; the ride from the hotel is usually extra (page of December 2026)"}
+  picture: {value: "Small island near Kwale island - panoramio.jpg", note: "a dhow off an islet by Kwale, in September 2011; the page does not say that it is this tour's"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide"
+  - "https://www.dumaexplorer.com/blog/zanzibar-dolphins-ethical-tours-best-spots"
+  - "https://commons.wikimedia.org/wiki/File:Small_island_near_Kwale_island_-_panoramio.jpg"
+unmodelled:
+  - fact: "Safari Blue stops to snorkel in Menai Bay, on sandbanks and on Kwale Island"
+    class: one-of-many-places
+    missing: "stops of a tour that have no file"
+notes: |
+  A day by dhow from Fumba, in the south-west of Unguja: snorkelling over the reefs of Menai Bay, a look for dolphins, time on a sandbank and a meal of grilled fish and seafood on Kwale Island.
+  It began as the tour of one firm, which warns that it alone is the true one; others sell days out under the same name. Travellers tell of 25 boats or more at one sandbank. Ask who runs the boat before you pay. No Wikidata item.

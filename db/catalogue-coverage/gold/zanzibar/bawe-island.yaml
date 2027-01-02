@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: bawe-island
+ids: {wikidata: Q3637051}
+statements:
+  name: Bawe Island
+  alias: [Bawe, Bawi, Baui, Kisiwa cha Bawe, Telegrapheninsel]
+  shape: area
+  outline: {osm: way/13366831}
+  location: {lat: -6.14972, lon: 39.13139}
+  placed_in: {value: Tanzania > Zanzibar > Unguja, source: "https://en.wikipedia.org/wiki/Bawe_Island"}
+  construction: {until: "2025-01-07", source: "https://www.karimjee.com/news/bawe-island-cocoon-hotel-resort-officially-launched-in-zanzibar", note: "the resort, at the latest; the day is that of its official launch"}
+  use:
+    - {value: telegraph station, until: "", source: "https://en.wikipedia.org/wiki/Bawe_Island", note: "of the cables to Seychelles and Aden; the agreement was made longer in 1889, and no page read says when the station closed"}
+    - {value: hotel, from: "2025-01-07", source: "https://www.karimjee.com/news/bawe-island-cocoon-hotel-resort-officially-launched-in-zanzibar", note: "the present resort; the German article knows an earlier hotel"}
+  access: {value: restricted, source: "https://atta.travel/resource/bawe-island-announces-new-marine-reserve-for-zanzibar.html", note: "a resort that has the whole island to itself (page of 19 February 2025); no page read says whether anyone but its guests may land"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Bawe_Island"
+  picture: {rule: "The island from the sea or the air", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3637051"
+  - "https://en.wikipedia.org/wiki/Bawe_Island"
+  - "https://de.wikipedia.org/wiki/Bawe_(Insel)"
+  - "https://it.wikipedia.org/wiki/Bawe"
+  - "https://es.wikipedia.org/wiki/Isla_Bawe"
+  - "https://sw.wikipedia.org/wiki/Kisiwa_cha_Bawe"
+  - "https://en.wikipedia.org/wiki/Barghash_bin_Said_of_Zanzibar"
+  - "https://www.karimjee.com/news/bawe-island-cocoon-hotel-resort-officially-launched-in-zanzibar"
+  - "https://atta.travel/resource/bawe-island-announces-new-marine-reserve-for-zanzibar.html"
+  - "https://traveltomorrow.com/?p=137679"
+  - "https://news.mongabay.com/2025/10/zanzibar-must-act-to-conserve-its-natural-cultural-heritage-for-the-future-commentary/"
+unmodelled: []
+notes: |
+  An island of coral and sand about a kilometre long, off Stone Town: 5.8 kilometres by the German article, about 10 by the English one. One resort of 70 villas has it to itself, launched in January 2025.
+  Once it was the telegraph island. Sultan Barghash gave it to the Eastern Telegraph Company, cables under the sea came ashore here, and houses were built for the staff; a German cable firm had a small stone house too. The English article sets the gift at the end of the 18th century, which cannot be: Barghash ruled from 1870 to 1888.
+  By February 2025 the reef round it had become part of the Changuu-Bawe marine conservation area. An ecologist wrote in October 2025 that the building had cost the island much of its green.

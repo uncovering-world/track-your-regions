@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dolphin-trips-kizimkazi
+statements:
+  name: Dolphin trips from Kizimkazi
+  alias: [Kizimkazi dolphin tour]
+  shape: none
+  is_class: true
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Kizimkazi, source: "https://www.dumaexplorer.com/blog/zanzibar-dolphins-ethical-tours-best-spots"}
+  held_at:
+    - {value: kizimkazi, source: "https://www.dumaexplorer.com/blog/zanzibar-dolphins-ethical-tours-best-spots", note: "most boats leave from Mkunguni, the southern of its two parts"}
+    - {value: menai-bay, source: "https://www.dumaexplorer.com/blog/zanzibar-dolphins-ethical-tours-best-spots"}
+  season_rule: {value: "All year; the sea is calmer from June to October and from December to February, and rough in the long rains of March to May", source: "https://www.dumaexplorer.com/blog/zanzibar-dolphins-ethical-tours-best-spots"}
+  access: {value: open, source: "https://www.dumaexplorer.com/blog/zanzibar-dolphins-ethical-tours-best-spots", note: "with a boatman, two to four hours from six or seven in the morning, for 25 to 45 dollars (USD) a person (page of 20 August 2026)"}
+  picture: {value: "Dolphin tour in Zanzibar.jpg", note: "in May 2015; its page does not name the village"}
+kinds:
+  wildlife-encounters: {}
+sources:
+  - "https://www.dumaexplorer.com/blog/zanzibar-dolphins-ethical-tours-best-spots"
+  - "https://en.wikipedia.org/wiki/Menai_Bay_Conservation_Area"
+  - "https://en.wikivoyage.org/wiki/Zanzibar"
+  - "https://commons.wikimedia.org/wiki/File:Dolphin_tour_in_Zanzibar.jpg"
+unmodelled: []
+notes: |
+  Boats go out from Kizimkazi at the southern end of Unguja to look for the dolphins that live in Menai Bay all year: bottlenose dolphins, and a few humpback dolphins, which are endangered.
+  There are few of them. A count of 2015 had about 114 grown bottlenose and 19 humpback dolphins, 63 per cent fewer humpbacks than in 2002. Nets and crowding boats are the danger. The rules of 2024 allow five boats at a time, only one within 50 metres and an hour at most, and are widely broken.
+  Choose a boat that stays back, and do not swim after the animals. By the middle of the 2000s over 20,000 people a year came for this. No Wikidata item.

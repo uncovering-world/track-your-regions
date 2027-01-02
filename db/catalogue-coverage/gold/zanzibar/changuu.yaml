@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: changuu
+ids: {wikidata: Q1062156}
+statements:
+  name: Changuu
+  alias:
+    - Changuu Island
+    - Prison Island
+    - Kisiwa cha Changuu
+    - Kibandiko
+    - {value: Quarantine Island, from: "1923", source: "https://en.wikipedia.org/wiki/Changuu", note: "the official name given that year"}
+  shape: area
+  outline: {osm: way/13366675}
+  location: {lat: -6.11939, lon: 39.16557}
+  placed_in: {value: Tanzania > Zanzibar > Unguja, source: "https://en.wikipedia.org/wiki/Changuu"}
+  construction:
+    - {from: "1893-05", until: "1894", source: "https://commons.wikimedia.org/wiki/File:Infopanel_changuu.jpg", note: "the prison: begun in May 1893 by the island's own panel, finished in 1894 by the English article"}
+    - {from: "189X", until: "189X", source: "https://en.wikipedia.org/wiki/Changuu", note: "the European Bungalow for holiday makers, in the late 1890s"}
+    - {from: "1931", until: "1931", source: "https://en.wikipedia.org/wiki/Changuu", note: "the quarantine buildings in the south-west, for 904 people"}
+  use:
+    - {value: prison for slaves, from: "186X", until: "", source: "https://en.wikipedia.org/wiki/Changuu", note: "until they were shipped abroad or sold at the market; no page read gives the year it ended"}
+    - {value: quarantine station, until: "", source: "https://en.wikipedia.org/wiki/Changuu", note: "after 1894, chiefly against yellow fever; no page read gives the years"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/prison-island", note: "by a boat of 25 to 30 minutes from the waterfront of Stone Town. The entry fee is reported as about 12 dollars (USD) besides the boat (page of October 2026). Wikivoyage had in August 2025 two fees, 12 dollars to the firm that runs the island and 3 to the state, the second to rise to 10 that September, and wrote that visitors may no longer walk about the island or stay on its beach; ask before you go"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Changuu"
+  picture: {value: "Isla Changuu, Tanzania, 2024-05-31, DD 05.jpg", note: "in May 2024"}
+kinds:
+  natural-landmarks: {}
+  zoos-and-aquariums: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1062156"
+  - "https://en.wikipedia.org/wiki/Changuu"
+  - "https://es.wikipedia.org/wiki/Isla_Changuu"
+  - "https://sw.wikipedia.org/wiki/Kisiwa_cha_Changuu"
+  - "https://en.wikivoyage.org/wiki/Stone_Town"
+  - "https://de.wikipedia.org/wiki/Changuu"
+  - "https://www.nomadotravel.app/en/attractions/prison-island"
+  - "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide"
+  - "https://commons.wikimedia.org/wiki/File:Infopanel_changuu.jpg"
+  - "https://commons.wikimedia.org/wiki/File:Prison_Island_Museum.jpg"
+unmodelled: []
+notes: |
+  A small wooded island 5.6 kilometres north-west of Stone Town, 800 metres long and 230 wide at most. People come for its giant tortoises, and for a prison that never held a convict.
+  The tortoises live in a fenced ground, and with the keepers' leave one may feed them. The governor of Seychelles sent the first four, from Aldabra, in 1919, and there were about 200 in 1955. Thieves left seven by 1996; with animals brought in and a guarded enclosure there were 17 grown ones and 140 young in 2000. They are liveliest before the heat, and groups crowd in between ten and noon.
+  In the 1860s Sultan Majid bin Said gave the island to two Arabs, who locked up rebellious slaves here. Lloyd Mathews, the first minister, bought it in 1893 to build a prison for criminals from the mainland. It became the hospital of a quarantine station instead. Ships came mostly from December to March, and for the rest of
+  the year the island was a holiday place; the pits of an old coral quarry served as swimming pools.
+  The island's panel, photographed in 2017, says that the prison had fallen in, was wholly restored, and holds a café, a restaurant, a shop and a library. A photograph put on Commons in September 2026 as Prison Island Museum shows a whitewashed room hung with old pictures. The guide of October 2026 calls the prison a partial ruin with no museum. The English article has a hotel
+  of 15 cottages run by a private firm, the German one a hotel shut for years. The reef is good for a first snorkel, plainer than Mnemba's or Chumbe's.

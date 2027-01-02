@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: tumbatu
+ids: {wikidata: Q2300159}
+statements:
+  name: Tumbatu
+  alias: [Tumbatu Island, Kisiwa cha Tumbatu]
+  shape: area
+  outline: {osm: way/13366680}
+  location: {lat: -5.81861, lon: 39.2231}
+  placed_in: {value: Tanzania > Zanzibar > Unguja, source: "https://en.wikipedia.org/wiki/Tumbatu"}
+  use: {value: Swahili trading town, from: "11XX", until: "14XX", source: "https://en.wikipedia.org/wiki/Tumbatu", note: "the town of Makutani in the south-east, now in ruins; a tradition has it founded in 1204. The villages are lived in today"}
+  access: {value: open, source: "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide", note: "the reef, by boat from Nungwi for under 15 dollars (USD); nobody should go onto the island in beachwear, or photograph people without asking (page of December 2026). To land one needs leave of the elders, by a tour firm's page last dated March 2020, or a pass from the police at Mkokotoni, by a guidebook with no date; no newer page says that this has ended"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Tumbatu"
+  picture: {value: "Pristine beach on Tumbatu Island.jpg", note: "in October 2008"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q2300159"
+  - "https://en.wikipedia.org/wiki/Tumbatu"
+  - "https://de.wikipedia.org/wiki/Tumbatu"
+  - "https://es.wikipedia.org/wiki/Tumbatu"
+  - "https://fr.wikipedia.org/wiki/Tumbatu"
+  - "https://it.wikipedia.org/wiki/Tumbatu"
+  - "https://sw.wikipedia.org/wiki/Kisiwa_cha_Tumbatu"
+  - "https://zantours.com/tumbatu/"
+  - "https://www.ibiblio.org/lighthouse/tzaz.htm"
+  - "https://blog.tanzaniaodyssey.com/cadogan-guide-to-tanzania-zanzibar/"
+  - "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide"
+unmodelled:
+  - fact: "Boats may take anyone to the reef of Tumbatu, while landing on the island asks for leave of its elders or a pass from the police, by older pages"
+    class: part-state
+    missing: "access that differs between two parts of one place"
+notes: |
+  The third largest island of Zanzibar, eight kilometres long and two wide, off the north-west coast of Unguja and two kilometres from Mkokotoni. Its people keep to themselves, speak a Swahili of their own, Kitumbatu, and are known along the coast as sailors. There are no cars. The villages are Jongowe in the south and Gomani farther north.
+  By the shore that faces Mkokotoni are the fallen coral walls of a Swahili trading town: houses and several mosques, the largest close to the water. By tradition Yusuf bin Alawi founded it, and raiders ended it. Archaeologists dug here in the 1980s and 1990s, and again in 2017 and 2019.
+  On an islet off the northern tip stands a square stone lighthouse of 1889, 23 metres high, whose tower is closed.
+  A chronicle called the Tumbatu Manuscript told of the town; it is said to have burnt about 1938.
+  Snorkellers find the coral gardens healthier than Mnemba's and with fewer boats, by the page of December 2026.

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chapwani-island
+ids: {wikidata: Q49634951}
+statements:
+  name: Chapwani Island
+  alias: [Chapwani, Grave Island, Kisiwa cha Chapwani]
+  shape: area
+  outline: {osm: way/244323029}
+  location: {lat: -6.12664, lon: 39.19207}
+  placed_in: {value: Tanzania > Zanzibar > Unguja, source: "https://en.wikipedia.org/wiki/Chapwani_Island"}
+  use: {value: cemetery, source: "https://memorials.rmg.co.uk/m5295", note: "of the British navy; the earliest grave met on the pages read is of July 1867"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chapwani_Island"
+  picture: {rule: "The island from the sea, or its naval graves", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  natural-landmarks: {}
+  cemeteries: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q49634951"
+  - "https://en.wikipedia.org/wiki/Chapwani_Island"
+  - "https://www.dyingtogetin.com/chapwani-island-zanzibar/"
+  - "https://memorials.rmg.co.uk/m5295"
+  - "https://memorials.rmg.co.uk/m500"
+  - "https://memorials.rmg.co.uk/m5236"
+  - "https://news.mongabay.com/2025/10/zanzibar-must-act-to-conserve-its-natural-cultural-heritage-for-the-future-commentary/"
+unmodelled: []
+notes: |
+  A private island four kilometres north of Stone Town, with a small resort and a graveyard of British sailors, from which it is called Grave Island.
+  Here lie men of the ships that hunted slave traders, and 24 dead of the First World War, among them men of HMS Pegasus, which the German cruiser Königsberg sank off Zanzibar on 20 September 1914. An obelisk remembers Captain Charles James Brownrigg of HMS London, killed by slave traders off Pemba on 3 December 1881. A visitor found one German grave, and one woman's.
+  She came by boat and waded ashore among sea urchins; her page has no date.
+  In October 2025 an ecologist wrote that the island had lately been cleared, and that its roosts of fruit bats and herons were gone, and with them income of the firms that bring visitors.
+  Whether one may land in January 2027 is not known; no page read of 2025 or 2026 says.

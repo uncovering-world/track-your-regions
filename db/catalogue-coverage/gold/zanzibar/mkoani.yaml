@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mkoani
+ids: {wikidata: Q1681898}
+statements:
+  name: Mkoani
+  shape: area
+  location: {lat: -5.36667, lon: 39.65}
+  placed_in: {value: Tanzania > Zanzibar > Pemba > Mkoani, source: "https://en.wikipedia.org/wiki/Mkoani"}
+  within: {value: pemba-island, source: "https://en.wikipedia.org/wiki/Mkoani"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mkoani"
+  picture: {value: "Wharf at Mkoani. Havenpier in Mkoani, Pemba, Tanzania.jpg", note: "in October 2005"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q1681898"
+  - "https://en.wikipedia.org/wiki/Mkoani"
+  - "https://de.wikipedia.org/wiki/Mkoani"
+  - "https://es.wikipedia.org/wiki/Mkoani"
+  - "https://it.wikipedia.org/wiki/Mkoani"
+  - "https://sw.wikipedia.org/wiki/Mkoani"
+  - "https://en.wikivoyage.org/wiki/Pemba_Island"
+unmodelled: []
+notes: |
+  The port in the south-west of Pemba where most ferries from Unguja and the mainland land, and the seat of the island's southern region. It had 23,719 people in 2022, the third largest town of the island by the German article.
+  The harbour was built in 1925 and 1926 and enlarged with European money in the early 1990s. The people farm, work in small boatyards or serve the state. The Abdulla Mzee hospital opened in 2016 with help from China.
+  North of the town, on Mkoani Bay, is the beach of Wambaa. The town lies on a hill over the sea, by the Spanish article, with small houses and shops along the road down to the harbour. No page read sends a visitor to a building in it.

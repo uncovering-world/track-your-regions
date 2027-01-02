@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: zanzibar-red-colobus
+ids: {wikidata: Q913807}
+statements:
+  name: Zanzibar red colobus
+  alias: [Kirk's red colobus, Piliocolobus kirkii, Procolobus kirkii, Kima punju]
+  shape: none
+  is_class: true
+  placed_in: {value: Tanzania > Zanzibar > Unguja, source: "https://en.wikipedia.org/wiki/Zanzibar_red_colobus"}
+  held_at:
+    - {value: jozani, source: "https://www.nomadotravel.app/en/attractions/jozani-chwaka-bay-national-park", note: "troops used to people along the forest path"}
+    - {value: ngezi-forest, source: "https://en.wikipedia.org/wiki/Zanzibar_red_colobus", note: "brought there in 1974; one group of 15 to 30 was left some 20 years later"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/jozani-chwaka-bay-national-park", note: "in Jozani with a ranger: stay three metres away and do not feed them (page of October 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Zanzibar_red_colobus"
+  picture: {value: "Colobo rojo de Zanzíbar (Piliocolobus kirkii), parque nacional de la Bahía Jozani Chwaka, Zanzíbar, Tanzania, 2024-06-02, DD 17.jpg", note: "at Jozani, in June 2024"}
+kinds:
+  wildlife: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q913807"
+  - "https://en.wikipedia.org/wiki/Zanzibar_red_colobus"
+  - "https://de.wikipedia.org/wiki/Sansibar-Stummelaffe"
+  - "https://es.wikipedia.org/wiki/Piliocolobus_kirkii"
+  - "https://it.wikipedia.org/wiki/Piliocolobus_kirkii"
+  - "https://fr.wikipedia.org/wiki/Piliocolobus_kirkii"
+  - "https://www.nomadotravel.app/en/attractions/jozani-chwaka-bay-national-park"
+  - "https://altezzatravel.com/articles/jozani-forest-zanzibar"
+unmodelled:
+  - fact: "Zanzibar red colobus also live outside the parks, in farmland beside Jozani, on Uzi Island and near Kiwengwa"
+    class: one-of-many-places
+    missing: "the open set of places where a species is met, most of them without a file"
+notes: |
+  A monkey with a rust-red back, a black face with a pink mark on nose and lips, and a crown of long white hair. It lives wild on Unguja alone, but for a few taken to Pemba. They live in groups and feed on young leaves and unripe fruit, and eat charcoal, which is thought to help against the poisons in leaves.
+  It is Endangered on the Red List, by the articles, which do not give the year. A count of 2013 to 2015 found over 5,860, far more than thought before, and nearly 3,000 of them in Jozani. Felling of the forest and hunting put it at risk, and at least in the past farmers killed it as a bringer of bad luck.
+  Its Swahili name, kima punju, means poison monkey, for its smell. In Jozani the morning before half past nine is the quietest time. The monkeys can catch people's coughs and colds, so keep away from them.

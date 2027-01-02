@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pemba-essential-oil-distillery
+statements:
+  name: Pemba Essential Oil Distillery
+  alias: [Clove oil distillery]
+  shape: point
+  placed_in: {value: Tanzania > Zanzibar > Pemba > Chake Chake, source: "https://de.wikipedia.org/wiki/Chake-Chake"}
+  within: {value: chake-chake, source: "https://zanzibarcoralsitestours.com/Pemba-Island-Tours-and-Excursions/Pemba-Spice-Farms.php"}
+  stood: true
+  use: {value: distillery, source: "https://de.wikipedia.org/wiki/Chake-Chake"}
+  visible: something
+  picture: {rule: "The stills or the yard of the distillery", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  farms-and-workshops: {}
+sources:
+  - "https://de.wikipedia.org/wiki/Chake-Chake"
+  - "https://zanzibarcoralsitestours.com/Pemba-Island-Tours-and-Excursions/Pemba-Spice-Farms.php"
+unmodelled: []
+notes: |
+  A works in Chake Chake where the oil is drawn from cloves, cinnamon, eucalyptus, lemongrass and basil. A tour firm takes visitors there at the end of a half day among the spice farms, to see how spices become oil.
+  Whether it lets visitors in in January 2027 is not known: the firm's page has no date. No page read gives its address, the year it was built, its hours or a price. No Wikidata item.

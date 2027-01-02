@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ngezi-forest
+ids: {wikidata: [Q3936495, Q49331286]}
+statements:
+  name: Ngezi Forest Reserve
+  alias: [Ngezi Forest, Ngezi-Vumawimbi Forest Reserve, Hifadhi ya Msitu wa Ngezi]
+  shape: area
+  location: {lat: -4.91667, lon: 39.7}
+  placed_in: {value: Tanzania > Zanzibar > Pemba > Konde, source: "https://www.nomadotravel.app/en/attractions/ngezi-forest-reserve", note: "the visitor centre is about 5 kilometres west of Konde"}
+  within: {value: pemba-island, source: "https://en.wikipedia.org/wiki/Ngezi_Forest_Reserve"}
+  founded: {from: "1959", source: "https://en.wikipedia.org/wiki/Ngezi_Forest_Reserve"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/ngezi-forest-reserve", note: "with a guide from the visitor centre. A fee of 16,000 to 20,000 shillings (TZS) a trail is reported, not confirmed (page of 22 October 2026)"}
+  season_rule: {value: "Open all year; the paths are firmer from June to October, and in the rains some may be closed", source: "https://www.nomadotravel.app/en/attractions/ngezi-forest-reserve"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ngezi_Forest_Reserve"
+  picture: {value: "Ngezi forest.jpg", note: "in August 2010"}
+kinds:
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q3936495"
+  - "https://www.wikidata.org/wiki/Q49331286"
+  - "https://en.wikipedia.org/wiki/Ngezi_Forest_Reserve"
+  - "https://it.wikipedia.org/wiki/Riserva_forestale_di_Ngezi"
+  - "https://sw.wikipedia.org/wiki/Hifadhi_ya_Msitu_wa_Ngezi"
+  - "https://www.nomadotravel.app/en/attractions/ngezi-forest-reserve"
+  - "https://news.mongabay.com/2025/10/zanzibar-must-act-to-conserve-its-natural-cultural-heritage-for-the-future-commentary/"
+  - "https://news.mongabay.com/2026/11/uncertainty-surrounds-controversial-resort-in-zanzibar-forest-reserve-as-work-stalls/"
+unmodelled: []
+notes: |
+  The largest old coastal rainforest left in Zanzibar, at the north-western tip of Pemba. It is 1,440 hectares by the English article and 1,500 by Mongabay; the Italian one has over 2,000. Tall trees give way to swamp, thicket and mangroves.
+  Visitors walk with a guide to look for Pemba's own animals: the flying fox, the scops owl, the green pigeon, the sunbird and the blue duiker. Birds are best in the first two hours after dawn. Red colobus monkeys were brought here from Unguja in the 1970s. Nothing is sold inside.
+  People of the ten villages round it gather firewood and fruit in the forest and tend their forebears' graves there.
+  A resort called Mantuli, with over 100 buildings, is planned inside the reserve. An ecologist reckoned in October 2025 that it would take 17 per cent of the ground. A wall was built along its edge in March 2026; by November the work had stopped, and no decision was known.

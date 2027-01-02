@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: diving-pemba-channel
+statements:
+  name: Diving in the Pemba Channel
+  alias: [Diving in Pemba]
+  shape: none
+  is_class: true
+  placed_in: {value: Tanzania > Zanzibar > Pemba, source: "https://themantaresort.com/activities/diving-in-pemba/"}
+  held_at:
+    - {value: pemba-island, source: "https://themantaresort.com/activities/diving-in-pemba/", note: "along the reef walls of the west coast"}
+    - {value: misali-island, source: "https://themantaresort.com/activities/diving-in-pemba/"}
+  season_rule: {value: "All year, in water of 25 to 29 degrees; warmest from January to April, coolest from July to September", source: "https://themantaresort.com/activities/diving-in-pemba/"}
+  access: {value: open, source: "https://themantaresort.com/activities/diving-in-pemba/", note: "with a dive centre; some walls are for experienced divers only, others for beginners and snorkellers (the house's page, changed on 9 October 2025). Since 1 September 2025 the Pemba Channel Conservation Area has asked 10 dollars (USD) of a foreign adult and 5 of a child of 5 to 15"}
+  picture: {value: "Magnificent Sea Anemone, Pemba Island Dive Site, Tanzania imported from iNaturalist photo 443696086.jpg", note: "in August 2024"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://themantaresort.com/activities/diving-in-pemba/"
+  - "https://themantaresort.com/"
+  - "https://en.wikipedia.org/wiki/Pemba_Island"
+  - "https://en.wikipedia.org/wiki/Misali_Island"
+  - "https://en.wikivoyage.org/wiki/Pemba_Island"
+  - "https://www.easytravel.co.tz/blog/pemba-island-travel-guide/"
+  - "https://atta.travel/resource/zanzibar-revises-entry-fees-for-marine-conservation-areas.html"
+  - "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide"
+unmodelled:
+  - fact: "Divers off Pemba also go down at Njao Gap, between Njao island and Pemba, at Fundu Gap, between Njao and Fundu, and along the Shimba wall"
+    class: one-of-many-places
+    missing: "dive sites without a file of their own"
+notes: |
+  West of Pemba the sea floor drops away, and the reefs end in steep walls with big sponges and gardens of coral. One often sees 20 to 40 metres. There are turtles, rays, barracuda and big wrasse, sometimes reef sharks, and now and then dolphins or a whale shark.
+  Currents can be strong. Njao Gap is half an hour by boat from the lodge in the north that describes it, Fundu Gap about an hour. Dives and lessons are to be had at the few lodges; there are fewer boats than off Unguja, and snorkelling trips cost 50 to over 100 dollars (USD), by a page of December 2026.
+  The lodge has a room under the water in the channel, and says that what the room earns beyond its costs goes to the conservation area.
+  Humpback whales pass the east coast in July and August, Wikivoyage says.
