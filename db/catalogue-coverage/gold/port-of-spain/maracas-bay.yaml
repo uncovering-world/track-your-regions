@@ -6,6 +6,7 @@ statements:
   name: Maracas Bay
   alias: [Maracas Beach]
   shape: area
+  outline: {osm: relation/19733486}
   location: {lat: 10.76361, lon: -61.43444}
   placed_in: {value: Trinidad and Tobago > Trinidad > San Juan–Laventille, source: "https://de.wikipedia.org/wiki/San_Juan-Laventille"}
   part_of: {value: north-coast-road, role: member, ordinal: 1, source: "https://visittrinbago.tt/things-to-do/tours/las-cuevas-beach-tour-in-trinidad/", note: "the first bay the road comes to, after the lookout above it"}

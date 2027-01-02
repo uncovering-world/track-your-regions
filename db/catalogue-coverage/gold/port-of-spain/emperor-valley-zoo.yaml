@@ -5,7 +5,8 @@ ids: {wikidata: Q2198266}
 statements:
   name: Emperor Valley Zoo
   shape: area
-  location: {lat: 10.6742, lon: -61.51875}
+  outline: {osm: way/573129501}
+  location: {value: {lat: 10.67579, lon: -61.51635}, source: "https://www.openstreetmap.org/way/573129501"}
   address: "Zoo Road, Port of Spain"
   placed_in: Trinidad and Tobago > Trinidad > Port of Spain
   construction:
@@ -28,6 +29,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Emperor_Valley_Zoo"
   - "https://es.wikipedia.org/wiki/Zoológico_Valle_del_Emperador"
   - "https://www.wikidata.org/wiki/Q2198266"
+  - "https://www.openstreetmap.org/way/573129501"
 unmodelled: []
 notes: |
   The only public zoo in the country, 2.9 hectares in a valley between the Savannah and the hills, beside the Botanic Gardens. It is named after the large blue emperor butterfly that used to fly here in numbers. By the German article the ground lies formally in the region of San Juan–Laventille, and the zoo is run from Port of Spain.

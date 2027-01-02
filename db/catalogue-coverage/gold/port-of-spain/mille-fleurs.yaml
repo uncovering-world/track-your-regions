@@ -4,6 +4,7 @@ expectation: mille-fleurs
 statements:
   name: Mille Fleurs
   shape: point
+  location: {value: {lat: 10.67027, lon: -61.51916}, source: "https://www.openstreetmap.org/way/544423638"}
   address: "23 Maraval Road, Port of Spain"
   placed_in: Trinidad and Tobago > Trinidad > Port of Spain
   part_of: {value: magnificent-seven, role: component, source: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
@@ -31,6 +32,7 @@ sources:
   - "https://www.guardian.co.tt/news/national-trust-seeks-access-to-whitehall-amid-heritage-concerns-6.2.2700160.a1bf78cc75"
   - "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
   - "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
+  - "https://www.openstreetmap.org/way/544423638"
 unmodelled: []
 notes: |
   The one of the seven that anybody may walk into: restored, and the seat of the National Trust. The style is called French Provincial. The balusters are carved, the stairs are of marble and the verandah stands on cast-iron columns.

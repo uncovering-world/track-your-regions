@@ -5,6 +5,7 @@ statements:
   name: Stollmeyer's Castle
   alias: [Killarney, Castle Killarney]
   shape: point
+  location: {value: {lat: 10.67243, lon: -61.51891}, source: "https://www.openstreetmap.org/way/1046970871"}
   address: "31 Maraval Road, Port of Spain"
   placed_in: Trinidad and Tobago > Trinidad > Port of Spain
   part_of: {value: magnificent-seven, role: component, source: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
@@ -32,6 +33,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
   - "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
   - "https://en.wikipedia.org/wiki/Queen's_Park_Savannah"
+  - "https://www.openstreetmap.org/way/1046970871"
 unmodelled: []
 notes: |
   The northernmost of the seven and the first to be built: a small turreted castle in the Scottish manner, said to follow a wing of Balmoral.

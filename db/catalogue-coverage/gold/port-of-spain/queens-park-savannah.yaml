@@ -6,6 +6,7 @@ statements:
   name: Queen's Park Savannah
   alias: [The Savannah, QPS, Grand Savannah]
   shape: area
+  outline: {osm: way/96579810}
   location: {lat: 10.6693, lon: -61.51408}
   placed_in: Trinidad and Tobago > Trinidad > Port of Spain
   construction:

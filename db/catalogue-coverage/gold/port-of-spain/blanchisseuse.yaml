@@ -5,7 +5,7 @@ ids: {wikidata: Q4924931}
 statements:
   name: Blanchisseuse
   shape: area
-  location: {value: {lat: 10.79861, lon: -61.315}, source: "https://fr.wikipedia.org/wiki/Blanchisseuse_(Trinité-et-Tobago)", note: "Wikidata's rounded point, 10.78333, -61.3, is 2.4 km to the south-east"}
+  location: {value: {lat: 10.79848, lon: -61.31343}, source: "https://www.openstreetmap.org/node/3357263915", note: "the village"}
   placed_in: {value: Trinidad and Tobago > Trinidad > Tunapuna–Piarco, source: "https://de.wikipedia.org/wiki/Blanchisseuse", note: "the Spanish article adds San Juan–Laventille"}
   part_of: {value: north-coast-road, role: member, ordinal: 4, source: "https://en.wikipedia.org/wiki/Blanchisseuse", note: "much further along the road than Maracas and Las Cuevas"}
   founded: {from: "1783~", source: "https://de.wikipedia.org/wiki/Blanchisseuse", note: "by French settlers under the Cédula de Población, in 1783 or shortly after; the village had no name yet"}
@@ -26,6 +26,7 @@ sources:
   - "https://visittrinbago.tt/attractions/marianne-river/"
   - "https://visittrinbago.tt/attractions/three-pools/"
   - "https://visittrinbago.tt/attractions/damiens-bay/"
+  - "https://www.openstreetmap.org/node/3357263915"
 unmodelled:
   - fact: "Solomon Hochoy, the last British governor of Trinidad and its first governor-general after independence, spent his childhood and youth and his last years in Blanchisseuse"
     class: person-tie

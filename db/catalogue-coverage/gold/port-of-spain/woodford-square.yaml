@@ -5,6 +5,8 @@ statements:
   name: Woodford Square
   alias: [Brunswick Square]
   shape: area
+  location: {value: {lat: 10.65346, lon: -61.51052}, source: "https://www.openstreetmap.org/way/100848701"}
+  outline: {osm: way/100848701}
   placed_in: Trinidad and Tobago > Trinidad > Port of Spain
   construction:
     - {from: "1787", until: "1787", source: "https://de.wikipedia.org/wiki/Frederick_Street", note: "laid out by the Spaniards"}
@@ -25,6 +27,7 @@ sources:
   - "https://de.wikipedia.org/wiki/Holy_Trinity_Cathedral_(Port_of_Spain)"
   - "https://www.ttparliament.org/about/the-red-house/"
   - "https://www.caribbean-beat.com/issue-76/twin-island-pleasures-trinidad-tobago"
+  - "https://www.openstreetmap.org/way/100848701"
 unmodelled:
   - fact: "Eric Williams, later the first prime minister, gave his public lectures in the square and called it the University of Woodford Square"
     class: person-tie

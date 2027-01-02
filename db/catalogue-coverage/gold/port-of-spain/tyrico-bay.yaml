@@ -5,6 +5,7 @@ ids: {wikidata: Q49394319}
 statements:
   name: Tyrico Bay
   shape: area
+  outline: {osm: way/142065156}
   location: {lat: 10.76139, lon: -61.42667}
   placed_in: {value: Trinidad and Tobago > Trinidad > San Juan–Laventille, source: "https://de.wikipedia.org/wiki/San_Juan-Laventille", note: "the page names Maracas Beach, minutes away"}
   part_of: {value: north-coast-road, role: member, ordinal: 2, source: "https://visittrinbago.tt/attractions/tyrico-bay/", note: "its address is the North Coast Road, minutes from Maracas Beach; by its coordinates it is the next bay to the east"}

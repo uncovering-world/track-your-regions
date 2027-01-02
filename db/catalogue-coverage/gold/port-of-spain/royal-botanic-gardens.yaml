@@ -6,7 +6,8 @@ statements:
   name: Royal Botanic Gardens
   alias: [Botanical Gardens, Royal Botanical Gardens]
   shape: area
-  location: {lat: 10.6744, lon: -61.5143}
+  outline: {osm: way/151953678}
+  location: {value: {lat: 10.67596, lon: -61.51371}, source: "https://www.openstreetmap.org/way/151953678"}
   address: "Circular Road, Port of Spain"
   placed_in: Trinidad and Tobago > Trinidad > Port of Spain
   stood: {from: "1818", source: "https://agriculture.gov.tt/divisions-units/divisions/horticulture-services/royal-botanic-gardens-unit/"}
@@ -28,6 +29,7 @@ sources:
   - "https://es.wikipedia.org/wiki/Real_Jardín_Botánico_de_Trinidad"
   - "https://caribbeanhistoryarchives.blogspot.com/2011/08/queens-park-savannah.html"
   - "https://www.wikidata.org/wiki/Q7373835"
+  - "https://www.openstreetmap.org/way/151953678"
 unmodelled: []
 notes: |
   A landscaped park of trees from all over the world at the foot of the hills, just north of the Savannah, between the zoo and the President's House. It covers 61.8 acres, or 25 hectares.

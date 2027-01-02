@@ -6,6 +6,7 @@ statements:
   name: Invaders panyard
   alias: [Shell Invaders panyard]
   shape: point
+  location: {value: {lat: 10.66595, lon: -61.52419}, source: "https://www.openstreetmap.org/way/118499389"}
   placed_in: {value: Trinidad and Tobago > Trinidad > Port of Spain, source: "https://www.caribbean-beat.com/issue-101/pan-yard-under-breadfruit-tree"}
   stood: {source: "https://www.ronfanfair.com/home/2023/9/15/fwiujiiweet45u0axtfla9oykudaoh", note: "the yard with its sign at the gate, in September 2023; no page read dates a building"}
   use: {value: steelband yard, from: "1940~", source: "https://www.panonthenet.com/tnt/2007/news/invaders_homeless.htm", note: "the band's home for 67 years, by its statement of February 2007; the boys had played under the tree since the late 1930s, by https://www.caribbean-beat.com/issue-101/pan-yard-under-breadfruit-tree. They were put out for a time in 1979, until a court let them back"}
@@ -23,6 +24,7 @@ sources:
   - "https://www.ronfanfair.com/home/2023/9/15/fwiujiiweet45u0axtfla9oykudaoh"
   - "https://www.panonthenet.com/tnt/2023/addresses.htm"
   - "https://guardian.co.tt/article/i-became-a-panyard-junkie-6.2.2280793.cb4aadfc1d"
+  - "https://www.openstreetmap.org/way/118499389"
 unmodelled:
   - fact: "Ellie Mannette, later called the father of the modern steel drum, lived at the yard, tuned the band's pans and worked on the instrument there until he left for New York in 1967"
     class: person-tie

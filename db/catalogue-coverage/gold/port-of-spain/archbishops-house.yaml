@@ -5,6 +5,7 @@ statements:
   name: Archbishop's House
   alias: [Archbishop's Palace]
   shape: point
+  location: {value: {lat: 10.67137, lon: -61.51915}, source: "https://www.openstreetmap.org/way/117872639"}
   address: "27 Maraval Road, Port of Spain"
   placed_in: Trinidad and Tobago > Trinidad > Port of Spain
   part_of: {value: magnificent-seven, role: component, source: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
@@ -29,6 +30,7 @@ sources:
   - "https://visittrinbago.tt/attractions/archbishops-palace/"
   - "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
   - "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
+  - "https://www.openstreetmap.org/way/117872639"
 unmodelled: []
 notes: |
   The house of the Catholic archbishop: two storeys of round arches and a tower with battlements. The English article calls the style Indian Empire, the German one neo-Romanesque. The stone is red granite and Irish marble.

@@ -6,7 +6,7 @@ statements:
   name: Temple in the Sea
   alias: [Sewdass Sadhu Shiva Mandir, Waterloo Temple]
   shape: point
-  location: {lat: 10.48169, lon: -61.47553}
+  location: {value: {lat: 10.48168, lon: -61.47549}, source: "https://www.openstreetmap.org/way/1453008164"}
   address: "Waterloo Road, Carapichaima"
   placed_in: {value: Trinidad and Tobago > Trinidad > Couva–Tabaquite–Talparo, source: "https://en.wikipedia.org/wiki/Temple_in_the_Sea"}
   construction:
@@ -33,6 +33,7 @@ sources:
   - "https://www.hinduismtoday.com/hpi/?p=12535"
   - "https://hinduismtoday.com/magazine/june-1997/1997-06-against-all-odds/"
   - "https://visittrinbago.tt/attractions/temple-in-the-sea/"
+  - "https://www.openstreetmap.org/way/1453008164"
 unmodelled: []
 notes: |
   An eight-sided Hindu temple, white with painted gods on its outer walls, at the end of a causeway in the Gulf of Paria. Coloured flags, jhandis, stand in the mud flats round it, and mangroves now grow along the causeway. Shiva, Ganesha, Hanuman, Durga and Krishna have their images inside.

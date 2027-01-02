@@ -6,6 +6,7 @@ statements:
   name: National Academy for the Performing Arts
   alias: [NAPA]
   shape: point
+  location: {value: {lat: 10.66345, lon: -61.51132}, source: "https://www.openstreetmap.org/way/388730053"}
   address: "Frederick Street, Port of Spain"
   placed_in: Trinidad and Tobago > Trinidad > Port of Spain
   construction:
@@ -32,6 +33,7 @@ sources:
   - "https://en.wikipedia.org/wiki/National_Academy_for_the_Performing_Arts"
   - "https://de.wikipedia.org/wiki/Frederick_Street"
   - "https://www.wikidata.org/wiki/Q134274222"
+  - "https://www.openstreetmap.org/way/388730053"
 unmodelled:
   - fact: "Who designed the building: the English article names China Jiangsu International, while the newspapers name Shanghai Construction Group and speak of it as the builder only"
     class: attributed-maker

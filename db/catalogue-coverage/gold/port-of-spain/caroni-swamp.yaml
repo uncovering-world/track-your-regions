@@ -6,6 +6,7 @@ statements:
   name: Caroni Swamp
   alias: [Caroni Bird Sanctuary, Caroni Swamp Bird Sanctuary]
   shape: area
+  outline: {osm: relation/7252647}
   location: {lat: 10.59139, lon: -61.45528}
   address: "Caroni Bird Sanctuary Road, Caroni"
   placed_in:

@@ -5,6 +5,7 @@ statements:
   name: Roomor
   alias: [Ambard's House]
   shape: point
+  location: {value: {lat: 10.67074, lon: -61.51907}, source: "https://www.openstreetmap.org/way/117651562"}
   address: "25 Maraval Road, Port of Spain"
   placed_in: Trinidad and Tobago > Trinidad > Port of Spain
   part_of: {value: magnificent-seven, role: component, source: "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"}
@@ -27,6 +28,7 @@ sources:
   - "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
   - "https://de.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)"
   - "https://en.wikipedia.org/wiki/Queen's_Park_Savannah"
+  - "https://www.openstreetmap.org/way/117651562"
 unmodelled:
   - fact: "The German article names George Brown as the architect; Citizens for Conservation, the tourism board and the English article say only that a French architect designed the house"
     class: attributed-maker

@@ -6,6 +6,7 @@ statements:
   name: Phase II Pan Groove panyard
   alias: [Hadco Phase II panyard, Phase II panyard]
   shape: point
+  location: {value: {lat: 10.6669, lon: -61.52969}, source: "https://www.openstreetmap.org/way/154371330"}
   placed_in: {value: Trinidad and Tobago > Trinidad > Port of Spain, source: "https://www.panonthenet.com/tnt/2023/addresses.htm"}
   stood: {source: "https://www.caribbean-beat.com/issue-180/beyond-iron-steel-personal-tour", note: "a large, high metal shed; no page read dates it"}
   use: {value: steelband yard, from: "1972~", source: "https://en.wikipedia.org/wiki/Phase_II_Pan_Groove", note: "the band, formed in August 1972, moved to Hamilton Street; since about 1973, by an interview of 2005, https://www.panonthenet.com/tnt/2005/post/boogsie2005post.html"}
@@ -23,6 +24,7 @@ sources:
   - "https://www.guardian.co.tt/news/us-secretary-of-state-at-visit-to-panyardcaribbean-music-unites-people-6.2.1747091.41d8389f42"
   - "https://guardian.co.tt/article/i-became-a-panyard-junkie-6.2.2280793.cb4aadfc1d"
   - "https://www.guardian.co.tt/news/exodus-reigns-in-panorama-thriller-6.2.2516840.9213cf3f9f"
+  - "https://www.openstreetmap.org/way/154371330"
 unmodelled: []
 notes: |
   The yard where one of the country's great steelbands practises, at the end of a dead-end street in Woodbrook. In the weeks before Panorama people come at night to listen.

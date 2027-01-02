@@ -6,6 +6,7 @@ statements:
   name: Queen's Park Oval
   alias: [The Oval]
   shape: area
+  outline: {osm: relation/11925862}
   location: {lat: 10.66739, lon: -61.5237}
   address: "94 Tragarete Road, Port of Spain"
   placed_in: Trinidad and Tobago > Trinidad > Port of Spain

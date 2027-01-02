@@ -6,6 +6,7 @@ statements:
   name: Asa Wright Nature Centre
   alias: [Asa Wright Nature Centre and Lodge]
   shape: area
+  outline: {osm: way/1443089293}
   location: {lat: 10.71788, lon: -61.29848}
   address: "7 3/4 mile mark, Blanchisseuse Road, Arima"
   placed_in: {value: Trinidad and Tobago > Trinidad > Tunapuna–Piarco, source: judgement, note: "in the Arima valley on the road from Arima to Blanchisseuse, which the German article on Blanchisseuse puts in this region; the borough of Arima is the town only"}
