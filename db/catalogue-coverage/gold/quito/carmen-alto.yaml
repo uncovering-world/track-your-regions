@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: carmen-alto
+ids: {wikidata: [Q19788654, Q115804880]}
+statements:
+  name: Carmen Alto Monastery and Museum
+  alias: [Monasterio del Carmen Alto, Iglesia de El Carmen Alto, Museo del Carmen Alto, Monasterio del Carmen Antiguo de San José]
+  shape: point
+  location: {lat: -0.22298, lon: -78.51495}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://es.wikipedia.org/wiki/Iglesia_de_El_Carmen_Alto_(Quito)"}
+  stood: {from: "159X?", source: "https://es.wikipedia.org/wiki/Iglesia_de_El_Carmen_Alto_(Quito)", note: "the house, begun probably in the last ten years of the 16th century and lived in by 1618. No page read says when it or the church was finished"}
+  construction: {from: "159X?", source: "https://es.wikipedia.org/wiki/Iglesia_de_El_Carmen_Alto_(Quito)", note: "\"probably\", the page says"}
+  use:
+    - {value: dwelling, until: "1645", source: "https://es.wikipedia.org/wiki/Iglesia_de_El_Carmen_Alto_(Quito)", note: "of the family of Mariana de Jesús; the Carmelites lived in it by 1647"}
+    - {value: monastery, from: "1653-02-04", source: "https://es.wikipedia.org/wiki/Iglesia_de_El_Carmen_Alto_(Quito)", note: "of the Discalced Carmelites, enclosed"}
+    - {value: museum, from: "2013-12-05", source: "https://museosquito.gob.ec/espacios/museo-del-carmen-alto/", note: "in the oldest part, two cloisters and the saint's house"}
+  access: {value: open, source: "https://fundacionmuseosquito.gob.ec/museo-del-carmen-alto/", note: "the museum Tuesday to Thursday and Sunday 9:30 to 17:30 (last entry 17:00), Friday 9:30 to 19:00 and Saturday 11:00 to 19:00 (last entry 18:30), by the owner's page of December 2026. Tickets by its network's page of the same month: 4 dollars (USD), children and students 2, the old and the disabled free. The network still has Tuesday to Friday 9:30 to 15:45, Saturday and Sunday 9:30 to 16:45. No page read tells how to dress, or when the church is open"}
+  season_rule: {value: "Closed on Mondays", source: "https://fundacionmuseosquito.gob.ec/museo-del-carmen-alto/"}
+  address: {value: "García Moreno y Rocafuerte, Quito", source: "https://museosquito.gob.ec/espacios/museo-del-carmen-alto/"}
+  visible: something
+  website: "https://fundacionmuseosquito.gob.ec/museo-del-carmen-alto/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Iglesia_de_El_Carmen_Alto_(Quito)"
+  picture: "Iglesia de El Carmen Alto (Centro Histórico, Quito).JPG"
+kinds:
+  places-of-worship: {type: monastery}
+  art-museums: {}
+  famous-peoples-places: {type: residence}
+sources:
+  - "https://es.wikipedia.org/wiki/Iglesia_de_El_Carmen_Alto_(Quito)"
+  - "https://es.wikipedia.org/wiki/Mariana_de_Jesús_de_Paredes"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/hospital_misericordia.htm"
+  - "https://visitquito.ec/es/travel/cultura/museo-del-carmen-alto/"
+  - "https://fundacionmuseosquito.gob.ec/museo-del-carmen-alto/"
+  - "https://museosquito.gob.ec/espacios/museo-del-carmen-alto/"
+unmodelled:
+  - fact: "Mariana de Jesús, later Ecuador's first Catholic saint, was born in this house in 1618 and lived in it until her death in 1645"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+  - fact: "the nuns live in the newer cloister, which no visitor sees; the museum is the oldest part only"
+    class: part-state
+    missing: "the state of a part of a place"
+notes: |
+  The convent of the Carmelites at the Arco de la Reina, facing the City Museum: 21 nuns live enclosed in it by the Spanish article.
+  The museum tells of their life and of Mariana de Jesús, the "Lily of Quito", with paintings by Hernando de la Cruz, Joaquín Pinto
+  and Víctor Mideros.
+  It was called "Alto" when a second house of the order, for nuns whose convent in Latacunga an earthquake had destroyed in
+  1698, became the Carmen Bajo. The tourist office's page of October 2025 has older prices: adults 3 dollars, students 2, children 1.50.
+  Wikidata has two items for it, the convent with its church and the museum in it.

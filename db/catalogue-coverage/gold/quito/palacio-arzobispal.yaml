@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: palacio-arzobispal
+ids: {wikidata: Q6057565}
+statements:
+  name: Archbishop's Palace
+  alias: [Palacio Arzobispal, Palacio Arzobispal de Quito]
+  shape: point
+  location: {value: {lat: -0.21963, lon: -78.51202}, source: "https://www.openstreetmap.org/way/424993603"}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://es.wikipedia.org/wiki/Palacio_arzobispal_de_Quito", note: "on the north side of Plaza Grande"}
+  stood: {from: "1546~", source: "https://es.wikipedia.org/wiki/Palacio_arzobispal_de_Quito", note: "the bishop's palace was set up on this corner when the diocese was founded in 1546 and the plot was bought; no page read says when its building was finished"}
+  construction: {from: "1775", source: "https://es.wikipedia.org/wiki/Palacio_arzobispal_de_Quito", note: "the neoclassical form of the front"}
+  maker: {value: Antonio García, role: architect, source: "https://es.wikipedia.org/wiki/Palacio_arzobispal_de_Quito"}
+  use:
+    - {value: residence, from: "1546~", source: "https://es.wikipedia.org/wiki/Palacio_arzobispal_de_Quito", note: "of the bishop, since 1848 the archbishop, of Quito, and the offices of the diocese"}
+    - {value: restaurant, from: "2002", source: "https://www.expreso.ec/quito/cinco-paradas-imperdibles-centro-historico-quito-enamorarte-dia-245161.html", note: "the Café del Fraile on the second floor"}
+  access: {value: open, source: "https://www.expreso.ec/quito/cinco-paradas-imperdibles-centro-historico-quito-enamorarte-dia-245161.html", note: "to the Café del Fraile, Monday to Saturday 9:00 to 22:00 and Sunday 10:00 to 20:00, by a newspaper of 6 June 2025; the offices of the archdiocese are open to anyone, its chapel is not (the Spanish article)"}
+  address: {value: "Chile y Venezuela, Quito", source: "https://es.wikipedia.org/wiki/Palacio_arzobispal_de_Quito"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Palacio_arzobispal_de_Quito"
+  picture: "Palacio Arzobispal (Quito DM).JPG"
+kinds:
+  palaces-and-residences: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Palacio_arzobispal_de_Quito"
+  - "https://es.wikipedia.org/wiki/Plaza_de_la_Independencia_(Quito)"
+  - "https://en.wikipedia.org/wiki/Plaza_de_la_Independencia"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/palacio_arzobispal.htm"
+  - "https://www.expreso.ec/quito/cinco-paradas-imperdibles-centro-historico-quito-enamorarte-dia-245161.html"
+  - "https://www.openstreetmap.org/way/424993603"
+unmodelled:
+  - fact: "the chapel of the palace is shut to the public, while its courtyard, its café and the offices of the archdiocese are open"
+    class: part-state
+    missing: "the state of a part of a place"
+notes: |
+  The seat of the Archdiocese of Quito and the archbishop's official residence: two floors round a large stone courtyard with a
+  fountain, and an arcade along the square below a gallery with paired Ionic columns.
+  The palace was strengthened in 1978, when the archbishop held it to be dangerous, and its inside lost original parts. Its archive
+  goes back to 1545.
+  No page gives a point of its own, so it is the map's: Wikidata and the Spanish article have the one of the Palacio de Carondelet.

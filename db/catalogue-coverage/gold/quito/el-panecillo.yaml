@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: el-panecillo
+ids: {wikidata: Q1871347}
+statements:
+  name: El Panecillo
+  alias: [Panecillo, Cerro Panecillo, Yavirac, Shungoloma]
+  shape: area
+  outline: {osm: way/663290617}
+  location: {lat: -0.22861, lon: -78.51861}
+  placed_in: Ecuador > Pichincha > Quito
+  construction:
+    - {from: "2024-12", source: "https://www.expreso.ec/quito/panecillo-le-apuesta-turismo-nueva-plaza-nubes-224502.html", note: "the Plaza de las Nubes, a viewing square of 2,500 m² with a pergola and food stalls; opened shortly before 13 December"}
+  use: {value: fortress, until: "1822-05-25", source: "https://es.wikipedia.org/wiki/El_Panecillo", note: "of the Spaniards, on the top; the garrison gave it up to Sucre's army that day, and it was pulled down after independence"}
+  access: {value: open, source: "https://www.elcomercio.com/actualidad/quito/pesebre-panecillo-puede-visitar-noche-horario/", note: "a public hilltop; go up by car or taxi, or by a city bus that runs until 15:00 (a newspaper of 17 December 2025)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/El_Panecillo"
+  picture: "Virgen del Panecillo.jpg"
+kinds:
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/El_Panecillo"
+  - "https://es.wikipedia.org/wiki/El_Panecillo"
+  - "https://de.wikipedia.org/wiki/El_Panecillo"
+  - "https://fr.wikipedia.org/wiki/El_Panecillo"
+  - "https://it.wikipedia.org/wiki/El_Panecillo"
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://visitquito.ec/travel/culture/monumento-virgen-de-el-panecillo/"
+  - "https://www.expreso.ec/quito/panecillo-le-apuesta-turismo-nueva-plaza-nubes-224502.html"
+  - "https://www.elcomercio.com/actualidad/quito/pesebre-panecillo-puede-visitar-noche-horario/"
+  - "https://www.elcomercio.com/actualidad/quito/panecillo-simbolos-y-historia/"
+  - "https://www.primicias.ec/quito/pesebre-gigante-panecillo-vias-cerradas-rutas-alternas-amt-139640/"
+unmodelled: []
+notes: |
+  The loaf-shaped hill between the old town and the south of Quito, about 200 m above the city and some 3,000 m above the sea (3,016 m
+  by the English article, 3,035 m by the German, 3,025 m by a newspaper of December 2026). It is the city's best known
+  viewpoint, over the old town and out to the north and the south; on its top stand the Virgin, which has a file of its own, restaurants and craft stalls.
+  The tourist office advises not to walk up (its page read in January 2027), and so does Wikivoyage: take a taxi or the tourist bus.
+  In December a Nativity of giant lit figures, the Virgin for its Mary, fills the top. In December 2026 the streets up were shut to
+  cars from 18:00 to 1:30 each night, to 3 January 2027.
+  The Jesuit Juan de Velasco wrote of a temple of the sun on the top. On 7 November 1812 the men of the free state of Quito lost the
+  hill to Toribio Montes. An underground brick cistern of the fort, the "Olla del Panecillo", is left.

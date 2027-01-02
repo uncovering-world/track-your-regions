@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: alberto-mena-caamano
+ids: {wikidata: Q18416960}
+statements:
+  name: Alberto Mena Caamaño Museum
+  alias: [Museo Alberto Mena Caamaño, Museo de Cera, Wax Museum, Museo Municipal Alberto Mena Caamaño]
+  shape: point
+  location: {lat: -0.21987, lon: -78.51312}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: centro-cultural-metropolitano, source: "https://es.wikipedia.org/wiki/Centro_Cultural_Metropolitano_(Quito)", note: "in the old barracks, since 2002 part of the centre"}
+  stood: {from: "15XX", source: "https://es.wikipedia.org/wiki/Museo_Alberto_Mena_Caamaño", note: "the barracks, built at the end of the century; the tourist office calls them the barracks of 1792"}
+  founded: {from: "1957-05-28", source: "https://es.wikipedia.org/wiki/Museo_Alberto_Mena_Caamaño", note: "by an order of the city"}
+  use:
+    - {value: barracks, from: "15XX", until: "", source: "https://es.wikipedia.org/wiki/Museo_Alberto_Mena_Caamaño", note: "the Cuartel Real de Lima, with a prison in its cellar; offices of defence and a place of detention after the presidency of García Moreno"}
+    - {value: museum, from: "1959-11-03", source: "https://es.wikipedia.org/wiki/Museo_Alberto_Mena_Caamaño"}
+  closure:
+    - {from: "1987", until: "1992", source: "https://es.wikipedia.org/wiki/Museo_Alberto_Mena_Caamaño", note: "after the earthquake of March 1987; another passage and the English article have it shut until 2002"}
+    - {from: "1997", until: "2002-11-27", source: "https://es.wikipedia.org/wiki/Museo_Alberto_Mena_Caamaño", note: "for a thorough restoration"}
+  access: {value: open, source: "https://visitquito.ec/es/travel/cultura/museo-alberto-mena-caamano/", note: "Wednesday to Sunday 9:00 to 16:30 (last entry 15:30); adults 1.50 dollars (USD), students 0.75, children, the old and the disabled 0.50 (the tourist office's page, read in January 2027 and without a day); its home page of 24 December 2026 has Tuesday to Saturday 9:00 to 17:30, Sunday 10:00 to 16:30"}
+  season_rule: {value: "Closed on Mondays and Tuesdays", source: "https://visitquito.ec/es/travel/cultura/museo-alberto-mena-caamano/"}
+  address: {value: "Espejo y García Moreno, Quito", source: "https://visitquito.ec/es/travel/cultura/museo-alberto-mena-caamano/"}
+  visible: something
+  website: "https://museoalbertomenacaamano.wordpress.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Alberto_Mena_Caamaño_Museum"
+  picture: "Museo Alberto Mena Caamaño (Quito).JPG"
+kinds:
+  history-museums: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Alberto_Mena_Caamaño_Museum"
+  - "https://es.wikipedia.org/wiki/Museo_Alberto_Mena_Caamaño"
+  - "https://es.wikipedia.org/wiki/Centro_Cultural_Metropolitano_(Quito)"
+  - "https://visitquito.ec/es/travel/cultura/museo-alberto-mena-caamano/"
+  - "https://visitquito.ec/travel/culture/museo-alberto-mena-caamano/"
+  - "https://museoalbertomenacaamano.wordpress.com/"
+  - "https://visitquito.ec/"
+unmodelled:
+  - fact: "Juan de Dios Morales, Manuel Quiroga and other men of the junta of 1809 were killed in its cells on 2 August 1810; Eugenio Espejo had been held in them several times"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The royal barracks in which soldiers killed the jailed men of the first junta of Quito on 2 August 1810, while a crowd tried to
+  free them. The deed is shown on the spot in wax, in a scene opened in 1970 after César Villacrés's painting "El sacrificio de
+  Quiroga". Its maker is Alexander Barbieri, a Peruvian living in Paris, by the museum, and Francisco Barbieri by both articles.
+  The dead lie in San Agustín.
+  The museum began with more than 600 objects given by Alberto Mena Caamaño. Its lasting show, "From Quito to Ecuador", goes
+  from 1736 to 1830. In 1958 and 1959 the engineer Juan Villacreses strengthened the house with steel and concrete.

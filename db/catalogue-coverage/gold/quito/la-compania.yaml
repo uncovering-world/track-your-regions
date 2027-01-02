@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-compania
+ids: {wikidata: Q3075573}
+statements:
+  name: La Compañía de Jesús
+  alias: ["Church of La Compañía", Church of the Society of Jesus, Iglesia de la Compañía de Jesús, La Compañía]
+  shape: point
+  location: {lat: -0.22083, lon: -78.51389}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Compañía_(Quito)"}
+  construction:
+    - {from: "1605", until: "1765", source: "https://fundacioniglesiadelacompania.org.ec/iglesia/", note: "the whole church; the Spanish article has a first attempt under Francisco Ayerdi from 1597, and the French one the church finished for use in 1668"}
+    - {from: "1636", source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_compania.htm", note: "the three naves, the domes and the barrel vault, by Marcos Guerra"}
+    - {from: "1722", until: "1765-07-24", source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Compañía_(Quito)", note: "the façade of grey volcanic stone: begun by Leonardo Deubler, stopped in 1725, taken up in 1760 by Venancio Gandolfi; Centro Virtual Cervantes dates the whole of it 1722 to 1725"}
+    - {from: "1735", until: "1755", source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Compañía_(Quito)", note: "the high altar: ten years of carving after Jorge Vinterer's design and ten of gilding by Bernardo de Legarda"}
+    - {from: "1850", source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Compañía_(Quito)", note: "the neoclassical chapel of Santa Mariana on the south side of the chancel, made when she was beatified in 1850; no page read gives its end"}
+  stood: {from: "1614", source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Compañía_(Quito)", note: "the year by which a part of it was open for worship; the front was finished in 1765"}
+  maker:
+    - {value: Nicolás Durán Mastrilli, role: builder, source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Compañía_(Quito)", note: "carried out the plans sent from Rome, between 1605 and 1614"}
+    - {value: Martín de Azpitarte, role: architect, source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Compañía_(Quito)"}
+    - {value: Gil de Madrigal, role: builder, source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Compañía_(Quito)", note: "directed the work; the French article has him build the crossing in 1634"}
+    - {value: Marcos Guerra, role: architect, source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_compania.htm", note: "from 1636"}
+    - {value: Leonardo Deubler, role: architect, source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_compania.htm", note: "the lower part of the façade; the page spells him Deubleur"}
+    - {value: Venancio Gandolfi, role: architect, source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_compania.htm", note: "the upper part of the façade"}
+    - {value: Jorge Vinterer, role: designer, source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_compania.htm", note: "the high altar"}
+    - {value: Bernardo de Legarda, role: artist, source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Compañía_(Quito)", note: "the gilding of the high altar, by a contract of January 1745"}
+  use:
+    - {value: church, from: "1614", until: "1767", source: "https://es.wikipedia.org/wiki/Iglesia_de_la_Compañía_(Quito)", note: "until the Jesuits were driven out"}
+    - {value: church, from: "1807", source: "https://es.wikipedia.org/wiki/Centro_histórico_de_Quito", note: "opened again by Camilo Henríquez, a Chilean friar"}
+  not_in_worship: {from: "1767", until: "1807", source: "https://es.wikipedia.org/wiki/Centro_histórico_de_Quito"}
+  closure: {from: "1767", until: "1807", source: "https://es.wikipedia.org/wiki/Centro_histórico_de_Quito", note: "shut when the Jesuits were driven out, and opened again forty years later"}
+  access: {value: open, source: "https://fundacioniglesiadelacompania.org.ec/informacion/", note: "Monday to Friday 9:30 to 18:00, Saturday and holidays 10:00 to 16:00, Sunday 12:00 to 16:00; Ecuadorians 3 dollars (USD), university students 1, school pupils 0.50; foreigners 6, the old among them, and their students 3; two for the price of one on the first Sunday of the month; free for children to 11, the disabled and Ecuadorians of the third age (the church's page, changed on 28 December 2026). The domes and the crypts are 3 dollars each by the museums' network in December 2026. No page read tells how to dress"}
+  address: {value: "García Moreno y Sucre, Quito", source: "https://visitquito.ec/es/travel/cultura/iglesia-compania-de-jesus/", note: "the foundation's office is at Benalcázar N5-62 y Sucre"}
+  dedicated_to: {value: Q44281, source: "https://it.wikipedia.org/wiki/Chiesa_della_Compagnia_di_Gesù", note: "Ignatius of Loyola"}
+  visible: something
+  website: "https://fundacioniglesiadelacompania.org.ec/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Church_of_La_Compañía,_Quito"
+  picture: "Compañía de Jesús, Quito 14.jpg"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Church_of_La_Compañía,_Quito"
+  - "https://es.wikipedia.org/wiki/Iglesia_de_la_Compañía_(Quito)"
+  - "https://es.wikipedia.org/wiki/Centro_histórico_de_Quito"
+  - "https://fr.wikipedia.org/wiki/Église_de_la_Compagnie_de_Quito"
+  - "https://it.wikipedia.org/wiki/Chiesa_della_Compagnia_di_Gesù"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_compania.htm"
+  - "https://fundacioniglesiadelacompania.org.ec/informacion/"
+  - "https://fundacioniglesiadelacompania.org.ec/iglesia/"
+  - "https://fundacioniglesiadelacompania.org.ec/fachada/"
+  - "https://fundacioniglesiadelacompania.org.ec/hechos-importantes/"
+  - "https://visitquito.ec/es/travel/cultura/iglesia-compania-de-jesus/"
+  - "https://www.expreso.ec/quito/quito-alturas-guia-visitar-cupulas-centro-historico-247845.html"
+  - "https://en.wikivoyage.org/wiki/Quito"
+  - "https://museosquito.gob.ec/espacios/fundacion-iglesia-de-la-compania-de-jesus/"
+unmodelled:
+  - fact: "Mariana de Jesús, the first saint of Ecuador, visited it all her life and was buried in it at the altar of Our Lady of Loreto; her relics are honoured at the high altar now"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The Jesuits' church, covered inside with carved cedar and gold leaf of 23 carats, with a front of twisted columns. The plan is
+  often likened to the Gesù in Rome. Its Jesuit block held a college and the university of San Gregorio, today the Centro Cultural
+  Metropolitano.
+  A visitor sees the church, the chapel of Santa Mariana, the sacristy, the Salón de Grados, the bell room, the domes and the
+  crypts. A newspaper of 27 June 2025 sold church, domes and crypts at 3 dollars each, 9 for all; the tourist office's card still
+  has an older price, 5 for foreigners.
+  The bell tower, the tallest of the colonial town, was cracked by the earthquake of 1859 and mended in 1865, and after that of
+  1868 its upper half had to come down. The earthquake of March 1987 cracked the vault; the church was restored from 1987 to 2005,
+  and a fire of 31 January 1996 burnt an altar meanwhile. King Charles III drove the Jesuits out in 1767, and the church stood shut until 1807.
+  The sixteen prophets on the pillars are by Nicolás de Goríbar, the Hell and the Last Judgement of 1620 by Hernando de la Cruz.
+  The church is the national sanctuary of Mariana de Jesús, in whose name it was consecrated after she was made a saint in 1950.
+  On 20 April 1906 pupils of the college beside it told that a picture of Our Lady of Sorrows opened and closed her eyes. John
+  Paul II said mass in the church on 30 January 1985, and Francis prayed before that picture in it on 7 July 2015.

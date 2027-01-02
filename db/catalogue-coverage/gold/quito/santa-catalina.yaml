@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santa-catalina
+ids: {wikidata: Q6021392}
+statements:
+  name: Monastery of Santa Catalina de Siena
+  alias: [Monasterio de Santa Catalina de Siena, Museo Monacal de Santa Catalina de Siena, Monasterio de Santa Catalina]
+  shape: point
+  location: {lat: -0.22207, lon: -78.51057}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://es.wikipedia.org/wiki/Monasterio_de_Santa_Catalina_de_Siena_(Quito)"}
+  founded: {from: "1592", source: "https://es.wikipedia.org/wiki/Monasterio_de_Santa_Catalina_de_Siena_(Quito)", note: "on another ground, between the squares of San Francisco and Santa Clara; some have 14 March 1593"}
+  stood: {from: "1613", source: "https://es.wikipedia.org/wiki/Monasterio_de_Santa_Catalina_de_Siena_(Quito)", note: "in the houses that had been Lorenzo de Cepeda's, brother of St Teresa of Ávila"}
+  construction:
+    - {from: "16XX", source: "https://es.wikipedia.org/wiki/Monasterio_de_Santa_Catalina_de_Siena_(Quito)", note: "the adobe house rebuilt in stone and lime at the end of the century"}
+    - {from: "18XX", source: "https://es.wikipedia.org/wiki/Monasterio_de_Santa_Catalina_de_Siena_(Quito)", note: "a small chapel against the church, given by José Ascásubi Matheu"}
+  use:
+    - {value: monastery, from: "1613", source: "https://es.wikipedia.org/wiki/Monasterio_de_Santa_Catalina_de_Siena_(Quito)", note: "of enclosed Dominican nuns, with a church"}
+    - {value: museum, from: "2005-08-10", source: "https://es.wikipedia.org/wiki/Monasterio_de_Santa_Catalina_de_Siena_(Quito)", note: "in four rooms"}
+  access: {value: open, source: "https://visitquito.ec/", note: "the museum Monday to Friday 9:00 to 17:00, Saturday 9:00 to 12:30; adults 2.50 dollars (USD), university students 1, children, the old and the disabled 0.60 (the tourist office's list of places on its home page, changed on 24 December 2026). The church is open for worship by the Spanish article. No page read tells how to dress"}
+  season_rule: {value: "The museum closed on Sundays", source: "https://visitquito.ec/"}
+  address: {value: "Espejo y Flores, Quito", source: "https://pichinchaesturismo.com/es-ec/pichincha/quito/iglesias-templos/monasterio-museo-santa-catalina-siena-al7jcrdca"}
+  dedicated_to: {value: Q229190, source: "https://es.wikipedia.org/wiki/Monasterio_de_Santa_Catalina_de_Siena_(Quito)", note: "Catherine of Siena, by its name; it was founded under Our Lady of Peace"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Monasterio_de_Santa_Catalina_de_Siena_(Quito)"
+  picture: "Fachada del Monasterio de Santa Catalina de Siena, Quito - Ecuador.jpg"
+kinds:
+  places-of-worship: {type: monastery}
+  art-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Monasterio_de_Santa_Catalina_de_Siena_(Quito)"
+  - "https://pichinchaesturismo.com/es-ec/pichincha/quito/iglesias-templos/monasterio-museo-santa-catalina-siena-al7jcrdca"
+  - "https://visitquito.ec/"
+unmodelled:
+  - fact: "President Gabriel García Moreno, murdered in 1875, lay hidden in its church until his remains were found in April 1975; the empty grave is shown"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  A convent of Dominican nuns on the edge of San Marcos, among the five oldest enclosed convents of women in Quito. The nuns
+  sell syrups and creams after old recipes, sweets and a communion wine.
+  The museum shows over 100 pieces, mostly nameless, with paintings attributed to Manuel de Samaniego and sculptures attributed
+  to Bernardo de Legarda. In the 19th century José Ascásubi Matheu added a small chapel, in thanks for his escape from
+  the massacre of 2 August 1810.
+  A provincial guide of December 2019 has the same hours, and students at 2 dollars, children and the old at 1. It also tells of
+  the wooden Virgin of the Frost, which by a legend two angels left unfinished when the nuns looked in on their work, and of a
+  bench where women sit who wish for a child.

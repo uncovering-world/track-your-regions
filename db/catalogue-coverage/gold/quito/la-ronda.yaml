@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-ronda
+ids: {wikidata: Q125365216}
+statements:
+  name: La Ronda
+  alias: [Calle La Ronda, Calle de la Ronda, Calle Juan de Dios Morales, Juan de Dios Morales]
+  shape: line
+  line: [{osm: way/24925880}, {osm: way/31153096}]
+  location: {lat: -0.22421, lon: -78.51431}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://es.wikipedia.org/wiki/Calle_La_Ronda_(Quito)"}
+  stood: true
+  access: {value: open, source: "https://visitquito.ec/cultural-experiences-in-la-ronda/", note: "a public street, free to walk; the tourist office advises the afternoon for the workshops and the evening for the music"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Calle_La_Ronda_(Quito)"
+  picture: "Calle de la Ronda, Quito, Ecuador, 2015-07-22, DD 215.JPG"
+kinds:
+  squares-and-streets: {type: street}
+sources:
+  - "https://es.wikipedia.org/wiki/Calle_La_Ronda_(Quito)"
+  - "https://visitquito.ec/cultural-experiences-in-la-ronda/"
+  - "https://www.expreso.ec/quito/cinco-paradas-imperdibles-centro-historico-quito-enamorarte-dia-245161.html"
+  - "https://visitquito.ec/tourist-safety-center/"
+  - "https://en.wikivoyage.org/wiki/Quito"
+unmodelled: []
+notes: |
+  A narrow cobbled street of colonial and republican houses with balconies, patios and flowers, at the foot of El Panecillo. Its
+  houses hold eating houses, galleries and workshops: looms, wooden toys, hand-made ice cream. In the evening it is known for live
+  music, big empanadas de viento and canelazo.
+  Its official name is Juan de Dios Morales. The Spanish article lets it begin in the colonial time and gives no year, hence
+  `stood: true`; Wikivoyage calls its origin pre-Columbian. In the 20th century it was known for its night life and for the
+  artists, musicians and poets who came here. The city restored it in 2007 (Wikivoyage).
+  The tourist police has an office in the street, at house 999.

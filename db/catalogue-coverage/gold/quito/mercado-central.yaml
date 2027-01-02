@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mercado-central
+ids: {}
+statements:
+  name: Mercado Central
+  alias: [Central Market, Mercado Central de Quito]
+  shape: point
+  location: {value: {lat: -0.22, lon: -78.50702}, source: "https://www.openstreetmap.org/way/335664092"}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://www.primicias.ec/entretenimiento/mercados-quito-ruta-turismo-comida-tipica-limpia-frutas-horarios-124080/"}
+  stood: {from: "1952", source: "https://www.primicias.ec/entretenimiento/mercados-quito-ruta-turismo-comida-tipica-limpia-frutas-horarios-124080/", note: "another newspaper, of December 2024, says founded in 1953, one of June 2014 calls it 63 years old, and under a picture that the house is of the beginning of the 20th century"}
+  use: {value: market, from: "1952", source: "https://www.primicias.ec/entretenimiento/mercados-quito-ruta-turismo-comida-tipica-limpia-frutas-horarios-124080/"}
+  access: {value: open, source: "https://www.primicias.ec/entretenimiento/mercados-quito-ruta-turismo-comida-tipica-limpia-frutas-horarios-124080/", note: "Monday to Saturday 6:30 to 15:00, Sunday to 14:00 (a newspaper of 30 May 2026)"}
+  address: {value: "Avenida Pichincha, between Manabí and Esmeraldas, Quito", source: "https://www.primicias.ec/entretenimiento/mercados-quito-ruta-turismo-comida-tipica-limpia-frutas-horarios-124080/"}
+  visible: something
+  picture: "Fruit Market in Quito, Ecuador.jpg"
+kinds:
+  markets: {}
+sources:
+  - "https://www.primicias.ec/entretenimiento/mercados-quito-ruta-turismo-comida-tipica-limpia-frutas-horarios-124080/"
+  - "https://www.primicias.ec/noticias/el-chat/luces-sombras-experiencia-comer-mercado-central-quito"
+  - "https://www.elcomercio.com/actualidad/quito/fiestas-mercados-quito-comida-tradicion/"
+  - "https://www.elcomercio.com/tendencias/turismo/recorriendo-mercados-quito/"
+  - "https://www.openstreetmap.org/way/335664092"
+unmodelled: []
+notes: |
+  The covered market of the old town, as much a place to eat as to shop: three stalls in five sell cooked food by the city's count.
+  Fried corvina, fritada, green plantain tortillas, colada de churos with small snails, and caldo de bille, a soup of unborn calf,
+  are its dishes; juices are another habit. It also sells fruit, vegetables, meat, dairy and medicinal herbs.
+  Two open-air fairs, of Plaza Marín and Plaza San Blas, were joined in it after the second burnt in 1950.
+  A food writer found it half empty in January 2022 and said that it had been changed with the tourist in mind more than its neighbours.
+  Wikidata has no item for it and no page read gives a point, so it is the map's; neither "Mercado Central de Quito" nor "Mercado Central Quito" finds one.

@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: santo-domingo
+ids: {wikidata: Q6447145}
+statements:
+  name: Church and Convent of Santo Domingo
+  alias: [Iglesia y Convento de Santo Domingo, Iglesia de Santo Domingo, Museo Fray Pedro Bedón]
+  shape: point
+  location: {lat: -0.22431, lon: -78.5125}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://es.wikipedia.org/wiki/Iglesia_de_Santo_Domingo_(Quito)"}
+  construction:
+    - {from: "1540", until: "1688", source: "https://es.wikipedia.org/wiki/Iglesia_de_Santo_Domingo_(Quito)", note: "first a temporary chapel, then the church after plans of 1581; Centro Virtual Cervantes has it finished in the middle of the 17th century"}
+    - {from: "18XX", source: "https://es.wikipedia.org/wiki/Iglesia_de_Santo_Domingo_(Quito)", note: "a neo-Gothic high altar and a low choir by Italian friars whom President García Moreno had called, in place of the old high altar and choir"}
+  stood: {from: "1688", source: "https://es.wikipedia.org/wiki/Iglesia_de_Santo_Domingo_(Quito)", note: "the present church; the temporary chapel before it has no year of its own. Centro Virtual Cervantes has the church finished in the middle of the 17th century"}
+  maker:
+    - {value: Francisco Becerra, role: architect, source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_domingo.htm", note: "the plans of 1581"}
+    - {value: Rodrigo Manrique de Lara, role: builder, source: "https://es.wikipedia.org/wiki/Iglesia_de_Santo_Domingo_(Quito)", note: "a friar who went on with the work"}
+    - {value: Antonio Rodríguez, role: architect, source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_domingo.htm", note: "the cloister, after Becerra's design"}
+    - {value: Juan Mantilla, role: builder, source: "https://es.wikipedia.org/wiki/Iglesia_de_Santo_Domingo_(Quito)", note: "the friar who finished the church in 1688"}
+  use:
+    - {value: church, from: "1688", source: "https://es.wikipedia.org/wiki/Iglesia_de_Santo_Domingo_(Quito)"}
+    - {value: monastery, from: "1540", source: "https://es.wikipedia.org/wiki/Iglesia_de_Santo_Domingo_(Quito)", note: "of the Dominicans"}
+    - {value: museum, source: "https://visitquito.ec/es/travel/cultura/museo-de-santo-domingo-fray-pedro-bedon/", note: "the Museo Fray Pedro Bedón in the convent; no page read gives its first year"}
+  access: {value: open, source: "https://visitquito.ec/es/travel/cultura/museo-de-santo-domingo-fray-pedro-bedon/", note: "the museum Monday to Friday 9:00 to 13:30 and 14:30 to 17:00, Saturday 9:00 to 14:00; 3 dollars (USD), children, pupils, the old and the disabled 1; domes and church included, the church only when there is no mass (the tourist office's page of August 2025). A newspaper of 27 June 2025 gives 4 dollars, 6 for the whole convent, Monday to Saturday 9:00 to 17:00 and Sunday to noon. No page read tells how to dress"}
+  address: {value: "Bolívar y Flores, Quito", source: "https://visitquito.ec/es/travel/cultura/museo-de-santo-domingo-fray-pedro-bedon/", note: "the museum's"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Iglesia_de_Santo_Domingo_(Quito)"
+  picture: "Iglesia de Santo Domingo, Quito, Ecuador, 2015-07-22, DD 194.JPG"
+kinds:
+  places-of-worship: {type: church}
+  art-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Iglesia_de_Santo_Domingo_(Quito)"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_domingo.htm"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/museo_domingo.htm"
+  - "https://visitquito.ec/es/travel/cultura/iglesia-de-santo-domingo/"
+  - "https://visitquito.ec/es/travel/cultura/museo-de-santo-domingo-fray-pedro-bedon/"
+  - "https://www.expreso.ec/quito/quito-alturas-guia-visitar-cupulas-centro-historico-247845.html"
+unmodelled: []
+notes: |
+  The Dominicans' church and convent on the square of the name. The Chapel of the Rosary, on three levels and covered with gold on
+  red, is built out over Rocafuerte street on an arch, the Arco de Santo Domingo; from 1650 it was shared by three brotherhoods, of
+  Spaniards, of blacks and mestizos, and of Indians. Its Virgin is a Spanish statue of the 16th century, a gift of the king, and its
+  altar is by Bernardo de Legarda.
+  The museum shows a great choir book and paintings by Father Pedro Bedón, whose mural of the Virgen de la Escalera is in another
+  chapel, and, in the refectory under a painted and gilt Mudéjar ceiling, the saints Diego de Robles carved in 1600 for the old choir.
+  Nicolás Javier de Goríbar painted the eighteen Kings of Judah there. From the domes one sees the square,
+  the Cumandá park, the Virgin of El Panecillo and the Cima de la Libertad.

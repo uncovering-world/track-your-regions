@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: plaza-san-francisco
+ids: {wikidata: Q14054866}
+statements:
+  name: Plaza de San Francisco
+  alias: [San Francisco Square, Plaza San Francisco]
+  shape: area
+  outline: {osm: way/1541306216}
+  location: {lat: -0.22083, lon: -78.51503}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://es.wikipedia.org/wiki/Plaza_de_San_Francisco_(Quito)"}
+  stood: {from: "153X", source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/plazas.htm", note: "one of the three squares the town had already in 1537"}
+  construction:
+    - {from: "19XX", until: "1930", source: "https://es.wikipedia.org/wiki/Plaza_de_San_Francisco_(Quito)", note: "a garden with a fountain in its middle, laid out early in the century"}
+    - {from: "1930", source: "https://es.wikipedia.org/wiki/Plaza_de_San_Francisco_(Quito)", note: "paved with stone all over, the fountain sent to Calacalí and the monument to Federico González Suárez set up, which stood here until the 1980s"}
+  use: {value: market, until: "", source: "https://es.wikipedia.org/wiki/Plaza_de_San_Francisco_(Quito)", note: "made one in the first presidency of Gabriel García Moreno, later moved to the Plaza de Santa Clara"}
+  access: {value: open, source: "https://es.wikipedia.org/wiki/Plaza_de_San_Francisco_(Quito)", note: "a public square"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Plaza_de_San_Francisco,_Quito"
+  picture: "Plaza de San Francisco en Centro histórico de Quito, Ecuador.JPG"
+kinds:
+  squares-and-streets: {type: square}
+sources:
+  - "https://es.wikipedia.org/wiki/Plaza_de_San_Francisco_(Quito)"
+  - "https://en.wikipedia.org/wiki/Plaza_de_San_Francisco,_Quito"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/plazas.htm"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_francisco.htm"
+unmodelled: []
+notes: |
+  The stone-paved square before the church and convent of San Francisco, 115 m by 75 m, 8,625 m²; the Spanish article calls it the
+  largest of the old town. For centuries the households round it drew their water from its fountain.
+  A stair, half hollow and half round, leads from it up to the church's atrium; the design is said to follow Bramante, or Bernini.
+  Some historians put an Indian market and Inca barracks here; the digging for the underground station below the square found only
+  drains of the 20th century. The monument to González Suárez stands on the Plaza Chica now.
+  The point is Wikidata's of January 2027 and agrees with the English article's. The Spanish article has the latitude without its
+  minus sign, which puts the square north of the equator.

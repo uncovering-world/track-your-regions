@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: museo-de-la-ciudad
+ids: {wikidata: Q19896440}
+statements:
+  name: City Museum
+  alias: [Museo de la Ciudad, Museo de la Ciudad de Quito, Hospital San Juan de Dios]
+  shape: point
+  location: {lat: -0.22306, lon: -78.515}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_(Quito)"}
+  stood: {from: "1565", source: "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/hospital_misericordia.htm", note: "the hospital, two ranges round cloisters"}
+  founded: {from: "1998-07-23", source: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_(Quito)", note: "the museum"}
+  use:
+    - {value: hospital, from: "1565", until: "1974", source: "https://es.wikipedia.org/wiki/Hospital_San_Juan_de_Dios_(Quito)", note: "the first of Quito, from 1706 in the hands of the Bethlemites"}
+    - {value: museum, from: "1998", source: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_(Quito)"}
+  access: {value: open, source: "https://fundacionmuseosquito.gob.ec/museo-de-la-ciudad/", note: "Tuesday to Friday 8:30 to 16:30 (last entry 16:00), Saturday 9:30 to 19:00 (last entry 18:00), Sunday and holidays 9:00 to 17:30 (last entry 16:30), by the owner's page of December 2026. Tickets by its network's page of the same month: Ecuadorians 4 dollars (USD), Latin Americans 5, other foreigners 8; children of 3 to 11 and school pupils half of that; the old and university students 1.50 in one line, the old free in another; under 3 and the disabled free. The network still opens it from Wednesday only"}
+  season_rule: {value: "Closed on Mondays", source: "https://fundacionmuseosquito.gob.ec/museo-de-la-ciudad/"}
+  address: {value: "García Moreno S1-47 y Rocafuerte, Quito", source: "https://museosquito.gob.ec/espacios/museo-de-la-ciudad/"}
+  visible: something
+  website: "https://fundacionmuseosquito.gob.ec/museo-de-la-ciudad/"
+  wikipedia_url: "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_(Quito)"
+  picture: "Museo de la Ciudad, Quito (exterior) pic b1.JPG"
+kinds:
+  history-museums: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Museo_de_la_Ciudad_(Quito)"
+  - "https://es.wikipedia.org/wiki/Hospital_San_Juan_de_Dios_(Quito)"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/hospital_misericordia.htm"
+  - "https://visitquito.ec/es/travel/cultura/museo-de-la-ciudad/"
+  - "https://fundacionmuseosquito.gob.ec/museo-de-la-ciudad/"
+  - "https://museosquito.gob.ec/espacios/museo-de-la-ciudad/"
+unmodelled:
+  - fact: "In the hospital the physician Eugenio Espejo, a forerunner of independence, argued that many illnesses come from microscopic creatures that enter the body"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The history of Quito and its people, told century by century in the old Hospital of San Juan de Dios, whose ward is one of the
+  rooms. The garden, the library and the temporary shows are free. An arch over the street, the Arco de la Reina, joins it to
+  the Carmen Alto.
+  The hospital was founded as that of the Holy Mercy by Hernando de Santillán, first president of the Real Audiencia, by order
+  of Philip II. Since when it was called San Juan de Dios is not agreed. Over its small stone front is a carved Nativity.
+  The tourist office's page of October 2025 has older prices: adults 3 dollars, students 2, children and the old 1.

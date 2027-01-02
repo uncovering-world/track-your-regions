@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: el-sagrario
+ids: {wikidata: Q6446453}
+statements:
+  name: Church of El Sagrario
+  alias: [Iglesia de El Sagrario, Iglesia El Sagrario, Capilla del Sagrario]
+  shape: point
+  location: {lat: -0.2207, lon: -78.5128}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://en.wikipedia.org/wiki/Iglesia_de_El_Sagrario,_Quito"}
+  construction:
+    - {from: "1617", until: "1715", source: "https://en.wikipedia.org/wiki/Iglesia_de_El_Sagrario,_Quito", note: "from the foundations, arches over the ravine of Zanguña, to the finished church"}
+    - {from: "1706", source: "https://en.wikipedia.org/wiki/Iglesia_de_El_Sagrario,_Quito", note: "the façade finished"}
+    - {from: "1731", until: "1747", source: "https://en.wikipedia.org/wiki/Iglesia_de_El_Sagrario,_Quito", note: "the altars, the high altar among them"}
+    - {from: "1742", source: "https://en.wikipedia.org/wiki/Iglesia_de_El_Sagrario,_Quito", note: "the painting of the dome, an order given to Bernardo de Legarda"}
+  stood: {from: "1715", source: "https://en.wikipedia.org/wiki/Iglesia_de_El_Sagrario,_Quito"}
+  maker:
+    - {value: Marcos Guerra, role: architect, source: "https://en.wikipedia.org/wiki/Iglesia_de_El_Sagrario,_Quito", note: "the foundations over the ravine"}
+    - {value: José Jaime Ortiz, role: architect, source: "https://en.wikipedia.org/wiki/Iglesia_de_El_Sagrario,_Quito", note: "came from Alicante in 1694 and signed the contract for the church"}
+    - {value: Gabriel de Escorza, role: builder, source: "https://en.wikipedia.org/wiki/Iglesia_de_El_Sagrario,_Quito", note: "directed the façade"}
+    - {value: Bernardo de Legarda, role: artist, source: "https://en.wikipedia.org/wiki/Iglesia_de_El_Sagrario,_Quito", note: "the altars, and the gilding of the great screen inside the door; the screen itself is his by both articles, by an unknown hand by Centro Virtual Cervantes"}
+    - {value: Francisco Albán, role: artist, source: "https://en.wikipedia.org/wiki/Iglesia_de_El_Sagrario,_Quito", note: "the paintings of the dome"}
+    - {value: Cristóbal Gualoto, role: artist, source: "https://en.wikipedia.org/wiki/Iglesia_de_El_Sagrario,_Quito", note: "the gilding of the altars"}
+  use: {value: church, from: "1715", source: "https://en.wikipedia.org/wiki/Iglesia_de_El_Sagrario,_Quito"}
+  access: {value: open, source: "https://www.expreso.ec/quito/semana-santa-2026-cinco-iglesias-de-quito-que-debes-visitar-y-sus-horarios-278891.html", note: "9:00 to 17:00, given for the cathedral and this church together by a newspaper of 21 March 2026; the tourist office calls hours and price unconfirmed. No page read tells how to dress"}
+  address: {value: "García Moreno y Espejo, Quito", source: "https://en.wikipedia.org/wiki/Iglesia_de_El_Sagrario,_Quito", note: "a few metres from that corner"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Iglesia_de_El_Sagrario,_Quito"
+  picture: "Iglesia de El Sagrario, Quito, Ecuador, 2015-07-22, DD 101.JPG"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Iglesia_de_El_Sagrario,_Quito"
+  - "https://es.wikipedia.org/wiki/Iglesia_de_El_Sagrario"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/igl_sagrario.htm"
+  - "https://visitquito.ec/es/travel/cultura/iglesia-el-sagrario/"
+  - "https://www.expreso.ec/quito/semana-santa-2026-cinco-iglesias-de-quito-que-debes-visitar-y-sus-horarios-278891.html"
+unmodelled: []
+notes: |
+  The sacrament chapel of the cathedral beside it, large enough to seem a church of its own, and a parish by itself. Three aisles;
+  twelve tall columns and four stone statues on a front of two storeys, Ionic below and Corinthian above.
+  The foundations reach fourteen metres down on the south side and three on the north.
+  The gilded wooden screen behind the door is counted among the richest works of the Quito baroque (both articles).

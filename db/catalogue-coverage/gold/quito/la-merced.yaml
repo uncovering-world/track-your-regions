@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: la-merced
+ids: {wikidata: Q18326422}
+statements:
+  name: Basilica of La Merced
+  alias: [Basílica de La Merced, Basílica de Nuestra Señora de la Merced, Iglesia de La Merced]
+  shape: point
+  location: {lat: -0.2182, lon: -78.5137}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://en.wikipedia.org/wiki/Basilica_of_La_Merced,_Quito"}
+  construction:
+    - {from: "1701", until: "1736", source: "https://es.wikipedia.org/wiki/Iglesia_de_La_Merced_(Quito)", note: "the tower finished in that year; the church consecrated in 1747, by the English article in 1737"}
+    - {from: "1748", until: "1751", source: "https://en.wikipedia.org/wiki/Basilica_of_La_Merced,_Quito", note: "the high altar"}
+    - {from: "1778~", until: "1789", source: "https://de.wikipedia.org/wiki/Basilika_La_Merced_(Quito)", note: "rebuilt after an earthquake of 1778"}
+  stood:
+    - {from: "15XX", until: "1698", reason: destroyed, source: "https://de.wikipedia.org/wiki/Basilika_La_Merced_(Quito)", note: "the church of San Juan de Letrán, which an earthquake destroyed"}
+    - {from: "1736", source: "https://es.wikipedia.org/wiki/Iglesia_de_La_Merced_(Quito)"}
+  maker:
+    - {value: José Jaime Ortiz, role: architect, source: "https://en.wikipedia.org/wiki/Basilica_of_La_Merced,_Quito", note: "after plans of Francisco Becerra by Centro Virtual Cervantes"}
+    - {value: Bernardo de Legarda, role: artist, source: "https://en.wikipedia.org/wiki/Basilica_of_La_Merced,_Quito", note: "the high altar"}
+  use:
+    - {value: church, from: "15XX", until: "1698", source: "https://de.wikipedia.org/wiki/Basilika_La_Merced_(Quito)", note: "San Juan de Letrán"}
+    - {value: church, from: "1736", source: "https://es.wikipedia.org/wiki/Iglesia_de_La_Merced_(Quito)", note: "of the Mercedarians"}
+    - {value: monastery, source: "https://de.wikipedia.org/wiki/Basilika_La_Merced_(Quito)", note: "of the Mercedarians; no page read gives its first year"}
+  access: {value: open, source: "https://www.expreso.ec/quito/semana-santa-2026-cinco-iglesias-de-quito-que-debes-visitar-y-sus-horarios-278891.html", note: "9:00 to 17:00 by a newspaper of 21 March 2026; the tourist office calls hours and price unconfirmed. No page read tells how to dress"}
+  dedicated_to: {value: Q3878637, source: "https://es.wikipedia.org/wiki/Iglesia_de_La_Merced_(Quito)", note: "Our Lady of Mercy"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Basilica_of_La_Merced,_Quito"
+  picture: "Iglesia de Convento La Merced, Quito, Ecuador.JPG"
+kinds:
+  places-of-worship: {type: church}
+sources:
+  - "https://en.wikipedia.org/wiki/Basilica_of_La_Merced,_Quito"
+  - "https://es.wikipedia.org/wiki/Iglesia_de_La_Merced_(Quito)"
+  - "https://de.wikipedia.org/wiki/Basilika_La_Merced_(Quito)"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/basilica_merced.htm"
+  - "https://visitquito.ec/es/travel/cultura/iglesia-de-la-merced/"
+  - "https://www.expreso.ec/quito/semana-santa-2026-cinco-iglesias-de-quito-que-debes-visitar-y-sus-horarios-278891.html"
+unmodelled:
+  - fact: "the painter Isabel de Santiago, the first marquis of Selva Alegre, Juan Pío de Montúfar y Frasso, and Isidoro Barriga, a hero of the independence, are buried in the vaults of its convent, and Father Francisco de Jesús Bolaños, founder of El Tejar, too"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The white church of the Mercedarians, with five domes and a square tower of 47 m that has an English clock. Ortiz planned it
+  broadly after La Compañía. The church before it was raised on a temple of the Incas (the German article). Centro Virtual Cervantes says that it had to be rebuilt at least three times.
+  On the high altar stands the stone Virgin of Mercy, called on against earthquakes since 1575 and once known as Our Lady of the
+  Earthquake; she is the patron of the army of Ecuador. Its largest bell, 5,700 kg, was cast on the spot in the rebuilding that ended in 1789.
+  Benedict XV made it a minor basilica in 1920, the first of Ecuador; it is also the cathedral of the country's military diocese
+  (the German article). The convent has a two-storey cloister with a library of some 22,000 volumes; no page read says whether visitors see it.

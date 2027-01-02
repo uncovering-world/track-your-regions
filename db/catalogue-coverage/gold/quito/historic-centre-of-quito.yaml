@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: historic-centre-of-quito
+ids: {wikidata: Q8343766, whc: "2"}
+statements:
+  name: Historic Centre of Quito
+  alias: [Historic Center of Quito, City of Quito, Centro histórico de Quito, Old Town]
+  founded: {from: "1534-12-06", source: "https://es.wikipedia.org/wiki/Centro_histórico_de_Quito", note: "the Spanish town of San Francisco de Quito"}
+  shape: area
+  outline: {osm: way/1077782502}
+  location: {lat: -0.22, lon: -78.51208}
+  placed_in: Ecuador > Pichincha > Quito
+  access: open
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Centro_histórico_de_Quito"
+  picture: "LomaPanecillo.JPG"
+kinds:
+  world-heritage:
+    type: cultural
+    listed: {from: "1978-09", source: "https://en.wikipedia.org/wiki/Quito", note: "18 September 1978 by this page; the Spanish and the Portuguese article on the old town write 8 September 1978"}
+    criterion: [ii, iv]
+    area_ha: {value: 70.43, source: "https://de.wikipedia.org/wiki/Altstadt_von_Quito", note: "the infobox; the article's text has 320"}
+    buffer_ha: {value: 375.25, source: "https://de.wikipedia.org/wiki/Altstadt_von_Quito"}
+  neighbourhoods: {}
+sources:
+  - "https://es.wikipedia.org/wiki/Centro_histórico_de_Quito"
+  - "https://de.wikipedia.org/wiki/Altstadt_von_Quito"
+  - "https://pt.wikipedia.org/wiki/Centro_histórico_de_Quito"
+  - "https://en.wikipedia.org/wiki/Quito"
+  - "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Ecuador"
+  - "https://visitquito.ec/tourist-safety-center/"
+unmodelled: []
+notes: |
+  The World Heritage property 2: the old town between the hills of El Panecillo in the south-west and Itchimbía in the north-east
+  (the German article), founded by the Spanish in 1534 on the ruins of an Inca city and still laid out on its chessboard of
+  streets and squares. By the Spanish article it was, with Kraków, the first cultural property listed.
+  The property has 70.43 ha and its buffer zone 375.25 (the German article's infobox, as Wikidata). The German article's text and
+  the English one still give 320 ha. The 375.2 ha of the Spanish article are its parish of the same name.
+  The Spanish article counts about 130 monumental buildings. It tells that the old town decayed from 1930, when its residents
+  moved to the north, that the earthquake of 1987 damaged its buildings, and that its renewal began in 1997.
+  Its churches, squares, palaces and museums have files of their own and are within it. The English item's link leads to the
+  article on the whole city.
+  The tourist police has two offices in it, on Plaza Grande and in La Ronda (the tourist office's page, January 2027).

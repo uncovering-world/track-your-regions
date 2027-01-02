@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: centro-cultural-metropolitano
+ids: {wikidata: Q18418370}
+statements:
+  name: Metropolitan Cultural Centre
+  alias: [Centro Cultural Metropolitano, Metropolitan Cultural Center, Centro Cultural Metropolitano de Quito]
+  shape: point
+  location: {lat: -0.22045, lon: -78.51315}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: historic-centre-of-quito, source: "https://es.wikipedia.org/wiki/Centro_Cultural_Metropolitano_(Quito)"}
+  stood: {from: "1622", source: "https://es.wikipedia.org/wiki/Centro_Cultural_Metropolitano_(Quito)", note: "the Jesuits' university"}
+  construction:
+    - {from: "1915-11", source: "https://es.wikipedia.org/wiki/Centro_Cultural_Metropolitano_(Quito)", note: "rebuilt in its present form, a neo-baroque front among it; a fire of 1929 destroyed the third floor, which was built again. No page read gives the year of the end"}
+  maker:
+    - {value: Francisco Espinosa Acevedo, role: architect, source: "https://es.wikipedia.org/wiki/Centro_Cultural_Metropolitano_(Quito)", note: "winner of the competition of 1914 for the rebuilding"}
+  use:
+    - {value: university, from: "1622", until: "1945", source: "https://es.wikipedia.org/wiki/Centro_Cultural_Metropolitano_(Quito)", note: "San Gregorio Magno of the Jesuits to 1767, then the royal Santo Tomás de Aquino, from 1826 the Central University"}
+    - {value: offices, from: "1945-04-21", until: "1994~", source: "https://es.wikipedia.org/wiki/Centro_Cultural_Metropolitano_(Quito)", note: "the city's; the town hall itself for a time from about 1960"}
+    - {value: arts centre, from: "1997~", source: "https://en.wikipedia.org/wiki/Centro_Cultural_Metropolitano", note: "the building was restored from 1997 to 2000"}
+  access: {value: open, source: "https://museosquito.gob.ec/espacios/centro-cultural-metropolitano/", note: "Wednesday to Sunday 9:30 to 16:30; free (the museums' network, page changed in December 2026). The wax museum in it has its own ticket"}
+  season_rule: {value: "Closed on Mondays and Tuesdays", source: "https://museosquito.gob.ec/espacios/centro-cultural-metropolitano/"}
+  address: {value: "García Moreno y Espejo, Quito", source: "https://museosquito.gob.ec/espacios/centro-cultural-metropolitano/"}
+  visible: something
+  wikipedia_url: "https://es.wikipedia.org/wiki/Centro_Cultural_Metropolitano_(Quito)"
+  picture: "Historic Center of Quito - World Heritage Site by UNESCO - Photo 051.JPG"
+kinds:
+  architecture: {}
+  art-museums: {}
+  historical-sites: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Centro_Cultural_Metropolitano"
+  - "https://es.wikipedia.org/wiki/Centro_Cultural_Metropolitano_(Quito)"
+  - "https://cvc.cervantes.es/artes/ciudades_patrimonio/quito/paseo/metropolitano.htm"
+  - "https://visitquito.ec/es/travel/cultura/centro-cultural-metropolitano/"
+  - "https://museosquito.gob.ec/espacios/centro-cultural-metropolitano/"
+unmodelled:
+  - fact: "Eugenio Espejo's circle, the Escuela de la Concordia, met in it, and the French Geodesic Mission worked in its rooms"
+    class: person-tie
+    missing: "a person's tie to a place, and its years"
+notes: |
+  The city's house of exhibitions and its library, Federico González Suárez, beside the cathedral at the corner of Plaza Grande, with
+  a pyramid of iron and glass over the north court. The Museo Alberto Mena Caamaño is part of it and has a file of its own.
+  On 13 May 1830 the act by which Ecuador left Gran Colombia was signed in its great hall. In 1914 the National Congress sat in the
+  north wing (the Spanish article).
+  The site the tourist office names for it, quitocultura.info, belongs to somebody else now.

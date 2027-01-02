@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: virgen-del-panecillo
+ids: {wikidata: Q6163386}
+statements:
+  name: Virgin of El Panecillo
+  alias: [Virgen del Panecillo, Virgen de El Panecillo, Virgin of Quito, Virgen de Quito, Virgen del Apocalipsis]
+  shape: point
+  location: {value: {lat: -0.22888, lon: -78.5186}, source: "https://en.wikipedia.org/wiki/Virgin_of_El_Panecillo", note: "Wikidata's point is the hill's"}
+  placed_in: Ecuador > Pichincha > Quito
+  within: {value: el-panecillo, source: "https://en.wikipedia.org/wiki/Virgin_of_El_Panecillo", note: "on its top"}
+  stood: {from: "1975-03-28", source: "https://en.wikipedia.org/wiki/El_Panecillo", note: "the unveiling; the German and the Italian article have 1976"}
+  construction:
+    - {from: "1971", until: "1974", source: "https://es.wikipedia.org/wiki/Virgen_de_El_Panecillo", note: "the base, of concrete faced with volcanic stone"}
+    - {from: "1974", until: "1975-03-28", source: "https://es.wikipedia.org/wiki/Virgen_de_El_Panecillo", note: "the statue, made in Madrid and put together here from 7,400 numbered pieces of aluminium"}
+  maker:
+    - {value: Agustín de la Herrán Matorras, role: artist, source: "https://es.wikipedia.org/wiki/Virgen_de_El_Panecillo", note: "the statue"}
+    - {value: Virgilio Flores Vallejo, role: architect, source: "https://commons.wikimedia.org/wiki/File:Quito_Panecillo_placa_historia_monumento.jpg", note: "plan and direction, by the plaque on the monument"}
+    - {value: Galo Pazmiño Domínguez, role: builder, source: "https://commons.wikimedia.org/wiki/File:Quito_Panecillo_placa_historia_monumento.jpg", note: "the engineer who designed the concrete structure, by the plaque"}
+    - {value: Aníbal López Terán, role: builder, source: "https://commons.wikimedia.org/wiki/File:Quito_Panecillo_placa_historia_monumento.jpg", note: "the engineer who designed the metal structure, by the plaque, and put the statue up, by the English article on the hill"}
+  address: {value: "Cima de El Panecillo, Quito", source: "https://visitquito.ec/travel/culture/monumento-virgen-de-el-panecillo/"}
+  depicts:
+    - {value: Q1153101, source: "https://en.wikipedia.org/wiki/El_Panecillo", note: "the Woman of the Apocalypse, by the plaque"}
+    - {value: Q185606, source: "https://es.wikipedia.org/wiki/Virgen_de_El_Panecillo", note: "the Immaculate Conception, as in the original"}
+  copy_of: {value: virgin-of-quito, source: "https://en.wikipedia.org/wiki/Virgin_of_El_Panecillo", note: "the small wooden Virgin of Quito that Bernardo de Legarda carved in 1734, on the high altar of San Francisco"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Virgin_of_El_Panecillo"
+  picture: "P Quito-PA (30) (17198014690).jpg"
+kinds:
+  monuments-and-memorials: {type: monument}
+  viewpoints: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Virgin_of_El_Panecillo"
+  - "https://es.wikipedia.org/wiki/Virgen_de_El_Panecillo"
+  - "https://fr.wikipedia.org/wiki/Vierge_du_Panecillo"
+  - "https://en.wikipedia.org/wiki/El_Panecillo"
+  - "https://es.wikipedia.org/wiki/El_Panecillo"
+  - "https://de.wikipedia.org/wiki/El_Panecillo"
+  - "https://it.wikipedia.org/wiki/El_Panecillo"
+  - "https://commons.wikimedia.org/wiki/File:Quito_Panecillo_placa_historia_monumento.jpg"
+  - "https://visitquito.ec/travel/culture/monumento-virgen-de-el-panecillo/"
+  - "https://www.expreso.ec/quito/quito-alturas-descubre-miradores-iconicos-llegar-249474.html"
+  - "https://www.elcomercio.com/actualidad/quito/panecillo-simbolos-y-historia/"
+unmodelled: []
+notes: |
+  A winged Virgin on a globe, her foot on a chained serpent, seen from much of Quito. With its base it is 41 m high by its own
+  three articles and the Spanish one on the hill, 45 m by the other three on the hill; the statue alone is 30 m. They call it the tallest aluminium statue in the world.
+  The base has four floors with a small museum on the hill and the making of the statue, and a platform at the Virgin's feet
+  that looks over the city. Whether one may go in in January 2027 is not known: the tourist office's page has hours and price
+  unconfirmed, and a newspaper of July 2025 tells of the museum without either.
+  The monument was the wish of Father Julio Matovelle's Oblates, who keep it. Legarda's figure was chosen in 1969 by a commission of
+  the city; she looks north, her back to the south of Quito. Guillermo Lasso, later president, offered in a campaign to turn her round, and
+  the posters of the film "A tus espaldas" of 2011 play on it.
