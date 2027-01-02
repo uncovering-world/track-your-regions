@@ -51,6 +51,25 @@ describe('buildBaseLayerTree', () => {
     expect(JSON.stringify(tree)).not.toMatch(/divisionId|externalId|sourceId/i);
   });
 
+  it('groups country units under the continent the provider files them under', async () => {
+    mockedQuery.mockResolvedValue({
+      rows: [
+        { id: 1, name: 'Antarctica', parent_id: null, provider_continent: 'Antarctica', depth: 1 },
+        { id: 2, name: 'Australia', parent_id: null, provider_continent: 'Australia', depth: 1 },
+        { id: 3, name: 'Bouvet Island', parent_id: null, provider_continent: 'Antarctica', depth: 1 },
+        { id: 4, name: 'Tasmania', parent_id: 2, provider_continent: null, depth: 2 },
+      ],
+    });
+
+    const tree = await buildBaseLayerTree({ maxDepth: 2 });
+
+    // Australia is its continent's one country, so it stands by itself rather than inside its own name.
+    expect(tree.children).toEqual([
+      { name: 'Antarctica', children: [{ name: 'Antarctica', children: [] }, { name: 'Bouvet Island', children: [] }] },
+      { name: 'Australia', children: [{ name: 'Tasmania', children: [] }] },
+    ]);
+  });
+
   it('passes the depth limit to the recursive query', async () => {
     mockedQuery.mockResolvedValue({ rows: [] });
 

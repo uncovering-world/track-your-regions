@@ -9,10 +9,10 @@
  *
  * Two properties matter and neither is incidental (see ADR-0019):
  *
- * **Ancestor context disambiguates.** The base layer shards countries with
- * overseas territories across continents, so there are seven divisions named
- * "France". A global name index cannot choose and correctly refuses to guess.
- * Descending, exactly one France sits under a resolved Europe.
+ * **Ancestor context disambiguates.** Georgia is a country and a state, and a
+ * base layer loaded by name holds seven divisions named "France", one per
+ * continent. A global name index cannot choose and correctly refuses to guess.
+ * Descending, only one of each sits under a resolved ancestor.
  *
  * **Unresolvable nodes are transparent, not fatal.** A Wikivoyage tree carries
  * grouping nodes ("Benelux", "Southern Germany") that correspond to no single
@@ -21,6 +21,10 @@
  * Belgium is still found among Europe's descendants. Restricting to a resolved
  * parent's direct children would strand the whole subtree — the all-or-nothing
  * failure this policy exists to avoid, reintroduced one level down.
+ *
+ * **A continent is a heading.** Where the base layer's roots are country units
+ * (#2982), a continent at the tree's root is no division: it needs no match, and
+ * its countries are matched among the roots.
  */
 
 import { pool } from '../../db/index.js';
@@ -78,6 +82,11 @@ function rootDivisions(gadm: GADMData): DivisionEntry[] {
   return roots;
 }
 
+/** A continent the provider files country units under, standing over some of them. */
+function isHeading(node: ImportNode, gadm: GADMData): boolean {
+  return node.children.length > 0 && gadm.headings.has(node.name);
+}
+
 /** Direct children of a division, as entries. */
 function childEntries(gadm: GADMData, divisionId: number): DivisionEntry[] {
   const ids = gadm.childrenOf.get(divisionId);
@@ -91,7 +100,9 @@ function childEntries(gadm: GADMData, divisionId: number): DivisionEntry[] {
 }
 
 /**
- * Every division beneath `divisionId`, excluding itself, breadth-first.
+ * Every division beneath the anchors, excluding themselves, breadth-first and
+ * in one walk, so a division two levels below the second anchor comes before one
+ * three levels below the first.
  *
  * Used only as the widened candidate pool when a node matches nothing among its
  * ancestor's direct children — the transparent-node case.
@@ -112,9 +123,9 @@ function childEntries(gadm: GADMData, divisionId: number): DivisionEntry[] {
  *
  * The index-based walk keeps it FIFO without the O(n) shift of `Array.shift()`.
  */
-function descendantEntries(gadm: GADMData, divisionId: number): DivisionEntry[] {
+function descendantEntries(gadm: GADMData, anchors: number[]): DivisionEntry[] {
   const entries: DivisionEntry[] = [];
-  const queue = [divisionId];
+  const queue = [...anchors];
   for (let head = 0; head < queue.length; head++) {
     for (const id of gadm.childrenOf.get(queue[head]) ?? []) {
       const entry = gadm.divisionsById.get(id);
@@ -145,21 +156,31 @@ function suggestionFor(entry: DivisionEntry, score: number, gadm: GADMData): Mat
  *
  * Names are matched verbatim: `findBestAmongChildren`'s parenthetical stripping
  * is off here, because a mirror's names *are* division names.
+ *
+ * `direct` says the candidates are the anchors' own children. The node then holds
+ * every one of its name, under whichever anchor: two Minsks that share a region
+ * share the region of their two Easts. In a whole subtree a namesake elsewhere is
+ * another place, so there only siblings are taken together.
  */
 function bindSiblings(
   nodes: ImportNode[],
   candidates: DivisionEntry[],
   claimed: Set<number>,
-): Map<number, DivisionEntry> {
-  const bound = new Map<number, DivisionEntry>();
+  direct: boolean,
+): Map<number, DivisionEntry[]> {
+  const bound = new Map<number, DivisionEntry[]>();
   const unbound: ImportNode[] = [];
 
   for (const node of nodes) {
     const available = candidates.filter(c => !claimed.has(c.id));
     const best = findBestAmongChildren(node.name, available, false);
     if (best && best.score >= EXACT_SCORE) {
-      bound.set(node.id, best.entry);
-      claimed.add(best.entry.id);
+      // Every sibling of that one name is the node's: a region's name is unique
+      // under its parent, so no other node asks for Belarus's second Minsk.
+      const namesakes = available.filter(c => c.name === best.entry.name
+        && (direct || c.parentId === best.entry.parentId));
+      bound.set(node.id, namesakes);
+      for (const entry of namesakes) claimed.add(entry.id);
     } else {
       unbound.push(node);
     }
@@ -169,7 +190,7 @@ function bindSiblings(
     const available = candidates.filter(c => !claimed.has(c.id));
     const best = findBestAmongChildren(node.name, available, false);
     if (best) {
-      bound.set(node.id, best.entry);
+      bound.set(node.id, [best.entry]);
       claimed.add(best.entry.id);
     }
   }
@@ -177,10 +198,13 @@ function bindSiblings(
   return bound;
 }
 
+/** What became of a node: a region may hold several divisions of its one name. */
+type HierarchicalOutcome = Omit<MatchUpdate, 'divisionId'> & { divisionIds?: number[] };
+
 interface DescentContext {
   gadm: GADMData;
   claimed: Set<number>;
-  outcomes: MatchUpdate[];
+  outcomes: HierarchicalOutcome[];
   progress: ImportProgress;
 }
 
@@ -202,12 +226,13 @@ const countNodes = (nodes: ImportNode[]): number => nodes.reduce((sum, node) => 
 /**
  * Resolve one sibling group against an ancestor's division, then recurse.
  *
- * `anchorId` is the division of the nearest resolved ancestor, or null at the
+ * `anchors` are the divisions of the nearest resolved ancestor (one, or several
+ * that share its name), or null at the
  * tree's roots (where the candidates are the root divisions). A node that
  * resolves becomes the anchor for its own children; a node that does not passes
  * the anchor it was given straight through — that is the transparency.
  */
-async function descend(nodes: ImportNode[], anchorId: number | null, ctx: DescentContext): Promise<void> {
+async function descend(nodes: ImportNode[], anchors: number[] | null, ctx: DescentContext): Promise<void> {
   // Mirrors the country policy's per-node check (matcherCountryPolicy.ts). Without
   // it a cancelled import runs the whole descent and commits every row, while
   // runImport takes its cancelled branch and never advances import_runs to
@@ -215,29 +240,29 @@ async function descend(nodes: ImportNode[], anchorId: number | null, ctx: Descen
   if (nodes.length === 0 || ctx.progress.cancel) return;
 
   const { gadm, claimed, outcomes } = ctx;
-  const direct = anchorId === null ? rootDivisions(gadm) : childEntries(gadm, anchorId);
-  const bound = bindSiblings(nodes, direct, claimed);
+  const direct = anchors === null ? rootDivisions(gadm) : anchors.flatMap(id => childEntries(gadm, id));
+  const bound = bindSiblings(nodes, direct, claimed, true);
 
   // Nodes that matched nothing among the direct children get a second look at
   // the whole subtree — the transparent-ancestor case. At the roots there is no
   // wider pool to widen to.
   const stillUnbound = nodes.filter(n => !bound.has(n.id));
-  if (stillUnbound.length > 0 && anchorId !== null) {
-    const wider = descendantEntries(gadm, anchorId);
-    for (const [nodeId, entry] of bindSiblings(stillUnbound, wider, claimed)) {
-      bound.set(nodeId, entry);
+  if (stillUnbound.length > 0 && anchors !== null) {
+    const wider = descendantEntries(gadm, anchors);
+    for (const [nodeId, entries] of bindSiblings(stillUnbound, wider, claimed, false)) {
+      bound.set(nodeId, entries);
     }
   }
 
   for (const node of nodes) {
     // A cancel lands during a yield: the siblings left are not matched either.
     if (ctx.progress.cancel) return;
-    const entry = bound.get(node.id);
-    if (entry) {
-      outcomes.push({ id: node.id, matchStatus: 'auto_matched', divisionId: entry.id, suggestions: [] });
+    const entries = bound.get(node.id);
+    if (entries) {
+      outcomes.push({ id: node.id, matchStatus: 'auto_matched', divisionIds: entries.map(entry => entry.id), suggestions: [] });
       ctx.progress.matchedRegions++;
       await yieldNow(ctx);
-      await descend(node.children, entry.id, ctx);
+      await descend(node.children, entries.map(entry => entry.id), ctx);
     } else {
       // No division claimed. Offer whatever the anchor's children were as review
       // candidates, then pass the anchor down unchanged so the subtree survives.
@@ -249,13 +274,28 @@ async function descend(nodes: ImportNode[], anchorId: number | null, ctx: Descen
       });
       ctx.progress.noCandidates++;
       await yieldNow(ctx);
-      await descend(node.children, anchorId, ctx);
+      await descend(node.children, anchors, ctx);
     }
   }
 }
 
+/**
+ * Resolve the tree from its roots. A heading is known only here: below it the
+ * unit Antarctica, one of the continent Antarctica's, is matched like any other.
+ */
+async function descendFromRoots(roots: ImportNode[], ctx: DescentContext): Promise<void> {
+  for (const heading of roots.filter(node => isHeading(node, ctx.gadm))) {
+    if (ctx.progress.cancel) return;
+    ctx.outcomes.push({ id: heading.id, matchStatus: 'children_matched', suggestions: [] });
+    ctx.progress.matchedRegions++;
+    await yieldNow(ctx);
+    await descend(heading.children, null, ctx);
+  }
+  await descend(roots.filter(node => !isHeading(node, ctx.gadm)), null, ctx);
+}
+
 /** Write outcomes in one transaction, mirroring the country policy's writer. */
-async function writeOutcomes(outcomes: MatchUpdate[]): Promise<void> {
+async function writeOutcomes(outcomes: HierarchicalOutcome[]): Promise<void> {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
@@ -271,10 +311,10 @@ async function writeOutcomes(outcomes: MatchUpdate[]): Promise<void> {
           [outcome.id, suggestion.divisionId, suggestion.name, suggestion.path, suggestion.score],
         );
       }
-      if (outcome.divisionId !== undefined) {
+      for (const divisionId of outcome.divisionIds ?? []) {
         await client.query(
           `INSERT INTO region_members (region_id, division_id) VALUES ($1, $2) ON CONFLICT DO NOTHING`,
-          [outcome.id, outcome.divisionId],
+          [outcome.id, divisionId],
         );
       }
     }
@@ -315,7 +355,7 @@ export async function matchHierarchical(
   ctx.progress.noCandidates = 0;
   ctx.progress.matchTotal = countNodes(roots);
   ctx.progress.matchDone = 0;
-  await descend(roots, null, ctx);
+  await descendFromRoots(roots, ctx);
 
   if (progress.cancel) {
     progress.status = 'cancelled';

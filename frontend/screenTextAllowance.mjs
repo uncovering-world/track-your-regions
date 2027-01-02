@@ -104,7 +104,7 @@ export const SCREEN_TEXT_ALLOWANCE = {
   'src/components/admin/WorldViewImportPanel.tsx': { breaches: 1, slice: '#2445' },
   'src/components/admin/WorldViewImportReview.tsx': { breaches: 2, slice: '#2445' },
   'src/components/admin/curationGateNotice.ts': { breaches: 1, slice: '#2445' },
-  'src/components/admin/importSources/BaseLayerSource.tsx': { breaches: 3, slice: '#2445' },
+  'src/components/admin/importSources/BaseLayerSource.tsx': { breaches: 2, slice: '#2445' },
   'src/components/admin/useCvMatchPipeline.ts': { breaches: 6, slice: '#2445' },
   'src/components/admin/useTreeMutations.ts': { breaches: 2, slice: '#2445' },
 };

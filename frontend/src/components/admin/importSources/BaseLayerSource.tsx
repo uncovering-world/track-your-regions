@@ -17,9 +17,9 @@ import type { ImportSourceFormProps } from './types';
 import { queryKeys } from '../../../api/queryKeys';
 
 const DEPTH_OPTIONS = [
-  { value: 1, label: 'Roots + countries (~245 regions)' },
-  { value: 2, label: 'Roots + countries + subdivisions (~3 800 regions)' },
-  { value: 3, label: 'One level deeper (~46 000 regions — slow)' },
+  { value: 1, label: 'Continents and countries (~270 regions)' },
+  { value: 2, label: 'Continents, countries and their subdivisions (~3 900 regions)' },
+  { value: 3, label: 'One level deeper (~51 000 regions, slow)' },
 ];
 
 export function BaseLayerForm({ worldViewName }: ImportSourceFormProps) {
@@ -73,7 +73,7 @@ export function BaseLayerForm({ worldViewName }: ImportSourceFormProps) {
 
       <Typography variant="caption" color="text.secondary">
         Creates a world view from the administrative divisions currently loaded,
-        one region per division, then matches it like any other import. Review
+        one region per division and per continent, then matches it like any other import. Review
         the matches when it finishes. The world view starts hidden.
       </Typography>
 

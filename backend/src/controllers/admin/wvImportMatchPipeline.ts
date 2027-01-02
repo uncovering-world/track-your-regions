@@ -17,8 +17,8 @@ import sharp from 'sharp';
 import type { StreamExchange } from '../../api/route.js';
 import type { worldViewIdParamSchema, wvImportColorMatchSchema } from '../../types/index.js';
 import {
-  loadRegionAndMap, loadKnownDivisionIds, resolveCountryIds, countChildRegions,
-  loadAllDivisionIds, loadAssignedMap, loadCentroids, loadDivPathsAndBorders,
+  loadRegionAndMap, loadKnownDivisionIds, resolveMatchScope, countChildRegions,
+  loadAssignedMap, loadCentroids, loadDivPathsAndBorders,
 } from './wvImportMatchScope.js';
 import { renderBorderDebugPng } from '../../services/worldViewImport/colorMatch/geometry/borderPreview.js';
 import { runPythonPipeline } from './wvImportMatchPythonBranch.js';
@@ -106,7 +106,7 @@ interface SourceMapPipelineParams {
   regionId: number; worldViewId: number;
   knownDivisionIds: Set<number>;
   childRegionMemberIds: Set<number>;
-  countryIds: number[]; countryDepth: number;
+  countryIds: number[]; divisionIds: number[];
   expectedRegionCount: number;
   sendEvent: SendEvent; logStep: LogStep; pushDebugImage: PushDebugImage;
   debugImages: Array<{ label: string; dataUrl: string }>;
@@ -162,7 +162,7 @@ async function runSourceMapPipeline(p: SourceMapPipelineParams, res: Response): 
       mapBuffer, dims, expectedRegionCount: p.expectedRegionCount,
       regionId: p.regionId, worldViewId: p.worldViewId,
       childRegionMemberIds: p.childRegionMemberIds,
-      countryIds: p.countryIds, countryDepth: p.countryDepth,
+      countryIds: p.countryIds, divisionIds: p.divisionIds,
       sendEvent: p.sendEvent, logStep: p.logStep, pushDebugImage: p.pushDebugImage,
       debugImages: p.debugImages, startTime: p.startTime,
     }, res);
@@ -174,7 +174,7 @@ async function runSourceMapPipeline(p: SourceMapPipelineParams, res: Response): 
     regionId: p.regionId, worldViewId: p.worldViewId, regionName: p.regionName,
     knownDivisionIds: p.knownDivisionIds,
     childRegionMemberIds: p.childRegionMemberIds,
-    countryIds: p.countryIds, countryDepth: p.countryDepth,
+    countryIds: p.countryIds, divisionIds: p.divisionIds,
     expectedRegionCount: p.expectedRegionCount,
     sendEvent: p.sendEvent, logStep: p.logStep, pushDebugImage: p.pushDebugImage,
     debugImages: p.debugImages, startTime: p.startTime,
@@ -210,37 +210,31 @@ export async function colorMatchDivisionsSSE(
     return;
   }
 
-  const countryIds = await resolveCountryIds(knownDivisionIds, childRegionMemberIds);
+  const { countryIds, divisionIds } = await resolveMatchScope(knownDivisionIds, childRegionMemberIds);
   if (countryIds.length === 0) {
     sendEvent({ type: 'error', message: 'Cannot determine GADM scope: region has no own division and no children with divisions assigned' });
     res.end();
     return;
   }
-  const countryDepth = 0;
-
   const expectedRegionCount = await countChildRegions(regionId, worldViewId);
 
-  // 3. Walk down the GADM tree to the target depth
-  const allDivisionIds = await loadAllDivisionIds(
-    countryIds, knownDivisionIds, expectedRegionCount, countryDepth,
-  );
-  if (allDivisionIds.length === 0) {
+  if (divisionIds.length === 0) {
     sendEvent({ type: 'error', message: 'No divisions found at this level' });
     res.end();
     return;
   }
 
-  const gapCount = allDivisionIds.length - childRegionMemberIds.size;
-  await logStep(`Found ${allDivisionIds.length} divisions (${childRegionMemberIds.size} assigned to child regions, ${gapCount} to process)`);
+  const gapCount = divisionIds.length - childRegionMemberIds.size;
+  await logStep(`Found ${divisionIds.length} divisions (${childRegionMemberIds.size} assigned to child regions, ${gapCount} to process)`);
 
-  // 4. Load assignments + centroids
+  // 3. Load assignments + centroids
   const assignedMap = await loadAssignedMap(regionId, worldViewId);
-  const centroids = await loadCentroids(allDivisionIds, assignedMap);
+  const centroids = await loadCentroids(divisionIds, assignedMap);
 
   await logStep(`Computing borders for ${centroids.length} divisions...`);
 
-  // 5. Fetch SVG paths + classified borders, render "Step 1" debug image
-  const borderData = await loadDivPathsAndBorders(allDivisionIds);
+  // 4. Fetch SVG paths + classified borders, render "Step 1" debug image
+  const borderData = await loadDivPathsAndBorders(divisionIds);
   if (!borderData) {
     sendEvent({ type: 'error', message: 'Could not compute borders' });
     res.end();
@@ -257,13 +251,13 @@ export async function colorMatchDivisionsSSE(
     `data:image/png;base64,${borderPng.toString('base64')}`,
   );
 
-  // 6. Source map → CV pipeline (Python or JavaScript)
+  // 5. Source map → CV pipeline (Python or JavaScript)
   try {
     await runSourceMapPipeline({
       regionMapUrl, regionName,
       regionId, worldViewId,
       knownDivisionIds, childRegionMemberIds,
-      countryIds, countryDepth,
+      countryIds, divisionIds,
       expectedRegionCount,
       sendEvent, logStep, pushDebugImage,
       debugImages, startTime,

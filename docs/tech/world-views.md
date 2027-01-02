@@ -155,9 +155,11 @@ This is **not** a tile boundary. Martin serves vector tiles on its own public po
 
 A world view can be created directly from the administrative base layer itself — `administrative_divisions` — rather than from an external hierarchy. `source_type = 'base_layer'` marks this kind of import in `world_views.source_type`, alongside `wikivoyage` and `imported`; like both of those it becomes `base_layer_done` once its match review is finalized (`backend/src/services/worldViewImport/sourceTypes.ts`).
 
-**Creating one**: from the "Administrative base layer" source in the import panel, an admin gives the world view a name, a provider label (free text — the provider is never hardcoded; see below), and a depth (1, 2, or 3). `buildBaseLayerTree()` (`backend/src/services/worldViewImport/baseLayerImporter.ts`) reads `administrative_divisions` down to that depth with a recursive CTE and shapes it as an ordinary import tree, one node per division, carrying only names and hierarchy — never the division a node was read from, even though the tree is generated from those divisions and could trivially carry it. From that point on it is indistinguishable from a Wikivoyage or file import: the ordinary matcher runs against it, unmatched regions land in the ordinary review UI, and geometry is computed by the normal compute path. Most of a base-layer mirror's regions are exactly one division, so most of them take the single-division fast path described under § Geometry Computation — that path is general, not specific to this source.
+**A continent is a heading.** The base layer's roots are country units, and the continent each is filed under (`provider_continent`, `docs/tech/gadm-mapping.md` § What a unit is) becomes a node above its countries (`continentHeadings`, `baseLayerHeadings.ts`). The matcher knows it for a heading: it holds no division, needs no review (`children_matched`), and its outline is its countries'. Australia, the one country of its continent, stands by itself. In a database loaded by name the continents are root divisions, and each is matched like any other node.
 
-Depth 2 (the default) produces 3831 regions — 8 root-level entries, 237 countries, 3586 subdivisions — matching the division counts at each level exactly. Depth is capped at 3; mirroring the full ~392,112-row table would roughly double the largest table in the database.
+**Creating one**: from the "Administrative base layer" source in the import panel, an admin gives the world view a name, a provider label (free text — the provider is never hardcoded; see below), and a depth (1, 2, or 3). `buildBaseLayerTree()` (`backend/src/services/worldViewImport/baseLayerImporter.ts`) reads `administrative_divisions` down to that depth with a recursive CTE and shapes it as an ordinary import tree, one node per division and one per continent, siblings of one name sharing a node since a region's name is unique under its parent (Belarus's Minsk holds the region and the city), carrying only names and hierarchy — never the division a node was read from, even though the tree is generated from those divisions and could trivially carry it. From that point on it is indistinguishable from a Wikivoyage or file import: the ordinary matcher runs against it, unmatched regions land in the ordinary review UI, and geometry is computed by the normal compute path. Most of a base-layer mirror's regions are exactly one division, so most of them take the single-division fast path described under § Geometry Computation — that path is general, not specific to this source.
+
+Depth 2 (the default) produces 3,930 regions of GADM 4.1: 7 continents, 263 countries and 3,660 of their first subdivisions. Depth is capped at 3; mirroring the full 400,170-row table would roughly double the largest table in the database.
 
 ### Matching policies
 
@@ -181,10 +183,10 @@ cannot arrive by inference — it is always an explicit choice for one run.
 resolving each node among the divisions beneath **the division its nearest
 resolved ancestor matched**. Two details carry the weight:
 
-- **Ancestor context disambiguates.** The base layer shards countries with
-  overseas territories across continents, so seven divisions are named "France";
-  a global name index cannot choose. Exactly one France sits under a resolved
-  Europe.
+- **Ancestor context disambiguates.** Names repeat across the base layer: Georgia
+  is a country and a state, and a database loaded by name holds seven divisions
+  named "France", one per continent. A global name index cannot choose, and only
+  one of each sits under a given resolved ancestor.
 - **A node that resolves to nothing is transparent, not fatal.** Resolution is
   against the nearest *resolved* ancestor, so a Wikivoyage grouping node
   ("Benelux") costs only itself — Belgium is still found among Europe's
@@ -200,8 +202,8 @@ available exact match into a wrong one.
 
 ### Measured match outcome
 
-A depth-2 base-layer import of 3831 regions (8 + 237 + 3586, matching the
-division counts exactly), before and after the policy landed:
+On a database loaded by name, a depth-2 base-layer import of 3831 regions
+(8 + 237 + 3586, matching the division counts exactly), before and after the policy landed:
 
 | `match_status` | `country-based` | `hierarchical` |
 |---|---|---|
@@ -209,6 +211,12 @@ division counts exactly), before and after the policy landed:
 | `no_candidates` | 1251 | 0 |
 | `children_matched` | 157 | 0 |
 | `needs_review` | 51 | 0 |
+
+On a database loaded by GADM's keys (2027-01-02), the same import makes 3,930
+regions: 3,923 `auto_matched`, holding 3,924 divisions, and 7 continents
+`children_matched`. Every division bears its region's name. A
+subdivision's parent is the division of the region above, and a country, which has
+no parent, stands under its continent's heading, which holds no division.
 
 The mirror allows a check no other source does, because the correct answer was
 withheld from the importer and is recoverable from the data: every bound

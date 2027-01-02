@@ -147,6 +147,18 @@ async function loadCoverageData(worldViewId: number): Promise<CoverageData> {
   return { activeGaps, dismissedGaps, childrenByGapId };
 }
 
+/**
+ * The divisions beside `of` in the base layer: those under its parent, and for a country unit, which has none, the
+ * country units of its continent. Two joins and not one OR, so each reads its own index.
+ */
+const siblingsOf = (of: string) => `JOIN LATERAL (
+      SELECT s.id FROM administrative_divisions s WHERE s.parent_id = ${of}.parent_id AND s.id != ${of}.id
+      UNION ALL
+      SELECT s.id FROM administrative_divisions s
+       WHERE ${of}.parent_id IS NULL AND s.parent_id IS NULL
+         AND s.provider_continent = ${of}.provider_continent AND s.id != ${of}.id
+    ) sibling ON true`;
+
 async function findSiblingSuggestions(
   gapIds: number[],
   worldViewId: number,
@@ -162,8 +174,7 @@ async function findSiblingSuggestions(
       r.parent_region_id
     FROM unnest($1::integer[]) AS gap(id)
     JOIN administrative_divisions gap_div ON gap_div.id = gap.id
-    JOIN administrative_divisions sibling
-      ON sibling.parent_id = gap_div.parent_id AND sibling.id != gap.id
+    ${siblingsOf('gap_div')}
     JOIN region_members rm ON rm.division_id = sibling.id
     JOIN regions r ON r.id = rm.region_id AND r.world_view_id = $2
     ORDER BY gap.id, r.id
@@ -195,8 +206,7 @@ async function findAncestorSuggestion(
     SELECT rm.region_id, r.name AS region_name, r.parent_region_id
     FROM walk w
     JOIN administrative_divisions ad ON ad.id = w.node_id
-    JOIN administrative_divisions sibling
-      ON sibling.parent_id = ad.parent_id AND sibling.id != ad.id
+    ${siblingsOf('ad')}
     JOIN region_members rm ON rm.division_id = sibling.id
     JOIN regions r ON r.id = rm.region_id AND r.world_view_id = $2
     ORDER BY w.depth

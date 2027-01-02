@@ -2,8 +2,8 @@
  * What a colour match is allowed to look at, and the picture it starts from.
  *
  * Before a pixel is read the run has to know the region it is matching, the
- * divisions already assigned to it, the countries it covers and the depth to
- * go to — and it loads the rows of the border preview a reviewer sees first
+ * divisions already assigned to it and the divisions of the countries it
+ * covers — and it loads the rows of the border preview a reviewer sees first
  * (`services/worldViewImport/colorMatch/geometry/borderPreview.ts` draws it).
  */
 
@@ -74,14 +74,18 @@ export async function loadKnownDivisionIds(
   return { knownDivisionIds, childRegionMemberIds };
 }
 
+/** The roots of a region's scope, and whether the divisions to match are the roots themselves or those under them. */
+interface ScopeRoots { countryIds: number[]; rootsAreTheDivisions: boolean }
+
 /**
  * Determine the GADM scope roots ("countryIds") for the region:
  *  - if its own divisions have GADM children, use them,
- *  - else walk up to the common GADM ancestor of child-region divisions.
+ *  - else walk up to the common GADM ancestor of child-region divisions,
+ *  - else, where those are countries, which stand under nothing, every country of their continents.
  */
-export async function resolveCountryIds(
+async function resolveScopeRoots(
   knownDivisionIds: Set<number>, childRegionMemberIds: Set<number>,
-): Promise<number[]> {
+): Promise<ScopeRoots> {
   const parentDivIds = new Set<number>();
   for (const id of knownDivisionIds) {
     if (!childRegionMemberIds.has(id)) parentDivIds.add(id);
@@ -111,60 +115,46 @@ export async function resolveCountryIds(
     if (gadmParentId != null) {
       countryIds = [gadmParentId];
       console.log(`  [CV] Region has no own division — scoping to GADM parent ${gadmParentId} of child divisions`);
+    } else {
+      // A grouping of countries (Benelux): the one no region holds yet (Luxembourg) has to be among them.
+      const countries = await pool.query<{ id: number }>(
+        `SELECT id FROM administrative_divisions
+          WHERE parent_id IS NULL AND provider_continent IN (
+            SELECT provider_continent FROM administrative_divisions WHERE id = ANY($1))
+          ORDER BY id`,
+        [[...childRegionMemberIds]],
+      );
+      countryIds = countries.rows.map(r => r.id);
+      console.log(`  [CV] Region has no own division — scoping to the ${countryIds.length} countries of its continent`);
+      return { countryIds, rootsAreTheDivisions: true };
     }
   }
-  return countryIds;
+  return { countryIds, rootsAreTheDivisions: false };
 }
 
-/** Count child regions (used for K-means cap and adaptive depth selection). */
+/**
+ * The divisions a colour match reads, resolved once: the preview draws them and the matcher assigns them. They are
+ * the divisions of the scope and those the child regions already hold. `countryIds` is empty where the region gives
+ * no scope.
+ */
+export async function resolveMatchScope(
+  knownDivisionIds: Set<number>, childRegionMemberIds: Set<number>,
+): Promise<{ countryIds: number[]; divisionIds: number[] }> {
+  const { countryIds, rootsAreTheDivisions } = await resolveScopeRoots(knownDivisionIds, childRegionMemberIds);
+  if (countryIds.length === 0) return { countryIds, divisionIds: [] };
+  const inScope = rootsAreTheDivisions ? countryIds : (await pool.query<{ id: number }>(
+    'SELECT id FROM administrative_divisions WHERE parent_id = ANY($1) ORDER BY id', [countryIds],
+  )).rows.map(r => r.id);
+  return { countryIds, divisionIds: [...new Set([...inScope, ...childRegionMemberIds])] };
+}
+
+/** Count child regions (used for the K-means cap). */
 export async function countChildRegions(regionId: number, worldViewId: number): Promise<number> {
   const childCountResult = await pool.query(
     `SELECT COUNT(*) FROM regions WHERE parent_region_id = $1 AND world_view_id = $2`,
     [regionId, worldViewId],
   );
   return parseInt(childCountResult.rows[0].count as string);
-}
-
-/** Pick an appropriate GADM descent depth from the scope roots. */
-function pickTargetDepth(
-  countryIds: number[], expectedRegionCount: number, countryDepth: number,
-): number {
-  if (countryIds.length > 1 && countryIds.length >= expectedRegionCount) {
-    console.log(`  [CV] Using scope roots directly as divisions (${countryIds.length} roots ≥ ${expectedRegionCount} expected regions)`);
-    return 0;
-  }
-  return countryDepth === 0 ? 1 : countryDepth;
-}
-
-async function queryDescendantsAtDepth(countryIds: number[], depth: number): Promise<number[]> {
-  const res = await pool.query(`
-    WITH RECURSIVE descendants AS (
-      SELECT id, 0 AS depth FROM administrative_divisions WHERE id = ANY($1)
-      UNION ALL
-      SELECT ad.id, d.depth + 1 FROM administrative_divisions ad
-      JOIN descendants d ON ad.parent_id = d.id
-      WHERE d.depth < $2
-    )
-    SELECT id FROM descendants WHERE depth = $2
-  `, [countryIds, depth]);
-  return res.rows.map(r => r.id as number);
-}
-
-/** Resolve the list of division IDs to consider, unioning GADM walk with known members. */
-export async function loadAllDivisionIds(
-  countryIds: number[], knownDivisionIds: Set<number>,
-  expectedRegionCount: number, countryDepth: number,
-): Promise<number[]> {
-  let targetDepth = pickTargetDepth(countryIds, expectedRegionCount, countryDepth);
-  let walkedIds = await queryDescendantsAtDepth(countryIds, targetDepth);
-  if (walkedIds.length <= 1 && targetDepth === countryDepth) {
-    targetDepth = countryDepth + 1;
-    walkedIds = await queryDescendantsAtDepth(countryIds, targetDepth);
-  }
-  const allDivisionIdSet = new Set<number>();
-  for (const id of walkedIds) allDivisionIdSet.add(id);
-  for (const id of knownDivisionIds) allDivisionIdSet.add(id);
-  return [...allDivisionIdSet];
 }
 
 /** Load per-child assignments so the debug preview can color assigned centroids green. */

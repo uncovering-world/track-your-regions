@@ -20,7 +20,7 @@ interface PythonPipelineParams {
   expectedRegionCount: number;
   regionId: number; worldViewId: number;
   childRegionMemberIds: Set<number>;
-  countryIds: number[]; countryDepth: number;
+  countryIds: number[]; divisionIds: number[];
   sendEvent: SendEvent; logStep: LogStep; pushDebugImage: PushDebugImage;
   debugImages: Array<{ label: string; dataUrl: string }>;
   startTime: number;
@@ -169,7 +169,7 @@ export async function runPythonPipeline(p: PythonPipelineParams, res: Response):
     pyRecluster = await matchDivisionsFromClusters({
       worldViewId: p.worldViewId, regionId: p.regionId,
       knownDivisionIds: p.childRegionMemberIds,
-      countryIds: p.countryIds, countryDepth: p.countryDepth,
+      countryIds: p.countryIds, divisionIds: p.divisionIds,
       buf: buffers.filteredRawBuf, origBuf: buffers.origDownBuf, mapBuffer,
       countryMask, pixelLabels, colorCentroids,
       TW, TH, origW, origH,

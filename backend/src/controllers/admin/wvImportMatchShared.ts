@@ -49,7 +49,8 @@ export interface MatchDivisionsParams {
   regionId: number;
   knownDivisionIds: Set<number>;
   countryIds: number[];
-  countryDepth: number;
+  /** The divisions to assign, as `resolveMatchScope` read them. */
+  divisionIds: number[];
   buf: Buffer;
   /** Original (pre-mean-shift) image buffer — for divisive split */
   origBuf?: Buffer;
@@ -72,41 +73,6 @@ export interface MatchDivisionsParams {
 // =============================================================================
 // Division data loading
 // =============================================================================
-
-/** Query division IDs at the given depth below `countryIds` */
-async function queryDivisionsAtDepth(countryIds: number[], depth: number): Promise<number[]> {
-  const result = await pool.query<{ id: number }>(`
-    WITH RECURSIVE descendants AS (
-      SELECT id, 0 AS depth FROM administrative_divisions WHERE id = ANY($1)
-      UNION ALL
-      SELECT ad.id, d.depth + 1 FROM administrative_divisions ad
-      JOIN descendants d ON ad.parent_id = d.id
-      WHERE d.depth < $2
-    )
-    SELECT id FROM descendants WHERE depth = $2
-  `, [countryIds, depth]);
-  return result.rows.map(r => r.id);
-}
-
-/**
- * Resolve the division ID set: query target depth, fall back one level deeper
- * if the initial query returned <= 1 division at the given depth.
- */
-async function resolveAllDivisionIds(
-  countryIds: number[],
-  countryDepth: number,
-  knownDivisionIds: Set<number>,
-): Promise<number[]> {
-  let targetDepth = countryDepth === 0 ? 1 : countryDepth;
-  let rows = await queryDivisionsAtDepth(countryIds, targetDepth);
-  if (rows.length <= 1 && targetDepth === countryDepth) {
-    targetDepth = countryDepth + 1;
-    rows = await queryDivisionsAtDepth(countryIds, targetDepth);
-  }
-  const allDivisionIdSet = new Set<number>(rows);
-  for (const id of knownDivisionIds) allDivisionIdSet.add(id);
-  return [...allDivisionIdSet];
-}
 
 /** Load the map of divisions already assigned to CHILD regions of `regionId` */
 async function loadAssignedChildRegions(
@@ -220,19 +186,25 @@ async function loadDivPathsAndBorders(allDivisionIds: number[]): Promise<BorderI
   };
 }
 
-/** Fetch region name + aggregated country name for logging */
+/**
+ * Fetch region name + aggregated country name, which title the match. Where the countries are themselves what is
+ * matched, they are all those of a continent, and the continent names them.
+ */
 async function loadRegionAndCountryNames(
   regionId: number,
   worldViewId: number,
   countryIds: number[],
+  divisionIds: number[],
 ): Promise<{ regionName: string; countryName: string }> {
   const regionNameResult = await pool.query<{ name: string }>(
     `SELECT name FROM regions WHERE id = $1 AND world_view_id = $2`,
     [regionId, worldViewId],
   );
   const countryNameResult = await pool.query<{ name: string }>(
-    `SELECT string_agg(name, ' + ' ORDER BY id) AS name FROM administrative_divisions WHERE id = ANY($1)`,
-    [countryIds],
+    `SELECT CASE WHEN $1::int[] <@ $2::int[] THEN string_agg(DISTINCT provider_continent, ' + ')
+                 ELSE string_agg(name, ' + ' ORDER BY id) END AS name
+       FROM administrative_divisions WHERE id = ANY($1)`,
+    [countryIds, divisionIds],
   );
   return {
     regionName: regionNameResult.rows[0]?.name ?? `Region#${regionId}`,
@@ -618,7 +590,7 @@ async function runJsMatching(p: RunJsMatchingParams): Promise<MatchingResult> {
  */
 export async function matchDivisionsFromClusters(params: MatchDivisionsParams): Promise<ReclusterSignal | void> {
   const {
-    worldViewId, regionId, knownDivisionIds, countryIds, countryDepth,
+    worldViewId, regionId, knownDivisionIds, countryIds, divisionIds: allDivisionIds,
     buf, origBuf, mapBuffer, countryMask,
     pixelLabels, colorCentroids,
     TW, TH, origW, origH,
@@ -640,7 +612,6 @@ export async function matchDivisionsFromClusters(params: MatchDivisionsParams): 
   }
 
   // ── Load division data from DB ──
-  const allDivisionIds = await resolveAllDivisionIds(countryIds, countryDepth, knownDivisionIds);
   if (allDivisionIds.length === 0) {
     sendEvent({ type: 'error', message: 'No divisions found at this level' });
     return;
@@ -657,7 +628,7 @@ export async function matchDivisionsFromClusters(params: MatchDivisionsParams): 
   }
   const { divPaths, countryPath, cMinX, cMinY, cMaxX, cMaxY, externalBorder, internalBorder } = borderInfo;
 
-  const { regionName, countryName } = await loadRegionAndCountryNames(regionId, worldViewId, countryIds);
+  const { regionName, countryName } = await loadRegionAndCountryNames(regionId, worldViewId, countryIds, allDivisionIds);
 
   // ── Phase 1: Cluster cleaning (spatial split, merge, patch cleanup, noise exclusion) ──
   const { finalLabels, quantBuf, icpMask, borderPaths } = await cleanClusters({

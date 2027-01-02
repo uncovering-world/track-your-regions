@@ -6,6 +6,8 @@
  */
 
 import { pool } from '../../db/index.js';
+import type { AdministrativeDivisionsRow } from '../../db/schema.generated.js';
+import { continentHeadings } from './baseLayerHeadings.js';
 
 // ─── Name utilities ──────────────────────────────────────────────────────────
 
@@ -242,6 +244,8 @@ export interface GADMData {
   childrenOf: Map<number, number[]>;
   countryIds: Set<number>;
   countryDescendants: Map<number, Set<number>>;
+  /** The continents that are headings over country units, and no division. */
+  headings: Set<string>;
   pathCache: PathCache;
 }
 
@@ -255,9 +259,12 @@ function pushToMapArray<K, V>(map: Map<K, V[]>, key: K, value: V): void {
   }
 }
 
+/** What the matchers read of a division. */
+type DivisionNameRow = Pick<AdministrativeDivisionsRow, 'id' | 'name' | 'name_normalized' | 'parent_id' | 'provider_level' | 'provider_continent'>;
+
 /** Index raw DB rows into the division + normalized-name lookups and collect roots. */
 function indexRawDivisions(
-  rows: Array<{ id: number; name: string; name_normalized: string | null; parent_id: number | null }>,
+  rows: DivisionNameRow[],
   divisionsById: Map<number, DivisionEntry>,
   divisionsByNormalizedName: Map<string, DivisionEntry[]>,
   continentIds: Set<number>,
@@ -289,7 +296,22 @@ function buildChildrenOf(divisionsById: Map<number, DivisionEntry>): Map<number,
 }
 
 /**
- * Identify country IDs. Children of continents are countries; root-level
+ * The country units: the divisions their provider states at level 0, never the
+ * depth in the tree or a name (#2982). A tree loaded before its provider's
+ * levels were kept states none, and its countries are read by where they stand.
+ */
+function countryIdsOf(
+  rows: DivisionNameRow[],
+  divisionsById: Map<number, DivisionEntry>,
+  rootIds: Set<number>,
+  childrenOf: Map<number, number[]>,
+): Set<number> {
+  const stated = rows.filter(row => row.provider_level === 0).map(row => row.id);
+  return stated.length > 0 ? new Set(stated) : identifyCountryIds(divisionsById, rootIds, childrenOf);
+}
+
+/**
+ * Identify country IDs under continents. Children of continents are countries; root-level
  * entries whose direct children are NOT countries (e.g. Australia with states
  * directly) are themselves treated as countries.
  */
@@ -362,9 +384,10 @@ function buildCountryDescendants(
 
 /** Pre-load all GADM division data into memory */
 export async function loadGADMData(): Promise<GADMData> {
-  const allDivisionsResult = await pool.query(`
-    SELECT id, name, name_normalized, parent_id
+  const allDivisionsResult = await pool.query<DivisionNameRow>(`
+    SELECT id, name, name_normalized, parent_id, provider_level, provider_continent
     FROM administrative_divisions
+    ORDER BY id
   `);
 
   const divisionsById = new Map<number, DivisionEntry>();
@@ -379,7 +402,7 @@ export async function loadGADMData(): Promise<GADMData> {
   );
 
   const childrenOf = buildChildrenOf(divisionsById);
-  const countryIds = identifyCountryIds(divisionsById, continentIds, childrenOf);
+  const countryIds = countryIdsOf(allDivisionsResult.rows, divisionsById, continentIds, childrenOf);
   const gadmCountries = buildGadmCountryNameIndex(countryIds, divisionsById);
   const countryDescendants = buildCountryDescendants(countryIds, childrenOf);
 
@@ -390,6 +413,7 @@ export async function loadGADMData(): Promise<GADMData> {
     childrenOf,
     countryIds,
     countryDescendants,
+    headings: new Set(continentHeadings(allDivisionsResult.rows).keys()),
     pathCache: new Map(),
   };
 }

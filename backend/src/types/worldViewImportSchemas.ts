@@ -97,9 +97,9 @@ export const baseLayerImportBodySchema = z.object({
   // here and then fail with 22001 inside the import run, minutes later and
   // after the endpoint has already answered { started: true }.
   providerLabel: z.string().min(1).max(COLUMN_WIDTHS.world_views.description - 51),
-  // Depth 2 mirrors roots + countries + first-level subdivisions (~3800 regions).
+  // Depth 2 mirrors continents + countries + first-level subdivisions (~3900 regions).
   // 3 is allowed but adds tens of thousands; deeper is refused outright, since
-  // the base layer has 392k divisions.
+  // the base layer has 400k divisions.
   maxDepth: z.number().int().min(1).max(3),
 });
 
