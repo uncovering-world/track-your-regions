@@ -1328,6 +1328,21 @@
    "when": "a provider's loader, a row per edition it reads (npm run db:load-gadm); the same file read again is the same row"
   },
   {
+   "table": "clean_leaves",
+   "writer": "clean_units",
+   "when": "an edition's leaves while it is cleaned, by clean_units() and its steps; empty between cleanings"
+  },
+  {
+   "table": "clean_pieces",
+   "writer": "clean_find_seams",
+   "when": "the pieces of those leaves; emptied by clean_units()"
+  },
+  {
+   "table": "clean_neighbours",
+   "writer": "clean_find_seams",
+   "when": "the leaves beside a seam of two windows; emptied by clean_units()"
+  },
+  {
    "table": "division_load_report",
    "writer": "db/init-db.py",
    "when": "a provider's loader, with the edition: every decision it took where the files depart from its contract"

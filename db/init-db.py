@@ -262,6 +262,7 @@ class GADMProcessor:
         self._set_bulk_triggers("DISABLE")
         ids = self._insert_parents(provider_id, units)
         self._insert_leaves(provider_id, units, ids)
+        self._clean(provider_id)
         self._batch_compute_derived_columns()
         self._set_bulk_triggers("ENABLE")
         return True
@@ -442,6 +443,27 @@ class GADMProcessor:
             geom = feature.GetGeometryRef()
             if geom:
                 yield feature.GetField("UID"), bytes(geom.ExportToWkb())
+
+    def _clean(self, provider_id):
+        """Clean the leaves as one coverage, before anything is drawn from them (`clean_units()`).
+
+        Ground two leaves both draw goes to one of them. A leaf left with none
+        keeps its row, and the report names it.
+        """
+        print("\n  Cleaning the leaves as one coverage...", end=" ", flush=True)
+        start = time.perf_counter()
+        self.pg_cursor.execute("SELECT clean_units(%s::smallint)", (provider_id,))
+        changed = self.pg_cursor.fetchone()[0]
+        self.pg_cursor.execute(
+            """
+            INSERT INTO workbench.division_load_report (provider_id, kind, key, source_rows, note)
+            SELECT provider_id, 'no ground left', provider_key, '{}', 'all it draws is drawn by its neighbours too'
+              FROM administrative_divisions
+             WHERE provider_id = %s AND NOT has_children AND geom IS NULL
+        """,
+            (provider_id,),
+        )
+        print(f"{changed:,} changed, {self.pg_cursor.rowcount} left no ground ({time.perf_counter() - start:.1f}s)")
 
     def _batch_compute_derived_columns(self):
         """Compute what a map draws of the leaves, in one pass over them.

@@ -48,7 +48,7 @@ offer_gadm() {
   fi
   echo ""
   echo "  Map data (GADM) — world administrative boundaries; the map is empty without it."
-  echo "    Downloads + loads a large dataset; takes tens of minutes."
+  echo "    Downloads + loads a large dataset; takes about an hour."
   if confirm "  Load GADM now?"; then
     npm run db:load-gadm
   else

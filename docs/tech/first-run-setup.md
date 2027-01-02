@@ -57,7 +57,7 @@ skip it entirely.
 | AI features | `OPENAI_API_KEY` | enables AI grouping / descriptions / geocoding / image matching |
 | Review suggestions | `JEV_API_KEY` | Jev's suggested answers on the review page (ADR-0087), and the *Find component items* search's acceptance of a candidate Jev is sure is the component, and its refusal of one Jev is sure is another place, an item held by a component's World Heritage number among them (ADR-0264, ADR-0271, ADR-0301). Famous people's markers admits no new marker without it (ADR-0277), nor Famous people's houses a house the person's own data does not name (ADR-0293) |
 | Dedications from a lead | `ANTHROPIC_API_KEY` | with `OPENAI_API_KEY`, a monument's dedication read from its English Wikipedia lead, or, where that names none, from its lead in its country's language, where Claude and the OpenAI model agree (ADR-0201, ADR-0208) |
-| Map data (GADM) | runs `npm run db:load-gadm` | offered only when `administrative_divisions` is empty; takes tens of minutes |
+| Map data (GADM) | runs `npm run db:load-gadm` | offered only when `administrative_divisions` is empty; takes about an hour |
 
 **Not** prompted (configure manually in `.env`): **SMTP email** and **Apple
 Sign-In** — both are documented in `.env.example`. In dev, sign-up

@@ -127,6 +127,28 @@ export interface AttributionsRow {
   no_country_basis: string | null;
 }
 
+/** The table `clean_leaves`. */
+export interface CleanLeavesRow {
+  id: number;
+  win: string;
+  geom: string;
+  seam_win: string | null;
+  clean: string | null;
+}
+
+/** The table `clean_neighbours`. */
+export interface CleanNeighboursRow {
+  seam_id: number;
+  id: number;
+}
+
+/** The table `clean_pieces`. */
+export interface CleanPiecesRow {
+  id: number;
+  win: string;
+  geom: string;
+}
+
 /** The table `commons_credits`. */
 export interface CommonsCreditsRow {
   image_url: string;
@@ -339,6 +361,9 @@ export interface DivisionProvidersRow {
   label: string;
   licence: string;
   url: string | null;
+  snap_deg: number | null;
+  seam_reach_deg: number | null;
+  geos: string | null;
 }
 
 /** The table `dump_builds`. */
@@ -2501,6 +2526,9 @@ export const RELATION_SCHEMAS = {
   article_plain_openings: "workbench",
   article_texts: "workbench",
   attributions: "public",
+  clean_leaves: "workbench",
+  clean_neighbours: "workbench",
+  clean_pieces: "workbench",
   commons_credits: "workbench",
   commons_files: "workbench",
   commons_files_builds: "workbench",

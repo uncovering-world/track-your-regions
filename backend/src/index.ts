@@ -106,7 +106,7 @@ const startServer = async () => {
   if (divisionCheck.rows.length === 0) {
     console.warn(
       '\n🗺️  No administrative divisions loaded — the map will be empty.\n' +
-        '   Run: npm run db:load-gadm (~30 min, one-time).' +
+        '   Run: npm run db:load-gadm (~1 hour, one-time).' +
         ' It offers to download the GADM data if missing.\n',
     );
   }
