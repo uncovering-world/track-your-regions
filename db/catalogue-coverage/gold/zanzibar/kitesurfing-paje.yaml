@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: kitesurfing-paje
+statements:
+  name: Kitesurfing at Paje
+  alias: [Kiteboarding at Paje]
+  shape: none
+  is_class: true
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Paje, source: "https://www.nomadotravel.app/en/guides/zanzibar-kitesurfing-guide"}
+  held_at: {value: paje, source: "https://www.nomadotravel.app/en/guides/zanzibar-kitesurfing-guide"}
+  season_rule: {value: "From June to October and from the middle of December to March; best in the two to three hours round a rising or high tide. April, May and November are unreliable", source: "https://www.nomadotravel.app/en/guides/zanzibar-kitesurfing-guide"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/guides/zanzibar-kitesurfing-guide", note: "with one of the schools on the beach: about 154 euros (EUR) for four hours in a group, 195 for three hours alone (page of 22 October 2026)"}
+  picture: {value: "Zanzibar island Copia (3).jpg", note: "in August 2010; its page does not name the beach"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.nomadotravel.app/en/guides/zanzibar-kitesurfing-guide"
+  - "https://en.wikivoyage.org/wiki/Paje"
+  - "https://en.wikivoyage.org/wiki/Zanzibar"
+  - "https://commons.wikimedia.org/wiki/File:Zanzibar_island_Copia_(3).jpg"
+unmodelled: []
+notes: |
+  A reef off Paje, on the south-east coast of Unguja, keeps the swell out of a wide shallow lagoon, and steady winds blow over it for more than half the year. Kite schools and their guesthouses line its beach. The first school was set up in 2012, by Wikivoyage.
+  The south-east wind, kusi, runs at 15 to 18 knots from June to October; the north-east one, kaskazi, at 12 to 16 from December to March, which is better for beginners. At low tide the water may be too shallow and the coral sharp; at high tide little sand is left to start from. So ask for a lesson by the tide, not only by the wind.
+  Jambiani, farther south, is a quieter place to stay. No Wikidata item.

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pemba-island
+ids: {wikidata: Q208664}
+statements:
+  name: Pemba Island
+  alias: [Pemba, Kisiwa cha Pemba, "الجزيرة الخضراء", al-Jazīra al-khadrā, The Green Island]
+  shape: area
+  outline: {osm: relation/3019029}
+  location: {lat: -5.21667, lon: 39.73333}
+  placed_in: {value: Tanzania > Zanzibar > Pemba, source: "https://en.wikipedia.org/wiki/Pemba_Island"}
+  access: {value: open, source: "https://www.easytravel.co.tz/blog/pemba-island-travel-guide/", note: "daily flights from Zanzibar City take about 30 minutes, and ferries go too (page revised on 25 November 2026)"}
+  season_rule: {value: "Driest from June to October, and dry again in January and February; most rain falls in April and May, some in November and December", source: "https://en.wikipedia.org/wiki/Pemba_Island"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Pemba_Island"
+  picture: {value: "Pemba island, Tanzania. View from Chake Chake town center over the mangroves towards the sea.JPG", note: "in October 2005"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q208664"
+  - "https://en.wikipedia.org/wiki/Pemba_Island"
+  - "https://de.wikipedia.org/wiki/Pemba"
+  - "https://es.wikipedia.org/wiki/Isla_de_Pemba"
+  - "https://sw.wikipedia.org/wiki/Pemba_(kisiwa)"
+  - "https://fr.wikipedia.org/wiki/Pemba_(île)"
+  - "https://it.wikipedia.org/wiki/Pemba_(isola)"
+  - "https://en.wikivoyage.org/wiki/Pemba_Island"
+  - "https://www.easytravel.co.tz/blog/pemba-island-travel-guide/"
+  - "https://azammarine.com/"
+  - "https://azammarine.com/rates/"
+  - "https://news.mongabay.com/2025/10/zanzibar-must-act-to-conserve-its-natural-cultural-heritage-for-the-future-commentary/"
+  - "https://www.gov.uk/foreign-travel-advice/tanzania/safety-and-security"
+unmodelled: []
+notes: |
+  The second island of Zanzibar, 67 kilometres by 22, about 50 kilometres north of Unguja and as far from the mainland. It is hillier and more fertile than Unguja, with many clove trees and with mangroves in the bays, and Arabs called it the green island.
+  It has about 20 hotels where Unguja has more than 500, by an article of October 2025. Chake Chake, Wete and Mkoani are its towns. People come to dive, to walk in Ngezi forest and to see the flying foxes.
+  Boats land at Mkoani. Wikivoyage has five hours and 35 dollars (USD) from Stone Town and two hours for the same price to Tanga, a few times a week, so look up the day; the guide of November 2026 has two to three hours from Zanzibar. Azam Marine sails between Dar es Salaam, Zanzibar, Pemba and Tanga; its page
+  gives fares, from 35 dollars (USD) for a foreign adult, and no timetable. The British travel advice recalls several ferry disasters and says to leave a ferry that looks overloaded. Minibuses join the towns.
+  Nearly all the people are Muslims, and dress is modest. Alcohol is sold only in a few lodges, and one does not eat in public in Ramadan.
+  The island has long been known for healers and witchcraft. Towns stood on its north coast from the 11th century. West of Chake Chake are the ruins of Ras Mkumbuu, and near Pujini those of a fort ascribed to Mkama Ndume, dated to the 15th century.
+  Area and clove trees differ by page: 980, 984, 985 or 988 square kilometres, 3 or 3.5 million trees.

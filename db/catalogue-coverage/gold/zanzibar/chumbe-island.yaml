@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chumbe-island
+ids: {wikidata: Q404433}
+statements:
+  name: Chumbe Island Coral Park
+  alias: [Chumbe Island, Chumbe, CHICOP, Kisiwa cha Chumbe]
+  shape: area
+  outline: {osm: way/13366711}
+  location: {lat: -6.27879, lon: 39.1775}
+  placed_in: {value: Tanzania > Zanzibar > Unguja, source: "https://en.wikipedia.org/wiki/Chumbe_Island"}
+  founded: {from: "1994", source: "https://en.wikipedia.org/wiki/Chumbe_Island", note: "the reef was closed to fishing in 1992 and protected by law in 1994; the forest followed in 1995, by a guide of October 2026"}
+  construction:
+    - {from: "1904", until: "1904", source: "https://chumbeisland.com/activities/", note: "the lighthouse, restored in the 1990s"}
+    - {from: "190X~", until: "190X~", source: "https://chumbeisland.com/activities/", note: "the mosque, at the turn of the century, for the Indian keeper of the light"}
+  access: {value: open, source: "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide", note: "by booking with the park only, for the day no more than three days ahead: 14 day visitors at most, 120 dollars (USD) for the day and 25 more as a levy for a foreign adult (page of December 2026). The boat leaves from Mbweni"}
+  visible: something
+  website: "https://chumbeisland.com/"
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chumbe_Island"
+  picture: {value: "Chumbe02.jpg", note: "the lighthouse and the visitor centre, in September 2015"}
+kinds:
+  national-parks-and-reserves: {}
+  lighthouses: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q404433"
+  - "https://en.wikipedia.org/wiki/Chumbe_Island"
+  - "https://de.wikipedia.org/wiki/Chumbe"
+  - "https://fr.wikipedia.org/wiki/Chumbe"
+  - "https://es.wikipedia.org/wiki/Isla_Chumbe"
+  - "https://it.wikipedia.org/wiki/Parco_corallino_dell'isola_di_Chumbe"
+  - "https://sw.wikipedia.org/wiki/Kisiwa_cha_Chumbe"
+  - "https://chumbeisland.com/"
+  - "https://chumbeisland.com/activities/"
+  - "https://chumbeisland.com/accommodation/"
+  - "https://www.nomadotravel.app/en/attractions/chumbe-island-coral-park"
+  - "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide"
+  - "https://www.ibiblio.org/lighthouse/tzaz.htm"
+unmodelled: []
+notes: |
+  A wooded coral island 13 kilometres south of Stone Town with one of the best kept reefs of East Africa. A private company that works without profit guards the reef and the forest, and few guests are let in, so the day is dear and has to be booked.
+  Guides lead the snorkelling in shallow water, an hour at a time and at low tide only; diving is not allowed. The park counts over 500 kinds of fish and at least 59 genera of hard coral. Guides also lead walks on the shore at low tide and through the forest, where the rare Aders' duiker lives; those who stay the night look for coconut crabs in the evening.
+  The lighthouse of 1904 still works, by gas from the 1920s and by the sun since 2013, and 132 steps lead to its top. The visitor centre stands over the ruins of the keepers' house. The little mosque is in an Indian style, and the staff still pray in it.
+  One can stay the night in one of seven bungalows that live on rain and sun. The army once kept people away from the island, which is why the reef was whole when the park began.

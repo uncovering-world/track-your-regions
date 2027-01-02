@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chake-chake
+ids: {wikidata: Q993159}
+statements:
+  name: Chake Chake
+  alias: [Chake-Chake]
+  shape: area
+  location: {lat: -5.24583, lon: 39.76667}
+  placed_in: {value: Tanzania > Zanzibar > Pemba > Chake Chake, source: "https://en.wikipedia.org/wiki/Chake-Chake"}
+  within: {value: pemba-island, source: "https://en.wikipedia.org/wiki/Chake-Chake"}
+  access: open
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chake-Chake"
+  picture: {value: "Court House Chake-Chake Pemba-Zanzibar.JPG", note: "the courthouse of 1922, in March 2013"}
+kinds:
+  towns-and-villages: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q993159"
+  - "https://en.wikipedia.org/wiki/Chake-Chake"
+  - "https://de.wikipedia.org/wiki/Chake-Chake"
+  - "https://es.wikipedia.org/wiki/Chake-Chake"
+  - "https://fr.wikipedia.org/wiki/Chake-Chake"
+  - "https://it.wikipedia.org/wiki/Chake-Chake"
+  - "https://sw.wikipedia.org/wiki/Chake_Chake"
+  - "https://en.wikipedia.org/wiki/Pemba_Island"
+  - "https://zanzibarcoralsitestours.com/Pemba-Island-Tours-and-Excursions/Chake-Chake-City-Tour.php"
+unmodelled: []
+notes: |
+  The chief town of Pemba, on a ridge above a bay with mangroves. Its harbour is too shallow for ships, and only dhows use it. It had 52,047 people in 2022, and the airport is 7 kilometres to the south-east. The minibuses start behind the market.
+  People first lived here between 1500 and 1600, by the English article; the Swahili one has word of the town only since the 19th century.
+  Visitors see the courthouse with its clock tower of 1922, the old fort with the Pemba Museum, and the market. Below the town are the remains of a small fort with two old cannon. In the quarter of Tibirinzi is the State House, where the president of Zanzibar stays when on Pemba.
+  The fort at Pujini and the ruins of Ras Mkumbuu are trips from here, and boats to Misali leave from Wesha, some six kilometres to the west.

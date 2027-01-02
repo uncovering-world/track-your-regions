@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: chwaka-ruins
+ids: {wikidata: Q113480477}
+statements:
+  name: Chwaka Ruins
+  alias: [Chwaka, Magofu ya mji wa kale wa Chwaka]
+  shape: area
+  location: {lat: -4.96199, lon: 39.77759}
+  placed_in: {value: Tanzania > Zanzibar > Pemba > Chwaka, source: "https://en.wikipedia.org/wiki/Chwaka,_Pemba"}
+  within: {value: pemba-island, source: "https://en.wikipedia.org/wiki/Chwaka,_Pemba"}
+  stood: {from: "10XX", source: "https://en.wikipedia.org/wiki/Chwaka,_Pemba", note: "the town was set up early in the 11th century, when its first mosque was built"}
+  ruined: {from: "15XX", source: "https://sw.wikipedia.org/wiki/Chwaka,_Pemba", note: "the town was left in the 16th century"}
+  construction:
+    - {from: "10XX", until: "10XX", source: "https://en.wikipedia.org/wiki/Chwaka,_Pemba", note: "the first mosque, early in the 11th century; it lies under the later one"}
+    - {from: "12XX", until: "14XX", source: "https://en.wikipedia.org/wiki/Chwaka,_Pemba", note: "bounds, not dates: the mosque by the shore, laid over rubbish with pottery of the late 13th century"}
+    - {from: "13XX", until: "13XX", source: "https://en.wikipedia.org/wiki/Chwaka,_Pemba", note: "the great mosque, built over the first, which is thought to have burnt; enlarged later. The tombs beside it are likely of its time"}
+    - {from: "14XX", until: "14XX", source: "https://en.wikipedia.org/wiki/Chwaka,_Pemba", note: "the small domed mosque called Msikiti Choroko, late in the 15th century"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Chwaka,_Pemba"
+  picture: {value: "Chwaka mosque, Pemba.png", note: "the prayer niche of the great mosque, in a print of 1920"}
+kinds:
+  archaeology: {type: site}
+sources:
+  - "https://www.wikidata.org/wiki/Q113480477"
+  - "https://en.wikipedia.org/wiki/Chwaka,_Pemba"
+  - "https://sw.wikipedia.org/wiki/Chwaka,_Pemba"
+  - "https://en.wikipedia.org/wiki/Pemba_Island"
+unmodelled: []
+notes: |
+  What is left of a Swahili town of some 20 hectares that lived from about the 11th to the 16th century, among the best kept ruins on Pemba. It had a harbour close by, grew rice and cotton, and built few houses of stone, from which archaeologists gather that it lived more by farming and crafts than by far trade.
+  One sees the walls and arches of the great mosque. Its prayer niche was set with 22 Chinese bowls and three carved suns. Beside it are ten tombs, two of them with pillars; the one called Haruni's, after a ruler of the town's legends, bears a horn shaped in mortar. The
+  small Choroko mosque, whose roof had fallen by the 1920s, has been built up again. Its name means peas, which a tale has mixed into its mortar.
+  The ruins lie 6 kilometres from Konde, at the end of a path of 900 metres off the road to Tumbe. The Swahili article has them open to all and in sight of the road, and says that bowls and pottery from the digs went to a museum in London and one in Stone Town.
+  Whether the site is open in January 2027 is not known; no page read gives a day, hours or a price.

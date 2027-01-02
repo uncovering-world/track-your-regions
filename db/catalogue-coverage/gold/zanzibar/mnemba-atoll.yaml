@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: mnemba-atoll
+ids: {wikidata: Q24061}
+statements:
+  name: Mnemba Atoll
+  alias: [Mnemba Island, Mnemba, Kisiwa cha Mnemba]
+  shape: area
+  outline: {osm: way/5218697}
+  location: {lat: -5.82056, lon: 39.38389}
+  placed_in: {value: Tanzania > Zanzibar > Unguja, source: "https://en.wikipedia.org/wiki/Mnemba_Island"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/mnemba-atoll", note: "the reef only, by boat from Matemwe or Nungwi; the island is for the guests of its lodge. Since 1 September 2025 a foreign adult pays 10 dollars (USD) for the conservation area and 25 for the zone round the island, a child of 5 to 15 years 5 and 10; ask whether the tour's price holds it (page of 22 October 2026)"}
+  season_rule: {value: "Seen all year; the sea is calmest and clearest from June to October, and busiest in July and August", source: "https://www.nomadotravel.app/en/attractions/mnemba-atoll", note: "the English article has the calmest days in November and March"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Mnemba_Island"
+  picture: {value: "Mnemba.jpg", note: "in August 2017"}
+kinds:
+  natural-landmarks: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q24061"
+  - "https://en.wikipedia.org/wiki/Mnemba_Island"
+  - "https://es.wikipedia.org/wiki/Atolón_Mnemba"
+  - "https://sw.wikipedia.org/wiki/Kisiwa_cha_Mnemba"
+  - "https://de.wikipedia.org/wiki/Mnemba"
+  - "https://it.wikipedia.org/wiki/Mnemba"
+  - "https://www.nomadotravel.app/en/attractions/mnemba-atoll"
+  - "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide"
+  - "https://atta.travel/resource/zanzibar-revises-entry-fees-for-marine-conservation-areas.html"
+unmodelled:
+  - fact: "At Mnemba Atoll boats may visit the reef, while the island and the water close round it are for the guests of the lodge"
+    class: part-state
+    missing: "access that differs between two parts of one place"
+notes: |
+  A three-cornered islet of sand and trees about three kilometres off the north-east coast of Unguja, within an oval reef seven kilometres long. Snorkellers and divers come for the reef, one of the best known of Zanzibar: 400 to 600 kinds of fish by the pages, green turtles, and dolphins at times.
+  It is not an atoll in truth, for no lagoon lies inside the island. The islet is 500 metres across and has one costly lodge. The water round it is closed to others, 500 metres out by the English article and 200 by the Italian one.
+  Dozens of boats meet over the same stretch of reef every morning, so an early start on a weekday is best. From the pier at Muyuni it is 20 minutes, from Nungwi about an hour. A half or whole day costs some 45 to 60 dollars (USD) a person, by a page of December 2026.
+  The conservation area round Mnemba was set up in 2002 and takes in 337.3 square kilometres of sea. Green turtles lay their eggs on the islet's beach from February to July or September, by the articles. The small antelopes on it, Aders' duiker and suni, were brought there.

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: ras-kigomasha-lighthouse
+ids: {wikidata: Q28332467}
+statements:
+  name: Ras Kigomasha Lighthouse
+  shape: point
+  location: {lat: -4.87283, lon: 39.67831}
+  placed_in: {value: Tanzania > Zanzibar > Pemba > Konde, source: "https://en.wikipedia.org/wiki/Ras_Kigomasha_Lighthouse", note: "the article has the north-western tip of Pemba; Konde is the nearest town on the pages read"}
+  within: {value: pemba-island, source: "https://en.wikipedia.org/wiki/Ras_Kigomasha_Lighthouse"}
+  stood: {from: "1904", source: "https://en.wikipedia.org/wiki/Ras_Kigomasha_Lighthouse"}
+  construction: {from: "1904", until: "1904", source: "https://en.wikipedia.org/wiki/Ras_Kigomasha_Lighthouse", note: "its iron parts were made in England; the maker's list, at https://chanceht.org/?p=4512, has 1901"}
+  maker: {value: Chance Brothers, role: builder, source: "https://www.ibiblio.org/lighthouse/tzaz.htm", note: "of Birmingham"}
+  use: {value: lighthouse, from: "1904", source: "https://en.wikipedia.org/wiki/Ras_Kigomasha_Lighthouse"}
+  access: {value: open, source: "https://www.ibiblio.org/lighthouse/tzaz.htm", note: "the keepers let visitors climb the tower for a fee, which the directory does not give (page revised on 1 March 2026)"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Ras_Kigomasha_Lighthouse"
+  picture: {value: "Ras Kigomasha Lighthouse.jpg", note: "in August 2010"}
+kinds:
+  lighthouses: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q28332467"
+  - "https://en.wikipedia.org/wiki/Ras_Kigomasha_Lighthouse"
+  - "https://www.ibiblio.org/lighthouse/tzaz.htm"
+  - "https://chanceht.org/?p=4512"
+unmodelled: []
+notes: |
+  A white tower of cast iron, 27 metres high, an open six-sided frame round a central shaft, at the north-western tip of Pemba. Its parts were cast by Chance Brothers of Birmingham and shipped out. Keepers still live by it, in two houses of one storey, and the light still works.
+  It can be reached by road; the directory advises a car with four-wheel drive.
+  The English article has a renovation in 2002. The pages differ on the light: a flash every 55 seconds, red and white in turn, by the directory; four white flashes every 24 seconds by the article. It stands 38 metres above the sea and carries 16 nautical miles.

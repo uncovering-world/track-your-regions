@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: nakupenda-sandbank
+statements:
+  name: Nakupenda Sandbank
+  alias: [Nakupenda Beach, Nakupenda]
+  shape: area
+  location: {value: {lat: -6.17205, lon: 39.14903}, source: "https://www.openstreetmap.org/node/9161919165"}
+  placed_in: {value: Tanzania > Zanzibar > Unguja, source: "https://www.nomadotravel.app/en/attractions/nakupenda-sandbank"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/nakupenda-sandbank", note: "by boat from the waterfront of Stone Town or from Shangani beach, 20 to 30 minutes (page of October 2026)"}
+  season_rule: {value: "Only around low tide; calmest from June to October", source: "https://www.nomadotravel.app/en/attractions/nakupenda-sandbank"}
+  visible: something
+  picture: {rule: "The sandbank at low tide", note: "no picture of it was found on Commons in January 2027"}
+kinds:
+  natural-landmarks: {}
+  beaches-and-swimming: {}
+sources:
+  - "https://www.nomadotravel.app/en/attractions/nakupenda-sandbank"
+  - "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide"
+  - "https://www.openstreetmap.org/node/9161919165"
+unmodelled: []
+notes: |
+  A bar of white coral sand about four kilometres west of Stone Town that the sea covers, or nearly, at high tide. The name means "I love you".
+  People swim, snorkel in the shallows and take photographs; one walks its length in a few minutes. There is no shade and nothing to buy, so bring water and cover from the sun. Two hours on the sand is usual before the tide comes back: ask for the hour of low water before paying, and go early to be ahead of the groups.
+  Many boats join it with Changuu in a trip of five to six hours. No Wikidata item.

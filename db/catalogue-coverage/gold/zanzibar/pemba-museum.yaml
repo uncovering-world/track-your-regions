@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pemba-museum
+statements:
+  name: Pemba Museum
+  alias: [Old Portuguese Fort]
+  shape: point
+  location: {value: {lat: -5.24764, lon: 39.76565}, source: "https://www.openstreetmap.org/node/4273337089"}
+  placed_in: {value: Tanzania > Zanzibar > Pemba > Chake Chake, source: "https://en.wikipedia.org/wiki/Chake-Chake"}
+  within: {value: chake-chake, source: "https://en.wikipedia.org/wiki/Chake-Chake"}
+  stood: {from: "17XX", source: "https://de.wikipedia.org/wiki/Chake-Chake", note: "the fort, whose remains the museum shows"}
+  construction: {from: "17XX", until: "17XX", source: "https://de.wikipedia.org/wiki/Chake-Chake", note: "probably on a Portuguese fort of the 16th century. The article calls this one Ottoman; https://travel2unlimited.com/pemba-chake-chake-around-the-town/ has it built by Omanis"}
+  use:
+    - {value: fort, from: "17XX", until: "", source: "https://de.wikipedia.org/wiki/Chake-Chake", note: "no page read says when it ceased to be one"}
+    - {value: museum, source: "https://en.wikipedia.org/wiki/Chake-Chake", note: "no page read gives the year it opened"}
+  visible: something
+  picture: {value: "OLD PORTUGUESE FORT, CHAKE-CHAKE, PEMBA.png", note: "the fort in a print of 1920, before it was a museum"}
+kinds:
+  history-museums: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Chake-Chake"
+  - "https://de.wikipedia.org/wiki/Chake-Chake"
+  - "https://sw.wikipedia.org/wiki/Chake_Chake"
+  - "https://travel2unlimited.com/pemba-chake-chake-around-the-town/"
+  - "https://zanzibarcoralsitestours.com/Pemba-Island-Tours-and-Excursions/Chake-Chake-City-Tour.php"
+  - "https://commons.wikimedia.org/wiki/File:OLD_PORTUGUESE_FORT,_CHAKE-CHAKE,_PEMBA.png"
+  - "https://www.openstreetmap.org/node/4273337089"
+unmodelled: []
+notes: |
+  A museum of things from the island's past, in what is left of the old fort of Chake Chake. Scholars cited by the Swahili article think the Portuguese began the fort, since its square towers are unlike the work of Swahili or Arab builders.
+  A tour firm's walk through the town stops at the fort.
+  Whether the museum is open in January 2027 is not known; no page read gives its hours, its price or its rooms. No Wikidata item.

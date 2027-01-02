@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: vumawimbi-beach
+statements:
+  name: Vumawimbi Beach
+  alias: [Vumawimbi]
+  shape: area
+  location: {value: {lat: -4.87949, lon: 39.68322}, source: "https://commons.wikimedia.org/wiki/File:Vumawimbi_Beach,_Pemba_Island.jpg", note: "by the photograph's own position"}
+  placed_in: {value: Tanzania > Zanzibar > Pemba > Konde, source: "https://it.wikipedia.org/wiki/Riserva_forestale_di_Ngezi", note: "the forest of Ngezi, west of Konde, comes down to it"}
+  within: {value: pemba-island, source: "https://it.wikipedia.org/wiki/Riserva_forestale_di_Ngezi"}
+  access: open
+  visible: something
+  picture: {value: "Vumawimbi Beach, Pemba Island.jpg", note: "in August 2010"}
+kinds:
+  beaches-and-swimming: {}
+sources:
+  - "https://it.wikipedia.org/wiki/Riserva_forestale_di_Ngezi"
+  - "https://commons.wikimedia.org/wiki/File:Vumawimbi_Beach,_Pemba_Island.jpg"
+  - "https://news.mongabay.com/2025/10/zanzibar-must-act-to-conserve-its-natural-cultural-heritage-for-the-future-commentary/"
+  - "https://news.mongabay.com/2026/11/uncertainty-surrounds-controversial-resort-in-zanzibar-forest-reserve-as-work-stalls/"
+unmodelled: []
+notes: |
+  A beach of white sand in the north of Pemba, with the trees of Ngezi forest behind it. By the photograph's position it is about a kilometre from the lighthouse of Ras Kigomasha.
+  The resort called Mantuli, planned in the forest, threatens it: the Italian article names the wood above this beach, and an ecologist wrote in October 2025 that a beach where many people of Pemba go at weekends, in Ramadan and with their schools would be closed to them; he does not give its name. In November 2026 the work stood still.
+  No page read tells of the swimming, the tides or anything sold on the beach. No Wikidata item.

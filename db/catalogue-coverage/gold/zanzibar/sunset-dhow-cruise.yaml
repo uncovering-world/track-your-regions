@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: sunset-dhow-cruise
+statements:
+  name: Sunset dhow cruise
+  shape: none
+  is_class: true
+  placed_in: {value: Tanzania > Zanzibar > Unguja, source: "https://en.wikivoyage.org/wiki/Zanzibar"}
+  held_at:
+    - {value: nungwi, source: "https://www.nomadotravel.app/en/places/nungwi", note: "from the western beach"}
+    - {value: menai-bay, source: "https://www.nomadotravel.app/en/places/fumba-menai-bay"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/nungwi-beach", note: "at Nungwi the boatmen by the dhow yards ask less than a hotel does for the same boats (page of October 2026)"}
+  picture: {value: "Dhow Sunset, Zanzibar (10164046475).jpg", note: "in October 2013"}
+kinds:
+  tours-and-cruises: {}
+sources:
+  - "https://www.nomadotravel.app/en/places/nungwi"
+  - "https://www.nomadotravel.app/en/attractions/nungwi-beach"
+  - "https://www.nomadotravel.app/en/places/fumba-menai-bay"
+  - "https://en.wikivoyage.org/wiki/Nungwi"
+  - "https://en.wikivoyage.org/wiki/Zanzibar"
+unmodelled:
+  - fact: "Boatmen all round Unguja take visitors out in a dhow at sunset"
+    class: one-of-many-places
+    missing: "a trip that an open set of boatmen offer from any beach"
+notes: |
+  An hour or two under a three-cornered sail while the sun goes down over the sea. The west side of the island is the one for it, since the sun sets there.
+  At Nungwi the usual round goes down to Kendwa and back in two hours; Wikivoyage has 15 dollars (USD) a person, or 40 for the whole boat, an older price. No Wikidata item.

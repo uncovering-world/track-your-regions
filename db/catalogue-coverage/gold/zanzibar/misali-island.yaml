@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: misali-island
+ids: {wikidata: Q49658212}
+statements:
+  name: Misali Island
+  alias: [Mesali Island, Kisiwa cha Misali]
+  shape: area
+  outline: {osm: way/20821158}
+  location: {lat: -5.24, lon: 39.605}
+  placed_in: {value: Tanzania > Zanzibar > Pemba, source: "https://sw.wikipedia.org/wiki/Kisiwa_cha_Misali"}
+  access: {value: open, source: "https://www.easytravel.co.tz/blog/pemba-island-travel-guide/", note: "a protected island visited for snorkelling and diving (page revised on 25 November 2026). By a tour firm the boat takes an hour from Wesha, west of Chake Chake. Since 1 September 2025 the Pemba Channel Conservation Area has asked 10 dollars (USD) of a foreign adult and 5 of a child of 5 to 15; no page read says whether that is the charge for landing"}
+  visible: something
+  wikipedia_url: "https://en.wikipedia.org/wiki/Misali_Island"
+  picture: {value: "Misali Island.JPG", note: "from the air, in February 2013"}
+kinds:
+  natural-landmarks: {}
+  national-parks-and-reserves: {}
+sources:
+  - "https://www.wikidata.org/wiki/Q49658212"
+  - "https://en.wikipedia.org/wiki/Misali_Island"
+  - "https://sw.wikipedia.org/wiki/Kisiwa_cha_Misali"
+  - "https://en.wikipedia.org/wiki/Pemba_Island"
+  - "https://www.easytravel.co.tz/blog/pemba-island-travel-guide/"
+  - "https://zanzibarcoralsitestours.com/Pemba-Island-Tours-and-Excursions/Misali-Island-Tour.php"
+  - "https://atta.travel/resource/zanzibar-revises-entry-fees-for-marine-conservation-areas.html"
+  - "https://themantaresort.com/activities/diving-in-pemba/"
+  - "https://news.mongabay.com/2025/10/zanzibar-must-act-to-conserve-its-natural-cultural-heritage-for-the-future-commentary/"
+unmodelled: []
+notes: |
+  A small uninhabited island of coral rock and thicket west of Chake Chake, about one square kilometre, with a rich coral reef round it. The sea round it is protected, and divers and snorkellers come for the corals; one tour firm counts about 350 kinds of fish.
+  Sea turtles nest on its beaches, and there are coconut crabs, green monkeys and Pemba flying foxes. The Pemba aloe, a plant close to dying out, grows here. The island has a religious meaning for the people of Pemba.
+  In 2025 a sign announced investment on the island, and an ecologist feared a hotel on its turtle beach. A workshop that April asked instead for a national park, which would be Pemba's first. No page read tells of a decision, nor when the reserve was set up.

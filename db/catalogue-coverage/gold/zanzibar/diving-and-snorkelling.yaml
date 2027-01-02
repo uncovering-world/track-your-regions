@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: diving-and-snorkelling
+statements:
+  name: Diving and snorkelling off Unguja
+  alias: [Scuba diving and snorkelling in Zanzibar]
+  shape: none
+  is_class: true
+  placed_in: {value: Tanzania > Zanzibar > Unguja, source: "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide"}
+  held_at:
+    - {value: mnemba-atoll, source: "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide", note: "the best known, and crowded"}
+    - {value: chumbe-island, source: "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide", note: "snorkelling only"}
+    - {value: menai-bay, source: "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide"}
+    - {value: tumbatu, source: "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide"}
+    - {value: nungwi, source: "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide", note: "one can swim out to the reef from the beach"}
+    - {value: changuu, source: "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide"}
+    - {value: kizimkazi, source: "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide", note: "a stop on the dolphin trips"}
+    - {value: kendwa, source: "https://en.wikivoyage.org/wiki/Zanzibar", note: "scuba diving"}
+    - {value: michamvi-peninsula, source: "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide", note: "the Blue Lagoon, from the beach at high or rising tide; for beginners"}
+  season_rule: {value: "Clearest and calmest from June to October and from December to February; some boats do not go out in April, May and November", source: "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide"}
+  access: {value: open, source: "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide", note: "with a boat or a dive centre; a snorkelling trip costs from about 15 dollars (USD) to Tumbatu, 45 to 60 to Mnemba or Menai Bay and 145 to Chumbe (page of December 2026)"}
+  picture: {value: "ဇန်ဇီဘာ snorkeling 01.jpg", note: "in December 2011"}
+kinds:
+  outdoor-activities: {}
+sources:
+  - "https://www.dumaexplorer.com/blog/zanzibar-snorkeling-best-spots-guide"
+  - "https://en.wikivoyage.org/wiki/Nungwi"
+  - "https://en.wikivoyage.org/wiki/Zanzibar"
+  - "https://en.wikipedia.org/wiki/Chumbe_Island"
+unmodelled: []
+notes: |
+  The reefs round Unguja lie in water of 25 to 29 degrees all year, and in the good months one sees 20 to 30 metres. Most visitors snorkel from a boat, for off much of the coast the tide leaves the reef out of a swimmer's reach.
+  Mnemba has the name and the crowds, Chumbe the best kept coral, Tumbatu fewer boats. Dive centres at Nungwi go to Mnemba and Tumbatu; Wikivoyage has two dives there for 95 to 125 dollars (USD), an older price. Currents are strong round Chumbe at high tide.
+  Do not touch or stand on the coral. No Wikidata item.

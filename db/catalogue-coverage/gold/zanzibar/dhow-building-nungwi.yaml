@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: dhow-building-nungwi
+statements:
+  name: Dhow building at Nungwi
+  alias: [Nungwi dhow-building yards]
+  shape: none
+  placed_in: {value: Tanzania > Zanzibar > Unguja > Nungwi, source: "https://www.nomadotravel.app/en/attractions/nungwi-dhow-building-yards"}
+  held_at: {value: nungwi, source: "https://www.nomadotravel.app/en/attractions/nungwi-dhow-building-yards", note: "on the eastern beach"}
+  access: {value: open, source: "https://www.nomadotravel.app/en/attractions/nungwi-dhow-building-yards", note: "no fee; ask before photographing the men at work or climbing into a boat (page of 22 October 2026)"}
+  picture: {rule: "A dhow being built on the beach of Nungwi", note: "no picture of it was found on Commons in January 2027; one of a yard near Mtoni is of another place"}
+kinds:
+  intangible-heritage: {}
+sources:
+  - "https://www.nomadotravel.app/en/attractions/nungwi-dhow-building-yards"
+  - "https://www.nomadotravel.app/en/places/nungwi"
+  - "https://en.wikivoyage.org/wiki/Kendwa"
+  - "https://en.wikipedia.org/wiki/Dhow"
+unmodelled: []
+notes: |
+  On the eastern beach of Nungwi men build wooden sailing boats in the open, without detailed drawings and mostly with hand tools. They learnt it from their fathers and uncles; no page read says when it began here. Fishermen order the boats; others built here take visitors to the reefs, by Wikivoyage.
+  A middling fishing dhow is about six and a half metres long and two and a half wide. Work starts about seven and slackens by midday, so come early. The turtle pond of Mnarani is within a walk.
+  A local guide, found through a guesthouse, can talk with the builders for you and is paid apart. No Wikidata item.

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pemba-bullfighting
+statements:
+  name: Bullfighting on Pemba
+  alias: ["Mchezo wa ng'ombe"]
+  shape: none
+  placed_in: {value: Tanzania > Zanzibar > Pemba, source: "https://fr.wikipedia.org/wiki/Pemba_(île)"}
+  held_at: {value: pemba-island, source: "https://it.wikipedia.org/wiki/Pemba_(isola)", note: "in various places of the island"}
+  season_rule: {value: "No fixed days; favoured in the hot months from July to February. Chwale has its fights every year in October", source: "https://zanzibarcoralsitestours.com/Pemba-Island-Tours-and-Excursions/Bull-Fighting-Game.php", note: "October is the English article on Chwale's, after a guidebook of 2006"}
+  picture: {value: "A Pemba bullfight, a relic of the old Portuguese occupation.png", note: "in a print of 1920"}
+kinds:
+  regional-sports-and-games: {}
+sources:
+  - "https://fr.wikipedia.org/wiki/Pemba_(île)"
+  - "https://it.wikipedia.org/wiki/Pemba_(isola)"
+  - "https://sw.wikipedia.org/wiki/Pemba_(kisiwa)"
+  - "https://en.wikipedia.org/wiki/Chwale"
+  - "https://zanzibarcoralsitestours.com/Pemba-Island-Tours-and-Excursions/Bull-Fighting-Game.php"
+  - "https://commons.wikimedia.org/wiki/File:A_Pemba_bullfight,_a_relic_of_the_old_Portuguese_occupation.png"
+unmodelled:
+  - fact: "The bullfights of Pemba are held in villages such as Chwale, Kangagani and Pujini and on Kojani Island"
+    class: one-of-many-places
+    missing: "a custom of an open set of villages without files"
+  - fact: "The bullfight of Pemba is said to come from the Portuguese, in the 17th century"
+    class: first-date
+    missing: "when a custom began"
+notes: |
+  A village sport in which practised bullfighters meet a bull with set moves, each after his own style or school, and the bull is not killed. It is held to be a remnant of Portuguese rule, of the 16th or 17th century, made gentler since; the Italian article says only "perhaps".
+  The fights are known from Chwale, Kangagani, Pujini and the island of Kojani.
+  Whether fights are held in January 2027 is not known. The tour firm's page has no date, and a search found no report of one in 2025 or 2026. No Wikidata item.

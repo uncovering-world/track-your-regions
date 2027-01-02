@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.generated.json
+subject: place
+expectation: pemba-clove-plantations
+statements:
+  name: Clove plantations of Pemba
+  shape: area
+  placed_in: {value: Tanzania > Zanzibar > Pemba, source: "https://en.wikipedia.org/wiki/Pemba_Island"}
+  within: {value: pemba-island, source: "https://en.wikipedia.org/wiki/Pemba_Island"}
+  access: {value: open, source: "https://www.easytravel.co.tz/blog/pemba-island-travel-guide/", note: "on a spice tour with a guide (page revised on 25 November 2026)"}
+  visible: something
+  picture: {value: "Seasonal clove buds drying on Pemba1.jpg", note: "cloves drying in the sun, in 1991"}
+kinds:
+  cultural-landscapes: {}
+sources:
+  - "https://en.wikipedia.org/wiki/Pemba_Island"
+  - "https://de.wikipedia.org/wiki/Pemba"
+  - "https://fr.wikipedia.org/wiki/Pemba_(île)"
+  - "https://it.wikipedia.org/wiki/Pemba_(isola)"
+  - "https://en.wikivoyage.org/wiki/Pemba_Island"
+  - "https://www.easytravel.co.tz/blog/pemba-island-travel-guide/"
+  - "https://zanzibarcoralsitestours.com/Pemba-Island-Tours-and-Excursions/Pemba-Spice-Farms.php"
+  - "https://www.dandc.eu/en/article/zanzibar-promotes-locally-grown-organic-cloves-world-market"
+unmodelled:
+  - fact: "Spice tours of Pemba stop at farms in the villages, such as Mtambwe near Wete"
+    class: one-of-many-places
+    missing: "farms without a file where a landscape spread over a whole island is seen"
+notes: |
+  Pemba is hilly and farmed nearly everywhere, and its chief crop for sale is cloves: 3 to 3.5 million trees by the articles, more than anywhere else in Zanzibar. They grow 10 to 15 metres high and can bear for over 50 years. The harvest lasts several months, and in that time the picked buds lie drying on mats in the sun all over the island, by the German article.
+  A tour firm's half day goes from Wete through Mtambwe and shows cinnamon, cardamom, nutmeg, pepper and vanilla too, and ends at the oil distillery in Chake Chake.
+  The state's trading corporation packs and brands the spices. By an article of March 2017 some 100 farmers of Pemba were certified as organic. No page read names the months of the harvest on Pemba. No Wikidata item.
